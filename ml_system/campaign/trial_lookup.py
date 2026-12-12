@@ -5,7 +5,7 @@ from contextlib import closing
 import json
 from pathlib import Path
 
-from . import ideas, research_index, temporal_cards
+from . import ideas, research_index, temporal_cards, transfer_cards
 from ..fit_budget import sha
 from ..sealed import read
 
@@ -104,14 +104,17 @@ def context(query,available=(),unavailable=(),exclude=(),limit=6):
         matches = []
         temporal = [item for item in read(temporal_cards.RECORD)['trials']
                     if temporal_cards.relevant(item, query, available, unavailable, exclude)]
-        for item in read(STORE)['trials'] + temporal:
+        recent = [item for item in read(transfer_cards.RECORD)['trials']
+                  if transfer_cards.relevant(item, query, exclude)]
+        direct = temporal + recent
+        for item in read(STORE)['trials'] + direct:
             if not set(exclude).isdisjoint(item['sources']):
                 continue
             overlap = ideas.terms(query)&ideas.terms(item['terms'])
-            if item not in temporal and item['topic'] not in known and len(overlap)<2:
+            if item not in direct and item['topic'] not in known and len(overlap)<2:
                 continue
             required = set(item['requires'])
-            if item not in temporal and not available & required and item['topic'] not in known:
+            if item not in direct and not available & required and item['topic'] not in known:
                 continue
             for source in item['evidence']:
                 if sha(ROOT/source['path'])!=source['sha256']:
@@ -120,9 +123,10 @@ def context(query,available=(),unavailable=(),exclude=(),limit=6):
                 if anchor(code['file'],code['function'])!=code:
                     raise ValueError('Trial implementation changed')
             matches.append(dict(**item,missing=sorted(required-available-unavailable),
-                                blocked_by=sorted(required&unavailable),matched_terms=sorted(overlap)))
+                                blocked_by=sorted((required&unavailable) | (set(item.get('conflicts', []))&available)),
+                                matched_terms=sorted(overlap)))
     return dict(methods=methods,trials=matches,index_sha256=checksum,trial_sha256=sha(STORE),
-                temporal_sha256=sha(temporal_cards.RECORD), reviewed_sources_sha256=sha(temporal_cards.PAPERS),
+                transfer_sha256=sha(transfer_cards.RECORD), temporal_sha256=sha(temporal_cards.RECORD), reviewed_sources_sha256=sha(temporal_cards.PAPERS),
                 reviews=temporal_cards.references(query,exclude),
                 policy='Review matched controls and failed transfers. No automatic recipe promotion.')
 
@@ -140,7 +144,9 @@ if __name__=='__main__':
             raise ValueError('The experiment evidence did not reproduce')
         if temporal_cards.build() != read(temporal_cards.RECORD):
             raise ValueError('Temporal evidence did not reproduce')
-        print(sha(STORE),sha(temporal_cards.RECORD))
+        if transfer_cards.build() != read(transfer_cards.RECORD):
+            raise ValueError('Transfer evidence did not reproduce')
+        print(sha(STORE),sha(temporal_cards.RECORD),sha(transfer_cards.RECORD))
     elif args.text:
         print(json.dumps(context(args.text,args.available,args.unavailable,args.exclude),indent=2,ensure_ascii=False))
     else:

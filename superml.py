@@ -93,12 +93,20 @@ def brief(args):
         raise ValueError("Provide a nonempty brief and a positive limit")
     cards, checksum = ideas.load_catalog(ideas.CATALOG)
     result = ideas.search(cards, args.text, args.available, args.unavailable,
-                          source=args.source, limit=args.limit)
+                          source=args.source, limit=args.limit, exclude=args.exclude)
+    supplement = {}
+    if args.with_trials:
+        try:
+            from ml_system.campaign.trial_lookup import context
+        except ModuleNotFoundError as e:
+            raise ValueError("Install the core requirements for --with-trials") from e
+        local = context(args.text, args.available, args.unavailable, args.exclude, args.limit)
+        supplement = dict(trials=local["trials"], policy=local["policy"])
     if args.json:
-        print(json.dumps({"catalog_sha256": checksum, **result}, indent=2, ensure_ascii=False))
+        print(json.dumps({"catalog_sha256": checksum, **result, **supplement}, indent=2, ensure_ascii=False))
         return
     print(f"# {args.text.strip()}")
-    if not any(result.values()):
+    if not any(result.values()) and not supplement.get("trials"):
         print("\nNo matching cards. Try a broader mechanism or a different source.")
     for key, title in (("ready", "Ready to test"), ("needs_data", "Check availability"),
                        ("incompatible", "Blocked by the brief")):
@@ -119,6 +127,19 @@ def brief(args):
                 else:
                     print(f"  [{item['title']}]({item['url']})")
 
+    if supplement:
+        print("\n## Local experiments")
+        if not supplement["trials"]:
+            print("No matching experiments after source filtering.")
+        for trial in supplement["trials"]:
+            print(f"\n- {trial['id']} · {trial['decision']} · {trial['mechanism']}")
+            print("  " + trial["scope"])
+            if trial["blocked_by"]:
+                print("  Blocked by " + ", ".join(trial["blocked_by"]))
+            if trial["missing"]:
+                print("  Verify " + ", ".join(trial["missing"]))
+            print("  " + trial["evidence"][0]["path"])
+
 
 def main():
     parser = argparse.ArgumentParser(prog="python -m superml", description=__doc__,
@@ -136,6 +157,8 @@ def main():
     plan.add_argument("--unavailable", action="append", default=[])
     plan.add_argument("--source", choices=("all", "paper", "competition"), default="all")
     plan.add_argument("--limit", type=int, default=2, help="Results per category")
+    plan.add_argument("--exclude", action="append", default=[], help="Exclude a source slug from ideas and trials")
+    plan.add_argument("--with-trials", action="store_true", help="Include local experiments and failed transfers")
     plan.add_argument("--json", action="store_true", help="Return all evidence fields")
     for command, (_, description) in COMMANDS.items():
         cli.add_parser(command, help=description, add_help=False)

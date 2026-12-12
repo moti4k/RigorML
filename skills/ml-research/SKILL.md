@@ -18,6 +18,8 @@ Use `python -m ml_system.campaign.ideas --profile profile.json --source paper` f
 
 If coverage is sparse, search by task family, learning mechanism and deployment constraint. `python -m ml_system.campaign.literature 'public research keywords'` returns bibliographic metadata from Crossref. Read the original reports before recording findings. Record conflicting results and budget differences, and register separate local controls for the useful claims. For a solution-blind benchmark, avoid adding papers that contain a solution to the exact evaluation task.
 
+When local results are available, run `python -m superml brief "task and metric" --with-trials --json`. Use `--exclude SOURCE` for held tasks and known aliases. Check both the matched control and negative outcomes. An observed comparison applies to the recorded split, sample and compute budget. Verify the proposed method on the current task. For blind work, inspect source provenance before sharing any records with the solving agent.
+
 ## Forecasting and execution
 
 For ordered data, run `python -m ml_system.campaign.trial_lookup 'hourly forecasting weekly residual'` or substitute the task brief. Pass the capabilities and source exclusions from the contract. Check the [temporal review](../../benchmarks/campaign/TEMPORAL-REVIEW.md) and [tested workflows](../../benchmarks/system/TEMPORAL.md). Read the matched comparator and trial scope before selecting an experiment. A period, horizon, or asset change can reverse the effect.

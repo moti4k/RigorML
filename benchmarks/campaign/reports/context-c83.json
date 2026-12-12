@@ -1,0 +1,527 @@
+{
+  "version": 1,
+  "gain": "positive means improvement",
+  "trials": [
+    {
+      "id": "C80-scaled-linear",
+      "study": "C80",
+      "topic": "trial:scaled-linear",
+      "terms": "log loss logloss nll calibration calibrated probability probabilities temperature multiclass confidence классификация калибровка вероятности уверенность",
+      "control": "linear",
+      "candidate": "scaled-linear",
+      "requires": [
+        "supervised-classification",
+        "class-probabilities"
+      ],
+      "sources": [
+        "leaf-classification",
+        "spooky-author-identification"
+      ],
+      "conflicts": [
+        "time-order"
+      ],
+      "evidence": [
+        {
+          "path": "benchmarks/campaign/reports/mle-probability-c80.json",
+          "sha256": "1a17b21609ebf7946ba761bc03a56707e4baf0198a5073ca16be10abe7266ec2"
+        }
+      ],
+      "code": [
+        {
+          "file": "ml_system/probability.py",
+          "sha256": "74c48917856b8b34d59e09781c853a8ea4d4fa2f2c2591e1feb5ef7962a24c8d",
+          "function": "scale",
+          "lines": [
+            77,
+            91
+          ]
+        }
+      ],
+      "metric": "log_loss",
+      "mechanism": "Estimate one positive temperature separately from estimator and selection rows.",
+      "scope": "Log loss fell on both reused panels. Only Spooky had a positive lower bound. Accuracy was unchanged.",
+      "observations": {
+        "leaf": {
+          "mean": 0.010102773594259455,
+          "interval95": [
+            -0.008309606383633214,
+            0.02449744944627955
+          ]
+        },
+        "spooky": {
+          "mean": 0.02777772319117915,
+          "interval95": [
+            0.01831090986778025,
+            0.036592306342455375
+          ]
+        }
+      },
+      "decision": "test_only"
+    },
+    {
+      "id": "C80-selected",
+      "study": "C80",
+      "topic": "trial:selected",
+      "terms": "log loss logloss nll calibration calibrated probability probabilities temperature multiclass confidence классификация калибровка вероятности уверенность",
+      "control": "linear",
+      "candidate": "selected",
+      "requires": [
+        "supervised-classification",
+        "class-probabilities"
+      ],
+      "sources": [
+        "leaf-classification",
+        "spooky-author-identification"
+      ],
+      "conflicts": [
+        "time-order"
+      ],
+      "evidence": [
+        {
+          "path": "benchmarks/campaign/reports/mle-probability-c80.json",
+          "sha256": "1a17b21609ebf7946ba761bc03a56707e4baf0198a5073ca16be10abe7266ec2"
+        }
+      ],
+      "code": [
+        {
+          "file": "ml_system/probability.py",
+          "sha256": "74c48917856b8b34d59e09781c853a8ea4d4fa2f2c2591e1feb5ef7962a24c8d",
+          "function": "decide",
+          "lines": [
+            115,
+            126
+          ]
+        }
+      ],
+      "metric": "log_loss",
+      "mechanism": "Select one calibrated or raw learner, or a calibrated blend, on a separate fold.",
+      "scope": "All Spooky choices improved. On Leaf one confident error outweighed a gain in accuracy.",
+      "observations": {
+        "leaf": {
+          "mean": -0.0923379866701349,
+          "interval95": [
+            -0.36038570153858906,
+            0.054900567779780654
+          ]
+        },
+        "spooky": {
+          "mean": 0.052005525276804146,
+          "interval95": [
+            0.04324510876367875,
+            0.06123906810445242
+          ]
+        }
+      },
+      "decision": "failed_transfer_gate"
+    },
+    {
+      "id": "C80-refit",
+      "study": "C80",
+      "topic": "trial:refit",
+      "terms": "deterministic refit cache caching reuse повторное кэш переобучение",
+      "control": "independent",
+      "candidate": "shared",
+      "requires": [
+        "deterministic-full-fit"
+      ],
+      "sources": [
+        "leaf-classification",
+        "spooky-author-identification"
+      ],
+      "conflicts": [
+        "stochastic-full-fit"
+      ],
+      "evidence": [
+        {
+          "path": "benchmarks/campaign/reports/mle-probability-c80.json",
+          "sha256": "1a17b21609ebf7946ba761bc03a56707e4baf0198a5073ca16be10abe7266ec2"
+        }
+      ],
+      "code": [
+        {
+          "file": "ml_system/classify.py",
+          "sha256": "93ebf0ee6152ae51ddcc6ac8b56cd018edc47c4c222085463d98ce383b675856",
+          "function": "fit",
+          "lines": [
+            133,
+            166
+          ]
+        }
+      ],
+      "metric": "estimator fits",
+      "mechanism": "Share deterministic full refits after independent development choices.",
+      "scope": "24 to 16 fits with 36 identical exports. Never share across different fit rows or stochastic fits.",
+      "observations": {
+        "shared": 16,
+        "independent": 24
+      },
+      "decision": "conditional"
+    },
+    {
+      "id": "C81-mean",
+      "study": "C81",
+      "topic": "trial:mean",
+      "terms": "log loss logloss nll calibration calibrated probability probabilities temperature multiclass confidence классификация калибровка вероятности уверенность",
+      "control": "linear",
+      "candidate": "mean",
+      "requires": [
+        "supervised-classification",
+        "class-probabilities"
+      ],
+      "sources": [
+        "leaf-classification",
+        "spooky-author-identification",
+        "digits",
+        "wine",
+        "beans",
+        "trec",
+        "news-rec",
+        "news-sci",
+        "20-newsgroups",
+        "dry-bean",
+        "trec-6"
+      ],
+      "conflicts": [
+        "time-order"
+      ],
+      "evidence": [
+        {
+          "path": "benchmarks/system/probability-transfer-results-c81.json",
+          "sha256": "1e5e2ad8bada55c144f2adbaa425f8a5af27dd53024c472d01739a93612ca222"
+        }
+      ],
+      "code": [
+        {
+          "file": "ml_system/probability_guard.py",
+          "sha256": "3152d6f48510accc8e2f0773c78ece43737a4b58e4976cae7e1389e3da908efe",
+          "function": "alternatives",
+          "lines": [
+            49,
+            65
+          ]
+        }
+      ],
+      "metric": "log_loss",
+      "mechanism": "Average three independently selected probability vectors. Test against raw logistic.",
+      "scope": "Five lower losses and one tie. Descriptive comparison. Two news panels share a corpus.",
+      "observations": {
+        "digits": {
+          "mean": 0.04899070555508005,
+          "interval95": [
+            0.00463615093350041,
+            0.10541250253220925
+          ]
+        },
+        "wine": {
+          "mean": 0.05226850117654904,
+          "interval95": [
+            0.00035143992175172605,
+            0.14480635988989546
+          ]
+        },
+        "beans": {
+          "mean": 6.27457736749625e-20,
+          "interval95": [
+            -2.1440235568266e-18,
+            2.264744040977683e-18
+          ]
+        },
+        "trec": {
+          "mean": 0.1053019592194376,
+          "interval95": [
+            0.08047829102387971,
+            0.12654714154613234
+          ]
+        },
+        "news-rec": {
+          "mean": 0.2835148571702371,
+          "interval95": [
+            0.2640309841774684,
+            0.30116427579581945
+          ]
+        },
+        "news-sci": {
+          "mean": 0.21909255515432202,
+          "interval95": [
+            0.20220930793211678,
+            0.23583839207896357
+          ]
+        }
+      },
+      "decision": "test_only"
+    },
+    {
+      "id": "C81-floor",
+      "study": "C81",
+      "topic": "trial:floor",
+      "terms": "log loss logloss nll calibration calibrated probability probabilities temperature multiclass confidence классификация калибровка вероятности уверенность guard tail excess risk защита риск",
+      "control": "mean",
+      "candidate": "guarded",
+      "requires": [
+        "class-probabilities",
+        "baseline-probabilities"
+      ],
+      "sources": [
+        "leaf-classification",
+        "spooky-author-identification",
+        "digits",
+        "wine",
+        "beans",
+        "trec",
+        "news-rec",
+        "news-sci",
+        "20-newsgroups",
+        "dry-bean",
+        "trec-6"
+      ],
+      "conflicts": [],
+      "evidence": [
+        {
+          "path": "benchmarks/system/probability-transfer-results-c81.json",
+          "sha256": "1e5e2ad8bada55c144f2adbaa425f8a5af27dd53024c472d01739a93612ca222"
+        }
+      ],
+      "code": [
+        {
+          "file": "ml_system/probability_guard.py",
+          "sha256": "3152d6f48510accc8e2f0773c78ece43737a4b58e4976cae7e1389e3da908efe",
+          "function": "guard",
+          "lines": [
+            25,
+            46
+          ]
+        }
+      ],
+      "metric": "log_loss",
+      "mechanism": "Floor each class at half the baseline probability and redistribute the rest proportionally.",
+      "scope": "Caps excess log loss at ln(2) against the baseline. It cost mean performance on five tasks.",
+      "observations": {
+        "digits": {
+          "mean": -4.9036734502325e-05,
+          "interval95": [
+            -0.000147110203506975,
+            0.0
+          ]
+        },
+        "wine": {
+          "mean": -0.0003508802209165609,
+          "interval95": [
+            -0.0009341073260006615,
+            -2.908087575954087e-05
+          ]
+        },
+        "beans": {
+          "mean": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        },
+        "trec": {
+          "mean": -0.029327902447827382,
+          "interval95": [
+            -0.0377659253328361,
+            -0.017761654887769353
+          ]
+        },
+        "news-rec": {
+          "mean": -0.08751954047347649,
+          "interval95": [
+            -0.09609538074855005,
+            -0.07755299010269752
+          ]
+        },
+        "news-sci": {
+          "mean": -0.05234813316640841,
+          "interval95": [
+            -0.05996899225037566,
+            -0.044252559380376914
+          ]
+        }
+      },
+      "decision": "tail_constraint_only"
+    },
+    {
+      "id": "C82-overlap",
+      "study": "C82",
+      "topic": "trial:overlap",
+      "terms": "documents denoising cnn page templates duplicates leakage repeated groups validation документы шум шаблоны страницы дубликаты утечка валидация",
+      "control": "row",
+      "candidate": "group",
+      "requires": [
+        "repeated-templates"
+      ],
+      "sources": [
+        "denoising-dirty-documents"
+      ],
+      "conflicts": [],
+      "evidence": [
+        {
+          "path": "benchmarks/campaign/reports/mle-documents-c82.json",
+          "sha256": "4fe056d9b50e84d6f7c3148856da69621785d89ba5cfd90b2395156a4e2b892e"
+        }
+      ],
+      "code": [
+        {
+          "file": "benchmarks/campaign/documents_trial.py",
+          "sha256": "da15d3203134d6e2e7f1a8afa22f51e974924477f3eae35dd1578576032bba90",
+          "function": "nearest",
+          "lines": [
+            35,
+            49
+          ]
+        }
+      ],
+      "metric": "RMSE",
+      "mechanism": "Check whether a nearest neighbor can recognize a template across partitions.",
+      "scope": "Training-only diagnostic. Random splits gave zero error twice. Grouped splits exceeded 0.29.",
+      "observations": {
+        "41": {
+          "row": {
+            "pages": 23,
+            "same_template": 19,
+            "rmse": 0.13179660070937002
+          },
+          "group": {
+            "pages": 26,
+            "same_template": 0,
+            "rmse": 0.29084591220520195
+          }
+        },
+        "42": {
+          "row": {
+            "pages": 23,
+            "same_template": 23,
+            "rmse": 0.0
+          },
+          "group": {
+            "pages": 26,
+            "same_template": 0,
+            "rmse": 0.2940288311810104
+          }
+        },
+        "43": {
+          "row": {
+            "pages": 23,
+            "same_template": 23,
+            "rmse": 0.0
+          },
+          "group": {
+            "pages": 25,
+            "same_template": 0,
+            "rmse": 0.2953233393901421
+          }
+        }
+      },
+      "decision": "diagnostic"
+    },
+    {
+      "id": "C82-illumination",
+      "study": "C82",
+      "topic": "trial:illumination",
+      "terms": "documents denoising cnn page templates duplicates leakage repeated groups validation документы шум шаблоны страницы дубликаты утечка валидация",
+      "control": "raw",
+      "candidate": "context",
+      "requires": [
+        "grayscale-input"
+      ],
+      "sources": [
+        "denoising-dirty-documents"
+      ],
+      "conflicts": [],
+      "evidence": [
+        {
+          "path": "benchmarks/campaign/reports/mle-documents-c82.json",
+          "sha256": "4fe056d9b50e84d6f7c3148856da69621785d89ba5cfd90b2395156a4e2b892e"
+        }
+      ],
+      "code": [
+        {
+          "file": "ml_system/document_regression.py",
+          "sha256": "318d9d00faef0905f1025b0ac4699f9d98f12d4900f3831b096b60cbc436d2d4",
+          "function": "inputs",
+          "lines": [
+            16,
+            24
+          ]
+        }
+      ],
+      "metric": "RMSE",
+      "mechanism": "Add an estimate of local paper intensity to a small residual CNN.",
+      "scope": "The extra channel increased validation RMSE in all three grouped splits.",
+      "observations": {
+        "41": {
+          "local": 0.054278453639292186,
+          "raw": 0.023426880319499268,
+          "context": 0.02358948673936219
+        },
+        "42": {
+          "local": 0.052241276630658355,
+          "raw": 0.02333505438681002,
+          "context": 0.025847735801916148
+        },
+        "43": {
+          "local": 0.052610301264968164,
+          "raw": 0.0252275272399696,
+          "context": 0.02525783672283558
+        }
+      },
+      "decision": "negative"
+    },
+    {
+      "id": "C83-pages",
+      "study": "C83",
+      "topic": "trial:pages",
+      "terms": "documents denoising cnn page templates duplicates leakage repeated groups validation документы шум шаблоны страницы дубликаты утечка валидация",
+      "control": "local",
+      "candidate": "raw",
+      "requires": [
+        "grayscale-input",
+        "repeated-templates"
+      ],
+      "sources": [
+        "denoising-dirty-documents"
+      ],
+      "conflicts": [],
+      "evidence": [
+        {
+          "path": "benchmarks/campaign/reports/mle-documents-c82.json",
+          "sha256": "4fe056d9b50e84d6f7c3148856da69621785d89ba5cfd90b2395156a4e2b892e"
+        },
+        {
+          "path": "benchmarks/campaign/reports/documents-oof-c83.json",
+          "sha256": "6fd429ba2222dc5a444a8b0617e617bf41ef8ef7565571fd6294f754cd26b90a"
+        }
+      ],
+      "code": [
+        {
+          "file": "benchmarks/campaign/documents_oof.py",
+          "sha256": "f926ebbd435791f8aeb385eb903c0bd7b4a52f7e5147ed6d422d8d3ce81e790e",
+          "function": "partition",
+          "lines": [
+            21,
+            35
+          ]
+        }
+      ],
+      "metric": "RMSE",
+      "mechanism": "Keep all variants of a page together and predict each held page with a fresh local CNN.",
+      "scope": "Five grouped folds improved on the analytic correction. The same collection informed development.",
+      "observations": {
+        "pages": 115,
+        "groups": 36,
+        "pixels": 22670280,
+        "local": 0.05365806213795095,
+        "raw": 0.026604412333298463,
+        "gain": {
+          "mean": 0.027053649804652486,
+          "interval95": [
+            0.02534985429193283,
+            0.02869357232194237
+          ]
+        }
+      },
+      "decision": "within_collection"
+    }
+  ]
+}
