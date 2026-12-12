@@ -1,0 +1,23 @@
+{
+  "study": "C81",
+  "seeds": [41, 42, 43],
+  "max_fits": 8,
+  "numeric": ["digits", "wine", "beans"],
+  "text": ["trec", "news-rec", "news-sci"],
+  "control": "linear",
+  "primary": "guarded",
+  "base_share": 0.5,
+  "outer_seed": 81,
+  "bootstrap": 2000,
+  "minimum_wins": 4,
+  "require_positive_interval_per_modality": true,
+  "reject_detectable_harm": true,
+  "sources": {
+    "digits.csv.gz": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+    "wine_data.csv": "10e8a802908b34f86e5da8ce962f3c806694bc98450a18f61851af59f324bede",
+    "beans.zip": "0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f",
+    "20news-bydate.tar.gz": "8f1b2514ca22a5ade8fbb9cfa5727df95fa587f4c87b786e15c759fa66d95610",
+    "train_5500.label": "9e4c8bdcaffb96ed61041bd64b564183d52793a8e91d84fc3a8646885f466ec3",
+    "TREC_10.label": "033f22c028c2bbba9ca682f68ffe204dc1aa6e1cf35dd6207f2d4ca67f0d0e8e"
+  }
+}
