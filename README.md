@@ -76,6 +76,18 @@ This CPU example uses an included scikit-learn dataset. In our run, the selected
 
 [Use your own CSV](GUIDE.md#your-first-dataset) · [Task contracts](GUIDE.md#choose-an-adapter) · [Isolation and trusted models](GUIDE.md#data-boundaries)
 
+### Test a model you already have
+
+Use [paired comparisons](benchmarks/system/PROBABILITIES.md#compare-two-models-from-any-system) with predictions from any framework. When several rows come from the same person, document or recording, use the source as the unit. This example compares two probability files against an independent labeled CSV.
+
+```bash
+python -m superml brief "multiclass probability calibration" --with-trials --limit 1
+python -m superml compare --truth held.csv --id row_id --target label --unit source_id \
+  --metric log_loss --baseline baseline.csv --candidate candidate.csv
+```
+
+The first command brings earlier experiments and failed transfers into the plan. The second reports the paired gain, its interval and the weakest group. For training from scratch, [`classify`](benchmarks/system/PROBABILITIES.md) separates model fitting, probability calibration and selection.
+
 ## What changes with SuperML?
 
 | Evaluation | Reference | With SuperML | What was measured |
@@ -87,14 +99,17 @@ This CPU example uses an included scikit-learn dataset. In our run, the selected
 
 The first two rows measure response quality. The last two measure trained models. A separate [sensitivity check](benchmarks/system/SKILL-CHOICE.md) found that changing option order erased an early gain. The default search keeps a neutral recipe order.
 
-**MLE-bench v1** · Six of 75 tasks have local pilot results. Insults, NOMAD and Pizza cleared the gold, silver and bronze reference thresholds respectively on all three seeds. SuperML has **no official agent rank**. [Check all six scores, reference positions and seven other systems](BENCHMARKS.md#mle-bench).
+**MLE-bench v1** · Seven of 75 tasks have local pilot results. Four cleared a reference medal threshold on all three seeds. SuperML has **no official agent rank**. On the [seventh task](benchmarks/campaign/DOCUMENTS.md), all 29 test pages shared originals with training. The model also improved RMSE from 0.05366 to 0.02660 when each original was held out in turn. [Scores, reference positions and seven other systems](BENCHMARKS.md#mle-bench).
+
+**Class probabilities** · On six additional test panels, averaging selected forecasts lowered log loss against logistic regression five times and tied once. A separate cap on per-example risk increased average loss in five panels. [Results and controls](benchmarks/system/PROBABILITIES.md#six-further-tests)
 
 ## Explore the system
 
 | Start here | What you get |
 | --- | --- |
-| [Research index](benchmarks/campaign/RESEARCH-INDEX.md) | 507 method guides, 81 testable hypotheses, 45 paper analyses and 146 reviewed ranked solutions across 40 evaluation scopes. |
+| [Research index](benchmarks/campaign/RESEARCH-INDEX.md) | 507 method guides and 146 reviewed ranked solutions across 40 evaluation scopes. [Interactive briefs](benchmarks/campaign/IDEA-LOOKUP.md) cover 84 hypotheses and 48 paper analyses. |
 | [Competition analysis](benchmarks/campaign/README.md) | Freeze a plan before opening solutions. Inspect dependencies in [OTTO](benchmarks/campaign/OTTO-RANKED-GRAPHS.md), [Optiver](benchmarks/campaign/OPTIVER-SOLUTION-GRAPHS.md) and [ECG](benchmarks/campaign/ECG-RANKED-GRAPHS.md). |
+| [Prediction comparisons](benchmarks/system/PROBABILITIES.md) | Evaluate external models, inspect the weakest groups, train calibrated classifiers and test a per-class probability floor. |
 | [Training and export](benchmarks/system/README.md) | Grouped, temporal or IID validation, fit limits, fold-local preprocessing, model selection, ensembles and held-out grading. |
 | [Forecasts and market research](benchmarks/system/TEMPORAL.md) | Rolling origins, multi-series tests, latency and cost checks. Lower forecast error can still leave no profitable trade. |
 | [Competition files](benchmarks/campaign/PIZZA.md) | Refit on allowed rows, validate test IDs and reproduce a local submission file. |

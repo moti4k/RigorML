@@ -1,5 +1,7 @@
 # SuperML system benchmark
 
+[C80–C81](PROBABILITIES.md) add class probabilities, compute reuse and paired evaluation for external models. [C82–C83](../campaign/DOCUMENTS.md) test local document regression under overlapping and disjoint templates.
+
 [C76–C79](TEMPORAL.md) add panel, hourly, L1 quote and cross-market contracts. Run `python -m benchmarks.system.temporal_suite /tmp/superml-time --download` for the public inputs, chronological fits, independent comparison, inference checks and cost diagnostics. See [market scope](MARKET-REPLAY.md) for additional venue constraints.
 
 [C70–C72](ORIGINS.md) cover direct daily forecasting, calendar-aligned validation and a transfer test of an annual correction. Use the [history-only contract](forecast-example.json) with `python -m ml_system.forecast run RUN --csv daily.csv --contract forecast.json`.

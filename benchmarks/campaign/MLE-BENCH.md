@@ -8,6 +8,12 @@ The workflow research catalog covers [MLE-STAR](https://arxiv.org/abs/2506.15692
 
 ## Measured coverage
 
+**Seven distinct Lite tasks have local results.** Four cleared a reference threshold for all three seeds. Fifteen Lite, 38 Medium and 15 High tasks remain unmeasured. Use `python -m superml benchmarks` for the combined count. Additional experiments on previously inspected tasks leave the original scores intact.
+
+[Documents](DOCUMENTS.md) added a seventh task. Its RMSE was 0.02562, 0.02497 and 0.02410. All 29 test targets had a matching clean template in training. The separate grouped audit obtained 0.02660 on the training collection. [Calibration retests](../system/PROBABILITIES.md#what-changed) improved Spooky and exposed a failure on Leaf.
+
+### Frozen six-task comparison
+
 The [C74 coverage ledger](reports/mle-progress-c74.json) reconciles six task-specific pilots against the hashes of all four upstream split lists. The three seeds share the same held population within each task. The table uses the frozen selection, including the target-wise NOMAD policy. It excludes later improvements chosen with access to scores, external predictions, unrelated test populations and the Spaceship development task.
 
 | Lite task | Seed 41 | Seed 42 | Seed 43 | Distinct export hashes | MLE-bench threshold on all seeds |
@@ -19,9 +25,9 @@ The [C74 coverage ledger](reports/mle-progress-c74.json) reconciles six task-spe
 | Cactus AUC ↑ | .99884 | .99925 | .99832 | 3 | None |
 | [Pizza AUC ↑](PIZZA.md) | .69676 | .69676 | .69676 | 1 | Bronze |
 
-Six of 22 Lite tasks have receipts. The remaining 16 Lite, 38 Medium and 15 High tasks are unmeasured. Three tasks crossed a medal threshold on every run. The tasks were chosen for data access and feasibility under heterogeneous CPU budgets. A suite-wide success rate and a comparison with leaderboard agents remain unmeasured.
+The original six-task panel had three tasks above a medal threshold on every run. The tasks were chosen for data access and feasibility under heterogeneous CPU budgets. A suite-wide success rate and a comparison with leaderboard agents remain unmeasured.
 
-Run the first command to rebuild the ledger from the local receipts. For the second, use the [pinned checkout and environment](PIZZA.md#replay-c73) and download the six board files into a separate directory. The script verifies upstream grading source hashes, board bytes and split membership. It reruns the official threshold calculation for all 18 stored scores. Raw predictions require the individual task replays.
+Run the first command to rebuild the six-task C74 ledger from the local receipts. For the second, use the [pinned checkout and environment](PIZZA.md#replay-c73) and download the six board files into a separate directory. The script verifies upstream grading source hashes, board bytes and split membership. It reruns the official threshold calculation for all 18 stored scores. Raw predictions require the individual task replays.
 
 ```bash
 python -m benchmarks.campaign.mle_progress

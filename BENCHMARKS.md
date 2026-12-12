@@ -4,7 +4,7 @@
 
 **Which question are you trying to answer?** Reviews measure what an agent recommends. Model comparisons measure predictions on the same held rows. MLE-bench pilots compare task scores against frozen reference boards. Each has a different denominator.
 
-All numbers below have a [machine-readable comparison record](benchmarks/release/comparisons.json). Use `python -m superml benchmarks` to recompute the review totals, model comparisons and task medians from the local files. The [full verification](#reproduce) also checks 27 external files.
+The [original comparison](benchmarks/release/comparisons.json) and [seventh reference panel](benchmarks/release/documents-c82.json) are separate records. Use `python -m superml benchmarks` to recompute the review totals, model comparisons and task medians from the local files. The [full verification](#reproduce) also checks 28 external files.
 
 ## Agent reviews
 
@@ -36,9 +36,15 @@ The panel covers Titanic, House Prices, Amazon Employee Access, Bike Sharing, SM
 
 **Time series.** Across eight evaluation origins on ETTh1 and ETTh2, a 48-hour forecast using daily and weekly structure reduced mean scaled error from 1.0117 to 0.8741. The [daily transfer study](benchmarks/system/ORIGINS.md) and [execution study](benchmarks/system/TEMPORAL.md) include negative findings. The forecasting results establish no live trading return.
 
+### Probability classification
+
+In [C80 and C81](benchmarks/system/PROBABILITIES.md), sharing two deterministic full refits per task reduced the work on two reused MLE-bench populations from 24 to 16 estimator fits with all 36 forecast files unchanged. On Spooky the three selected losses were 0.35925, 0.35488 and 0.35531 against 0.40848 from raw logistic. Leaf included one loss of 0.36408 against 0.06297. The joint transfer criterion failed.
+
+On six further panels, raw logistic lost to the guarded model five times and tied once. The same models without the guard achieved lower average loss on those five panels. The two news panels come from the same corpus. Neither study changes the six-task comparison below.
+
 ## MLE-bench
 
-**SuperML has no official agent leaderboard position.** Six Lite tasks have local research runs, each with seeds 41, 42 and 43. Sixteen Lite, 38 Medium and 15 High tasks remain unmeasured. Three tasks crossed a medal threshold on every run. The same held split is reused within each task and some seeds produced identical predictions.
+**SuperML has no official agent leaderboard position.** Seven Lite tasks have local research runs, each with seeds 41, 42 and 43. Fifteen Lite, 38 Medium and 15 High tasks remain unmeasured. Four tasks crossed a medal threshold on every run. The same held split is reused within each task and some seeds produced identical predictions.
 
 ### Where each score falls
 
@@ -52,8 +58,11 @@ The numbers in the three seed columns are **hypothetical insertion positions** i
 | [Spooky](benchmarks/campaign/MLE-BENCH.md#spooky-author-identification-paper-transfer) · log loss ↓ | .40848 | 1,242 | 694 | 584 | 584 | Below bronze |
 | [Leaf](benchmarks/campaign/MLE-BENCH.md#leaf-classification-descriptor-transfer) · log loss ↓ | .06297 | 1,596 | 682 | 682 | 682 | Below bronze |
 | [Cactus](benchmarks/campaign/MLE-BENCH.md#aerial-cactus-identification) · AUC ↑ | .99884 | 1,221 | 631 | 597 | 660 | Below bronze |
+| [Documents](benchmarks/campaign/DOCUMENTS.md) · RMSE ↓ | .02497 | 162 | 24 | 23 | 20 | Silver, template overlap |
 
 Position equals one plus the count of strictly better reference scores. Ties span every possible insertion slot at the recorded precision. Rounded board values can limit resolution. For example, 17 reference scores beat .05747 on NOMAD and one matched it. Cactus illustrates why high AUC alone can be misleading. [18 scores, split membership and export hashes](benchmarks/campaign/reports/mle-progress-c74.json) · [Official threshold logic](https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/grade_helpers.py)
+
+**Seventh task.** In [Denoising Dirty Documents](benchmarks/campaign/DOCUMENTS.md), every test page had a version of its clean original in training. All seven comparison systems scored lower median RMSE (0.00663–0.01717) than our 0.02497. In an additional five-fold test keeping whole templates together, SuperML reduced pooled RMSE from 0.05366 to 0.02660. That comparison uses the training collection and carries no benchmark rank.
 
 ### Seven systems on the same six task IDs
 
@@ -70,7 +79,7 @@ Each cell is the median task score from three runs. Passes count all 18 task run
 | MLE-STAR-Pro-1.5 | .94967 | .06088 | .67572 | .28116 | .01193 | 1.00000 | 16/18 |
 | R&D-Agent | .91753 | .06074 | .78955 | .26729 | .00444 | 1.00000 | 16/18 |
 
-**What to investigate next.** NOMAD is competitive with several reference systems. On Leaf and Spooky every reference median is better. Test the representation and probability calibration separately, using development folds and a newly frozen confirmation panel. For Cactus, check image equivalences and class errors on training folds before expanding the model. Insults beats the historical board maximum while trailing all seven agent medians. That contrast shows why both comparisons matter.
+**What to investigate next.** NOMAD is competitive with several reference systems. On Leaf and Spooky every reference median is better. Calibration helped Spooky without closing the gap. Prioritize a new representation with separate calibration and a fresh evaluation population. For Cactus, check image equivalences and class errors on training folds before expanding the model. Insults beats the historical board maximum while trailing all seven agent medians. That contrast shows why both comparisons matter.
 
 ### Official main table for context
 
@@ -98,7 +107,7 @@ python -m benchmarks.campaign.mle_progress
 python -m superml evidence --verify
 ```
 
-To verify the reference data, use a throwaway checkout with Git LFS pointers retained. The final command downloads only the six score tables and 21 grading reports into a separate cache. It checks hashes, metric directions, task coverage, ties, group totals and the published comparison record. Omit `--download` to repeat from cache.
+To verify the reference data, use a throwaway checkout with Git LFS pointers retained. The final command downloads the seven score tables and 21 grading reports into a separate cache. It checks hashes, metric directions, task coverage, ties, group totals and the published comparison record. Omit `--download` to repeat from cache.
 
 ```bash
 work=$(mktemp -d)

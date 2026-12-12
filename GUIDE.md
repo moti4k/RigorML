@@ -94,6 +94,8 @@ The CSV runner supports IID, group and time splits. For ordered data set `time` 
 | Labeled CSV | `run RUN --contract SPEC --csv FILE` | [Evaluation and resumption](benchmarks/system/README.md#run-or-resume-from-one-contract) |
 | Tabular fitting and scoring new rows | `fit` and `predict` | [Single-task runs](benchmarks/system/README.md#installation-and-single-task-runs) |
 | Train, test and submission template | `submission run RUN TRAIN TEST TEMPLATE --contract SPEC` | [Text plus numeric example](benchmarks/campaign/PIZZA.md#run-on-your-own-data). Produces `export/selected.csv`. Upload is a separate action. |
+| Class probabilities | `classify fit` and `classify predict` | [Train on numeric or text CSVs with separate calibration and selection rows](benchmarks/system/PROBABILITIES.md#train-and-predict). Use `guard` for an explicit per-example cost limit. |
+| Paired forecasts from any system | `compare --truth FILE --baseline FILE --candidate FILE` | [Grouped or IID comparison](benchmarks/system/PROBABILITIES.md#compare-two-models-from-any-system) for log loss, accuracy, Brier, RMSE and MAE |
 | Document retrieval | `run RUN --contract SPEC --retrieval-data DIR` | [Corpus and queries in Parquet, judgments in TSV](benchmarks/system/README.md#run-a-document-retrieval-contract) |
 | Binary image classification | `run RUN --contract SPEC --image-data DIR` | [CSV and ZIP inputs](benchmarks/system/README.md#run-binary-image-classification-from-a-sealed-contract). Install `ml_system/requirements-vision.txt`. |
 | Daily history | `forecast run RUN --contract SPEC --csv FILE` | [Single-series forecasts](benchmarks/system/ORIGINS.md) with gap plus horizon up to 35 days |
@@ -104,10 +106,12 @@ Use `python -m superml` before each entry point. For modalities without an adapt
 
 ## Research and iteration
 
-Start with [experiment cards](benchmarks/campaign/IDEA-LOOKUP.md), then look up implementation details and local counterexamples. These commands use the bundled snapshot.
+Start with [experiment cards](benchmarks/campaign/IDEA-LOOKUP.md), then look up implementation details and local counterexamples. Interactive briefs include three newer reviews alongside the 81 frozen cards. The portable index keeps the original benchmark snapshot.
 
 ```bash
 python -m superml brief "forecast with trend and seasonality" --source paper
+python -m superml brief "log loss calibration" --with-trials --json
+python -m superml brief "document denoising" --with-trials --exclude denoising-dirty-documents
 python -m superml index search "masked loss for output with partial labels" \
   --available multiple-targets --available partially-observed-targets
 python -m superml index method training:observed-target-masked-loss
@@ -116,9 +120,9 @@ python -m superml evidence "hourly forecasting weekly residual"
 python -m superml evidence --verify
 ```
 
-The index searches 3,269 registered contests. The [coverage report](benchmarks/campaign/RESEARCH-INDEX.md#evidence-and-coverage) distinguishes fully reviewed graphs from 2,166 partial source records and raw catalogue entries. A static call can show that a function appears in code. Only a matched experiment can measure its contribution. The [temporal review](benchmarks/campaign/TEMPORAL-REVIEW.md) and 17 local comparisons add failures and conditions for reuse.
+The index searches 3,269 registered contests. The [coverage report](benchmarks/campaign/RESEARCH-INDEX.md#evidence-and-coverage) distinguishes fully reviewed graphs from 2,166 partial source records and raw catalogue entries. A static call can show that a function appears in code. Only a matched experiment can measure its contribution. The [temporal review](benchmarks/campaign/TEMPORAL-REVIEW.md) and 25 local comparison cards add failures and conditions for reuse. The eight latest cover calibration, deterministic refits, guarded probabilities and document templates.
 
-For a blind evaluation, use the [frozen-plan protocol](benchmarks/campaign/README.md#plan-first-analyze-competitors-after-the-freeze) before reading solutions. Use `index search --exclude CONTEST` for source-filtered search. The quick `brief` command searches all cards. Neither a filter nor a new split removes prior knowledge from a model.
+For a blind evaluation, use the [frozen-plan protocol](benchmarks/campaign/README.md#plan-first-analyze-competitors-after-the-freeze) before reading solutions. Use `index search --exclude CONTEST` for source-filtered search. The `brief` command accepts the same repeatable `--exclude` filter. Add `--with-trials` to retrieve measured results alongside the ideas. Review scope and aliases before sharing evidence with a blind solver. Neither a filter nor a new split removes prior knowledge from a model.
 
 For skill development, start with the [paired review cases](benchmarks/kaggle/README.md), then use the [confirmation protocol](benchmarks/kaggle/REFINEMENT.md). The optional [Claude refinement tool](self-refine/README.md) can edit skills and consume model quota. Review changes in a disposable checkout before adopting them. An answer-quality gain still needs an independent prediction benchmark.
 
