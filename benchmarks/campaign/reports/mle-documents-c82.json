@@ -1,0 +1,222 @@
+{
+  "study": "C82",
+  "revision": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "task": "denoising-dirty-documents",
+  "metric": "root_mean_squared_error",
+  "frozen": {
+    "design": {
+      "implementation": {
+        "documents_trial.py": "da15d3203134d6e2e7f1a8afa22f51e974924477f3eae35dd1578576032bba90",
+        "document_regression.py": "318d9d00faef0905f1025b0ac4699f9d98f12d4900f3831b096b60cbc436d2d4"
+      },
+      "prepared": "d5d53aa74cde19d0446d0b5f5bd5d69acecc415707474f6534b586d794a2a7e3",
+      "protocol": "67951102ba7944b52b2dffee0c55dbc653dace27ad31db47b49ea7c318bed6f2",
+      "task": "b1fe8c38a1623b61c53fd87795c91c2e4da3128ce8aacce3c7dac3ad86defdbf",
+      "versions": {
+        "torch": "2.9.1",
+        "Pillow": "12.2.0",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.7.2"
+      }
+    },
+    "training": {
+      "models": {
+        "41": "00000007.npz",
+        "42": "00000008.npz",
+        "43": "00000009.npz"
+      },
+      "selection": "0602e129b2279ead2158446f082ec109242cb3283f184a1dd951d2b642cd2dec",
+      "fits": {
+        "00000001.json": "ed91ea5df37edcc50367bf3fef317c6833ccc1c112d1083cb5d92ea6f42b2413",
+        "00000001.npz": "8cd021e80a1e143793c744e7b03af2a7ca0e30f7e2e66d16f914f6834c11a0ef",
+        "00000002.json": "f3ff13ff9d96add3c1ba17b5276750c29259e509c1fb110acf6dd566e5a79bb7",
+        "00000002.npz": "b06c56cd723db1719fd09ab168685a018178d02a24193c8219f62aa1e90d1416",
+        "00000003.json": "83102338b38a1fc7c4156a5c35b34e5671362c2daf10a3a1ae7d9ac2c564ee47",
+        "00000003.npz": "5f71baa3eb628bc25cbde40c6fb4376f0d2177c232f53fc4fd392e95bca5ddd9",
+        "00000004.json": "14ca3e96540e7a9f71710cd8e279e4400e7a363d73e59cb9c040836def1087e9",
+        "00000004.npz": "16d543cc911c58bd6d0c6cff6ff68387f0eb69c6f8ff8823be169f24500baab2",
+        "00000005.json": "a60ab9486ea205240aa097b63e74992ede882f559540a0ac360d77ecf9999848",
+        "00000005.npz": "07e7af1c9129aed48aaa3249f76644e33c0beb9ad283f3d8697afc8d4bbc4ed1",
+        "00000006.json": "a651857acf9fa30e0f2437f2ce38853a54b714fa9b92a9ab7b51d1fcac476ce0",
+        "00000006.npz": "c81dd3df556055192f2a074a0bf5b3462322cf0d7eb426d891b3e23184f5e61e",
+        "00000007.json": "40c05f16119b473b4144fc93fc6ce85ca56b35061820be203f2683517ad896b8",
+        "00000007.npz": "d7aa85385d04f49eb712edab3679a82c4a8504289696019ec307cc48680598e9",
+        "00000008.json": "8fa4b95c9dd14adf575761972ac65eea479db717fe65692517501920d974fdd5",
+        "00000008.npz": "8431fc1981d30151b5bdfc21dfe401e3e35f2951b922e96fc7552f3aff9af463",
+        "00000009.json": "0b6ec458dd41966be78c1b98dc979d0882c477197df6a3494ed4aca53c7efc0b",
+        "00000009.npz": "4179745b017b45698318661947b6af4abb475a4b7ef86785f3c175eba4ed32e7"
+      },
+      "training_pages": 115,
+      "unique_templates": 36,
+      "budget": {
+        "max_fits": 9,
+        "attempts": 9,
+        "development": {
+          "ok": 6,
+          "failed": 0,
+          "started": 0,
+          "seconds": 59.59456933399633
+        },
+        "refit": {
+          "ok": 3,
+          "failed": 0,
+          "started": 0,
+          "seconds": 29.66288325000278
+        }
+      }
+    },
+    "decisions": {
+      "41": {
+        "training": 89,
+        "held": 26,
+        "groups": 8,
+        "diagnostics": {
+          "row": {
+            "pages": 23,
+            "same_template": 19,
+            "rmse": 0.13179660070937002
+          },
+          "group": {
+            "pages": 26,
+            "same_template": 0,
+            "rmse": 0.29084591220520195
+          }
+        },
+        "rmse": {
+          "local": 0.054278453639292186,
+          "raw": 0.023426880319499268,
+          "context": 0.02358948673936219
+        },
+        "selected": "raw"
+      },
+      "42": {
+        "training": 89,
+        "held": 26,
+        "groups": 8,
+        "diagnostics": {
+          "row": {
+            "pages": 23,
+            "same_template": 23,
+            "rmse": 0.0
+          },
+          "group": {
+            "pages": 26,
+            "same_template": 0,
+            "rmse": 0.2940288311810104
+          }
+        },
+        "rmse": {
+          "local": 0.052241276630658355,
+          "raw": 0.02333505438681002,
+          "context": 0.025847735801916148
+        },
+        "selected": "raw"
+      },
+      "43": {
+        "training": 90,
+        "held": 25,
+        "groups": 8,
+        "diagnostics": {
+          "row": {
+            "pages": 23,
+            "same_template": 23,
+            "rmse": 0.0
+          },
+          "group": {
+            "pages": 25,
+            "same_template": 0,
+            "rmse": 0.2953233393901421
+          }
+        },
+        "rmse": {
+          "local": 0.052610301264968164,
+          "raw": 0.0252275272399696,
+          "context": 0.02525783672283558
+        },
+        "selected": "raw"
+      }
+    },
+    "predictions": {
+      "41.npy": "39e14fa32b6d80ff86b42a37d7066b6d0ef04199458fd6b4f47685379676ad92",
+      "42.npy": "a855eabc2128642702448988e9b483c2eeca32f058490029f8d156daa938e759",
+      "43.npy": "236079ad987d50b62afdbb9e1a00397cf6529aa4d1d3cfdb005fa296da046f85",
+      "local.npy": "fa4855eecf051aee54f94af5fe6ad18192e6d6577c1d4fa555766cd98736a890"
+    }
+  },
+  "board": "382fff781ec8849fb07da6f25b868fa9ced905cd4ae848240895ef985bdca790",
+  "teams": 162,
+  "grader": "c16b96dc62317d5e72b0cf8ae56a659a8ca08e0c077647f73d9f5b03ee94c17a",
+  "evaluator": "66801e404a3c34c7113e3b9e748603393c29914dba1e8864d5ea262a4545f4cb",
+  "answers": 5789880,
+  "pages": 29,
+  "templates": 21,
+  "pages_seen": 29,
+  "rows": {
+    "local": {
+      "rmse": 0.0523,
+      "reference_tier": null,
+      "positions": [
+        67,
+        67
+      ],
+      "unseen_rmse": null
+    },
+    "41": {
+      "rmse": 0.02562,
+      "reference_tier": "silver",
+      "positions": [
+        24,
+        24
+      ],
+      "unseen_rmse": null,
+      "gain": {
+        "mean": 0.026679138698240436,
+        "interval95": [
+          0.023641171608223946,
+          0.030048445069861002
+        ]
+      }
+    },
+    "42": {
+      "rmse": 0.02497,
+      "reference_tier": "silver",
+      "positions": [
+        23,
+        23
+      ],
+      "unseen_rmse": null,
+      "gain": {
+        "mean": 0.027322056125125033,
+        "interval95": [
+          0.02401492573783567,
+          0.03051274800717821
+        ]
+      }
+    },
+    "43": {
+      "rmse": 0.0241,
+      "reference_tier": "silver",
+      "positions": [
+        20,
+        20
+      ],
+      "unseen_rmse": null,
+      "gain": {
+        "mean": 0.028196372316636808,
+        "interval95": [
+          0.025124207708736093,
+          0.03127828775423058
+        ]
+      }
+    }
+  },
+  "thresholds": {
+    "gold_threshold": 0.01794,
+    "silver_threshold": 0.02609,
+    "bronze_threshold": 0.04517,
+    "median_threshold": 0.07325
+  },
+  "pass_vs_local": true,
+  "scope": "Local pilot. Audit template overlap before interpreting the held score."
+}
