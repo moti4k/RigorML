@@ -1,0 +1,14 @@
+{
+  "study": "C82",
+  "task": "denoising-dirty-documents",
+  "seeds": [41, 42, 43],
+  "selection": ["local", "raw", "context"],
+  "development": "GroupShuffleSplit by SHA256 of decoded clean pages, 20% groups held",
+  "steps": 1200,
+  "threads": 2,
+  "max_fits": 9,
+  "requires_lower_rmse_all_seeds": true,
+  "bootstrap_by_clean_page": 2000,
+  "diagnostic": "Training only. Compare one nearest neighbor with row and grouped splits.",
+  "reference": "https://arxiv.org/abs/1608.03981"
+}

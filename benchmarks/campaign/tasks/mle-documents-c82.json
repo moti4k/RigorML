@@ -1,0 +1,15 @@
+{
+  "task": "denoising-dirty-documents",
+  "mlebench_commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "source": "https://raw.githubusercontent.com/bagjongseon/Denoising-Dirty-Documents/bd587958afaf4f3603d10e927b6959904c781cc4",
+  "archives": {
+    "train.zip": "81bab2528971a846be449ad1543b0228c9bb2ed0416f8cf38dd1de4ec3c23720",
+    "train_cleaned.zip": "c8d34fe9e82d012f3c6e474e5296d0c2efc4f7fd11508dba6b5871749c4f7b80"
+  },
+  "prepared_md5": {
+    "private": {"answers.csv": "5701cc4b5e1d59aedbb6aea4434d093a"},
+    "public": {"sampleSubmission.csv": "b9ae2607ee98bd6b9903de500a53bf90"}
+  },
+  "seeds": [41, 42, 43],
+  "metric": "root_mean_squared_error"
+}
