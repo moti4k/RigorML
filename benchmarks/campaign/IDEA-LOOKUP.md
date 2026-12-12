@@ -1,5 +1,11 @@
 # Find an experiment by task and data capabilities
 
+For a current interactive plan, use `python -m superml brief "document denoising with grayscale scans"`. The command combines the frozen 81-card, 45-paper catalog with [three additional hypotheses](brief-cards-c83.json) and [three paper reviews](brief-papers-c83.json) for a total of 84 hypotheses and 48 analyses. Only the interactive command loads these additions. Historical experiments and the portable SQLite snapshot keep their original inputs.
+
+Add `--with-trials` with the core environment installed to retrieve matched local comparisons, including failed transfers. To withhold a source, use `--exclude denoising-dirty-documents` or another source identifier. Repeat for aliases. `--source paper` and `--source competition` filter the proposal sources. Local trials remain a separate result group.
+
+The [routing checks](tests/test_briefing.py) cover seven English and Russian development prompts, including scanned-page regression versus text retrieval. These are regression tests for known examples. They do not measure retrieval accuracy on unseen prompts.
+
 The source index locates patterns in code. The curated catalog connects mechanisms to their data prerequisites, verification experiments and pinned author evidence. The lookup works offline from a checkout.
 
 ```bash

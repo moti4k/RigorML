@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "graph_files": [],
+  "paper_catalog": "brief-papers-c83.json",
+  "cards": [
+    {
+      "id": "class-temperature-scaling",
+      "stage": "postprocessing",
+      "title": "Calibrate class probabilities on a separate split",
+      "mechanism": "Fit a positive scalar to class logits before softmax.",
+      "keywords": "log loss logloss nll calibration multiclass confidence temperature uncertainty калибровка вероятности вероятностей уверенность классификация",
+      "requires": ["supervised-classification", "calibration-set", "class-probabilities"],
+      "conflicts": ["time-order"],
+      "experiment": "Compare the raw and scaled probability vectors on a third partition. Record log loss, unchanged argmax and the largest individual loss increase. Recheck after refitting.",
+      "scope": "Use a deployment-aligned calibration sample. The bundled classifier shuffles units and cannot validate a temporal deployment.",
+      "competitions": ["spooky-author-identification", "leaf-classification"],
+      "papers": ["guo-temperature"],
+      "anchors": []
+    },
+    {
+      "id": "local-residual-denoising",
+      "stage": "architecture",
+      "title": "Predict a local intensity correction",
+      "mechanism": "Estimate a residual from noisy neighborhoods with a convolutional network.",
+      "keywords": "image denoising dirty document documents scanned grayscale scans restoration cnn pixels шум сканы сканов сканах очистка документов страниц изображений",
+      "requires": ["grayscale-input", "paired-clean-targets"],
+      "conflicts": [],
+      "experiment": "Hold each clean original out with its variants. Compare a local background correction with a patch CNN using the same full-page RMSE. Ablate the extra illumination channel.",
+      "scope": "Paired noisy and clean pages. Similarity to another copy can inflate row-split results.",
+      "competitions": ["denoising-dirty-documents"],
+      "papers": ["zhang-residual-denoising"],
+      "anchors": []
+    },
+    {
+      "id": "source-template-overlap",
+      "stage": "validation",
+      "title": "Hold out whole originals when examples share a source",
+      "mechanism": "Assign repeated variants of one template to a single fold.",
+      "keywords": "duplicate duplicates overlap leakage template repeated groups split copies дубликаты утечка валидация шаблоны группы оригиналы сканах",
+      "requires": ["repeated-templates"],
+      "conflicts": [],
+      "experiment": "Compare a nearest-neighbor diagnostic under random and source-disjoint splits. Then evaluate the fixed predictor outside every related group. Bootstrap whole sources.",
+      "scope": "A verified source ID or a high-dimensional reference fingerprint can establish a group. Do not group ordinary classification rows by label.",
+      "competitions": ["denoising-dirty-documents"],
+      "papers": ["kapoor-leakage"],
+      "anchors": []
+    }
+  ]
+}

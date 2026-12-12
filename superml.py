@@ -88,12 +88,12 @@ def doctor():
 
 def brief(args):
     """Give the agent a short experiment plan with prerequisites and source links."""
-    from ml_system.campaign import ideas
+    from ml_system.campaign import briefing
     if not args.text.strip() or args.limit < 1:
         raise ValueError("Provide a nonempty brief and a positive limit")
-    cards, checksum = ideas.load_catalog(ideas.CATALOG)
-    result = ideas.search(cards, args.text, args.available, args.unavailable,
-                          source=args.source, limit=args.limit, exclude=args.exclude)
+    cards, checksum = briefing.catalog()
+    result = briefing.search(cards, args.text, args.available, args.unavailable,
+                             source=args.source, limit=args.limit, exclude=args.exclude)
     supplement = {}
     if args.with_trials:
         try:

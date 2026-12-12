@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "papers": [
+    {
+      "id": "guo-temperature",
+      "title": "On Calibration of Modern Neural Networks",
+      "authors": "Chuan Guo, Geoff Pleiss, Yu Sun and Kilian Q. Weinberger",
+      "year": 2017,
+      "venue": "ICML",
+      "version": "PMLR 70",
+      "url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "locator": "Temperature Scaling and Table 1, ECE comparisons",
+      "comparison": "Held-out logit scaling against uncalibrated networks and alternative calibration procedures on classification data.",
+      "reported_finding": "One positive scale was competitive with higher-dimensional calibration on many studied datasets.",
+      "limitations": "The table reports binned calibration error. A gain in log loss after a different full refit is a separate hypothesis."
+    },
+    {
+      "id": "zhang-residual-denoising",
+      "title": "Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising",
+      "authors": "Kai Zhang, Wangmeng Zuo, Yunjin Chen, Deyu Meng and Lei Zhang",
+      "year": 2016,
+      "venue": "arXiv",
+      "version": "1608.03981v1",
+      "url": "https://arxiv.org/abs/1608.03981v1",
+      "locator": "Section III and Figure 2, convergence under four training configurations",
+      "comparison": "Train a direct reconstruction or a residual mapping, each with and without batch normalization.",
+      "reported_finding": "Residual learning with normalization improved convergence on the tested noise setting.",
+      "limitations": "The noise process, architecture and pixel distribution differ from those in a small document collection. A local experiment must separate normalization from the residual target."
+    },
+    {
+      "id": "kapoor-leakage",
+      "title": "Leakage and the Reproducibility Crisis in ML-based Science",
+      "authors": "Sayash Kapoor and Arvind Narayanan",
+      "year": 2022,
+      "venue": "arXiv",
+      "version": "2207.07048v1",
+      "url": "https://arxiv.org/abs/2207.07048v1",
+      "locator": "Taxonomy L1.4 and the duplicate-data field of the model information sheet",
+      "comparison": "Methodological review and reproduction study identifying threats to out-of-sample evaluation.",
+      "reported_finding": "Repeated examples can make a random held split unrepresentative of generalization to new objects.",
+      "limitations": "The paper cannot identify the correct source entity for a new application. Define what will be novel at deployment before grouping."
+    }
+  ]
+}

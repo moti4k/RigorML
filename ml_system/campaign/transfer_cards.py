@@ -16,7 +16,7 @@ def relevant(card, query, exclude):
         return card["candidate"] != "shared"
     if card["study"] in {"C82", "C83"} and any(t.startswith(("дубликат", "страниц")) for t in tokens):
         return True
-    generic = {"model", "loss", "log", "data", "training", "reuse", "validation", "score", "input",
+    generic = {"documents", "model", "loss", "log", "data", "training", "reuse", "validation", "score", "input",
                "text", "raw", "image", "train", "groups", "прогноз", "данные", "группы", "risk", "риск", "tail", "template", "cnn", "валидация"}
     return bool(matches - generic or len(matches) >= 2)
 
