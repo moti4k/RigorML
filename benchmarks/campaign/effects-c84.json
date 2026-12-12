@@ -1,0 +1,1101 @@
+[
+  {
+    "contest": "vesuvius-challenge-surface-detection",
+    "rank": 7,
+    "url": "https://www.kaggle.com/competitions/vesuvius-challenge-surface-detection/discussion/679251",
+    "lines": [
+      38,
+      38
+    ],
+    "span_sha256": "1fb1f8ee1b6401e08de6406d680ffcd7272147174271319fa4741478ea17d63c",
+    "method": "training:augmentation",
+    "change": "Increase augmentation strength and probability",
+    "control": "Earlier image augmentation schedule",
+    "outcomes": {
+      "reported": "worse"
+    },
+    "scope": "Freeze the split and inspect per-volume losses."
+  },
+  {
+    "contest": "playground-series-s6e1",
+    "rank": 4,
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e1/discussion/671428",
+    "lines": [
+      38,
+      42
+    ],
+    "span_sha256": "65be59dc0ff52a4d5eb1cd7eb775d77e487cdfbb09bd9faff141bd9396d54717",
+    "method": "ensemble:stacking",
+    "change": "CatBoost stacker",
+    "control": "Ridge stacker",
+    "outcomes": {
+      "reported": "worse"
+    },
+    "scope": "Keep exactly the same base OOF columns."
+  },
+  {
+    "contest": "playground-series-s6e1",
+    "rank": 4,
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e1/discussion/671428",
+    "lines": [
+      38,
+      43
+    ],
+    "span_sha256": "4b9064d65675c74a6127550a607358ea617ff04168966bfc16a9e5f42db6aac7",
+    "method": "ensemble:score-averaging",
+    "change": "Equal mean",
+    "control": "Ridge stacking",
+    "outcomes": {
+      "reported": "worse"
+    },
+    "scope": "Cross-fit the combiner before scoring."
+  },
+  {
+    "contest": "playground-series-s6e1",
+    "rank": 4,
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e1/discussion/671428",
+    "lines": [
+      36,
+      36
+    ],
+    "span_sha256": "b9a7b7330aea0a66ac66f3af0404224d795c6c15fbf6652e7f5de42296c0e5ab",
+    "method": "ensemble:diversity",
+    "change": "Add predictors correlated above 0.99",
+    "control": "Smaller pool",
+    "outcomes": {
+      "cv": "better",
+      "lb": "worse"
+    },
+    "scope": "Check incremental error on a second split."
+  },
+  {
+    "contest": "playground-series-s6e1",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e1/discussion/671371",
+    "lines": [
+      31,
+      33
+    ],
+    "span_sha256": "811fd8be125fab2938a97ec50b4328f1747d6d3b0d1e70aac6f65b6cdcef5bfb",
+    "method": "postprocessing:isotonic-regression",
+    "change": "Isotonic transforms around Ridge",
+    "control": "Same blend without transforms",
+    "outcomes": {
+      "cv": "better",
+      "lb": "better",
+      "private": "worse"
+    },
+    "scope": "Reported errors CV 8.56959 to 8.56634, LB 8.53099 to 8.53096, PB 8.57152 to 8.57273. Check another split before accepting."
+  },
+  {
+    "contest": "csiro-biomass",
+    "rank": 5,
+    "url": "https://www.kaggle.com/competitions/csiro-biomass/discussion/671211",
+    "lines": [
+      57,
+      57
+    ],
+    "span_sha256": "22c1124fe3ed76dd97392edf1bff0e5b0c61bc710a4d8b5f037e33932f991780",
+    "method": "preprocessing:resolution",
+    "change": "Increase input resolution",
+    "control": "Smaller inputs",
+    "outcomes": {
+      "cv": "better",
+      "lb": "better"
+    },
+    "scope": "Match crop coverage and measure inference cost."
+  },
+  {
+    "contest": "csiro-biomass",
+    "rank": 5,
+    "url": "https://www.kaggle.com/competitions/csiro-biomass/discussion/671211",
+    "lines": [
+      128,
+      128
+    ],
+    "span_sha256": "e39e86bac9a90261846382015f2241cc8aa7b72d1911bf9fcad3f36270c6aba0",
+    "method": "inference:tta",
+    "change": "Test-time augmentation",
+    "control": "Single view",
+    "outcomes": {
+      "reported": "no reported gain"
+    },
+    "scope": "Compare both on identical images."
+  },
+  {
+    "contest": "csiro-biomass",
+    "rank": 5,
+    "url": "https://www.kaggle.com/competitions/csiro-biomass/discussion/671211",
+    "lines": [
+      129,
+      129
+    ],
+    "span_sha256": "731dbc29b717532c1735cb7e09ed1b25aeab2c5b21e07362112be30115acf69a",
+    "method": "inference:sliding-window",
+    "change": "Four overlapping passes",
+    "control": "Two half images",
+    "outcomes": {
+      "reported": "no reported gain"
+    },
+    "scope": "Keep the aggregation formula fixed."
+  },
+  {
+    "contest": "csiro-biomass",
+    "rank": 5,
+    "url": "https://www.kaggle.com/competitions/csiro-biomass/discussion/671211",
+    "lines": [
+      130,
+      130
+    ],
+    "span_sha256": "68f979b6c0182982bbbadf8027151c00f3960a06fddc339b0f95336f590001e6",
+    "method": "preprocessing:label-audit",
+    "change": "Hand-correct labels in one date cohort",
+    "control": "Original training labels",
+    "outcomes": {
+      "cv": "better",
+      "lb": "worse"
+    },
+    "scope": "Check whether the scoring population follows the original annotation policy."
+  },
+  {
+    "contest": "csiro-biomass",
+    "rank": 10,
+    "url": "https://www.kaggle.com/competitions/csiro-biomass/discussion/671053",
+    "lines": [
+      24,
+      37
+    ],
+    "span_sha256": "c2c612370eab4d1ee75479b1758e5e3db79a0c47910ee3d15526753f87931cc0",
+    "method": "preprocessing:label-audit",
+    "change": "Remove eight suspected mislabels",
+    "control": "Keep all examples",
+    "outcomes": {
+      "cv": "better",
+      "public": "better",
+      "private": "better"
+    },
+    "scope": "Corrected report gives 0.01 gain in each panel. Do not reuse the struck-out numbers."
+  },
+  {
+    "contest": "csiro-biomass",
+    "rank": 10,
+    "url": "https://www.kaggle.com/competitions/csiro-biomass/discussion/671053",
+    "lines": [
+      39,
+      42
+    ],
+    "span_sha256": "418302900323b282f237e079feccd92984e8e8661726ba952c818e33fb990284",
+    "method": "training:artifact-augmentation",
+    "change": "Simulate camera artifacts",
+    "control": "Training without synthetic artifacts",
+    "outcomes": {
+      "cv": "no reported gain",
+      "public": "no reported gain",
+      "private": "better"
+    },
+    "scope": "Private gain 0.01. Test artifact types separately."
+  },
+  {
+    "contest": "csiro-biomass",
+    "rank": 3,
+    "url": "https://www.kaggle.com/competitions/csiro-biomass/discussion/670901",
+    "lines": [
+      147,
+      147
+    ],
+    "span_sha256": "bce75ee1996253992a052dbb8601c319218ce2c52627df5bc961dac6efbb8981",
+    "method": "inference:tta",
+    "change": "Multi-view inference",
+    "control": "Single view",
+    "outcomes": {
+      "lb": "worse"
+    },
+    "scope": "Compare views on the same weights."
+  },
+  {
+    "contest": "csiro-biomass",
+    "rank": 2,
+    "url": "https://www.kaggle.com/competitions/csiro-biomass/discussion/670895",
+    "lines": [
+      51,
+      51
+    ],
+    "span_sha256": "acb0c02580d20c9551dd376826a9b582ac3a7c324bb02aa5c77f6e09746881b5",
+    "method": "training:mixup",
+    "change": "Use Mixup and CutMix together",
+    "control": "Omit the augmentation package",
+    "outcomes": {
+      "cv": "better",
+      "lb": "better"
+    },
+    "scope": "The combined result cannot identify the better augmentation alone."
+  },
+  {
+    "contest": "csiro-biomass",
+    "rank": 4,
+    "url": "https://www.kaggle.com/competitions/csiro-biomass/discussion/670668",
+    "lines": [
+      89,
+      89
+    ],
+    "span_sha256": "cdcccfdc3f80faeccc54cdba3946f9486f2c68ae89d49b8c9cba3be11a32aede",
+    "method": "training:augmentation",
+    "change": "Random augmentation selection",
+    "control": "Epoch schedule",
+    "outcomes": {
+      "reported": "better"
+    },
+    "scope": "Keep total exposure constant."
+  },
+  {
+    "contest": "physionet-ecg-image-digitization",
+    "rank": 9,
+    "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670169",
+    "lines": [
+      49,
+      49
+    ],
+    "span_sha256": "d7767a16249230a825baa1856f5e5d990e64404ec1c6567551aa2b7ded3221f8",
+    "method": "features:metadata",
+    "change": "Add sampling rate and lead metadata",
+    "control": "Inputs without these fields",
+    "outcomes": {
+      "cv": "better",
+      "lb": "unclear"
+    },
+    "scope": "Local gain about 1.8 dB. Check availability and stratify performance by image type."
+  },
+  {
+    "contest": "physionet-ecg-image-digitization",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669584",
+    "lines": [
+      49,
+      50
+    ],
+    "span_sha256": "7da0db86fe5a2102c3f9e5cc64d0f47ec1a299d74086bc7e4f91dafba24de905",
+    "method": "inference:tta",
+    "change": "Multi-view inference",
+    "control": "Before view averaging",
+    "outcomes": {
+      "reported": "better"
+    },
+    "scope": "Reported gain 0.07. Repeat at source level because crops share origins."
+  },
+  {
+    "contest": "physionet-ecg-image-digitization",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669584",
+    "lines": [
+      49,
+      50
+    ],
+    "span_sha256": "7da0db86fe5a2102c3f9e5cc64d0f47ec1a299d74086bc7e4f91dafba24de905",
+    "method": "postprocessing:consistency",
+    "change": "Apply domain consistency after TTA",
+    "control": "TTA alone",
+    "outcomes": {
+      "reported": "better"
+    },
+    "scope": "Additional reported gain 0.06. Check all constraints on training data."
+  },
+  {
+    "contest": "nfl-big-data-bowl-2026-prediction",
+    "rank": 2,
+    "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-prediction/discussion/668572",
+    "lines": [
+      34,
+      34
+    ],
+    "span_sha256": "01d70615005c728272bb372942fbad7e3713e41f3f19f5f65e16fc8ea915010b",
+    "method": "training:flips",
+    "change": "Flip field positions",
+    "control": "Original orientation",
+    "outcomes": {
+      "reported": "better"
+    },
+    "scope": "Transform output coordinates as well."
+  },
+  {
+    "contest": "playground-series-s5e12",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/playground-series-s5e12/discussion/665432",
+    "lines": [
+      3,
+      3
+    ],
+    "span_sha256": "833c7423f8cf1f72ddb5df248fedcdad5292eb79f1a972700ec10fcc0e559f44",
+    "method": "ensemble:diversity",
+    "change": "Add candidate models",
+    "control": "Existing blend",
+    "outcomes": {
+      "cv": "better",
+      "public": "worse"
+    },
+    "scope": "Repeat on a fresh panel and measure conditional residual correlation."
+  },
+  {
+    "contest": "jigsaw-agile-community-rules",
+    "rank": 7,
+    "url": "https://www.kaggle.com/competitions/jigsaw-agile-community-rules/discussion/613215",
+    "lines": [
+      30,
+      30
+    ],
+    "span_sha256": "0f8cdad7aedd29d58782f113895936fae2470241f6df4468fc27d3a9ca070063",
+    "method": "ensemble:diversity",
+    "change": "Add Gemma 2 9B instruction model",
+    "control": "Earlier model pool",
+    "outcomes": {
+      "reported": "better"
+    },
+    "scope": "Compare diversity at fixed inference budget."
+  },
+  {
+    "contest": "map-charting-student-math-misunderstandings",
+    "rank": 3,
+    "url": "https://www.kaggle.com/competitions/map-charting-student-math-misunderstandings/discussion/612059",
+    "lines": [
+      10,
+      10
+    ],
+    "span_sha256": "9b2ad743981a503a0174bb8bb176d67e0d6f5bcb85c638dc557c4bb656515037",
+    "method": "features:prompt-hints",
+    "change": "Add ordered candidate misconceptions",
+    "control": "Earlier prompt",
+    "outcomes": {
+      "cv": "better"
+    },
+    "scope": "CV gain 0.0003. Construct priors on fit rows alone."
+  },
+  {
+    "contest": "map-charting-student-math-misunderstandings",
+    "rank": 3,
+    "url": "https://www.kaggle.com/competitions/map-charting-student-math-misunderstandings/discussion/612059",
+    "lines": [
+      49,
+      49
+    ],
+    "span_sha256": "0a78f25e015a7746776a48c04838c9691c30b7b8d1f245119cc7e920acb7fdca",
+    "method": "features:prompt-options",
+    "change": "Include other answer options",
+    "control": "Prompt without alternatives",
+    "outcomes": {
+      "cv": "better",
+      "lb": "better"
+    },
+    "scope": "Reported gains 0.003 to 0.004. Confirm options exist at inference."
+  },
+  {
+    "contest": "make-data-count-finding-data-references",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/make-data-count-finding-data-references/discussion/606853",
+    "lines": [
+      71,
+      71
+    ],
+    "span_sha256": "e3bbef34f6a93e72642493dfb6dbad926794a7f2edc1645e0822ac0a2be7deed",
+    "method": "model:second-pass-review",
+    "change": "Add Qwen review of CatBoost outputs",
+    "control": "CatBoost decisions",
+    "outcomes": {
+      "reported": "no reported gain"
+    },
+    "scope": "Test incremental corrections and inference cost."
+  },
+  {
+    "contest": "playground-series-s5e6",
+    "rank": 7,
+    "url": "https://www.kaggle.com/competitions/playground-series-s5e6/discussion/587573",
+    "lines": [
+      19,
+      21
+    ],
+    "span_sha256": "78c9ac150233838feb85c2d9aed5813ae87aaf694f85147227c522597f35e03b",
+    "method": "ensemble:stacking",
+    "change": "Try neural and XGBoost stackers",
+    "control": "Hill climbing and Ridge at level three",
+    "outcomes": {
+      "reported": "no reported gain"
+    },
+    "scope": "Keep OOF generation identical."
+  },
+  {
+    "contest": "waveform-inversion",
+    "rank": 5,
+    "url": "https://www.kaggle.com/competitions/waveform-inversion/discussion/587443",
+    "lines": [
+      34,
+      34
+    ],
+    "span_sha256": "a40f5c419fcf4d9d83e61ede42b15197805adaf0008e120a77cc8cd10b429bdd",
+    "method": "ensemble:hill-climbing",
+    "change": "Optimize blend by hill climbing",
+    "control": "Mean or median",
+    "outcomes": {
+      "cv": "better"
+    },
+    "scope": "CV gain about 0.3 to 0.4. Refit weights inside outer folds."
+  },
+  {
+    "contest": "birdclef-2025",
+    "rank": 7,
+    "url": "https://www.kaggle.com/competitions/birdclef-2025/discussion/584015",
+    "lines": [
+      24,
+      25
+    ],
+    "span_sha256": "6e06f1bcec17a4b737bdd60418135cfc7412107fb4c743d2917c24d02aa53281",
+    "method": "postprocessing:smoothing",
+    "change": "Smooth adjacent windows of single models",
+    "control": "Raw single-model outputs",
+    "outcomes": {
+      "public": "better",
+      "private": "better"
+    },
+    "scope": "Uses both neighbors. Requires offline windows. Retest after ensembling."
+  },
+  {
+    "contest": "birdclef-2025",
+    "rank": 7,
+    "url": "https://www.kaggle.com/competitions/birdclef-2025/discussion/584015",
+    "lines": [
+      24,
+      25
+    ],
+    "span_sha256": "6e06f1bcec17a4b737bdd60418135cfc7412107fb4c743d2917c24d02aa53281",
+    "method": "postprocessing:smoothing",
+    "change": "Smooth at ensemble level",
+    "control": "Ensemble without smoothing",
+    "outcomes": {
+      "lb": "worse"
+    },
+    "scope": "Single-model direction reversed. Requires offline windows."
+  },
+  {
+    "contest": "birdclef-2025",
+    "rank": 6,
+    "url": "https://www.kaggle.com/competitions/birdclef-2025/discussion/583381",
+    "lines": [
+      54,
+      54
+    ],
+    "span_sha256": "72164b7551f5daf8afe91746b1880f9db54bbb4b5073422fb5661d4f58393546",
+    "method": "training:pseudo-labeling",
+    "change": "Reuse clip-level outputs",
+    "control": "Earlier pseudo-label procedure",
+    "outcomes": {
+      "reported": "no reported gain"
+    },
+    "scope": "Verify confidence scale on clean data."
+  },
+  {
+    "contest": "playground-series-s5e5",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/playground-series-s5e5/discussion/582611",
+    "lines": [
+      19,
+      20
+    ],
+    "span_sha256": "4d02607ddd9374b48e0d70145308b707e7ba41288010f0ec532ecfdbaced8882",
+    "method": "ensemble:diversity",
+    "change": "Give target-encoded XGBoost models 25 percent weight",
+    "control": "Earlier ensemble",
+    "outcomes": {
+      "cv": "better",
+      "private": "better"
+    },
+    "scope": "Reported error CV 0.05890 to 0.05880, private 0.05847 to 0.05841. The encoder alone is not isolated."
+  },
+  {
+    "contest": "playground-series-s5e5",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/playground-series-s5e5/discussion/582611",
+    "lines": [
+      28,
+      28
+    ],
+    "span_sha256": "79755e9540d323173b054edeba2835a290c2d1e5c9b2e9b5e2a8ea0ae880bed4",
+    "method": "model:residual-learning",
+    "change": "Train the network on linear residuals",
+    "control": "Direct neural regression",
+    "outcomes": {
+      "cv": "better"
+    },
+    "scope": "Reported error 0.0608 to 0.0599. Cross-fit residual targets."
+  },
+  {
+    "contest": "jane-street-real-time-market-data-forecasting",
+    "rank": 8,
+    "url": "https://www.kaggle.com/competitions/jane-street-real-time-market-data-forecasting/discussion/556542",
+    "lines": [
+      39,
+      42
+    ],
+    "span_sha256": "7f814755014190d6c5da4e46db82b2d812cc950b2605cc178b43210aa721d2b0",
+    "method": "training:auxiliary-targets",
+    "change": "Train auxiliary responder models and combine outputs",
+    "control": "Single supervised target",
+    "outcomes": {
+      "cv": "better",
+      "lb": "better"
+    },
+    "scope": "Both gains about 0.001. Auxiliary labels are training-only."
+  },
+  {
+    "contest": "jane-street-real-time-market-data-forecasting",
+    "rank": 8,
+    "url": "https://www.kaggle.com/competitions/jane-street-real-time-market-data-forecasting/discussion/556542",
+    "lines": [
+      46,
+      46
+    ],
+    "span_sha256": "4c388f2d1f992d42fd3de753e5e3a6cab57956b79d854226aca1da02fc2c73d8",
+    "method": "ensemble:score-averaging",
+    "change": "Average two models across three seeds",
+    "control": "Best single model",
+    "outcomes": {
+      "lb": "better"
+    },
+    "scope": "Reported 0.0105 to 0.0112. Seed and model diversity are confounded."
+  },
+  {
+    "contest": "jane-street-real-time-market-data-forecasting",
+    "rank": 8,
+    "url": "https://www.kaggle.com/competitions/jane-street-real-time-market-data-forecasting/discussion/556542",
+    "lines": [
+      48,
+      50
+    ],
+    "span_sha256": "b5c74d6bf6f3266e2d5cdb620b9f0a5253785b9e5c769fa342c9971cfc5e2b1b",
+    "method": "training:online-update",
+    "change": "Update on newly released labels",
+    "control": "Frozen model",
+    "outcomes": {
+      "cv": "better"
+    },
+    "scope": "CV gain 0.008. Requires delayed targets explicitly released during prediction."
+  },
+  {
+    "contest": "eedi-mining-misconceptions-in-mathematics",
+    "rank": 2,
+    "url": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551651",
+    "lines": [
+      63,
+      63
+    ],
+    "span_sha256": "046682698dc161209b1420d9150fcd961ab9135cbc08dcceb1bc54d7ef7b6152",
+    "method": "training:retrieval-augmentation",
+    "change": "Augment misconception descriptions",
+    "control": "Unaugmented retrieval",
+    "outcomes": {
+      "reported": "better"
+    },
+    "scope": "Reported retriever gain roughly 2 to 4 percent. Recheck end-to-end."
+  },
+  {
+    "contest": "um-game-playing-strength-of-mcts-variants",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/um-game-playing-strength-of-mcts-variants/discussion/549801",
+    "lines": [
+      40,
+      40
+    ],
+    "span_sha256": "bb6dfb7501ea99903eb253086240625ae88c08d65f16f708c643509abfc723bd",
+    "method": "features:stability-filter",
+    "change": "Drop inconsistent columns",
+    "control": "Keep columns",
+    "outcomes": {
+      "cv": "better"
+    },
+    "scope": "CV gain 0.001 to 0.002. Select features on training folds."
+  },
+  {
+    "contest": "um-game-playing-strength-of-mcts-variants",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/um-game-playing-strength-of-mcts-variants/discussion/549801",
+    "lines": [
+      52,
+      52
+    ],
+    "span_sha256": "080c03ba661d5055f104b06cca21d431755ae0a471ef853b9c50d0f0c8db25f5",
+    "method": "model:lightgbm-dart",
+    "change": "Enable DART in LightGBM search",
+    "control": "Non-DART search",
+    "outcomes": {
+      "cv": "better",
+      "lb": "better"
+    },
+    "scope": "CV gain about 0.004 and LB gain 0.003. Training cost increased five to ten times."
+  },
+  {
+    "contest": "um-game-playing-strength-of-mcts-variants",
+    "rank": 7,
+    "url": "https://www.kaggle.com/competitions/um-game-playing-strength-of-mcts-variants/discussion/549617",
+    "lines": [
+      15,
+      15
+    ],
+    "span_sha256": "b521ec6a7908a33a302d28b43e63d6f330a1297ca841470f281756e2a5784b28",
+    "method": "model:lightgbm-dart",
+    "change": "Use LightGBM DART",
+    "control": "Earlier LightGBM setup",
+    "outcomes": {
+      "cv": "better",
+      "lb": "worse"
+    },
+    "scope": "Repeat with game-disjoint groups against equal-time control."
+  },
+  {
+    "contest": "uspto-explainable-ai",
+    "rank": 2,
+    "url": "https://www.kaggle.com/competitions/uspto-explainable-ai/discussion/522258",
+    "lines": [
+      28,
+      30
+    ],
+    "span_sha256": "dc84fdc52a1c29e419fc1298a79d995cd2bb07dd83c39f4795398625195f34a3",
+    "method": "retrieval:negative-query",
+    "change": "Exclude negative subqueries",
+    "control": "Positive terms only",
+    "outcomes": {
+      "cv": "better"
+    },
+    "scope": "CV gain about 0.0002. Check recall loss."
+  },
+  {
+    "contest": "uspto-explainable-ai",
+    "rank": 2,
+    "url": "https://www.kaggle.com/competitions/uspto-explainable-ai/discussion/522258",
+    "lines": [
+      60,
+      60
+    ],
+    "span_sha256": "70bb81cbc3d88faceb39fdbc5f7145085a05ec4a3a63b0d2e39489cde22e4512",
+    "method": "retrieval:beam-search",
+    "change": "Refine coverage by beam search",
+    "control": "Greedy construction",
+    "outcomes": {
+      "cv": "better"
+    },
+    "scope": "CV gain 0.00003. Check if worth added compute."
+  },
+  {
+    "contest": "child-mind-institute-detect-sleep-states",
+    "rank": 3,
+    "url": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459599",
+    "lines": [
+      19,
+      19
+    ],
+    "span_sha256": "b3a1aa682d5c45f4b0600773ee79b77e8de43d82e852f087585110338e695c11",
+    "method": "training:time-reversal",
+    "change": "Reverse training sequences",
+    "control": "Forward-only training",
+    "outcomes": {
+      "cv": "better"
+    },
+    "scope": "Local gain 0.01. Check event labels under reversal. Avoid future context in live forecasting."
+  },
+  {
+    "contest": "bengaliai-speech",
+    "rank": 3,
+    "url": "https://www.kaggle.com/competitions/bengaliai-speech/discussion/447957",
+    "lines": [
+      32,
+      32
+    ],
+    "span_sha256": "a7de3b1f54d5dc090b16d6e6a955c617e63c3d5d5f35965b833ee7bcdae063e3",
+    "method": "training:padding-mask",
+    "change": "Ignore padding in the loss",
+    "control": "Nonzero padding weight",
+    "outcomes": {
+      "cv": "better"
+    },
+    "scope": "Check valid-token normalization as length changes."
+  },
+  {
+    "contest": "predict-student-performance-from-game-play",
+    "rank": 4,
+    "url": "https://www.kaggle.com/competitions/predict-student-performance-from-game-play/discussion/420349",
+    "lines": [
+      61,
+      61
+    ],
+    "span_sha256": "8d9ee309b515264b05c0db53d8fdc22cd0114fa49e82fdf97fc9e23ed974a2f5",
+    "method": "model:shared-targets",
+    "change": "Pool questions per level with question feature",
+    "control": "Separate fit per question",
+    "outcomes": {
+      "cv": "better"
+    },
+    "scope": "CV gain near 0.0002. Author flags noise. Compare three fits with eighteen."
+  },
+  {
+    "contest": "tlvmc-parkinsons-freezing-gait-prediction",
+    "rank": 10,
+    "url": "https://www.kaggle.com/competitions/tlvmc-parkinsons-freezing-gait-prediction/discussion/416513",
+    "lines": [
+      15,
+      15
+    ],
+    "span_sha256": "0812555446b80caa5f258948e26ac78f44a51b9bb16203adc6d5f2b9743f304d",
+    "method": "features:wavelets",
+    "change": "Append wavelet descriptors",
+    "control": "Existing features",
+    "outcomes": {
+      "reported": "no reported gain"
+    },
+    "scope": "Check time alignment before a local ablation."
+  },
+  {
+    "contest": "playground-series-s3e15",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/playground-series-s3e15/discussion/414048",
+    "lines": [
+      19,
+      19
+    ],
+    "span_sha256": "845319fdbf2a2d4143d23d70bee59b64b3e55aa4da5a53cc5b2a97fa6f401c06",
+    "method": "preprocessing:one-hot-encoding",
+    "change": "Expand author and geometry categories",
+    "control": "Earlier encoding",
+    "outcomes": {
+      "reported": "no reported gain"
+    },
+    "scope": "Added fit time. Match the budget."
+  },
+  {
+    "contest": "playground-series-s3e15",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/playground-series-s3e15/discussion/414048",
+    "lines": [
+      20,
+      20
+    ],
+    "span_sha256": "ac83742e35289a66bcf1d26c475375debabe8e35831fac44e01334062c2fe5b4",
+    "method": "preprocessing:principal-components",
+    "change": "Append principal components",
+    "control": "Original features",
+    "outcomes": {
+      "reported": "no reported gain"
+    },
+    "scope": "Fit the projection inside each split."
+  },
+  {
+    "contest": "feedback-prize-english-language-learning",
+    "rank": 3,
+    "url": "https://www.kaggle.com/competitions/feedback-prize-english-language-learning/discussion/369609",
+    "lines": [
+      5,
+      7
+    ],
+    "span_sha256": "744514739072129f42a06bbd12c03096340fe5b806527f0c6dd4bfd3d5591393",
+    "method": "ensemble:hill-climbing",
+    "change": "Permit negative blend weights",
+    "control": "Positive weights only",
+    "outcomes": {
+      "cv": "better",
+      "private": "better"
+    },
+    "scope": "Reported gain 0.0010 CV and 0.0060 private. Audit extrapolation."
+  },
+  {
+    "contest": "h-and-m-personalized-fashion-recommendations",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/discussion/324070",
+    "lines": [
+      32,
+      32
+    ],
+    "span_sha256": "6a4564dd5ccb580e13c4767657c2eac67d20c1683b82abd10e38b52b2bcb1dca",
+    "method": "ensemble:diversity",
+    "change": "Five LightGBM and seven CatBoost models",
+    "control": "Best single LightGBM",
+    "outcomes": {
+      "lb": "better"
+    },
+    "scope": "Reported 0.0367 to 0.0371. Extra training and model mix change together."
+  },
+  {
+    "contest": "tabular-playground-series-apr-2022",
+    "rank": 3,
+    "url": "https://www.kaggle.com/competitions/tabular-playground-series-apr-2022/discussion/322269",
+    "lines": [
+      20,
+      20
+    ],
+    "span_sha256": "a22a89c56f4382c58306ede590c9d2520c3571783f79b426ae72315397e8f2c9",
+    "method": "features:group-aggregation",
+    "change": "Add subject summaries of predictions",
+    "control": "Individual predictions",
+    "outcomes": {
+      "cv": "better",
+      "lb": "better"
+    },
+    "scope": "Reported gain 0.002. Needs an available group and OOF predictions."
+  },
+  {
+    "contest": "tensorflow-great-barrier-reef",
+    "rank": 10,
+    "url": "https://www.kaggle.com/competitions/tensorflow-great-barrier-reef/discussion/307756",
+    "lines": [
+      102,
+      102
+    ],
+    "span_sha256": "8d4bd8d0b0b07422bc01ee9d8239071b57d27c80d245ed5ab5e533ed951468ed",
+    "method": "postprocessing:coordinate-rounding",
+    "change": "Truncate bounding boxes",
+    "control": "Round to nearest",
+    "outcomes": {
+      "cv": "better",
+      "public": "better",
+      "private": "no reported gain"
+    },
+    "scope": "CV and public gains about 0.005. Private unchanged."
+  },
+  {
+    "contest": "petfinder-pawpularity-score",
+    "rank": 6,
+    "url": "https://www.kaggle.com/competitions/petfinder-pawpularity-score/discussion/301015",
+    "lines": [
+      18,
+      18
+    ],
+    "span_sha256": "30681f8113fbc9476d2a3cd0a455e3c0cd80884e1e6414827dbed8693b255913",
+    "method": "training:auxiliary-targets",
+    "change": "Auxiliary species labels",
+    "control": "Primary task alone",
+    "outcomes": {
+      "cv": "better",
+      "lb": "better"
+    },
+    "scope": "Verify external label permission and split independence."
+  },
+  {
+    "contest": "optiver-realized-volatility-prediction",
+    "rank": 7,
+    "url": "https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/discussion/276506",
+    "lines": [
+      10,
+      20
+    ],
+    "span_sha256": "24252d8641d9898434b05b4e2d620beca0ce8956f5997d46ab6805a843b1b37e",
+    "method": "features:window-trend",
+    "change": "Fit level, slope and residual error across 100-second summaries",
+    "control": "Retain individual bucket summaries",
+    "outcomes": {
+      "cv": "better",
+      "lb": "better"
+    },
+    "scope": "Reported gain about 0.001. Close all buckets before the decision."
+  },
+  {
+    "contest": "commonlitreadabilityprize",
+    "rank": 5,
+    "url": "https://www.kaggle.com/competitions/commonlitreadabilityprize/discussion/259729",
+    "lines": [
+      32,
+      32
+    ],
+    "span_sha256": "3d7adbe126cbbdb51bedc227748989e94151a67a5505753a7a041496eaa0bf59",
+    "method": "features:manual-text",
+    "change": "Append manual text descriptors to transformer predictions in a linear model",
+    "control": "Predictions alone",
+    "outcomes": {
+      "reported": "no reported gain"
+    },
+    "scope": "Recheck conditional value for linear models."
+  },
+  {
+    "contest": "commonlitreadabilityprize",
+    "rank": 5,
+    "url": "https://www.kaggle.com/competitions/commonlitreadabilityprize/discussion/259729",
+    "lines": [
+      32,
+      32
+    ],
+    "span_sha256": "3d7adbe126cbbdb51bedc227748989e94151a67a5505753a7a041496eaa0bf59",
+    "method": "features:manual-text",
+    "change": "Append manual descriptors to transformer predictions in LightGBM",
+    "control": "Predictions alone",
+    "outcomes": {
+      "reported": "better"
+    },
+    "scope": "Run the feature by model interaction test."
+  },
+  {
+    "contest": "tabular-playground-series-mar-2021",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/tabular-playground-series-mar-2021/discussion/229833",
+    "lines": [
+      10,
+      10
+    ],
+    "span_sha256": "e8b182c0dd67142b5a6ef57e3a881d6ab475a6f2fdf84e1983fd2af6bc02160d",
+    "method": "preprocessing:one-hot-encoding",
+    "change": "One-hot expansion with optional rare column removal for LightGBM",
+    "control": "Original label-coded columns",
+    "outcomes": {
+      "reported": "worse"
+    },
+    "scope": "Two changes. Isolate pooling separately."
+  },
+  {
+    "contest": "deepfake-detection-challenge",
+    "rank": 5,
+    "url": "https://www.kaggle.com/competitions/deepfake-detection-challenge/discussion/140364",
+    "lines": [
+      23,
+      23
+    ],
+    "span_sha256": "26f2ae78f6b05aab8788122a9e140cf09ff4d28938ae673a23e85f43ff6abc16",
+    "method": "ensemble:stacking",
+    "change": "Learn fusion of video branches",
+    "control": "Equal pooling",
+    "outcomes": {
+      "reported": "worse"
+    },
+    "scope": "Compare on disjoint source videos."
+  },
+  {
+    "contest": "ieee-fraud-detection",
+    "rank": 2,
+    "url": "https://www.kaggle.com/competitions/ieee-fraud-detection/discussion/111321",
+    "lines": [
+      50,
+      52
+    ],
+    "span_sha256": "91100c0cd763e6f682b5fd934d29b28cf0314e4117ee9024895abc6966f03d77",
+    "method": "features:prediction-history",
+    "change": "Add previous per-user prediction means in a second pass",
+    "control": "First-pass prediction",
+    "outcomes": {
+      "cv": "better",
+      "lb": "worse"
+    },
+    "scope": "LB loss 0.01. Cross-fit the history with strict temporal cutoffs."
+  },
+  {
+    "contest": "petfinder-adoption-prediction",
+    "rank": 5,
+    "url": "https://www.kaggle.com/competitions/petfinder-adoption-prediction/discussion/88690",
+    "lines": [
+      59,
+      59
+    ],
+    "span_sha256": "bde11090c663dcc8d281da22ee0116ba6fd7fcec2524b681620b1589f0b6e920",
+    "method": "preprocessing:truncated-svd",
+    "change": "Increase SVD width to 256",
+    "control": "Width 120",
+    "outcomes": {
+      "cv": "better",
+      "lb": "worse"
+    },
+    "scope": "LB loss 0.007. Freeze the vocabulary and repeat seeds."
+  },
+  {
+    "contest": "elo-merchant-category-recommendation",
+    "rank": 7,
+    "url": "https://www.kaggle.com/competitions/elo-merchant-category-recommendation/discussion/82055",
+    "lines": [
+      124,
+      124
+    ],
+    "span_sha256": "d335fe113f48b83f4f5230ec03d7ef3d864d958fe3abb86cdd740c95d52b81b2",
+    "method": "postprocessing:isotonic-regression",
+    "change": "Isotonic postprocessing",
+    "control": "Uncalibrated outputs",
+    "outcomes": {
+      "cv": "better",
+      "lb": "better",
+      "private": "worse"
+    },
+    "scope": "CV and LB gain 0.005 to 0.006. Check independent calibration."
+  },
+  {
+    "contest": "humpback-whale-identification",
+    "rank": 9,
+    "url": "https://www.kaggle.com/competitions/humpback-whale-identification/discussion/82427",
+    "lines": [
+      35,
+      35
+    ],
+    "span_sha256": "fca55cb8f7941823dc5f79a8fac469736527b1144e75a1e1adbcfd43ea4ef4c1",
+    "method": "inference:tta",
+    "change": "Extra test-time views",
+    "control": "Original views",
+    "outcomes": {
+      "reported": "no reported gain"
+    },
+    "scope": "Match weights and separately record latency."
+  },
+  {
+    "contest": "youtube8m-2018",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/youtube8m-2018/discussion/62781",
+    "lines": [
+      10,
+      10
+    ],
+    "span_sha256": "a940fbccf16e3268449258327d48f2a7444bab2e567159e2bec95e6c39314e05",
+    "method": "training:distillation",
+    "change": "Second-layer distillation in NetVLAD ensemble",
+    "control": "Earlier pool",
+    "outcomes": {
+      "reported": "better"
+    },
+    "scope": "Reported ensemble gain 0.001. Check individual models separately."
+  },
+  {
+    "contest": "avito-demand-prediction",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/avito-demand-prediction/discussion/59880",
+    "lines": [
+      18,
+      18
+    ],
+    "span_sha256": "a8a5def111d5ff2bacfe4cbf6ecc998acc4cc3d340bb9114e63a16f7d806bf3b",
+    "method": "architecture:dropout",
+    "change": "Spatial dropout before LSTM",
+    "control": "Earlier text pathway",
+    "outcomes": {
+      "reported": "better"
+    },
+    "scope": "Reported estimate 0.0007 to 0.001. Compare variance across seeds."
+  },
+  {
+    "contest": "outbrain-click-prediction",
+    "rank": 2,
+    "url": "https://www.kaggle.com/competitions/outbrain-click-prediction/discussion/27977",
+    "lines": [
+      47,
+      47
+    ],
+    "span_sha256": "7d975ef92fa221fd6b61d43dec29a9fcfea56bb8fab359c12a8df2cac6f52dd9",
+    "method": "ensemble:stacking",
+    "change": "Stack roughly twenty models",
+    "control": "Earlier predictors",
+    "outcomes": {
+      "public": "better"
+    },
+    "scope": "Public gain about 0.003. Check diminishing returns against stronger base models."
+  },
+  {
+    "contest": "state-farm-distracted-driver-detection",
+    "rank": 3,
+    "url": "https://www.kaggle.com/competitions/state-farm-distracted-driver-detection/discussion/22631",
+    "lines": [
+      27,
+      27
+    ],
+    "span_sha256": "99cd86d43db57e339486001c924cb47e782b4192c55dede2bf99e300afe750dc",
+    "method": "postprocessing:probability-floor",
+    "change": "Zero very small probabilities",
+    "control": "Original outputs",
+    "outcomes": {
+      "cv": "better"
+    },
+    "scope": "Author skipped it in final submission. Quantify worst-case log loss before any use."
+  }
+]
