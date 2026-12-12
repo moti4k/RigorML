@@ -16,6 +16,7 @@ COMMANDS = {
     "fit": ("ml_system", "Fit a trusted local predictor from a CSV"),
     "predict": ("ml_system", "Predict with a trusted local joblib model"),
     "classify": ("ml_system.classify", "Fit or serve calibrated probabilities for numeric or text CSVs"),
+    "guard": ("ml_system.probability_guard", "Limit per-row log loss relative to baseline probabilities"),
     "forecast": ("ml_system.forecast", "Forecast a daily series or backtest a horizon"),
     "submission": ("ml_system.submission", "Refit and replay a local competition CSV"),
     "index": ("ml_system.campaign.research_index", "Search methods and ranked pipelines"),
