@@ -1,0 +1,114 @@
+{
+  "board": {
+    "task": "denoising-dirty-documents",
+    "sha256": "382fff781ec8849fb07da6f25b868fa9ced905cd4ae848240895ef985bdca790",
+    "rows": 162,
+    "positions": [
+      [
+        24,
+        24
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        20,
+        20
+      ]
+    ]
+  },
+  "agents": {
+    "Famou-Agent 2.0": {
+      "scores": [
+        0.01717,
+        0.02007,
+        0.01681
+      ],
+      "passes": 3,
+      "files": [
+        "37047a02d6b6c7d8f307686672d51da03460b4aec01e64c3bea28191c7fe93d1",
+        "3cbdef0de987687cd34f99cfcc79ed94d22e58b7e246f09bb05603fc0c0da4b8",
+        "6bb3520c4f72d7c1f8cf44eeb73f6d9d5a736a9d739660e0e7459c7a84f92438"
+      ]
+    },
+    "AIBuildAI": {
+      "scores": [
+        0.01021,
+        0.01023,
+        0.01089
+      ],
+      "passes": 3,
+      "files": [
+        "268e69fe8605ca745b25142eebaa51c101d0d0c072b267cee554553d46278a12",
+        "1a5c130be32ccc6b6900feb85ac50de595e43faf08b1dc64fedb191d50f76a63",
+        "d9a7a7abad0a82f64539a493a15120c36e7507ab82d3720f916f127e1335c51f"
+      ]
+    },
+    "MARS+": {
+      "scores": [
+        0.0081,
+        0.00792,
+        0.00729
+      ],
+      "passes": 3,
+      "files": [
+        "34b708486ed9488ff978439637b79127370d63f83cd1cbbfe5ab2900526ba859",
+        "5f41eaa17371c06fb175dd3f0886c29d1b8f2ec1f8795471c509ae92c1c2ddd6",
+        "cdb1405164d7427a1b7eab7ed48c599cca75eabbfca02321372fcdd22a516808"
+      ]
+    },
+    "MLEvolve": {
+      "scores": [
+        0.00701,
+        0.00711,
+        0.00941
+      ],
+      "passes": 3,
+      "files": [
+        "a1b0dab08c425ac2700b3b672ad3703dfbe0246f33dde7a379b3f9fff4c5cc08",
+        "b8014f46cdeda002053cffe3b3ace52dbe880f46cf9ff3cbcde7027cf3fedcca",
+        "77df1667afa3aa45fb791439228a4e62de889e095a2173bbb7e0510bbd3d465a"
+      ]
+    },
+    "Thesis": {
+      "scores": [
+        0.02039,
+        0.00934,
+        0.01083
+      ],
+      "passes": 3,
+      "files": [
+        "f1bbb431fa88870dc3c76ba60772f15dc3f51b257d1c54fa8649f3149d1dda6c",
+        "33a15e6aeb3b64dc8541f6f47fbd91584894e5e2a339f32c2d62f1a2ca0884ae",
+        "5ac87b04958cb5d18500f130b0cb6e350f4b16b354f9b8317af68f8b92f8286e"
+      ]
+    },
+    "MLE-STAR-Pro-1.5": {
+      "scores": [
+        0.00638,
+        0.00712,
+        0.00663
+      ],
+      "passes": 3,
+      "files": [
+        "c6d9178d6963c5c786540306e789955fc31f39f004297b1cb287670fa15726d4",
+        "b510fd67e01c789082f6bcd9316a9c5eb77966a316b3475cd6a5f030d88ac696",
+        "8ed03c24c0b27e252a82d7c14239bf8485ffd668a87c158e7ebb97d564c2f6df"
+      ]
+    },
+    "R&D-Agent": {
+      "scores": [
+        0.01221,
+        0.01135,
+        0.01009
+      ],
+      "passes": 3,
+      "files": [
+        "a9632101aa9174dad35b9a6ef5fa50559d30976d07f37f2e72262f31e1a2df29",
+        "26c578360674c8656a09485a23f3b9c62eb3e6d45262039de74c291fc3aaecb4",
+        "ea87540f744527a81fd280633b4f9163d990b99550a5e5b7d11f2d1446ef828c"
+      ]
+    }
+  }
+}

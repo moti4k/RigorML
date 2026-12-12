@@ -33,7 +33,7 @@ GROUPS = {
     "MLE-STAR-Pro-1.5": (4, "mle_star_pro", "Gemini 2.5 Pro", "44.00"),
     "R&D-Agent": (9, "rdagent", "GPT-5", "35.11"),
 }
-LOWER = {"multi-class-log-loss": True, "mean-column-wise-rmsle": True, "auc-roc": False}
+LOWER = {"root_mean_squared_error": True, "multi-class-log-loss": True, "mean-column-wise-rmsle": True, "auc-roc": False}
 
 
 def read(path):
@@ -199,6 +199,35 @@ def build(root=None, cache=None, download=False):
                 shared_task_order=list(shared["SuperML pilots"]), reference=refs)
 
 
+DOCUMENTS = HERE / "documents-c82.json"
+
+
+def extra_reference(root=None, cache=None, download=False):
+    """Reuse the frozen agent groups. Keep the six-task release comparison intact."""
+    case = read(ROOT / "benchmarks/campaign/reports/mle-documents-c82.json")
+    task = case["task"]
+    seeds = [dict(score=case["rows"][str(i)]["rmse"]) for i in (41, 42, 43)]
+    record = dict(task=task, metric=case["metric"], seeds=seeds, board=case["board"])
+    if root:
+        refs = upstream(root, cache, download, [record])
+        data = dict(board=refs["boards"][0], agents={name: dict(
+            scores=item["scores"][task], passes=item["passes_on_shared_tasks"],
+            files=[f["sha256"] for f in item["files"]]) for name, item in refs["agents"].items()})
+    else:
+        data = read(DOCUMENTS)
+    source = read(OUTPUT)["reference"]["agents"]
+    require(list(data["agents"]) == list(GROUPS), "Wrong follow-up systems")
+    require(data["board"] == dict(task=task, sha256=case["board"], rows=case["teams"],
+                                  positions=[case["rows"][str(i)]["positions"] for i in (41, 42, 43)]),
+            "Different follow-up board")
+    for name, agent in data["agents"].items():
+        require(agent["files"] == [f["sha256"] for f in source[name]["files"]], "Different agent runs")
+        require(len(agent["scores"]) == 3 and agent["passes"] == sum(
+            v is not None and v <= case["thresholds"]["bronze_threshold"] for v in agent["scores"]),
+            "Unexpected pass count")
+    return data
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path)
@@ -208,12 +237,19 @@ def main():
     args = parser.parse_args()
     if bool(args.upstream) != bool(args.cache) or (args.write or args.download) and not args.upstream:
         parser.error("Pass --upstream and --cache together for external checks or publication")
+    from benchmarks.campaign import followups
     result = build(args.upstream, args.cache, args.download)
+    later = followups.build()
+    docs = extra_reference(args.upstream, args.cache, args.download)
+    later["C82"]["reference"] = {name: median(a["scores"]) if None not in a["scores"] else None
+                                 for name, a in docs["agents"].items()}
     if args.write:
+        DOCUMENTS.write_text(json.dumps(docs, indent=2) + "\n")
         OUTPUT.write_text(json.dumps(result, indent=2) + "\n")
+    require(docs == read(DOCUMENTS), "Document references are stale")
     require(result == read(OUTPUT), "Comparison receipt is stale")
     print(json.dumps({k: v for k, v in result.items() if k != "reference"} |
-                     {"reference_verified_against_upstream": bool(args.upstream)}, indent=2))
+                     {"followups": later, "reference_verified_against_upstream": bool(args.upstream)}, indent=2))
 
 
 if __name__ == "__main__":
