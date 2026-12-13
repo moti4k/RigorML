@@ -6,13 +6,16 @@
 
 The [original comparison](benchmarks/release/comparisons.json) and [seventh reference panel](benchmarks/release/documents-c82.json) are separate records. Use `python -m superml benchmarks` to recompute the review totals, model comparisons and task medians from the local files. The [full verification](#reproduce) also checks 28 external files.
 
-## Trading research
+## What changed in the latest studies?
 
-[Four offline trading studies](benchmarks/system/TRADING.md) assess a blinded model request, an accounting counterexample, six portfolio rules and a follow-up timing hypothesis. The GPT-6.3 Astra request was explicit. The client did not independently verify the backend snapshot. Direct Brier was 0.251397, counterargument review 0.248211 and a fixed momentum forecast 0.240463 on the same 108 outcomes. Review won nine of 18 dates. The tests concern investing hypotheses and contain no live fills or broader agent ranking.
+| Question | Matched comparison | Result |
+|---|---|---|
+| Can an agent pick a rule from the metric alone? | [32 historical tasks](benchmarks/system/METRIC-POLICY.md) with 90 recorded Codex choices | 16 wins, four ties and 12 losses. The interval spans zero |
+| Does pooled calibration help? | [12 PMLB datasets](benchmarks/system/consensus-results.json), two seeds per dataset | 11 wins over the SuperML transfer control and one loss |
+| Should all folds have to agree? | Same forecasts, with and without a veto | Four wins and eight losses for the veto |
+| Can an agent find a known solution? | [12 development queries](benchmarks/campaign/SOLUTIONS.md) for the organizer summaries | All 12 retrieved the expected contest first. These are lookup checks |
 
-```bash
-python -m superml trading verify
-```
+The agent comparison is retrospective. The PMLB experiment measured prediction quality under a fixed training budget. It had no Codex arm.
 
 ## Agent reviews
 
@@ -133,6 +136,14 @@ The [OpenAI MLE-bench v1 main table](https://github.com/openai/mle-bench/blob/3f
 | R&D-Agent | GPT-5 | 12 | 35.11 ± 0.44 |
 
 The [run archive](https://github.com/openai/mle-bench/tree/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/runs) contains the underlying reports. The experiment mapping CSV at this revision contains unresolved Git LFS pointer conflict markers. The [reproduction code](benchmarks/release/compare.py) pins each group explicitly and checks that its aggregate matches the published percentage. The three MLEvolve reports contain 73, 74 and 74 tasks. Each includes the six shared tasks. The full-suite check counts absent tasks as misses. The [comparison file](benchmarks/release/comparisons.json) records every report path and SHA256.
+
+## Trading research
+
+[Four offline trading studies](benchmarks/system/TRADING.md) assess a blinded model request, an accounting counterexample, six portfolio rules and a follow-up timing hypothesis. The GPT-6.3 Astra request was explicit. The client did not independently verify the backend snapshot. Direct Brier was 0.251397, counterargument review 0.248211 and a fixed momentum forecast 0.240463 on the same 108 outcomes. Review won nine of 18 dates. The tests concern investing hypotheses and contain no live fills or broader agent ranking.
+
+```bash
+python -m superml trading verify
+```
 
 ## Reproduce
 

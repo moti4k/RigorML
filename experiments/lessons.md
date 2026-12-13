@@ -29,3 +29,7 @@
 ## C105–106 · Separate calibration from label decisions
 
 For a probability objective, keep unscaled out-of-fold votes. Pooled temperature scaling beat the fold-agreement restriction on eight of 12 PMLB tasks. Both preserved the top class in this test. Audit confidence on errors separately. On the [historical option comparison](../benchmarks/system/metric-c106.json), the routed challenge struggled on F1. Choose a decision threshold on development data and report precision and recall at the operating point. Re-evaluate the whole policy on new sources before changing defaults.
+
+## C107 · Check what the source actually supports
+
+A verified team rank can coexist with a discarded method. Inspect the cited span and the control before assigning direction to a change. Keep community links for discovery and compare independent teams on the same task. The [solution register](../benchmarks/campaign/SOLUTIONS.md) keeps proposed comparisons separate from team reports.

@@ -20,5 +20,5 @@ each recommendation and record failed experiments as well as improvements.
   Source · `skills/ml-trading/SKILL.md`
 - **ml-verify** — Verify ML code, loss math, configurations, evaluation, and inference before expensive runs.
   Source · `skills/ml-verify/SKILL.md`
-- **using-superml** — Route ML research, planning, verification, debugging, iteration, trading studies and experiment logging to the appropriate SuperML skill.
+- **using-superml** — Choose the next step for an ML task, from data inspection and research to training, evaluation and deployment.
   Source · `skills/using-superml/SKILL.md`

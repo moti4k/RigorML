@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .campaign import briefing, effects, ideas, literature, measured
+from .campaign import briefing, effects, ideas, literature, measured, solutions
 from .campaign.notebooks import scope
 from .exploration import describe
 from .metric_policy import challenger
@@ -49,6 +49,7 @@ def research(text, task, metric, group=None, time=None, exclude=(), available=()
             if record.get("kind") == "paper_analysis":
                 papers.setdefault(record["id"], record)
     return dict(contract=[text, task, metric, group, time, sorted(available), sorted(unavailable)],
+                solution_paths=[] if exclude or unavailable else solutions.related(text),
                 catalog_sha256=digest, papers=list(papers.values()), team_reports=reports,
                 task_ideas=[{k: row[k] for k in ("id", "mechanism", "experiment", "unverified_capabilities",
                                                   "scope", "competitions")} for row in selected],
@@ -292,6 +293,10 @@ def html(plan, outcomes=None):
     if policy := plan.get("challenger"):
         out.append(f'<p>Optional comparison against {e(policy["control"])} · {e(policy["rationale"])}</p>'
                    f'<pre>{e(policy["command"])}</pre>')
+    for row in plan["research"].get("solution_paths", []):
+        path = " → ".join(row["path"])
+        out.append(f'<details><summary>{e(row["title"])} · #{row["rank"]}</summary>{e(path)}'
+                   f'<p>Proposed comparison · {e(row["test"])}</p><a href="{url(row["url"])}">Source</a></details>')
     for p in plan["research"]["papers"]:
         out.append(f'<details><summary>{e(p["title"])}</summary>{e(p["reported_finding"])} '
                    f'{e(p["limitations"])} <a href="{url(p["url"])}">Source</a></details>')

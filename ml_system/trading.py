@@ -117,11 +117,17 @@ def search(records, query, kinds=(), claims=False, limit=5):
 
 
 def market_tracks(query):
-    # A model name, a statistical trend or a label alone can occur in any ML task.
-    indicators = {"trading", "трейдинг", "трейдинга", "backtest", "crypto", "lob",
-                  "hft", "ohlc", "market", "markets", "polymarket", "kalshi", "perpetual",
-                  "funding", "amm", "memecoin", "solana", "defi", "equities", "stocks"}
-    return select_tracks(query) if tokens(query) & indicators else []
+    # Generic forecasting, inventory, grants and retail baskets also use market vocabulary.
+    words = tokens(query)
+    specific = {"trading", "трейдинг", "трейдинга", "backtest", "crypto", "lob", "hft", "ohlc",
+                "polymarket", "kalshi", "amm", "memecoin", "solana", "defi", "equities", "stocks"}
+    if words & specific:
+        return select_tracks(query)
+    if re.search(r"\b(prediction markets?|рын(?:ок|ке|ки) предсказаний|funding rates?|"
+                 r"perpetual (?:futures?|swaps?|basis)|stock market|market (?:returns?|volatility))\b",
+                 query.casefold().replace("-", " ")):
+        return select_tracks(query)
+    return []
 
 
 def select_tracks(query):

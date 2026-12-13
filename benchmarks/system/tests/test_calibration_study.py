@@ -35,6 +35,13 @@ class TemperatureTests(unittest.TestCase):
             solve.normalize(dict(task=dict(name="case", target="y", metric="f1", split="iid")), "calibrated")
 
     def test_calibrated_replay(self):
+        for strategy in ("calibrated", "consensus"):
+            with self.subTest(strategy=strategy):
+                self.check_strategy(strategy)
+
+    def check_strategy(self, strategy):
+        reference = "unscaled" if strategy == "calibrated" else "calibrated"
+        rule = "calibration" if strategy == "calibrated" else "consensus"
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp)
             run, spec, csv = path / "run", path / "spec.json", path / "data.csv"
@@ -43,17 +50,17 @@ class TemperatureTests(unittest.TestCase):
             df["y"] = np.asarray(list("abc"))[np.argmax(arr, axis=1)]
             df.to_csv(csv, index=False)
             write_json(spec, dict(task=dict(name="demo", target="y", metric="log_loss", split="iid")))
-            opts = dict(strategy="calibrated", isolation="phases")
+            opts = dict(strategy=strategy, isolation="phases")
             report = solve.run(spec, csv, run, **opts)
             self.assertEqual(report["fits"], 12)
-            self.assertEqual(report["selected"], report["calibration"]["rule"])
+            self.assertEqual(report["selected"], report[rule]["rule"])
             self.assertEqual(report["stack"]["rule"]["parts"], report["selected"]["parts"])
             self.assertEqual(report, solve.run(spec, csv, run, **opts))
             analysis = diagnose.inspect(run, draws=15, include_confidence=True)
-            gain = analysis["comparisons"]["unscaled"]["gain"]
+            gain = analysis["comparisons"][reference]["gain"]
             self.assertAlmostEqual(analysis["confidence"]["log_loss_gain"], gain)
             self.assertEqual(analysis["confidence"]["changed_top_class"], 0)
-            self.assertAlmostEqual(gain, report["scores"]["unscaled"] - report["scores"]["selected"])
+            self.assertAlmostEqual(gain, report["scores"][reference] - report["scores"]["selected"])
             raw, calibrated = (pd.read_parquet(run / f"solution/{n}.parquet") for n in ("unscaled", "selected"))
             pd.testing.assert_series_equal(raw.decision, calibrated.decision)
             pd.read_parquet(run / "public/holdout.parquet").to_csv(path / "new.csv", index=False)

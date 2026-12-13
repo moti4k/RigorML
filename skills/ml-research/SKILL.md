@@ -12,6 +12,8 @@ description: Research ML techniques and compare approaches using primary sources
 
 ## Use and extend the evidence catalog
 
+When outside examples are allowed, search `python -m superml solutions "task" --exclude SLUG` before reading code. Omit the flag for unrestricted work. Compare a paper, a team report and a matched local result when available. Keep each claim at its actual evidence level. [Find ranked approaches](../../benchmarks/campaign/SOLUTIONS.md).
+
 When the research modules are available, search the bundled evidence index with `python -m ml_system.campaign.research_index search 'task and mechanism' --available capability`. Supply missing capabilities with `--unavailable`. Use `method ID` to inspect fit conditions, implementation, the control and source locations. Use `pipeline CONTEST RANK` for dependencies between stages. Exclude the evaluated competition with `--exclude CONTEST` when the experiment requires source blindness.
 
 Use `python -m ml_system.campaign.ideas --profile profile.json --source paper` for reviewed paper analyses. A paper and a competition writeup may point to the same experiment. Preserve the paper version, exact comparator, result locator and scope. Archive tags and static call hits are leads. Review the primary material and register a matched local test before turning them into a recipe.

@@ -16,6 +16,8 @@ Deliver a concise analysis with source anchors, the strongest supported lessons,
 
 ## Review an archive with several ranks
 
+After any required freeze, run `python -m superml solutions --contest SLUG` from the checkout. Compare steps across teams, identify one difference and hold the other steps fixed. A community listing needs verification. A method mention may describe a failed attempt. Use the [source guide](../../benchmarks/campaign/SOLUTIONS.md) for exclusions, exact source lines and controls.
+
 When an archive is available, check coverage before generalizing. Review winners, mid-ranked top-10 teams, and ranks 6–10 when accessible. Count multiple writeups of the same entry once for rank-level conclusions. Preserve failed or discarded approaches and verify material claims against the authors' pages. Use a different competition or later period for transfer tests when possible.
 
 The [offline SuperML system](../../benchmarks/system/README.md) includes archive queries, registered recipes, and a holdout evaluator for supported tasks. Use its benchmark to test whether a change to the experiment policy transfers across problems.

@@ -1,6 +1,6 @@
 ---
 name: using-superml
-description: Route ML research, planning, verification, debugging, iteration, trading studies and experiment logging to the appropriate SuperML skill.
+description: Choose the next step for an ML task, from data inspection and research to training, evaluation and deployment.
 ---
 
 # Use SuperML
@@ -9,7 +9,6 @@ Read the relevant skill for the current task. Start by checking the repository's
 
 | Task | Skill |
 | --- | --- |
-| Test market predictions, portfolio risk, trade execution or an LLM backtest | `ml-trading` |
 | Review a paper, write-up, or technique | `ml-research` |
 | Extract methods and test transfer from a contest solution | `ml-competition` |
 | Design a training or deployment workflow | `ml-plan` |
@@ -17,6 +16,7 @@ Read the relevant skill for the current task. Start by checking the repository's
 | Diagnose a failure | `ml-debug` |
 | Choose the next experiment | `ml-iterate` |
 | Record a hypothesis and observed result | `ml-experiment` |
+| Test market predictions, portfolio risk, trade execution or an LLM backtest | `ml-trading` |
 
 Ground claims in primary sources, installed version information, and local measurements when available. Put citations next to the claims they support. Mark assumptions and missing evidence explicitly. Prefer a small controlled check when a missing fact changes the decision. Follow the user's constraints on network access, compute, and deployment.
 
@@ -27,9 +27,11 @@ For a new project, summarize the prediction or decision unit, the metric and its
 When the SuperML checkout is available, run its tools from that directory using absolute paths to the project’s inputs. Keep experiment outputs in the target project or a separate run folder.
 
 - Use `python -m superml brief "task" --available TRAIT --unavailable TRAIT` with distinct, known capability names. Follow the links and check the applicability limits. For a solution-blind task use the frozen-plan workflow before looking at solutions and use `python -m superml index search "mechanism" --exclude CONTEST` for filtered research.
+- When outside solutions are permitted, use [solution paths](../../benchmarks/campaign/SOLUTIONS.md) to compare two teams. Write down their common steps, one difference and a way to isolate it. For blind work, freeze the initial plan first and filter excluded contests before reading any output.
 - Look for failed transfer checks with `python -m superml evidence "mechanism"`. Register a matched control and a falsifiable change before fitting.
 - For supported inputs, choose the [adapter](../../GUIDE.md#choose-an-adapter) and check the environment with `python -m superml doctor`. For a custom training stack, preserve its own evaluator, verify an end-to-end example and check the exported model with the real serving interface.
 - When a CSV task needs a decision about combining predictors, freeze the label mapping and the selection strategy. Consider [solve](../../benchmarks/system/DECISION.md) with 12 pipeline fits. Use `diagnose` after grading. For other model types, carry the same matched comparisons to the native evaluator.
+- Use the [metric comparison](../../benchmarks/system/METRIC-POLICY.md) as a hypothesis. For F1 freeze a threshold on development data and inspect precision and recall on held groups. For retrieval separate candidate recall from reranking gain. For forecasting repeat across issue dates with release delays. For images keep variants of one scene together.
 - If the output is a probability, keep an unscaled forecast. For log loss, test [post-ensemble calibration](../../benchmarks/system/CALIBRATION.md) on development predictions. Use an untouched set to check loss, top-class accuracy and the error rate among highly confident predictions.
 - Report the control and candidate on identical rows, the difference in the correct direction, uncertainty, costs and failed checks. Keep the control when a win disappears under a reasonable stress test. Name the smallest next experiment that could change that decision.
 

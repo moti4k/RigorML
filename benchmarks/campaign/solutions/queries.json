@@ -1,0 +1,14 @@
+{
+  "sparse budget text classification": "box-plots-for-education",
+  "clinical entity linking from notes": "snomed-ct-entity-linking",
+  "long document classification": "youth-mental-health",
+  "satellite cloud masks": "cloud-cover",
+  "kelp mask segmentation": "kelp-wanted",
+  "image copy retrieval": "image-similarity-challenge",
+  "electricity demand lags": "power-laws-forecasting",
+  "cold start forecasting": "power-laws-cold-start",
+  "storm intensity from video": "wind-dependent-variables",
+  "airport delays": "nasa-airport-pushback",
+  "industrial sensors with incomplete observations": "rinse-over-run",
+  "classification of spectra": "mars-spectrometry-gcms"
+}

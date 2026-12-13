@@ -1,30 +1,28 @@
 <p align="center">
-  <img src="assets/header.svg" width="100%" alt="SuperML — ML engineering for Codex and Claude Code">
+  <img src="assets/workflow.svg" width="100%" alt="SuperML · ML engineering for Codex and Claude Code">
 </p>
 
 <p align="center">
-  <a href="#quickstart">Quickstart</a> ·
-  <a href="GUIDE.md">Field guide</a> ·
-  <a href="BENCHMARKS.md">Benchmarks</a> ·
-  <a href="benchmarks/campaign/RESEARCH-INDEX.md">Research index</a> ·
-  <a href="benchmarks/system/TRADING.md">Trading</a> ·
+  <a href="#quickstart">Quickstart</a> &nbsp;·&nbsp;
+  <a href="#solution-explorer">Solution explorer</a> &nbsp;·&nbsp;
+  <a href="GUIDE.md">Field guide</a> &nbsp;·&nbsp;
+  <a href="BENCHMARKS.md">Benchmarks</a> &nbsp;·&nbsp;
   <a href="README.ru.md">По-русски</a>
 </p>
 
 # SuperML
 
-**An ML/AI engineering harness for Codex and Claude Code.** Give your agent a task, data boundaries and a compute budget. SuperML helps it find a defensible baseline, test a hypothesis, check for leakage and show whether the exported model still works on unseen data.
+**Give your coding agent a way to test its ML ideas.** SuperML helps Codex and Claude Code inspect the data, find relevant research, compare models on the same examples and check the exported predictor.
 
-Use the **nine agent skills** with your own stack, from forecasting and computer vision to retrieval, fine-tuning and inference. For supported tasks, the **Python runner** also trains models, records fit attempts, freezes selection and checks exported predictions before scoring.
+> “Predict which customers will cancel. We have several rows per customer and can afford 12 fits. Compare against a simple baseline. Show where the new model loses.”
 
-> **Example request**
-> “Predict demand 28 days ahead. Promotion data arrives late. Check what we know on each forecast date, compare two approaches with a seasonal baseline, and show me the weeks where the winner loses.”
+The agent should keep each customer in one split, check which columns existed before cancellation and freeze the metric before training. You get a prediction file, a paired comparison and a record of what ran. If the improvement disappears on new customers, keep the baseline.
 
 ## Quickstart
 
 ### Add SuperML to your agent
 
-**Codex** · Link the skills to one project. Substitute the absolute path of your project. Keep the checkout in place.
+**Codex** · Link the nine skills to a project. Keep the checkout in place.
 
 ```bash
 git clone https://github.com/moti4k/superml.git
@@ -32,9 +30,9 @@ cd superml
 python3.12 -m superml codex --project /path/to/your-project
 ```
 
-Open the project in Codex and start with `$superml:using-superml` or `$superml:ml-verify`. [Global install and removal](.codex/INSTALL.md)
+Open the target project and ask `$superml:using-superml` to inspect the evaluator and propose one controlled experiment. [Install globally or remove the links](.codex/INSTALL.md)
 
-**Claude Code** · Run these commands in the Claude Code session.
+**Claude Code** · Run in a Claude Code session.
 
 ```text
 /plugin marketplace add moti4k/superml
@@ -42,50 +40,11 @@ Open the project in Codex and start with `$superml:using-superml` or `$superml:m
 /reload-plugins
 ```
 
-Try `/superml:ml-plan` with your task description. For a local checkout, start `claude --plugin-dir /absolute/path/to/superml`. [Local setup and other editors](GUIDE.md#agent-integrations)
-
-### Try it without an agent
-
-Run from the checkout. The brief command works with Python 3.12 and the standard library. No API key, account or dataset download is required.
-
-```bash
-python3.12 -m superml brief "Forecast store demand from recent sales history" \
-  --available multi-step-forecast --available target-history \
-  --unavailable known-future-covariates --limit 1
-```
-
-| Result | Reason | What to try |
-| --- | --- | --- |
-| Ready | Historical sales are available | Compare lagged and rolling features with the same model without them. |
-| Check first | Product hierarchy is unspecified | Confirm membership before reconciling aggregate forecasts. |
-| Blocked | Future schedules are unavailable | Keep future promotion values out of the model. |
-
-Each proposal includes its control, scope and links to the original evidence. Use `--source paper` to restrict the search to research papers or `--json` to feed another tool.
-
-### Audit a trading idea
-
-Use `$superml:ml-trading` in Codex or `/superml:ml-trading` in Claude Code. The [trading skill](skills/ml-trading/SKILL.md) routes a brief to market data checks, a matched control and a way to disprove the idea. It covers HFT, crypto, prediction markets and LLM forecasts. The following commands run offline.
-
-```bash
-python3.12 -m superml trading plan "LLM crypto volatility" --have daily_closes
-python3.12 -m superml trading research "queue latency" --limit 3
-python3.12 -m superml trading verify
-```
-
-[Four historical studies](benchmarks/system/TRADING.md) show how conclusions change after checking fills, exposure and other assets. A counterargument prompt beat direct forecasts on 9 of 18 dates. None of six spot rules passed the registered transfer checks. The [110 research cards](skills/ml-trading/references/library.json) separate implementation notes, research, unaudited claims and local results. [Use your own data](skills/ml-trading/references/formats.md).
-
-### Inspect a solution and its counterexamples
-
-```bash
-python3.12 -m superml atlas --out atlas.html
-python3.12 -m superml notebooks --patterns --method features:tfidf --length 3 --limit 3
-python3.12 -m superml notebooks --diagram ca61fa1d91f31e37
-python3.12 -m superml effects DART --limit 2
-```
-
-Open `atlas.html` to filter the ranked-author sample and compare two programs or team reports side by side. The [source archive](benchmarks/campaign/NOTEBOOKS.md) has **39,442 programs with traced dependencies** across 464 competition tags. Compare their diagrams and open the exact code sites. The last command surfaces two top-ten teams that both saw better validation with DART and reported opposite leaderboard effects. Code examples, team reports and local tests have separate records.
+Start with `/superml:ml-plan`. For the Python tools below, run commands from a local checkout. [Local setup and other editors](GUIDE.md#agent-integrations)
 
 ### Run a real experiment
+
+This CPU example uses an included scikit-learn dataset.
 
 ```bash
 python3.12 -m venv .venv
@@ -96,85 +55,60 @@ python -m superml demo .superml-runs/demo
 python -m superml audit .superml-runs/demo/run
 ```
 
-This CPU example uses an included scikit-learn dataset. In our run, the selected model **tied the control at 53.2042 RMSE** on 111 held rows. Both exported models reproduced their predictions exactly. Repeat the demo to verify the result without repeating its eight fits. Open `.superml-runs/demo/run/result.json` for the score, paired interval, timing and isolation mode.
+Open `.superml-runs/demo/run/result.json`. Our run tied the control at **53.2042 RMSE** on 111 held rows. Both exports reproduced the predictions exactly. Repeat the command to verify the result without repeating its eight fits.
 
-[Use your own CSV](GUIDE.md#your-first-dataset) · [Task contracts](GUIDE.md#choose-an-adapter) · [Isolation and trusted models](GUIDE.md#data-boundaries)
+[Bring your own CSV](GUIDE.md#your-first-dataset) · [Task adapters](GUIDE.md#choose-an-adapter) · [Data boundaries](GUIDE.md#data-boundaries)
 
-### Choose a prediction rule
+## Solution explorer
 
-When you have a labeled CSV and a metric, [freeze a task contract](benchmarks/system/DECISION.md#run-on-your-data) and try three predictors on the same splits. The default budget of 12 pipeline fits covers validation and refitting. Use an untouched final test for confirmation.
-
-```bash
-python -m superml solve .superml-runs/test --contract case.json --csv train.csv --strategy resampled
-python -m superml diagnose .superml-runs/test
-python -m superml solve .superml-runs/test --predict incoming.csv --out forecasts.csv
-```
-
-The diagnostic checks paired uncertainty and isolates the decision threshold on F1 tasks. In [one of two 16-task studies](benchmarks/system/DECISION.md#c96--average-over-uncertain-decisions), resampling had 11 wins, 2 ties and 3 losses against our earlier rule. Against plain Codex picking from the original grid it went 7/3/6. Both studies leave the broader comparison open. No model API is needed to run these commands.
-
-Choose a research strategy before opening test results. The default stays unchanged.
-
-| Question | Strategy | Fits with three folds | Evidence |
-| --- | --- | ---: | --- |
-| Can confidence improve at fixed class decisions? | `calibrated` | 12 | [Log loss improved on five of seven text tasks](benchmarks/system/CALIBRATION.md), with two regressions. |
-| Does a feature help its own learner? | `features` | 24 | [Ramps helped on 30 of 40 tables](benchmarks/system/FEATURES.md). The full policy tied two seeds on wins, 8 to 8. |
-| Do more candidate models help the blend? | `stack` or `feature-stack` | 12 or 24 | [The three-model stack lost to historical Codex menu choices on 19 of 32 tasks](benchmarks/system/STACKING.md). |
-
-For classifiers, `diagnose` separates confidence gains on correct decisions from losses on mistakes. On AG News, log loss improved while the error rate among ≥90% confident predictions rose from 3.2% to 4.8%.
-
-### Test a plan on your own data
-
-Keep assessment data separate. For a table of customers with a binary outcome and repeated records per customer, try the [research → EDA → paired tests workflow](benchmarks/system/INVESTIGATION.md).
+Search **3,318 sources from 626 contests** with Python and the standard library. Select a contest to compare teams, open a source and turn one difference into a local experiment. No account or API key required.
 
 ```bash
-python -m superml investigate "Predict cancellation for new customers"   --csv development.csv --target cancelled --group customer_id   --task classification --metric log_loss --k 5 > plan.json
-python -m superml probe --plan plan.json --csv development.csv   --group customer_id --html results.html > results.json
+python3.12 -m superml solutions --html solutions.html
+python3.12 -m superml solutions --contest kelp-wanted
+python3.12 -m superml brief "Forecast energy demand with short histories"
 ```
 
-The report shows data warnings, sources, controls, gains and losses on two repeats, and hypotheses that need a separate protocol. The [worked example](benchmarks/system/probe-c88-results.json) tested five changes in 36 fits by sharing controls.
+[![Solution explorer comparing the top teams in satellite image segmentation](assets/explorer.png)](benchmarks/campaign/SOLUTIONS.md)
 
-### Test a model you already have
+The [source guide](benchmarks/campaign/SOLUTIONS.md) distinguishes 36 organizer summaries, 2,478 ranked Kaggle writeups and 804 community links. A method can appear in a writeup because it **failed**. Inspect the passage, look for a matched control and check [reported gains and failures](benchmarks/campaign/NOTEBOOKS.md) before transferring it.
 
-Use [paired comparisons](benchmarks/system/PROBABILITIES.md#compare-two-models-from-any-system) with predictions from any framework. When several rows come from the same person, document or recording, use the source as the unit. This example compares two probability files against an independent labeled CSV.
-
-```bash
-python -m superml brief "multiclass probability calibration" --with-trials --limit 1
-python -m superml compare --truth held.csv --id row_id --target label --unit source_id \
-  --metric log_loss --baseline baseline.csv --candidate candidate.csv
-```
-
-The first command brings earlier experiments and failed transfers into the plan. The second reports the paired gain, its interval and the weakest group. For training from scratch, [`classify`](benchmarks/system/PROBABILITIES.md) separates model fitting, probability calibration and selection.
+For blind evaluation, freeze the initial plan before opening solutions. Use `--exclude SLUG` consistently and check the [competition protocol](skills/ml-competition/SKILL.md).
 
 ## What changes with SuperML?
 
-| Evaluation | Reference | With SuperML | What was measured |
-| --- | ---: | ---: | --- |
-| [Codex](BENCHMARKS.md#agent-reviews) | 21/24 | **23/24** | Three paired solution reviews, one blind reviewer |
-| [Claude Code](BENCHMARKS.md#agent-reviews) | 282/510 | **450/510** | Historical snapshot, 34 ML and agent prompts, model judges |
-| [Linear model](BENCHMARKS.md#model-search) | 1 win | **13 wins** | Seven datasets, two seeds, same held rows |
-| [FLAML](BENCHMARKS.md#model-search) | 5 wins | 5 wins | Ten shared comparisons, different search limits |
+In a [retrospective comparison](benchmarks/system/METRIC-POLICY.md), an ordinary Codex session chose among prediction rules from a score table. SuperML used individual out-of-fold predictions from the same fits. We replayed 90 archived choices across 45 splits, counting each task once.
 
-The first two rows measure response quality. The last two measure trained models. A separate [sensitivity check](benchmarks/system/SKILL-CHOICE.md) found that changing option order erased an early gain. The default search keeps a neutral recipe order.
+| Scope | SuperML wins | Ties | Codex wins |
+|---|---:|---:|---:|
+| All 32 tasks | **16** | 4 | 12 |
+| Log loss | **6** | 0 | 1 |
+| F1 | 1 | 0 | **3** |
+| RMSE | 4 | 0 | 4 |
 
-**Does more context improve predictions?** On [ten classification tasks](benchmarks/system/INVESTIGATION.md#what-changes-when-codex-sees-more-evidence), adding development diagnostics to a fixed Codex selection menu yielded 82.87% mean held accuracy versus 82.89% with the plain prompt. Nine tasks tied and one lost. We kept the existing default.
+The interval for net wins per task spans zero. These tasks helped shape the rule. A separate [12-dataset test](benchmarks/system/METRIC-POLICY.md#c105--does-every-fold-need-to-agree) found that pooled calibration beat SuperML’s transfer rule on 11 tasks. Requiring agreement from every fold made it worse on eight.
 
-**MLE-bench v1** · Seven of 75 tasks have local pilot results. Four cleared a reference medal threshold on all three seeds. SuperML has **no official agent rank**. On the [seventh task](benchmarks/campaign/DOCUMENTS.md), all 29 test pages shared originals with training. The model also improved RMSE from 0.05366 to 0.02660 when each original was held out in turn. [Scores, reference positions and seven other systems](BENCHMARKS.md#mle-bench).
+**MLE-bench** · Seven of 75 tasks have local pilots. Four cleared a reference medal threshold on all three seeds. SuperML has no official agent rank. [Task scores, estimated placements, agent reviews and FLAML comparisons](BENCHMARKS.md)
 
-**Class probabilities** · On six additional test panels, averaging selected forecasts lowered log loss against logistic regression five times and tied once. A separate cap on per-example risk increased average loss in five panels. [Results and controls](benchmarks/system/PROBABILITIES.md#six-further-tests)
+## Choose a workflow
 
-## Explore the system
+| Your task | First useful check |
+|---|---|
+| [Tabular prediction](benchmarks/system/INVESTIGATION.md) | Audit duplicates and entity overlap, then test one feature group on matched folds |
+| [Text and probabilities](benchmarks/system/CALIBRATION.md) | Separate confidence changes from changes in predicted labels |
+| [Vision](benchmarks/system/README.md#run-binary-image-classification-from-a-sealed-contract) | Keep related images together and verify the exported classifier |
+| [Retrieval](benchmarks/system/README.md#run-a-document-retrieval-contract) | Measure candidate recall before changing the reranker |
+| [Forecasting](benchmarks/system/ORIGINS.md) | Recreate each forecast date with only the information available then |
+| [Research and competitions](benchmarks/campaign/RESEARCH-INDEX.md) | Follow evidence from a paper or a team report to [code dependencies](benchmarks/campaign/NOTEBOOKS.md) |
+| [An existing predictor](benchmarks/system/PROBABILITIES.md) | Compare two prediction files on the same held rows and groups |
+| [Market data](GUIDE.md#market-data) | Check observation times, execution assumptions and costs |
 
-| Start here | What you get |
-| --- | --- |
-| [Research index](benchmarks/campaign/RESEARCH-INDEX.md) | 507 method guides and 146 reviewed ranked solutions across 40 evaluation scopes. [Interactive briefs](benchmarks/campaign/IDEA-LOOKUP.md) cover 84 hypotheses and 48 paper analyses. |
-| [Competition analysis](benchmarks/campaign/README.md) | Freeze a plan before opening solutions. Inspect dependencies in [OTTO](benchmarks/campaign/OTTO-RANKED-GRAPHS.md), [Optiver](benchmarks/campaign/OPTIVER-SOLUTION-GRAPHS.md) and [ECG](benchmarks/campaign/ECG-RANKED-GRAPHS.md). |
-| [Prediction comparisons](benchmarks/system/PROBABILITIES.md) | Evaluate external models, inspect the weakest groups, train calibrated classifiers and test a per-class probability floor. |
-| [Training and export](benchmarks/system/README.md) | Grouped, temporal or IID validation, fit limits, fold-local preprocessing, model selection, ensembles and held-out grading. |
-| [Forecasts and market research](benchmarks/system/TEMPORAL.md) | Rolling origins, multi-series tests, latency and cost checks. Lower forecast error can still leave no profitable trade. |
-| [Competition files](benchmarks/campaign/PIZZA.md) | Refit on allowed rows, validate test IDs and reproduce a local submission file. |
-| [Improving the skills](benchmarks/kaggle/README.md#refine-the-competition-skill) | Compare answers on blinded cases, reject regressions and keep confirmation cases separate. |
+The [field guide](GUIDE.md) lists the supported runners. Bring your own trainer and evaluator for custom architectures and other modalities.
 
 ## Agent skills
+
+<details>
+<summary>All nine skills and when to use them</summary>
 
 <!-- BEGIN_SKILLS_TABLE -->
 | Skill | Description |
@@ -187,9 +121,11 @@ The first two rows measure response quality. The last two measure trained models
 | [ml-research](skills/ml-research/SKILL.md) | Research ML techniques and compare approaches using primary sources and project evidence. |
 | [ml-trading](skills/ml-trading/SKILL.md) | Research and test trading signals, LLM forecasts, portfolio rules and execution in HFT, crypto, prediction markets and other financial markets. Use for an offline backtest, signal audit or paper ledger. |
 | [ml-verify](skills/ml-verify/SKILL.md) | Verify ML code, loss math, configurations, evaluation, and inference before expensive runs. |
-| [using-superml](skills/using-superml/SKILL.md) | Route ML research, planning, verification, debugging, iteration, trading studies and experiment logging to the appropriate SuperML skill. |
+| [using-superml](skills/using-superml/SKILL.md) | Choose the next step for an ML task, from data inspection and research to training, evaluation and deployment. |
 <!-- END_SKILLS_TABLE -->
+
+</details>
 
 ## Contribute
 
-A useful contribution can start with one failed experiment. Include the task, the competing approaches, what was known at prediction time and the result on the same held rows. [Contribution guide](CONTRIBUTING.md) · [Experiment journal](experiments/journal.md) · [License](LICENSE) · [Source history](SOURCE_SNAPSHOT.json)
+A failed transfer is useful. Include the data boundary, the matched control, the proposed change and both scores. [Contribution guide](CONTRIBUTING.md) · [Experiment journal](experiments/journal.md) · [License](LICENSE) · [Source history](SOURCE_SNAPSHOT.json)

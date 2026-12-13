@@ -1,0 +1,51 @@
+method	stage	pattern	test
+group-cv	validation	group(?:ed)?[ -]?(?:k[ -]?fold|cv|split)|leave.one.(?:group|site|patient).out	Hold out whole entities. Compare with a row split only to measure optimism.
+time-cv	validation	time[ -]?(?:series[ -]?split|split|based split|series cv)|walk[ -]?forward|rolling origin|temporal validation	Replay deployment cutoffs. Delay any field arriving after the forecast origin.
+stratify	validation	stratified(?:group)?kfold|stratified (?:split|folds|k.fold|cv)	Check label prevalence per fold while keeping the true independent unit intact.
+sampling	data	weightedrandomsampler|oversampl\w*|under.?sampl\w*|weighted sampl\w*	Match optimizer steps and score a holdout with the deployment class mix.
+synthetic	data	synthetic (?:data|samples|examples|training|images|queries)|generated data	Keep a real-only test set. Remove near copies and match training steps.
+augmentation	data	data augmentations?|albumentations|randaugment|augmix	Add one label-preserving transform. Evaluate untouched groups and difficult slices.
+mixup	data	mixup|cutmix|cutout|mosaic augmentation	Compare mixed and unmixed examples at equal steps. Check rare-label recall.
+pseudo-label	data	pseudo[ -]?label\w*|self[ -]?training	Generate pseudo-labels inside the fit boundary. Keep validation examples out of the unlabeled pool.
+hard-negatives	data	hard[ -]?negatives?|negative mining	Use mined negatives instead of random negatives at fixed count. Check false negatives.
+hashing	features	hashing trick|hashingvectorizer|feature hashing	Compare a fixed hash space with a fold-fitted vocabulary under a matched memory cap.
+dictionary	features	dictionary lookup|dictionary.based|gazetteer	Audit dictionary provenance and compare coverage on unseen entities.
+tfidf	features	tf[ -]?idf|tfidfvectorizer	Compare word and character features with identical folds and vocabulary budget.
+lags	features	lag(?:ged)? features?|rolling (?:mean|window|average|std)|moving average features?	Shift aggregates to the availability cutoff and remove the newest observations in an ablation.
+target-encoding	features	target[ -]?encod\w*|mean encoding|catboostencoder	Cross-fit the encoding within the training partition. Keep a fallback for new categories.
+clustering	features	k[ -]?means|hdbscan|clustering	Fit clusters on development inputs and project new points without refitting.
+channels	features	extra channels?|input channels?|spectrograms?|mel[ -]?spec\w*	Add one transformation at fixed model size. Fit normalization within each training fold.
+optical-flow	features	optical flow|flow vectors	Compare motion information with a repeated-frame control at fixed history depth.
+local-features	features	sift features?|local descriptors?|superpoint|lightglue	Test keypoint matches at a fixed candidate count and query cost.
+log-target	features	log.?transform\w* (?:the )?target|log1p\(y|log of the target	Score predictions after inversion and inspect the upper tail separately.
+retrieval	model	retriev(?:al|er|ers)|faiss|nearest neighbou?rs?|bi.encoder	Measure candidate recall at fixed depth before fitting a second stage.
+rerank	model	re[ -]?rank(?:ing|er|ers)?|cross[ -]?encoders?	Rerank a fixed candidate set. Compare top positions and end-to-end latency.
+ner	model	named entity recognition|token classification|span detection	Separate span recall from label accuracy on correctly located spans.
+lstm	model	(?:bi[ -]?)?lstms?|long short.term memory	Compare with a fixed recent window using the same inputs. Reset state by series.
+gru	model	(?:bi[ -]?)?grus?|gated recurrent units?	Test state carry against reset at matched sequence lengths and compute.
+transformer	model	transformers?|deberta\w*|longformer|bigbird|vision transformer	Evaluate short and long examples separately with a matched token budget.
+unet	model	u[ -]?net\w*|segmentation_models_pytorch	Keep crop geometry fixed and score full scenes after reconstruction.
+forest	model	randomforest\w*|extra[ -]?trees\w*|random forests?	Compare a tree ensemble with an additive baseline on the same features.
+logistic	model	logisticregression\w*|logistic regression	Use a regularized linear control. Check calibration and performance on sparse examples.
+boosting	model	gradient boost\w*|gbdt|gbms?	Compare nonlinear splits with the same fold-local feature pipeline.
+lightgbm	model	lightgbm|lgbm\w*	Freeze early stopping inside training. Compare with a shallow tree control.
+catboost	model	catboost\w*	Compare native category handling to fixed train-only encodings. Audit unseen levels.
+xgboost	model	xgboost|xgb\w*	Compare the same features with a regularized linear baseline on fixed rows.
+specialists	model	separate models? (?:per|for each)|one model per|mixture.of.experts	Compare shared and specialist fits. Predefine a cold-start fallback and report small groups.
+federated	training	federated (?:learning|training|averaging|model)|fedavg	Compare local-only and shared fits under the same communication and privacy constraints.
+soft-labels	training	soft[ -]?label\w*|soft targets?	Compare soft and hard targets from the same training rows using a real holdout.
+distillation	training	distill(?:ation|ing|ed)|teacher[ -]student	Train a student with and without teacher targets. The teacher must exclude each validation fold.
+lora	training	lora|qlora|low.rank adaptation	Match data exposure against a frozen encoder and track trainable parameters.
+loss	training	focal loss|dice loss|lovasz\w*|weighted loss|loss weights?	Keep batches and model fixed. Compare the official metric and critical subgroups.
+smoothing	training	label smoothing|label_smoothing	Change label smoothing alone and inspect the error cost on high-confidence predictions.
+ema	training	exponential moving average|model ema|ema weights|stochastic weight averaging	Score raw and averaged weights on the same development rows.
+stacking	ensemble	stacking|stacked (?:models|ensemble)|meta[ -]?(?:learner|model)	Train the second stage on cross-fitted outputs only. Compare with the plain mean.
+blending	ensemble	weighted (?:sum|mean|average|averaging|ensemble)|blending|simple average	Compare weights fitted inside development against equal weights on excluded groups.
+logits	ensemble	averag\w* (?:the )?(?:raw )?logits|logit averaging|weighted logits	Test logits and probabilities from the same model snapshots at identical cutoffs.
+tta	inference	tta|test[ -]time augment\w*	Compare one pass with valid transformed views and measure total latency.
+threshold	inference	threshold (?:search|optimization|tuning)|optimi[sz]\w* (?:the )?threshold|best threshold	Tune the operating point on development predictions. Preserve the fixed threshold control.
+calibration	inference	temperature scaling|isotonic regression|platt scaling|probability calibration	Test scaled and raw probabilities on matched rows. Report log loss and confident errors.
+masking	inference	land[ -]?sea mask|post[ -]?processing masks?|mask post[ -]?processing	Check whether the mask is known at serving time. Count true positives discarded at edges.
+residual	inference	residual correction|residual model|predict(?:ing)? (?:the )?residuals?	Learn residuals from excluded predictions and measure errors on the tails.
+hierarchy	inference	hierarchical forecast\w*|forecast reconciliation|bottom.up forecast\w*	Compare aggregated fine-grained forecasts with direct predictions at each requested level.
+text	features	text (?:representation|features?|fields?)|bag.of.words	Hold the classifier fixed and compare concatenated with field-specific text. Isolate recurring entities.

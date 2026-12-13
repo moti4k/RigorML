@@ -1,5 +1,7 @@
 # SuperML research index
 
+[Explore solution paths](SOLUTIONS.md) across Kaggle and DrivenData. Compare teams before choosing a change to reproduce. The explorer and this SQLite snapshot share primary posts. Their coverage counts overlap.
+
 Use the bundled [compressed SQLite snapshot](research-index.sqlite3.gz) to research a task, inspect individual methods and follow the steps of ranked solutions. The [method guides](method-guides.tsv) record the data and inference conditions, the expected benefit, an implementation outline and a matched check. [Experiment cards](idea-cards.json) add machine-readable prerequisites and conflicts. The [paper records](research-papers.json) preserve the original comparison, result location and limitations.
 
 ## Search code and evidence separately

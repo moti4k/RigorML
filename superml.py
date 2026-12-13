@@ -20,9 +20,9 @@ COMMANDS = {
     "classify": ("ml_system.classify", "Fit or serve calibrated probabilities for numeric or text CSVs"),
     "guard": ("ml_system.probability_guard", "Limit per-row log loss relative to baseline probabilities"),
     "compare": ("ml_system.paired", "Compare two CSVs with paired row or group intervals"),
-    "trading": ("ml_system.trading", "Research market hypotheses and audit offline forecasts and costs"),
     "forecast": ("ml_system.forecast", "Forecast a daily series or backtest a horizon"),
     "submission": ("ml_system.submission", "Refit and replay a local competition CSV"),
+    "solutions": ("ml_system.campaign.solutions", "Explore ranked approaches and compare teams offline"),
     "index": ("ml_system.campaign.research_index", "Search methods and ranked pipelines"),
     "evidence": ("ml_system.campaign.trial_lookup", "Find transfer tests, outcomes and papers"),
     "effects": ("ml_system.campaign.effects", "Compare reported gains and failures in ranked team writeups"),
@@ -33,6 +33,7 @@ COMMANDS = {
     "probe": ("ml_system.probe", "Test a frozen investigation plan with paired development folds"),
     "pilot": ("ml_system.race", "Screen four classifiers under a ten-fit budget"),
     "audit": ("ml_system.selection_audit", "Replay development selection for a CSV run"),
+    "trading": ("ml_system.trading", "Research market hypotheses and audit offline forecasts and costs"),
     "benchmarks": ("benchmarks.release.compare", "Rebuild comparisons from saved results"),
 }
 
@@ -119,15 +120,21 @@ def brief(args):
         tracks = market_tracks(args.text)
     else:
         tracks = []
+    paths = []
+    if not args.exclude and args.source in ("competition", "all") and not args.unavailable:
+        from ml_system.campaign.solutions import related
+        paths = related(args.text, min(2, args.limit))
     if args.json:
         routing = {"market_tracks": tracks} if tracks else {}
+        if paths:
+            routing["solution_paths"] = paths
         print(json.dumps({**routing, "catalog_sha256": checksum, **result, **supplement}, indent=2, ensure_ascii=False))
         return
     print(f"# {args.text.strip()}")
     if tracks:
         print('Market checks available with python -m superml trading plan "your task" ' +
               " ".join("--track " + t for t in tracks))
-    if not any(result.values()) and not supplement.get("trials"):
+    if not paths and not any(result.values()) and not supplement.get("trials"):
         print("\nNo matching cards. Try a broader mechanism or a different source.")
     for key, title in (("ready", "Ready to test"), ("needs_data", "Check availability"),
                        ("incompatible", "Blocked by the brief")):
@@ -148,6 +155,12 @@ def brief(args):
                 else:
                     print(f"  [{item['title']}]({item['url']})")
 
+    if paths:
+        print("\n## Related approaches · check prerequisites before testing")
+        for path in paths:
+            print(f"- [{path['title']} · #{path['rank']}]({path['url']})")
+            print("  " + " → ".join(path["path"]))
+            print("  Proposed comparison · " + path["test"])
     if supplement:
         print("\n## Local experiments")
         if not supplement["trials"]:

@@ -91,10 +91,10 @@ def inspect(location, *, draws=2000, seed=97, include_confidence=False):
     alternatives = []
     neutral = None
     probabilities = {}
-    ref = next(k for k in ("unscaled", "original", "incumbent") if k in receipt["choices"])
+    ref = next(k for k in ("calibrated", "unscaled", "original", "incumbent") if k in receipt["choices"])
     for role, index in receipt["choices"].items():
         if role not in {"incumbent", "pooled", "transfer", "selected", "original", "replacement",
-                        "raw_stack", "unscaled", *feature_search.SINGLES}:
+                        "raw_stack", "unscaled", "calibrated", *feature_search.SINGLES}:
             if not role.startswith("alternative") or not role[len("alternative"):].isdigit():
                 raise ValueError("Unrecognized forecast role")
             alternatives.append(role)
@@ -123,7 +123,7 @@ def inspect(location, *, draws=2000, seed=97, include_confidence=False):
         if score(task, y, value, labels) != result["scores"][role]:
             raise ValueError("Inconsistent grade")
         forecasts[role] = value
-    for role in ("original", "replacement", "raw_stack", "unscaled"):
+    for role in ("original", "replacement", "raw_stack", "unscaled", "calibrated"):
         if role in forecasts:
             contrasts[role] = [role]
     if "raw_stack" in forecasts:

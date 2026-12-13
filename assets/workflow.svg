@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="336" viewBox="0 0 1280 336" role="img" aria-labelledby="name detail">
+  <title id="name">SuperML</title>
+  <desc id="detail">Tables, text, images and time series enter a stack of experiments. One output passes verification.</desc>
+  <defs>
+    <linearGradient id="navy" x2="1" y2=".6">
+      <stop stop-color="#111832"/><stop offset="1" stop-color="#1b2751"/>
+    </linearGradient>
+    <linearGradient id="indigo" x2="1" y2=".8">
+      <stop stop-color="#b3bbff"/><stop offset=".55" stop-color="#8892fa"/><stop offset="1" stop-color="#5a67dd"/>
+    </linearGradient>
+    <linearGradient id="mint" x2="1" y2=".5">
+      <stop stop-color="#bbf5eb"/><stop offset="1" stop-color="#41c2ac"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#5464ef" stop-opacity=".37"/><stop offset="1" stop-color="#5464ef" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#abc2fb" opacity=".25"/></pattern>
+    <clipPath id="frame"><rect width="1280" height="336" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#navy)" d="M0 0h1280v336H0z"/>
+    <ellipse cx="977" cy="163" rx="355" ry="260" fill="url(#glow)"/>
+    <path fill="url(#dots)" d="M636 0h644v336H636z"/>
+    <g transform="translate(66 81) scale(2.04)">
+      <path fill="url(#indigo)" d="M1 12 20 2l19 10-19 10z"/>
+      <path fill="#66d9c2" d="m1 20 5-3 14 8 14-8 5 3-19 11z"/>
+      <path fill="#fff" d="m1 28 5-3 14 8 14-8 5 3-19 11z"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="164" y="156" font-size="102" font-weight="700" fill="#fff" letter-spacing="-5.5">Super<tspan fill="#abb5ff">ML</tspan></text>
+      <text x="68" y="231" font-size="28" fill="#d2dcfa" letter-spacing="-.6">ML engineering for Codex and Claude Code</text>
+    </g>
+    <g stroke-width="2.5" fill="none">
+      <path stroke="#99aaff" d="M733 55H778Q800 55 800 77V120Q800 143 823 143H884"/>
+      <path stroke="#73dfcb" d="M733 130H754Q773 130 773 148Q773 164 792 164H887"/>
+      <path stroke="#f6af81" d="M733 206H754Q773 206 773 196Q773 186 792 186H886"/>
+      <path stroke="#99aaff" d="M733 281H778Q800 281 800 259V230Q800 207 823 207H886"/>
+      <path stroke="#82e6d3" stroke-width="3" d="M1035 168H1155"/>
+    </g>
+    <g fill="#1e2b51" stroke="#506293" stroke-width="1.5">
+      <rect x="671" y="25" width="62" height="60" rx="14"/>
+      <rect x="671" y="100" width="62" height="60" rx="14"/>
+      <rect x="671" y="176" width="62" height="60" rx="14"/>
+      <rect x="671" y="251" width="62" height="60" rx="14"/>
+    </g>
+    <g stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#b4c0ff"><rect x="687" y="42" width="30" height="26" rx="3"/><path d="M687 51H717M687 59H717M697 51V68"/></g>
+      <path stroke="#81e4d3" d="M687 119H717M687 126H710M687 133H717M687 140H702"/>
+      <g stroke="#ffbf9b"><rect x="687" y="193" width="30" height="26" rx="4"/><path d="m688 214 8-8 5 5 6-7 9 10"/><circle fill="#ffbf9b" cx="697" cy="200" r="1.5"/></g>
+      <path stroke="#b4c0ff" d="M685 282h7l4-11 7 22 5-17 4 6h7"/>
+    </g>
+    <g stroke-linejoin="round" stroke-width="1.7">
+      <path stroke="#e1e9ff" fill="#e1e9ff" d="m843 208 112-59 112 59-112 59z"/>
+      <path stroke="#465b8a" fill="#283969" d="m843 175 112-59 112 59-112 59z"/>
+      <path stroke="#8ef1db" fill="url(#mint)" d="m843 168 112-59 112 59-112 59z"/>
+      <path stroke="#484fb5" fill="#363f98" d="m843 135 112-59 112 59-112 59z"/>
+      <path stroke="#c1c8ff" fill="url(#indigo)" d="m843 128 112-59 112 59-112 59z"/>
+    </g>
+    <g transform="matrix(1 .525 -1 .525 955 127)" stroke="#eff3ff" stroke-width="3" fill="none">
+      <rect x="-32" y="-32" width="64" height="64" rx="14"/>
+      <path d="M-16-9H0V10H16M0 1H16V-12"/>
+      <g fill="white"><circle cx="-16" cy="-9" r="4.3"/><circle cx="16" cy="-12" r="4.3"/><circle cx="16" cy="10" r="4.3"/></g>
+    </g>
+    <circle cx="1163" cy="168" r="52" stroke="#A7f3e5" stroke-opacity=".33" stroke-width="1.7" fill="#79e6d3" fill-opacity=".08"/>
+    <circle cx="1163" cy="168" r="36" fill="#83e6cf"/>
+    <path d="m1146 169 11 11 22-24" stroke="#112145" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#edf2ff"><circle cx="800" cy="96" r="4"/><circle cx="800" cy="246" r="4"/><circle cx="1095" cy="168" r="4"/></g>
+  </g>
+</svg>

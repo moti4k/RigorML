@@ -1,0 +1,651 @@
+{
+  "box-plots-for-education": {
+    "title": "Budget line classification",
+    "tags": "text tabular sparse budgets log loss categories",
+    "source": "https://github.com/drivendataorg/box-plots-for-education/blob/90f2a1fae6e648dbd5f46704e9147621de703157/README.md",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "quocnle",
+        "methods": [
+          "hashing",
+          "logistic"
+        ],
+        "path": [
+          "Budget text",
+          "hashed features",
+          "online logistic regression"
+        ],
+        "test": "Replace the learned vocabulary with a fixed hash space at the same memory cap. Report collisions on common terms and isolate districts.",
+        "line": 24,
+        "sha256": "a4fb0e5fd9ec0cb20bd1a9ba33876e20ddad322356db10ce2ad470ff45291d0e"
+      },
+      {
+        "rank": 2,
+        "team": "Abhishek",
+        "methods": [
+          "text"
+        ],
+        "path": [
+          "Structured expense fields",
+          "text representation",
+          "label prediction"
+        ],
+        "test": "Compare concatenated text with field-specific text using the same learner. Keep repeated accounts together.",
+        "line": 25,
+        "sha256": "31e32ad9df8ec2894704952662627502dcb91a55907104d8af6eb39db4300eca"
+      },
+      {
+        "rank": 3,
+        "team": "giba",
+        "methods": [
+          "boosting"
+        ],
+        "path": [
+          "Text fields",
+          "integer IDs",
+          "gradient boosting"
+        ],
+        "test": "Compare train-only IDs against one-hot fields. Permute ID order to detect artificial ordinal structure.",
+        "line": 26,
+        "sha256": "be7ef8ccc238aef55417b087b947b13bc7cd2ed23ca1e8af36ee6908e8383d9f"
+      }
+    ]
+  },
+  "snomed-ct-entity-linking": {
+    "title": "Entity linking in long documents",
+    "tags": "text retrieval information extraction clinical named entities span synonyms",
+    "source": "https://github.com/drivendataorg/snomed-ct-entity-linking/blob/12416be7c7b93fc5642207ff07211dc985715219/README.md",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "KIRIs",
+        "methods": [
+          "dictionary"
+        ],
+        "path": [
+          "Section and phrase",
+          "synonym lookup",
+          "concept ID"
+        ],
+        "test": "Remove section keys from the same dictionary. Report span recall and ambiguity on unseen documents.",
+        "line": 22,
+        "sha256": "502d380f098af2e78b33f252507592c47c165b15af3b0afa8f9062aa089fa0eb"
+      },
+      {
+        "rank": 2,
+        "team": "SNOBERT",
+        "methods": [
+          "ner",
+          "retrieval"
+        ],
+        "path": [
+          "BERT entity detector",
+          "span embedding",
+          "nearest concept"
+        ],
+        "test": "Freeze detected spans. Compare embedding lookup with a lexical matcher on the same candidate vocabulary.",
+        "line": 23,
+        "sha256": "7767d4e4685ca8ffe22a12c6ef874f53e31c26652f633f62678844406c3855e3"
+      },
+      {
+        "rank": 3,
+        "team": "MITEL-UNIUD",
+        "methods": [
+          "lora",
+          "retrieval"
+        ],
+        "path": [
+          "Low-rank entity extractor",
+          "vector retrieval",
+          "span classification"
+        ],
+        "test": "Fix the span model and vary candidate depth. Trace candidate recall, final linking precision and latency separately.",
+        "line": 24,
+        "sha256": "ca65cc07b021832be33380b259a82c10bbdd5fc0fb80d4c3a22341cee53d863e"
+      }
+    ]
+  },
+  "youth-mental-health": {
+    "title": "Long document classification",
+    "tags": "text NLP documents classification context sequence",
+    "source": "https://github.com/drivendataorg/youth-mental-health/blob/2f3236a0b0079336bd8fac68af12d297cce206f3/README.md",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "kbrodt",
+        "methods": [
+          "lora",
+          "transformer"
+        ],
+        "path": [
+          "Long-context encoders",
+          "low-rank tuning",
+          "ensemble"
+        ],
+        "test": "Train one encoder with and without adapters using the same token budget. Group all documents by case.",
+        "line": 35,
+        "sha256": "96792ae5e524c282cd003e447ce3d8a49e7871cd647f6ea82229828d0240c5f2"
+      },
+      {
+        "rank": 2,
+        "team": "D and T",
+        "methods": [
+          "transformer",
+          "blending"
+        ],
+        "path": [
+          "DeBERTa and Longformer",
+          "weighted predictions"
+        ],
+        "test": "Compare an equal mixture with weights learned on out-of-fold predictions. Break down gain by document length.",
+        "line": 36,
+        "sha256": "72ce77d0308f0120d969ff89008163fa0cf9f12f91e0a6018074c466a0e5c84e"
+      },
+      {
+        "rank": 3,
+        "team": "dylanliu",
+        "methods": [
+          "synthetic",
+          "soft-labels"
+        ],
+        "path": [
+          "Generated examples",
+          "soft targets",
+          "fine-tuned classifiers"
+        ],
+        "test": "Keep optimizer steps fixed and swap in generated training rows. Check near duplicates before scoring on untouched real cases.",
+        "line": 37,
+        "sha256": "494fa4f1e93dd8b1a877dfe77ce613b100bc8030b048979b6746bb2ae6253ae9"
+      }
+    ]
+  },
+  "cloud-cover": {
+    "title": "Cloud segmentation",
+    "tags": "vision satellite imagery geospatial masks segmentation",
+    "source": "https://github.com/drivendataorg/cloud-cover/blob/f08d3cc3632cbc21336c2c02255583f0a5027a90/README.md",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "adityakumarsinha",
+        "methods": [
+          "augmentation",
+          "unet"
+        ],
+        "path": [
+          "Low-cover augmentation",
+          "two U-Net backbones",
+          "fold average"
+        ],
+        "test": "Add only the low-coverage transform. Measure false positives on clear scenes at fixed recall.",
+        "line": 26,
+        "sha256": "226f7b49c5b86c98e15dd93a57ceb04c75fc078337a40de18147da70be916808"
+      },
+      {
+        "rank": 2,
+        "team": "Team IG NB",
+        "methods": [
+          "tta",
+          "unet"
+        ],
+        "path": [
+          "Repeated splits",
+          "U-Net++",
+          "transformed views at inference"
+        ],
+        "test": "Run a frozen network on identity and invertible views. Score mapped-back masks on held locations and report compute.",
+        "line": 27,
+        "sha256": "6ba69343204c24b2b74dfda9e3028d8efd0f3e1163d028ca5bdf4f048242cf30"
+      },
+      {
+        "rank": 3,
+        "team": "Victor",
+        "methods": [
+          "group-cv",
+          "unet"
+        ],
+        "path": [
+          "Location split",
+          "diverse encoders",
+          "site-level Jaccard"
+        ],
+        "test": "Compute pooled and site-averaged IoU on the same masks. Test whether large sites dominate model selection.",
+        "line": 28,
+        "sha256": "3c42aec1e2889e50fd1e6da2f7ea6189b1c2b4fb2682c1edfd1ea71edeaca9c4"
+      }
+    ]
+  },
+  "kelp-wanted": {
+    "title": "Mapping kelp from satellite images",
+    "tags": "vision image segmentation geospatial masks satellite tiles",
+    "source": "https://github.com/drivendataorg/kelp-wanted/blob/8a64163e1c9ede82bf69dbed0f9ee27a074fb7d5/README.md",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "Team Epoch IV",
+        "methods": [
+          "logits",
+          "threshold"
+        ],
+        "path": [
+          "Diverse segmenters",
+          "weighted logits",
+          "threshold"
+        ],
+        "test": "With identical folds and models compare probability averaging with logit averaging. Fit each cutoff on development sites only.",
+        "line": 27,
+        "sha256": "cd3014d8be49971fb2880e8fd466f7bf29d81c0719f226488601c8f565925d38"
+      },
+      {
+        "rank": 2,
+        "team": "xultaeculcis",
+        "methods": [
+          "sampling",
+          "unet"
+        ],
+        "path": [
+          "Tile-type sampling",
+          "spectral features",
+          "U-Net ensemble"
+        ],
+        "test": "Change only how often mostly-water tiles are seen. Check empty tiles and coastlines on unseen scenes.",
+        "line": 28,
+        "sha256": "198329616ef263bdcb9c923913aa5cec0de658a1207ac51307ff74653de8a29f"
+      },
+      {
+        "rank": 3,
+        "team": "ouranos",
+        "methods": [
+          "masking",
+          "unet"
+        ],
+        "path": [
+          "Selected bands",
+          "multiple segmenters",
+          "threshold and land mask"
+        ],
+        "test": "Apply the land mask to the same forecasts. Count lost true boundary pixels with ambiguous coastline labels.",
+        "line": 29,
+        "sha256": "a32e09dd01c2d1a007721f8882438f10583a149cf376fea8dc7be537fd0cd026"
+      }
+    ]
+  },
+  "image-similarity-challenge": {
+    "title": "Image similarity, matching track",
+    "tags": "vision retrieval duplicates ranking copies local descriptors matching",
+    "source": "https://github.com/drivendataorg/image-similarity-challenge/blob/f135be1913623201add657c59642ec829d159272/README.md",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "VisionForce",
+        "methods": [
+          "retrieval",
+          "augmentation"
+        ],
+        "path": [
+          "Transformed examples",
+          "global search",
+          "local verification"
+        ],
+        "test": "Recheck top matches with local correspondences. Keep candidate count fixed and split original images with their copies.",
+        "line": 39,
+        "sha256": "a7aef64aec5038c5c42cf16be7786cc5915770577b4365b4843d1e826ee70b56"
+      },
+      {
+        "rank": 2,
+        "team": "separate",
+        "methods": [
+          "transformer",
+          "rerank"
+        ],
+        "path": [
+          "Query and reference pair",
+          "joint vision transformer",
+          "match score"
+        ],
+        "test": "Rerank the same shortlist with paired images. Track recall at rank one and total query latency.",
+        "line": 40,
+        "sha256": "d7b84406c5fc8963b83c0eb19dab6803757dff83e9daf020c0cf6139b4c9806a"
+      },
+      {
+        "rank": 3,
+        "team": "imgFp",
+        "methods": [
+          "retrieval",
+          "local-features"
+        ],
+        "path": [
+          "Global descriptors and local keypoints",
+          "candidate union"
+        ],
+        "test": "Budget the same number of candidates for global-only and combined retrieval. Compare recall under cropping.",
+        "line": 41,
+        "sha256": "60646f02d59c2006c9282061c1899a2921df9ee2df8bde450a384be6f2329005"
+      }
+    ]
+  },
+  "power-laws-forecasting": {
+    "title": "Building energy forecasting",
+    "tags": "forecasting time series demand energy consumption tabular regression lags",
+    "source": "https://github.com/drivendataorg/power-laws-forecasting/blob/cc4c30fb433eef98a0c83a834c8350dfa9e0462a/README.md",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "slonoslon",
+        "methods": [
+          "lags",
+          "lightgbm"
+        ],
+        "path": [
+          "Historical aggregates",
+          "LightGBM",
+          "consumption"
+        ],
+        "test": "Compare one rolling weekly statistic against a calendar control. Shift observations by release delay and forecast horizon.",
+        "line": 27,
+        "sha256": "a03e758a83b70475137c88b0a1a7be12ae0bdb49f63737367d30a1459e6cefcd"
+      },
+      {
+        "rank": 2,
+        "team": "jacquespeeters",
+        "methods": [
+          "time-cv",
+          "lightgbm"
+        ],
+        "path": [
+          "Chronological tuning",
+          "full refit",
+          "average tree sizes"
+        ],
+        "test": "Freeze the iteration count at an earlier origin. Compare one set of leaves against three sizes over later origins.",
+        "line": 28,
+        "sha256": "b57e5454f446d5f13c389f09e8affc1637306cef4268ae000a4190131c65bdef"
+      },
+      {
+        "rank": 3,
+        "team": "willkoehrsen",
+        "methods": [
+          "forest",
+          "blending"
+        ],
+        "path": [
+          "Time and weather",
+          "two forest families",
+          "mean prediction"
+        ],
+        "test": "Use only forecasts available at issue time. Compare single and mixed forest families at fixed total tree count.",
+        "line": 29,
+        "sha256": "9220b82a6f5f624c4324d752db3b93b075f208c5b2b7dc7b3eca99315cc2a56a"
+      }
+    ]
+  },
+  "power-laws-cold-start": {
+    "title": "Energy demand with short histories",
+    "tags": "cold start forecasting time series demand energy consumption new entities",
+    "source": "https://github.com/drivendataorg/power-laws-cold-start/blob/a22192b86b31c9f9f9f55cf108f1c3aa9c9ce9b1/README.md",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "last_minute_team",
+        "methods": [
+          "lstm",
+          "clustering"
+        ],
+        "path": [
+          "Building clusters and calendar",
+          "variable-length networks and linear model",
+          "average"
+        ],
+        "test": "Fit clusters inside each split and assign new sites using only their first readings. Compare with one global model by history length.",
+        "line": 27,
+        "sha256": "78b38871c3391591f54fb25fa4cfac5ed3a3e0dbd576927b5f928425212bd02a"
+      },
+      {
+        "rank": 2,
+        "team": "valilenk",
+        "methods": [
+          "hierarchy"
+        ],
+        "path": [
+          "Calendar features",
+          "hourly network",
+          "daily and weekly sums"
+        ],
+        "test": "Compare summed hourly predictions with direct daily forecasts at identical origins. Test coherence and daily error separately.",
+        "line": 28,
+        "sha256": "4ed5c35ef21973a23635fb54fe766df727dc67e411337330a38a4ab260a2d658"
+      },
+      {
+        "rank": 3,
+        "team": "LastRocky",
+        "methods": [
+          "lstm",
+          "lightgbm"
+        ],
+        "path": [
+          "Separate hourly and daily models",
+          "longer forecasts from daily estimates"
+        ],
+        "test": "Compare a second horizon-specific head at equal training cost. Hold entire buildings out for confirmation.",
+        "line": 29,
+        "sha256": "7fd036ee5f8b2a7f0160ddd21456b202085f9269b91404b36256922276c2461b"
+      }
+    ]
+  },
+  "wind-dependent-variables": {
+    "title": "Storm intensity from image sequences",
+    "tags": "vision image video forecasting temporal satellite storms motion",
+    "source": "https://github.com/drivendataorg/wind-dependent-variables/blob/f111dcbd0023678caa80db877e6feec1630eb4ce/README.md",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "vecxoz",
+        "methods": [
+          "lags",
+          "blending"
+        ],
+        "path": [
+          "Triplets of prior frames",
+          "temporal encoders",
+          "greedy ensemble"
+        ],
+        "test": "Compare one current frame repeated with the same model fed three causal frames. Hold out entire storms.",
+        "line": 27,
+        "sha256": "58dbba88da6b656718c44acf99e96a1e18990292422ed1f5c94591a19238b0c1"
+      },
+      {
+        "rank": 2,
+        "team": "KarimAmer",
+        "methods": [
+          "tta",
+          "lags"
+        ],
+        "path": [
+          "Frames at several strides",
+          "fine-tuned CNN",
+          "multiple inference views"
+        ],
+        "test": "Fix frame count and vary the sampling stride. Score by storm age at identical issue times.",
+        "line": 28,
+        "sha256": "a7d47f23de56080ecf1d039446482c55dc39bc527f1b727e3e962d8d14e9818d"
+      },
+      {
+        "rank": 3,
+        "team": "Daniel_FG",
+        "methods": [
+          "optical-flow",
+          "gru"
+        ],
+        "path": [
+          "Images at multiple depths and optical flow",
+          "temporal models"
+        ],
+        "test": "Add a past-only motion stream at fixed history depth. Check accuracy around rapid transitions and missing frames.",
+        "line": 29,
+        "sha256": "68a4c279d86b1162eb538ae857fdf15c4a75e51b85e85af83253f15b16b2c7b2"
+      }
+    ]
+  },
+  "nasa-airport-pushback": {
+    "title": "Airport delay prediction",
+    "tags": "tabular regression forecasting airports federated transport delays",
+    "source": "https://github.com/drivendataorg/nasa-airport-pushback/blob/09f2f5d2940dd6b63b93115a0e9fb9e8a964c700/README.md",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "Team CDS",
+        "methods": [
+          "catboost",
+          "specialists"
+        ],
+        "path": [
+          "Airport split",
+          "local CatBoost ensembles"
+        ],
+        "test": "Compare one pooled model with airport ID to local models. Report both traffic-weighted and small-airport errors over future weeks.",
+        "line": 24,
+        "sha256": "d99c9fbf0e158c107475c4d2ecafc7a263d3817fdb0cdeee3c0c4280727719c3"
+      },
+      {
+        "rank": 2,
+        "team": "Moles",
+        "methods": [
+          "catboost",
+          "federated"
+        ],
+        "path": [
+          "Airline tree outputs",
+          "federated convolutional model"
+        ],
+        "test": "Compare a linear head on the same tree outputs. Cross-fit training predictions and separate airlines at evaluation.",
+        "line": 25,
+        "sha256": "9d0e13aa718609829345ca944c4afe00881d9f3b28d79b5983ad8c792f753436"
+      },
+      {
+        "rank": 3,
+        "team": "Oracle 2",
+        "methods": [
+          "xgboost",
+          "residual"
+        ],
+        "path": [
+          "Airport regressor",
+          "overestimate classifier",
+          "corrected delay"
+        ],
+        "test": "Learn the correction from out-of-fold residual signs only. Compare severe delays and ordinary cases with a frozen first stage.",
+        "line": 26,
+        "sha256": "722559d504cd75174beb2a3f937ff244e55c05af552a93507807fa2d6a189791"
+      }
+    ]
+  },
+  "rinse-over-run": {
+    "title": "Process prediction from partial sensor traces",
+    "tags": "time series sensors tabular regression incomplete history early forecasting",
+    "source": "https://github.com/drivendataorg/rinse-over-run/blob/853c18c20700279482ddcfaadcad818c814f34c8/README.md",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "Fatima Yamaha",
+        "methods": [
+          "stacking",
+          "catboost"
+        ],
+        "path": [
+          "Process summaries",
+          "out-of-sample regressors",
+          "boosted stack"
+        ],
+        "test": "Add cross-fitted predictions to the same summaries. Keep every prefix of a process in one fold.",
+        "line": 26,
+        "sha256": "4a99711da15b9230989d6a4e3779fb2b91e8ce2a266c30ed28b2c41149edd161"
+      },
+      {
+        "rank": 2,
+        "team": "Contiamo",
+        "methods": [
+          "augmentation",
+          "log-target"
+        ],
+        "path": [
+          "Truncated processes",
+          "summary features",
+          "log-target boosting"
+        ],
+        "test": "Hold target scale fixed and vary prefix cropping. Score prefixes separately using the expected deployment mix.",
+        "line": 27,
+        "sha256": "15d96921cb0bd085c71fc6d3503aeba34c90e8d27df5f6b015c21749adb68681"
+      },
+      {
+        "rank": 3,
+        "team": "arindam43",
+        "methods": [
+          "specialists",
+          "lightgbm"
+        ],
+        "path": [
+          "Observed phase summaries",
+          "four stage-specific models"
+        ],
+        "test": "Compare one model with a phase ID against per-phase fits. Recompute every feature using the available prefix.",
+        "line": 28,
+        "sha256": "fb6e93480b42bfcadeb4d88ea8fbb2d76124a066228a1a9f1fc53fe85dfd9ff8"
+      }
+    ]
+  },
+  "mars-spectrometry-gcms": {
+    "title": "Compound detection in spectra",
+    "tags": "signals spectra time series classification multilabel convolution",
+    "source": "https://github.com/drivendataorg/mars-spectrometry-gcms/blob/ed681b7aac89315d2330affa2ce110180d091e04/README.md",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "nvnn",
+        "methods": [
+          "transformer",
+          "channels"
+        ],
+        "path": [
+          "Multiple transformations",
+          "temporal event detection and image CNN",
+          "blend"
+        ],
+        "test": "Add one alternate normalization channel at fixed architecture. Separate samples by acquisition batch.",
+        "line": 26,
+        "sha256": "4f95d0603f0136cb48d4048062ee9c61cff076df37a20db6e991f08d78ef47ff"
+      },
+      {
+        "rank": 2,
+        "team": "dmitryakonovalov",
+        "methods": [
+          "channels",
+          "blending"
+        ],
+        "path": [
+          "Variable time bins",
+          "multiple pretrained image classifiers",
+          "blend"
+        ],
+        "test": "Compare a second bin width against a second seed. Hold spectra from the same sample together.",
+        "line": 27,
+        "sha256": "fb9e7597823eb9ee1a570cf7a10f4f68b98aebac35901642232ec624bf81ded5"
+      },
+      {
+        "rank": 3,
+        "team": "ouranos",
+        "methods": [
+          "logistic",
+          "blending"
+        ],
+        "path": [
+          "Selected features and spectral maps",
+          "linear and CNN predictions",
+          "blend"
+        ],
+        "test": "Check whether a linear branch adds information after the CNN. Fit combination weights only on cross-fitted outputs.",
+        "line": 28,
+        "sha256": "c7ac90dfb15a5b7a59a154878fd80ed6879b63599ccfdf9c52de5c3ec9fc2387"
+      }
+    ]
+  }
+}
