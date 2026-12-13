@@ -11,6 +11,8 @@ Read the project's existing evaluator, journal and lessons before spending a sea
 
 For [Lab](../../benchmarks/system/LAB.md), preserve each branch's observation, hypothesis, implementation, falsifier and supporting source if available. Deduplicate identical implementations and retain both reasons. Record later allocations and their development evidence. Keep first, revised and selected controls identifiable. Report failed attempts, nested searches and additional resources separately from the top-level fit count.
 
+A [paper registration](../../benchmarks/system/PAPERS.md) captures two readings and an unmeasured test. Link its digest to this trial. Record selection costs alongside training costs. After one wave, freeze the proposed lesson and a competing policy before grading the next.
+
 ## Before measurement
 
 Record one short entry per comparison or prespecified batch. Give it an ID and a timestamp.

@@ -28,6 +28,8 @@ For a complete solution, preserve the agent's own first model before importing l
 
 Run [study](../../benchmarks/campaign/STUDY.md) on the task and development data when outside research is permitted. It links mathematical checks, papers, ranked comparisons, source locations and measured reversals. Follow primary links and check for newer work. Use the smallest relevant evidence set. For solution-blind work skip retrieval until the plan is frozen and follow its exclusions.
 
+For an empirical second attempt, pair a [reviewed paper](../../benchmarks/system/PAPERS.md) with its strongest competing explanation. For independent rows with accuracy as the objective, consider [classification repair](../../benchmarks/system/REPAIR.md). For market decisions read [the cost test](../../benchmarks/system/CROSSING.md).
+
 ## Explore independent alternatives
 
 For a supported single-target CSV and a budget of at least three complete trials, use [Lab](../../benchmarks/system/LAB.md). Keep the agent's first solution as the control. Set the purpose before training. Give branch A development observations alone and branch B filtered research and relevant past failures. Keep both drafts separate until frozen. If solution access is forbidden, obey the benchmark rules and omit retrieval where required. Generalize this workflow to a native evaluator for other modalities.

@@ -11,6 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 RESEARCH = ROOT / "benchmarks/campaign"
 COMMANDS = {
+    "papers": ("ml_system.papers", "Read paired research claims and register a transfer test"),
     "repair": ("ml_system.repair", "Compare classification repairs against a preserved linear attempt"),
     "crossing": ("ml_system.crossing", "Stress-test six short-horizon rules on recorded quotes"),
     "reflect": ("ml_system.reflect", "Seal an answer before opening references, then measure each gap"),

@@ -6,6 +6,12 @@
 
 The [original comparison](benchmarks/release/comparisons.json) and [seventh reference panel](benchmarks/release/documents-c82.json) are separate records. Use `python -m superml benchmarks` to recompute the review totals, model comparisons and task medians from the local files. The [full verification](#reproduce) also checks 28 external files.
 
+## Does adapting to development errors improve accuracy?
+
+[100 classification tasks](benchmarks/system/REPAIR.md) gave 62 wins, 33 ties and 5 losses against the initial linear model. Against stronger fixed alternatives the tally was 27 / 49 / 24. A specialized policy lost by 0.53 percentage points on 36 additional tasks. The agent comparisons below use a different experimental design.
+
+[Six short-horizon market rules](benchmarks/system/CROSSING.md) were measured against delayed crossing and abstention on recorded BTCUSDT quotes. Every active rule lost at an assumed 0.5 basis points per side on the later files at 250 ms.
+
 ## Does better retrieval improve predictions?
 
 The [catalogue reader](benchmarks/system/READERS.md) found the annotated ID in the top five for 50 of 50 Russian prompts. The saved dense fusion run found 31. In a separate three-task comparison, the final predictions matched exactly under both full and lightweight review. The [conditional fill study](benchmarks/system/FLOW.md) reports a small gain with an uncertain final interval. The [retrospective protocol](benchmarks/system/REFLECT.md) retains the unsuccessful tests as well.

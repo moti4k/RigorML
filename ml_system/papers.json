@@ -1,0 +1,464 @@
+[
+  {
+    "id": "1910.13051",
+    "title": "ROCKET",
+    "topic": "series",
+    "read_with": "2012.08791",
+    "scope": "UCR univariate problems, random convolutions and a linear readout",
+    "reported": "Pooling positive responses preserves information missed by a single maximum.",
+    "limit": "The response distribution can discard ordering or a unique rare event.",
+    "test": "Fix filters and folds. Compare maximum alone, coverage alone and both. Reject redundancy at equal latency.",
+    "anchors": [
+      {
+        "page": 8,
+        "find": "proportion of positive values"
+      },
+      {
+        "page": 24,
+        "find": "only ppv"
+      }
+    ],
+    "sha256": "b58acd66dbd188978fc379f6949a4ea26c3c97aeaf6a27f5f16ccc182628df7a"
+  },
+  {
+    "id": "2012.08791",
+    "title": "MiniRocket",
+    "topic": "series",
+    "read_with": "2102.00457",
+    "scope": "Classification archives, constrained kernels against random kernels",
+    "reported": "Fixed contrasts at many dilations with fitted thresholds offered a much faster transform at similar accuracy.",
+    "limit": "Thresholds learned before a split allow held samples to choose features. Our small bank differs from the paper.",
+    "test": "Fit quantiles on train only. Compare against aligned logistic regression and measure the latency of each transform.",
+    "anchors": [
+      {
+        "page": 4,
+        "find": "assign quantiles"
+      },
+      {
+        "page": 8,
+        "find": "increases accuracy"
+      }
+    ],
+    "sha256": "9eedb99f33acdf5c0ffd400004f029e158101ef0115cc4dec7cd5e975db9bad8"
+  },
+  {
+    "id": "2102.00457",
+    "title": "MultiRocket",
+    "topic": "series",
+    "read_with": "2012.08791",
+    "scope": "Time series archives, changes to inputs and pooling",
+    "reported": "Differences and additional pooling supplied complementary information in the reported ablations.",
+    "limit": "A wider representation changes feature count. Differencing can amplify sensor noise.",
+    "test": "Compare levels alone and levels plus changes. Match width in a follow-up before attributing a causal effect to differences.",
+    "anchors": [
+      {
+        "page": 16,
+        "find": "Ablation study"
+      },
+      {
+        "page": 17,
+        "find": "four pooling operators"
+      }
+    ],
+    "sha256": "9e05d4eba9ca69ecc5e0016731f10225a7370c8b68367156e3eb56bcdb8a8bc3"
+  },
+  {
+    "id": "2207.08815",
+    "title": "Why do tree-based models still outperform deep learning on tabular data?",
+    "topic": "table",
+    "read_with": "2305.02997",
+    "scope": "Medium-sized table benchmarks, trees against deep networks with transformed inputs",
+    "reported": "Irrelevant coordinates and irregular target functions challenged standard neural architectures.",
+    "limit": "A rotation experiment changes the coordinate system and may erase the meaning of category codes.",
+    "test": "Hold the encoding and folds constant. Add noise columns to matched model pairs and check ranking stability.",
+    "anchors": [
+      {
+        "page": 7,
+        "find": "rotationally invariant"
+      },
+      {
+        "page": 26,
+        "find": "Uninformative features"
+      }
+    ],
+    "sha256": "3baeb241e4f50981deb6e8e81f29192b1a84f1abde990d5fe8df4e594d993d6f"
+  },
+  {
+    "id": "2305.02997",
+    "title": "When Do Neural Nets Outperform Boosted Trees on Tabular Data?",
+    "topic": "table",
+    "read_with": "2106.11959",
+    "scope": "176 datasets comparing classical, tree and neural models",
+    "reported": "The relevance of tuning and data irregularity varied across datasets. Several simple models were competitive.",
+    "limit": "The reported ranking depends on the tuning budget and dataset mix. A randomized forest is a different estimator.",
+    "test": "Compare a linear baseline, trees and a fixed mixture. Include the cost of choosing among them in the held-out comparison.",
+    "anchors": [
+      {
+        "page": 3,
+        "find": "irregular"
+      },
+      {
+        "page": 22,
+        "find": "hyperparameter tuning"
+      }
+    ],
+    "sha256": "b2c765b3bc4b0cc628a98151197be250cfb2aa1515d1a3fbc0c6c2aea527930a"
+  },
+  {
+    "id": "2106.11959",
+    "title": "Revisiting Deep Learning Models for Tabular Data",
+    "topic": "table",
+    "read_with": "2207.08815",
+    "scope": "Tuned tabular neural baselines against boosted trees",
+    "reported": "A well-tuned residual network and feature-token transformer were strong baselines across the tested tasks.",
+    "limit": "Tokenization and regularization alter both memory costs and capacity. Neither architecture won everywhere.",
+    "test": "Test a residual MLP before attention. Freeze input processing and count validation queries as well as accelerator time.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "conventional"
+      },
+      {
+        "page": 7,
+        "find": "outperform GBDT"
+      }
+    ],
+    "sha256": "f2faa32ffd8c15ed8534677f978dc02730fdbe1f94e9c9557ada6aa19163478d"
+  },
+  {
+    "id": "1512.03492",
+    "title": "Queue Imbalance as a One-Tick-Ahead Price Predictor",
+    "topic": "trading",
+    "read_with": "1011.6402",
+    "scope": "Nasdaq equities grouped by tick size, next mid-price direction",
+    "reported": "The imbalance signal was stronger for large-tick stocks in that sample.",
+    "limit": "An event-defined next tick can be much sooner or later than a fixed holding period. Crypto has different fees and depth.",
+    "test": "Use only past quotes. Compare next-tick direction with fixed-clock crossing after delay and record unavailable exits.",
+    "anchors": [
+      {
+        "page": 9,
+        "find": "small-tick stocks"
+      },
+      {
+        "page": 27,
+        "find": "logistic regression fits"
+      }
+    ],
+    "sha256": "a5051285adfe2d8a2d7f46a758486f357d556a46a964bc89b245de7e7a0bc338"
+  },
+  {
+    "id": "1011.6402",
+    "title": "The Price Impact of Order Book Events",
+    "topic": "trading",
+    "read_with": "1512.03492",
+    "scope": "NYSE TAQ stocks, short-interval order flow and price changes",
+    "reported": "Signed best-quote flow explained contemporaneous changes with a sensitivity related to depth.",
+    "limit": "Concurrent explanatory power can disappear completely once features precede the entry clock.",
+    "test": "End the flow window at decision time. Compare delayed entries with a queue-only rule and with abstaining after costs.",
+    "anchors": [
+      {
+        "page": 7,
+        "find": "instantaneous price impact"
+      },
+      {
+        "page": 3,
+        "find": "inversely proportional"
+      }
+    ],
+    "sha256": "40d1d5f0baf7944a1b9f4c12d3644038e657acf4a3dfb500b2057c2269edd25f"
+  },
+  {
+    "id": "2203.10716",
+    "title": "Forecast Evaluation for Data Scientists",
+    "topic": "forecast",
+    "read_with": "2308.07832",
+    "scope": "Methodological review of forecast evaluation with worked examples",
+    "reported": "Unfair references, leakage and unsuitable errors can distort rankings.",
+    "limit": "An expanding forecast origin may hide a regime change. Short histories give few independent origins.",
+    "test": "Use release-time joins, seasonal naive and multiple origins. Report per-horizon losses and repeat after shifting availability by one period.",
+    "anchors": [
+      {
+        "page": 12,
+        "find": "Data Leakage"
+      },
+      {
+        "page": 3,
+        "find": "competitive benchmarks"
+      }
+    ],
+    "sha256": "855ffcc9a34ab7875ed2f0ba293ae9728da063898ef76ea8744014581435db4a"
+  },
+  {
+    "id": "2104.08663",
+    "title": "BEIR",
+    "topic": "retrieval",
+    "read_with": "2307.03172",
+    "scope": "Heterogeneous zero-shot retrieval datasets comparing sparse and neural methods",
+    "reported": "BM25 was a robust reference. Re-ranking and late interaction generalized well at a cost.",
+    "limit": "A missed item cannot be recovered by reordering a fixed shortlist. Relevance labels can be incomplete.",
+    "test": "Log candidate recall, then ranking, then task score. Repeat with full reading and inspect one high-value omission.",
+    "anchors": [
+      {
+        "page": 3,
+        "find": "rely on BM25"
+      },
+      {
+        "page": 7,
+        "find": "generalize well"
+      }
+    ],
+    "sha256": "1925755aeb627123d1a63c66f02e5aa2432f7e92751a02bea7c8c3b6bbb6ec33"
+  },
+  {
+    "id": "2307.03172",
+    "title": "Lost in the Middle",
+    "topic": "retrieval",
+    "read_with": "2104.08663",
+    "scope": "Multi-document question answering and key retrieval with varied evidence position",
+    "reported": "Performance could drop with evidence placed in the middle of long inputs.",
+    "limit": "Position effects depend on the reader and task. More documents can add distractors.",
+    "test": "Move the same gold item across positions and compare duplicate-free chunks against one long prompt on held-out questions.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "middle of their input"
+      },
+      {
+        "page": 5,
+        "find": "beginning or end"
+      }
+    ],
+    "sha256": "653b29619eae2ae4b361d7bdcdc06db4bedcb1b0eabe31814036beca8c1af0b1"
+  },
+  {
+    "id": "1706.04599",
+    "title": "On Calibration of Modern Neural Networks",
+    "topic": "probability",
+    "read_with": "2308.07832",
+    "scope": "Vision and text classifiers, post-hoc calibration methods",
+    "reported": "A scalar fitted on independent logits improved calibration on many studied models.",
+    "limit": "A common positive temperature preserves the top class and cannot solve ranking errors. ECE depends on bins.",
+    "test": "Fit on an inner calibration partition. Check log loss, Brier and reliability under a later shift with accuracy held constant.",
+    "anchors": [
+      {
+        "page": 5,
+        "find": "validation set"
+      },
+      {
+        "page": 7,
+        "find": "temperature scaling"
+      }
+    ],
+    "sha256": "cb654a65acb785ed4387d6c2db1301d065075dddc2d363676836a2f2a14bc50d"
+  },
+  {
+    "id": "1710.09412",
+    "title": "mixup",
+    "topic": "vision",
+    "read_with": "2004.10934",
+    "scope": "Supervised image experiments, interpolation against empirical risk minimization",
+    "reported": "Mixing examples and targets improved generalization in several settings. Large mixing strengths could underfit.",
+    "limit": "Some targets have no valid convex combination. Related images can leak across random splits.",
+    "test": "Check target semantics. Freeze augmentations and compare on source-held images with rare-class and calibration slices.",
+    "anchors": [
+      {
+        "page": 6,
+        "find": "amount of memorization"
+      },
+      {
+        "page": 5,
+        "find": "leads to underfitting"
+      }
+    ],
+    "sha256": "d477fc9b3c5232669126d84406f17ae8261d19db8ebddfcb25ad995ca09b47e3"
+  },
+  {
+    "id": "2004.10934",
+    "title": "YOLOv4",
+    "topic": "vision",
+    "read_with": "1710.09412",
+    "scope": "Detection on COCO with augmentation, backbone and training ablations",
+    "reported": "The study reports efficiency and accuracy for combinations that include multi-image augmentation.",
+    "limit": "An entire detector stack does not isolate a mosaic effect. Cropping can erase small boxes.",
+    "test": "Toggle only mosaic on the same backbone. Check box validity, small-object AP, training steps and serving latency.",
+    "anchors": [
+      {
+        "page": 6,
+        "find": "Mosaic represents"
+      },
+      {
+        "page": 9,
+        "find": "Ablation Studies"
+      }
+    ],
+    "sha256": "531196e36fc7e5e4190328039882671aba0ec1c6e2518102183eaf926635f502"
+  },
+  {
+    "id": "1607.01759",
+    "title": "Bag of Tricks for Efficient Text Classification",
+    "topic": "text",
+    "read_with": "1902.00751",
+    "scope": "Supervised text classification with fastText and larger references",
+    "reported": "Local word order from n-grams improved several text benchmarks at low training cost.",
+    "limit": "Near duplicates and author signatures can dominate random partitions.",
+    "test": "Group by source and deduplicate. Compare unigrams, bigrams and character features with latency and unseen-author accuracy.",
+    "anchors": [
+      {
+        "page": 3,
+        "find": "without bigrams"
+      },
+      {
+        "page": 3,
+        "find": "adding bigram information"
+      }
+    ],
+    "sha256": "6cbcf620c2537ed54dfb9ed0d843a83689b82dc41dcd305bfb2e82425d4d7906"
+  },
+  {
+    "id": "1902.00751",
+    "title": "Parameter-Efficient Transfer Learning for NLP",
+    "topic": "text",
+    "read_with": "1607.01759",
+    "scope": "BERT adaptation across NLP tasks using lightweight modules versus full tuning",
+    "reported": "Adapters reduced task-specific storage while retaining much of the measured task quality.",
+    "limit": "Storage savings do not imply lower inference latency. Pretraining exposure may differ by language.",
+    "test": "Fix one allowed checkpoint and compare frozen features, adapters and full tuning at the same labeling budget.",
+    "anchors": [
+      {
+        "page": 4,
+        "find": "evaluate on GLUE"
+      },
+      {
+        "page": 4,
+        "find": "total number of BERT"
+      }
+    ],
+    "sha256": "7889e34caf5b786c378951be4b2f391234f5ff05ed61cba237b8281e3c94974b"
+  },
+  {
+    "id": "2211.10435",
+    "title": "Program-aided Language Models",
+    "topic": "agents",
+    "read_with": "2306.05685",
+    "scope": "Math and symbolic tasks with and without interpreter assistance",
+    "reported": "Separating program generation and calculation improved accuracy on several reasoning tasks.",
+    "limit": "A correct interpreter cannot detect the wrong problem formulation. Executable text is untrusted.",
+    "test": "Compare direct answers and checked structured operations. Use a fixed evaluator with no execution of arbitrary output.",
+    "anchors": [
+      {
+        "page": 14,
+        "find": "Python runtime"
+      },
+      {
+        "page": 17,
+        "find": "correct answer"
+      }
+    ],
+    "sha256": "388628b05575ce71a9e8c0dd3a371addcb293f3b4fe31f61d58f7ec99560597b"
+  },
+  {
+    "id": "2303.11366",
+    "title": "Reflexion",
+    "topic": "agents",
+    "read_with": "2410.07095",
+    "scope": "Language agents retrying coding, reasoning and decision tasks with feedback",
+    "reported": "Episodic feedback improved some repeated attempts.",
+    "limit": "Feedback might leak reference tests. Extra attempts alone can improve the best score.",
+    "test": "Compare equal retry budgets with feedback, fresh starts and shuffled feedback. Grade once on hidden cases.",
+    "anchors": [
+      {
+        "page": 4,
+        "find": "specific feedback"
+      },
+      {
+        "page": 9,
+        "find": "practical limitations"
+      }
+    ],
+    "sha256": "6059b6f89fea9959bd3dab553fbb97756a3dfb1b15e3cbab2fbf3ab6664333bd"
+  },
+  {
+    "id": "2306.05685",
+    "title": "Judging LLM-as-a-Judge",
+    "topic": "agents",
+    "read_with": "2211.10435",
+    "scope": "Assistant preferences and human judgments on MT-Bench and Chatbot Arena",
+    "reported": "Strong graders could agree with humans but showed order and style sensitivities.",
+    "limit": "An agreeable or longer answer may still fail measurable requirements.",
+    "test": "Swap answer order and blind authors. Escalate inconsistent judgments to human review. Keep executable metrics authoritative.",
+    "anchors": [
+      {
+        "page": 4,
+        "find": "position bias"
+      },
+      {
+        "page": 25,
+        "find": "swapping the order"
+      }
+    ],
+    "sha256": "1574982845157569b85c1214bfa9987000384d7a5e3b5fbdcc5a29afec59cb81"
+  },
+  {
+    "id": "2410.07095",
+    "title": "MLE-bench",
+    "topic": "competition",
+    "read_with": "2303.11366",
+    "scope": "Agent submissions on archived Kaggle competitions with independent grading",
+    "reported": "Agent performance depends on producing a valid artifact as well as obtaining a competitive metric.",
+    "limit": "Public archive exposure and contamination complicate an unseen-task claim.",
+    "test": "Preflight the schema with synthetic rows, seal the first submission, separate research access and retain all invalid runs.",
+    "anchors": [
+      {
+        "page": 4,
+        "find": "Public leaderboard"
+      },
+      {
+        "page": 8,
+        "find": "define contamination"
+      }
+    ],
+    "sha256": "1dab9a33edeab25ea359c4d6857d03512ccd47ed5782631031cfe8dcbebe7988"
+  },
+  {
+    "id": "2308.07832",
+    "title": "REFORMS",
+    "topic": "evaluation",
+    "read_with": "2410.07095",
+    "scope": "Reporting checklist for scientific prediction studies",
+    "reported": "The checklist asks for explicit assumptions, uncertainty, data provenance and validation design.",
+    "limit": "It is a reporting standard. Compliance alone supplies no measured gain.",
+    "test": "Record repeated units and label timing. Attempt to break the split, repeat with appropriate grouping and publish remaining dependencies.",
+    "anchors": [
+      {
+        "page": 5,
+        "find": "Uncertainty estimates"
+      },
+      {
+        "page": 13,
+        "find": "train-test split"
+      }
+    ],
+    "sha256": "bb687595303a8b48c6ad2d06436c57dee6eb02fefbe651d513ac8129a5a3f2b7"
+  },
+  {
+    "id": "1711.05101",
+    "title": "Decoupled Weight Decay Regularization",
+    "topic": "optimization",
+    "read_with": "2106.11959",
+    "scope": "Adaptive optimization with coupled penalties versus decoupled shrinkage",
+    "reported": "The two updates differ for adaptive optimizers and the tested models benefited from decoupling.",
+    "limit": "Schedule and regularized parameter groups can explain gains attributed to the optimizer.",
+    "test": "Verify one analytical update. Match step count and schedule, log effective parameter groups and compare held-out performance.",
+    "anchors": [
+      {
+        "page": 14,
+        "find": "L2 regularization"
+      },
+      {
+        "page": 15,
+        "find": "learning rate"
+      }
+    ],
+    "sha256": "9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8"
+  }
+]

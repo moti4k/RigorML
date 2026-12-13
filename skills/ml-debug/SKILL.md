@@ -11,6 +11,8 @@ Rank a few hypotheses by evidence and cost to falsify. For each, state the expec
 
 Apply the narrowest fix supported by the evidence and rerun the failing path. Report the verified effect, residual uncertainty, and any unrun checks. Record learned facts in the experiment journal.
 
+Inspect high-confidence errors and fragile class slices. For a proposed change, count corrected cases, new mistakes and unchanged errors by independent unit. Check for an unintended feature-count increase, extra tuning or data access. Compare with the [observed failures](../../benchmarks/system/REPAIR.md) before attributing a gain to a mechanism.
+
 ## When validation wins but deployment loses
 
 Reproduce the exact metric, mask and weights from the same raw predictions. Inspect availability clocks and cohort support before tuning. Decompose the loss by operating state, population share, label maturity and independent source. For each adverse state distinguish fewer eligible examples from a larger conditional error. A signal in a later period becomes a new hypothesis. Preserve the measured loss and reserve a different period for its test. See the [seasonal reversal](../../benchmarks/system/CHALLENGE.md).

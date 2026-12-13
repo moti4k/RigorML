@@ -1,0 +1,586 @@
+{
+  "lock": "d082560e42d0f4ee380293d4c02411795df5064ff1d763eb5b0c8bcc5147cf1d",
+  "summary": {
+    "all": {
+      "changed": 29,
+      "final": 0.786402180144675,
+      "fixed": {
+        "half": 0.7326975827774033
+      },
+      "linear": 0.6525812623390961,
+      "mean_delta": 0.13382091780557892,
+      "median_delta": 0.059225890619752516,
+      "tasks": 36,
+      "wtl": [
+        26,
+        8,
+        2
+      ]
+    },
+    "series": {
+      "changed": 20,
+      "final": 0.7806379311253872,
+      "fixed": {
+        "half": 0.7039365084782889,
+        "levels": 0.7624331088548701,
+        "levels_changes": 0.7719481759795812
+      },
+      "linear": 0.6099551020539679,
+      "mean_delta": 0.1706828290714192,
+      "median_delta": 0.092,
+      "tasks": 24,
+      "wtl": [
+        20,
+        4,
+        0
+      ]
+    },
+    "table": {
+      "changed": 9,
+      "final": 0.7979306781832506,
+      "fixed": {
+        "forest": 0.7963628253201666,
+        "half": 0.7902197313756316
+      },
+      "linear": 0.7378335829093524,
+      "mean_delta": 0.06009709527389826,
+      "median_delta": 0.010025062656641603,
+      "tasks": 12,
+      "wtl": [
+        6,
+        4,
+        2
+      ]
+    }
+  },
+  "tasks": {
+    "ACSF1": {
+      "broken": 6,
+      "corrected": 20,
+      "final": 76,
+      "fixed_correct": {
+        "half": 70,
+        "levels": 76,
+        "levels_changes": 79,
+        "linear": 62
+      },
+      "kind": "series",
+      "linear": 62,
+      "selected": "levels",
+      "test": 100
+    },
+    "Adiac": {
+      "broken": 23,
+      "corrected": 47,
+      "final": 307,
+      "fixed_correct": {
+        "half": 302,
+        "levels": 296,
+        "levels_changes": 307,
+        "linear": 283
+      },
+      "kind": "series",
+      "linear": 283,
+      "selected": "levels_changes",
+      "test": 391
+    },
+    "Car": {
+      "broken": 3,
+      "corrected": 5,
+      "final": 52,
+      "fixed_correct": {
+        "half": 54,
+        "levels": 53,
+        "levels_changes": 52,
+        "linear": 50
+      },
+      "kind": "series",
+      "linear": 50,
+      "selected": "levels_changes",
+      "test": 60
+    },
+    "ChlorineConcentration": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 3000,
+      "fixed_correct": {
+        "half": 2866,
+        "levels": 2385,
+        "levels_changes": 2616,
+        "linear": 3000
+      },
+      "kind": "series",
+      "linear": 3000,
+      "selected": "linear",
+      "test": 3840
+    },
+    "CinCECGTorso": {
+      "broken": 22,
+      "corrected": 676,
+      "final": 1276,
+      "fixed_correct": {
+        "half": 920,
+        "levels": 1198,
+        "levels_changes": 1276,
+        "linear": 622
+      },
+      "kind": "series",
+      "linear": 622,
+      "selected": "levels_changes",
+      "test": 1380
+    },
+    "Computers": {
+      "broken": 31,
+      "corrected": 91,
+      "final": 181,
+      "fixed_correct": {
+        "half": 160,
+        "levels": 177,
+        "levels_changes": 181,
+        "linear": 121
+      },
+      "kind": "series",
+      "linear": 121,
+      "selected": "levels_changes",
+      "test": 250
+    },
+    "CricketX": {
+      "broken": 15,
+      "corrected": 170,
+      "final": 262,
+      "fixed_correct": {
+        "half": 222,
+        "levels": 273,
+        "levels_changes": 262,
+        "linear": 107
+      },
+      "kind": "series",
+      "linear": 107,
+      "selected": "levels_changes",
+      "test": 390
+    },
+    "Crop": {
+      "broken": 725,
+      "corrected": 1454,
+      "final": 12272,
+      "fixed_correct": {
+        "half": 12272,
+        "levels": 12091,
+        "levels_changes": 12050,
+        "linear": 11543
+      },
+      "kind": "series",
+      "linear": 11543,
+      "selected": "half",
+      "test": 16800
+    },
+    "ECG5000": {
+      "broken": 42,
+      "corrected": 83,
+      "final": 4250,
+      "fixed_correct": {
+        "half": 4229,
+        "levels": 4250,
+        "levels_changes": 4246,
+        "linear": 4209
+      },
+      "kind": "series",
+      "linear": 4209,
+      "selected": "levels",
+      "test": 4500
+    },
+    "EOGHorizontalSignal": {
+      "broken": 34,
+      "corrected": 100,
+      "final": 209,
+      "fixed_correct": {
+        "half": 172,
+        "levels": 209,
+        "levels_changes": 201,
+        "linear": 143
+      },
+      "kind": "series",
+      "linear": 143,
+      "selected": "levels",
+      "test": 362
+    },
+    "Earthquakes": {
+      "broken": 10,
+      "corrected": 17,
+      "final": 101,
+      "fixed_correct": {
+        "half": 104,
+        "levels": 103,
+        "levels_changes": 101,
+        "linear": 94
+      },
+      "kind": "series",
+      "linear": 94,
+      "selected": "levels_changes",
+      "test": 139
+    },
+    "FordA": {
+      "broken": 34,
+      "corrected": 620,
+      "final": 1235,
+      "fixed_correct": {
+        "half": 1233,
+        "levels": 1224,
+        "levels_changes": 1235,
+        "linear": 649
+      },
+      "kind": "series",
+      "linear": 649,
+      "selected": "levels_changes",
+      "test": 1320
+    },
+    "FreezerRegularTrain": {
+      "broken": 11,
+      "corrected": 52,
+      "final": 2839,
+      "fixed_correct": {
+        "half": 2812,
+        "levels": 2839,
+        "levels_changes": 2841,
+        "linear": 2798
+      },
+      "kind": "series",
+      "linear": 2798,
+      "selected": "levels",
+      "test": 2850
+    },
+    "InsectWingbeatSound": {
+      "broken": 40,
+      "corrected": 153,
+      "final": 1267,
+      "fixed_correct": {
+        "half": 1267,
+        "levels": 1297,
+        "levels_changes": 1313,
+        "linear": 1154
+      },
+      "kind": "series",
+      "linear": 1154,
+      "selected": "half",
+      "test": 1980
+    },
+    "LargeKitchenAppliances": {
+      "broken": 18,
+      "corrected": 185,
+      "final": 314,
+      "fixed_correct": {
+        "half": 220,
+        "levels": 312,
+        "levels_changes": 314,
+        "linear": 147
+      },
+      "kind": "series",
+      "linear": 147,
+      "selected": "levels_changes",
+      "test": 375
+    },
+    "Meat": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 56,
+      "fixed_correct": {
+        "half": 56,
+        "levels": 55,
+        "levels_changes": 54,
+        "linear": 56
+      },
+      "kind": "series",
+      "linear": 56,
+      "selected": "linear",
+      "test": 60
+    },
+    "RefrigerationDevices": {
+      "broken": 65,
+      "corrected": 104,
+      "final": 178,
+      "fixed_correct": {
+        "half": 163,
+        "levels": 178,
+        "levels_changes": 189,
+        "linear": 139
+      },
+      "kind": "series",
+      "linear": 139,
+      "selected": "levels",
+      "test": 375
+    },
+    "ScreenType": {
+      "broken": 62,
+      "corrected": 92,
+      "final": 176,
+      "fixed_correct": {
+        "half": 161,
+        "levels": 155,
+        "levels_changes": 176,
+        "linear": 146
+      },
+      "kind": "series",
+      "linear": 146,
+      "selected": "levels_changes",
+      "test": 375
+    },
+    "SmallKitchenAppliances": {
+      "broken": 29,
+      "corrected": 175,
+      "final": 300,
+      "fixed_correct": {
+        "half": 228,
+        "levels": 296,
+        "levels_changes": 300,
+        "linear": 154
+      },
+      "kind": "series",
+      "linear": 154,
+      "selected": "levels_changes",
+      "test": 375
+    },
+    "Strawberry": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 353,
+      "fixed_correct": {
+        "half": 354,
+        "levels": 355,
+        "levels_changes": 356,
+        "linear": 353
+      },
+      "kind": "series",
+      "linear": 353,
+      "selected": "linear",
+      "test": 370
+    },
+    "ToeSegmentation1": {
+      "broken": 5,
+      "corrected": 87,
+      "final": 214,
+      "fixed_correct": {
+        "half": 153,
+        "levels": 214,
+        "levels_changes": 215,
+        "linear": 132
+      },
+      "kind": "series",
+      "linear": 132,
+      "selected": "levels",
+      "test": 228
+    },
+    "Wine": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 48,
+      "fixed_correct": {
+        "half": 44,
+        "levels": 40,
+        "levels_changes": 41,
+        "linear": 48
+      },
+      "kind": "series",
+      "linear": 48,
+      "selected": "linear",
+      "test": 54
+    },
+    "WordSynonyms": {
+      "broken": 23,
+      "corrected": 139,
+      "final": 405,
+      "fixed_correct": {
+        "half": 355,
+        "levels": 405,
+        "levels_changes": 410,
+        "linear": 289
+      },
+      "kind": "series",
+      "linear": 289,
+      "selected": "levels",
+      "test": 638
+    },
+    "Worms": {
+      "broken": 4,
+      "corrected": 34,
+      "final": 57,
+      "fixed_correct": {
+        "half": 35,
+        "levels": 57,
+        "levels_changes": 56,
+        "linear": 27
+      },
+      "kind": "series",
+      "linear": 27,
+      "selected": "levels",
+      "test": 77
+    },
+    "openml-1475": {
+      "broken": 136,
+      "corrected": 340,
+      "final": 935,
+      "fixed_correct": {
+        "forest": 935,
+        "half": 955,
+        "linear": 731
+      },
+      "kind": "table",
+      "linear": 731,
+      "selected": "forest",
+      "test": 1530
+    },
+    "openml-1480": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 108,
+      "fixed_correct": {
+        "forest": 110,
+        "half": 112,
+        "linear": 108
+      },
+      "kind": "table",
+      "linear": 108,
+      "selected": "linear",
+      "test": 146
+    },
+    "openml-1485": {
+      "broken": 81,
+      "corrected": 154,
+      "final": 434,
+      "fixed_correct": {
+        "forest": 434,
+        "half": 375,
+        "linear": 361
+      },
+      "kind": "table",
+      "linear": 361,
+      "selected": "forest",
+      "test": 650
+    },
+    "openml-1489": {
+      "broken": 46,
+      "corrected": 274,
+      "final": 1234,
+      "fixed_correct": {
+        "forest": 1234,
+        "half": 1198,
+        "linear": 1006
+      },
+      "kind": "table",
+      "linear": 1006,
+      "selected": "forest",
+      "test": 1351
+    },
+    "openml-1494": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 221,
+      "fixed_correct": {
+        "forest": 230,
+        "half": 225,
+        "linear": 221
+      },
+      "kind": "table",
+      "linear": 221,
+      "selected": "linear",
+      "test": 264
+    },
+    "openml-1497": {
+      "broken": 14,
+      "corrected": 398,
+      "final": 1328,
+      "fixed_correct": {
+        "forest": 1328,
+        "half": 1290,
+        "linear": 944
+      },
+      "kind": "table",
+      "linear": 944,
+      "selected": "forest",
+      "test": 1364
+    },
+    "openml-1501": {
+      "broken": 13,
+      "corrected": 13,
+      "final": 362,
+      "fixed_correct": {
+        "forest": 362,
+        "half": 365,
+        "linear": 362
+      },
+      "kind": "table",
+      "linear": 362,
+      "selected": "forest",
+      "test": 399
+    },
+    "openml-38": {
+      "broken": 6,
+      "corrected": 5,
+      "final": 911,
+      "fixed_correct": {
+        "forest": 911,
+        "half": 911,
+        "linear": 912
+      },
+      "kind": "table",
+      "linear": 912,
+      "selected": "half",
+      "test": 943
+    },
+    "openml-40975": {
+      "broken": 9,
+      "corrected": 28,
+      "final": 417,
+      "fixed_correct": {
+        "forest": 417,
+        "half": 419,
+        "linear": 398
+      },
+      "kind": "table",
+      "linear": 398,
+      "selected": "forest",
+      "test": 432
+    },
+    "openml-46": {
+      "broken": 11,
+      "corrected": 27,
+      "final": 771,
+      "fixed_correct": {
+        "forest": 771,
+        "half": 763,
+        "linear": 755
+      },
+      "kind": "table",
+      "linear": 755,
+      "selected": "forest",
+      "test": 798
+    },
+    "openml-469": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 48,
+      "fixed_correct": {
+        "forest": 46,
+        "half": 47,
+        "linear": 48
+      },
+      "kind": "table",
+      "linear": 48,
+      "selected": "linear",
+      "test": 200
+    },
+    "openml-54": {
+      "broken": 11,
+      "corrected": 3,
+      "final": 167,
+      "fixed_correct": {
+        "forest": 155,
+        "half": 167,
+        "linear": 175
+      },
+      "kind": "table",
+      "linear": 175,
+      "selected": "half",
+      "test": 212
+    }
+  }
+}

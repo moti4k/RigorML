@@ -10,6 +10,10 @@ description: Research ML techniques and compare approaches using primary sources
 3. For each candidate, describe its mechanism, what was compared, scope of the evidence, and prerequisites for transfer. Separate author reports from your interpretation. Flag claims that could not be verified and avoid assigning a joint gain to one component.
 4. Choose the simplest check that could disprove the transfer hypothesis. Record matched controls, metric and split, key costs, and stop conditions. Use `ml-competition` for competition solutions and `ml-experiment` for registration.
 
+## Read past the abstract
+
+Use [paired paper reviews](../../benchmarks/system/PAPERS.md) where applicable. Open the relevant methods, ablations and limitations. Identify the most informative negative result and the assumption most likely to fail here. Check the original population, reference, evaluation unit and budget. A locator confirms where text occurs. Verify what the table actually compares before transferring a claim. Use `python -m superml papers TOPIC` and register a separate, unmeasured test. Keep task-specific sources out of blind attempts.
+
 ## Retrieve a mechanism from an observation
 
 In the research branch, describe the observation, paraphrase it in terms of its cause and try a different domain with the same constraint. Use [semantic retrieval](../../benchmarks/system/SEMANTIC.md) with all held-out origins excluded. Check what each source actually measured and which assumption may fail here. Inspect linked code sites when allowed. Treat an unverified edge as a lead. If the results disagree, derive a discriminating experiment. Keep these notes out of the independent branch until both proposals are sealed.

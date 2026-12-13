@@ -20,6 +20,12 @@ The agent should keep each customer in one split, check which columns existed be
 
 [**Try SuperML Lab**](benchmarks/system/LAB.md) · [Compare 12 tasks against Codex](benchmarks/system/LAB-RESULTS.md) · [Search by meaning in English or Russian](benchmarks/system/SEMANTIC.md)
 
+### Does the second attempt work?
+
+[**100 classification tasks**](benchmarks/system/REPAIR.md) · [**22 papers with page references**](benchmarks/system/PAPERS.md) · [**Six trading rules after costs**](benchmarks/system/CROSSING.md)
+
+SuperML preserved each first attempt, tested corrections on training folds and committed the selections before grading. Mean accuracy rose from 77.13% to 85.09% against a linear model. Strong fixed recipes reached 84.95%. The extra selection step has a much smaller, uncertain advantage. See the [five regressions and two-wave evaluation](benchmarks/system/REPAIR.md#results).
+
 ### What did the original solution miss?
 
 [Freeze an answer and compare it with other teams](benchmarks/system/REFLECT.md) · [Test full reading against neural search](benchmarks/system/READERS.md) · [Test an analogy on new data](benchmarks/system/FLOW.md) · [See the GRU experiment](benchmarks/system/CONNECTOME.md)

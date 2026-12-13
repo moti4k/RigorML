@@ -18,6 +18,10 @@ The primary integrations are Codex and Claude Code. The others have configuratio
 
 The skills work with an existing codebase. To run the included Python tools, keep a local checkout, install the [core packages](README.md#run-a-real-experiment) and tell your agent its location. Run the commands below from that checkout. The default CLI never starts a paid agent session. Live review and refinement scripts use the account configured in the corresponding host.
 
+## Improve a first attempt
+
+[Read a mechanism and its limitations](benchmarks/system/PAPERS.md), register the smallest informative experiment and preserve the first predictions. For independent table rows or complete time series labels, [try the classification workflow](benchmarks/system/REPAIR.md). For short-horizon prices, [stress-test a recorded quote stream](benchmarks/system/CROSSING.md). Use a separate chronological or grouped protocol for repeated observations.
+
 ## Run independent experiments
 
 Use [Lab](benchmarks/system/LAB.md) to compare a working control and two independent proposals. Start with the [local example](benchmarks/system/LAB.md#run-the-complete-local-example). Inspect [diagnostic coverage](benchmarks/system/SPECIALISTS.md), [retrieval and exclusions](benchmarks/system/SEMANTIC.md) and the [actual trade-offs](benchmarks/system/LAB-RESULTS.md). Choose the purpose before training. A competition can tolerate an uncertain result that a production deployment would decline.

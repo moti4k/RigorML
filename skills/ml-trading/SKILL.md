@@ -24,6 +24,10 @@ python -m superml trading verify
 
 Read one closely matched failure as well as a positive lead. A catalog entry describes a comparison to try. Check `kind`, `url` and any implementation before relying on it. To inspect unaudited accounts explicitly use `--kind claim`. Record discrepancies as questions to test. No number of mentions establishes an effect.
 
+## Check whether the edge survives the clock
+
+When ordered best quotes and five-level sizes are available, [replay recorded crossing](../../benchmarks/system/CROSSING.md) with `python -m superml crossing QUOTES.csv --delay 250 --fee 0 .5 2`. Replace the scenario costs with sourced assumptions when known. Separate unavailable exits, usable displayed size, spread, fee, latency and abstention. Compare any selected rule on later sessions. Preserve adverse results. A missing exit is unresolved exposure.
+
 ## Short horizons and observable behavior
 
 Read [market diagnostics](../../benchmarks/system/MICROSTUDY.md) for a one-day failure and the two offline commands. Separate signed mid-price movement, feasible crossing, uncertain passive fills and actual net cash. In prediction markets verify the settlement predicate, fees, complementary sides and unresolved outcomes. On chain distinguish local first observation, inclusion, commitment, fork changes and usable proceeds. Include failed routes, inactive pools, launch selection and unavailable exits.

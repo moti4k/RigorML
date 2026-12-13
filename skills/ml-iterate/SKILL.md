@@ -11,6 +11,8 @@ Rank up to three mechanisms. For each, provide the hypothesis, a matched control
 
 Use paired comparisons at the independent unit where appropriate, inspect adverse regimes and sources, and include runtime if it could reverse the shipping choice. Register the comparison before launch. Scale or combine changes only after measuring the individual effects, and record failed as well as successful results.
 
+For independent classification rows evaluated by accuracy, [test an error-driven correction](../../benchmarks/system/REPAIR.md). Count fixes and newly broken cases on the same rows. Always compare the selection procedure against a strong fixed recipe as well as the first attempt. Test lessons on disjoint sources before specializing. A gain caused by a better candidate alone gives weak evidence for the selector.
+
 ## Learn across tasks
 
 Use a [versioned comparison](../../benchmarks/system/LAB.md#learn-across-tasks) for a change to retrieval, a specialist or the allocation rule. Run both versions with the same budget on fresh source families. Include a different task type as a regression check for a specialist. Preserve the prior version, family exclusions, failures and rollback digest. A replay diagnoses behavior. Only a fresh transfer study can support a release.
