@@ -1,0 +1,629 @@
+{
+  "code": "08b853b539e08d3c0241240891c338d9ec84e5b39e823513f4b8c74fe681655d",
+  "tasks": {
+    "ACSF1": {
+      "classes": 10,
+      "confident_wrong": 15,
+      "evidence": "1720c5f1a808d2b4f8c0b407bb6ccc544605d12538a3ad03ee705275ef957985",
+      "input": {
+        "fit": "a580529ce29ded2f1ee34f050fa1ccc899d2cfb99f77f0bf7e8be5f9ab37552d",
+        "kind": "series",
+        "sealed": "766f90ac73c49338c15dfdd1d71d50a018b6c5d1d3c59128f12962773c991e44",
+        "sha256": "d48c43eb08ae6a6615e2ea55f53b54b6f46a5ee31579294c7e4da9235818b464",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/ACSF1.zip"
+      },
+      "oof_n": 100,
+      "train_n": 100,
+      "width": 1460,
+      "worst_recall": 0.09999999999999998,
+      "wrong": 47
+    },
+    "Adiac": {
+      "classes": 37,
+      "confident_wrong": 7,
+      "evidence": "e1f5bcc74218bd9e8d7c326364c3fea77163cceccac679383b46a6b8bbe0485b",
+      "input": {
+        "fit": "d9a753b4006aacf7be03af4031ec8f3f535dc01776698392b2e1f751a213ce82",
+        "kind": "series",
+        "sealed": "35fa995fcdf9920b1d21983d2ffc6886c665c3e68643d4edf11e8262a6d5835c",
+        "sha256": "9c808bcfc77f3cab0a640bfa23e680ccde91da6981962e63c0f4f0737dcf6390",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Adiac.zip"
+      },
+      "oof_n": 390,
+      "train_n": 390,
+      "width": 176,
+      "worst_recall": 0.0,
+      "wrong": 128
+    },
+    "Car": {
+      "classes": 4,
+      "confident_wrong": 7,
+      "evidence": "32e8674e6691c356a93ecbea8f7be79eb97cdae49a5dfd3c58a0fe4e5b968fa8",
+      "input": {
+        "fit": "409b17423f87b86f0eb570e4048b05c7dbd5a94cf544a38eac1fe65a81c432f1",
+        "kind": "series",
+        "sealed": "448513fe34a2c72ec1422739dd2124d3ff09cfcaa90ca1fd57a87f793fdeba47",
+        "sha256": "d1191fd7041816f1483fba9e8cd40c0cfe839d5f1acf1d26126904a735d81b3d",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Car.zip"
+      },
+      "oof_n": 60,
+      "train_n": 60,
+      "width": 577,
+      "worst_recall": 0.5454545454545454,
+      "wrong": 18
+    },
+    "ChlorineConcentration": {
+      "classes": 3,
+      "confident_wrong": 8,
+      "evidence": "3a4d8369e38716984a70836208da4c3f2b8a7d808e8ccff6fd335cacda6ad0c0",
+      "input": {
+        "fit": "82ce511d64987978d22587c12fc9edbcc0a413b58de36ab8e712c3e15dd3c2a6",
+        "kind": "series",
+        "sealed": "62be5caa766142135b0f0933ce6f66addd173e6bba783559c1ca0601571bcd75",
+        "sha256": "185d0239049dc138d0917fa8faea19084cf4e0c31cd963833c659714d113a129",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/ChlorineConcentration.zip"
+      },
+      "oof_n": 467,
+      "train_n": 467,
+      "width": 166,
+      "worst_recall": 0.5384615384615384,
+      "wrong": 118
+    },
+    "CinCECGTorso": {
+      "classes": 4,
+      "confident_wrong": 13,
+      "evidence": "741c766413f32d48b5d1adb0a86a769dfc79f16c8ebd4e8fe6dc0b138f2a25f7",
+      "input": {
+        "fit": "5d116d3660e9c949813d7af6b4f7f92295a630e74d3b19f645430e109b4d2c26",
+        "kind": "series",
+        "sealed": "77ea73390dae1b9576752469713570977b2080f37eca0a7fcce3ac86256611d1",
+        "sha256": "12d79e4375e141e93386df8a354367837b5a47cc007ec68c10465fcc1d3d7b64",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/CinCECGTorso.zip"
+      },
+      "oof_n": 40,
+      "train_n": 40,
+      "width": 1639,
+      "worst_recall": 0.30000000000000004,
+      "wrong": 21
+    },
+    "Computers": {
+      "classes": 2,
+      "confident_wrong": 81,
+      "evidence": "a07533e884813ff478cb550dfb862bb3f83a36e5f4824f8fac35df842bd13366",
+      "input": {
+        "fit": "a6fe88eb19186d822250078911ed5c726905112583ed7c63413a2d7547942ec6",
+        "kind": "series",
+        "sealed": "4658bd2037cb894e66a3577a1375ac7034fd332a3c3bc13eefb1ae1f00a00498",
+        "sha256": "482d87ec9dd6d933a7c42a393bce7e53f958d6a366c80dbbf01b5e40af57d6d1",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Computers.zip"
+      },
+      "oof_n": 250,
+      "train_n": 250,
+      "width": 720,
+      "worst_recall": 0.44799999999999995,
+      "wrong": 134
+    },
+    "CricketX": {
+      "classes": 12,
+      "confident_wrong": 39,
+      "evidence": "a2f33ce0db93a7aa29eb62b4211e0e423e513cd125517d4461d76ab2473fbdc0",
+      "input": {
+        "fit": "93e2843636ff07d6cbe326d7174f511e098becf6f8a1c05ef5afd90065b6ecaa",
+        "kind": "series",
+        "sealed": "7a5cd0f8cbd7c9bad728d1f01d5f9ef8777d0648e38fec2fe40d0fe6bbdde7d9",
+        "sha256": "aec1f7f8b3598f3dcdfce853e7f6eaa5d02f42ea89c7eca588821335b2b4e920",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/CricketX.zip"
+      },
+      "oof_n": 390,
+      "train_n": 390,
+      "width": 300,
+      "worst_recall": 0.0,
+      "wrong": 262
+    },
+    "Crop": {
+      "classes": 24,
+      "confident_wrong": 46,
+      "evidence": "cd1dd883da726ba08321eb8098e2551e4dd363e9cdf1b3366d1d94575ca827e5",
+      "input": {
+        "fit": "9076ef1606d03518d38c9c96907786fda101d088637adfdb3885bd48e278cdef",
+        "kind": "series",
+        "sealed": "7d74bbe03d9ed9737bf8162e6fc2fad172cee405a2f3f6833aaa4c6529ebf8b9",
+        "sha256": "6755bf248661ebfe9c3dba59f757d660f7d8ac97e7174c19543573cbe68909bd",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Crop.zip"
+      },
+      "oof_n": 7200,
+      "train_n": 7200,
+      "width": 46,
+      "worst_recall": 0.32999999999999996,
+      "wrong": 2285
+    },
+    "ECG5000": {
+      "classes": 5,
+      "confident_wrong": 17,
+      "evidence": "9d75af0db5915371216a533bc60ddb978281b33b29a3456059c92272bce7f75c",
+      "input": {
+        "fit": "9996b79962067b2dd3e0c4b80bf89e37d63a90459f8a40eb20d6e0517eaa5215",
+        "kind": "series",
+        "sealed": "28b0ebecbf923de7faf158975123703a315fbbc54b48b49f0c0a35bc13b3bc8f",
+        "sha256": "41f6de20ac895e9ce31753860995518951f1ed42a405d0e51c909d27e3b3c5a4",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/ECG5000.zip"
+      },
+      "oof_n": 500,
+      "train_n": 500,
+      "width": 140,
+      "worst_recall": 0.0,
+      "wrong": 27
+    },
+    "EOGHorizontalSignal": {
+      "classes": 12,
+      "confident_wrong": 52,
+      "evidence": "382bdcee439a79f5e02fcb76d2316e24605de6d001cb14f626c6ce6336834918",
+      "input": {
+        "fit": "845a97da235c5d88f267d1b400deb113231d3992467be0241cb4977e80ac8971",
+        "kind": "series",
+        "sealed": "61e5c8ac6a019084184424f3b635120ee7178e29ca60e1b2575c602c794dab48",
+        "sha256": "ad2c70d84b01eae96c84165bef9a1e16256a12065d49ad38a8a77ca850f455a9",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/EOGHorizontalSignal.zip"
+      },
+      "oof_n": 362,
+      "train_n": 362,
+      "width": 1250,
+      "worst_recall": 0.23333333333333328,
+      "wrong": 159
+    },
+    "Earthquakes": {
+      "classes": 2,
+      "confident_wrong": 46,
+      "evidence": "1a9d22e70aa15c2b2cc327c7253da42f7c4532433399f410f026be0a84b53ab8",
+      "input": {
+        "fit": "797e6ce5106a702317ee62171ab8db97389e174fb39550593640f62d3c35415d",
+        "kind": "series",
+        "sealed": "35434cd0d6ec0c0900ab53e121381ce664407b088ec914fe0d68303ec4755d7b",
+        "sha256": "927cfb732988055850a74efa169dfd633bc7f578095c35319bebb83453501bf1",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Earthquakes.zip"
+      },
+      "oof_n": 322,
+      "train_n": 322,
+      "width": 512,
+      "worst_recall": 0.06896551724137934,
+      "wrong": 68
+    },
+    "FordA": {
+      "classes": 2,
+      "confident_wrong": 2,
+      "evidence": "a5567499c1ff159b213a810db9114077cd04da9ccd7c42768397e124d8c431d9",
+      "input": {
+        "fit": "430d8c803f152a480d2f874f0f31374cc909a5163403fe02f181eb749680d71e",
+        "kind": "series",
+        "sealed": "80666fc6fd4a06f06ea70197ad736690d4727607df4a21cf57c67f10295e3387",
+        "sha256": "4d78a72e5165e8da40c51115a8219c9d01978aafac6334ed8dfabd29da359ffb",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/FordA.zip"
+      },
+      "oof_n": 3601,
+      "train_n": 3601,
+      "width": 500,
+      "worst_recall": 0.4814814814814815,
+      "wrong": 1809
+    },
+    "FreezerRegularTrain": {
+      "classes": 2,
+      "confident_wrong": 2,
+      "evidence": "360150ae0e950120e29ec9a433e6fabfc99469ac8d50fb4992f21a5533d0d7e1",
+      "input": {
+        "fit": "0ba6e05fd1c8936f81929dc179810011c7e5bf148061162beae48b20d9117866",
+        "kind": "series",
+        "sealed": "3d086052b82ed5da03594cee4e3cdb412791a396bbc0106bd0151afc68d816a4",
+        "sha256": "93a0be8980eafc0e34751b743e0b5665c58e8612c33b86a100591a9e6e83023a",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/FreezerRegularTrain.zip"
+      },
+      "oof_n": 150,
+      "train_n": 150,
+      "width": 301,
+      "worst_recall": 0.9466666666666667,
+      "wrong": 4
+    },
+    "InsectWingbeatSound": {
+      "classes": 11,
+      "confident_wrong": 36,
+      "evidence": "89929b04fab82928332377a9e3c91be76ec4e49efdbf9dbeac4b2bad7faf559f",
+      "input": {
+        "fit": "c6bd366d4b84b516c47ef29314c21b3e81ba0b6d6031b2d86c11c3dfaa991a4e",
+        "kind": "series",
+        "sealed": "ded7e06e1863047fcbdb319afa61770c95c048f48e3293dbca837bd4fa4f903c",
+        "sha256": "1267855b9fe399d47af83e5c5c2a29af5b543d3598b5aef220d62f596a01dafc",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/InsectWingbeatSound.zip"
+      },
+      "oof_n": 220,
+      "train_n": 220,
+      "width": 256,
+      "worst_recall": 0.25,
+      "wrong": 95
+    },
+    "LargeKitchenAppliances": {
+      "classes": 3,
+      "confident_wrong": 116,
+      "evidence": "f17497ceef4af7370b85b899aa0b5fdb4fa7335c18d5737018a542e289fff887",
+      "input": {
+        "fit": "8e12921fb5ff667f11c7e0099a0c906c1119bcab127b36712406cf05f9a5c16e",
+        "kind": "series",
+        "sealed": "fccc19da633a7665061a421c4ffae6e7710beda3e4c4535e899dc23995523418",
+        "sha256": "e3fef6f6dcffcd5f082ea7b562260b413d28cddc371b2ee89347d292d61984af",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/LargeKitchenAppliances.zip"
+      },
+      "oof_n": 375,
+      "train_n": 375,
+      "width": 720,
+      "worst_recall": 0.48,
+      "wrong": 185
+    },
+    "Meat": {
+      "classes": 3,
+      "confident_wrong": 0,
+      "evidence": "2ad49aa03a5fcb28131061a19ad326f3796236d4f6f825df5142c2fe64e30baa",
+      "input": {
+        "fit": "8401396b32941fd9aecce7793ea400f98a562dbdc71c63134d280676a1fa5050",
+        "kind": "series",
+        "sealed": "7418175644aaf23e946ec1d12bcd5b00955dd5dcbed96df2f807eb7468d1a477",
+        "sha256": "2a45c20ef4c226a10e18ad36581d7d5cbe9ba12e9b67e6d9d3b091c21a012202",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Meat.zip"
+      },
+      "oof_n": 60,
+      "train_n": 60,
+      "width": 448,
+      "worst_recall": 1.0,
+      "wrong": 0
+    },
+    "RefrigerationDevices": {
+      "classes": 3,
+      "confident_wrong": 120,
+      "evidence": "89085eed6becfa0043a4dfd4bc44f978fc4018cd928a0a9da30d0ad8e88ffad9",
+      "input": {
+        "fit": "033ac9ac0a2d8e4828364eefa5fb1b0c85bb81f961a9b53be241e0a356cc845a",
+        "kind": "series",
+        "sealed": "0a99094af05dd241d1f67de6fa5d9ce95f801bbea677c6fb10b85bbd8a76a707",
+        "sha256": "26b5cfa664e5b60e4c5bfa43e802f87178c7e175e01a22df125f97764214318d",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/RefrigerationDevices.zip"
+      },
+      "oof_n": 375,
+      "train_n": 375,
+      "width": 720,
+      "worst_recall": 0.31999999999999995,
+      "wrong": 249
+    },
+    "ScreenType": {
+      "classes": 3,
+      "confident_wrong": 96,
+      "evidence": "3b0fb2e7faadf6815f727ad60af730cbc805af2e684496d842a31a02f845d56c",
+      "input": {
+        "fit": "e314a7d39c96393b2c4e71cc62cc4719e244ca0775eccc454185489dfd5f6640",
+        "kind": "series",
+        "sealed": "d9399cfaf298ca7a10b111238dce8f104f711a4a8ea6fd6d0ed6892cd17a7067",
+        "sha256": "9b1acf8a4577b81df5af19233c7a347e41eee037ff68782cd5ac87efef1de682",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/ScreenType.zip"
+      },
+      "oof_n": 375,
+      "train_n": 375,
+      "width": 720,
+      "worst_recall": 0.31999999999999995,
+      "wrong": 210
+    },
+    "SmallKitchenAppliances": {
+      "classes": 3,
+      "confident_wrong": 134,
+      "evidence": "16fa3686a3972571756843e0ac9c95dde021456d6a084af926835c88b29eb9a2",
+      "input": {
+        "fit": "124affac1362db326d9f5a7d92043db13c17f3478530e00220e2e0d4c4383e00",
+        "kind": "series",
+        "sealed": "051b911a2cd3ff14ad36390656aa7b01bfee4d667918dc3d8b3977075e6e16cc",
+        "sha256": "6a7dad354a9d8dc5c9d6f1615653186bbeb870460095e2929182ff4470d20d9e",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/SmallKitchenAppliances.zip"
+      },
+      "oof_n": 375,
+      "train_n": 375,
+      "width": 720,
+      "worst_recall": 0.32799999999999996,
+      "wrong": 220
+    },
+    "Strawberry": {
+      "classes": 2,
+      "confident_wrong": 2,
+      "evidence": "ca7b8890de684713ef727e4024765b48dacf0d09f4afe0c05f5e28c017126f6f",
+      "input": {
+        "fit": "8ba2ddfa31d241b848decf5eb945cf9be731df69e243efec5caefa7dd1360144",
+        "kind": "series",
+        "sealed": "8b58663000d0e057dc759a07e8cd5914e70416f29dc256a13d5801540ee3fc59",
+        "sha256": "1293ba770d15817be769958f077cab6f76d65a66465aff80ed393d1e80a71e00",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Strawberry.zip"
+      },
+      "oof_n": 613,
+      "train_n": 613,
+      "width": 235,
+      "worst_recall": 0.9726027397260274,
+      "wrong": 16
+    },
+    "ToeSegmentation1": {
+      "classes": 2,
+      "confident_wrong": 14,
+      "evidence": "c3cb592a67095b34ef41ba9a5ca2f64b2cedc72584916269f6eeb0d6b8d55f63",
+      "input": {
+        "fit": "806f68a86c26d7341f480ab8ee415b056bc55206c7cafb907238d5f702cfd00a",
+        "kind": "series",
+        "sealed": "43e4b46637230bdc0b2922549f57b03e3dfec1954a6693e97b0e29868f7748fc",
+        "sha256": "bfdb133a828e69fad417ae8f36ac673290ec56f7b589c54fed3c2d84f6385ad9",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/ToeSegmentation1.zip"
+      },
+      "oof_n": 40,
+      "train_n": 40,
+      "width": 277,
+      "worst_recall": 0.35,
+      "wrong": 25
+    },
+    "Wine": {
+      "classes": 2,
+      "confident_wrong": 0,
+      "evidence": "7bf511bb2dfde572f18698f3aaba3d715881cb38ab757011b274ff11473e49a4",
+      "input": {
+        "fit": "34b967db72599e724b3efd1b7702a6a150cf62b36b22da628d3801c91c935d2a",
+        "kind": "series",
+        "sealed": "124dd038a93a49b258ab49c949fb54cc3faf1dac3d813732538e8c9f30576a77",
+        "sha256": "bb2ec5d1a14162c5f11e5bf770f0b5bac32776b66fad691e3b43f3276f25199f",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Wine.zip"
+      },
+      "oof_n": 57,
+      "train_n": 57,
+      "width": 234,
+      "worst_recall": 0.8666666666666667,
+      "wrong": 7
+    },
+    "WordSynonyms": {
+      "classes": 25,
+      "confident_wrong": 33,
+      "evidence": "d6879e3bf955ebc66dd07208011f5822ed6f3bb3fb11e3d7302cda3bee20e408",
+      "input": {
+        "fit": "6a1416dffdbd3553aea3bd5c9ca39a3bff64eb9cbd18be8f42c0a84a72adeb0e",
+        "kind": "series",
+        "sealed": "63c50d44f9fbce0288e9269f64be0328252f6d1062cddde6a3e171548fa3126a",
+        "sha256": "283e84d683baa9a5fa22bdeb4c63b1c253f847e329dc7f0132a378552aa9dc68",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/WordSynonyms.zip"
+      },
+      "oof_n": 267,
+      "train_n": 267,
+      "width": 270,
+      "worst_recall": 0.0,
+      "wrong": 143
+    },
+    "Worms": {
+      "classes": 5,
+      "confident_wrong": 61,
+      "evidence": "415d74016338b4d5d7d785ae0d7823ccae6062ce58e5f777bf884a9ab72a805d",
+      "input": {
+        "fit": "c1a171d77d8c0889a23c10f2bdc32d108937854c32b7b0c3e22b57b7c77ca614",
+        "kind": "series",
+        "sealed": "937b0549e1ed93d28afa4f1b989a5a15277a85d414ac130a7b3c9dd24ea1fb3f",
+        "sha256": "5d027c8f26730fe257af506bd806ab41ca92ead3019d5536c23b52c78f2ee5c9",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Worms.zip"
+      },
+      "oof_n": 181,
+      "train_n": 181,
+      "width": 900,
+      "worst_recall": 0.17647058823529416,
+      "wrong": 117
+    },
+    "openml-1475": {
+      "classes": 6,
+      "confident_wrong": 14,
+      "evidence": "d33f6ea9a1b12f28ce3713972430d188f709e49eea198d05c750fa12195ad71f",
+      "input": {
+        "dataset": "first-order-theorem-proving",
+        "fit": "a5c80829e86d9c8d900288cdbd0ca85936b9a2663e03a32d655681e77aaad4b5",
+        "kind": "table",
+        "md5": "18085f8fa7a64f3870327ae4d9ff4123",
+        "sealed": "eb47a6dd1588328978cf155381404da27d022da82813a2b1bdd1aaf8e7a92b5d",
+        "source": "https://www.openml.org/d/1475"
+      },
+      "oof_n": 4588,
+      "train_n": 4588,
+      "width": 51,
+      "worst_recall": 0.07417582417582413,
+      "wrong": 2426
+    },
+    "openml-1480": {
+      "classes": 2,
+      "confident_wrong": 3,
+      "evidence": "38c06c9c6404fd376a534db2de22c556d337c7ef924355260034ebb0dfe7a227",
+      "input": {
+        "dataset": "ilpd",
+        "fit": "06f198595fb8bf4dbe2b6b6debde63dd449506de8dc3b5a18aeb93ed81409291",
+        "kind": "table",
+        "md5": "155295549a459387fb71312caf1b8360",
+        "sealed": "b62b40026aebffafed10a0e3f75e705ebe7740144acbe95ebab75a2aa560052f",
+        "source": "https://www.openml.org/d/1480"
+      },
+      "oof_n": 437,
+      "train_n": 437,
+      "width": 10,
+      "worst_recall": 0.136,
+      "wrong": 130
+    },
+    "openml-1485": {
+      "classes": 2,
+      "confident_wrong": 434,
+      "evidence": "722c5b3092ac1f2a1f19adce2b7c9558533a357aa7c847fde083d8012fdf5cdd",
+      "input": {
+        "dataset": "madelon",
+        "fit": "9c668dc9765281b59d5831a1a9c67197d385408e6bf0e3159af5839207eebfc9",
+        "kind": "table",
+        "md5": "9a4a0c7fa94e6f824962b4c6fbd1812c",
+        "sealed": "acd424ac6e49da7fdb1210ea50413378cc63ea89531975280bbb4b86b1685fd8",
+        "source": "https://www.openml.org/d/1485"
+      },
+      "oof_n": 1950,
+      "train_n": 1950,
+      "width": 500,
+      "worst_recall": 0.5476923076923077,
+      "wrong": 873
+    },
+    "openml-1489": {
+      "classes": 2,
+      "confident_wrong": 34,
+      "evidence": "5be0338c7bfd7b4c40f913bafcb75dc6cebd8cc65511e05b1dd23f32e485ed7b",
+      "input": {
+        "dataset": "phoneme",
+        "fit": "1fd5a6805d69b9c98a76b629133a515f536f2c00beefa8eed52feb06d4e4f4c9",
+        "kind": "table",
+        "md5": "902ff27649dbfb512f3fb01fc05c6b24",
+        "sealed": "0afa6bce6c02949bbf4cefcaac74baa8d9f1ba3e0edeba5f91d97884d1e0a287",
+        "source": "https://www.openml.org/d/1489"
+      },
+      "oof_n": 4053,
+      "train_n": 4053,
+      "width": 5,
+      "worst_recall": 0.4596638655462185,
+      "wrong": 1022
+    },
+    "openml-1494": {
+      "classes": 2,
+      "confident_wrong": 18,
+      "evidence": "e604535db1f747cc6925d991a24a14b13ff4621ab0dc1122dfd99a9496287697",
+      "input": {
+        "dataset": "qsar-biodeg",
+        "fit": "e5d81f054c160b3cf4b7e95b734188e3a5d9a402977f53c2465b6f72d6de1d2d",
+        "kind": "table",
+        "md5": "a2c189cd65511103fa540d7186155c24",
+        "sealed": "b2c9f5d675b1f34a0fd7c7747278d27a37bb29d3462b4870441204d626559b59",
+        "source": "https://www.openml.org/d/1494"
+      },
+      "oof_n": 791,
+      "train_n": 791,
+      "width": 41,
+      "worst_recall": 0.8202247191011236,
+      "wrong": 94
+    },
+    "openml-1497": {
+      "classes": 4,
+      "confident_wrong": 26,
+      "evidence": "d192437c171278579d6810cb5e97165a1041a941374ea0bd490dc695058059ee",
+      "input": {
+        "dataset": "wall-robot-navigation",
+        "fit": "94f1cb7212c094bc8710de254e1304d0e60e857227114240b219bc85f5354693",
+        "kind": "table",
+        "md5": "05d4fd7921f662a911dc41eafb5a5183",
+        "sealed": "b5b89378c06242df153db4ee5a1019eb0665b2b123d6b3b920df49b06f7355c4",
+        "source": "https://www.openml.org/d/1497"
+      },
+      "oof_n": 4092,
+      "train_n": 4092,
+      "width": 24,
+      "worst_recall": 0.5298869143780292,
+      "wrong": 1214
+    },
+    "openml-1501": {
+      "classes": 10,
+      "confident_wrong": 16,
+      "evidence": "25f55312c83cfd730e510589ef151241f8ebea87f6f9844174fadf209ab30a3d",
+      "input": {
+        "dataset": "semeion",
+        "fit": "c5f18e3d65e7dde464e8a4f3a306e3deb3bf8417cb487fbaab7f38c3b9bfeaea",
+        "kind": "table",
+        "md5": "0fb35a1d7db2f76c8587f9125abcf048",
+        "sealed": "b08e0c2cc6f04c43c0b4deeba1fcb0817be7468aeea4d942f26ddd14f1e4e313",
+        "source": "https://www.openml.org/d/1501"
+      },
+      "oof_n": 1194,
+      "train_n": 1194,
+      "width": 256,
+      "worst_recall": 0.8706896551724138,
+      "wrong": 91
+    },
+    "openml-38": {
+      "classes": 2,
+      "confident_wrong": 24,
+      "evidence": "22e986d7eb833168d89f5bc0bc08a3718b10a5d582ac3bc73cd2d1df3931b62f",
+      "input": {
+        "dataset": "sick",
+        "fit": "bd0e08437981a2fdec0a9cf08107fc561d0892067ce5844ade7cd7842555bf2a",
+        "kind": "table",
+        "md5": "ee5cb4b7f41a5f44b0cd234f675ab492",
+        "sealed": "726ba20d5d2d97dcc3c600ff0389662a34e00f63443011bb841b1f9b3663e667",
+        "source": "https://www.openml.org/d/38"
+      },
+      "oof_n": 2829,
+      "train_n": 2829,
+      "width": 29,
+      "worst_recall": 0.6127167630057804,
+      "wrong": 89
+    },
+    "openml-40975": {
+      "classes": 4,
+      "confident_wrong": 0,
+      "evidence": "6ab517ee60112dccba0f70d4b7c94711a55024377ce1aae051fd428408f49a59",
+      "input": {
+        "dataset": "car",
+        "fit": "adee87a10fefd6a451fe8f1ece6077cebfb5771ab15ae2cfcb35dc369e6c4dda",
+        "kind": "table",
+        "md5": "baf70f94f550c2ba489422bb742c54ae",
+        "sealed": "97622f3840a20c39a91b74b2be6a85bb6cfb5f831cabcabdc63c65670b4d9c04",
+        "source": "https://www.openml.org/d/40975"
+      },
+      "oof_n": 1296,
+      "train_n": 1296,
+      "width": 6,
+      "worst_recall": 0.34615384615384615,
+      "wrong": 127
+    },
+    "openml-46": {
+      "classes": 3,
+      "confident_wrong": 47,
+      "evidence": "d6e0c02986398767cef7d9afbecde5a82dbc56c9691f37d4330096643c8e33a1",
+      "input": {
+        "dataset": "splice",
+        "fit": "b3e0765cec6babe3e8f2bf0686b8e26df50083735186987981f9977b3e21f025",
+        "kind": "table",
+        "md5": "21a60c8d1b14bbf0f146b4afeda39287",
+        "sealed": "03bac8fb64a02bccc7ac4901fca7ae308c89d03a5c3857e5ba9003335fe91f62",
+        "source": "https://www.openml.org/d/46"
+      },
+      "oof_n": 2392,
+      "train_n": 2392,
+      "width": 60,
+      "worst_recall": 0.9305555555555556,
+      "wrong": 141
+    },
+    "openml-469": {
+      "classes": 6,
+      "confident_wrong": 0,
+      "evidence": "13da0b1cb06c50e80fc1dff319641ed9e378831ad279a299b993c51e634e77ec",
+      "input": {
+        "dataset": "analcatdata_dmft",
+        "fit": "b4002ef87af70f6e5ac9cc42ce443a7d3001fbac8c4db9e3ee60c537e9decbb9",
+        "kind": "table",
+        "md5": "ad86226880052117a3e95479cf61faf6",
+        "sealed": "d0687e7bfc76f0afeb8a9c69d6b5ce0b5705436102014e6b33c4d0c5b01f39dc",
+        "source": "https://www.openml.org/d/469"
+      },
+      "oof_n": 597,
+      "train_n": 597,
+      "width": 4,
+      "worst_recall": 0.12745098039215685,
+      "wrong": 485
+    },
+    "openml-54": {
+      "classes": 4,
+      "confident_wrong": 1,
+      "evidence": "63d9fc7b2681d3a95ec3b65e0193b8d658514bb8d6aa8550957f76d1837fe63d",
+      "input": {
+        "dataset": "vehicle",
+        "fit": "b35327ef947ddec46bd057acf12f9d39b651d01b875826d4de21d4f24e031dc5",
+        "kind": "table",
+        "md5": "fbba18157b188f309d772f9ca4e578f5",
+        "sealed": "e80313508114e94144ac0efc463f527c41d3f5a9346c1937b53b8b71c53da33b",
+        "source": "https://www.openml.org/d/54"
+      },
+      "oof_n": 634,
+      "train_n": 634,
+      "width": 18,
+      "worst_recall": 0.5471698113207547,
+      "wrong": 147
+    }
+  }
+}

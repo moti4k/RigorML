@@ -1,0 +1,50 @@
+{
+  "code": "65424aa6c7525106e2c33f3f352806314d3e1b990efab93d7870e804f942117b",
+  "decisions": "d082560e42d0f4ee380293d4c02411795df5064ff1d763eb5b0c8bcc5147cf1d",
+  "policy": {
+    "series": "levels_changes",
+    "table": "adaptive"
+  },
+  "rival": {
+    "series": "adaptive",
+    "table": "forest"
+  },
+  "tasks": [
+    "Adiac",
+    "Car",
+    "ChlorineConcentration",
+    "CinCECGTorso",
+    "Computers",
+    "CricketX",
+    "ECG5000",
+    "Earthquakes",
+    "FreezerRegularTrain",
+    "InsectWingbeatSound",
+    "LargeKitchenAppliances",
+    "Meat",
+    "RefrigerationDevices",
+    "ScreenType",
+    "SmallKitchenAppliances",
+    "Strawberry",
+    "ToeSegmentation1",
+    "Wine",
+    "Worms",
+    "WordSynonyms",
+    "ACSF1",
+    "Crop",
+    "EOGHorizontalSignal",
+    "FordA",
+    "openml-46",
+    "openml-54",
+    "openml-38",
+    "openml-469",
+    "openml-1489",
+    "openml-1494",
+    "openml-1497",
+    "openml-1501",
+    "openml-1480",
+    "openml-1485",
+    "openml-1475",
+    "openml-40975"
+  ]
+}
