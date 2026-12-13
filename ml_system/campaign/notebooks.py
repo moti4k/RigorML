@@ -218,7 +218,11 @@ class Catalog:
         return result
 
     def examples(self, method, *, exclude=(), limit=2):
-        records = self.search(method=method, limit=limit, exclude=exclude)
+        # A long notebook can have many unrelated edges. Prefer a local
+        # connection to the requested method within a diverse shortlist.
+        if limit < 1:
+            raise ValueError("Use a positive example limit")
+        records = self.search(method=method, limit=max(24, limit), exclude=exclude)
         for ref in records:
             row = self.get(ref["id"], exclude)
             ref["connected"] = []
@@ -229,8 +233,7 @@ class Catalog:
                     seen.add(route)
                 if len(seen) == 3:
                     break
-        return records
-
+        return sorted(records, key=lambda row: not row["connected"])[:limit]
 
 
 def paths(row, length, method=None):

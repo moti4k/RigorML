@@ -62,8 +62,8 @@ class NotebookIndexTest(unittest.TestCase):
         cohort = self.catalog.patterns(method="features:tfidf", length=3)
         self.assertEqual(cohort["programs"], 2690)
         self.assertEqual(cohort["patterns"][0]["programs"], 53)
-        self.assertEqual(cohort["with_matching_path"], 242)
-        self.assertTrue(all(x["programs"] <= 242 for x in cohort["patterns"]))
+        self.assertEqual(cohort["with_matching_path"], 373)
+        self.assertTrue(all(x["programs"] <= 373 for x in cohort["patterns"]))
         for item in cohort["patterns"]:
             for ref in item["examples"]:
                 actual = paths(self.catalog.get(ref["id"]), 3)

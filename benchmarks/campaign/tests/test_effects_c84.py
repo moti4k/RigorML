@@ -18,6 +18,7 @@ class SourceTest(unittest.TestCase):
         pair = effects.search("DART", limit=2)
         self.assertEqual(Counter(r["outcomes"]["lb"] for r in pair), {"better": 1, "worse": 1})
         self.assertFalse(effects.search("DART", exclude=[pair[0]["contest"]]))
+        self.assertFalse(effects.search("DART", exclude=[pair[0]["contest"].upper().replace("-", "_")]))
         self.assertFalse(effects.search("DART", panel="cv", direction="worse"))
 
     def test_track_projection_and_handle(self):
@@ -44,3 +45,15 @@ class SourceTest(unittest.TestCase):
             b"from sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n"
             b"pipe = make_pipeline(StandardScaler(), LogisticRegression())")
         self.assertTrue(any(rel == "declared_step_order" for _, _, rel in record["edges"]))
+
+    def test_extra_constructors_need_resolved_imports(self):
+        code = b"""from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures as P
+from sklearn.neighbors import KNeighborsClassifier
+model = make_pipeline(P(), KNeighborsClassifier())
+"""
+        record = notebook_build.analyze(code)
+        self.assertTrue(any(rel == "declared_step_order" for _, _, rel in record["edges"]))
+        for replacement in [b"from unrelated import PolynomialFeatures as P", b"P = other"]:
+            shadow = notebook_build.analyze(code.replace(b"model =", replacement + b"\nmodel ="))
+            self.assertFalse(shadow["edges"])

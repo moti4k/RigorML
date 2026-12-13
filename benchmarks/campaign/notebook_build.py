@@ -71,6 +71,35 @@ EXTRA_NAMES = {api: f"{stage}:{label}" for stage, group in EXTRA.items() for api
 R_LANG = re.compile(r"(?m)^\s*(?:library\s*\(|require\s*\(|\w+\s*<-)")
 
 
+# Only exact constructor imports may participate in dataflow. The larger call
+# dictionary above remains useful for finding examples in unsupported code.
+SKLEARN = {
+    "preprocessing": ["MinMaxScaler", "PowerTransformer", "PolynomialFeatures", "LabelEncoder"],
+    "impute": ["KNNImputer", "IterativeImputer"],
+    "decomposition": ["PCA", "TruncatedSVD"],
+    "feature_extraction.text": ["HashingVectorizer"],
+    "feature_selection": ["SelectKBest"],
+    "linear_model": ["ElasticNet", "Lasso", "LinearRegression", "SGDClassifier"],
+    "svm": ["SVC", "SVR"],
+    "neighbors": ["KNeighborsClassifier", "KNeighborsRegressor"],
+    "ensemble": ["HistGradientBoostingClassifier", "HistGradientBoostingRegressor",
+                 "GradientBoostingClassifier", "GradientBoostingRegressor"],
+    "neural_network": ["MLPClassifier"],
+    "naive_bayes": ["MultinomialNB"],
+    "cluster": ["KMeans"],
+}
+CONSTRUCTORS = {f"sklearn.{module}.{name}": EXTRA_NAMES[name]
+                for module, names in SKLEARN.items() for name in names}
+
+
+class StudyTrace(code_flow.Trace):
+    def call(self, node, env):
+        api = self.api(node.func, env)
+        if api in CONSTRUCTORS:
+            return code_flow.Instance(self.site(CONSTRUCTORS[api], api, node))
+        return super().call(node, env)
+
+
 def analyze(raw):
     """Call names are leads. The stricter dataflow parser supplies the only edges."""
     ipynb = raw.lstrip().startswith(b"{")
@@ -119,7 +148,7 @@ def analyze(raw):
             calls.setdefault(key, "heuristic" if name in techniques.UNCERTAIN_RECEIVER or name.islower() else "call")
     if not parsed:
         return {"status": "no-python"}
-    trace = code_flow.Trace()
+    trace = StudyTrace()
     errors = code_flow.trace_source(path, raw, trace)
     edges = []
     for relation, up, down in trace.edges:
@@ -171,7 +200,7 @@ def build(meta, out):
         later = set()
     records, seen = [], {}
     for pick in sorted(picks, key=lambda p: p["version"] in later):
-        saved = cache / f"{pick['version']}.spans.json"
+        saved = cache / f"{pick['version']}.sklearn.json"
         raw = cache / f"{pick['version']}.gz"
         fields = json.loads(saved.read_text()) if raw.exists() and saved.exists() else {}
         if fields and fields["sha256"] == sha256(gzip.decompress(raw.read_bytes())).hexdigest():

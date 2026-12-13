@@ -49,9 +49,12 @@ def search(text="", *, exclude=(), contest=None, panel=None, direction=None, lim
     query = tokens(text)
     if limit < 1 or (text and not query):
         raise ValueError("Supply informative terms and a positive limit")
+    def slug(value):
+        return re.sub(r"[-_\s]+", "-", value.casefold().strip())
+    hidden = {slug(v) for v in exclude}
     matches = []
     for row in checked_effects():
-        if row["contest"] in exclude or (contest and contest != row["contest"]):
+        if slug(row["contest"]) in hidden or (contest and slug(contest) != slug(row["contest"])):
             continue
         signs = row["outcomes"]
         if panel and panel not in signs:
