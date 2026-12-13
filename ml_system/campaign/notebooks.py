@@ -103,6 +103,65 @@ class Catalog:
         row["url"] = link(row["canonical"])
         return row
 
+    def _cohort(self, domain, contest, exclude, track, max_rank, direct):
+        if track not in (*TRACKS, None) or not 1 <= max_rank <= 250:
+            raise ValueError("Check author track and rank cutoff")
+        hidden = self._hidden(exclude)
+        selected = self.contests.get(scope(contest), ()) if contest else None
+        ranked = bool(track or direct or max_rank < 250)
+
+        def eligible(row):
+            return bool((not direct or row[0]) and any(
+                n and n <= max_rank for n in (row[1:] if not track else [row[TRACKS.index(track) + 1]])))
+
+        for i in domain:
+            if i in hidden or (selected is not None and i not in selected):
+                continue
+            matches = any(eligible(r) for r in self.rows[i][-1])
+            if ranked and not matches:
+                continue
+            if ranked and contest:
+                # A normalized copy from a different competition cannot establish authorship here.
+                record = self._get(i)
+                sources = (record["canonical"], *record["matches"])
+                if not any(scope(contest) in map(scope, s["contests"]) and
+                           eligible([s.get("version"), s["ranks"].get("Competitions"), s["ranks"].get("Scripts")])
+                           for s in sources if s.get("ranks")):
+                    continue
+            yield i, matches
+
+    def patterns(self, *, method=None, length=2, contest=None, track=None, limit=5, exclude=(),
+                 max_rank=250, direct=False):
+        """One vote per program per distinct typed path. Include programs with zero paths."""
+        if length not in (2, 3) or limit < 1:
+            raise ValueError("Use a positive limit and two or three sites")
+        if method and method not in self.labels:
+            raise ValueError("Unknown method. See --methods for labels.")
+        domain = self.methods[self.labels[method]] if method else range(len(self.rows))
+        support = Counter()
+        examples = {}
+        total = covered = 0
+        for i, _ in self._cohort(domain, contest, exclude, track, max_rank, direct):
+            total += 1
+            if not self.rows[i][2]:
+                continue
+            record = self._get(i)
+            seen = set()
+            for signature, nodes in paths(record, length, method):
+                if signature in seen:
+                    continue
+                seen.add(signature)
+                support[signature] += 1
+                refs = examples.setdefault(signature, [])
+                if len(refs) < 2:
+                    refs.append(dict(id=record["id"], nodes=nodes))
+            covered += bool(seen)
+        order = sorted(support, key=lambda x: (-support[x], x))
+        return dict(programs=total, with_matching_path=covered, distinct_paths=len(order),
+                    unit="A normalized program contributes at most once to each directed path.",
+                    patterns=[dict(path=list(key), programs=support[key], examples=examples[key])
+                              for key in order[:limit]])
+
     def search(self, text="", *, method=None, contest=None, track=None, limit=5, exclude=(),
                max_rank=250, direct=False, edges_only=False, diversify=True):
         if limit < 1 or track not in (*TRACKS, None) or not 1 <= max_rank <= 250:
@@ -126,17 +185,10 @@ class Catalog:
             domain = set().union(*(self.methods[m] for m in matches))
         else:
             domain = range(len(self.rows))
-        hidden = self._hidden(exclude)
         pool = []
-        for i in domain:
-            key, methods, edges, contests, ranks = self.rows[i]
-            if (i in hidden or not methods or (edges_only and not edges)
-                    or (contest and i not in self.contests.get(scope(contest), ()))):
-                continue
-            eligible = [r for r in ranks if (not direct or r[0])
-                        and any(rank and rank <= max_rank for rank in
-                                (r[1:] if not track else [r[TRACKS.index(track) + 1]]))]
-            if (track or direct or max_rank < 250) and not eligible:
+        for i, eligible in self._cohort(domain, contest, exclude, track, max_rank, direct):
+            key, methods, edges, _, _ = self.rows[i]
+            if not methods or (edges_only and not edges):
                 continue
             score = sum(matches[m] for m in methods if m in matches)
             if query and not score:
@@ -166,7 +218,40 @@ class Catalog:
         return result
 
     def examples(self, method, *, exclude=(), limit=2):
-        return self.search(method=method, limit=limit, exclude=exclude)
+        records = self.search(method=method, limit=limit, exclude=exclude)
+        for ref in records:
+            row = self.get(ref["id"], exclude)
+            ref["connected"] = []
+            seen = set()
+            for route, nodes in paths(row, 2, method):
+                if route not in seen:
+                    ref["connected"].append(dict(path=list(route), nodes=nodes))
+                    seen.add(route)
+                if len(seen) == 3:
+                    break
+        return records
+
+
+
+def paths(row, length, method=None):
+    """Join by site index. Two calls with the same label are not the same site."""
+    steps = row["steps"]
+    onward = {}
+    if length == 3:
+        for i, j, relation in row["edges"]:
+            onward.setdefault(i, []).append((j, relation))
+    for i, j, relation in row["edges"]:
+        a, b = steps[i][0], steps[j][0]
+        if a == b:
+            continue
+        if length == 2:
+            if not method or method in (a, b):
+                yield (a, relation, b), [i, j]
+            continue
+        for k, other in onward.get(j, ()):
+            c = steps[k][0]
+            if i != k and b != c and (not method or method in (a, b, c)):
+                yield (a, relation, b, other, c), [i, j, k]
 
 
 def compare(a, b):
@@ -203,21 +288,31 @@ def main():
     cli.add_argument("--edges-only", action="store_true")
     cli.add_argument("--exclude", action="append", default=[])
     cli.add_argument("--limit", type=int, default=5)
+    cli.add_argument("--length", type=int, choices=(2, 3), help="Sites per path for --patterns")
     actions = cli.add_mutually_exclusive_group()
     actions.add_argument("--stats", action="store_true")
     actions.add_argument("--verify", action="store_true")
+    actions.add_argument("--patterns", action="store_true")
     actions.add_argument("--show")
     actions.add_argument("--compare", nargs=2)
     actions.add_argument("--diagram")
     actions.add_argument("--methods", action="store_true")
     args = cli.parse_args()
     try:
+        if args.length and not args.patterns:
+            raise ValueError("Use --length with --patterns")
+        if args.patterns and (args.query or args.edges_only):
+            raise ValueError("Use --method for path filtering. Programs without edges stay in the denominator.")
         if args.stats:
             result = summary()
         else:
             db = Catalog()
             if args.verify:
                 result = db.verify()
+            elif args.patterns:
+                result = db.patterns(method=args.method, length=args.length or 2, contest=args.contest,
+                                     track=args.track, direct=args.direct, max_rank=args.max_rank,
+                                     exclude=args.exclude, limit=args.limit)
             elif args.show:
                 result = db.get(args.show, args.exclude)
             elif args.methods:

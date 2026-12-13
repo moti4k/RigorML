@@ -52,3 +52,27 @@ class NotebookIndexTest(unittest.TestCase):
                          b"p = StandardScaler(); q = StandardScaler()")
         self.assertEqual(len(sample["steps"]), 2)
         self.assertNotEqual(sample["steps"][0][4], sample["steps"][1][4])
+
+    def test_count_paths_once_per_program(self):
+        from ml_system.campaign.notebooks import paths
+        row = dict(steps=[[label] for label in "ABBC"], edges=[[0, 1, "x"], [2, 3, "y"]])
+        self.assertFalse(list(paths(row, 3)))  # Identical method names at different sites.
+        row["edges"].append([1, 3, "y"])
+        self.assertEqual(list(paths(row, 3)), [(("A", "x", "B", "y", "C"), [0, 1, 3])])
+        cohort = self.catalog.patterns(method="features:tfidf", length=3)
+        self.assertEqual(cohort["programs"], 2690)
+        self.assertEqual(cohort["patterns"][0]["programs"], 53)
+        self.assertEqual(cohort["with_matching_path"], 242)
+        self.assertTrue(all(x["programs"] <= 242 for x in cohort["patterns"]))
+        for item in cohort["patterns"]:
+            for ref in item["examples"]:
+                actual = paths(self.catalog.get(ref["id"]), 3)
+                self.assertIn((tuple(item["path"]), ref["nodes"]), actual)
+        contest = "name-that-llm"
+        hidden = self.catalog.patterns(contest=contest, exclude=[contest])
+        self.assertEqual(hidden["programs"], 0)
+        direct = self.catalog.patterns(method="features:tfidf", direct=True, track="notebooks")
+        self.assertGreater(direct["with_matching_path"], 0)
+        self.assertLess(direct["programs"], cohort["programs"])
+        with self.assertRaises(ValueError):
+            self.catalog.patterns(method="typo")
