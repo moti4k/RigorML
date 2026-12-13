@@ -1,0 +1,362 @@
+{
+  "tasks": [
+    {
+      "source": "52",
+      "name": "ionosphere",
+      "family": "classification",
+      "metric": "log_loss",
+      "higher": false,
+      "split": "group",
+      "panels": 2,
+      "scores": {
+        "selected": 0.1230434975792363,
+        "incumbent": 0.14318122545153278,
+        "pooled": 0.1230434975792363,
+        "codex": 0.1284417221721909
+      }
+    },
+    {
+      "source": "94",
+      "name": "spambase",
+      "family": "classification",
+      "metric": "average_precision",
+      "higher": true,
+      "split": "group",
+      "panels": 2,
+      "scores": {
+        "selected": 0.9800653378726267,
+        "incumbent": 0.9771460651992143,
+        "pooled": 0.9802182314066474,
+        "codex": 0.9802182314066474
+      }
+    },
+    {
+      "source": "109",
+      "name": "wine",
+      "family": "classification",
+      "metric": "accuracy",
+      "higher": true,
+      "split": "iid",
+      "panels": 2,
+      "scores": {
+        "selected": 1.0,
+        "incumbent": 1.0,
+        "pooled": 1.0,
+        "codex": 1.0
+      }
+    },
+    {
+      "source": "144",
+      "name": "german",
+      "family": "classification",
+      "metric": "log_loss",
+      "higher": false,
+      "split": "iid",
+      "panels": 2,
+      "scores": {
+        "selected": 0.5000695728121289,
+        "incumbent": 0.5000025478854445,
+        "pooled": 0.5000695728121289,
+        "codex": 0.5000695728121289
+      }
+    },
+    {
+      "source": "222",
+      "name": "bank",
+      "family": "classification",
+      "metric": "f1",
+      "higher": true,
+      "split": "iid",
+      "panels": 2,
+      "scores": {
+        "selected": 0.44127876506741626,
+        "incumbent": 0.2942294973544973,
+        "pooled": 0.44127876506741626,
+        "codex": 0.44127876506741626
+      }
+    },
+    {
+      "source": "159",
+      "name": "magic",
+      "family": "classification",
+      "metric": "auc",
+      "higher": true,
+      "split": "group",
+      "panels": 2,
+      "scores": {
+        "selected": 0.9222925011707177,
+        "incumbent": 0.920027960574582,
+        "pooled": 0.9222925011707177,
+        "codex": 0.9222925011707177
+      }
+    },
+    {
+      "source": "165",
+      "name": "concrete",
+      "family": "regression",
+      "metric": "rmse",
+      "higher": false,
+      "split": "group",
+      "panels": 2,
+      "scores": {
+        "selected": 6.602579940993831,
+        "incumbent": 6.900600415031981,
+        "pooled": 6.602579940993831,
+        "codex": 6.523024721637804
+      }
+    },
+    {
+      "source": "162",
+      "name": "fires",
+      "family": "regression",
+      "metric": "rmsle",
+      "higher": false,
+      "split": "group",
+      "panels": 2,
+      "scores": {
+        "selected": 1.3946074763956189,
+        "incumbent": 1.3946074763956189,
+        "pooled": 1.3946074763956189,
+        "codex": 1.3946074763956189
+      }
+    },
+    {
+      "source": "242",
+      "name": "efficiency",
+      "family": "regression",
+      "metric": "rmse",
+      "higher": false,
+      "split": "group",
+      "panels": 2,
+      "scores": {
+        "selected": 4.758789703961375,
+        "incumbent": 4.758789703961375,
+        "pooled": 4.758789703961375,
+        "codex": 4.758789703961375
+      }
+    },
+    {
+      "source": "9",
+      "name": "mpg",
+      "family": "time",
+      "metric": "rmse",
+      "higher": false,
+      "split": "time",
+      "panels": 1,
+      "scores": {
+        "selected": 7.101401901072909,
+        "incumbent": 7.101401901072909,
+        "pooled": 7.149578876115355,
+        "codex": 7.149578876115355
+      }
+    },
+    {
+      "source": "477",
+      "name": "estate",
+      "family": "time",
+      "metric": "log_rmse",
+      "higher": false,
+      "split": "time",
+      "panels": 1,
+      "scores": {
+        "selected": 0.1980033081043014,
+        "incumbent": 0.1980033081043014,
+        "pooled": 0.1978361557436887,
+        "codex": 0.1978361557436887
+      }
+    },
+    {
+      "source": "374",
+      "name": "appliances",
+      "family": "time",
+      "metric": "rmsle",
+      "higher": false,
+      "split": "time",
+      "panels": 1,
+      "scores": {
+        "selected": 0.4622627224889521,
+        "incumbent": 0.4622627224889521,
+        "pooled": 0.4606867493792546,
+        "codex": 0.46335427778732563
+      }
+    },
+    {
+      "source": "331",
+      "name": "imdb",
+      "family": "text",
+      "metric": "log_loss",
+      "higher": false,
+      "split": "group",
+      "panels": 2,
+      "scores": {
+        "selected": 0.46802320286499133,
+        "incumbent": 0.48449301384853033,
+        "pooled": 0.46802320286499133,
+        "codex": 0.46802320286499133
+      }
+    },
+    {
+      "source": "331",
+      "name": "amazon_cells",
+      "family": "text",
+      "metric": "accuracy",
+      "higher": true,
+      "split": "group",
+      "panels": 2,
+      "scores": {
+        "selected": 0.8568548387096775,
+        "incumbent": 0.8528225806451613,
+        "pooled": 0.8568548387096775,
+        "codex": 0.8568548387096775
+      }
+    },
+    {
+      "source": "331",
+      "name": "yelp",
+      "family": "text",
+      "metric": "auc",
+      "higher": true,
+      "split": "group",
+      "panels": 2,
+      "scores": {
+        "selected": 0.9078609752133535,
+        "incumbent": 0.9077009649726981,
+        "pooled": 0.9084708878995376,
+        "codex": 0.9084708878995376
+      }
+    },
+    {
+      "source": "228",
+      "name": "sms",
+      "family": "text",
+      "metric": "f1",
+      "higher": true,
+      "split": "group",
+      "panels": 2,
+      "scores": {
+        "selected": 0.9581337642102834,
+        "incumbent": 0.9196168029501363,
+        "pooled": 0.9581337642102834,
+        "codex": 0.9581337642102834
+      }
+    }
+  ],
+  "comparisons": {
+    "codex": {
+      "wins": 3,
+      "ties": 9,
+      "losses": 4,
+      "by_family": {
+        "classification": {
+          "wins": 1,
+          "ties": 4,
+          "losses": 1
+        },
+        "regression": {
+          "wins": 0,
+          "ties": 2,
+          "losses": 1
+        },
+        "time": {
+          "wins": 2,
+          "ties": 0,
+          "losses": 1
+        },
+        "text": {
+          "wins": 0,
+          "ties": 3,
+          "losses": 1
+        }
+      },
+      "net_rate": -0.0625,
+      "interval": [
+        -0.35714285714285715,
+        0.2857142857142857
+      ],
+      "passed": false
+    },
+    "incumbent": {
+      "wins": 9,
+      "ties": 6,
+      "losses": 1,
+      "by_family": {
+        "classification": {
+          "wins": 4,
+          "ties": 1,
+          "losses": 1
+        },
+        "regression": {
+          "wins": 1,
+          "ties": 2,
+          "losses": 0
+        },
+        "time": {
+          "wins": 0,
+          "ties": 3,
+          "losses": 0
+        },
+        "text": {
+          "wins": 4,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "net_rate": 0.5,
+      "interval": [
+        0.14285714285714285,
+        0.7857142857142857
+      ],
+      "passed": true
+    },
+    "pooled": {
+      "wins": 1,
+      "ties": 11,
+      "losses": 4,
+      "by_family": {
+        "classification": {
+          "wins": 0,
+          "ties": 5,
+          "losses": 1
+        },
+        "regression": {
+          "wins": 0,
+          "ties": 3,
+          "losses": 0
+        },
+        "time": {
+          "wins": 1,
+          "ties": 0,
+          "losses": 2
+        },
+        "text": {
+          "wins": 0,
+          "ties": 3,
+          "losses": 1
+        }
+      },
+      "net_rate": -0.1875,
+      "interval": [
+        -0.42857142857142855,
+        0.07142857142857142
+      ],
+      "passed": false
+    }
+  },
+  "sources": 14,
+  "panels": 29,
+  "answers": 58,
+  "different_choices_after_shuffle": 4,
+  "replacements": 16,
+  "declined_pooled": 7,
+  "codex_tokens": {
+    "input_tokens": 785282,
+    "cached_input_tokens": 33408,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 940,
+    "reasoning_output_tokens": 62
+  },
+  "inference_seconds": 340.79367379300675,
+  "fits": 348,
+  "training_seconds": 41.146582086941635,
+  "gate": false
+}

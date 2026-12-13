@@ -1,0 +1,171 @@
+{
+  "study": "C96",
+  "seeds": [
+    367
+  ],
+  "model": "gpt-6.3-astra",
+  "cases": [
+    {
+      "source": "19",
+      "name": "car",
+      "family": "classification",
+      "metric": "log_loss"
+    },
+    {
+      "source": "42",
+      "name": "glass",
+      "family": "classification",
+      "metric": "log_loss"
+    },
+    {
+      "source": "101",
+      "name": "tictactoe",
+      "family": "classification",
+      "metric": "accuracy"
+    },
+    {
+      "source": "350",
+      "name": "default",
+      "family": "classification",
+      "metric": "log_loss"
+    },
+    {
+      "source": "372",
+      "name": "pulsar",
+      "family": "classification",
+      "metric": "f1"
+    },
+    {
+      "source": "468",
+      "name": "shop",
+      "family": "classification",
+      "metric": "f1"
+    },
+    {
+      "source": "471",
+      "name": "grid",
+      "family": "classification",
+      "metric": "auc"
+    },
+    {
+      "source": "267",
+      "name": "banknote",
+      "family": "classification",
+      "metric": "accuracy"
+    },
+    {
+      "source": "291",
+      "name": "airfoil",
+      "family": "regression",
+      "metric": "rmse"
+    },
+    {
+      "source": "294",
+      "name": "power",
+      "family": "regression",
+      "metric": "rmse"
+    },
+    {
+      "source": "320",
+      "name": "student",
+      "family": "regression",
+      "metric": "rmse"
+    },
+    {
+      "source": "445",
+      "name": "absence",
+      "family": "regression",
+      "metric": "rmsle"
+    },
+    {
+      "source": "560",
+      "name": "seoul",
+      "family": "time",
+      "metric": "rmsle"
+    },
+    {
+      "source": "597",
+      "name": "garment",
+      "family": "time",
+      "metric": "rmse"
+    },
+    {
+      "source": "275",
+      "name": "bikes",
+      "family": "time",
+      "metric": "rmse"
+    },
+    {
+      "source": "380",
+      "name": "youtube",
+      "family": "text",
+      "metric": "log_loss"
+    }
+  ],
+  "sources": {
+    "19": {
+      "url": "https://archive.ics.uci.edu/static/public/19/data.csv",
+      "sha256": "0023b86e0dd3502aaa0e4a610ef4d8aebbba7ff40f53fa7c2f0543c68bee5114"
+    },
+    "42": {
+      "url": "https://archive.ics.uci.edu/static/public/42/data.csv",
+      "sha256": "84e7e49a57bbd4cc46b2b9a5498a91ac8ea890e2adb988f3641e4a63ee079cb9"
+    },
+    "101": {
+      "url": "https://archive.ics.uci.edu/static/public/101/data.csv",
+      "sha256": "0b2ceb1c8cb0b062bc273e91f3130ba13dd8a7813b9728fc883e166ba4fbafb5"
+    },
+    "350": {
+      "url": "https://archive.ics.uci.edu/static/public/350/data.csv",
+      "sha256": "45bcf4df62ff2e237a74eb155cabfb4bbbc171219a0637daef44fdad07503dd0"
+    },
+    "372": {
+      "url": "https://archive.ics.uci.edu/static/public/372/data.csv",
+      "sha256": "f2ad10d1da05ebd2fa6b4e610e314284e646d56663cc64b889506e3a1c59c814"
+    },
+    "468": {
+      "url": "https://archive.ics.uci.edu/static/public/468/data.csv",
+      "sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9"
+    },
+    "471": {
+      "url": "https://archive.ics.uci.edu/static/public/471/data.csv",
+      "sha256": "ec7af733b64aa82d1254a1e97b0df2279319a94321112c7c519a551fb267ea6b"
+    },
+    "267": {
+      "url": "https://archive.ics.uci.edu/static/public/267/data.csv",
+      "sha256": "0787e50299c198e919276660edf98dd5dcb94951ad81435b3ab61afb666936c9"
+    },
+    "291": {
+      "url": "https://archive.ics.uci.edu/static/public/291/data.csv",
+      "sha256": "0beffa51c5b1493960d046c7d512a67d06a7884df6db599408087ee2fc2fc18a"
+    },
+    "294": {
+      "url": "https://archive.ics.uci.edu/static/public/294/data.csv",
+      "sha256": "3c1fc11025f8424f8d95802d8b7086dffd3f73a552c6dcab3d973620986194b2"
+    },
+    "320": {
+      "url": "https://archive.ics.uci.edu/static/public/320/data.csv",
+      "sha256": "5be7b02f13f5800fddd66e2c8d834cd00ece14c552fb404def2397b31b63236b"
+    },
+    "445": {
+      "url": "https://archive.ics.uci.edu/static/public/445/data.csv",
+      "sha256": "a9db81e36063ea227cb321b7dfc41644f05de496a006dbe5256a4c41da43f619"
+    },
+    "560": {
+      "url": "https://archive.ics.uci.edu/static/public/560/data.csv",
+      "sha256": "e392e3be042e7c0e58b48329a777206acb7f3400da95ee7cf405da5eb99d283e"
+    },
+    "597": {
+      "url": "https://archive.ics.uci.edu/static/public/597/data.csv",
+      "sha256": "2cd10add9f5a0f0ff79aec7a71e1a2f19c69a571b471c3b5a09189c6881321e1"
+    },
+    "275": {
+      "url": "https://archive.ics.uci.edu/static/public/275/data.csv",
+      "sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f"
+    },
+    "380": {
+      "url": "https://archive.ics.uci.edu/static/public/380/youtube+spam+collection.zip",
+      "sha256": "bd6182891adb3cfc8334b82c062176dfbebc563bf0ba07e31c2645f916865a0a"
+    }
+  }
+}
