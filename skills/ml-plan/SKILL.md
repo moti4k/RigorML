@@ -17,6 +17,8 @@ Reserve held labels before testing alternatives. For a classifier, distinguish r
 
 With a compatible supervised CSV and a three-model budget, [solve](../../benchmarks/system/DECISION.md) can test this layer. Freeze one strategy using the objective, sample dependence and cost of a bad switch. Use `transfer` for a conservative replacement test, `pooled` for a transparent grid control or `resampled` to investigate an unstable choice. A diagnostic does not authorize choosing a strategy from its held score.
 
+When comparing a stronger individual model to an existing blend, retain the original forecasts. Budget a control that adds the new learner without removing the old one. On CSV tasks, [greedy stacking](../../benchmarks/system/STACKING.md) records each vote. Check for all votes going to a single member and for a mismatch between the training objective and deployment metric. Use a matched-cost comparator.
+
 ## From research to a testable plan
 
 1. Research the decision before looking at potential predictors. Follow `ml-research` to compare mechanisms, counterexamples and their transfer conditions. Identify the assessment boundary first. Keep solution-blind cases out of retrieval and external reading.

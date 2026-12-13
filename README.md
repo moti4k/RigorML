@@ -114,6 +114,8 @@ The diagnostic checks paired uncertainty and isolates the decision threshold on 
 
 For single-target numeric tables, `--strategy features` tests three feature changes against their own controls in 24 fits. [Two studies covering 40 tables](benchmarks/system/FEATURES.md) found that nonlinear ramps helped the linear learner 30 times. The full policy tied a two-seed control on wins, 8 to 8. Use it as an experiment.
 
+[Greedy stacking](benchmarks/system/STACKING.md) retains the original learners alongside feature variants. The three-model version lost to historical Codex menu choices on 19 of 32 tasks, including all five text tasks. These research modes are opt-in.
+
 ### Test a plan on your own data
 
 Keep assessment data separate. For a table of customers with a binary outcome and repeated records per customer, try the [research → EDA → paired tests workflow](benchmarks/system/INVESTIGATION.md).

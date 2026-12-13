@@ -3,7 +3,7 @@
 import joblib
 import numpy as np
 
-from . import resampled, synthesis
+from . import library, resampled, synthesis
 from .campaign.blind import digest
 from .fit_budget import FitBudget, sha
 from .runner import predictions
@@ -45,7 +45,7 @@ def select(task, y, labels, sizes, forecasts, margin):
     return dict(models=[chosen[n] or n for n in synthesis.BASE], metrics=metrics, comparisons=comparisons)
 
 
-def train_variants(location, task, train, table, models, budget, fit):
+def train_variants(location, task, train, table, models, budget, fit, *, stack=False):
     plan = read(location / "search/plan.json")
     options = plan["options"]
     if table["recipes"] != synthesis.BASE or options["candidates"] != synthesis.BASE:
@@ -106,6 +106,9 @@ def train_variants(location, task, train, table, models, budget, fit):
     units = resampled.sampling_units(task, train, rows, folds)
     averaged = resampled.choose(task, y[rows], labels, units, [forecasts[k] for k in report["models"]],
                                 [entry["rule"] for entry in table["options"]], seed=seed)
+    if stack:
+        names = [*synthesis.BASE, *synthesis.CONTROLS]
+        averaged["stack"] = library.fit(task, y[rows], labels, [forecasts[k] for k in names], names)
     if fit:
         for name in synthesis.CONTROLS:
             def refit(path, key=name):

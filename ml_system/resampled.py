@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from . import decision
+from . import decision, library
 from .campaign.blind import digest
 from .fit_budget import FitBudget, sha
 from .sealed import read
@@ -116,7 +116,7 @@ def sampling_units(task, train, rows, folds):
     return rows
 
 
-def fit(location, task, train, table, seed):
+def fit(location, task, train, table, seed, *, stack=False):
     """Rebind the forecasts to the exact OOF rows verified by decision.audit."""
     splits = read(location / "public/development-splits.json")
     folds, rows = checked_splits(task, train, splits)
@@ -137,4 +137,7 @@ def fit(location, task, train, table, seed):
     forecasts = [np.concatenate([cache[n, i] for i in range(len(folds))]) for n in table["recipes"]]
     y = task.target_values(train)
     labels = np.unique(y) if task.classification else None
-    return choose(task, y[rows], labels, units, forecasts, [o["rule"] for o in table["options"]], seed=seed)
+    result = choose(task, y[rows], labels, units, forecasts, [o["rule"] for o in table["options"]], seed=seed)
+    if stack:
+        result["stack"] = library.fit(task, y[rows], labels, forecasts, table["recipes"])
+    return result

@@ -91,7 +91,8 @@ def inspect(location, *, draws=2000, seed=97):
     alternatives = []
     neutral = None
     for role, index in receipt["choices"].items():
-        if role not in {"incumbent", "pooled", "transfer", "selected", "original", *feature_search.SINGLES}:
+        if role not in {"incumbent", "pooled", "transfer", "selected", "original", "replacement",
+                        "raw_stack", *feature_search.SINGLES}:
             if not role.startswith("alternative") or not role[len("alternative"):].isdigit():
                 raise ValueError("Unrecognized forecast role")
             alternatives.append(role)
@@ -118,8 +119,12 @@ def inspect(location, *, draws=2000, seed=97):
         if score(task, y, value, labels) != result["scores"][role]:
             raise ValueError("Inconsistent grade")
         forecasts[role] = value
-    if "original" in forecasts:
-        contrasts["original"] = ["original"]
+    for role in ("original", "replacement", "raw_stack"):
+        if role in forecasts:
+            contrasts[role] = [role]
+    if "raw_stack" in forecasts:
+        contrasts["raw_stack_vs_original"] = ("raw_stack", ["original"])
+    if "raw_linear" in forecasts:
         for name, control in synthesis.CONTROLS.items():
             ref = next(k for k, v in feature_search.SINGLES.items() if v == control)
             contrasts[f"{name}_vs_{ref}"] = (name, [ref])

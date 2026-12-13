@@ -24,8 +24,8 @@ from . import feature_study
 SPEC = Path(__file__).with_name("feature-c99.json")
 
 
-def inputs(root):
-    spec = read(SPEC)
+def inputs(root, source=SPEC, study="c99"):
+    spec = read(source)
     raw = root / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     jobs = {}
@@ -57,7 +57,7 @@ def inputs(root):
         if csv.read_bytes() != data:
             raise ValueError(f"Changed CSV for {name}")
         family = "classification" if task_from(contract).classification else "regression"
-        jobs[name] = dict(contract=contract, csv=sha(csv), family=family, study="c99", key=name,
+        jobs[name] = dict(contract=contract, csv=sha(csv), family=family, study=study, key=name,
                           rows=len(frame), groups=int(frame.unit.nunique()) if "unit" in frame else None)
     return jobs
 

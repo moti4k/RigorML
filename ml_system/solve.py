@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from . import decision, feature_search, resampled, sealed, stability, synthesis, workflow
+from . import decision, feature_search, library, resampled, sealed, stability, synthesis, workflow
 from .campaign.blind import digest
 from .campaign.ideas import load_catalog
 from .campaign.research_index import materialize, profile_index
@@ -25,7 +25,14 @@ from .stability import freeze
 from .task import feature_frame, score
 
 
+STRATEGIES = ("transfer", "resampled", "pooled", "features", "stack", "feature-stack")
+FEATURES = ("features", "feature-stack")
+STACK = ("stack", "feature-stack")
+
+
 def normalize(contract, strategy="transfer"):
+    if strategy not in STRATEGIES:
+        raise ValueError("Invalid prediction strategy")
     task = task_from(contract)
     names = ["linear_onehot", "extra_trees_ordinal", "hist_ordinal"]
     if task.text:
@@ -40,7 +47,7 @@ def normalize(contract, strategy="transfer"):
     if type(options["folds"]) is not int or options.keys() - {
             "seed", "folds", "policy", "slots", "finalists", "candidates", "minimum_gain", "max_fits"}:
         raise ValueError("Expected integer folds and registered search settings")
-    expanded = strategy == "features"
+    expanded = strategy in FEATURES
     minimum = (6 if expanded else 3) * (options["folds"] + 1)
     options.setdefault("max_fits", minimum)
     if expanded and (task.text or task.multi_target or task.calendar or task.spaceship or task.titanic
@@ -66,6 +73,7 @@ def normalize(contract, strategy="transfer"):
 def sources():
     return dict(stability.sources(), decision=sha(Path(decision.__file__)), solve=sha(Path(__file__)),
                 resampled=sha(Path(resampled.__file__)), synthesis=sha(Path(synthesis.__file__)),
+                library=sha(Path(library.__file__)),
                 feature_search=sha(Path(feature_search.__file__)))
 
 
@@ -88,6 +96,8 @@ def apply(bundle, data):
 
 
 def rule_for(table, index, averaged):
+    if index in ("stack", "raw_stack"):
+        return averaged[index]["rule"]
     if index == "original":
         return averaged["original_rule"]
     return averaged["rule"] if index == "resampled" else table["options"][index]["rule"]
@@ -99,7 +109,9 @@ def worker(location, fit):
     contract = registration["contract"]
     stability.validate(contract)
     task = task_from(contract)
-    enhanced = read(location / "solve-inputs.json")["strategy"] == "features"
+    inputs = read(location / "solve-inputs.json")
+    enhanced = inputs["strategy"] in FEATURES
+    stacking = inputs["strategy"] in STACK
     if enhanced:
         frame = feature_frame(pd.read_parquet(public / "train.parquet"), task)
         if sum(frame[c].nunique() > 1 for c in synthesis.numeric_columns(frame)) < 2:
@@ -108,7 +120,6 @@ def worker(location, fit):
         sealed.fit(location)
     prior = sealed.check_sealed(location, registration)
     table = decision.audit(location)
-    inputs = read(location / "solve-inputs.json")
     if inputs["sources"] != sources() or inputs["registration"] != digest(registration):
         raise ValueError("Stale selector or registration")
     choices = {k: table[k] for k in ("incumbent", "pooled", "selected")}
@@ -127,9 +138,10 @@ def worker(location, fit):
     averaged = None
     if inputs["strategy"] != "transfer":
         choices["transfer"] = table["selected"]
-        if inputs["strategy"] in ("resampled", "features"):
+        if inputs["strategy"] != "pooled":
             with threadpool_limits(limits=1):
-                averaged = resampled.fit(location, task, train, table, contract["search"]["seed"])
+                averaged = resampled.fit(location, task, train, table, contract["search"]["seed"],
+                                         stack=stacking)
             choices["selected"] = "resampled"
         else:
             choices["selected"] = table["pooled"]
@@ -137,14 +149,22 @@ def worker(location, fit):
         models, ledger = stability.models(location, task, contract["search"], train, fit)
         x = feature_frame(held, task)
         if enhanced:
-            previous = averaged["rule"]
-            averaged = feature_search.train_variants(location, task, train, table, models, ledger, fit)
-            averaged["original_rule"] = previous
+            previous = averaged
+            averaged = feature_search.train_variants(location, task, train, table, models, ledger, fit,
+                                                     stack=stacking)
+            averaged["original_rule"] = previous["rule"]
+            if stacking:
+                averaged["raw_stack"] = previous["stack"]
+                choices["raw_stack"] = "raw_stack"
             choices["original"] = "original"
             for role, name in feature_search.SINGLES.items():
                 choices[role] = synthesis.BASE.index(synthesis.CONTROLS.get(name, name))
+        if stacking:
+            choices["replacement" if enhanced else "original"] = "resampled"
+            choices["selected"] = "stack"
         native = {n: predictions(m, x, task, labels) for n, m in models.items()}
-    names = averaged["feature_search"]["models"] if enhanced else table["recipes"]
+    replaced = averaged["feature_search"]["models"] if enhanced else table["recipes"]
+    names = averaged["stack"]["models"] if stacking else replaced
     selected = rule_for(table, choices["selected"], averaged)
     members = zip(names, resampled.active(selected), strict=True)
     bundle = dict(task=task, rule=selected, labels=labels, features=list(x.columns),
@@ -161,6 +181,8 @@ def worker(location, fit):
         for role, index in choices.items():
             rule = rule_for(table, index, averaged)
             order = list(names if role == "selected" else table["recipes"])
+            if role == "replacement":
+                order = replaced
             if role in feature_search.SINGLES:
                 order[index] = feature_search.SINGLES[role]
             values = resampled.combine(task, [native[name] for name in order], rule)
@@ -236,6 +258,9 @@ def grade(location):
     selected = rule_for(table, receipt["choices"]["selected"], receipt["averaged"])
     search = (receipt["averaged"] or {}).get("feature_search")
     names = search["models"] if search else table["recipes"]
+    stack = (receipt["averaged"] or {}).get("stack")
+    if stack:
+        names = stack["models"]
     active = [name for name, on in zip(names, resampled.active(selected), strict=True) if on]
     summary = dict(task=task.name, metric=task.metric, higher=task.higher, split=task.split,
                    held_rows=len(y), units=int(truth.unit.nunique()), scores=scores,
@@ -245,10 +270,14 @@ def grade(location):
                    development=dict(transfer_vetoes=table["reasons"], pooled_gain=table["pooled_gain"],
                                     transfer_gain=table["transfer_gain"]),
                    freeze=sha(location / "solve-lock.json"))
+    if stack:
+        summary["stack"] = stack
+        summary["resampling_comparator"] = "replacement" if search else "original"
     if receipt["averaged"]:
         summary["resampling"] = {k: receipt["averaged"][k] for k in ("seed", "draws", "units", "effective_options")}
     if search:
         summary["feature_search"] = dict(controls=synthesis.CONTROLS, comparisons=search["comparisons"],
+                                         replacement_models=search["models"],
                                          widths={k: len(v) for k, v in search["fields"].items()},
                                          details="solution/receipt.json")
     freeze(location / "result.json", summary)
@@ -261,8 +290,6 @@ def run(contract, csv, location, *, hide=(), isolation="strict", comparators=(),
     hide = sorted(set(Path(p).resolve(strict=True) for p in hide))
     if csv.is_relative_to(location) or any(location.is_relative_to(p) or p.is_relative_to(location) for p in hide):
         raise ValueError("Keep the CSV and masked copies separate from the run")
-    if strategy not in ("transfer", "resampled", "pooled", "features"):
-        raise ValueError("Invalid prediction strategy")
     if isolation not in ("strict", "phases", "macos", "linux"):
         raise ValueError("Explicitly select strict isolation or non-isolated phases")
     if isolation == "strict":
@@ -334,7 +361,7 @@ def main():
     cli.add_argument("--csv", type=Path)
     cli.add_argument("--contract", type=Path)
     cli.add_argument("--hide", action="append", type=Path, default=[])
-    cli.add_argument("--strategy", choices=("transfer", "pooled", "resampled", "features"), default="transfer",
+    cli.add_argument("--strategy", choices=STRATEGIES, default="transfer",
                      help="Freeze this rule before seeing any test results")
     cli.add_argument("--isolation", choices=("strict", "phases"), default="strict")
     cli.add_argument("--predict", type=Path, help="Apply a trusted run to an unlabeled CSV")
@@ -348,7 +375,7 @@ def main():
     elif args.contract and args.csv and not (args.predict or args.out):
         report = run(args.contract, args.csv, args.directory, isolation=args.isolation, hide=args.hide,
                      strategy=args.strategy)
-        if "resampling" in report:
+        if "mixture" in report["selected"]:
             # Keep full precision mixture weights in result.json.
             report["selected"] = {k: v for k, v in report["selected"].items() if k != "mixture"}
             report["selected"]["details"] = "result.json"

@@ -1,0 +1,73 @@
+{
+  "repository": "https://github.com/EpistasisLab/pmlb",
+  "commit": "7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68",
+  "sampling_seed": 101,
+  "maximum_rows": 2500,
+  "seed": 577,
+  "cases": {
+    "201_pol": {
+      "metric": "rmse",
+      "sha256": "bfd1b9c6e5f6314f6ddfc285ace11381570ad688c6c857562c3155a4e478530d"
+    },
+    "225_puma8NH": {
+      "metric": "rmse",
+      "sha256": "0be6203e167cc5e7b038368dbfe0a7790d5dc423c9d7e42887907c5c03f81c27"
+    },
+    "215_2dplanes": {
+      "metric": "rmse",
+      "sha256": "ae5fc47c8b6d2aa8022890876e7f5f29fbc0220857cf6e38fe484c71a4ca108d"
+    },
+    "229_pwLinear": {
+      "metric": "rmse",
+      "sha256": "b815690f48bb9680c2c997c9190b826099d93178f6d948c2b525b44b3672f0c1"
+    },
+    "690_visualizing_galaxy": {
+      "metric": "rmse",
+      "sha256": "5fe909e08a622224135a2dcfd409bbe10abab4919f917a07b771c3fb00580852"
+    },
+    "nikuradse_1": {
+      "metric": "rmse",
+      "sha256": "be6942e13096c21f10496a24056b01ff791e24d6172f5b7a09013c3307d38f28"
+    },
+    "1030_ERA": {
+      "metric": "rmse",
+      "sha256": "cc5b7c9f04e56da7063b1162ec057f6e777634b73d4cd0e3a4b253ba330bce91"
+    },
+    "218_house_8L": {
+      "metric": "rmsle",
+      "sha256": "034378d7304b89725c914779ed819b6d22e62f60f15d1eac774c4a1244bbc790"
+    },
+    "mfeat_zernike": {
+      "metric": "accuracy",
+      "sha256": "427dcec922c1d4cc73baa32af0a3be8a6fe5e24adfa1494338a3b5c3f42ba9af"
+    },
+    "vehicle": {
+      "metric": "accuracy",
+      "sha256": "dad03273414ae7127e30b6e4e66df90319a148b37ead5dd376dd140be5baedc4"
+    },
+    "threeOf9": {
+      "metric": "accuracy",
+      "sha256": "1577e301436bbe13551966ddf2e6e9f5ace42bccfe60a1af387dc6700831fa8e"
+    },
+    "banana": {
+      "metric": "log_loss",
+      "sha256": "546c047502ad902c099a627f831f338bc77e824d2e7cadcc2733bd3d6a0a949e"
+    },
+    "yeast": {
+      "metric": "log_loss",
+      "sha256": "705c335a0d7edb3edf247ea313f2ae334086ce3e6bf4e1b64a8b306befd1c816"
+    },
+    "contraceptive_method": {
+      "metric": "log_loss",
+      "sha256": "713cf4ebab2cc2c3ebbc31fa42159f16df41a345eb8588e11b680dafc46b3103"
+    },
+    "phoneme": {
+      "metric": "auc",
+      "sha256": "2e1c31a2c560f3539be5bda1084939765c80ddd814bd6919fd8a3465f9b8aee6"
+    },
+    "irish": {
+      "metric": "f1",
+      "sha256": "b83ed3585be7a593faa1ae58d7021bed6ffa1af2e3d8298cdfb8f1bc2a0f2879"
+    }
+  }
+}
