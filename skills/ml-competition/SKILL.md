@@ -25,3 +25,9 @@ For a prospective competition campaign, freeze the anonymous task contract and p
 ## Compare against previously unread solutions
 
 Freeze your own approach first. Build a graph of the data, model, validation and inference mechanisms in that approach. Then build corresponding graphs from several ranked submissions with source anchors. Compare mechanisms at the same stage and compare their inputs and dependencies. Classify each promising difference by task assumptions and record a controlled test in the experiment journal. Keep numerical comparisons tied to the exact evaluation population and budget. Use the [mechanism audit guide](references/mechanism-audit.md) to turn ranking, retrieval, multimodal and validation gaps into matched tests.
+
+## Compare notebook plans
+
+When the [local source archive](../../benchmarks/campaign/NOTEBOOKS.md) is available, use `python -m superml notebooks --track competitions --direct --edges-only` to find author-linked programs. Filter by method and exclude held tasks. Inspect `--diagram ID`, then `--compare FIRST SECOND`. Verify dependencies in the cited cells. Check whether a rank belongs to the author, a specific competition entry or a writeup. Only an entry's verified rank supports a placement claim.
+
+Use `python -m superml effects --direction worse` to include reported failures. Separate selection folds, leaderboard scores, private scores and unknown panels. Carry one transferable intervention into a matched fit-only test. Report untested steps even when they occur in many programs.

@@ -1,0 +1,209 @@
+{
+  "plan_sha256": "59e8c13a423bfb2c3989d651929337364f7d5e3b10fc0215524de786db5671a4",
+  "data_sha256": "7780a0cc6cd3a36b325eb60838d1656dff906a56c8717d37e79bb31e411b5c30",
+  "metric": "accuracy",
+  "scope": "Positive gain favors the change. Pooled development folds only. Confirm on new data.",
+  "control": "Standardized logistic C=1",
+  "warnings": [],
+  "distinct_partitions": true,
+  "tests": [
+    {
+      "id": "interactions",
+      "change": "Append all distinct pairs of standardized numeric fields multiplied together",
+      "gains": {
+        "accuracy": [
+          0.03600000000000003,
+          0.038000000000000034
+        ],
+        "log_loss": [
+          0.07105632639094145,
+          0.07640652808522108
+        ]
+      },
+      "development": "positive_twice"
+    },
+    {
+      "id": "locality",
+      "change": "Use 11 distance-weighted neighbors",
+      "gains": {
+        "accuracy": [
+          0.0,
+          0.006000000000000005
+        ],
+        "log_loss": [
+          -0.5551740889612715,
+          -0.41460938289084465
+        ]
+      },
+      "development": "mixed_or_tied"
+    },
+    {
+      "id": "partitions",
+      "change": "Use 64 extra trees with minimum leaf size two",
+      "gains": {
+        "accuracy": [
+          -0.010000000000000009,
+          -0.02200000000000002
+        ],
+        "log_loss": [
+          -0.1845256480118591,
+          -0.17573907647884662
+        ]
+      },
+      "development": "negative_twice"
+    },
+    {
+      "id": "boosting",
+      "change": "Use 60 histogram boosting iterations with at most 15 leaves",
+      "gains": {
+        "accuracy": [
+          -0.018000000000000016,
+          -0.0040000000000000036
+        ],
+        "log_loss": [
+          -0.10203724182049195,
+          -0.06147085213594278
+        ]
+      },
+      "development": "negative_twice"
+    },
+    {
+      "id": "regularization",
+      "change": "Multiply the L2 penalty by ten",
+      "gains": {
+        "accuracy": [
+          -0.0040000000000000036,
+          -0.0020000000000000018
+        ],
+        "log_loss": [
+          -0.09657231331431027,
+          -0.09514660486914367
+        ]
+      },
+      "development": "negative_twice"
+    }
+  ],
+  "skipped": {},
+  "panels": [
+    {
+      "seed": 271,
+      "fold_sha256": "4d89f73cb79487bcb2a3dd2b9f1d38083ef1c693a7b66615ff9a8a0fafd175ce",
+      "held_rows": [
+        167,
+        167,
+        166
+      ],
+      "results": {
+        "baseline": {
+          "metrics": {
+            "accuracy": 0.89,
+            "log_loss": 0.2914693273160089
+          },
+          "prediction_sha256": "a38e73564a55d1f8e4bd9eb6a17ab64666e38a427197ca8cbd77e77abb54758e",
+          "warnings": []
+        },
+        "interactions": {
+          "metrics": {
+            "accuracy": 0.926,
+            "log_loss": 0.22041300092506744
+          },
+          "prediction_sha256": "302cd69ef7b6249eca418984d6a72f3c77bb98d17a68b07feb04ea064d6a655a",
+          "warnings": []
+        },
+        "locality": {
+          "metrics": {
+            "accuracy": 0.89,
+            "log_loss": 0.8466434162772805
+          },
+          "prediction_sha256": "37e20c67fb372d919db5c545bfa46c292e2bf7733dda5f6788a524c8a17c1cbc",
+          "warnings": []
+        },
+        "partitions": {
+          "metrics": {
+            "accuracy": 0.88,
+            "log_loss": 0.475994975327868
+          },
+          "prediction_sha256": "7d9df05482c1c766e4e8f376320660eb37eaa56c14f8f9d6ed558c891ecb6b1d",
+          "warnings": []
+        },
+        "boosting": {
+          "metrics": {
+            "accuracy": 0.872,
+            "log_loss": 0.39350656913650084
+          },
+          "prediction_sha256": "1122b5038be62a0b3f35265379e59ead84bafee37793798b22ecaa222d712f94",
+          "warnings": []
+        },
+        "regularization": {
+          "metrics": {
+            "accuracy": 0.886,
+            "log_loss": 0.38804164063031915
+          },
+          "prediction_sha256": "375f9343e43249105cf35b2d281c327fd9b407a5c5c1d31c8cafd43fa9ab8f9f",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "seed": 811,
+      "fold_sha256": "3b09981411c1a63b047967621ae596e4379680a7072623c6dd912a2e9e82c474",
+      "held_rows": [
+        167,
+        167,
+        166
+      ],
+      "results": {
+        "baseline": {
+          "metrics": {
+            "accuracy": 0.884,
+            "log_loss": 0.2965673436205693
+          },
+          "prediction_sha256": "054fe13ad54e458dd3c1a8020b7982a4963eab92fafe8210601f183eeeebcda9",
+          "warnings": []
+        },
+        "interactions": {
+          "metrics": {
+            "accuracy": 0.922,
+            "log_loss": 0.22016081553534822
+          },
+          "prediction_sha256": "3e13052c2b602b7f6a33849f7a2751d0f9f0045307acfd8ba8622b76121aae40",
+          "warnings": []
+        },
+        "locality": {
+          "metrics": {
+            "accuracy": 0.89,
+            "log_loss": 0.711176726511414
+          },
+          "prediction_sha256": "7b33801ca3a58fe5bb25a017320ff07dc2a536f7315fae6fe1761c490fd4134d",
+          "warnings": []
+        },
+        "partitions": {
+          "metrics": {
+            "accuracy": 0.862,
+            "log_loss": 0.4723064200994159
+          },
+          "prediction_sha256": "ee7d320655a9c0ad47784d6dc19d826e28edb5eac71c01109d4076d1a12243a6",
+          "warnings": []
+        },
+        "boosting": {
+          "metrics": {
+            "accuracy": 0.88,
+            "log_loss": 0.3580381957565121
+          },
+          "prediction_sha256": "027ed70e58eba8f5d2adebd3a74c75e6aacfa7ab50146374826f24df4163b12b",
+          "warnings": []
+        },
+        "regularization": {
+          "metrics": {
+            "accuracy": 0.882,
+            "log_loss": 0.39171394848971297
+          },
+          "prediction_sha256": "010741ff65750d633d5265c918e5ab86d9ff46ec60c961a2ba285669401f218f",
+          "warnings": []
+        }
+      }
+    }
+  ],
+  "fits": 36,
+  "shared_control_fits_saved": 24
+}

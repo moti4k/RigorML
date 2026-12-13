@@ -26,6 +26,7 @@ COMMANDS = {
     "notebooks": ("ml_system.campaign.notebooks", "Search notebook steps, diagrams and matched differences"),
     "measured": ("ml_system.campaign.measured", "Inspect controlled local gains and losses by task"),
     "investigate": ("ml_system.investigate", "Research a task, inspect development data and propose tests"),
+    "probe": ("ml_system.probe", "Test a frozen investigation plan with paired development folds"),
     "pilot": ("ml_system.race", "Screen four classifiers under a ten-fit budget"),
     "audit": ("ml_system.selection_audit", "Replay development selection for a CSV run"),
     "benchmarks": ("benchmarks.release.compare", "Rebuild comparisons from saved results"),

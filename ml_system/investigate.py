@@ -191,6 +191,10 @@ def prioritize(tests_for_data, prior, eda, task, metric, k, time, available, una
               (time or {"class-probabilities", "calibration-set"}.intersection(unavailable)))]
     for study in trials:
         study["requires_check"] = []
+        if study["id"] == "regularization" and task == "classification":
+            study["method"] = "model:logistic-regression"
+        if study["id"] == "partitions":
+            study["change"] = "Compare randomized trees with minimum leaf size two."
         if study["id"] == "calibration":
             study["requires_check"] = sorted({"class-probabilities", "calibration-set"} - traits)
         if study["id"] == "oof-average":
@@ -199,6 +203,17 @@ def prioritize(tests_for_data, prior, eda, task, metric, k, time, available, una
     return audits, trials[:k]
 
 
+def frame_digest(frame):
+    """Bind the plan to schema, values and multiplicities, independent of row order."""
+    schema = [(key, str(frame[key].dtype)) for key in frame]
+    hashes = pd.util.hash_pandas_object(frame, index=False).to_numpy()
+    canonical = hashes[hashes.argsort()].astype("<u8", copy=False).tobytes()
+    return sha256(json.dumps(schema).encode() + canonical).hexdigest()
+
+
+def plan_digest(report):
+    payload = {k: v for k, v in report.items() if k != "plan_sha256"}
+    return sha256(json.dumps(payload, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 def plan(text, frame, target, *, task, metric, ids=(), group=None, time=None, reference=None, k=5,
          exclude=(), use_notebooks=True, prior=None, available=(), unavailable=()):
@@ -214,7 +229,7 @@ def plan(text, frame, target, *, task, metric, ids=(), group=None, time=None, re
         from .campaign.notebooks import Catalog
         catalog = Catalog()
     for test in proposals:
-        test["local_test"] = measured.measured(test["id"], exclude)
+        test["local_test"] = measured.measured(test["id"], exclude) if task == "classification" and not time else None
         test["reports"] = [r for r in effects.search(test["method"], exclude=exclude, limit=64)
                            if r["method"] == test["method"]][:3]
         if use_notebooks:
@@ -223,34 +238,62 @@ def plan(text, frame, target, *, task, metric, ids=(), group=None, time=None, re
                   identifiers=list(ids), requested=k, status="review_required" if eda["blockers"] else "planned",
                   available=sorted(available), unavailable=sorted(unavailable), research=prior, development=eda,
                   audits=audits, hypotheses=proposals)
-    result["plan_sha256"] = sha256(json.dumps(result, sort_keys=True, allow_nan=False).encode()).hexdigest()
+    result["data_sha256"] = frame_digest(frame)
+    result["contrast_sha256"] = frame_digest(reference) if reference is not None else None
+    result["plan_sha256"] = plan_digest(result)
     return result
 
 
-def html(plan):
+def html(plan, outcomes=None):
     """Self-contained, escaped view with no remote assets, scripts or original row values."""
     e = escape
+    def url(raw):
+        return e(raw) if raw.startswith("https://") else "#"
     dev = plan["development"]
-    out = ['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">',
+    if outcomes is not None and outcomes.get("plan_sha256") != plan["plan_sha256"]:
+        raise ValueError("Different plan and outcome receipts")
+    out = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">',
            '<title>SuperML · Development review</title><style>body{font:16px/1.5 system-ui;color:#172d40;'
            'max-width:980px;margin:3em auto;padding:0 1em}h2{border-top:2px solid #16665c;padding-top:1em}'
            'summary{cursor:pointer;padding:7px}b{color:#17665e}table{width:100%;text-align:left}td{padding:4px}'
            'i{background:#207969;display:inline-block;width:7%;margin-right:1px}article{padding:0 1em;'
-           'border-left:3px solid #ccdfe0}small{overflow-wrap:anywhere}strong{color:#a73513}</style>',
+           'border-left:3px solid #ccdfe0}small{overflow-wrap:anywhere}strong{color:#a73513}</style></head><body>',
            f'<b>SuperML · {e(plan["status"])}</b><h1>{e(plan["task"])}</h1>',
            f'<small>{e(plan["plan_sha256"])}</small><h2>1. Research</h2>']
+    out.append(f'<p>Target <b>{e(plan["target"])}</b> · {e(plan["objective"])} · {e(plan["metric"])}</p>')
     for p in plan["research"]["papers"]:
         out.append(f'<details><summary>{e(p["title"])}</summary>{e(p["reported_finding"])} '
-                   f'{e(p["limitations"])} <a href="{e(p["url"])}">Source</a></details>')
-    out.append(f'<h2>2. Development</h2>{dev["rows"]:,} rows · {dev["columns"]} predictors')
+                   f'{e(p["limitations"])} <a href="{url(p["url"])}">Source</a></details>')
+    out.append(f'<h2>2. Development</h2>{int(dev["rows"]):,} rows · {int(dev["columns"])} predictors')
+    for name in ("target", "groups", "chronology", "duplicate_inputs", "drift_flags", "correlated_pairs"):
+        if values := dev[name]:
+            out.append(f'<details><summary>{e(name.replace("_"," ").title())}</summary>'
+                       f'<small>{e(json.dumps(values, ensure_ascii=False))}</small></details>')
     for notice in dev["blockers"] + dev["warnings"]:
         out.append(f'<p><strong>{e(notice)}</strong></p>')
     out.append('<table><tr><th>Input</th><th>Distinct</th><th>Missing</th><th>Histogram or top counts</th></tr>')
     for key, c in dev["predictors"].items():
-        bars = c.get("histogram", c.get("top_counts", []))
+        bars = [int(n) for n in c.get("histogram", c.get("top_counts", []))]
         glyphs = "".join(f'<i title="{v}" style="height:{v*36/max(max(bars),1):.1f}px"></i>' for v in bars)
-        out.append(f'<tr><td>{e(key)}</td><td>{c["unique"]}</td><td>{c["missing"]:.1%}</td><td>{glyphs}</td></tr>')
+        out.append(f'<tr><td>{e(key)}</td><td>{int(c["unique"])}</td><td>{c["missing"]:.1%}</td><td>{glyphs}</td></tr>')
     out.append('</table><h2>3. Matched tests</h2>')
+    if outcomes is not None:
+        out.append(f'<p>{e(outcomes["scope"])}</p><p>{e(outcomes["control"])} · {outcomes["fits"]} fits · '
+                   f'{outcomes["shared_control_fits_saved"]} duplicate fits avoided</p>')
+        out.append('<table><tr><th>One change</th><th>Gain by repeat</th><th>Decision</th></tr>')
+        for item in outcomes["tests"]:
+            values = "<br>".join(e(metric) + " · " + " / ".join(f"{n:+.5f}" for n in changes)
+                                 for metric, changes in item["gains"].items())
+            out.append(f'<tr><td>{e(item["change"])}</td><td>{values}</td>'
+                       f'<td>{e(item["development"].replace("_", " "))}</td></tr>')
+        out.append('</table>')
+        for name, why in outcomes["skipped"].items():
+            out.append(f'<p>Skipped {e(name)} · {e(why)}</p>')
+        for panel in outcomes["panels"]:
+            for name, series in panel["results"].items():
+                if series["warnings"]:
+                    out.append(f'<p><strong>{e(name)} · {panel["seed"]} · '
+                               f'{e(", ".join(series["warnings"]))}</strong></p>')
     for i, row in enumerate(plan["audits"] + plan["hypotheses"], 1):
         out.append(f'<article><h3>{i}. {e(row["change"])}</h3><b>{e(row["observation"])}</b>'
                    f'<p>Control · {e(row["control"])}</p>{e(row["split"])}<p>{e(row["falsifier"])}</p>')
@@ -263,11 +306,17 @@ def html(plan):
                            f'mean gain {counts["mean_gain"]:+.6f}</p>')
         for r in row.get("reports", []):
             signs = ", ".join(f"{key} {value}" for key, value in r["outcomes"].items())
-            out.append(f'<p><a href="{e(r["url"])}">Team #{r["rank"]}</a> · {e(signs)}. '
+            out.append(f'<p><a href="{url(r["url"])}">Team #{int(r["rank"])}</a> · {e(signs)}. '
                        f'{e(r["change"])} vs {e(r["control"])}. {e(r["scope"])}</p>')
         for ref in row.get("code", []):
-            out.append(f'<a href="{e(ref["url"])}">Static example · {e(ref["id"])}</a> ')
+            pos = ", ".join(f"{int(s[1]) or 'script'}/{int(s[2])}" for s in ref["sites"])
+            out.append(f'<p><a href="{url(ref["url"])}">Static example · {e(ref["id"])}</a> '
+                       f'<small>Cell/line · {pos}</small></p>')
+            for route in ref.get("connected", []):
+                start, relation, end = route["path"]
+                out.append(f'<div><small>{e(start)} → {e(end)} · {e(relation)}</small></div>')
         out.append('</article>')
+    out.append('</body></html>')
     return "\n".join(out)
 
 

@@ -25,3 +25,9 @@ When local results are available, run `python -m superml brief "task and metric"
 For ordered data, run `python -m ml_system.campaign.trial_lookup 'hourly forecasting weekly residual'` or substitute the task brief. Pass the capabilities and source exclusions from the contract. Check the [temporal review](../../benchmarks/campaign/TEMPORAL-REVIEW.md) and [tested workflows](../../benchmarks/system/TEMPORAL.md). Read the matched comparator and trial scope before selecting an experiment. A period, horizon, or asset change can reverse the effect.
 
 For market tasks record event, receipt, decision, arrival and outcome availability clocks. Compare predictive error with persistence or the visible market, then compare fixed intentions after costs, delays and inventory constraints. Keep no action eligible. Report missing exits separately. Require an audited cash ledger before describing realized returns. A forecast-only result cannot establish deployable profit.
+
+## Find counterexamples and inspect implementation
+
+For a new task, state what evidence would change the decision before reading a notebook. Check `python -m superml effects "mechanism"` for positive, negative and unclear observations on separate panels. Check `python -m superml notebooks --patterns --method features:tfidf --length 3` with an appropriate method label to locate directed paths. Open the sources and inspect where encoders fit, where labels enter, what reaches inference and which controls the team actually ran. Use `--exclude` for each known held source. Frequencies measure coverage. They cannot establish effectiveness.
+
+For tabular data, follow the [investigation workflow](../../benchmarks/system/INVESTIGATION.md) to relate this evidence to the observed sample. Use `python -m superml measured interactions` or the corresponding registered intervention for earlier local gains and losses. Keep the assessment set closed during exploration.
