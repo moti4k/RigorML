@@ -1,0 +1,164 @@
+{
+  "study": "C95",
+  "seeds": [
+    271,
+    811
+  ],
+  "model": "gpt-6.3-astra",
+  "cases": [
+    {
+      "source": "52",
+      "name": "ionosphere",
+      "family": "classification",
+      "metric": "log_loss"
+    },
+    {
+      "source": "94",
+      "name": "spambase",
+      "family": "classification",
+      "metric": "average_precision"
+    },
+    {
+      "source": "109",
+      "name": "wine",
+      "family": "classification",
+      "metric": "accuracy"
+    },
+    {
+      "source": "144",
+      "name": "german",
+      "family": "classification",
+      "metric": "log_loss"
+    },
+    {
+      "source": "222",
+      "name": "bank",
+      "family": "classification",
+      "metric": "f1"
+    },
+    {
+      "source": "159",
+      "name": "magic",
+      "family": "classification",
+      "metric": "auc"
+    },
+    {
+      "source": "165",
+      "name": "concrete",
+      "family": "regression",
+      "metric": "rmse"
+    },
+    {
+      "source": "162",
+      "name": "fires",
+      "family": "regression",
+      "metric": "rmsle"
+    },
+    {
+      "source": "242",
+      "name": "efficiency",
+      "family": "regression",
+      "metric": "rmse"
+    },
+    {
+      "source": "9",
+      "name": "mpg",
+      "family": "time",
+      "metric": "rmse"
+    },
+    {
+      "source": "477",
+      "name": "estate",
+      "family": "time",
+      "metric": "log_rmse"
+    },
+    {
+      "source": "374",
+      "name": "appliances",
+      "family": "time",
+      "metric": "rmsle"
+    },
+    {
+      "source": "331",
+      "name": "imdb",
+      "family": "text",
+      "metric": "log_loss"
+    },
+    {
+      "source": "331",
+      "name": "amazon_cells",
+      "family": "text",
+      "metric": "accuracy"
+    },
+    {
+      "source": "331",
+      "name": "yelp",
+      "family": "text",
+      "metric": "auc"
+    },
+    {
+      "source": "228",
+      "name": "sms",
+      "family": "text",
+      "metric": "f1"
+    }
+  ],
+  "sources": {
+    "52": {
+      "url": "https://archive.ics.uci.edu/static/public/52/data.csv",
+      "sha256": "04f2023ba4b9ff438d76d4d236762981795772d4f75f3bca1c8db0fcf26c83c1"
+    },
+    "94": {
+      "url": "https://archive.ics.uci.edu/static/public/94/data.csv",
+      "sha256": "d86711ceadadd177f09ca816fffa79d82edf5007b585a836c112462e2c217c0d"
+    },
+    "109": {
+      "url": "https://archive.ics.uci.edu/static/public/109/data.csv",
+      "sha256": "70ba539f750faef04eb4859f68cf67f13676d42fafce8e4f85982705953c219a"
+    },
+    "144": {
+      "url": "https://archive.ics.uci.edu/static/public/144/data.csv",
+      "sha256": "f985b42636c9e28ce4fb3913738d1ebfd0f7947fda8d4406fe2ded5d84295acb"
+    },
+    "222": {
+      "url": "https://archive.ics.uci.edu/static/public/222/data.csv",
+      "sha256": "94a5cb4b7d461dab12f7f6123723054911fbdd28d84a2c4ec92378af019be686"
+    },
+    "159": {
+      "url": "https://archive.ics.uci.edu/static/public/159/data.csv",
+      "sha256": "a52d3a378e43df7b678c4c0b2f03a66a058bbfeb27c95ccd037a767e7d172984"
+    },
+    "165": {
+      "url": "https://archive.ics.uci.edu/static/public/165/data.csv",
+      "sha256": "8d4b15b6fc68cd932d745cbd663d5ceae66dd54422e99c1e4865f2936ab7e2af"
+    },
+    "162": {
+      "url": "https://archive.ics.uci.edu/static/public/162/data.csv",
+      "sha256": "0d6586a1fa52f55bef48578aef14eb97273f1e9330e1a53423df497a77065253"
+    },
+    "242": {
+      "url": "https://archive.ics.uci.edu/static/public/242/data.csv",
+      "sha256": "db44dbe453acd464b5cf65be2fb01a28aa9c5b2630300e65fbe28cde35f5d96f"
+    },
+    "9": {
+      "url": "https://archive.ics.uci.edu/static/public/9/data.csv",
+      "sha256": "240f4657d747fe105f3c992251daba65f926ef54c4dec3cde34e398e8cf5da9c"
+    },
+    "477": {
+      "url": "https://archive.ics.uci.edu/static/public/477/data.csv",
+      "sha256": "0730a5687ec285a3c2f9921a808855bd1bde21fc53e6377561cbdce2dda9cbb1"
+    },
+    "374": {
+      "url": "https://archive.ics.uci.edu/static/public/374/data.csv",
+      "sha256": "df49e914acd72504f1109bd9fdb4a6970cb0effc8c7e977c92f95295af350e24"
+    },
+    "331": {
+      "url": "https://archive.ics.uci.edu/static/public/331/sentiment+labelled+sentences.zip",
+      "sha256": "afc26626d710899948693e1a61405dce197f57ffa719fa1130d346b4cc095343"
+    },
+    "228": {
+      "url": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+      "sha256": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3"
+    }
+  }
+}
