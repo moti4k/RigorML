@@ -53,7 +53,7 @@ def codex(packet, instruction, fields, *, model=None, timeout=240, effort="high"
 
 
 def packets(brief, profile, options, rules, exclude, *, route_mode="auto", history=(), with_code=False, neural=None,
-            branches="both", retrieval=True):
+            branches="both", retrieval=True, transfer=None):
     neutral = {k: profile[k] for k in ("task", "metric", "rows", "split", "traits")}
     neutral.update(brief=brief, observations=profile["observations"][:12], options={key: spec.hypothesis for key, spec in options.items()})
     # No bibliography, previous policy, branch suggestions, lineage, scores or file handles in A.
@@ -63,6 +63,8 @@ def packets(brief, profile, options, rules, exclude, *, route_mode="auto", histo
     from .specialists import route
     routing = route(profile, history=history, mode=route_mode)
     topics = [brief, *routing.get("queries", [])[:2], *rules.get("queries", [])[:2]]
+    if transfer:
+        topics.append(transfer.query)
     context = {**profile, "specialist": routing["specialist"]}
     depth = rules.get("depth", 5)
     if not retrieval:
@@ -84,6 +86,13 @@ def packets(brief, profile, options, rules, exclude, *, route_mode="auto", histo
             score[key] = score.get(key, 0) + weight/(pos+10)
             unique[key] = hit
     hits, seen = [], set()
+    if transfer:
+        # Keep at most one supported mechanism from the structural query within the original reading limit.
+        supported = [r for r in lists[-1] if r.get("method") in transfer.recipe.evidence
+                     and not r.get("missing") and r.get("decision") is None]
+        if supported:
+            hits.append(supported[0])
+            seen.add(supported[0]["source"])
     for key in sorted(unique, key=lambda k: (-score[k], k)):
         row = unique[key]
         if row["source"] not in seen:
@@ -95,6 +104,9 @@ def packets(brief, profile, options, rules, exclude, *, route_mode="auto", histo
                 for row in hits]
     b = dict(neutral, route=routing, evidence=evidence, queries=topics,
              skill=rules.get("skill", {}), lessons=rules.get("lessons", []))
+    if transfer:
+        from .lab_transfer import attach
+        attach(b, transfer)
     if with_code and retrieval:
         from .code_analogies import connect
         b["program_fragments"] = connect(" ".join(topics), hits, exclude=exclude)
@@ -165,6 +177,10 @@ def propose(packet, branch, options, *, engine="offline", model=None):
         key, hint = (matched[0] if matched and not packet.get("skill", {}).get("prefer")
                      and not packet.get("lessons") else (ranked[0], None))
         hint = hint or next((h for h in hits if affinity(key, h)), None)
+        transfer = packet.get("translation")
+        if transfer and transfer["recipe"] not in avoid and not packet.get("skill", {}).get("prefer"):
+            key = transfer["recipe"]
+            hint = next(h for h in hits if h["id"] == transfer["source_id"])
         proposal = dict(recipe=key, hypothesis=options[key].hypothesis,
                         observable=packet["observations"][0]["summary"],
                         falsifier="Reject a development gain at or below the contracted margin on pooled OOF.",
@@ -172,6 +188,8 @@ def propose(packet, branch, options, *, engine="offline", model=None):
                                   "population and cannot establish a local gain." if hint else
                                   "Independent local hypothesis. No external effect size assumed."),
                         reference=hint["id"] if hint else "none")
+        if transfer and key == transfer["recipe"]:
+            proposal["transfer"] = transfer["caution"]
         cost = dict(engine=engine)
     sources = {r["id"]: r["source"] for r in packet.get("evidence", [])}
     ref = proposal["reference"]

@@ -21,7 +21,7 @@ from .task import feature_frame, score
 BASE = {"depth": 5, "queries": [], "skill": {}, "lessons": [], "instability": .5,
         "components": 3, "extend": [], "priorities": ["knowledge", "skill", "coordination"]}
 IMPLEMENTATION = ("challenge.py", "challenge_policy.py", "challenge_worker.py", "diagnose.py", "resampled.py",
-                  "lab_models.py", "lab_agents.py", "lab_policy.py", "lab.py", "task.py", "recipes.py",
+                  "lab_models.py", "lab_transfer.py", "lab_agents.py", "lab_policy.py", "lab.py", "task.py", "recipes.py",
                   "runner.py", "workflow.py", "discovery.py", "specialists.py", "semantic.py", "semantic_catalog.py", "semantic_terms.py",
                   "code_analogies.py", "semantic_dense.py", "campaign/notebooks.py", "campaign/expanded.py")
 
@@ -29,6 +29,8 @@ IMPLEMENTATION = ("challenge.py", "challenge_policy.py", "challenge_worker.py", 
 def snapshot(retrieval=True, exclude=()):
     catalog, notebook_index = None, {}
     if retrieval:
+        from .semantic_terms import words
+        words("preflight")  # Check the tokenizer and its compiled dependencies before charging the control.
         from .semantic_catalog import allowed_rows, exclusion_keys
         from .campaign.ideas import CATALOG
         catalog = agents.digest(allowed_rows(exclusion_keys(exclude)))
@@ -55,10 +57,14 @@ def checkpoints(neural):
 
 def begin(root, csv, cfg, *, family, purpose="production", mode="strict", route="auto",
           engine="offline", models=None, control=None, rules=None, image=False, hide=(), history=(), neural=None,
-          branches="both", retrieval=True):
+          branches="both", retrieval=True, transfer=False):
+    if (models or {}).get("rescue") and engine not in ("codex", "author"):
+        raise ValueError("A hosted rescue model requires an explicit hosted engine")
     if branches not in ("both", "a", "b"):
         raise ValueError("Invalid proposal branches")
     retrieval = retrieval and branches != "a"
+    if transfer and not retrieval:
+        raise ValueError("Mechanism transfer requires branch B and retrieval")
     if not retrieval and (neural or history or (rules and rules != BASE)):
         raise ValueError("Disable external policy, history and neural search without retrieval")
     if engine == "author" and mode == "phases":
@@ -78,7 +84,7 @@ def begin(root, csv, cfg, *, family, purpose="production", mode="strict", route=
                   for k, v in neural.items()}
     settings = dict(neural=neural, checkpoints=checkpoints(neural), family=family.strip().casefold(), purpose=purpose, route=route, engine=engine,
                     models=models or {}, image=image, rules=policy_version, history=list(history),
-                    branches=branches, retrieval=retrieval, version=agents.digest(policy_version),
+                    branches=branches, retrieval=retrieval, transfer=transfer, version=agents.digest(policy_version),
                     snapshot=snapshot(retrieval, cfg.get("exclude", [])))
     challenge.start(root, csv, cfg, control, "Protected original model or fixed additive control.",
                     mode=mode, hide=hide, control_recipe=baseline, lab=settings)
@@ -89,10 +95,14 @@ def prepare(run):
     dev = run.data("dev")
     task = run.task
     x = feature_frame(dev, task)
-    choices = [*compatible(task, x, include_paired=True), *extras(task, x)]
+    choices = [*compatible(task, x, include_paired=True), *extras(task, x, include_transfer=False)]
     options = {r.name: r for r in choices if r.name != run.result(CONTROL)["recipe"]}
     if not options:
         raise ValueError("No compatible challenger")
+    transfer = None
+    if meta["transfer"]:
+        from .lab_transfer import eligible
+        transfer = eligible(task, x)
     path = run.root / "packets.json"
     if not path.exists():
         from .discovery import analyze
@@ -109,7 +119,7 @@ def prepare(run):
         packets = agents.packets(run.cfg["brief"], profile, options, meta["rules"], run.cfg["exclude"],
                                  route_mode=meta["route"], history=meta["history"],
                                  with_code=meta["engine"] in ("codex", "author"), neural=meta["neural"],
-                                 branches=meta["branches"], retrieval=meta["retrieval"])
+                                 branches=meta["branches"], retrieval=meta["retrieval"], transfer=transfer)
         if meta["engine"] == "author":
             for packet in packets.values():
                 packet["inputs"] = {str(c): str(x[c].dtype) for c in x}
@@ -117,6 +127,8 @@ def prepare(run):
     blob = read(path)
     if blob["run"] != run.id:
         raise ValueError("Proposal packets have a different contract")
+    if transfer and transfer.recipe.name in blob["packets"]["b"]["options"]:
+        options[transfer.recipe.name] = transfer.recipe
     return options, blob
 
 
@@ -133,7 +145,7 @@ def freeze(run, options, blob):
             if meta["engine"] == "author":
                 proposal = agents.author(packet, k, model=meta["models"].get(k))
             else:
-                proposal = agents.propose(packet, k, options, engine=meta["engine"], model=meta["models"].get(k))
+                proposal = agents.propose(packet, k, {r: options[r] for r in packet["options"]}, engine=meta["engine"], model=meta["models"].get(k))
             seal(paths[k], proposal)
         result = read(paths[k])
         if meta["engine"] == "author":
@@ -166,6 +178,34 @@ def bind(path, receipt):
         raise ValueError(f"Stale or changed receipt {path.name}")
 
 
+def reconsider(run, options, remaining, step):
+    """One optional fresh-context call before the first adaptive test on a plateau."""
+    model = run.run["lab"]["models"].get("rescue")
+    if not model or not step or max(step["utility"].values(), default=0) > run.cfg["margin"]:
+        return step
+    receipt = run.root / "rescue-request.json"
+    if receipt.exists():
+        # A previous call may have spent its inference budget even if the answer was lost.
+        return dict(step, rescue={"status": "interrupted", "request": sha(receipt)})
+    _, _, _, scores = coord.development(run)
+    packet = dict(brief=run.cfg["brief"], metric=run.task.metric, higher=run.task.higher,
+                  split=run.task.split, scores=[dict(recipe=run.attempt(n)["recipe"] or "custom",
+                                                    pooled=v["pooled"], folds=v["folds"]) for n, v in scores.items()],
+                  options={key: options[key].hypothesis for key in sorted(remaining)})
+    seal(receipt, dict(run=run.id, packet=agents.digest(packet), model=model))
+    try:
+        answer, usage = agents.codex(
+            packet, "The development search has stalled. Pick one untested option with a different "
+                    "inductive bias. Give the mechanism and a falsifier. Use development scores only.",
+            ("recipe", "hypothesis", "falsifier"), model=model)
+        if answer["recipe"] not in remaining:
+            raise ValueError("Unknown rescue recipe")
+    except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+        return dict(step, rescue=dict(status="fallback", error=type(error).__name__, request=sha(receipt)))
+    return dict(step, recipe=answer["recipe"], authors=["rescue"], alternative=step["recipe"],
+                rescue=dict(status="used", answer=answer, usage=usage, request=sha(receipt)))
+
+
 def develop(run, options, frozen):
     rules = run.run["lab"]["rules"]
     budget = run.cfg["max_fits"] // (run.cfg["folds"]+1)
@@ -185,9 +225,13 @@ def develop(run, options, frozen):
             remaining = set(options) - {run.attempt(n)["recipe"] for n in run.entries()}
             step = (frozen["queue"][index-1] if index <= len(frozen["queue"])
                     else coord.adapt(run, remaining, rules))
+            if index == len(frozen["queue"]) + 1:
+                step = reconsider(run, options, remaining, step)
             if not step:
                 break
             seal(path, dict(step=step, frozen=sha(run.root / "frozen.json")))
+        if "rescue" in step:
+            verify(run.root / "rescue-request.json", step["rescue"]["request"])
         recipe = step["recipe"]
         if name in run.entries():
             trial = run.attempt(name)
@@ -356,6 +400,8 @@ def main():
     start.add_argument("--engine", choices=["offline", "codex", "author"], default="offline")
     for k in ("a", "b"):
         start.add_argument("--model-" + k)
+    start.add_argument("--transfer", action="store_true", help="Test source-backed experimental pipelines in B")
+    start.add_argument("--rescue-model", help="One fresh hosted proposer if the first round stalls")
     start.add_argument("--encoder", type=Path)
     start.add_argument("--reranker", type=Path)
     start.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
@@ -391,8 +437,8 @@ def main():
             rules = current(args.registry, cfg, args.family)
         begin(args.root, args.csv, cfg, family=args.family, purpose=args.purpose, mode=args.isolation,
               route=args.route, engine=args.engine, control=args.control, hide=args.hide, image=args.image,
-              branches=args.branches, retrieval=not args.no_retrieval,
-              rules=rules, neural=neural, history=read(args.history) if args.history else (), models={"a": args.model_a, "b": args.model_b})
+              branches=args.branches, retrieval=not args.no_retrieval, transfer=args.transfer,
+              rules=rules, neural=neural, history=read(args.history) if args.history else (), models={"a": args.model_a, "b": args.model_b, "rescue": args.rescue_model})
     result = (predict(args.root, args.csv, args.output, args.backup) if args.action == "predict"
               else resume(args.root, "verify" if args.action == "verify" else args.stop,
                           reviewed=getattr(args, "reviewed", None)))

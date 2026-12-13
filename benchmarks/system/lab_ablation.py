@@ -4,13 +4,21 @@ from pathlib import Path
 
 from benchmarks.system.lab_report import LEGACY, SEEDS, compare, pack
 from ml_system.sealed import read, write
+from ml_system.lab_agents import digest
 
 MODES = {"both": ("both", True), "a": ("a", False), "b": ("b", True), "closed": ("both", False)}
 
 
-def analyze(groups, legacy):
-    if set(groups) != set(MODES) or len({v["implementation"] for v in groups.values()}) != 1:
+def analyze(groups, legacy, snapshots):
+    if set(groups) != set(MODES) or set(snapshots) != {"a", "b"}:
+        raise ValueError("Missing versioned comparison")
+    # Search-free runs neither load nor hash the catalogue. Pin both file and package manifests.
+    without, using = snapshots["a"], snapshots["b"]
+    if without != dict(using, catalog=None, notebooks={}) or not using["catalog"] or not using["notebooks"]:
         raise ValueError("Compare all variants of the same version")
+    for mode, (_, retrieval) in MODES.items():
+        if groups[mode]["implementation"] != digest(using if retrieval else without):
+            raise ValueError("Mismatched runtime or catalogue")
     base = groups["both"]["panels"]
     if set(base) != set(legacy):
         raise ValueError("Incomplete panel")
@@ -48,8 +56,9 @@ def build(root):
                for v in rows) or len({v["implementation"] for v in rows}) != 1:
             raise ValueError("Inconsistent comparison policy")
         groups[mode] = pack(rows, legacy, SEEDS)
+    snapshots = {k: read(root / f"runtime-{k}.json") for k in ("a", "b")}
     return dict(scope="Repeated public development tasks. Both branches vs each comparator. Both vs control first.",
-                groups=groups, comparisons=analyze(groups, legacy))
+                groups=groups, snapshots=snapshots, comparisons=analyze(groups, legacy, snapshots))
 
 
 if __name__ == "__main__":

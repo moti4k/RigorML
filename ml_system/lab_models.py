@@ -11,7 +11,12 @@ from sklearn.svm import SVC, SVR
 from .recipes import Recipe, build, BANK, categorical_columns, numeric_columns
 
 
-def extras(task, x):
+def extras(task, x, *, include_transfer=True):
+    if include_transfer:
+        from .lab_transfer import eligible
+        spec = eligible(task, x)
+        if spec:
+            yield spec.recipe
     if task.text:
         yield Recipe("lab_boundary", "linear", "char_wb", "none",
                      "Boundary-aware substrings keep affixes without crossing tokens.",
@@ -29,6 +34,9 @@ def extras(task, x):
 
 
 def construct(task, recipe, x, seed):
+    if recipe.name in {"lab_logratio", "lab_likelihood", "lab_kernel_ridge"}:
+        from .lab_transfer import construct as transfer
+        return transfer(task, recipe, x, seed)
     head = (LogisticRegression(C=3, max_iter=800, random_state=seed)
             if task.classification else Ridge(alpha=2, solver="lsqr"))
     if recipe.name == "lab_boundary":

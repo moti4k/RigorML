@@ -86,6 +86,26 @@ class LabTests(unittest.TestCase):
             lab.begin(self.folder, self.csv, self.cfg, family="devices", branches="a",
                       history=[{"test": "prior"}], mode="phases")
 
+    def test_one_clean_rescue_with_no_holdout_or_draft(self):
+        with self.assertRaisesRegex(ValueError, "hosted"):
+            lab.begin(self.folder, self.csv, self.cfg, family="units", models={"rescue": "strong"})
+        lab.begin(self.folder, self.csv, self.cfg, family="units", engine="codex",
+                  mode="phases", models={"rescue": "strong"})
+        run = Run(self.folder)
+        options = {r.name: r for r in BANK}
+        original, alternative = list(options)[:2]
+        stop = dict(recipe=original, utility={"weak": -1})
+        with patch.object(lab_agents, "codex") as call:
+            unchanged = dict(stop, utility={"good": 1})
+            self.assertEqual(lab.reconsider(run, options, set(options), unchanged), unchanged)
+            call.assert_not_called()
+            call.return_value = (dict(recipe=alternative, hypothesis="new", falsifier="flat"), {})
+            request = lab.reconsider(run, options, set(options), stop)
+            self.assertEqual(request["recipe"], alternative)
+            self.assertEqual(set(call.call_args.args[0]), {"brief", "metric", "higher", "split", "scores", "options"})
+            self.assertEqual(lab.reconsider(run, options, set(options), stop)["rescue"]["status"], "interrupted")
+            call.assert_called_once()
+
     def test_control_reservation(self):
         with self.assertRaisesRegex(ValueError, "Reserve"):
             lab.begin(self.folder, self.csv, dict(self.cfg, max_fits=8), family="alpha", mode="phases")

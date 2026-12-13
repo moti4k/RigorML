@@ -1,0 +1,287 @@
+{
+  "report": {
+    "selected": "control",
+    "backup": "control",
+    "reason": "no_development_winner",
+    "uncertain": false,
+    "control": 1.2256591519428668,
+    "score": 1.2256591519428668,
+    "gain": -0.0,
+    "predictions": "cd5d7256c4477dd2f5ea9895e43a24b6dc3a9c57e454f4f646c610885f79cd88",
+    "rows": 70,
+    "fallback_rows": 0,
+    "decision": "5f8e29cbc9331ea2c05eb32542ce9e61a8ca3ae583214e10b5f169356c55ffd6",
+    "run": "6e2e6f62a32e25715f34d233ee4fad30c997528e3a8271fc0218d5efd32a0f43",
+    "metric": "rmse",
+    "family": "uci-243",
+    "isolation": "macos",
+    "fits_charged": 16,
+    "failed": []
+  },
+  "queue": [
+    {
+      "recipe": "lab_shape",
+      "authors": [
+        "a",
+        "b"
+      ],
+      "why": "guaranteed first test"
+    }
+  ],
+  "proposals": {
+    "a": {
+      "recipe": "lab_shape",
+      "hypothesis": "Nonlinear marginal effects can capture curvature in the resistance–speed relationship, while the linear path permits extrapolation across shifted hull geometries. Avoiding interaction estimation may reduce variance with only 182 rows.",
+      "observable": "Development slices show shifts in prismatic (0.90), beam_draught (0.70), and length_beam (0.60). The packet does not establish response curvature.",
+      "falsifier": "Compare pooled out-of-fold RMSE against linear_onehot using identical group-disjoint folds and all six inputs. Reject the predicted improvement if lab_shape RMSE is greater than or equal to control RMSE.",
+      "transfer": "Performance may deteriorate on new hulls if geometry substantially changes the speed–resistance curve or if extrapolation requires nonlinear behavior beyond the observed ranges.",
+      "reference": "none",
+      "tested_hypothesis": "Nonlinear marginal effects plus a linear path permit extrapolation without tree interactions.",
+      "source": null,
+      "agent": {
+        "engine": "codex",
+        "requested_model": "gpt-6.3-astra",
+        "effort": "high",
+        "prompt": "9eb144e0e34092d71171e5d1afd2d8acef4ad726cf55c2705a1af463376e8359",
+        "events": {
+          "events": 4,
+          "turn_completed": true,
+          "unexpected_item_types": []
+        },
+        "usage": [
+          {
+            "input_tokens": 11837,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 418,
+            "reasoning_output_tokens": 236
+          }
+        ],
+        "seconds": 19.464
+      },
+      "packet": "ba060da14ab712c01e339a9ef6259ba21d39d05836918e93e6090e8b744a2f98",
+      "branch": "a"
+    },
+    "b": {
+      "recipe": "lab_shape",
+      "hypothesis": "Nonlinear effects of individual geometry inputs can improve resistance estimates for unseen hull designs. The recipe’s linear path can carry approximately linear trends into input ranges with sparse training coverage.",
+      "observable": "Across development slices, prismatic had the largest reported shift (distance 0.90), followed by beam_draught (0.70). Beam_draught also frequently fell beyond the outer IQR fences.",
+      "falsifier": "Fit lab_shape and the linear_onehot control on identical group-held-out folds using the same six inputs and fitting budget. Pool the held-out predictions and compute RMSE for each model. Refute the predicted improvement if lab_shape RMSE is greater than or equal to control RMSE.",
+      "transfer": "A gain on these held-out groups would support transfer within the geometry and speed ranges represented in validation. Predictions farther outside those ranges depend on whether the learned trends continue.",
+      "reference": "none",
+      "tested_hypothesis": "Nonlinear marginal effects plus a linear path permit extrapolation without tree interactions.",
+      "source": null,
+      "agent": {
+        "engine": "codex",
+        "requested_model": "gpt-6.2-sol",
+        "effort": "high",
+        "prompt": "9e52310ac20bfa8cf2dbba66be488049f51efaa417a3218a702bbf1d062ac17e",
+        "events": {
+          "events": 4,
+          "turn_completed": true,
+          "unexpected_item_types": []
+        },
+        "usage": [
+          {
+            "input_tokens": 15549,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 561,
+            "reasoning_output_tokens": 342
+          }
+        ],
+        "seconds": 16.52
+      },
+      "packet": "77137c0951ec92332c4218b36c247463e36f98fe7fbf678177caebb6c8913307",
+      "branch": "b"
+    }
+  },
+  "cv": {
+    "control": {
+      "pooled": 1.0386779649912437,
+      "folds": [
+        0.8544230103364926,
+        1.406195453486125,
+        0.7850698819016052
+      ]
+    },
+    "trial1": {
+      "pooled": 4.0922406666477045,
+      "folds": [
+        3.7680160327339247,
+        4.457564757647943,
+        4.099828635740426
+      ]
+    },
+    "trial2": {
+      "pooled": 10.304540085630581,
+      "folds": [
+        9.882028703933567,
+        12.449201615654763,
+        8.248987254461271
+      ]
+    },
+    "trial3": {
+      "pooled": 2.217213087824896,
+      "folds": [
+        1.0122835338474618,
+        3.2116103078389604,
+        2.0932682315295117
+      ]
+    },
+    "control+trial1": {
+      "pooled": 2.224902513225232,
+      "folds": [
+        1.92054327716402,
+        2.6476711351343423,
+        2.113610853316755
+      ]
+    },
+    "control+trial2": {
+      "pooled": 5.297622840150341,
+      "folds": [
+        4.993512617523984,
+        6.674923926381861,
+        3.9353596352645175
+      ]
+    },
+    "control+trial3": {
+      "pooled": 1.4518016833653047,
+      "folds": [
+        0.8025231953159938,
+        2.187240188837456,
+        1.122961452135213
+      ]
+    },
+    "trial1+trial2": {
+      "pooled": 6.571462363135403,
+      "folds": [
+        6.092996050397007,
+        7.86888137301107,
+        5.658916593980618
+      ]
+    },
+    "trial1+trial3": {
+      "pooled": 2.9329651121986737,
+      "folds": [
+        2.2226990236968485,
+        3.672894995662284,
+        2.8795447207636276
+      ]
+    },
+    "trial2+trial3": {
+      "pooled": 5.958687942056154,
+      "folds": [
+        5.269730310704596,
+        7.568363005777043,
+        4.83752890931461
+      ]
+    },
+    "control+trial1+trial2": {
+      "pooled": 4.481909739220592,
+      "folds": [
+        4.088065932755968,
+        5.548837451935972,
+        3.6884241286739345
+      ]
+    },
+    "control+trial1+trial3": {
+      "pooled": 2.1055349074038663,
+      "folds": [
+        1.5325716288230868,
+        2.7683859906521926,
+        1.9514661950393961
+      ]
+    },
+    "control+trial2+trial3": {
+      "pooled": 4.089764450325191,
+      "folds": [
+        3.5588360958315612,
+        5.366568770591766,
+        3.119031865256301
+      ]
+    },
+    "trial1+trial2+trial3": {
+      "pooled": 4.958981098238559,
+      "folds": [
+        4.300685260506171,
+        6.196695678525604,
+        4.289924184826237
+      ]
+    }
+  },
+  "assignment": {
+    "a": "gpt-6.3-astra",
+    "b": "gpt-6.2-sol",
+    "rescue": "gpt-6.3-astra"
+  },
+  "steps": [
+    {
+      "recipe": "lab_shape",
+      "authors": [
+        "a",
+        "b"
+      ],
+      "why": "guaranteed first test"
+    },
+    {
+      "recipe": "lab_local",
+      "authors": [
+        "rescue"
+      ],
+      "why": "Uncertain first round. Explore a distinct inductive bias.",
+      "parent": "trial1",
+      "utility": {
+        "trial1": -3.1367776592630645
+      },
+      "alternative": "lab_local",
+      "rescue": {
+        "status": "used",
+        "answer": {
+          "recipe": "lab_local",
+          "hypothesis": "Resistance varies smoothly across nearby hull geometries and speeds. Local neighborhoods can capture nonlinear interactions and improve generalization to unseen hulls.",
+          "falsifier": "Reject if pooled RMSE on the same grouped development folds is at least 1.038678, the current best development score."
+        },
+        "usage": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "fddca8fbaccce111c47fdbcb18cd77f03edde6e35656f5847411f66b635be1ab",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11421,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 126,
+              "reasoning_output_tokens": 48
+            }
+          ],
+          "seconds": 8.874
+        },
+        "request": "a9a418e27dfb0fa5d41b4fe8b6175aaa207c486820651a64ebb8e1f2116bc482"
+      }
+    },
+    {
+      "recipe": "extra_trees_ordinal",
+      "authors": [
+        "coordinator"
+      ],
+      "why": "Uncertain first round. Explore a distinct inductive bias.",
+      "parent": "trial1",
+      "utility": {
+        "trial1": -3.1367776592630645,
+        "trial2": -9.998377512551416
+      }
+    }
+  ],
+  "rescue_request": {
+    "run": "6e2e6f62a32e25715f34d233ee4fad30c997528e3a8271fc0218d5efd32a0f43",
+    "packet": "26d9ff0f298d136166f17b8b38265c40758d2a49e697b9437593e9e095ed23a5",
+    "model": "gpt-6.3-astra"
+  }
+}

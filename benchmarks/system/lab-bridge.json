@@ -1,0 +1,2192 @@
+{
+  "scope": "Post-hoc transfer development, same public UCI sources.",
+  "panels": {
+    "reference": {
+      "implementation": "1df85544ca796867eecb6aae62a18f2a0bdc6b8d44a274e9e03e16389dc90058",
+      "panels": {
+        "fruit-42": {
+          "control": 0.3358695015103077,
+          "score": 0.3358695015103077,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "c0af7163a7fdb9ebaf7bcc01d9f37b83fa0bf76f65d7efd55353e5579a213358",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.394,
+          "dev": {
+            "control": 0.3570552038509621,
+            "trial1": 0.48402745600731834,
+            "trial2": 0.47649490472257783,
+            "trial3": 0.39935064571338225
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "rooms-42": {
+          "control": 0.98,
+          "score": 0.984,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "265d9b57403f0bef6c7309d6115b092845d7c66bc6d6218c374ae74d73b991df",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 9.848,
+          "dev": {
+            "control": 0.9848888888888889,
+            "trial1": 0.9875555555555555,
+            "trial2": 0.9813333333333333,
+            "trial3": 0.9831111111111112
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "printing-42": {
+          "control": 0.5199950285560934,
+          "score": 0.5066536392569013,
+          "selected": "control+trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "01a18067937f5619c1d9d658bdb751443c04a6e73306aeacb1923dae7e4ed4f0",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 6.253,
+          "dev": {
+            "control": 0.5267944742579477,
+            "trial1": 0.5289938185273189,
+            "trial2": 0.7130699987623527,
+            "trial3": 0.8502694155285878
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "sounds-42": {
+          "control": 0.7340619307832422,
+          "score": 0.785063752276867,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "0e0b7dc7bdf95f58369b505c5304365d14f393a30c692668f54157c6ea4fa43d",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 4.145,
+          "dev": {
+            "control": 0.789279112754159,
+            "trial1": 0.8955637707948244,
+            "trial2": 0.8650646950092421,
+            "trial3": 0.7966728280961183
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "glyphs-42": {
+          "control": 0.9824120603015075,
+          "score": 0.9824120603015075,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "254372cee674c8cc3cebd78c887625569acfe65e5f36244147e14b0b9b07451c",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 30.928,
+          "dev": {
+            "control": 0.9765886287625418,
+            "trial1": 0.935340022296544,
+            "trial2": 0.9041248606465998,
+            "trial3": 0.7937569676700111
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "requests-42": {
+          "control": 0.988,
+          "score": 0.988,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "ec15e2b374200b579b993fddad45ac6adc441019113fb637845ae50ab6cf29aa",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 5.338,
+          "dev": {
+            "control": 0.9520426287744227,
+            "trial1": 0.9413854351687388,
+            "trial2": 0.9413854351687388,
+            "trial3": 0.9413854351687388
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "abstracts-42": {
+          "control": 0.26622681382622965,
+          "score": 0.26622681382622965,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "9c8f6647c49fc52dd55b1cd148223a5e41c73bda9cc03b72a5582c51b3e13acb",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 25.375,
+          "dev": {
+            "control": 0.2592735575994007,
+            "trial1": 0.3552557217488149,
+            "trial2": 0.3333467031229101,
+            "trial3": 0.3379848474892209
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "motor-42": {
+          "control": 0.03794327837546201,
+          "score": 0.01996411756285137,
+          "selected": "trial2",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "39a49f146c91ce8b2083e27ec0e8ec1abcaecd7bcd60d164f21544c499dac071",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 7.258,
+          "dev": {
+            "control": 0.03861073442751745,
+            "trial1": 0.05449123522703597,
+            "trial2": 0.028155562297628257,
+            "trial3": 0.04519138483776089
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "hulls-42": {
+          "control": 1.2256591519698854,
+          "score": 1.2256591519698854,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "edc4ff8ec632c0ec4fa7ec9d93222c7f130d703e6afcb6c1a60a4dcb48ee292f",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.664,
+          "dev": {
+            "control": 1.0386779508627046,
+            "trial1": 10.304544459227499,
+            "trial2": 5.761038056186533,
+            "trial3": 4.092239695322594
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "posts-42": {
+          "control": 20945.80942290987,
+          "score": 20945.80942290987,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "68f2747d749f75599ed05b74b8aba9b2867a14795bad448d6019bc25f81eecb7",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "lab_local",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 4.006,
+          "dev": {
+            "control": 24176.89823976859,
+            "trial1": 26444.394632245814,
+            "trial2": 25884.991970911735,
+            "trial3": 24683.737382972966
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_frequency"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "effluent-42": {
+          "control": 12.833150992030513,
+          "score": 12.031821968585136,
+          "selected": "trial3",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "ae548461892f200b0d9353a7a2a573bb750244fcc6d8dc04637a09442cac3226",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 5.982,
+          "dev": {
+            "control": 19.274345117359747,
+            "trial1": 25.59936750173902,
+            "trial2": 35.59674699140705,
+            "trial3": 11.755648448861649
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "temperature-42": {
+          "control": 1.676469989071099,
+          "score": 1.776934547292796,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "c8cba698d9649c63f4d0f57ce25ccacc0d59b391cab10a854a913adcfd37d488",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "hist_ordinal"
+          ],
+          "seconds": 4.426,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8449181746990633,
+            "trial2": 2.2109308647322954,
+            "trial3": 1.9766072940295392
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "fruit-112": {
+          "control": 0.4361447265925171,
+          "score": 0.43642700252414846,
+          "selected": "control+trial2+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "f1fb0da727ed77674590c2354901e07d0884b9c199d5582da4054bed677eefc9",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.284,
+          "dev": {
+            "control": 0.28764982846976406,
+            "trial1": 0.33844552130721095,
+            "trial2": 0.39529917183242264,
+            "trial3": 0.2963173574618021
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "rooms-112": {
+          "control": 0.986,
+          "score": 0.982,
+          "selected": "trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "01ab44901325c6fdcbaa3c261db5ed15ee1075531c1f59920490b1181a054722",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 10.003,
+          "dev": {
+            "control": 0.9795555555555555,
+            "trial1": 0.9831111111111112,
+            "trial2": 0.9866666666666667,
+            "trial3": 0.9795555555555555
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "printing-112": {
+          "control": 0.4951370041301554,
+          "score": 0.4951370041301554,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "ced5046d5d8d9030fc01cd3cb50e37524ddeb55468ef0e012dab2d898b00b7ef",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 6.472,
+          "dev": {
+            "control": 0.5688433815643921,
+            "trial1": 0.598779757783227,
+            "trial2": 0.7724305590221934,
+            "trial3": 0.8927290750745009
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "sounds-112": {
+          "control": 0.6332622601279317,
+          "score": 0.6823027718550106,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "b65a7d08a1c5681a3b710ec6249e205d8fa69993544a97bddd96812255029b4a",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 4.098,
+          "dev": {
+            "control": 0.8770816812053925,
+            "trial1": 0.8881839809674861,
+            "trial2": 0.8596352101506741,
+            "trial3": 0.865979381443299
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "glyphs-112": {
+          "control": 0.9748743718592965,
+          "score": 0.9748743718592965,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "8e5a0a675c1252c30c3a118b5846bd4a1a2067073bf7d437c19537e74222ed76",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 31.174,
+          "dev": {
+            "control": 0.9810479375696767,
+            "trial1": 0.9230769230769231,
+            "trial2": 0.9063545150501672,
+            "trial3": 0.7692307692307693
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "requests-112": {
+          "control": 0.964,
+          "score": 0.964,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "8ffddfa0493aff8b10150f48bfb674cd1f61a78fd2f5b171b4a6c87cb71b8561",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 5.632,
+          "dev": {
+            "control": 0.9591474245115453,
+            "trial1": 0.9573712255772646,
+            "trial2": 0.9538188277087034,
+            "trial3": 0.9573712255772646
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "abstracts-112": {
+          "control": 0.22124753492116547,
+          "score": 0.22124753492116547,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "f23e2c9a35ebf2f6ed5f1a5dbe6b22165654a5b67b8fca15b55cec8b79ca6edc",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 26.316,
+          "dev": {
+            "control": 0.3125188779211926,
+            "trial1": 0.37102800867374414,
+            "trial2": 0.35047731565217066,
+            "trial3": 0.36165412355681925
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "motor-112": {
+          "control": 0.037355121289555066,
+          "score": 0.02267360327138065,
+          "selected": "trial2",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "96203a678360b29322acd52c345274ad9448c68ffec9d41405014d7c8062158d",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 7.972,
+          "dev": {
+            "control": 0.03805631968963296,
+            "trial1": 0.052838303603436526,
+            "trial2": 0.029597677244278968,
+            "trial3": 0.044455092097487645
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "hulls-112": {
+          "control": 1.211495486499073,
+          "score": 1.211495486499073,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "cc28918f805004bf4cda2432530a81ce95e759997bf7c2da1572eb6330591a23",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 4.035,
+          "dev": {
+            "control": 0.8511337557955296,
+            "trial1": 10.726446228624818,
+            "trial2": 5.921452605503719,
+            "trial3": 4.193496670467734
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "posts-112": {
+          "control": 14798.954295943191,
+          "score": 14798.954295943191,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "1767029f66525c46ed4add4ea412ca1cc83488fb57f91204654b4ccb9b5f23f9",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 4.336,
+          "dev": {
+            "control": 26764.635732147584,
+            "trial1": 27906.468394777872,
+            "trial2": 29400.08958773918,
+            "trial3": 27090.51581775451
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "effluent-112": {
+          "control": 12.822314348478116,
+          "score": 12.031821968585136,
+          "selected": "trial3",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "c4ca8a916be3a18b2767f549df1750d25cf7a705e839f6b3d1d970220d90ac2d",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 6.272,
+          "dev": {
+            "control": 19.239604083503306,
+            "trial1": 25.121216258325646,
+            "trial2": 35.59674699140705,
+            "trial3": 11.755648448861649
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "temperature-112": {
+          "control": 1.676469989071099,
+          "score": 1.7813265989955618,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "be7d46bb032ee143fc58563e18e5d0f65c2ec3a109f5cedcb96f8d9a41f6bf25",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "hist_ordinal"
+          ],
+          "seconds": 4.599,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8400381943472224,
+            "trial2": 2.2109308647322954,
+            "trial3": 1.9766072940295392
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "fruit-1121": {
+          "control": 0.3478732899665381,
+          "score": 0.3330310501452413,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "949263e5102e4f0d0807e6e220cc7bbe54ec0b77e928f35f376a7fee35e5b6de",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.511,
+          "dev": {
+            "control": 0.32566843882338475,
+            "trial1": 0.3887123070969699,
+            "trial2": 0.44295352623568796,
+            "trial3": 0.3377209990303451
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "rooms-1121": {
+          "control": 0.99,
+          "score": 0.986,
+          "selected": "trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "99a0b3e91b85057536d7fa488c4c8f8860409b52f9aabf1525aa779790cbbef9",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 10.385,
+          "dev": {
+            "control": 0.9742222222222222,
+            "trial1": 0.976,
+            "trial2": 0.9733333333333334,
+            "trial3": 0.9777777777777777
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "printing-1121": {
+          "control": 0.5851072202695062,
+          "score": 0.6096553963567021,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "96ad9082eddd3f0350cfb81c350b72eaadccf71462607ec0f4286d9cdb7427c0",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 6.491,
+          "dev": {
+            "control": 0.5160487670751452,
+            "trial1": 0.5244610525940289,
+            "trial2": 0.658353254347659,
+            "trial3": 0.8758058859226654
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "sounds-1121": {
+          "control": 0.8577405857740585,
+          "score": 0.8828451882845189,
+          "selected": "control+trial2+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "53376b8604fefc8e2f73a574469957f4525cf2bbb99c1283e65c5a5a2cc1c0f0",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 4.23,
+          "dev": {
+            "control": 0.797752808988764,
+            "trial1": 0.7994814174589455,
+            "trial2": 0.8141745894554884,
+            "trial3": 0.8124459809853068
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "glyphs-1121": {
+          "control": 0.9824120603015075,
+          "score": 0.9824120603015075,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "66f63028cddb3cab41517aca70180262eb3d90dfa6191b0af7604715d0f6e389",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 29.582,
+          "dev": {
+            "control": 0.9777034559643255,
+            "trial1": 0.9286510590858417,
+            "trial2": 0.9018952062430323,
+            "trial3": 0.7736900780379041
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "requests-1121": {
+          "control": 0.972,
+          "score": 0.976,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "e3585b161b938ed6c6f5e533dcdfb243399b68e776819cea9945b22b47553385",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 5.533,
+          "dev": {
+            "control": 0.955595026642984,
+            "trial1": 0.9573712255772646,
+            "trial2": 0.9591474245115453,
+            "trial3": 0.9502664298401421
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "abstracts-1121": {
+          "control": 0.2602118203295562,
+          "score": 0.2602118203295562,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "f48e65191183723987eb2cdb1accbebed1c6d5f08ddaad11102138b616c96a64",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 23.549,
+          "dev": {
+            "control": 0.25309269450671057,
+            "trial1": 0.3485125873306627,
+            "trial2": 0.326741847054565,
+            "trial3": 0.3346598532652489
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "motor-1121": {
+          "control": 0.010364649458126146,
+          "score": 0.011825541340366882,
+          "selected": "control+trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "1b2dbf003ffde541454b5b652104e4dab859fa6f022dc62eda5b91059a272c75",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 9.442,
+          "dev": {
+            "control": 0.03262593703226376,
+            "trial1": 0.053586086135932964,
+            "trial2": 0.02913122007349758,
+            "trial3": 0.05485490394189438
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "hulls-1121": {
+          "control": 1.005571997471288,
+          "score": 1.005571997471288,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "5ad1680ff89c7848cb204b094c91dd8555c061724c35b6cc67060671dcf7c70f",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.91,
+          "dev": {
+            "control": 1.1538728408860317,
+            "trial1": 10.777270230874416,
+            "trial2": 6.0489258150187295,
+            "trial3": 4.544489726373496
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "posts-1121": {
+          "control": 21779.44900241418,
+          "score": 21779.44900241418,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "3cea00c5199f7cac5c21b203280d88c132206ba87412d76ca3e620f1fcb45176",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "lab_local",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 4.284,
+          "dev": {
+            "control": 21492.30243735267,
+            "trial1": 23558.196931381044,
+            "trial2": 23207.326233214833,
+            "trial3": 22122.162382465383
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_frequency"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "effluent-1121": {
+          "control": 12.817259724562714,
+          "score": 12.031821968585136,
+          "selected": "trial3",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "3083eece6814e9986e97bc0bb54bff6a6194aa79af489f687309058dfcf07642",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 6.336,
+          "dev": {
+            "control": 19.491572991701023,
+            "trial1": 25.427957343183365,
+            "trial2": 35.59674699140705,
+            "trial3": 11.755648448861649
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "temperature-1121": {
+          "control": 1.676469989071099,
+          "score": 1.767007820114471,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "aa35d106db34afbe217cf630fbac410a1a1abed17dfcbbd0fda57981e498c702",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "hist_ordinal"
+          ],
+          "seconds": 4.694,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8468836277537564,
+            "trial2": 2.2109308647322954,
+            "trial3": 1.9766072940295392
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          },
+          "reference": "none",
+          "source": null
+        }
+      }
+    },
+    "enabled": {
+      "implementation": "1df85544ca796867eecb6aae62a18f2a0bdc6b8d44a274e9e03e16389dc90058",
+      "panels": {
+        "fruit-42": {
+          "control": 0.3358695015103077,
+          "score": 0.3358695015103077,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "7d0a70e4c52632f87d31e46984d292039585024406560ff76946172b78c25d02",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "extra_trees_ordinal",
+            "lab_likelihood",
+            "lab_shape"
+          ],
+          "seconds": 3.173,
+          "dev": {
+            "control": 0.3570552038509621,
+            "trial1": 0.48402745600731834,
+            "trial2": 0.8922421991899891,
+            "trial3": 0.39935064571338225
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_likelihood"
+          },
+          "reference": "idea:label-conditional-row-likelihood",
+          "source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_target_first/train.py#L148-L170"
+        },
+        "rooms-42": {
+          "control": 0.98,
+          "score": 0.984,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "651f480c29902c3041d097e6ef4773ae5e776fa41a0cd86d9c3bcd585fd97c87",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "lab_likelihood",
+            "hist_ordinal"
+          ],
+          "seconds": 9.729,
+          "dev": {
+            "control": 0.9848888888888889,
+            "trial1": 0.9875555555555555,
+            "trial2": 0.9822222222222222,
+            "trial3": 0.9813333333333333
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_likelihood"
+          },
+          "reference": "idea:label-conditional-row-likelihood",
+          "source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_target_first/train.py#L148-L170"
+        },
+        "printing-42": {
+          "control": 0.5199950285560934,
+          "score": 0.5066536392569013,
+          "selected": "control+trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "6b0a903e4d71f149471a31e523c37abd7726d6a22ca0752f6ab1fa3c0a5b5fef",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 6.147,
+          "dev": {
+            "control": 0.5267944742579477,
+            "trial1": 0.5289938185273189,
+            "trial2": 0.7130699987623527,
+            "trial3": 0.8502694155285878
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "sounds-42": {
+          "control": 0.7340619307832422,
+          "score": 0.785063752276867,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "c874412808f34002fe5f374df062b3906bf2a70f3bd9c75f56d7edc799f9f904",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "lab_likelihood",
+            "hist_ordinal"
+          ],
+          "seconds": 4.052,
+          "dev": {
+            "control": 0.789279112754159,
+            "trial1": 0.8955637707948244,
+            "trial2": 0.8558225508317929,
+            "trial3": 0.8650646950092421
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_likelihood"
+          },
+          "reference": "idea:label-conditional-row-likelihood",
+          "source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_target_first/train.py#L148-L170"
+        },
+        "glyphs-42": {
+          "control": 0.9824120603015075,
+          "score": 0.9824120603015075,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "6e961af9fbef1f1b648d35acfc2272be06ccb7beca2bed46f5bafae0e8968d0c",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "lab_likelihood",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 8.05,
+          "dev": {
+            "control": 0.9765886287625418,
+            "trial1": 0.935340022296544,
+            "trial2": 0.8182831661092531,
+            "trial3": 0.7937569676700111
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "lab_likelihood"
+          },
+          "reference": "idea:label-conditional-row-likelihood",
+          "source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_target_first/train.py#L148-L170"
+        },
+        "requests-42": {
+          "control": 0.988,
+          "score": 0.988,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "88eee874344dd4ab1117529e745cd379f39b9e7aa82786dd879bbcc47267b154",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "lab_logratio",
+            "lab_boundary"
+          ],
+          "seconds": 5.128,
+          "dev": {
+            "control": 0.9520426287744227,
+            "trial1": 0.9413854351687388,
+            "trial2": 0.9253996447602132,
+            "trial3": 0.9413854351687388
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "lab_logratio"
+          },
+          "reference": "idea:nb-log-ratios-for-text",
+          "source": "https://aclanthology.org/P12-2018/"
+        },
+        "abstracts-42": {
+          "control": 0.26622681382622965,
+          "score": 0.26622681382622965,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "152a2368aab624680ce05fc10b0bad5bf0909c5ab8a1271def5f9b085bb7e02c",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "lab_logratio",
+            "lab_boundary"
+          ],
+          "seconds": 21.557,
+          "dev": {
+            "control": 0.2592735575994007,
+            "trial1": 0.3552557217488149,
+            "trial2": 0.3859886613537309,
+            "trial3": 0.3379848474892209
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "lab_logratio"
+          },
+          "reference": "idea:nb-log-ratios-for-text",
+          "source": "https://aclanthology.org/P12-2018/"
+        },
+        "motor-42": {
+          "control": 0.03794327837546201,
+          "score": 0.03794327837546201,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "bde5f1eeb98e31c139357dcc1f6bb83aebe354c7fb8714461a39398f24549d8a",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "lab_kernel_ridge",
+            "lab_shape"
+          ],
+          "seconds": 6.863,
+          "dev": {
+            "control": 0.03861073442751745,
+            "trial1": 0.05449123522703597,
+            "trial2": 0.04703879465609584,
+            "trial3": 0.056557788116293514
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "lab_kernel_ridge"
+          },
+          "reference": "model:rbf-kernel-ridge",
+          "source": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+        },
+        "hulls-42": {
+          "control": 1.2256591519698854,
+          "score": 1.2256591519698854,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "59e928182f28519e8237b371b5dfc592f2f8c3bdcf1bd241ede1074aac3f7f4a",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "lab_kernel_ridge",
+            "lab_shape"
+          ],
+          "seconds": 3.584,
+          "dev": {
+            "control": 1.0386779508627046,
+            "trial1": 10.304544459227499,
+            "trial2": 7.93217221178452,
+            "trial3": 4.092239695322594
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "lab_kernel_ridge"
+          },
+          "reference": "model:rbf-kernel-ridge",
+          "source": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+        },
+        "posts-42": {
+          "control": 20945.80942290987,
+          "score": 20945.80942290987,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "d1c73022b2902711b75ea6a069059fffb4696a3fbedca3f0bfc331b6bbbdc266",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "lab_local",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 4.016,
+          "dev": {
+            "control": 24176.89823976859,
+            "trial1": 26444.394632245814,
+            "trial2": 25884.991970911735,
+            "trial3": 24683.737382972966
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_frequency"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "effluent-42": {
+          "control": 12.833150992030513,
+          "score": 13.14682175038679,
+          "selected": "control+trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "190de7091a78966f2ee8bb61c071b1bd50316757d47e4206b9133b087b33586f",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_kernel_ridge",
+            "lab_shape"
+          ],
+          "seconds": 5.95,
+          "dev": {
+            "control": 19.274345117359747,
+            "trial1": 25.59936750173902,
+            "trial2": 21.06256774610125,
+            "trial3": 35.59674699140705
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_kernel_ridge"
+          },
+          "reference": "model:rbf-kernel-ridge",
+          "source": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+        },
+        "temperature-42": {
+          "control": 1.676469989071099,
+          "score": 1.776934547292796,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "e756f5a62f8702bb5fd22cad1a0bbeda1311d4bd38c4e56fff75814406a7a82a",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "lab_kernel_ridge",
+            "hist_ordinal"
+          ],
+          "seconds": 4.41,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8449181746990633,
+            "trial2": 2.018004855726919,
+            "trial3": 1.9766072940295392
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_kernel_ridge"
+          },
+          "reference": "model:rbf-kernel-ridge",
+          "source": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+        },
+        "fruit-112": {
+          "control": 0.4361447265925171,
+          "score": 0.43290002428595203,
+          "selected": "control+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "a272de49d76995aea26fe90ce56f37cba6e71bc8e7867ba647500cceca4927ff",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "lab_local",
+            "lab_likelihood",
+            "lab_shape"
+          ],
+          "seconds": 2.936,
+          "dev": {
+            "control": 0.28764982846976406,
+            "trial1": 0.33844552130721095,
+            "trial2": 0.6992707914353397,
+            "trial3": 0.2963173574618021
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "lab_likelihood"
+          },
+          "reference": "idea:label-conditional-row-likelihood",
+          "source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_target_first/train.py#L148-L170"
+        },
+        "rooms-112": {
+          "control": 0.986,
+          "score": 0.988,
+          "selected": "trial1+trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "eea51155294cf8d655ac9bc6872f1456abd023725d0288a008b9738b7f5c9221",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "lab_likelihood",
+            "hist_ordinal"
+          ],
+          "seconds": 9.868,
+          "dev": {
+            "control": 0.9795555555555555,
+            "trial1": 0.9831111111111112,
+            "trial2": 0.9857777777777778,
+            "trial3": 0.9866666666666667
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_likelihood"
+          },
+          "reference": "idea:label-conditional-row-likelihood",
+          "source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_target_first/train.py#L148-L170"
+        },
+        "printing-112": {
+          "control": 0.4951370041301554,
+          "score": 0.4951370041301554,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "9ed8eb3babb4c53dcb1d48437fc94f69ccdfca0ed3db151dc45000910b76b86b",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 6.288,
+          "dev": {
+            "control": 0.5688433815643921,
+            "trial1": 0.598779757783227,
+            "trial2": 0.7724305590221934,
+            "trial3": 0.8927290750745009
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "sounds-112": {
+          "control": 0.6332622601279317,
+          "score": 0.6823027718550106,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "83753145c22c206469ba28836d38497154a40dd0722850b578351ea83922f973",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "lab_likelihood",
+            "lab_shape"
+          ],
+          "seconds": 3.385,
+          "dev": {
+            "control": 0.8770816812053925,
+            "trial1": 0.8881839809674861,
+            "trial2": 0.8310864393338621,
+            "trial3": 0.865979381443299
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_likelihood"
+          },
+          "reference": "idea:label-conditional-row-likelihood",
+          "source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_target_first/train.py#L148-L170"
+        },
+        "glyphs-112": {
+          "control": 0.9748743718592965,
+          "score": 0.9748743718592965,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "3dd7ac61efeacb6f502ef4380b30b7d5530e9fc1d28540e23e979406921936f3",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "lab_likelihood",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 8.122,
+          "dev": {
+            "control": 0.9810479375696767,
+            "trial1": 0.9230769230769231,
+            "trial2": 0.8115942028985508,
+            "trial3": 0.7692307692307693
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "lab_likelihood"
+          },
+          "reference": "idea:label-conditional-row-likelihood",
+          "source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_target_first/train.py#L148-L170"
+        },
+        "requests-112": {
+          "control": 0.964,
+          "score": 0.964,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "837d17943ad464ebfdca46957ce57920663c7cda918b0ee10f60077a96eb7223",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "lab_logratio",
+            "lab_boundary"
+          ],
+          "seconds": 5.271,
+          "dev": {
+            "control": 0.9591474245115453,
+            "trial1": 0.9573712255772646,
+            "trial2": 0.9413854351687388,
+            "trial3": 0.9573712255772646
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "lab_logratio"
+          },
+          "reference": "idea:nb-log-ratios-for-text",
+          "source": "https://aclanthology.org/P12-2018/"
+        },
+        "abstracts-112": {
+          "control": 0.22124753492116547,
+          "score": 0.22124753492116547,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "e5aea4a0b84a2aa787be1efaf4199d84e54d3c053ae046a2e4a3922b862f4eac",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "lab_logratio",
+            "lab_boundary"
+          ],
+          "seconds": 21.292,
+          "dev": {
+            "control": 0.3125188779211926,
+            "trial1": 0.37102800867374414,
+            "trial2": 0.42700049281111274,
+            "trial3": 0.36165412355681925
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "lab_logratio"
+          },
+          "reference": "idea:nb-log-ratios-for-text",
+          "source": "https://aclanthology.org/P12-2018/"
+        },
+        "motor-112": {
+          "control": 0.037355121289555066,
+          "score": 0.037355121289555066,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "aec4294d60640ffbc0a0f00a09547dd52b4f62b395f43f8f401567ea17509fca",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "lab_kernel_ridge",
+            "lab_shape"
+          ],
+          "seconds": 7.452,
+          "dev": {
+            "control": 0.03805631968963296,
+            "trial1": 0.052838303603436526,
+            "trial2": 0.04413118623935931,
+            "trial3": 0.05094612526476828
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "lab_kernel_ridge"
+          },
+          "reference": "model:rbf-kernel-ridge",
+          "source": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+        },
+        "hulls-112": {
+          "control": 1.211495486499073,
+          "score": 1.211495486499073,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "e6dde606cb78096206265a29f151a81b2aab10e53d205c22665b478307afa76e",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "lab_kernel_ridge",
+            "lab_shape"
+          ],
+          "seconds": 3.79,
+          "dev": {
+            "control": 0.8511337557955296,
+            "trial1": 10.726446228624818,
+            "trial2": 7.657045450544694,
+            "trial3": 4.193496670467734
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "lab_kernel_ridge"
+          },
+          "reference": "model:rbf-kernel-ridge",
+          "source": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+        },
+        "posts-112": {
+          "control": 14798.954295943191,
+          "score": 14798.954295943191,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "6b48d3ddf5dd4c6cc9e81a85211cc22d4178c18feae04f45fb55d725b43c003b",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 4.197,
+          "dev": {
+            "control": 26764.635732147584,
+            "trial1": 27906.468394777872,
+            "trial2": 29400.08958773918,
+            "trial3": 27090.51581775451
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "effluent-112": {
+          "control": 12.822314348478116,
+          "score": 13.137717213790294,
+          "selected": "control+trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "ee74b84ae820267e8d38bf26dfa44ebf0697ff3f66d7cec4dcad3fe910c279b1",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_kernel_ridge",
+            "lab_shape"
+          ],
+          "seconds": 5.971,
+          "dev": {
+            "control": 19.239604083503306,
+            "trial1": 25.121216258325646,
+            "trial2": 21.06256774610125,
+            "trial3": 35.59674699140705
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_kernel_ridge"
+          },
+          "reference": "model:rbf-kernel-ridge",
+          "source": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+        },
+        "temperature-112": {
+          "control": 1.676469989071099,
+          "score": 1.7813265989955618,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "31b00b7695815cac8379b44d0c1435fb6e7c3f99b269c01764b6dd69b8f68167",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "lab_kernel_ridge",
+            "hist_ordinal"
+          ],
+          "seconds": 4.448,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8400381943472224,
+            "trial2": 2.018004855726919,
+            "trial3": 1.9766072940295392
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_kernel_ridge"
+          },
+          "reference": "model:rbf-kernel-ridge",
+          "source": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+        },
+        "fruit-1121": {
+          "control": 0.3478732899665381,
+          "score": 0.3330310501452413,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "177198196c6207b03d4ea1f0a8ee4a89a8c3e5dc58ef6b2110faa65484f40f3f",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "extra_trees_ordinal",
+            "lab_likelihood",
+            "lab_shape"
+          ],
+          "seconds": 3.133,
+          "dev": {
+            "control": 0.32566843882338475,
+            "trial1": 0.3887123070969699,
+            "trial2": 0.7890975465303133,
+            "trial3": 0.3377209990303451
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_likelihood"
+          },
+          "reference": "idea:label-conditional-row-likelihood",
+          "source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_target_first/train.py#L148-L170"
+        },
+        "rooms-1121": {
+          "control": 0.99,
+          "score": 0.986,
+          "selected": "trial1+trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "7af77c0bc63ecacd5667b245dee420497472a111c4325b436f123de1779bd863",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "lab_likelihood",
+            "hist_ordinal"
+          ],
+          "seconds": 9.973,
+          "dev": {
+            "control": 0.9742222222222222,
+            "trial1": 0.976,
+            "trial2": 0.9786666666666667,
+            "trial3": 0.9733333333333334
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_likelihood"
+          },
+          "reference": "idea:label-conditional-row-likelihood",
+          "source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_target_first/train.py#L148-L170"
+        },
+        "printing-1121": {
+          "control": 0.5851072202695062,
+          "score": 0.6096553963567021,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "ce474ae9f002f7c0cabddc24b6bafe633bd01a43f2688fdbb68a1f9fcb3bd89f",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 6.286,
+          "dev": {
+            "control": 0.5160487670751452,
+            "trial1": 0.5244610525940289,
+            "trial2": 0.658353254347659,
+            "trial3": 0.8758058859226654
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "sounds-1121": {
+          "control": 0.8577405857740585,
+          "score": 0.8410041841004184,
+          "selected": "trial1+trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "ec8588d470becbc78fd748405ceb0eae72f12edd257cfecab22e8cff2f297ab1",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "lab_likelihood",
+            "hist_ordinal"
+          ],
+          "seconds": 3.956,
+          "dev": {
+            "control": 0.797752808988764,
+            "trial1": 0.7994814174589455,
+            "trial2": 0.8478824546240277,
+            "trial3": 0.8141745894554884
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_likelihood"
+          },
+          "reference": "idea:label-conditional-row-likelihood",
+          "source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_target_first/train.py#L148-L170"
+        },
+        "glyphs-1121": {
+          "control": 0.9824120603015075,
+          "score": 0.9824120603015075,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "7cc756b50e0624844398fd1a9787b0e70556c6ba6fa8fa369288f62c701267d5",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "lab_likelihood",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 8.224,
+          "dev": {
+            "control": 0.9777034559643255,
+            "trial1": 0.9286510590858417,
+            "trial2": 0.8015607580824972,
+            "trial3": 0.7736900780379041
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "lab_likelihood"
+          },
+          "reference": "idea:label-conditional-row-likelihood",
+          "source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_target_first/train.py#L148-L170"
+        },
+        "requests-1121": {
+          "control": 0.972,
+          "score": 0.976,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "74922a082591b8294d0d479db09c0fe5be8221a5a118e2ee5c9a31fa65f0f654",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "lab_logratio",
+            "lab_boundary"
+          ],
+          "seconds": 4.977,
+          "dev": {
+            "control": 0.955595026642984,
+            "trial1": 0.9573712255772646,
+            "trial2": 0.9413854351687388,
+            "trial3": 0.9502664298401421
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "lab_logratio"
+          },
+          "reference": "idea:nb-log-ratios-for-text",
+          "source": "https://aclanthology.org/P12-2018/"
+        },
+        "abstracts-1121": {
+          "control": 0.2602118203295562,
+          "score": 0.2602118203295562,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "9cb728b3b2e65187ccf621ee0e6b94902aa7fe53190f94765278db282473f05c",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "lab_logratio",
+            "lab_boundary"
+          ],
+          "seconds": 19.064,
+          "dev": {
+            "control": 0.25309269450671057,
+            "trial1": 0.3485125873306627,
+            "trial2": 0.3905382991702855,
+            "trial3": 0.3346598532652489
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "lab_logratio"
+          },
+          "reference": "idea:nb-log-ratios-for-text",
+          "source": "https://aclanthology.org/P12-2018/"
+        },
+        "motor-1121": {
+          "control": 0.010364649458126146,
+          "score": 0.010364649458126146,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "8c684daa3cf50a706cc161e181cc9e9a48fbfcc92107399d118f1b965cd28b96",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "lab_kernel_ridge",
+            "lab_shape"
+          ],
+          "seconds": 8.447,
+          "dev": {
+            "control": 0.03262593703226376,
+            "trial1": 0.053586086135932964,
+            "trial2": 0.04816642239709881,
+            "trial3": 0.05485490394189438
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "lab_kernel_ridge"
+          },
+          "reference": "model:rbf-kernel-ridge",
+          "source": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+        },
+        "hulls-1121": {
+          "control": 1.005571997471288,
+          "score": 1.005571997471288,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "d36af219f7c2af793a8a988ef57f244fea5e0d84eba914244656a4239e96d70a",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "lab_kernel_ridge",
+            "lab_shape"
+          ],
+          "seconds": 3.539,
+          "dev": {
+            "control": 1.1538728408860317,
+            "trial1": 10.777270230874416,
+            "trial2": 7.58005842793352,
+            "trial3": 4.544489726373496
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "lab_kernel_ridge"
+          },
+          "reference": "model:rbf-kernel-ridge",
+          "source": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+        },
+        "posts-1121": {
+          "control": 21779.44900241418,
+          "score": 21779.44900241418,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "d63fd3d142520726ab6560ebfadee547986192c762fac42db0f59e90daae5e60",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "lab_local",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 4.221,
+          "dev": {
+            "control": 21492.30243735267,
+            "trial1": 23558.196931381044,
+            "trial2": 23207.326233214833,
+            "trial3": 22122.162382465383
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_frequency"
+          },
+          "reference": "none",
+          "source": null
+        },
+        "effluent-1121": {
+          "control": 12.817259724562714,
+          "score": 13.127057303229098,
+          "selected": "control+trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "0862a00a3a333a4198781b91d5e3f3e08071c9015c3ca0a409822368a6e01416",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_kernel_ridge",
+            "lab_shape"
+          ],
+          "seconds": 6.021,
+          "dev": {
+            "control": 19.491572991701023,
+            "trial1": 25.427957343183365,
+            "trial2": 21.06256774610125,
+            "trial3": 35.59674699140705
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_kernel_ridge"
+          },
+          "reference": "model:rbf-kernel-ridge",
+          "source": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+        },
+        "temperature-1121": {
+          "control": 1.676469989071099,
+          "score": 1.767007820114471,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "5422bb01c71a8a0f4210aedca9f5eab70cec8642d4351c17bd667a82cc2b9f9a",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "lab_kernel_ridge",
+            "hist_ordinal"
+          ],
+          "seconds": 4.422,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8468836277537564,
+            "trial2": 2.018004855726919,
+            "trial3": 1.9766072940295392
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_kernel_ridge"
+          },
+          "reference": "model:rbf-kernel-ridge",
+          "source": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "vs_default": {
+      "wins": [
+        "fruit",
+        "rooms"
+      ],
+      "ties": [
+        "abstracts",
+        "glyphs",
+        "hulls",
+        "posts",
+        "printing",
+        "requests",
+        "temperature"
+      ],
+      "losses": [
+        "effluent",
+        "motor",
+        "sounds"
+      ],
+      "panel_counts": {
+        "tie": 27,
+        "loss": 6,
+        "win": 3
+      },
+      "sign_test_two_sided": 1.0,
+      "signed_gains": {
+        "abstracts": 0.0,
+        "effluent": -1.1053767872169242,
+        "fruit": 0.0011756594127321403,
+        "glyphs": 0.0,
+        "hulls": 0.0,
+        "motor": -0.010399928982848106,
+        "posts": 0.0,
+        "printing": 0.0,
+        "requests": 0.0,
+        "rooms": 0.0020000000000000018,
+        "sounds": -0.01394700139470014,
+        "temperature": 0.0
+      }
+    },
+    "vs_control": {
+      "wins": [
+        "fruit",
+        "requests",
+        "rooms",
+        "sounds"
+      ],
+      "ties": [
+        "abstracts",
+        "glyphs",
+        "hulls",
+        "motor",
+        "posts"
+      ],
+      "losses": [
+        "effluent",
+        "printing",
+        "temperature"
+      ],
+      "panel_counts": {
+        "tie": 19,
+        "win": 8,
+        "loss": 9
+      },
+      "sign_test_two_sided": 1.0,
+      "signed_gains": {
+        "abstracts": 0.0,
+        "effluent": -0.31295706744494645,
+        "fruit": 0.006028980709287275,
+        "glyphs": 0.0,
+        "hulls": 0.0,
+        "motor": 0.0,
+        "posts": 0.0,
+        "printing": -0.0037355955960012657,
+        "requests": 0.0013333333333333346,
+        "rooms": 0.0006666666666666673,
+        "sounds": 0.027768643849021186,
+        "temperature": -0.09861966639651058
+      }
+    },
+    "switches": {
+      "lab_likelihood": 12,
+      "lab_logratio": 6,
+      "lab_kernel_ridge": 12
+    },
+    "changed_tasks": 10,
+    "scores_changed": 9
+  }
+}

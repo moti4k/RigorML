@@ -1,0 +1,4090 @@
+{
+  "scope": "Repeated public development tasks. Both branches vs each comparator. Both vs control first.",
+  "groups": {
+    "both": {
+      "implementation": "acd2487b4f02190aa9adac2d4a2ee82ed818deb9ccaede535ec8a5532113aca8",
+      "panels": {
+        "fruit-42": {
+          "control": 0.3358695015103077,
+          "score": 0.3358695015103077,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "a56acb17d4b776c45cbfd966a4a353c69e295564f70a25bdeddfacde51bdaf95",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.428,
+          "dev": {
+            "control": 0.3570552038509621,
+            "trial1": 0.48402745600731834,
+            "trial2": 0.47649490472257783,
+            "trial3": 0.39935064571338225
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "rooms-42": {
+          "control": 0.98,
+          "score": 0.984,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "9bff926788d8b789be19b9a514859d104edb564f2b61d00afc2d22223c039832",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 9.73,
+          "dev": {
+            "control": 0.9848888888888889,
+            "trial1": 0.9875555555555555,
+            "trial2": 0.9813333333333333,
+            "trial3": 0.9831111111111112
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "printing-42": {
+          "control": 0.5199950285560934,
+          "score": 0.5066536392569013,
+          "selected": "control+trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "61084310578f651399078e7e367f71062b95eb0e26ee4e9892476ddd62164327",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 6.134,
+          "dev": {
+            "control": 0.5267944742579477,
+            "trial1": 0.5289938185273189,
+            "trial2": 0.7130699987623527,
+            "trial3": 0.8502694155285878
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          }
+        },
+        "sounds-42": {
+          "control": 0.7340619307832422,
+          "score": 0.785063752276867,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "6c975ed578382295c012fe41cc9c52eb9a1e95d29794fca69d02364534a18685",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 4.028,
+          "dev": {
+            "control": 0.789279112754159,
+            "trial1": 0.8955637707948244,
+            "trial2": 0.8650646950092421,
+            "trial3": 0.7966728280961183
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "glyphs-42": {
+          "control": 0.9824120603015075,
+          "score": 0.9824120603015075,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "8094c85b3131412cedd27deef4409b4b85acbe2dac0ec0de7fef3dcccb73bd26",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 30.531,
+          "dev": {
+            "control": 0.9765886287625418,
+            "trial1": 0.935340022296544,
+            "trial2": 0.9041248606465998,
+            "trial3": 0.7937569676700111
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "requests-42": {
+          "control": 0.988,
+          "score": 0.988,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "66952cd0cc41a1afb5de13e3a52cd10a428f00f0db0393fcbc3ec260987c0217",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 5.293,
+          "dev": {
+            "control": 0.9520426287744227,
+            "trial1": 0.9413854351687388,
+            "trial2": 0.9413854351687388,
+            "trial3": 0.9413854351687388
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          }
+        },
+        "abstracts-42": {
+          "control": 0.26622681382622965,
+          "score": 0.26622681382622965,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "c4aa2510cec9ab9a0ab3eaee50ae9f6bfaaa94a84d8ec2288a5ebab418313fb1",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 24.822,
+          "dev": {
+            "control": 0.2592735575994007,
+            "trial1": 0.3552557217488149,
+            "trial2": 0.3333467031229101,
+            "trial3": 0.3379848474892209
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          }
+        },
+        "motor-42": {
+          "control": 0.03794327837546201,
+          "score": 0.01996411756285137,
+          "selected": "trial2",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "03c83fbf6b3635b6bc9a725deaae39147711cbd182079518b8d98c568bd3019d",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 7.091,
+          "dev": {
+            "control": 0.03861073442751745,
+            "trial1": 0.05449123522703597,
+            "trial2": 0.028155562297628257,
+            "trial3": 0.04519138483776089
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "hulls-42": {
+          "control": 1.2256591519698854,
+          "score": 1.2256591519698854,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "5905839c7a4637a19c7a3c1e0c3d1565ab892c6464ad3906e6a475457dc897fa",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.589,
+          "dev": {
+            "control": 1.0386779508627046,
+            "trial1": 10.304544459227499,
+            "trial2": 5.761038056186533,
+            "trial3": 4.092239695322594
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "posts-42": {
+          "control": 20945.80942290987,
+          "score": 20945.80942290987,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "0ce3f4cc12ea741e5c5cd13c5bbe0389bfe10a45216f1c1e5431ebc88a76f6e6",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "lab_local",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 3.999,
+          "dev": {
+            "control": 24176.89823976859,
+            "trial1": 26444.394632245814,
+            "trial2": 25884.991970911735,
+            "trial3": 24683.737382972966
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_frequency"
+          }
+        },
+        "effluent-42": {
+          "control": 12.833150992030513,
+          "score": 12.031821968585136,
+          "selected": "trial3",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "bf8ebf883ec997e4ae51856a4f06e8747215d3a0e490442c02e5bf49a1861d9c",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 5.865,
+          "dev": {
+            "control": 19.274345117359747,
+            "trial1": 25.59936750173902,
+            "trial2": 35.59674699140705,
+            "trial3": 11.755648448861649
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          }
+        },
+        "temperature-42": {
+          "control": 1.676469989071099,
+          "score": 1.776934547292796,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "d81db18d138a217eb9e1b91f8e2ae5ec50e307af9662dc7c558cccc5934b0cda",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "hist_ordinal"
+          ],
+          "seconds": 4.239,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8449181746990633,
+            "trial2": 2.2109308647322954,
+            "trial3": 1.9766072940295392
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          }
+        },
+        "fruit-112": {
+          "control": 0.4361447265925171,
+          "score": 0.43642700252414846,
+          "selected": "control+trial2+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "93886a8063127193ddec78fa7b4794b58477e59921a7de6ef46762b26ae41f29",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.159,
+          "dev": {
+            "control": 0.28764982846976406,
+            "trial1": 0.33844552130721095,
+            "trial2": 0.39529917183242264,
+            "trial3": 0.2963173574618021
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "rooms-112": {
+          "control": 0.986,
+          "score": 0.982,
+          "selected": "trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "140ccb4ccd088bff0dfb00346c924bd9e9b87d696e390e999e7a06c028523fab",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 9.766,
+          "dev": {
+            "control": 0.9795555555555555,
+            "trial1": 0.9831111111111112,
+            "trial2": 0.9866666666666667,
+            "trial3": 0.9795555555555555
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "printing-112": {
+          "control": 0.4951370041301554,
+          "score": 0.4951370041301554,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "1dad4a23bc4d3b293a1b079a421bbeb7208d7e3e3ef2677a6944fb484f23fc2b",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 6.25,
+          "dev": {
+            "control": 0.5688433815643921,
+            "trial1": 0.598779757783227,
+            "trial2": 0.7724305590221934,
+            "trial3": 0.8927290750745009
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          }
+        },
+        "sounds-112": {
+          "control": 0.6332622601279317,
+          "score": 0.6823027718550106,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "a71ef4f6b32cc25249068be5c1b1e542b19d41accca2eecab93c89b75e766aba",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 4.109,
+          "dev": {
+            "control": 0.8770816812053925,
+            "trial1": 0.8881839809674861,
+            "trial2": 0.8596352101506741,
+            "trial3": 0.865979381443299
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "glyphs-112": {
+          "control": 0.9748743718592965,
+          "score": 0.9748743718592965,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "3778999c8e652ba17ef3e45b8824f7534abda259681f88fcdf058fa16c89741a",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 31.264,
+          "dev": {
+            "control": 0.9810479375696767,
+            "trial1": 0.9230769230769231,
+            "trial2": 0.9063545150501672,
+            "trial3": 0.7692307692307693
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "requests-112": {
+          "control": 0.964,
+          "score": 0.964,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "e29d701d868cff9aa7fadd739f73acd20a52f77759e2c34ecdaa0abe5941480a",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 5.643,
+          "dev": {
+            "control": 0.9591474245115453,
+            "trial1": 0.9573712255772646,
+            "trial2": 0.9538188277087034,
+            "trial3": 0.9573712255772646
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          }
+        },
+        "abstracts-112": {
+          "control": 0.22124753492116547,
+          "score": 0.22124753492116547,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "6f4c0cdf3fc3f5bfdd71fa6d8071b90fb018ac5dfb3ecffb98092535f70dc302",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 25.747,
+          "dev": {
+            "control": 0.3125188779211926,
+            "trial1": 0.37102800867374414,
+            "trial2": 0.35047731565217066,
+            "trial3": 0.36165412355681925
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          }
+        },
+        "motor-112": {
+          "control": 0.037355121289555066,
+          "score": 0.02267360327138065,
+          "selected": "trial2",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "65deb51c8ca1749461f720062485b1ee387344b80ad518e50f5a98d0a2e04a61",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 8.006,
+          "dev": {
+            "control": 0.03805631968963296,
+            "trial1": 0.052838303603436526,
+            "trial2": 0.029597677244278968,
+            "trial3": 0.044455092097487645
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "hulls-112": {
+          "control": 1.211495486499073,
+          "score": 1.211495486499073,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "baf3b3a9e434b71d0bcd9477edfb79b2221044144ceeb2e6277c106c402b6216",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 4.086,
+          "dev": {
+            "control": 0.8511337557955296,
+            "trial1": 10.726446228624818,
+            "trial2": 5.921452605503719,
+            "trial3": 4.193496670467734
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "posts-112": {
+          "control": 14798.954295943191,
+          "score": 14798.954295943191,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "d83a02c47ae9edc9d17417f99e07b2b988084fb33c8ea9c6dcbef6b23ddf483b",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 4.266,
+          "dev": {
+            "control": 26764.635732147584,
+            "trial1": 27906.468394777872,
+            "trial2": 29400.08958773918,
+            "trial3": 27090.51581775451
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          }
+        },
+        "effluent-112": {
+          "control": 12.822314348478116,
+          "score": 12.031821968585136,
+          "selected": "trial3",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "ea5d36225383590365fa50cb1875191a31c3b0f8b1f8248bc8474c310a7649ff",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 6.007,
+          "dev": {
+            "control": 19.239604083503306,
+            "trial1": 25.121216258325646,
+            "trial2": 35.59674699140705,
+            "trial3": 11.755648448861649
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          }
+        },
+        "temperature-112": {
+          "control": 1.676469989071099,
+          "score": 1.7813265989955618,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "1f6e20a2ac2e3ebe6f52240edbdabf839c5729ee31c7b5c13f468fc493fa7506",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "hist_ordinal"
+          ],
+          "seconds": 4.332,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8400381943472224,
+            "trial2": 2.2109308647322954,
+            "trial3": 1.9766072940295392
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          }
+        },
+        "fruit-1121": {
+          "control": 0.3478732899665381,
+          "score": 0.3330310501452413,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "4a351835fc064c9f94d7a474dd31d0e66d18ee1b78019f4e2849f42d044a6292",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.343,
+          "dev": {
+            "control": 0.32566843882338475,
+            "trial1": 0.3887123070969699,
+            "trial2": 0.44295352623568796,
+            "trial3": 0.3377209990303451
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "rooms-1121": {
+          "control": 0.99,
+          "score": 0.986,
+          "selected": "trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "6b5b8dfe5f1585ff30d70e8f3296da3cece8b54e1d88bc1aa12e6e594c690fbf",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 9.908,
+          "dev": {
+            "control": 0.9742222222222222,
+            "trial1": 0.976,
+            "trial2": 0.9733333333333334,
+            "trial3": 0.9777777777777777
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "printing-1121": {
+          "control": 0.5851072202695062,
+          "score": 0.6096553963567021,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "15e82273213a8e43f037624b9d4f7cee6958c844c81c85b5cee45fb966275d38",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 6.307,
+          "dev": {
+            "control": 0.5160487670751452,
+            "trial1": 0.5244610525940289,
+            "trial2": 0.658353254347659,
+            "trial3": 0.8758058859226654
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          }
+        },
+        "sounds-1121": {
+          "control": 0.8577405857740585,
+          "score": 0.8828451882845189,
+          "selected": "control+trial2+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "3b0f8c5ef2d7a98bfc5773c642f8b743b4c3b75cb090cf29c98c037d3120a908",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 4.189,
+          "dev": {
+            "control": 0.797752808988764,
+            "trial1": 0.7994814174589455,
+            "trial2": 0.8141745894554884,
+            "trial3": 0.8124459809853068
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "glyphs-1121": {
+          "control": 0.9824120603015075,
+          "score": 0.9824120603015075,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "dd824182b9afa78027b2f94691afd4c45ca0af02288e3c043477c6ee82b330c2",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 29.287,
+          "dev": {
+            "control": 0.9777034559643255,
+            "trial1": 0.9286510590858417,
+            "trial2": 0.9018952062430323,
+            "trial3": 0.7736900780379041
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "requests-1121": {
+          "control": 0.972,
+          "score": 0.976,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "54003b1ff92dd1c3f96cef2f2ca7fbbd09bc28190c893b1b5709bd222630afc2",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 5.354,
+          "dev": {
+            "control": 0.955595026642984,
+            "trial1": 0.9573712255772646,
+            "trial2": 0.9591474245115453,
+            "trial3": 0.9502664298401421
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          }
+        },
+        "abstracts-1121": {
+          "control": 0.2602118203295562,
+          "score": 0.2602118203295562,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "9d0540617ec4ff29eec8c86ef1890da2424f6b41b4f9ca1f046f73b813e58458",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 23.307,
+          "dev": {
+            "control": 0.25309269450671057,
+            "trial1": 0.3485125873306627,
+            "trial2": 0.326741847054565,
+            "trial3": 0.3346598532652489
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          }
+        },
+        "motor-1121": {
+          "control": 0.010364649458126146,
+          "score": 0.011825541340366882,
+          "selected": "control+trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "330bfc6e4c21a6d291a717c4f7527c688c8d3793739db69ec2675f30cbf20b03",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 8.488,
+          "dev": {
+            "control": 0.03262593703226376,
+            "trial1": 0.053586086135932964,
+            "trial2": 0.02913122007349758,
+            "trial3": 0.05485490394189438
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "hulls-1121": {
+          "control": 1.005571997471288,
+          "score": 1.005571997471288,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "a8d6035d8f96eaaa7e76d71b6f8d87d4a218e4a8731c8671fc287745f4980f33",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.771,
+          "dev": {
+            "control": 1.1538728408860317,
+            "trial1": 10.777270230874416,
+            "trial2": 6.0489258150187295,
+            "trial3": 4.544489726373496
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "posts-1121": {
+          "control": 21779.44900241418,
+          "score": 21779.44900241418,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "48063458c58c91558811b0db2e3defe6dd76a96551cffd377a0e7ea35568f7c6",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "lab_local",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 4.185,
+          "dev": {
+            "control": 21492.30243735267,
+            "trial1": 23558.196931381044,
+            "trial2": 23207.326233214833,
+            "trial3": 22122.162382465383
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_frequency"
+          }
+        },
+        "effluent-1121": {
+          "control": 12.817259724562714,
+          "score": 12.031821968585136,
+          "selected": "trial3",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "d69dbd1101b0b7bab0edd5798f1b5cba31b14e51d3a532cbf867953baabd7dc5",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 5.779,
+          "dev": {
+            "control": 19.491572991701023,
+            "trial1": 25.427957343183365,
+            "trial2": 35.59674699140705,
+            "trial3": 11.755648448861649
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          }
+        },
+        "temperature-1121": {
+          "control": 1.676469989071099,
+          "score": 1.767007820114471,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "8ea7cb789a86e350cb381d4b40a97bca9282b32b0ae5c88ca9aaa0d91ccba9f1",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "hist_ordinal"
+          ],
+          "seconds": 4.333,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8468836277537564,
+            "trial2": 2.2109308647322954,
+            "trial3": 1.9766072940295392
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          }
+        }
+      }
+    },
+    "a": {
+      "implementation": "0182d6c2805f275cc16cb7d48e479cfcdadb8124e9d1db1438a8678a04bddb16",
+      "panels": {
+        "fruit-42": {
+          "control": 0.3358695015103077,
+          "score": 0.3351253767608134,
+          "selected": "control+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "45a01cc81a7993d6b73b5340dfd0104ead76774c172bf7679d34d12149748ece",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 3.12,
+          "dev": {
+            "control": 0.3570552038509621,
+            "trial1": 0.48402745600731834,
+            "trial2": 0.39935064571338225,
+            "trial3": 0.36493927548866667
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "rooms-42": {
+          "control": 0.98,
+          "score": 0.984,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "b341fe3ea2000342d796f934fc6dcbcbcdeb0fcbd0225c3352441965e37ac03d",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 9.637,
+          "dev": {
+            "control": 0.9848888888888889,
+            "trial1": 0.9875555555555555,
+            "trial2": 0.9813333333333333,
+            "trial3": 0.9831111111111112
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "printing-42": {
+          "control": 0.5199950285560934,
+          "score": 0.5066536392569013,
+          "selected": "control+trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "ef08be906c94b8cb95f84907f317f5366385cb14fd7b930a23790c2f75a02dc1",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 5.917,
+          "dev": {
+            "control": 0.5267944742579477,
+            "trial1": 0.5289938185273189,
+            "trial2": 0.8502694155285878,
+            "trial3": 0.6208636504048768
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "sounds-42": {
+          "control": 0.7340619307832422,
+          "score": 0.785063752276867,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "8e3913f30a7d1974e2cdd886c078aaa0f15791bccebdfa896b15d88c82d806af",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 4.024,
+          "dev": {
+            "control": 0.789279112754159,
+            "trial1": 0.8955637707948244,
+            "trial2": 0.8650646950092421,
+            "trial3": 0.7966728280961183
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "glyphs-42": {
+          "control": 0.9824120603015075,
+          "score": 0.9824120603015075,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "c9c82b0f5901248bab7df8b270e7b3a031608fea1a1d6ec4378ea865ffe941e9",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "extra_trees_ordinal",
+            "hist_ordinal"
+          ],
+          "seconds": 29.301,
+          "dev": {
+            "control": 0.9765886287625418,
+            "trial1": 0.935340022296544,
+            "trial2": 0.7937569676700111,
+            "trial3": 0.9041248606465998
+          },
+          "proposals": {
+            "a": "lab_local"
+          }
+        },
+        "requests-42": {
+          "control": 0.988,
+          "score": 0.988,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "4cd7ed2601092b1956f53cefc37576a30a9780fa0798a4af91ed4fd03c33fa1f",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "lab_boundary",
+            "text_char_stable"
+          ],
+          "seconds": 5.2,
+          "dev": {
+            "control": 0.9520426287744227,
+            "trial1": 0.9413854351687388,
+            "trial2": 0.9413854351687388,
+            "trial3": 0.9413854351687388
+          },
+          "proposals": {
+            "a": "text_char"
+          }
+        },
+        "abstracts-42": {
+          "control": 0.26622681382622965,
+          "score": 0.26622681382622965,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "ce125118af6ee42f4bcc9472ee271845d9c9d9b7ce1d4bd0727d8bd4a2c0d7e8",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "lab_boundary",
+            "text_char_stable"
+          ],
+          "seconds": 23.194,
+          "dev": {
+            "control": 0.2592735575994007,
+            "trial1": 0.3552557217488149,
+            "trial2": 0.3379848474892209,
+            "trial3": 0.3551712770878284
+          },
+          "proposals": {
+            "a": "text_char"
+          }
+        },
+        "motor-42": {
+          "control": 0.03794327837546201,
+          "score": 0.03794327837546201,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "38a47fce5b15d1de0adda4ed2f4e51a362e89e94dbabba98b7ef604475ee1dc3",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "lab_shape",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 7.25,
+          "dev": {
+            "control": 0.03861073442751745,
+            "trial1": 0.05449123522703597,
+            "trial2": 0.056557788116293514,
+            "trial3": 0.04519138483776089
+          },
+          "proposals": {
+            "a": "lab_local"
+          }
+        },
+        "hulls-42": {
+          "control": 1.2256591519698854,
+          "score": 1.2256591519698854,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "45a5b16899f4aea9e36209718746e17da792de102b9267ba862285e6aec34c9a",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "lab_shape",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 3.571,
+          "dev": {
+            "control": 1.0386779508627046,
+            "trial1": 10.304544459227499,
+            "trial2": 4.092239695322594,
+            "trial3": 2.217213087824896
+          },
+          "proposals": {
+            "a": "lab_local"
+          }
+        },
+        "posts-42": {
+          "control": 20945.80942290987,
+          "score": 20602.452592118236,
+          "selected": "control+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "0534fa6af2e3b263375c256522a7f4602a7336c1c226a4e9c7ae5f33409aab8c",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "lab_local",
+            "lab_shape",
+            "linear_rare"
+          ],
+          "seconds": 3.826,
+          "dev": {
+            "control": 24176.89823976859,
+            "trial1": 26444.394632245814,
+            "trial2": 24683.737382972966,
+            "trial3": 24067.193130810825
+          },
+          "proposals": {
+            "a": "lab_local"
+          }
+        },
+        "effluent-42": {
+          "control": 12.833150992030513,
+          "score": 12.031821968585136,
+          "selected": "trial3",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "708940f9bf8971a73b68bb1e256f0358171823c7beb4a9e7f1c4eed6e634836f",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 5.821,
+          "dev": {
+            "control": 19.274345117359747,
+            "trial1": 25.59936750173902,
+            "trial2": 35.59674699140705,
+            "trial3": 11.755648448861649
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "temperature-42": {
+          "control": 1.676469989071099,
+          "score": 1.776934547292796,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "81b53604bbf2083b97ad35b3af8af5d8dfb562702dfe5dbbc149bf0f25605ec1",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 4.463,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8449181746990633,
+            "trial2": 1.9766072940295392,
+            "trial3": 2.003727899235725
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "fruit-112": {
+          "control": 0.4361447265925171,
+          "score": 0.43290002428595203,
+          "selected": "control+trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "686f595de942d8ceb7f43d2e99d7fdf5004b9e4e150a287840b606d676351109",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "lab_local",
+            "lab_shape",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 3.133,
+          "dev": {
+            "control": 0.28764982846976406,
+            "trial1": 0.33844552130721095,
+            "trial2": 0.2963173574618021,
+            "trial3": 0.31163722234454305
+          },
+          "proposals": {
+            "a": "lab_local"
+          }
+        },
+        "rooms-112": {
+          "control": 0.986,
+          "score": 0.982,
+          "selected": "trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "c56e870f0a9020fc4a7200d9d11cd40b8c7a4379018c0e9eff40c1f4b7f086e0",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 9.607,
+          "dev": {
+            "control": 0.9795555555555555,
+            "trial1": 0.9831111111111112,
+            "trial2": 0.9866666666666667,
+            "trial3": 0.9795555555555555
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "printing-112": {
+          "control": 0.4951370041301554,
+          "score": 0.4650188600672007,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "cbeee42411ff162c11c5ded5f777f502073ff6e9e4ea6cd45209213c56d82d47",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 5.974,
+          "dev": {
+            "control": 0.5688433815643921,
+            "trial1": 0.598779757783227,
+            "trial2": 0.8927290750745009,
+            "trial3": 0.6086652368045838
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "sounds-112": {
+          "control": 0.6332622601279317,
+          "score": 0.6823027718550106,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "11e58865849761c2544be84bebb31e8d669a0c099f0449fba5a5471c79716dcd",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 3.392,
+          "dev": {
+            "control": 0.8770816812053925,
+            "trial1": 0.8881839809674861,
+            "trial2": 0.865979381443299,
+            "trial3": 0.8818398096748612
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "glyphs-112": {
+          "control": 0.9748743718592965,
+          "score": 0.9748743718592965,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "cd132339db32eda2067b934f62a38243c706eb0b3344ae017b0c66d5c564ada2",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "extra_trees_ordinal",
+            "hist_ordinal"
+          ],
+          "seconds": 31.052,
+          "dev": {
+            "control": 0.9810479375696767,
+            "trial1": 0.9230769230769231,
+            "trial2": 0.7692307692307693,
+            "trial3": 0.9063545150501672
+          },
+          "proposals": {
+            "a": "lab_local"
+          }
+        },
+        "requests-112": {
+          "control": 0.964,
+          "score": 0.968,
+          "selected": "trial1+trial2+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "580fb4aefb64ad43d74130495e1c3c1e24c9e58eb066b34d8c5f3b724c9fd33d",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "lab_boundary",
+            "text_char_stable"
+          ],
+          "seconds": 5.443,
+          "dev": {
+            "control": 0.9591474245115453,
+            "trial1": 0.9573712255772646,
+            "trial2": 0.9573712255772646,
+            "trial3": 0.9573712255772646
+          },
+          "proposals": {
+            "a": "text_char"
+          }
+        },
+        "abstracts-112": {
+          "control": 0.22124753492116547,
+          "score": 0.22124753492116547,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "babc5dd4206679a5e1eb6b878c41b76e63722d65cd1b279325fbd9d9325dbab7",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "lab_boundary",
+            "text_char_stable"
+          ],
+          "seconds": 23.96,
+          "dev": {
+            "control": 0.3125188779211926,
+            "trial1": 0.37102800867374414,
+            "trial2": 0.36165412355681925,
+            "trial3": 0.3710517097434861
+          },
+          "proposals": {
+            "a": "text_char"
+          }
+        },
+        "motor-112": {
+          "control": 0.037355121289555066,
+          "score": 0.037355121289555066,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "ef41649b89207efef292b43f920842fd0762067165053193623734715cf6998f",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "lab_shape",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 7.635,
+          "dev": {
+            "control": 0.03805631968963296,
+            "trial1": 0.052838303603436526,
+            "trial2": 0.05094612526476828,
+            "trial3": 0.044455092097487645
+          },
+          "proposals": {
+            "a": "lab_local"
+          }
+        },
+        "hulls-112": {
+          "control": 1.211495486499073,
+          "score": 1.211495486499073,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "cf90a35c929100d93d0bc7c0b89635e7b487b6e1aa9702e37053c361d36002bb",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "lab_shape",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 4.024,
+          "dev": {
+            "control": 0.8511337557955296,
+            "trial1": 10.726446228624818,
+            "trial2": 4.193496670467734,
+            "trial3": 1.7337341814536498
+          },
+          "proposals": {
+            "a": "lab_local"
+          }
+        },
+        "posts-112": {
+          "control": 14798.954295943191,
+          "score": 14798.954295943191,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "bd9ff52c021f7789feb48b61928997e33577ec89b368ad260ba2c4c81179f390",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 4.236,
+          "dev": {
+            "control": 26764.635732147584,
+            "trial1": 27906.468394777872,
+            "trial2": 27090.51581775451,
+            "trial3": 28751.399761224682
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "effluent-112": {
+          "control": 12.822314348478116,
+          "score": 12.031821968585136,
+          "selected": "trial3",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "63c5db7542843ee25e025ffb0d37ec4e9f1a2d54c1676da290e9bed3bda494f4",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 5.922,
+          "dev": {
+            "control": 19.239604083503306,
+            "trial1": 25.121216258325646,
+            "trial2": 35.59674699140705,
+            "trial3": 11.755648448861649
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "temperature-112": {
+          "control": 1.676469989071099,
+          "score": 1.7813265989955618,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "7c3b152ba5af4284d831769d9682f8ce7cfeeba1c066076b166595254a09a482",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 4.459,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8400381943472224,
+            "trial2": 1.9766072940295392,
+            "trial3": 2.003727899235725
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "fruit-1121": {
+          "control": 0.3478732899665381,
+          "score": 0.33246751297894533,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "002448b597fe364922573930d6c5b0d59670058cc39c76fc21aab57745b5722b",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 3.033,
+          "dev": {
+            "control": 0.32566843882338475,
+            "trial1": 0.3887123070969699,
+            "trial2": 0.3377209990303451,
+            "trial3": 0.3230020963329197
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "rooms-1121": {
+          "control": 0.99,
+          "score": 0.986,
+          "selected": "trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "68a71d9e1bb286fcc61dcca5a3fc76c792e6a3c669a3ef2c63c0c21f404bc379",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 9.842,
+          "dev": {
+            "control": 0.9742222222222222,
+            "trial1": 0.976,
+            "trial2": 0.9733333333333334,
+            "trial3": 0.9777777777777777
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "printing-1121": {
+          "control": 0.5851072202695062,
+          "score": 0.6048510623489983,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "194cd1667689ee131ff4723d223f9ab38e2e81141fcd2dec6aa7ccac126d73f8",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 5.993,
+          "dev": {
+            "control": 0.5160487670751452,
+            "trial1": 0.5244610525940289,
+            "trial2": 0.8758058859226654,
+            "trial3": 0.5398296883705905
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "sounds-1121": {
+          "control": 0.8577405857740585,
+          "score": 0.8849372384937239,
+          "selected": "trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "2945f8ce58acb2cffbfaed96f90f44b2561e890ca4e7bdc2f4b3a76b97e98526",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 3.296,
+          "dev": {
+            "control": 0.797752808988764,
+            "trial1": 0.7994814174589455,
+            "trial2": 0.8063958513396715,
+            "trial3": 0.8124459809853068
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "glyphs-1121": {
+          "control": 0.9824120603015075,
+          "score": 0.9824120603015075,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "4a331281d11d5e5430114e1f813c910cd8bcb6d01022521e5b9c47469928e487",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "extra_trees_ordinal",
+            "hist_ordinal"
+          ],
+          "seconds": 28.243,
+          "dev": {
+            "control": 0.9777034559643255,
+            "trial1": 0.9286510590858417,
+            "trial2": 0.7736900780379041,
+            "trial3": 0.9018952062430323
+          },
+          "proposals": {
+            "a": "lab_local"
+          }
+        },
+        "requests-1121": {
+          "control": 0.972,
+          "score": 0.976,
+          "selected": "control+trial1+trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "cc40972e775dcfbaa13e19488318916d9b9b31e87ceded051f0ce859cdac7cb5",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "lab_boundary",
+            "text_char_stable"
+          ],
+          "seconds": 5.048,
+          "dev": {
+            "control": 0.955595026642984,
+            "trial1": 0.9573712255772646,
+            "trial2": 0.9502664298401421,
+            "trial3": 0.9573712255772646
+          },
+          "proposals": {
+            "a": "text_char"
+          }
+        },
+        "abstracts-1121": {
+          "control": 0.2602118203295562,
+          "score": 0.2602118203295562,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "6a4bdbec671af278bee1de82e9a388e0dbe0750ae4bdadf90f3707ca19dd0916",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "lab_boundary",
+            "text_char_stable"
+          ],
+          "seconds": 21.935,
+          "dev": {
+            "control": 0.25309269450671057,
+            "trial1": 0.3485125873306627,
+            "trial2": 0.3346598532652489,
+            "trial3": 0.34833923322940197
+          },
+          "proposals": {
+            "a": "text_char"
+          }
+        },
+        "motor-1121": {
+          "control": 0.010364649458126146,
+          "score": 0.010364649458126146,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "b6788e3b8f2a06fda7c8904b4c9a169407c01cb4fca30d229d0f2602176a9c3e",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "lab_shape",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 8.486,
+          "dev": {
+            "control": 0.03262593703226376,
+            "trial1": 0.053586086135932964,
+            "trial2": 0.05485490394189438,
+            "trial3": 0.044269344618656094
+          },
+          "proposals": {
+            "a": "lab_local"
+          }
+        },
+        "hulls-1121": {
+          "control": 1.005571997471288,
+          "score": 1.005571997471288,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "7de2ed3a4c1774c29174cdb0f921a0a0da8648cb65dd1adb9b1c64b45b43b00f",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "lab_shape",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 3.665,
+          "dev": {
+            "control": 1.1538728408860317,
+            "trial1": 10.777270230874416,
+            "trial2": 4.544489726373496,
+            "trial3": 2.3702883710701976
+          },
+          "proposals": {
+            "a": "lab_local"
+          }
+        },
+        "posts-1121": {
+          "control": 21779.44900241418,
+          "score": 21779.44900241418,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "2b26a5f4f0b79432061b86a8d84df69e721abfa3611026b77514a6e8869a0299",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "lab_local",
+            "lab_shape",
+            "linear_rare"
+          ],
+          "seconds": 4.153,
+          "dev": {
+            "control": 21492.30243735267,
+            "trial1": 23558.196931381044,
+            "trial2": 22122.162382465383,
+            "trial3": 21875.790264975953
+          },
+          "proposals": {
+            "a": "lab_local"
+          }
+        },
+        "effluent-1121": {
+          "control": 12.817259724562714,
+          "score": 12.031821968585136,
+          "selected": "trial3",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "63d4552642eefd680415d749c204f5bd865badb98076f7adb56df5d38cc18006",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 5.862,
+          "dev": {
+            "control": 19.491572991701023,
+            "trial1": 25.427957343183365,
+            "trial2": 35.59674699140705,
+            "trial3": 11.755648448861649
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        },
+        "temperature-1121": {
+          "control": 1.676469989071099,
+          "score": 1.767007820114471,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "ccfa1b05d047c1e70d66aab0d90687d6d4b562298a972ba37cb97c808840e36b",
+          "route": null,
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 4.405,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8468836277537564,
+            "trial2": 1.9766072940295392,
+            "trial3": 2.003727899235725
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal"
+          }
+        }
+      }
+    },
+    "b": {
+      "implementation": "acd2487b4f02190aa9adac2d4a2ee82ed818deb9ccaede535ec8a5532113aca8",
+      "panels": {
+        "fruit-42": {
+          "control": 0.3358695015103077,
+          "score": 0.3351253767608134,
+          "selected": "control+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "d015f2a9c7af7688b9ccdef0d82dc939ac746aa27353129a0b67d37124224cd7",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "hist_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 3.243,
+          "dev": {
+            "control": 0.3570552038509621,
+            "trial1": 0.47649490472257783,
+            "trial2": 0.39935064571338225,
+            "trial3": 0.36493927548866667
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "rooms-42": {
+          "control": 0.98,
+          "score": 0.98,
+          "selected": "control+trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "9398830308d4f79595454d9e4370d3115d1db4726fa386e311e4f68f2e7f86d6",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "hist_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 9.448,
+          "dev": {
+            "control": 0.9848888888888889,
+            "trial1": 0.9813333333333333,
+            "trial2": 0.984,
+            "trial3": 0.9831111111111112
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "printing-42": {
+          "control": 0.5199950285560934,
+          "score": 0.5199950285560934,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "b532f5ac2df492f84630511a4b825df7b5147e010ce157be5f832fdfad68a419",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "hist_frequency",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 5.982,
+          "dev": {
+            "control": 0.5267944742579477,
+            "trial1": 0.7130699987623527,
+            "trial2": 0.8502694155285878,
+            "trial3": 0.6208636504048768
+          },
+          "proposals": {
+            "b": "hist_frequency"
+          }
+        },
+        "sounds-42": {
+          "control": 0.7340619307832422,
+          "score": 0.785063752276867,
+          "selected": "trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "e93ff3a6afb85834038d781a88cd81f47b48c5b1d6445dc1423004f971e4ee2f",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "hist_ordinal",
+            "extra_trees_ordinal",
+            "lab_local"
+          ],
+          "seconds": 4.034,
+          "dev": {
+            "control": 0.789279112754159,
+            "trial1": 0.8650646950092421,
+            "trial2": 0.8955637707948244,
+            "trial3": 0.7966728280961183
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "glyphs-42": {
+          "control": 0.9824120603015075,
+          "score": 0.9824120603015075,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "cc1184f3fb928a8fa3cecc4401a5d5975d26f63c02475078d263d92b0df5d89d",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "hist_ordinal",
+            "lab_local",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 30.555,
+          "dev": {
+            "control": 0.9765886287625418,
+            "trial1": 0.9041248606465998,
+            "trial2": 0.935340022296544,
+            "trial3": 0.7937569676700111
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "requests-42": {
+          "control": 0.988,
+          "score": 0.988,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "7b1db4f852d9ca48df9e1aaf4e4b2b695baef338c28366ed668861791a7ab3fd",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_word_char",
+            "lab_boundary",
+            "text_char"
+          ],
+          "seconds": 5.397,
+          "dev": {
+            "control": 0.9520426287744227,
+            "trial1": 0.9413854351687388,
+            "trial2": 0.9413854351687388,
+            "trial3": 0.9413854351687388
+          },
+          "proposals": {
+            "b": "text_word_char"
+          }
+        },
+        "abstracts-42": {
+          "control": 0.26622681382622965,
+          "score": 0.26622681382622965,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "0f2d4682d609886d8c0535a736a965fc0affe9e733d6cd53be7bdfe91e02c7f7",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_word_char",
+            "lab_boundary",
+            "text_char"
+          ],
+          "seconds": 24.87,
+          "dev": {
+            "control": 0.2592735575994007,
+            "trial1": 0.3333467031229101,
+            "trial2": 0.3379848474892209,
+            "trial3": 0.3552557217488149
+          },
+          "proposals": {
+            "b": "text_word_char"
+          }
+        },
+        "motor-42": {
+          "control": 0.03794327837546201,
+          "score": 0.01996411756285137,
+          "selected": "trial1",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "a4f03358bd94d470c160de11aa4bf462eeb73bb8a5c55f73ddf5241c99aeffe2",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "hist_ordinal",
+            "extra_trees_ordinal",
+            "lab_local"
+          ],
+          "seconds": 7.233,
+          "dev": {
+            "control": 0.03861073442751745,
+            "trial1": 0.028155562297628257,
+            "trial2": 0.04519138483776089,
+            "trial3": 0.05449123522703597
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "hulls-42": {
+          "control": 1.2256591519698854,
+          "score": 1.2256591519698854,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "3d3f1c7d5f94f0ccdd70b5de05808992afaeb3efdf26f8ba4fef815f43273fc0",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "hist_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 3.557,
+          "dev": {
+            "control": 1.0386779508627046,
+            "trial1": 5.761038056186533,
+            "trial2": 4.092239695322594,
+            "trial3": 10.304544459227499
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "posts-42": {
+          "control": 20945.80942290987,
+          "score": 20945.80942290987,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "4d0a29cf5c654a019208b869a1a9d3f92e94ebd8e472112ceadc802bc40e8289",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "hist_frequency",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 3.946,
+          "dev": {
+            "control": 24176.89823976859,
+            "trial1": 25884.991970911735,
+            "trial2": 24683.737382972966,
+            "trial3": 26444.394632245814
+          },
+          "proposals": {
+            "b": "hist_frequency"
+          }
+        },
+        "effluent-42": {
+          "control": 12.833150992030513,
+          "score": 12.031821968585136,
+          "selected": "trial2",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "95119ed042079adc21c3bf440565ca6bb6473e339e30adb1213815014c8d9281",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "lab_shape",
+            "lab_local",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 5.878,
+          "dev": {
+            "control": 19.274345117359747,
+            "trial1": 35.59674699140705,
+            "trial2": 11.755648448861649,
+            "trial3": 25.59936750173902
+          },
+          "proposals": {
+            "b": "lab_shape"
+          }
+        },
+        "temperature-42": {
+          "control": 1.676469989071099,
+          "score": 1.776934547292796,
+          "selected": "trial3",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "bfc8e07072fa46f173e7978d24ce5ae05d5107617be87d2b475cc7a1f7bbd0a6",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "lab_shape",
+            "lab_local",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 3.907,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 2.2109308647322954,
+            "trial2": 2.003727899235725,
+            "trial3": 1.8449181746990633
+          },
+          "proposals": {
+            "b": "lab_shape"
+          }
+        },
+        "fruit-112": {
+          "control": 0.4361447265925171,
+          "score": 0.43642700252414846,
+          "selected": "control+trial1+trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "35bd1818a3ed45acdeb33d9a66446f37b23325797d5366824a0ed7e0dc34968a",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "hist_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 3.176,
+          "dev": {
+            "control": 0.28764982846976406,
+            "trial1": 0.39529917183242264,
+            "trial2": 0.2963173574618021,
+            "trial3": 0.33844552130721095
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "rooms-112": {
+          "control": 0.986,
+          "score": 0.982,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "74ad668816c42f2a8478d95f142fa5385f3ceef496e772e6e94f26b5c317dd80",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "hist_ordinal",
+            "extra_trees_ordinal",
+            "lab_local"
+          ],
+          "seconds": 9.84,
+          "dev": {
+            "control": 0.9795555555555555,
+            "trial1": 0.9866666666666667,
+            "trial2": 0.9831111111111112,
+            "trial3": 0.9795555555555555
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "printing-112": {
+          "control": 0.4951370041301554,
+          "score": 0.45916086570996667,
+          "selected": "control+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "e459c0ff6bfd5771311fa974c2941b2eb1e2a5fc10fd28a9982ebb9b5ce9eeca",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "hist_frequency",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 6.053,
+          "dev": {
+            "control": 0.5688433815643921,
+            "trial1": 0.7724305590221934,
+            "trial2": 0.8927290750745009,
+            "trial3": 0.6086652368045838
+          },
+          "proposals": {
+            "b": "hist_frequency"
+          }
+        },
+        "sounds-112": {
+          "control": 0.6332622601279317,
+          "score": 0.652452025586354,
+          "selected": "control+trial2+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "b19c536feaf7fc4721f5dc361a0116d522074f956f1919c00a2e25313ecdaa96",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "hist_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 3.829,
+          "dev": {
+            "control": 0.8770816812053925,
+            "trial1": 0.8596352101506741,
+            "trial2": 0.865979381443299,
+            "trial3": 0.8818398096748612
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "glyphs-112": {
+          "control": 0.9748743718592965,
+          "score": 0.9748743718592965,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "35e91c57a8f563bc4e77652c8b6a5030f107026759138966d9685e3348e8b792",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "hist_ordinal",
+            "lab_local",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 31.371,
+          "dev": {
+            "control": 0.9810479375696767,
+            "trial1": 0.9063545150501672,
+            "trial2": 0.9230769230769231,
+            "trial3": 0.7692307692307693
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "requests-112": {
+          "control": 0.964,
+          "score": 0.964,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "86363d5875dd2bd2fba42eedee1ccc021ad22ac5f635a34951b90da891204abc",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_word_char",
+            "lab_boundary",
+            "text_char"
+          ],
+          "seconds": 5.582,
+          "dev": {
+            "control": 0.9591474245115453,
+            "trial1": 0.9538188277087034,
+            "trial2": 0.9573712255772646,
+            "trial3": 0.9573712255772646
+          },
+          "proposals": {
+            "b": "text_word_char"
+          }
+        },
+        "abstracts-112": {
+          "control": 0.22124753492116547,
+          "score": 0.22124753492116547,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "48ca03c28fc16d2f0058287e7afa006262e25378a8be00e98215ed0b7cff4ba9",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_word_char",
+            "lab_boundary",
+            "text_char"
+          ],
+          "seconds": 25.425,
+          "dev": {
+            "control": 0.3125188779211926,
+            "trial1": 0.35047731565217066,
+            "trial2": 0.36165412355681925,
+            "trial3": 0.37102800867374414
+          },
+          "proposals": {
+            "b": "text_word_char"
+          }
+        },
+        "motor-112": {
+          "control": 0.037355121289555066,
+          "score": 0.02267360327138065,
+          "selected": "trial1",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "ebeb57e5dcdc2464dfc04df90d8d63368b1e35027d5db30a9e47521a7c8d04d1",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "hist_ordinal",
+            "extra_trees_ordinal",
+            "lab_local"
+          ],
+          "seconds": 7.794,
+          "dev": {
+            "control": 0.03805631968963296,
+            "trial1": 0.029597677244278968,
+            "trial2": 0.044455092097487645,
+            "trial3": 0.052838303603436526
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "hulls-112": {
+          "control": 1.211495486499073,
+          "score": 1.211495486499073,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "725a6c3aa447f49d7723bd835a2802bc6f6c3676891afa7aba3f0619118fb30c",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "hist_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 4.202,
+          "dev": {
+            "control": 0.8511337557955296,
+            "trial1": 5.921452605503719,
+            "trial2": 4.193496670467734,
+            "trial3": 10.726446228624818
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "posts-112": {
+          "control": 14798.954295943191,
+          "score": 14798.954295943191,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "8fd5d98a45504c39dc19f9e302f35ac7b3bd21f865fc584a744834d2394d4e6a",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "hist_frequency",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 4.219,
+          "dev": {
+            "control": 26764.635732147584,
+            "trial1": 29400.08958773918,
+            "trial2": 27090.51581775451,
+            "trial3": 28751.399761224682
+          },
+          "proposals": {
+            "b": "hist_frequency"
+          }
+        },
+        "effluent-112": {
+          "control": 12.822314348478116,
+          "score": 12.031821968585136,
+          "selected": "trial2",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "d18cade09b551a9b39ba5fef07927ae504f4e08d3c80b53794ef2020a7ce0dfa",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "lab_shape",
+            "lab_local",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 5.901,
+          "dev": {
+            "control": 19.239604083503306,
+            "trial1": 35.59674699140705,
+            "trial2": 11.755648448861649,
+            "trial3": 25.121216258325646
+          },
+          "proposals": {
+            "b": "lab_shape"
+          }
+        },
+        "temperature-112": {
+          "control": 1.676469989071099,
+          "score": 1.7813265989955618,
+          "selected": "trial3",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "f512e06267c361a61a5a6872e69fc5829009fa92b8957f2bb499fd5a8db57ecf",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "lab_shape",
+            "lab_local",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 3.927,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 2.2109308647322954,
+            "trial2": 2.003727899235725,
+            "trial3": 1.8400381943472224
+          },
+          "proposals": {
+            "b": "lab_shape"
+          }
+        },
+        "fruit-1121": {
+          "control": 0.3478732899665381,
+          "score": 0.33014071156971453,
+          "selected": "control+trial2+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "54b5c44ed4d93e81a68b573985986e002d8c5a537ea21f1b73fe580eeafa45d3",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "hist_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 3.142,
+          "dev": {
+            "control": 0.32566843882338475,
+            "trial1": 0.44295352623568796,
+            "trial2": 0.3377209990303451,
+            "trial3": 0.3230020963329197
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "rooms-1121": {
+          "control": 0.99,
+          "score": 0.986,
+          "selected": "trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "4422442ad1fb9928bcd14a2ca61e9391379e931f4118a79879228fd08e8c6120",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "hist_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 9.629,
+          "dev": {
+            "control": 0.9742222222222222,
+            "trial1": 0.9733333333333334,
+            "trial2": 0.9742222222222222,
+            "trial3": 0.9777777777777777
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "printing-1121": {
+          "control": 0.5851072202695062,
+          "score": 0.6330275098857547,
+          "selected": "control+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "53851384daea030dedb0344a64acbd6ea08ed45eb006b7ca61bff1a440171eec",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "hist_frequency",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 6.171,
+          "dev": {
+            "control": 0.5160487670751452,
+            "trial1": 0.658353254347659,
+            "trial2": 0.8758058859226654,
+            "trial3": 0.5398296883705905
+          },
+          "proposals": {
+            "b": "hist_frequency"
+          }
+        },
+        "sounds-1121": {
+          "control": 0.8577405857740585,
+          "score": 0.8828451882845189,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "453a39b716835f58aaef9522ce7b547a3242446b0bd8b56b3e6477ccfd3c9371",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "hist_ordinal",
+            "extra_trees_ordinal",
+            "lab_local"
+          ],
+          "seconds": 4.034,
+          "dev": {
+            "control": 0.797752808988764,
+            "trial1": 0.8141745894554884,
+            "trial2": 0.7994814174589455,
+            "trial3": 0.8124459809853068
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "glyphs-1121": {
+          "control": 0.9824120603015075,
+          "score": 0.9824120603015075,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "46e55562042f47357791b839f3bf3282f05123f91f340f17a33c95f414e42a2b",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "hist_ordinal",
+            "lab_local",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 29.003,
+          "dev": {
+            "control": 0.9777034559643255,
+            "trial1": 0.9018952062430323,
+            "trial2": 0.9286510590858417,
+            "trial3": 0.7736900780379041
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "requests-1121": {
+          "control": 0.972,
+          "score": 0.976,
+          "selected": "control+trial2+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "568d4894602b95b2fd0040cffebd5532e87b57033cf2e889c6b7433cf9eabd87",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_word_char",
+            "lab_boundary",
+            "text_char_stable"
+          ],
+          "seconds": 5.177,
+          "dev": {
+            "control": 0.955595026642984,
+            "trial1": 0.9591474245115453,
+            "trial2": 0.9502664298401421,
+            "trial3": 0.9573712255772646
+          },
+          "proposals": {
+            "b": "text_word_char"
+          }
+        },
+        "abstracts-1121": {
+          "control": 0.2602118203295562,
+          "score": 0.2602118203295562,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "9d7747b19b71a80c31c8578b7e30fb18f945bee84da936c0ee8183d73e2d573c",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_word_char",
+            "lab_boundary",
+            "text_char"
+          ],
+          "seconds": 22.917,
+          "dev": {
+            "control": 0.25309269450671057,
+            "trial1": 0.326741847054565,
+            "trial2": 0.3346598532652489,
+            "trial3": 0.3485125873306627
+          },
+          "proposals": {
+            "b": "text_word_char"
+          }
+        },
+        "motor-1121": {
+          "control": 0.010364649458126146,
+          "score": 0.011825541340366882,
+          "selected": "control+trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "e46fb688a0a9a07091cee6463bb37477a4e0e1b3b7ed086d07793c3882f6fc55",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "hist_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 8.245,
+          "dev": {
+            "control": 0.03262593703226376,
+            "trial1": 0.02913122007349758,
+            "trial2": 0.05485490394189438,
+            "trial3": 0.053586086135932964
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "hulls-1121": {
+          "control": 1.005571997471288,
+          "score": 1.005571997471288,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "a7ff72df48d97738b469a3a03410540256dcd24280a7c761886ab8a9180e5436",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "hist_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 3.53,
+          "dev": {
+            "control": 1.1538728408860317,
+            "trial1": 6.0489258150187295,
+            "trial2": 4.544489726373496,
+            "trial3": 10.777270230874416
+          },
+          "proposals": {
+            "b": "hist_ordinal"
+          }
+        },
+        "posts-1121": {
+          "control": 21779.44900241418,
+          "score": 21779.44900241418,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "c1966170e0558cdc2b9bff2b6edb0ba0edea6c8ac128499471c32ac039661418",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "hist_frequency",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 4.085,
+          "dev": {
+            "control": 21492.30243735267,
+            "trial1": 23207.326233214833,
+            "trial2": 22122.162382465383,
+            "trial3": 23558.196931381044
+          },
+          "proposals": {
+            "b": "hist_frequency"
+          }
+        },
+        "effluent-1121": {
+          "control": 12.817259724562714,
+          "score": 12.031821968585136,
+          "selected": "trial2",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "f2a908bf08e9f1fe784a4d9ebba4984d9f9b6f75ac22640a8ab838d504663027",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "lab_shape",
+            "lab_local",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 5.809,
+          "dev": {
+            "control": 19.491572991701023,
+            "trial1": 35.59674699140705,
+            "trial2": 11.755648448861649,
+            "trial3": 25.427957343183365
+          },
+          "proposals": {
+            "b": "lab_shape"
+          }
+        },
+        "temperature-1121": {
+          "control": 1.676469989071099,
+          "score": 1.767007820114471,
+          "selected": "trial3",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "28ac15cd9c76a2e159859e89a6a374496cb72a43e2a6fb46754e45bb03aef478",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "lab_shape",
+            "lab_local",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 3.925,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 2.2109308647322954,
+            "trial2": 2.003727899235725,
+            "trial3": 1.8468836277537564
+          },
+          "proposals": {
+            "b": "lab_shape"
+          }
+        }
+      }
+    },
+    "closed": {
+      "implementation": "0182d6c2805f275cc16cb7d48e479cfcdadb8124e9d1db1438a8678a04bddb16",
+      "panels": {
+        "fruit-42": {
+          "control": 0.3358695015103077,
+          "score": 0.3358695015103077,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "e3243822215827931694975b3f3a03d62b66d0ea40d4cced8847ff396b5c8702",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.415,
+          "dev": {
+            "control": 0.3570552038509621,
+            "trial1": 0.48402745600731834,
+            "trial2": 0.47649490472257783,
+            "trial3": 0.39935064571338225
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "rooms-42": {
+          "control": 0.98,
+          "score": 0.984,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "d4fc378dcf112939a3d24e22e6e8c3d57f206880c9b5c7c3046c86a8068e993d",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 9.723,
+          "dev": {
+            "control": 0.9848888888888889,
+            "trial1": 0.9875555555555555,
+            "trial2": 0.9813333333333333,
+            "trial3": 0.9831111111111112
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "printing-42": {
+          "control": 0.5199950285560934,
+          "score": 0.5066536392569013,
+          "selected": "control+trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "cf69e6f39d02fe37041d51803e072b7808f92e0a45a4eed28148d2f943c41ee1",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 6.17,
+          "dev": {
+            "control": 0.5267944742579477,
+            "trial1": 0.5289938185273189,
+            "trial2": 0.7130699987623527,
+            "trial3": 0.8502694155285878
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          }
+        },
+        "sounds-42": {
+          "control": 0.7340619307832422,
+          "score": 0.785063752276867,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "99e5583a544644ac0bc2737d50a81b541893f1960f0c69003208d866cbc1f45f",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 4.067,
+          "dev": {
+            "control": 0.789279112754159,
+            "trial1": 0.8955637707948244,
+            "trial2": 0.8650646950092421,
+            "trial3": 0.7966728280961183
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "glyphs-42": {
+          "control": 0.9824120603015075,
+          "score": 0.9824120603015075,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "1679d16305b68c7877242bd1efca8371203ebc6d8caf8a9d7957e544833c9a41",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 30.585,
+          "dev": {
+            "control": 0.9765886287625418,
+            "trial1": 0.935340022296544,
+            "trial2": 0.9041248606465998,
+            "trial3": 0.7937569676700111
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "requests-42": {
+          "control": 0.988,
+          "score": 0.988,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "735c374d10f5abbd7bfe679b78d8ff71c99b6774fa7951188cbbf343edbbf322",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 5.284,
+          "dev": {
+            "control": 0.9520426287744227,
+            "trial1": 0.9413854351687388,
+            "trial2": 0.9413854351687388,
+            "trial3": 0.9413854351687388
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          }
+        },
+        "abstracts-42": {
+          "control": 0.26622681382622965,
+          "score": 0.26622681382622965,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "373259560f3d266656877191bc3370efccd4f80059411cf2cd4dc17021abddd5",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 24.502,
+          "dev": {
+            "control": 0.2592735575994007,
+            "trial1": 0.3552557217488149,
+            "trial2": 0.3333467031229101,
+            "trial3": 0.3379848474892209
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          }
+        },
+        "motor-42": {
+          "control": 0.03794327837546201,
+          "score": 0.01996411756285137,
+          "selected": "trial2",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "01dc3322bd3b9ebf98490a4876d1c677bac8814bc0b89e26b21003b786166d61",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 7.131,
+          "dev": {
+            "control": 0.03861073442751745,
+            "trial1": 0.05449123522703597,
+            "trial2": 0.028155562297628257,
+            "trial3": 0.04519138483776089
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "hulls-42": {
+          "control": 1.2256591519698854,
+          "score": 1.2256591519698854,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "a181d85a44a109591b2ab756fe3d7956476ee014e90682efa4e23a174cce933b",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.634,
+          "dev": {
+            "control": 1.0386779508627046,
+            "trial1": 10.304544459227499,
+            "trial2": 5.761038056186533,
+            "trial3": 4.092239695322594
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "posts-42": {
+          "control": 20945.80942290987,
+          "score": 20945.80942290987,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "5e2e0318be2fa9066f1bd3ee5437d8b34004f48693fef14495d0b61007b36d4a",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "lab_local",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 3.962,
+          "dev": {
+            "control": 24176.89823976859,
+            "trial1": 26444.394632245814,
+            "trial2": 25884.991970911735,
+            "trial3": 24683.737382972966
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_frequency"
+          }
+        },
+        "effluent-42": {
+          "control": 12.833150992030513,
+          "score": 12.031821968585136,
+          "selected": "trial3",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "a130911e783775db3c11a32d3afc6b7d5585ac7da20e90441693f59cd2a5b39e",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 5.814,
+          "dev": {
+            "control": 19.274345117359747,
+            "trial1": 25.59936750173902,
+            "trial2": 35.59674699140705,
+            "trial3": 11.755648448861649
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          }
+        },
+        "temperature-42": {
+          "control": 1.676469989071099,
+          "score": 1.776934547292796,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "6b0557dfb7bcb86dc66713dc73b171a9f3befd304007194fe477b9deeee5c8b3",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "hist_ordinal"
+          ],
+          "seconds": 4.275,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8449181746990633,
+            "trial2": 2.2109308647322954,
+            "trial3": 1.9766072940295392
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          }
+        },
+        "fruit-112": {
+          "control": 0.4361447265925171,
+          "score": 0.43642700252414846,
+          "selected": "control+trial2+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "ca31f410547396aebf1918dd81d02e95ea7679f955dff5869c4527b522f76d3f",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.161,
+          "dev": {
+            "control": 0.28764982846976406,
+            "trial1": 0.33844552130721095,
+            "trial2": 0.39529917183242264,
+            "trial3": 0.2963173574618021
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "rooms-112": {
+          "control": 0.986,
+          "score": 0.982,
+          "selected": "trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "6cbae944deab829d8cfc46cab90287f3aceea371fd2003b789b490ca8577d57c",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 9.717,
+          "dev": {
+            "control": 0.9795555555555555,
+            "trial1": 0.9831111111111112,
+            "trial2": 0.9866666666666667,
+            "trial3": 0.9795555555555555
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "printing-112": {
+          "control": 0.4951370041301554,
+          "score": 0.4951370041301554,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "1eafa47c49f82614062b2bf031c758083edb164bc55c9b21442d23728c81521e",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 6.169,
+          "dev": {
+            "control": 0.5688433815643921,
+            "trial1": 0.598779757783227,
+            "trial2": 0.7724305590221934,
+            "trial3": 0.8927290750745009
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          }
+        },
+        "sounds-112": {
+          "control": 0.6332622601279317,
+          "score": 0.6823027718550106,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "a31b095519d5f885636a22125c787fbacf5d6ef504499aed03f7253fabe1baa6",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 4.059,
+          "dev": {
+            "control": 0.8770816812053925,
+            "trial1": 0.8881839809674861,
+            "trial2": 0.8596352101506741,
+            "trial3": 0.865979381443299
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "glyphs-112": {
+          "control": 0.9748743718592965,
+          "score": 0.9748743718592965,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "859cba539b62d6e2e07f6fdc09099b3eb4a15396827f3ff199b548cc8ce1b590",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 31.083,
+          "dev": {
+            "control": 0.9810479375696767,
+            "trial1": 0.9230769230769231,
+            "trial2": 0.9063545150501672,
+            "trial3": 0.7692307692307693
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "requests-112": {
+          "control": 0.964,
+          "score": 0.964,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "fc86350ff4ea3be3a7f36ff869dfe50b57bd0850cdeac22965328136f3fa041b",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 5.537,
+          "dev": {
+            "control": 0.9591474245115453,
+            "trial1": 0.9573712255772646,
+            "trial2": 0.9538188277087034,
+            "trial3": 0.9573712255772646
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          }
+        },
+        "abstracts-112": {
+          "control": 0.22124753492116547,
+          "score": 0.22124753492116547,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "9df7cf703d1fb7fd6ae99e78b66e09fc55ade51fa8a7326836223f28a565d082",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 25.118,
+          "dev": {
+            "control": 0.3125188779211926,
+            "trial1": 0.37102800867374414,
+            "trial2": 0.35047731565217066,
+            "trial3": 0.36165412355681925
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          }
+        },
+        "motor-112": {
+          "control": 0.037355121289555066,
+          "score": 0.02267360327138065,
+          "selected": "trial2",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "7ef869c71182246005576aae074b60b1927663be2bb4918494c8107482e87ee1",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 7.885,
+          "dev": {
+            "control": 0.03805631968963296,
+            "trial1": 0.052838303603436526,
+            "trial2": 0.029597677244278968,
+            "trial3": 0.044455092097487645
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "hulls-112": {
+          "control": 1.211495486499073,
+          "score": 1.211495486499073,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "2444ac17af5b388e21601803c606e0f05fa238363c2d0856fbb08020f17f8868",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 4.135,
+          "dev": {
+            "control": 0.8511337557955296,
+            "trial1": 10.726446228624818,
+            "trial2": 5.921452605503719,
+            "trial3": 4.193496670467734
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "posts-112": {
+          "control": 14798.954295943191,
+          "score": 14798.954295943191,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "dda4d770815579152bb1b54b8eb098f287a7d083c56ac78c8af0f144ee147fd2",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 4.227,
+          "dev": {
+            "control": 26764.635732147584,
+            "trial1": 27906.468394777872,
+            "trial2": 29400.08958773918,
+            "trial3": 27090.51581775451
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          }
+        },
+        "effluent-112": {
+          "control": 12.822314348478116,
+          "score": 12.031821968585136,
+          "selected": "trial3",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "3435b1828669484991edce154b90077d946de082cedd9b5392f8c27f9557df41",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 5.912,
+          "dev": {
+            "control": 19.239604083503306,
+            "trial1": 25.121216258325646,
+            "trial2": 35.59674699140705,
+            "trial3": 11.755648448861649
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          }
+        },
+        "temperature-112": {
+          "control": 1.676469989071099,
+          "score": 1.7813265989955618,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "879432c740ba403f2be68195a2a4d0fca7f57f63a7cea675513097801e89ceb1",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "hist_ordinal"
+          ],
+          "seconds": 4.306,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8400381943472224,
+            "trial2": 2.2109308647322954,
+            "trial3": 1.9766072940295392
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          }
+        },
+        "fruit-1121": {
+          "control": 0.3478732899665381,
+          "score": 0.3330310501452413,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "c75db7c65b3989057e9f57309db628cbb549f00057cf07e31cac5013fcfb5be4",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4e8c88698dcaa73987a8eaadcd499f9b01a715d7cd27af6f9601ef17290d462b",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.291,
+          "dev": {
+            "control": 0.32566843882338475,
+            "trial1": 0.3887123070969699,
+            "trial2": 0.44295352623568796,
+            "trial3": 0.3377209990303451
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "rooms-1121": {
+          "control": 0.99,
+          "score": 0.986,
+          "selected": "trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "d4aed43285a20a51b37f547b0860192ff2c04fa644f64d88429b87b7ae9de41c",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "4a4c1e0f0f1d5916f8d1ebe383b66b68365c5605d7c60f2f5fdd9251b5316f09",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 9.736,
+          "dev": {
+            "control": 0.9742222222222222,
+            "trial1": 0.976,
+            "trial2": 0.9733333333333334,
+            "trial3": 0.9777777777777777
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "printing-1121": {
+          "control": 0.5851072202695062,
+          "score": 0.6096553963567021,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "cbc64bc0c6a360400b2e38ed26223a06e9dbb9fc9158d539cf4dc9fa9aa97256",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "8023abc3ed5c46f2979eafa61a6aac23b6b82a72edd3380c29d9461761b0e562",
+            "extra_trees_ordinal",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 6.206,
+          "dev": {
+            "control": 0.5160487670751452,
+            "trial1": 0.5244610525940289,
+            "trial2": 0.658353254347659,
+            "trial3": 0.8758058859226654
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_frequency"
+          }
+        },
+        "sounds-1121": {
+          "control": 0.8577405857740585,
+          "score": 0.8828451882845189,
+          "selected": "control+trial2+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "b61ce9f69de1ae222cc9f404cfce1d6a9ad067e0c519aa6819545031d353a541",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "9b896a53b6333e86f02a8a8c8f5371825834a38eed8f71d777a1297af3edb8af",
+            "extra_trees_ordinal",
+            "hist_ordinal",
+            "lab_local"
+          ],
+          "seconds": 4.031,
+          "dev": {
+            "control": 0.797752808988764,
+            "trial1": 0.7994814174589455,
+            "trial2": 0.8141745894554884,
+            "trial3": 0.8124459809853068
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "hist_ordinal"
+          }
+        },
+        "glyphs-1121": {
+          "control": 0.9824120603015075,
+          "score": 0.9824120603015075,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "20cc2bd4bcf3348365173039388399412b55c81bd7e53cfc84f3736c9ef5c459",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "bab6d84dc885c11f0f2bbdccca36a901adec94f485fb7aeb535dbc7a33b10117",
+            "lab_local",
+            "hist_ordinal",
+            "extra_trees_ordinal"
+          ],
+          "seconds": 29.038,
+          "dev": {
+            "control": 0.9777034559643255,
+            "trial1": 0.9286510590858417,
+            "trial2": 0.9018952062430323,
+            "trial3": 0.7736900780379041
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "requests-1121": {
+          "control": 0.972,
+          "score": 0.976,
+          "selected": "control+trial1+trial3",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "62f96b2c07efd2fa065b8b8fd6eb0ba46e0a8edc073cca411cc9007ad8f68265",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 5.147,
+          "dev": {
+            "control": 0.955595026642984,
+            "trial1": 0.9573712255772646,
+            "trial2": 0.9591474245115453,
+            "trial3": 0.9502664298401421
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          }
+        },
+        "abstracts-1121": {
+          "control": 0.2602118203295562,
+          "score": 0.2602118203295562,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "f446247a07468592b46e242b024f3a171427e98f26772369f7ebeb648d202fc2",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "3bc351c4600bb40158097cbf6060f46e92aebb0b6cfbddfddcf0cd0896cc5847",
+            "text_char",
+            "text_word_char",
+            "lab_boundary"
+          ],
+          "seconds": 23.021,
+          "dev": {
+            "control": 0.25309269450671057,
+            "trial1": 0.3485125873306627,
+            "trial2": 0.326741847054565,
+            "trial3": 0.3346598532652489
+          },
+          "proposals": {
+            "a": "text_char",
+            "b": "text_word_char"
+          }
+        },
+        "motor-1121": {
+          "control": 0.010364649458126146,
+          "score": 0.011825541340366882,
+          "selected": "control+trial2",
+          "uncertain": true,
+          "reason": "margin_unconfirmed",
+          "grade": "5bd4bbac356d10a566377d1c02cde34a3ecc034f9bb19b27caffa7d42b1ce4f2",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "f1e56177de7d835c6faf936d16156260a21418eb96d555b32d6e22670bd1e26e",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 8.524,
+          "dev": {
+            "control": 0.03262593703226376,
+            "trial1": 0.053586086135932964,
+            "trial2": 0.02913122007349758,
+            "trial3": 0.05485490394189438
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "hulls-1121": {
+          "control": 1.005571997471288,
+          "score": 1.005571997471288,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "9d7cfda617df8973555633c6fae95269a3235fe0928879197cf7ddd75017b6fc",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+            "lab_local",
+            "hist_ordinal",
+            "lab_shape"
+          ],
+          "seconds": 3.673,
+          "dev": {
+            "control": 1.1538728408860317,
+            "trial1": 10.777270230874416,
+            "trial2": 6.0489258150187295,
+            "trial3": 4.544489726373496
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_ordinal"
+          }
+        },
+        "posts-1121": {
+          "control": 21779.44900241418,
+          "score": 21779.44900241418,
+          "selected": "control",
+          "uncertain": false,
+          "reason": "no_development_winner",
+          "grade": "2fe5473c40e4f963c193a62c9d6e0cf6d58d5aa93070b1e04d4c11da38ded4f8",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "d5d1a57ff634966f94c8c36a6f2b96b73038cc87b07290e3c9b9348503780aca",
+            "lab_local",
+            "hist_frequency",
+            "lab_shape"
+          ],
+          "seconds": 3.984,
+          "dev": {
+            "control": 21492.30243735267,
+            "trial1": 23558.196931381044,
+            "trial2": 23207.326233214833,
+            "trial3": 22122.162382465383
+          },
+          "proposals": {
+            "a": "lab_local",
+            "b": "hist_frequency"
+          }
+        },
+        "effluent-1121": {
+          "control": 12.817259724562714,
+          "score": 12.031821968585136,
+          "selected": "trial3",
+          "uncertain": false,
+          "reason": "confirmed",
+          "grade": "c1a0003873acf122e0c04b2a7ed6e17cbbc53f575e5dcdda7db54c22a268bd7e",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "lab_local"
+          ],
+          "seconds": 5.856,
+          "dev": {
+            "control": 19.491572991701023,
+            "trial1": 25.427957343183365,
+            "trial2": 35.59674699140705,
+            "trial3": 11.755648448861649
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          }
+        },
+        "temperature-1121": {
+          "control": 1.676469989071099,
+          "score": 1.767007820114471,
+          "selected": "trial1",
+          "uncertain": true,
+          "reason": "insufficient_support",
+          "grade": "4cf141ca888be3daf72f9d7ab431563eae79847efe14698e671209beddf653d3",
+          "route": "general",
+          "fits": 16,
+          "attempts": [
+            "651c1c6d19773d4cbb0edabfd1d1fe127780ef8a44105b90fcf19137c8c41353",
+            "extra_trees_ordinal",
+            "lab_shape",
+            "hist_ordinal"
+          ],
+          "seconds": 4.449,
+          "dev": {
+            "control": 2.035086353711576,
+            "trial1": 1.8468836277537564,
+            "trial2": 2.2109308647322954,
+            "trial3": 1.9766072940295392
+          },
+          "proposals": {
+            "a": "extra_trees_ordinal",
+            "b": "lab_shape"
+          }
+        }
+      }
+    }
+  },
+  "snapshots": {
+    "a": {
+      "catalog": null,
+      "notebooks": {},
+      "files": {
+        "challenge.py": "34143014cf2b53b8ce086f118b5007b4d27e5c071d14de8c401e05077b9e152c",
+        "challenge_policy.py": "9ef592018c41cf3274078523481666a323a0d582d3586168f7aee19568064671",
+        "challenge_worker.py": "21e171cd52303ec7c2d97fb472d40a3f59b2c67b13db0ede5224c81a37d27558",
+        "diagnose.py": "cbc862adff9240c80ec33f72d6b657938ad61c00c9299a35e0b654b5f98ac3da",
+        "resampled.py": "4d9da81d163c36dffd9c19db2fb3f6f7ed7d7b90f3b4907afb01af56a808454f",
+        "lab_models.py": "6e139deebeffba3ffb43772a5d7a68e714596a0b89d6afb6af6d7681bd96f8f1",
+        "lab_agents.py": "0b82125a9b0c89e063822e60cd371c376f2f4f409bedbca2a6372a89436124eb",
+        "lab_policy.py": "0b54fafb26523cb028d0b89d2bbcc8165498683c92eb72afadcfca6582bff386",
+        "lab.py": "73ba8c4fe0719369cdc7062548b0d9faf709ef90f5c88ca8658e66cd99b33012",
+        "task.py": "82ac6adbbf47f8b00da310f1235fff9001565ae7bb60d9d0ff5726a71379cc3a",
+        "recipes.py": "9f00d14a46f53a49e6409222e0a149350b9eb2f3c2ec1f0c09884498e5da8e8e",
+        "runner.py": "1372e4473f881a4f52547c4edb166f7075f44c6f6a89981ff2539d5d7d75bcbd",
+        "workflow.py": "2a2124d71afbb9adf46efbbffc6e19eb02b30ee5dcd5431e1ba77cdbfadbf434",
+        "discovery.py": "bc944787fe35017c8f0a3d88ce1ec799f98c13a51ff3b829d4deabc9cc3b35ef",
+        "specialists.py": "dd44031193669a2a51256b3cef259e35b4aa0bdf1e91ff7ae0246ae66fa9ea57",
+        "semantic.py": "84abfa5e036f9ef707d79220c7b05634bbd97dfa517948259fbf1186174da199",
+        "semantic_catalog.py": "77ac2d5e86f2028621db5cca319bd3bbef852786c846545afc547961e2da5577",
+        "semantic_terms.py": "80946099d99f4310450fa3ba6ec4aa990990b8bd06b37094817f618c6073e121",
+        "code_analogies.py": "15be166f03bed4322024049a40c5822add252be9f1d5c9e74395db13b7943755",
+        "semantic_dense.py": "4967fba4e826ab8ddd2e7ef67524c2fd53415d25d1459e446a5dd7d6d6ab73f0",
+        "campaign/notebooks.py": "425a7ae94eec97d4f9d789dd6c2688bf14d12838fde51a59f02ac8fb7c001944",
+        "campaign/expanded.py": "188f03eab2e4709272afe861628d6126db235776abf728e71924cac8d89c1542"
+      },
+      "packages": {
+        "scikit-learn": "1.7.2",
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "joblib": "1.6.0",
+        "pyarrow": "19.0.1",
+        "scipy": "1.16.3",
+        "nltk": "3.9.2"
+      }
+    },
+    "b": {
+      "catalog": "476d5d2ac37d4587a389aaeb63b594c5157ec3bdbf8d7d795159e7e10499d348",
+      "notebooks": {
+        "notebooks-c84.json": "14feced87ed2ee66f072715edfdba922d4f3b42ffcdf193e3e151ed93b9d5666",
+        "notebooks-c110.json": "494c1ef64b3db98c8476b02d318f3fab7431e41b30b336c39bac0f19fb3f7df4"
+      },
+      "files": {
+        "challenge.py": "34143014cf2b53b8ce086f118b5007b4d27e5c071d14de8c401e05077b9e152c",
+        "challenge_policy.py": "9ef592018c41cf3274078523481666a323a0d582d3586168f7aee19568064671",
+        "challenge_worker.py": "21e171cd52303ec7c2d97fb472d40a3f59b2c67b13db0ede5224c81a37d27558",
+        "diagnose.py": "cbc862adff9240c80ec33f72d6b657938ad61c00c9299a35e0b654b5f98ac3da",
+        "resampled.py": "4d9da81d163c36dffd9c19db2fb3f6f7ed7d7b90f3b4907afb01af56a808454f",
+        "lab_models.py": "6e139deebeffba3ffb43772a5d7a68e714596a0b89d6afb6af6d7681bd96f8f1",
+        "lab_agents.py": "0b82125a9b0c89e063822e60cd371c376f2f4f409bedbca2a6372a89436124eb",
+        "lab_policy.py": "0b54fafb26523cb028d0b89d2bbcc8165498683c92eb72afadcfca6582bff386",
+        "lab.py": "73ba8c4fe0719369cdc7062548b0d9faf709ef90f5c88ca8658e66cd99b33012",
+        "task.py": "82ac6adbbf47f8b00da310f1235fff9001565ae7bb60d9d0ff5726a71379cc3a",
+        "recipes.py": "9f00d14a46f53a49e6409222e0a149350b9eb2f3c2ec1f0c09884498e5da8e8e",
+        "runner.py": "1372e4473f881a4f52547c4edb166f7075f44c6f6a89981ff2539d5d7d75bcbd",
+        "workflow.py": "2a2124d71afbb9adf46efbbffc6e19eb02b30ee5dcd5431e1ba77cdbfadbf434",
+        "discovery.py": "bc944787fe35017c8f0a3d88ce1ec799f98c13a51ff3b829d4deabc9cc3b35ef",
+        "specialists.py": "dd44031193669a2a51256b3cef259e35b4aa0bdf1e91ff7ae0246ae66fa9ea57",
+        "semantic.py": "84abfa5e036f9ef707d79220c7b05634bbd97dfa517948259fbf1186174da199",
+        "semantic_catalog.py": "77ac2d5e86f2028621db5cca319bd3bbef852786c846545afc547961e2da5577",
+        "semantic_terms.py": "80946099d99f4310450fa3ba6ec4aa990990b8bd06b37094817f618c6073e121",
+        "code_analogies.py": "15be166f03bed4322024049a40c5822add252be9f1d5c9e74395db13b7943755",
+        "semantic_dense.py": "4967fba4e826ab8ddd2e7ef67524c2fd53415d25d1459e446a5dd7d6d6ab73f0",
+        "campaign/notebooks.py": "425a7ae94eec97d4f9d789dd6c2688bf14d12838fde51a59f02ac8fb7c001944",
+        "campaign/expanded.py": "188f03eab2e4709272afe861628d6126db235776abf728e71924cac8d89c1542"
+      },
+      "packages": {
+        "scikit-learn": "1.7.2",
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "joblib": "1.6.0",
+        "pyarrow": "19.0.1",
+        "scipy": "1.16.3",
+        "nltk": "3.9.2"
+      }
+    }
+  },
+  "comparisons": {
+    "both": {
+      "wins": [
+        "effluent",
+        "fruit",
+        "motor",
+        "requests",
+        "sounds"
+      ],
+      "ties": [
+        "abstracts",
+        "glyphs",
+        "hulls",
+        "posts"
+      ],
+      "losses": [
+        "printing",
+        "rooms",
+        "temperature"
+      ],
+      "panel_counts": {
+        "tie": 16,
+        "win": 12,
+        "loss": 8
+      },
+      "sign_test_two_sided": 0.7265625,
+      "signed_gains": {
+        "abstracts": 0.0,
+        "effluent": 0.7924197197719778,
+        "fruit": 0.004853321296555135,
+        "glyphs": 0.0,
+        "hulls": 0.0,
+        "motor": 0.010399928982848106,
+        "posts": 0.0,
+        "printing": -0.0037355955960012657,
+        "requests": 0.0013333333333333346,
+        "rooms": -0.0013333333333333346,
+        "sounds": 0.041715645243721323,
+        "temperature": -0.09861966639651058
+      },
+      "changed_pool": 0,
+      "changed_score": 0,
+      "fits": 576
+    },
+    "a": {
+      "wins": [
+        "motor"
+      ],
+      "ties": [
+        "abstracts",
+        "effluent",
+        "glyphs",
+        "hulls",
+        "rooms",
+        "temperature"
+      ],
+      "losses": [
+        "fruit",
+        "posts",
+        "printing",
+        "requests",
+        "sounds"
+      ],
+      "panel_counts": {
+        "loss": 9,
+        "tie": 25,
+        "win": 2
+      },
+      "sign_test_two_sided": 0.21875,
+      "signed_gains": {
+        "abstracts": 0.0,
+        "effluent": 0.0,
+        "fruit": -0.0016115467179955711,
+        "glyphs": 0.0,
+        "hulls": 0.0,
+        "motor": 0.010399928982848106,
+        "posts": -114.45227693054524,
+        "printing": -0.0116408260235528,
+        "requests": -0.0013333333333333346,
+        "rooms": 0.0,
+        "sounds": -0.0006973500697349996,
+        "temperature": 0.0
+      },
+      "changed_pool": 26,
+      "changed_score": 11,
+      "fits": 576
+    },
+    "b": {
+      "wins": [
+        "printing",
+        "rooms",
+        "sounds"
+      ],
+      "ties": [
+        "abstracts",
+        "effluent",
+        "glyphs",
+        "hulls",
+        "motor",
+        "posts",
+        "requests",
+        "temperature"
+      ],
+      "losses": [
+        "fruit"
+      ],
+      "panel_counts": {
+        "loss": 3,
+        "win": 4,
+        "tie": 29
+      },
+      "sign_test_two_sided": 0.625,
+      "signed_gains": {
+        "abstracts": 0.0,
+        "effluent": 0.0,
+        "fruit": -0.0012114877750070325,
+        "glyphs": 0.0,
+        "hulls": 0.0,
+        "motor": 0.0,
+        "posts": 0.0,
+        "printing": 0.00024578813601866534,
+        "requests": 0.0,
+        "rooms": 0.0013333333333333346,
+        "sounds": 0.009950248756218897,
+        "temperature": 0.0
+      },
+      "changed_pool": 13,
+      "changed_score": 7,
+      "fits": 576
+    },
+    "closed": {
+      "wins": [],
+      "ties": [
+        "abstracts",
+        "effluent",
+        "fruit",
+        "glyphs",
+        "hulls",
+        "motor",
+        "posts",
+        "printing",
+        "requests",
+        "rooms",
+        "sounds",
+        "temperature"
+      ],
+      "losses": [],
+      "panel_counts": {
+        "tie": 36
+      },
+      "sign_test_two_sided": 1.0,
+      "signed_gains": {
+        "abstracts": 0.0,
+        "effluent": 0.0,
+        "fruit": 0.0,
+        "glyphs": 0.0,
+        "hulls": 0.0,
+        "motor": 0.0,
+        "posts": 0.0,
+        "printing": 0.0,
+        "requests": 0.0,
+        "rooms": 0.0,
+        "sounds": 0.0,
+        "temperature": 0.0
+      },
+      "changed_pool": 0,
+      "changed_score": 0,
+      "fits": 576
+    }
+  }
+}
