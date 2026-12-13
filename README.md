@@ -83,7 +83,7 @@ In a [retrospective comparison](benchmarks/system/METRIC-POLICY.md), an ordinary
 |---|---:|---:|---:|
 | All 32 tasks | **16** | 4 | 12 |
 | Log loss | **6** | 0 | 1 |
-| F1 | 1 | 0 | **3** |
+| [F1](benchmarks/system/F1.md) | 1 | 0 | **3** |
 | RMSE | 4 | 0 | 4 |
 
 The interval for net wins per task spans zero. These tasks helped shape the rule. A separate [12-dataset test](benchmarks/system/METRIC-POLICY.md#c105--does-every-fold-need-to-agree) found that pooled calibration beat SuperML’s transfer rule on 11 tasks. Requiring agreement from every fold made it worse on eight.

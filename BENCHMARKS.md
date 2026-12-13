@@ -13,6 +13,7 @@ The [original comparison](benchmarks/release/comparisons.json) and [seventh refe
 | Can an agent pick a rule from the metric alone? | [32 historical tasks](benchmarks/system/METRIC-POLICY.md) with 90 recorded Codex choices | 16 wins, four ties and 12 losses. The interval spans zero |
 | Does pooled calibration help? | [12 PMLB datasets](benchmarks/system/consensus-results.json), two seeds per dataset | 11 wins over the SuperML transfer control and one loss |
 | Should all folds have to agree? | Same forecasts, with and without a veto | Four wins and eight losses for the veto |
+| Can a finer F1 threshold fix the shortfall? | [Six prior splits](benchmarks/system/F1.md) with the same probabilities | Two tasks improved and two declined vs the original. Only one beat the archived Codex mean |
 | Can an agent find a known solution? | [12 development queries](benchmarks/campaign/SOLUTIONS.md) for the organizer summaries | All 12 retrieved the expected contest first. These are lookup checks |
 
 The agent comparison is retrospective. The PMLB experiment measured prediction quality under a fixed training budget. It had no Codex arm.

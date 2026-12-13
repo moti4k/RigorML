@@ -41,6 +41,8 @@ We replayed the two [archived Codex choices](DECISION.md) on each of 45 splits. 
 
 Net wins per task were +0.125 with a 95% interval of [−0.188, +0.438]. The same policy scored 19/4/9 against the existing transfer rule. These results informed the policy. This is retrospective evidence about one decision in a pipeline. A blind comparison of agents solving fresh tasks remains open. [All 32 tasks](metric-c106.json)
 
+The [F1 follow-up](F1.md) changed only the cutoff on six of these splits. It improved two tasks, lost two and retained the control.
+
 ## Reproduce
 
 Run from the checkout with the core dependencies installed. C105 needs a supported strict sandbox and downloads verified archives. Keep previous sealed runs on their original Git revision because their receipts bind the source files.

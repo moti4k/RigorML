@@ -14,6 +14,9 @@ def challenger(objective, metric):
     else:
         strategy = "resampled"
         explanation = "Average decisions across resampled development units. Check each group or time window."
+    if key == "f1":
+        explanation = ("Keep the existing cutoff as a control. Report precision and recall on held groups. "
+                       "The routed rule lost three of four historical F1 tasks against Codex menu choices.")
     return dict(metric=key, strategy=strategy, control="transfer", fits_for_three_folds=12,
                 command=f"python -m superml solve RUN --contract TASK.json --csv DATA.csv --strategy {strategy}",
                 rationale=explanation, status="hypothesis")

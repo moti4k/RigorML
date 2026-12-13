@@ -1,0 +1,284 @@
+{
+  "panels": {
+    "bank-271": {
+      "lock": {
+        "policy": {
+          "version": 1,
+          "metric": "binary_f1",
+          "comparison": ">=",
+          "positive": 1,
+          "cutoff": 0.22334290243984117,
+          "fold_cutoffs": [
+            0.18999196564444537,
+            0.22838023310336206,
+            0.22334290243984117
+          ],
+          "rows": 3750,
+          "grouped": false,
+          "scope": "Development-only threshold. Evaluate on separate held rows."
+        },
+        "baseline": 0.201171875,
+        "labels": [
+          "no",
+          "yes"
+        ],
+        "source": "d8f80596de72df7af7ea0d876ccfdc42316dde431ddaa3dd47c8440da71beb69",
+        "predictions": "767be053a6c173a0151c5f52ab7af20c4f26f7cfa665cdfee5d35c329265a282",
+        "targets": "27ffaa1769692db9c23cb6d79601e60b1ad73db9c03f5944f790803699365e2e"
+      },
+      "rows": 1250,
+      "baseline": {
+        "precision": 0.4240506329113924,
+        "recall": 0.46853146853146854,
+        "f1": 0.44518272425249167,
+        "calls": 158,
+        "positives": 143
+      },
+      "median": {
+        "precision": 0.45255474452554745,
+        "recall": 0.43356643356643354,
+        "f1": 0.44285714285714284,
+        "calls": 137,
+        "positives": 143
+      },
+      "codex": 0.44370860927152317
+    },
+    "bank-811": {
+      "lock": {
+        "policy": {
+          "version": 1,
+          "metric": "binary_f1",
+          "comparison": ">=",
+          "positive": 1,
+          "cutoff": 0.1973416341928892,
+          "fold_cutoffs": [
+            0.17224858502736184,
+            0.22442338243369694,
+            0.1973416341928892
+          ],
+          "rows": 3750,
+          "grouped": false,
+          "scope": "Development-only threshold. Evaluate on separate held rows."
+        },
+        "baseline": 0.2,
+        "labels": [
+          "no",
+          "yes"
+        ],
+        "source": "ab6ded51f1dd16aa1a529a3eaceabb53a9b831b656a7a1080ff1fe119a06a225",
+        "predictions": "5c8c0be614af5029bd626a44ace1cb865e0f0e6072fa1d11bede363fa0d66679",
+        "targets": "6ba288d0827373e2db693fa143a6b9fd46caa16189ce03c64edf7007f10dd40a"
+      },
+      "rows": 1250,
+      "baseline": {
+        "precision": 0.44285714285714284,
+        "recall": 0.43661971830985913,
+        "f1": 0.4397163120567376,
+        "calls": 140,
+        "positives": 142
+      },
+      "median": {
+        "precision": 0.4397163120567376,
+        "recall": 0.43661971830985913,
+        "f1": 0.4381625441696113,
+        "calls": 141,
+        "positives": 142
+      },
+      "codex": 0.43884892086330934
+    },
+    "sms-271": {
+      "lock": {
+        "policy": {
+          "version": 1,
+          "metric": "binary_f1",
+          "comparison": ">=",
+          "positive": 1,
+          "cutoff": 0.28931875806089474,
+          "fold_cutoffs": [
+            0.28931875806089474,
+            0.3627645469823444,
+            0.2106753669905455
+          ],
+          "rows": 4158,
+          "grouped": true,
+          "scope": "Development-only threshold. Evaluate on separate held rows."
+        },
+        "baseline": 0.212890625,
+        "labels": [
+          "ham",
+          "spam"
+        ],
+        "source": "ae0b2fd70848e436a3d532d4a2f1bdd4e021fd2190aafdfaba76f7422e1b0901",
+        "predictions": "4459ac4e17d82af3991d4eded09bf7adeb2df464beaf036c02675be65301e522",
+        "targets": "04b16c5f38fd5a6cf6e6339e77401ca1eadc1063f479b912a333a380d1a86bab"
+      },
+      "rows": 1416,
+      "baseline": {
+        "precision": 0.9757575757575757,
+        "recall": 0.92,
+        "f1": 0.9470588235294117,
+        "calls": 165,
+        "positives": 175
+      },
+      "median": {
+        "precision": 0.9875,
+        "recall": 0.9028571428571428,
+        "f1": 0.9432835820895522,
+        "calls": 160,
+        "positives": 175
+      },
+      "codex": 0.9534883720930233
+    },
+    "sms-811": {
+      "lock": {
+        "policy": {
+          "version": 1,
+          "metric": "binary_f1",
+          "comparison": ">=",
+          "positive": 1,
+          "cutoff": 0.28681889991437776,
+          "fold_cutoffs": [
+            0.28681889991437776,
+            0.300605262899472,
+            0.15157952514072123
+          ],
+          "rows": 4201,
+          "grouped": true,
+          "scope": "Development-only threshold. Evaluate on separate held rows."
+        },
+        "baseline": 0.23750000000000002,
+        "labels": [
+          "ham",
+          "spam"
+        ],
+        "source": "7a5547eb0e64b1e16f37140133126b65f2eb6b2a6029ab181a3aa66f4b68199e",
+        "predictions": "a98183629c231f91df0a3054719045a032a4bce5c0348072a276cd34d8c2e70c",
+        "targets": "d2dd212c6d07c3fb4acf5b52a2d5a5b911a7d00ff0d0d34a4acad5351ae7e4f1"
+      },
+      "rows": 1373,
+      "baseline": {
+        "precision": 0.9846938775510204,
+        "recall": 0.9368932038834952,
+        "f1": 0.9601990049751243,
+        "calls": 196,
+        "positives": 206
+      },
+      "median": {
+        "precision": 0.9842105263157894,
+        "recall": 0.9077669902912622,
+        "f1": 0.9444444444444444,
+        "calls": 190,
+        "positives": 206
+      },
+      "codex": 0.9627791563275434
+    },
+    "pulsar": {
+      "lock": {
+        "policy": {
+          "version": 1,
+          "metric": "binary_f1",
+          "comparison": ">=",
+          "positive": 1,
+          "cutoff": 0.36618216002378495,
+          "fold_cutoffs": [
+            0.2589542142041537,
+            0.6825897328097029,
+            0.36618216002378495
+          ],
+          "rows": 3000,
+          "grouped": false,
+          "scope": "Development-only threshold. Evaluate on separate held rows."
+        },
+        "baseline": 0.38515625,
+        "labels": [
+          0,
+          1
+        ],
+        "source": "2b5f4d985d28f4ca8f2856344d27b9d85af838def746357f032c381c6e9fd9ce",
+        "predictions": "d01c43cc16ebee6eb23f01d1539579b3684ba469fc1c50019b4f0b1f79f3d39f",
+        "targets": "a30d74b7a95ab01c4b0f5215940bc0e01dcf17587a7571cfbbbf90a555e99974"
+      },
+      "rows": 1000,
+      "baseline": {
+        "precision": 0.9186046511627907,
+        "recall": 0.79,
+        "f1": 0.8494623655913979,
+        "calls": 86,
+        "positives": 100
+      },
+      "median": {
+        "precision": 0.9090909090909091,
+        "recall": 0.8,
+        "f1": 0.851063829787234,
+        "calls": 88,
+        "positives": 100
+      },
+      "codex": 0.8526315789473684
+    },
+    "shop": {
+      "lock": {
+        "policy": {
+          "version": 1,
+          "metric": "binary_f1",
+          "comparison": ">=",
+          "positive": 1,
+          "cutoff": 0.1853854306904763,
+          "fold_cutoffs": [
+            0.12866942617188107,
+            0.22983445372884234,
+            0.1853854306904763
+          ],
+          "rows": 3003,
+          "grouped": true,
+          "scope": "Development-only threshold. Evaluate on separate held rows."
+        },
+        "baseline": 0.2,
+        "labels": [
+          0,
+          1
+        ],
+        "source": "063fdb9c7d1c4b6c0d968715dfea548d287f82ef8d198dc7976771c3a43ec937",
+        "predictions": "fe5168b263cc97720ddca91ca2b813ee6dd8bfdea3c63f70f1584ce14621b08d",
+        "targets": "3d2d8852480365da2ed6b922517170b1afb8e2086aa48f807df2cd9dcd80474a"
+      },
+      "rows": 997,
+      "baseline": {
+        "precision": 0.3356643356643357,
+        "recall": 0.5853658536585366,
+        "f1": 0.4266666666666667,
+        "calls": 286,
+        "positives": 164
+      },
+      "median": {
+        "precision": 0.329153605015674,
+        "recall": 0.6402439024390244,
+        "f1": 0.43478260869565216,
+        "calls": 319,
+        "positives": 164
+      },
+      "codex": 0.4329004329004329
+    }
+  },
+  "tasks": {
+    "bank": {
+      "baseline": 0.44244951815461464,
+      "median": 0.4405098435133771,
+      "codex": 0.44127876506741626
+    },
+    "sms": {
+      "baseline": 0.953628914252268,
+      "median": 0.9438640132669983,
+      "codex": 0.9581337642102834
+    },
+    "pulsar": {
+      "baseline": 0.8494623655913979,
+      "median": 0.851063829787234,
+      "codex": 0.8526315789473684
+    },
+    "shop": {
+      "baseline": 0.4266666666666667,
+      "median": 0.43478260869565216,
+      "codex": 0.4329004329004329
+    }
+  }
+}

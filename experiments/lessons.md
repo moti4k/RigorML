@@ -33,3 +33,7 @@ For a probability objective, keep unscaled out-of-fold votes. Pooled temperature
 ## C107 · Check what the source actually supports
 
 A verified team rank can coexist with a discarded method. Inspect the cited span and the control before assigning direction to a change. Keep community links for discovery and compare independent teams on the same task. The [solution register](../benchmarks/campaign/SOLUTIONS.md) keeps proposed comparisons separate from team reports.
+
+## C108 · A finer threshold search can lose recall
+
+Separate the probability model, ensemble weights and decision cutoff. Preserve tied scores as a block. In [six historical F1 panels](../benchmarks/system/threshold-c108.json) a finer median-fold cutoff lost on both SMS repeats. Measure precision and recall on the same held units and retain the original operating point as a control.
