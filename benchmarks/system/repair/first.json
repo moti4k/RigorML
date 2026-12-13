@@ -1,0 +1,1117 @@
+{
+  "code": "08b853b539e08d3c0241240891c338d9ec84e5b39e823513f4b8c74fe681655d",
+  "tasks": {
+    "ArrowHead": {
+      "classes": 3,
+      "confident_wrong": 5,
+      "evidence": "3d8a298b0717edef579abbe1c55a847f4160367eeaa772d29d58d691f5b8ca6a",
+      "input": {
+        "fit": "448a3ed7289f488044d4bf1a3fec38869e53d235eb1c07698a154dd6a6aa1f12",
+        "kind": "series",
+        "sealed": "90c20eaa5bfcceab9f8b6f52f3e1eb7a1c164582aafc77b916202241fb9ff4e2",
+        "sha256": "790a51e664c347df1e931ffc63afc93b1e718ff75c146e7a2d5c669e51b037c4",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/ArrowHead.zip"
+      },
+      "oof_n": 36,
+      "train_n": 36,
+      "width": 251,
+      "worst_recall": 0.5,
+      "wrong": 11
+    },
+    "BME": {
+      "classes": 3,
+      "confident_wrong": 0,
+      "evidence": "670b5c39fa5262854269f5495a41920e947f7353f6dea4c07361b1f1e5205933",
+      "input": {
+        "fit": "1ac8e179e41ae6d27f67e27d588f0010c71b5a5f2aac192354e3df9b8aa6a7c2",
+        "kind": "series",
+        "sealed": "8483d0ec914f92faafba78566b2125ca02be1ce3dfb4062e6ea02b112c57c863",
+        "sha256": "630e7c5592ecc8d84555722e507b26e32caf2e82cfa61571431226afa5c9df20",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/BME.zip"
+      },
+      "oof_n": 30,
+      "train_n": 30,
+      "width": 128,
+      "worst_recall": 0.9,
+      "wrong": 2
+    },
+    "Beef": {
+      "classes": 5,
+      "confident_wrong": 3,
+      "evidence": "42dfc7c4fa84ead93b8e0c57a9100f5919505a2d0998c65c362e70dabbfa44bf",
+      "input": {
+        "fit": "69209de16f7e68f47bf29ef526ec9be9ce3641e8a31bc29bd63d8db5ef006b49",
+        "kind": "series",
+        "sealed": "063f890f43dadfe423ae63e8bb1650aa874af152f370e0a31127f6e7e1c928f1",
+        "sha256": "e40a58f3f368cea6155a34ecfa0c28bcda7938c04e1e33f2e814999c0b6b143a",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Beef.zip"
+      },
+      "oof_n": 30,
+      "train_n": 30,
+      "width": 470,
+      "worst_recall": 0.0,
+      "wrong": 13
+    },
+    "BeetleFly": {
+      "classes": 2,
+      "confident_wrong": 6,
+      "evidence": "420a4d3d0b1973c5bd7892d48e6e277cb3a8b201445fde8ed4fb8cedffd6bb8e",
+      "input": {
+        "fit": "a0ab31a6341afde2ce5aef1b46812f90347d49248cc5cbb92d73ecfadcca5481",
+        "kind": "series",
+        "sealed": "d4e00d401f64b4782be012b23511703c441d8177fc61e37bea589b00d2d5852d",
+        "sha256": "76628ae49a3c786157692be5739928e36f8999ac4f7d6f6ec47d29a68cc64a6e",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/BeetleFly.zip"
+      },
+      "oof_n": 20,
+      "train_n": 20,
+      "width": 512,
+      "worst_recall": 0.6,
+      "wrong": 8
+    },
+    "BirdChicken": {
+      "classes": 2,
+      "confident_wrong": 7,
+      "evidence": "68365213710e99c95d18b0619b7528a67cacdd5e4646f30a69696638ccc5e61d",
+      "input": {
+        "fit": "cb462dd847852336ce3789573b0f8a1bed99a94b34d14cf2323fcbec0d93c8f3",
+        "kind": "series",
+        "sealed": "213a1408a009d20aa58a0ba03b886420aa65c186bcaf3d4a994f66653dfe4461",
+        "sha256": "fada1c7119d797b3bdc1aabd5837a3a7f474568765bcb1b64a6ae7d6ed4f70ac",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/BirdChicken.zip"
+      },
+      "oof_n": 20,
+      "train_n": 20,
+      "width": 512,
+      "worst_recall": 0.19999999999999996,
+      "wrong": 12
+    },
+    "CBF": {
+      "classes": 3,
+      "confident_wrong": 1,
+      "evidence": "9804f589af981ad73efa3571ec2cbb3fb0d160730b7134199a4356189cd08e04",
+      "input": {
+        "fit": "c430060d13842435f35b020fdecf07b5a89a014e891e1c94a74e5a1b0c2c0e72",
+        "kind": "series",
+        "sealed": "f5d7cdc3a340627d8536260dc8777cdef1bb8f568887e4e7003306839014b2d9",
+        "sha256": "63d74cc72c50b75ea82ba1b5cd7445e105679686490c95c339b09458d4317d70",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/CBF.zip"
+      },
+      "oof_n": 30,
+      "train_n": 30,
+      "width": 128,
+      "worst_recall": 0.75,
+      "wrong": 4
+    },
+    "Chinatown": {
+      "classes": 2,
+      "confident_wrong": 0,
+      "evidence": "cc8a19f3530140dec361ba399b89afd7945043795339f80e55af65c54c2e16ae",
+      "input": {
+        "fit": "bcc256495cacac483ad9e367224af08f10220d0aafeb70fb12b8674e70cddeba",
+        "kind": "series",
+        "sealed": "a811669d7182d1daa9037015a7204c056f7ba06ef781ca6d6fb3f2a439f061cd",
+        "sha256": "45430f55d176e989d79c33c62b2f1d96edd9bc9c5433df2340b23ed53dc77538",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Chinatown.zip"
+      },
+      "oof_n": 20,
+      "train_n": 20,
+      "width": 24,
+      "worst_recall": 0.9,
+      "wrong": 1
+    },
+    "Coffee": {
+      "classes": 2,
+      "confident_wrong": 0,
+      "evidence": "78530f67eaa905ef65dda4fa485af1c00c90b7fa81a9b0b36e11ed975657f548",
+      "input": {
+        "fit": "8072e56fc230ab1ed584500c2575ef4afd4e02a3495edec1cec59ad7d015501e",
+        "kind": "series",
+        "sealed": "2e038a4207f8380b0e3e1040713223db32cc9d8ed113fb8079d9ae01d59d1413",
+        "sha256": "bfba9d67f4a0f2041cb8ba88b60b11f10dab60b670e40b904ac47bd7dfdf4749",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Coffee.zip"
+      },
+      "oof_n": 28,
+      "train_n": 28,
+      "width": 286,
+      "worst_recall": 0.9285714285714286,
+      "wrong": 1
+    },
+    "DiatomSizeReduction": {
+      "classes": 4,
+      "confident_wrong": 0,
+      "evidence": "11cc9119bf81ecba23de707790d2ec3792af7276133749eca7779991bb1cf0c7",
+      "input": {
+        "fit": "cc4228403756a0e8d6381aa188e63c1d4676455b91a44e7b8d42f415d2c28b66",
+        "kind": "series",
+        "sealed": "e91955fada2894984446fae70ca2a2bfea4faab47c4a20002dfcc1b37e4eb57c",
+        "sha256": "88bdd98ee3f1fe0b4e35a6e683147757336a200a8ca6a9d125239025ca98f7ab",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/DiatomSizeReduction.zip"
+      },
+      "oof_n": 15,
+      "train_n": 16,
+      "width": 345,
+      "worst_recall": 0.8,
+      "wrong": 1
+    },
+    "DistalPhalanxOutlineCorrect": {
+      "classes": 2,
+      "confident_wrong": 27,
+      "evidence": "b4596e31f4efb7f26c197da7947cce6e59b75f75f727c028e675e26525790a5c",
+      "input": {
+        "fit": "e4c749f31d28c87c56cf5e8810e409a96c61c9679904c45a1e196d2a5bc9eaf6",
+        "kind": "series",
+        "sealed": "fcca5d8bafc2ef65f501ad5d0ae4ac256ded39b24ebb6502ba69b19aaae320e5",
+        "sha256": "27925994c8a21cd4699519cdc07128f8cef8c8f3615088ecf6467ae55499f0a4",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/DistalPhalanxOutlineCorrect.zip"
+      },
+      "oof_n": 600,
+      "train_n": 600,
+      "width": 80,
+      "worst_recall": 0.5495495495495495,
+      "wrong": 141
+    },
+    "ECG200": {
+      "classes": 2,
+      "confident_wrong": 6,
+      "evidence": "021ef5b63d01dea48414a956bf016df835eadb972e0c442a35db9dd6f8b81542",
+      "input": {
+        "fit": "eb19541b9594f8f47a5b3b1400418fca1924afdefc0348b05ec01a045506a7ee",
+        "kind": "series",
+        "sealed": "f13c7732541695b794a555b9ae150282f4e0553ae1435514c9f411e52e56f65a",
+        "sha256": "755937ea37849346ea20033666b19d17345bb039971e8fa33458b16b62c09380",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/ECG200.zip"
+      },
+      "oof_n": 100,
+      "train_n": 100,
+      "width": 96,
+      "worst_recall": 0.7741935483870968,
+      "wrong": 17
+    },
+    "ECGFiveDays": {
+      "classes": 2,
+      "confident_wrong": 0,
+      "evidence": "06ddcd388dfdc2b857c6daa45ff2f5c4dc4d35cf3024270476200d8e75ce6df8",
+      "input": {
+        "fit": "d8cbe85d1341b66c575f62c99963aef77b2b9fdd67886e864d6c3940780a19c5",
+        "kind": "series",
+        "sealed": "5a5225077a765d0eab41a9d82b768a319242587eb31f6d7fc4574bae3b77fa95",
+        "sha256": "11457a2d590711598eac1a0ab5c58d43c5e3c5c2c86521809d69f7c0b6b3edd1",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/ECGFiveDays.zip"
+      },
+      "oof_n": 23,
+      "train_n": 23,
+      "width": 136,
+      "worst_recall": 0.7777777777777778,
+      "wrong": 2
+    },
+    "FaceFour": {
+      "classes": 4,
+      "confident_wrong": 0,
+      "evidence": "6abf07bb184df25dc6f0b2f7a34014be4bfc8dd4f2ca3929b11603b7d88e7c83",
+      "input": {
+        "fit": "68ed0ee8e8bd9e15db135b8e64a98f77ff81157bad897f6b590fd1e4bfa5e2c5",
+        "kind": "series",
+        "sealed": "6dc8cf70087c3e7fb98940fb4d9f6eaa30688bf3e7f09f985c12b55650f14067",
+        "sha256": "86311f527d66aab7e6a17d89870787c9a95fb418ae2056cd6d448241ad8536c1",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/FaceFour.zip"
+      },
+      "oof_n": 24,
+      "train_n": 24,
+      "width": 350,
+      "worst_recall": 0.6666666666666667,
+      "wrong": 2
+    },
+    "Fish": {
+      "classes": 7,
+      "confident_wrong": 8,
+      "evidence": "12135d3068489486d0196895a02edec9ced993fb389e63711e0bf8b6d4df8639",
+      "input": {
+        "fit": "2d212e6abafc9d09eb3686daf3c121ed2d8b987cd6783a5670336b7bf4a6ad48",
+        "kind": "series",
+        "sealed": "41d3161dafac3f7b6012e6b610e540e82ae04ef9074c4bd5e14650d907a754b7",
+        "sha256": "5bd72f74fc6f4fc591df3138fc8d09cd0be899401d1464fe0392a9ab4648a56f",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Fish.zip"
+      },
+      "oof_n": 175,
+      "train_n": 175,
+      "width": 463,
+      "worst_recall": 0.6538461538461539,
+      "wrong": 33
+    },
+    "GunPoint": {
+      "classes": 2,
+      "confident_wrong": 1,
+      "evidence": "81a679c71465f55c0c708b46e7db876b0225e9aa95c99658222cf7455d1d6bf2",
+      "input": {
+        "fit": "b7d0f77d6416bad4cb4758b5aa1e1169a83ac15c0c68910b1c1fa534f82d9970",
+        "kind": "series",
+        "sealed": "ba101b4d85b1f7589dccb901bba478857440a713d7d5d23b2973802e5f7db7b5",
+        "sha256": "d7513cfe222418fabfdb5a6434ffb21ac3de4923e637971e9388ebc857816803",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/GunPoint.zip"
+      },
+      "oof_n": 50,
+      "train_n": 50,
+      "width": 150,
+      "worst_recall": 0.8846153846153846,
+      "wrong": 5
+    },
+    "GunPointAgeSpan": {
+      "classes": 2,
+      "confident_wrong": 5,
+      "evidence": "69570812d667ea7695ef7af18edc1960cba036588bdef0d0e84321d117fc9fd7",
+      "input": {
+        "fit": "cd0561ee25a5be1bbef11bc8461a327ee996fb2f8b059512b971b0d7f862b49e",
+        "kind": "series",
+        "sealed": "8ab7a5b68389d4b7746d1185d7cf7ae7631cf30cf485ca863d2299f77813bbe7",
+        "sha256": "662f1c4d91a27170e52041158a25be4bf97e4d9e84b83f42bd5a49233ec4b19f",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/GunPointAgeSpan.zip"
+      },
+      "oof_n": 135,
+      "train_n": 135,
+      "width": 150,
+      "worst_recall": 0.8507462686567164,
+      "wrong": 17
+    },
+    "GunPointMaleVersusFemale": {
+      "classes": 2,
+      "confident_wrong": 0,
+      "evidence": "dfd352ce242c9f2ac34a3a75cf2f8f109d0841d3280084a99964c0ede3e7e850",
+      "input": {
+        "fit": "d7f08cd66653a5ead415ffcb2b56ffc27a01150884adac4dc70e4d5d6eb77e05",
+        "kind": "series",
+        "sealed": "ad7f9817dc31b8166ebc226dd88286e3e385055bf6d6da47b4e47cfe5da5170e",
+        "sha256": "5c7dd3f4ca5cf449dd62c765b1e9ba11f0800d4851ecb8fcb1a7b0ffda7a8bb8",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/GunPointMaleVersusFemale.zip"
+      },
+      "oof_n": 135,
+      "train_n": 135,
+      "width": 150,
+      "worst_recall": 0.953125,
+      "wrong": 4
+    },
+    "GunPointOldVersusYoung": {
+      "classes": 2,
+      "confident_wrong": 0,
+      "evidence": "36dbd75996ce56bee3dc320a4113503647849a6a4c29398da5ee43afd1b2f958",
+      "input": {
+        "fit": "efaa1db610f35fe3d5b1af7d1f21e93b831f2bf2f16a44c3b708f43bb81ba96c",
+        "kind": "series",
+        "sealed": "9ad7fcd947528fd2785c7e0b388da0b76f3bd2cbd048e715625a74d887a98dc5",
+        "sha256": "d172afc584095856cfc9053541ef82d06305dd78103b14bf16ef74f1690eb137",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/GunPointOldVersusYoung.zip"
+      },
+      "oof_n": 136,
+      "train_n": 136,
+      "width": 150,
+      "worst_recall": 1.0,
+      "wrong": 0
+    },
+    "Ham": {
+      "classes": 2,
+      "confident_wrong": 8,
+      "evidence": "b7c6ef9bdb24070d292d996e92c2654867cc5da9dc79238b531726f3a5255baa",
+      "input": {
+        "fit": "d92345b323cb2d2464fe947c36cd327af04863ec33a51b0028b37356660b112d",
+        "kind": "series",
+        "sealed": "fa52d3ecb6adceed01d81fcf60c55a7f81cf4bcb5c4bb5e5e0a263b1c01e4d60",
+        "sha256": "2f0f001691e414c11725fde43e07994173bd5840b6c289eb59ccc69afb1555a4",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Ham.zip"
+      },
+      "oof_n": 109,
+      "train_n": 109,
+      "width": 431,
+      "worst_recall": 0.8653846153846154,
+      "wrong": 14
+    },
+    "Herring": {
+      "classes": 2,
+      "confident_wrong": 16,
+      "evidence": "de6d9f59d9e43befafa9e472460a52ad11e5547f05317d93a35593312b4ad59e",
+      "input": {
+        "fit": "a54cca55b465077383f78811b1389a6d7569f69622d1898d5abccfe0d7fc70cf",
+        "kind": "series",
+        "sealed": "15e1e03790e0fee7cc37a65d4a5e4ddef703d794053630ca80bfca0d7a4a9f8c",
+        "sha256": "47883c317b8e11ec119d675140fd3f06289e7bd065956f4125075b336597262c",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Herring.zip"
+      },
+      "oof_n": 64,
+      "train_n": 64,
+      "width": 512,
+      "worst_recall": 0.4,
+      "wrong": 25
+    },
+    "ItalyPowerDemand": {
+      "classes": 2,
+      "confident_wrong": 1,
+      "evidence": "248b2e5aaa3d69b3640bae1c4454ab7a66425a6761e04f87a072ab541b4d601c",
+      "input": {
+        "fit": "51a2e244dd4948fba7cad600e658d645da099751f60322987b74de29588011d3",
+        "kind": "series",
+        "sealed": "eced9c55a9d1030a9a1b511be4efe41e0ed20c52eae52c44a46f1bb53ca1105c",
+        "sha256": "4b68635dc79855fbdb7787d5dff5bac978fd0448afaa8eb7811dae52d43e5e46",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/ItalyPowerDemand.zip"
+      },
+      "oof_n": 67,
+      "train_n": 67,
+      "width": 24,
+      "worst_recall": 0.9696969696969697,
+      "wrong": 2
+    },
+    "Lightning2": {
+      "classes": 2,
+      "confident_wrong": 8,
+      "evidence": "5060974a4b10069ace265bc7e1f995a8bb1e882894b0d3ec45e57b2eb0a3d71b",
+      "input": {
+        "fit": "254e9de8e48b47b89322d071f6a5b58c53aa884eb16bdd256ac560ec77abd6ba",
+        "kind": "series",
+        "sealed": "43c1bc553a866bdbc2f88a8cc444196f7c588a7ab4db3be2c2b4939f77c65e85",
+        "sha256": "3335b5d8d2a8145c5fafc5e698b229b0cf1f89d623dd0a28f91e844691ed1198",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Lightning2.zip"
+      },
+      "oof_n": 60,
+      "train_n": 60,
+      "width": 637,
+      "worst_recall": 0.4,
+      "wrong": 20
+    },
+    "MedicalImages": {
+      "classes": 10,
+      "confident_wrong": 15,
+      "evidence": "4b1674797311d1a06a9e8f0cf11d64ec7b81cebb686b25a3604d6f993d2858d8",
+      "input": {
+        "fit": "ed3ccf151e21ae0aaea0aa2b18b849750ca9df3ef7e0e9a1c92eb8b6f124a5e3",
+        "kind": "series",
+        "sealed": "f21f257cfd6da92dce486eb3b13f659f29a0a4e69edf60ce8fa97fd84ea13e82",
+        "sha256": "dd58761619a92eabffc2691f22aa7639040f74a1840238a8512f766a05e2ead4",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/MedicalImages.zip"
+      },
+      "oof_n": 381,
+      "train_n": 381,
+      "width": 99,
+      "worst_recall": 0.125,
+      "wrong": 147
+    },
+    "MiddlePhalanxOutlineCorrect": {
+      "classes": 2,
+      "confident_wrong": 24,
+      "evidence": "83159e45ec271ae95fcbac2d24ad949c98fbbc896f179410bcbe850e61b59de8",
+      "input": {
+        "fit": "955243655fd95de317ff9a163594c624433ea9bb8d7205aa6999776d22e7e810",
+        "kind": "series",
+        "sealed": "1c2414175a143a5c19ce3b29c87fb5c4aa277389856390aa72aff277e0e5b5ca",
+        "sha256": "77ca10ea2c7c6367ce75bd8e2c38377bea5f186a19a706a6e30777fa90c280bf",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/MiddlePhalanxOutlineCorrect.zip"
+      },
+      "oof_n": 600,
+      "train_n": 600,
+      "width": 80,
+      "worst_recall": 0.5990566037735849,
+      "wrong": 137
+    },
+    "MoteStrain": {
+      "classes": 2,
+      "confident_wrong": 3,
+      "evidence": "2af0f4f6fca7a539855ea84e9bfcdd35a7519548b9d6503a41e36ffb4b9399be",
+      "input": {
+        "fit": "47a1501a39450577e511a75fcaea9a8d8c84e2ab8fab5a38f13e66db33e93da9",
+        "kind": "series",
+        "sealed": "ea30102e758d8d73d8ff41a22f5202d99b97a313d1c76197ec3ab04d5e0c4ab4",
+        "sha256": "6ccfe013529ae2622283e93e087dc24fefb18d6c4a99bf6274a555c298bbe5e1",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/MoteStrain.zip"
+      },
+      "oof_n": 20,
+      "train_n": 20,
+      "width": 84,
+      "worst_recall": 0.7,
+      "wrong": 5
+    },
+    "OSULeaf": {
+      "classes": 6,
+      "confident_wrong": 44,
+      "evidence": "8136e703b8f7be04a9b9b9051721c59bc937b05233ab32e443836ef2afce6612",
+      "input": {
+        "fit": "f1dac1829eb48196e1d9bc1afe4a65b950b05d430931ba964d7d7f63d2bf4e10",
+        "kind": "series",
+        "sealed": "47d7d8a0dff85f697bc7c5805d69774bd7ca2e50b251ad6b14f8790fa10a6231",
+        "sha256": "9950d9e17d32bd457cf16ad1347d1031e0e0d4d4a205a38ef67beda6f9d66388",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/OSULeaf.zip"
+      },
+      "oof_n": 200,
+      "train_n": 200,
+      "width": 427,
+      "worst_recall": 0.06666666666666665,
+      "wrong": 108
+    },
+    "OliveOil": {
+      "classes": 4,
+      "confident_wrong": 1,
+      "evidence": "7c205c33407bb894c7a0923167ca33398dc07b6b22fc1d26b020f058badcb425",
+      "input": {
+        "fit": "99f0264d2a976e2beba0cb46e454f642e0167b632bd19aa1d9125bb02ebcc225",
+        "kind": "series",
+        "sealed": "fb9425f2513c998e24324c22b8980638f9ab51f337160fe17dfc7c9c4e2be38e",
+        "sha256": "eb25894f92858611b641c77f3ce8e1cfca6312dd3945d07b96c392e5dc6b24c6",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/OliveOil.zip"
+      },
+      "oof_n": 30,
+      "train_n": 30,
+      "width": 570,
+      "worst_recall": 0.25,
+      "wrong": 5
+    },
+    "Plane": {
+      "classes": 7,
+      "confident_wrong": 0,
+      "evidence": "2b3fe16ce0e6051b4282865cb249dd0a330219563a6cfbbef0be6d7c321bf1d7",
+      "input": {
+        "fit": "834b8ff0b842faaa706b6c6b4b1239442ac284cf12bc26af8c7c895b48da09ef",
+        "kind": "series",
+        "sealed": "b11627386e3099ab797004857573c1dafa107822cc3a212ed255d28feafd0047",
+        "sha256": "7689cc0f02e99c9bf50af573bb67db2b516150906bc4ac430223f73763c58101",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Plane.zip"
+      },
+      "oof_n": 105,
+      "train_n": 105,
+      "width": 144,
+      "worst_recall": 0.9285714285714286,
+      "wrong": 2
+    },
+    "PowerCons": {
+      "classes": 2,
+      "confident_wrong": 0,
+      "evidence": "9c13fc907891d93070bc56bd223faac5b1f977d0b685c8363a9c571d9b867168",
+      "input": {
+        "fit": "fcb7ec192ac0337cdc8346ae5411ad9dec17063f2beedb2c29e98bb8318f5317",
+        "kind": "series",
+        "sealed": "379de668ba5ae750924eac47cb2d1df499b13eee1b6cc2c766dbb9944de2ace0",
+        "sha256": "cd750fb434968606207c2b4e09fe05177c8b6d59d0449b1240bffdac0ffa30d1",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/PowerCons.zip"
+      },
+      "oof_n": 180,
+      "train_n": 180,
+      "width": 144,
+      "worst_recall": 0.9666666666666667,
+      "wrong": 4
+    },
+    "ProximalPhalanxOutlineCorrect": {
+      "classes": 2,
+      "confident_wrong": 21,
+      "evidence": "0059a8f1910241310433681d8adfb887954b7a9b63775949fa27b2ccbf0d80b3",
+      "input": {
+        "fit": "bcc581a367984d6274bcdbeca8b1b54ef379acc85268859a6e019a071467e631",
+        "kind": "series",
+        "sealed": "7937d7ad6d821afaf69e08013a95341c714d9eef79b2e61c08ab4500a49a5783",
+        "sha256": "afc4c420408e11c4bc2fbc80d455e2cc3743db7e0729cc0c8da50cc03bcd9bc4",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/ProximalPhalanxOutlineCorrect.zip"
+      },
+      "oof_n": 600,
+      "train_n": 600,
+      "width": 80,
+      "worst_recall": 0.6391752577319587,
+      "wrong": 106
+    },
+    "SmoothSubspace": {
+      "classes": 3,
+      "confident_wrong": 4,
+      "evidence": "f9dffed35bc2f58aa219651ce29f237b596011ae8444f8ec251015481456b7c0",
+      "input": {
+        "fit": "76ebe5e24098d04a25394cfe92e33f0cded98ed3d40830358773969d0c7a9656",
+        "kind": "series",
+        "sealed": "8674ccafc9e7f22059300459d70d2e9e318c1dc80cd310de3a2b131222716267",
+        "sha256": "bb296f5911d01d44f772ae4c47aa6963994f0f25d854f1a18c8d237a458e28f3",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/SmoothSubspace.zip"
+      },
+      "oof_n": 150,
+      "train_n": 150,
+      "width": 15,
+      "worst_recall": 0.78,
+      "wrong": 25
+    },
+    "SonyAIBORobotSurface1": {
+      "classes": 2,
+      "confident_wrong": 5,
+      "evidence": "1248f3d9bb307a20067be34f90e073b6a023b0c8ac8f45df36efaa8aac354a30",
+      "input": {
+        "fit": "b31fa3bcaf783afe41c804a7e73b9ae96099039d9c2fcaf61457dc00632eda57",
+        "kind": "series",
+        "sealed": "9dee7ddeb773e1d7f21f8886ec01b1a68f9e07bfdf405fc4fc82028e2a87c2ef",
+        "sha256": "a1bc219e21c73c875f8eebd6ad46598ac696a32794c98c9c7c802ac093d4523b",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/SonyAIBORobotSurface1.zip"
+      },
+      "oof_n": 20,
+      "train_n": 20,
+      "width": 70,
+      "worst_recall": 0.16666666666666663,
+      "wrong": 7
+    },
+    "SonyAIBORobotSurface2": {
+      "classes": 2,
+      "confident_wrong": 2,
+      "evidence": "f64392e31a730f14a2e0008a60ffee55cf2bf1c97032f43f0084dbe88aa468f1",
+      "input": {
+        "fit": "76c102a82f44e70d3f32a9d0f9f22e2eff044c332e13f5eb0734b01626d2f7f0",
+        "kind": "series",
+        "sealed": "84364151a0c1ed6cc7053a4063c29a51cd50b1576d11c6ff1f0ca10aec0d6ff7",
+        "sha256": "0e76ea43816e5f2e67010c09932c1fbffd50513d93633f4fd9073667eeee9fe2",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/SonyAIBORobotSurface2.zip"
+      },
+      "oof_n": 27,
+      "train_n": 27,
+      "width": 65,
+      "worst_recall": 0.875,
+      "wrong": 2
+    },
+    "SwedishLeaf": {
+      "classes": 15,
+      "confident_wrong": 20,
+      "evidence": "8f0b84a65179e5a933fc5b048ad384879211e437716282dc0bb89bef2006bec3",
+      "input": {
+        "fit": "2d1d0894e15ac530c2f3f7ade1ead68b8abc9edcb46cb4e48b9cf47d98f12d12",
+        "kind": "series",
+        "sealed": "3b4dd8165b8f4e46b99f106ae55195c4c37df6e0d667889e44f108dd93a7d67f",
+        "sha256": "4b088db4c24c909dfc24ddb9bdaca45a16be1ae7883b1f25bb254567db3d0287",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/SwedishLeaf.zip"
+      },
+      "oof_n": 500,
+      "train_n": 500,
+      "width": 128,
+      "worst_recall": 0.48275862068965514,
+      "wrong": 116
+    },
+    "Symbols": {
+      "classes": 6,
+      "confident_wrong": 3,
+      "evidence": "7a3fb86f865c2892a5bdb135cfd4c723d588291e54d9ea905b9fd79de3615bb8",
+      "input": {
+        "fit": "519725110f583a9ff747951ee6ec66efbce700ac66cb7b4502a872bd4420ddb7",
+        "kind": "series",
+        "sealed": "05b1e5a7b6b6ee3f14efbd05cfb15f1b782090f3f7ea5bfc714bd4b4297af7a9",
+        "sha256": "32e1cb5d5882851e4bf19110580fce5219daa5d09bdf9fa5c499abfb7c55cca3",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Symbols.zip"
+      },
+      "oof_n": 25,
+      "train_n": 25,
+      "width": 398,
+      "worst_recall": 0.0,
+      "wrong": 6
+    },
+    "SyntheticControl": {
+      "classes": 6,
+      "confident_wrong": 2,
+      "evidence": "d91dd82066c0e220173bc6add15541e6518bb068c52c704562c8ee129fbd41b4",
+      "input": {
+        "fit": "57f8e09a5bff59c1551c753290491327bba02c4fef2223d8868d27cb582e9077",
+        "kind": "series",
+        "sealed": "52bf7b337e9c18a5d1fbc16755b4d8da42965a38272815e1d62895f83113b8fc",
+        "sha256": "cebfae7548078e1de26292fd3b12222a3f63812e03a88cdf48ff5e7cca3511e5",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/SyntheticControl.zip"
+      },
+      "oof_n": 300,
+      "train_n": 300,
+      "width": 60,
+      "worst_recall": 0.72,
+      "wrong": 24
+    },
+    "Trace": {
+      "classes": 4,
+      "confident_wrong": 6,
+      "evidence": "a89b8de06e7bd96284a523c23df935c58fd58e97378f5a5d8bb900d1eff00b8b",
+      "input": {
+        "fit": "7ebb192f015f223156dc97648b787b5771d81ca97fde3d8ac328d3cc41a04291",
+        "kind": "series",
+        "sealed": "ef4d8b89880c7825e3138e19822dabaac7f051f4c4c7de0618d1f6c371e2e2a5",
+        "sha256": "46fdce1d24e8a1b823c8461b2b9f2b2333c01d4eb55af33e6a8bfd04e41c6a0f",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Trace.zip"
+      },
+      "oof_n": 100,
+      "train_n": 100,
+      "width": 275,
+      "worst_recall": 0.6363636363636364,
+      "wrong": 8
+    },
+    "TwoLeadECG": {
+      "classes": 2,
+      "confident_wrong": 2,
+      "evidence": "e422a5a6415bf1270b2368470fc4b95630c1f3e12a846ef1538d0c285582051e",
+      "input": {
+        "fit": "be72308f31e8a3e251c681523e094d9c0ccf7d783359527e62bb8e00d0e6805a",
+        "kind": "series",
+        "sealed": "290deda3b22b70f402b854078ba4ca2d2553af029158432888575b373ca0428b",
+        "sha256": "f747b239fdc4f2657546ad2789290029c219b06fe0b58059a83c004a16f3d9a8",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/TwoLeadECG.zip"
+      },
+      "oof_n": 23,
+      "train_n": 23,
+      "width": 82,
+      "worst_recall": 0.7272727272727273,
+      "wrong": 3
+    },
+    "UMD": {
+      "classes": 3,
+      "confident_wrong": 2,
+      "evidence": "a4fd608982bda3afe7aaa011b5549645fad589365a9a99f6dcd58f56fc2b7f83",
+      "input": {
+        "fit": "9c71470d6b3733b847a4d3a42f6b4453680e57419b0f7967a99819615afcdd9e",
+        "kind": "series",
+        "sealed": "2515ae956680a56dfcc7908c92fcd549728fefb4d04ae321fdd2a96bdd25c819",
+        "sha256": "cf521fa6472ddc5548e90662bd1e7e4cfecc1a932e12c304056da3b839c8af96",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/UMD.zip"
+      },
+      "oof_n": 36,
+      "train_n": 36,
+      "width": 150,
+      "worst_recall": 0.5833333333333333,
+      "wrong": 10
+    },
+    "Yoga": {
+      "classes": 2,
+      "confident_wrong": 12,
+      "evidence": "053bf796e4ac156e55a4f226dd4cbc899a9242a113756c0a7f0aacd2c4029019",
+      "input": {
+        "fit": "d8b33b81b83b11ce18cee4a35e28222c2e3ccc922ebbf11606004e6a3338f0be",
+        "kind": "series",
+        "sealed": "d97313c963d0a544e2ca2bfc13132abe5917010622dc28e5e3210a4378dc4da5",
+        "sha256": "0d60db1d03c16e469b80a32705d9bbcadeddbb032d3b728ff2f55827207a2f29",
+        "source": "https://www.timeseriesclassification.com/aeon-toolkit/Yoga.zip"
+      },
+      "oof_n": 300,
+      "train_n": 300,
+      "width": 426,
+      "worst_recall": 0.5620437956204379,
+      "wrong": 102
+    },
+    "openml-1049": {
+      "classes": 2,
+      "confident_wrong": 13,
+      "evidence": "1b1b17635d4994e43dc51bfbc5d83cfd35f855beb7036e33734adcb88525c93d",
+      "input": {
+        "dataset": "pc4",
+        "fit": "38ed347a00ba2546abdfdd7b52039c178025b55e76182d57646c8d27aebda632",
+        "kind": "table",
+        "md5": "907e332da09127c2b25620051ff7dbd3",
+        "sealed": "eaecbf58e30cc0f3e04222df16dfc9e2f45e5c024f444c445a15e20a077a0068",
+        "source": "https://www.openml.org/d/1049"
+      },
+      "oof_n": 1093,
+      "train_n": 1093,
+      "width": 37,
+      "worst_recall": 0.33834586466165417,
+      "wrong": 106
+    },
+    "openml-1063": {
+      "classes": 2,
+      "confident_wrong": 13,
+      "evidence": "5b73edaec10dfe66dbb26dc7c90b1f2399af8ae5b8e71b346224ebb9fca3b5fa",
+      "input": {
+        "dataset": "kc2",
+        "fit": "9a0b78a17193ff737b7c7d71ef62d7925db5865738bf0b8bfc9ff2c2e8919381",
+        "kind": "table",
+        "md5": "99e1aabb687c9bc20225f2899746832f",
+        "sealed": "47d69e962e103cc86b8fd27086d6f3466503be6d235ffcc172d8923675771f25",
+        "source": "https://www.openml.org/d/1063"
+      },
+      "oof_n": 391,
+      "train_n": 391,
+      "width": 21,
+      "worst_recall": 0.4125,
+      "wrong": 65
+    },
+    "openml-1068": {
+      "classes": 2,
+      "confident_wrong": 37,
+      "evidence": "18adfe051cf8d86e5573f6095b76d7315ecf7ba889440097431d65a68e4c55fd",
+      "input": {
+        "dataset": "pc1",
+        "fit": "efe23e8a89149a4bac07bdf704983ffca8eb50d931446ff07844ea046c3cc0cf",
+        "kind": "table",
+        "md5": "32f17b71c893473d8e0645d268796794",
+        "sealed": "5948a0d22f82f6038dc1623d5c52fc8f2b496a3b2a87fe1c6b427879579d7796",
+        "source": "https://www.openml.org/d/1068"
+      },
+      "oof_n": 831,
+      "train_n": 831,
+      "width": 21,
+      "worst_recall": 0.08620689655172409,
+      "wrong": 66
+    },
+    "openml-11": {
+      "classes": 3,
+      "confident_wrong": 0,
+      "evidence": "81f062afd9d835da6503c14e67357cf5621ae707014ad3b145b8c7598e59bf0d",
+      "input": {
+        "dataset": "balance-scale",
+        "fit": "7eda2a32f8f99e9cbf04859c7554943c4e61011f42d110f1245845def5f3bbbd",
+        "kind": "table",
+        "md5": "76938608d472f620c170cef9c8c1fa65",
+        "sealed": "f5eb0553e7359bb38c00f99faced26313397ce48ee184838d07c5e66defbb20a",
+        "source": "https://www.openml.org/d/11"
+      },
+      "oof_n": 468,
+      "train_n": 468,
+      "width": 4,
+      "worst_recall": 0.027027027027026973,
+      "wrong": 57
+    },
+    "openml-12": {
+      "classes": 10,
+      "confident_wrong": 10,
+      "evidence": "4a40004d62f9e37efb1776809c93455ac97d7343bbd056a4cd1066ccd660228d",
+      "input": {
+        "dataset": "mfeat-factors",
+        "fit": "3b384def01d29dc34a0e45bb3baa3351f0dc0c73a9632aaca8a1aef882f4d482",
+        "kind": "table",
+        "md5": "2c55b6bb1ad6eaad86d6e6bc0a1d4e1b",
+        "sealed": "da3c529cbaebb74a1a567ad42739e069cce5da416a5410adbbab697c1e94561c",
+        "source": "https://www.openml.org/d/12"
+      },
+      "oof_n": 1500,
+      "train_n": 1500,
+      "width": 216,
+      "worst_recall": 0.9533333333333334,
+      "wrong": 35
+    },
+    "openml-14": {
+      "classes": 10,
+      "confident_wrong": 71,
+      "evidence": "b29b6737b04aa3f7ca113812280d611e59852195de8ae273dd53edead8bc3efd",
+      "input": {
+        "dataset": "mfeat-fourier",
+        "fit": "520c7ef162c23030a30bb93d14a96a49b40c40ebb7d705a9999cd2055a22cdca",
+        "kind": "table",
+        "md5": "498da46a7c832efe8914bf52abdfb87b",
+        "sealed": "4714dbcb1e1475366cfef2980790d38a3042564d771773a13cc09cccb8a30ad5",
+        "source": "https://www.openml.org/d/14"
+      },
+      "oof_n": 1500,
+      "train_n": 1500,
+      "width": 76,
+      "worst_recall": 0.5466666666666666,
+      "wrong": 304
+    },
+    "openml-1462": {
+      "classes": 2,
+      "confident_wrong": 0,
+      "evidence": "dccf14e1786846689a94b8df1299ba96d56144a0ac753258036c407c9ea66716",
+      "input": {
+        "dataset": "banknote-authentication",
+        "fit": "f0f3977fbab14e4cd119ada5c5c5959e43fc8e1861841da81cfc7ed26cf7a770",
+        "kind": "table",
+        "md5": "baa2dc5b745775a943ebeb9c276401f8",
+        "sealed": "041bb09939d1ef297b5a106c08cee4ac5ecb23fab74d6a3a9db4cc516db6e816",
+        "source": "https://www.openml.org/d/1462"
+      },
+      "oof_n": 1029,
+      "train_n": 1029,
+      "width": 4,
+      "worst_recall": 0.968476357267951,
+      "wrong": 20
+    },
+    "openml-1464": {
+      "classes": 2,
+      "confident_wrong": 11,
+      "evidence": "8f71cc53c9c198a61537fccf7743dcae0ee014d3531dd6f872f36db63cafd0dd",
+      "input": {
+        "dataset": "blood-transfusion-service-center",
+        "fit": "e5ff7ca457a5033a954eb4ec9f1245161562375e779bdb1d553beaed2fb90495",
+        "kind": "table",
+        "md5": "c3242468edab8c2e7a907674122dc851",
+        "sealed": "846e50a282f6979e09a2b04e639d5abdb14b7afadaba2587ef87845d870c8703",
+        "source": "https://www.openml.org/d/1464"
+      },
+      "oof_n": 561,
+      "train_n": 561,
+      "width": 4,
+      "worst_recall": 0.09701492537313428,
+      "wrong": 130
+    },
+    "openml-15": {
+      "classes": 2,
+      "confident_wrong": 9,
+      "evidence": "f4ee0a598e150d829a667afb858fb274e071058b7e6d8abd2af87cf70c002132",
+      "input": {
+        "dataset": "breast-w",
+        "fit": "d436d39f516c7f4c981e4eb3ab4d88ea488a0b1388766eb232c9b8cae2246339",
+        "kind": "table",
+        "md5": "88633c065209e7a57323d3d7f2d00546",
+        "sealed": "d091dac42d109c773d5e9ee22ba505d13767269cc1b7e94b25e6d920e899dbbb",
+        "source": "https://www.openml.org/d/15"
+      },
+      "oof_n": 524,
+      "train_n": 524,
+      "width": 9,
+      "worst_recall": 0.9447513812154696,
+      "wrong": 21
+    },
+    "openml-151": {
+      "classes": 2,
+      "confident_wrong": 286,
+      "evidence": "76d43ccbeb97a06a5bdee86906f7cbe78bec5a25a40dddd90a1327dfa04c5c72",
+      "input": {
+        "dataset": "electricity",
+        "fit": "b14af2a61834fee5f1214541fbd975e45edcd296bf571186ff63811da7a2d3cd",
+        "kind": "table",
+        "md5": "8ca97867d960ae029ae3a9ac2c923d34",
+        "sealed": "a270bbec3c05aa9c78bc809863614c57feb6dade42ddede833f59d97c978d4fe",
+        "source": "https://www.openml.org/d/151"
+      },
+      "oof_n": 33984,
+      "train_n": 33984,
+      "width": 8,
+      "worst_recall": 0.6234405322983089,
+      "wrong": 8118
+    },
+    "openml-1510": {
+      "classes": 2,
+      "confident_wrong": 2,
+      "evidence": "bdb4d50e22c1b47735e1dc295bfe85647e29bf79b257c3b84a70ef44d21cd3ed",
+      "input": {
+        "dataset": "wdbc",
+        "fit": "6e5fbb4b0f7578eccdaba67404c185bd6e6a3f980d293c01b6e2d86ec50a8e46",
+        "kind": "table",
+        "md5": "7aa183d3657e364911ced0cbd6b272bd",
+        "sealed": "a8f76dbdefdab238721424d3d08f49e82bcf8da5215d6ca0d6f98b9e736176af",
+        "source": "https://www.openml.org/d/1510"
+      },
+      "oof_n": 426,
+      "train_n": 426,
+      "width": 30,
+      "worst_recall": 0.949685534591195,
+      "wrong": 10
+    },
+    "openml-16": {
+      "classes": 10,
+      "confident_wrong": 9,
+      "evidence": "91b30215cf916a37ad4a1d7dfa7f85e56c5658b058f08eaa6232610fd7905eb1",
+      "input": {
+        "dataset": "mfeat-karhunen",
+        "fit": "81ab9cca853f86ba025d245ffb6b508bc670f3f092caafa4720489afd452760b",
+        "kind": "table",
+        "md5": "76cd333768169bd895e87f3f90a07d2c",
+        "sealed": "6c2dc796a6cba125e59ef00cf6018b4b5231ef9d4e2156df104015c7df6aac7b",
+        "source": "https://www.openml.org/d/16"
+      },
+      "oof_n": 1500,
+      "train_n": 1500,
+      "width": 64,
+      "worst_recall": 0.9133333333333333,
+      "wrong": 70
+    },
+    "openml-18": {
+      "classes": 10,
+      "confident_wrong": 4,
+      "evidence": "7fc24d40ae5a729f40d60fc87ca73a5fddeda7568f4b157b084a14934afcdd1e",
+      "input": {
+        "dataset": "mfeat-morphological",
+        "fit": "4845ae593a52fe6a286795f0e8c8469093a74f31bb591b9a9374736d29a86eaf",
+        "kind": "table",
+        "md5": "5600bd857927b893e2e4430240b2e74a",
+        "sealed": "56b11279386ba7b3bff390c96d0d43e023f630970523e9c6a3e98a278b6eeb53",
+        "source": "https://www.openml.org/d/18"
+      },
+      "oof_n": 1500,
+      "train_n": 1500,
+      "width": 6,
+      "worst_recall": 0.42666666666666664,
+      "wrong": 402
+    },
+    "openml-188": {
+      "classes": 5,
+      "confident_wrong": 6,
+      "evidence": "aae2db98ffffb1a73168cfee08f85c3fc0f187b6bdf0f6fc24ce8cd72928c5fc",
+      "input": {
+        "dataset": "eucalyptus",
+        "fit": "e1e6c393a11e35344808489b9c5a0ec1c6bc7c39eaea079c5e3be599f41335db",
+        "kind": "table",
+        "md5": "adaf2938bd76922c010d3d32592bdb80",
+        "sealed": "ab9e1a2736ac7a954a58d51df8c5eacb69bac2289155fc0f4e8175f3c0bf7039",
+        "source": "https://www.openml.org/d/188"
+      },
+      "oof_n": 552,
+      "train_n": 552,
+      "width": 19,
+      "worst_recall": 0.48750000000000004,
+      "wrong": 189
+    },
+    "openml-22": {
+      "classes": 10,
+      "confident_wrong": 6,
+      "evidence": "30623d7b68e7bf4c6f37b2255c2786537571e03b5ec38386ee433b2d8fa2ef6b",
+      "input": {
+        "dataset": "mfeat-zernike",
+        "fit": "c65b8bcc3a28f2bc9216602aad3af4cdec95802cd2c8a8b4ae81aa0ff869f8cf",
+        "kind": "table",
+        "md5": "590fe11f6c0eeacd456609f22c4eaf6d",
+        "sealed": "6f00ba8114e035a5f9fe692c645ed05065bbcfe6d886805f31d249058ae934ec",
+        "source": "https://www.openml.org/d/22"
+      },
+      "oof_n": 1500,
+      "train_n": 1500,
+      "width": 47,
+      "worst_recall": 0.4,
+      "wrong": 260
+    },
+    "openml-23": {
+      "classes": 3,
+      "confident_wrong": 2,
+      "evidence": "a947a8030df019212ca1a39f84652e68f2481685d0cf3de52c8dc217ade11dda",
+      "input": {
+        "dataset": "cmc",
+        "fit": "4820f3443c5c32fe92dd5c37ca1aaa8f05cc4a1a4e0a66563c40c8101c109a85",
+        "kind": "table",
+        "md5": "3149646ecff276abac3e892d1556655f",
+        "sealed": "d38249443f7318248904583f6f1fe11a563f2e9e93485cd453635a66946d677e",
+        "source": "https://www.openml.org/d/23"
+      },
+      "oof_n": 1104,
+      "train_n": 1104,
+      "width": 9,
+      "worst_recall": 0.45199999999999996,
+      "wrong": 520
+    },
+    "openml-28": {
+      "classes": 10,
+      "confident_wrong": 29,
+      "evidence": "b7a751f6b84d1cb3b6a4a7c2ca80a8d9c81e253448d9939230c37d6aaeacda3f",
+      "input": {
+        "dataset": "optdigits",
+        "fit": "7e722f9b54745ca6b07cca5d2f12197e1671430a13eb905b32efe463ec054023",
+        "kind": "table",
+        "md5": "d9d357ab8cfb6732853109e472d9cfce",
+        "sealed": "365192430de3499d6b847c65818ec730a9525444eb89adaafaef882df726bec5",
+        "source": "https://www.openml.org/d/28"
+      },
+      "oof_n": 4215,
+      "train_n": 4215,
+      "width": 64,
+      "worst_recall": 0.9230769230769231,
+      "wrong": 157
+    },
+    "openml-29": {
+      "classes": 2,
+      "confident_wrong": 19,
+      "evidence": "963c0d77ab892700be03217d70ce251cd33c3d2a80d7b5f325050d9a7a33ff50",
+      "input": {
+        "dataset": "credit-approval",
+        "fit": "473f79b58325944b817f3138cc9a39db8de627159450aae468e37fdc6ff19509",
+        "kind": "table",
+        "md5": "a948be968270a823fce432227c1aa36e",
+        "sealed": "e1784dff7420dc18cf9da85d0659c79d06e3d68b3c20918039733d821439435c",
+        "source": "https://www.openml.org/d/29"
+      },
+      "oof_n": 517,
+      "train_n": 517,
+      "width": 15,
+      "worst_recall": 0.8397212543554007,
+      "wrong": 72
+    },
+    "openml-3": {
+      "classes": 2,
+      "confident_wrong": 8,
+      "evidence": "bcf610488de5474216b097218e0ac100d10f694df55d1fd2b559c8f2be3c25b8",
+      "input": {
+        "dataset": "kr-vs-kp",
+        "fit": "0f66f31472e60b2e91ec25ac1078d6565ff3745e92742b8d733c3b201c143d99",
+        "kind": "table",
+        "md5": "ad6eb32b7492524d4382a40e23cdbb8e",
+        "sealed": "d40e5300784da236efb205b7b5b4eddf095216977f816f78711ec5d9eb94892c",
+        "source": "https://www.openml.org/d/3"
+      },
+      "oof_n": 2397,
+      "train_n": 2397,
+      "width": 36,
+      "worst_recall": 0.9563318777292577,
+      "wrong": 98
+    },
+    "openml-307": {
+      "classes": 11,
+      "confident_wrong": 1,
+      "evidence": "387d84bb52a2edf32b717728fb1a193f0ec7587da60cc371284345afa213dbb3",
+      "input": {
+        "dataset": "vowel",
+        "fit": "14e45c450abd75449f9ed9522aef8ab9be62d55345b07f10e017d6c420bd97bd",
+        "kind": "table",
+        "md5": "9c82432df30166fc62353fe4f8bb237a",
+        "sealed": "ac614a6724fddc554cd85869f2ad6650100feb702233f8232e8a1001d66bd02b",
+        "source": "https://www.openml.org/d/307"
+      },
+      "oof_n": 742,
+      "train_n": 742,
+      "width": 12,
+      "worst_recall": 0.3880597014925373,
+      "wrong": 217
+    },
+    "openml-31": {
+      "classes": 2,
+      "confident_wrong": 18,
+      "evidence": "fa796b5c93b72b1c63c6f397fbb04b241511a4aea4f67cb0eca1058e8c348e90",
+      "input": {
+        "dataset": "credit-g",
+        "fit": "155b40a58489d6e1c392ca2da270342523209798db4ec72d45ca821c3df83f6a",
+        "kind": "table",
+        "md5": "9a475053fed0c26ee95cd4525e50074c",
+        "sealed": "a8e09b7019ea93163f461db18c362e95b2cdc25dbd779ecb10c994b938d148ed",
+        "source": "https://www.openml.org/d/31"
+      },
+      "oof_n": 750,
+      "train_n": 750,
+      "width": 20,
+      "worst_recall": 0.4488888888888889,
+      "wrong": 188
+    },
+    "openml-37": {
+      "classes": 2,
+      "confident_wrong": 8,
+      "evidence": "11a0aa208d24aedbcfc9e00f6a9f4a1dd116966ff932fc089fe27d9b8387a401",
+      "input": {
+        "dataset": "diabetes",
+        "fit": "d846bd092830352a2e98029eff23ffc06a19d13b9195c68c0bfc95c8870ac8c4",
+        "kind": "table",
+        "md5": "3cbaa3e54586aa88cf6aacb4033e4470",
+        "sealed": "f7410e35787e1256b0923c6bc0d0fb5c9eb4bc8e8237abed1fd75a2badc661b8",
+        "source": "https://www.openml.org/d/37"
+      },
+      "oof_n": 576,
+      "train_n": 576,
+      "width": 8,
+      "worst_recall": 0.6019900497512438,
+      "wrong": 121
+    },
+    "openml-44": {
+      "classes": 2,
+      "confident_wrong": 54,
+      "evidence": "d54894a99bddcd7a2783ae4d92a0543166a624cc2e41d892604b67495cbca588",
+      "input": {
+        "dataset": "spambase",
+        "fit": "3a6d168b1b62e6ec3165e6d1abc1a8291a5b1d2fc6c539fc7f621b7e21ed1f36",
+        "kind": "table",
+        "md5": "d9ace01aeac3461e326a8e1b2d53fd84",
+        "sealed": "1d72b62158809ca9fa561e274504a574e50bc008cd03d0ba4b408da69df96414",
+        "source": "https://www.openml.org/d/44"
+      },
+      "oof_n": 3450,
+      "train_n": 3450,
+      "width": 57,
+      "worst_recall": 0.8830022075055187,
+      "wrong": 273
+    },
+    "openml-50": {
+      "classes": 2,
+      "confident_wrong": 0,
+      "evidence": "6c079ed0fbc3270c9d4bbad0cbf37a010eb1b4d85dd33621e3ee3f17f61a7f8a",
+      "input": {
+        "dataset": "tic-tac-toe",
+        "fit": "23365dff747ee62f6a1c6bf8f301e5cebb3ca43f6973ec0cd403c21eb37bd8f7",
+        "kind": "table",
+        "md5": "34b2992c41e5e23c42769817e96305ac",
+        "sealed": "3ee6347023a2c3fa727f4ac6dee8356336e9ca6b34620a6bcb97a6545932694b",
+        "source": "https://www.openml.org/d/50"
+      },
+      "oof_n": 718,
+      "train_n": 718,
+      "width": 9,
+      "worst_recall": 0.8955823293172691,
+      "wrong": 29
+    }
+  }
+}
