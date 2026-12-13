@@ -20,6 +20,18 @@ The [original comparison](benchmarks/release/comparisons.json) and [seventh refe
 
 The two protocols differ in models, cases and judges. Neither gives a Codex-versus-Claude ranking or an estimate of end-to-end competition performance.
 
+## From Codex decisions to predictions
+
+The [ten-task comparison](benchmarks/system/INVESTIGATION.md#what-changes-when-codex-sees-more-evidence) measures a different outcome from the reviews. Codex selected two additions to a fixed classifier. We measured held accuracy after grouped model selection, with ten logical fits per decision.
+
+| Context | Mean accuracy | Mean log loss |
+| --- | ---: | ---: |
+| Plain task | 82.8885% | 0.53088 |
+| Earlier SuperML brief | 82.8860% | 0.53048 |
+| Brief and development diagnostics | 82.8660% | 0.53125 |
+
+The added diagnostics tied plain on nine tasks and lost on one. No default change. Each model saw two option orders and two grouped splits. Token budgets differed. [Votes](benchmarks/system/planning-c86-votes.json), [paired intervals](benchmarks/system/planning-c86-summary.json) and a [separate ten-fit model screen](benchmarks/system/planning-c87-summary.json) are published separately from the historical release totals above.
+
 ## Model search
 
 Each comparison uses the same held population and metric for both arms. A win is any positive difference in the correct direction at stored precision. Win counts do not measure statistical significance. Two seeds on each dataset share a task definition.

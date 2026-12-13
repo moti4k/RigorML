@@ -33,6 +33,9 @@ The skills work with an existing codebase. To run the included Python tools, kee
 
 For a language-model fine-tune, ask for a tokenizer and loss-mask audit, a tiny overfit check and an export test in your serving engine. For a RAG application, measure retrieval recall before changing generation. For an inference optimization, compare latency at a fixed batch size and quality threshold. These workflows use the code and infrastructure in your project.
 
+
+For an unfamiliar dataset, begin with [investigation and paired probes](benchmarks/system/INVESTIGATION.md). Use [notebook diagrams](benchmarks/campaign/NOTEBOOKS.md) to review preprocessing and validation order. Keep the assessment file closed until the hypothesis, data boundary and metric are frozen.
+
 ## Your first dataset
 
 Use `python -m superml --help` for all commands. Start with the [demo contract](benchmarks/system/workflow-demo.json). For your own CSV, copy the contract to a new file, set the target and feature allowlist, and choose a split appropriate for deployment. For example, save this as `retention.json` for a dataset with repeated customers and binary labels 0 and 1.

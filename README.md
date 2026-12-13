@@ -61,6 +61,16 @@ python3.12 -m superml brief "Forecast store demand from recent sales history" \
 
 Each proposal includes its control, scope and links to the original evidence. Use `--source paper` to restrict the search to research papers or `--json` to feed another tool.
 
+### Inspect a solution and its counterexamples
+
+```bash
+python3.12 -m superml notebooks --patterns --method features:tfidf --length 3 --limit 3
+python3.12 -m superml notebooks --diagram ca61fa1d91f31e37
+python3.12 -m superml effects DART --limit 2
+```
+
+The [source archive](benchmarks/campaign/NOTEBOOKS.md) has **39,442 programs with traced dependencies** across 464 competition tags. Compare their diagrams and open the exact code sites. The last command surfaces two top-ten teams that both saw better validation with DART and reported opposite leaderboard effects. Code examples, team reports and local tests have separate records.
+
 ### Run a real experiment
 
 ```bash
@@ -75,6 +85,17 @@ python -m superml audit .superml-runs/demo/run
 This CPU example uses an included scikit-learn dataset. In our run, the selected model **tied the control at 53.2042 RMSE** on 111 held rows. Both exported models reproduced their predictions exactly. Repeat the demo to verify the result without repeating its eight fits. Open `.superml-runs/demo/run/result.json` for the score, paired interval, timing and isolation mode.
 
 [Use your own CSV](GUIDE.md#your-first-dataset) · [Task contracts](GUIDE.md#choose-an-adapter) · [Isolation and trusted models](GUIDE.md#data-boundaries)
+
+### Test a plan on your own data
+
+Keep assessment data separate. For a table of customers with a binary outcome and repeated records per customer, try the [research → EDA → paired tests workflow](benchmarks/system/INVESTIGATION.md).
+
+```bash
+python -m superml investigate "Predict cancellation for new customers"   --csv development.csv --target cancelled --group customer_id   --task classification --metric log_loss --k 5 > plan.json
+python -m superml probe --plan plan.json --csv development.csv   --group customer_id --html results.html > results.json
+```
+
+The report shows data warnings, sources, controls, gains and losses on two repeats, and hypotheses that need a separate protocol. The [worked example](benchmarks/system/probe-c88-results.json) tested five changes in 36 fits by sharing controls.
 
 ### Test a model you already have
 
@@ -98,6 +119,8 @@ The first command brings earlier experiments and failed transfers into the plan.
 | [FLAML](BENCHMARKS.md#model-search) | 5 wins | 5 wins | Ten shared comparisons, different search limits |
 
 The first two rows measure response quality. The last two measure trained models. A separate [sensitivity check](benchmarks/system/SKILL-CHOICE.md) found that changing option order erased an early gain. The default search keeps a neutral recipe order.
+
+**Does more context improve predictions?** On [ten classification tasks](benchmarks/system/INVESTIGATION.md#what-changes-when-codex-sees-more-evidence), adding development diagnostics to a fixed Codex selection menu yielded 82.87% mean held accuracy versus 82.89% with the plain prompt. Nine tasks tied and one lost. We kept the existing default.
 
 **MLE-bench v1** · Seven of 75 tasks have local pilot results. Four cleared a reference medal threshold on all three seeds. SuperML has **no official agent rank**. On the [seventh task](benchmarks/campaign/DOCUMENTS.md), all 29 test pages shared originals with training. The model also improved RMSE from 0.05366 to 0.02660 when each original was held out in turn. [Scores, reference positions and seven other systems](BENCHMARKS.md#mle-bench).
 

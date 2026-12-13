@@ -4,6 +4,8 @@ SuperML keeps a competition catalogue, a code evidence index, an anonymous task 
 
 The [SuperML operating and self-improvement protocol](SUPERML-RESEARCH.md) describes the research loop, evidence requirements and validation across tasks.
 
+[Notebook graphs and comparisons](NOTEBOOKS.md) cover 84,907 deduplicated programs, including 39,442 with traceable dependencies. The [paired workflow](../system/INVESTIGATION.md) checks transferable interventions on development data and lists failed tests.
+
 ## Blind comparison with ranked approaches
 
 The [Eedi and NFL audit](FAST-AUDIT.md) includes the anonymized plans, top-five graphs from both competitions, source anchors, final standings and controlled follow-up recipes. See the [diagram gallery](FAST-AUDIT-GRAPHS.md) and [machine-readable comparison](reports/fast-audit-20261210.json).
@@ -310,7 +312,6 @@ python -m ml_system.campaign.method_graph benchmarks/campaign/rsna-c31-plan-grap
 ```
 
 [Model scores and ranked source comparison](RESULTS.md#c31--slice-aggregation-on-external-kneemri-examinations)
-
 
 ## Reproduce file localization on open repository snapshots
 

@@ -2,6 +2,10 @@
 
 Use the bundled [compressed SQLite snapshot](research-index.sqlite3.gz) to research a task, inspect individual methods and follow the steps of ranked solutions. The [method guides](method-guides.tsv) record the data and inference conditions, the expected benefit, an implementation outline and a matched check. [Experiment cards](idea-cards.json) add machine-readable prerequisites and conflicts. The [paper records](research-papers.json) preserve the original comparison, result location and limitations.
 
+## Search code and evidence separately
+
+The [notebook archive](NOTEBOOKS.md) adds a parallel, offline search over 84,907 distinct programs. Use `python -m superml notebooks --patterns --method features:tfidf --length 3` for paths, `python -m superml effects DART` for attributed results and `python -m superml measured interactions` for paired measurements. A program may also occur in the historical index. Do not combine counts. The [investigation workflow](../system/INVESTIGATION.md) uses source exclusions, a development audit and a frozen test plan to connect code examples to new evaluations.
+
 ## Search while planning a task
 
 [C76–C79](../system/TEMPORAL.md) add [ten temporal comparisons](reports/context-c79.json) alongside the seven C75 records. Use `python -m ml_system.campaign.trial_lookup 'HFT order book execution slippage'` or `python -m ml_system.campaign.trial_lookup 'hourly forecasting weekly residual'`. [Source notes](TEMPORAL-REVIEW.md) distinguish paper mechanisms, code examples and local findings. Temporal cards exclude whole mixed studies when any of their recorded sources is excluded. The command keeps this evidence separate from the historical SQLite snapshot.
