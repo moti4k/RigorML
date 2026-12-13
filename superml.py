@@ -23,6 +23,7 @@ COMMANDS = {
     "index": ("ml_system.campaign.research_index", "Search methods and ranked pipelines"),
     "evidence": ("ml_system.campaign.trial_lookup", "Find transfer tests, outcomes and papers"),
     "effects": ("ml_system.campaign.effects", "Compare reported gains and failures in ranked team writeups"),
+    "notebooks": ("ml_system.campaign.notebooks", "Search notebook steps, diagrams and matched differences"),
     "audit": ("ml_system.selection_audit", "Replay development selection for a CSV run"),
     "benchmarks": ("benchmarks.release.compare", "Rebuild comparisons from saved results"),
 }

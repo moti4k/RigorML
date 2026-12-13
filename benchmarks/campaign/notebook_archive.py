@@ -31,7 +31,15 @@ def metadata(raw):
 
 
 def scan(archive, counts):
+    # Git sorts filenames and author directories together. A table can follow its notebooks.
     tables = {}
+    with tarfile.open(archive, mode="r|gz", bufsize=1 << 20) as tar:
+        for member in tar:
+            if not member.isfile() or not member.name.startswith(PREFIX):
+                continue
+            path = PurePosixPath(member.name.removeprefix(PREFIX))
+            if path.suffix == ".csv" and len(path.parts) == 2 and member.size < 8 << 20:
+                tables[path.parts[0]] = metadata(tar.extractfile(member).read())
     with tarfile.open(archive, mode="r|gz", bufsize=1 << 20) as tar:
         for member in tar:
             if not member.isfile() or not member.name.startswith(PREFIX):
@@ -40,9 +48,6 @@ def scan(archive, counts):
             if len(path.parts) < 2:
                 continue
             contest = path.parts[0]
-            if path.suffix == ".csv" and len(path.parts) == 2 and member.size < 8 << 20:
-                tables[contest] = metadata(tar.extractfile(member).read())
-                continue
             if path.suffix not in (".ipynb", ".py"):
                 continue
             counts["files"] += 1

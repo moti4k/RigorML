@@ -35,7 +35,7 @@ class SourceTest(unittest.TestCase):
             return notebook_build.analyze(json.dumps({"cells": [cell]}).encode())
         a, b = run(1), run(2)
         self.assertEqual(a, b)
-        self.assertEqual(a["steps"], [["features:group-aggregation", 1, 3, "heuristic"]])
+        self.assertEqual(a["steps"][0][:4], ["features:group-aggregation", 1, 3, "heuristic"])
         self.assertNotIn("private-text", str(a))
         self.assertEqual(a["edges"], [])
 

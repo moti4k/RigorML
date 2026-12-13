@@ -90,19 +90,37 @@ def fetch(version, cache, stop):
     return "saved"
 
 
-def download(picks, cache):
+def download(picks, cache, *, coverage=False):
     cache.mkdir(parents=True, exist_ok=True, mode=0o700)
     log = cache / "status.jsonl"
     seen = dict(json.loads(line) for line in log.read_text().splitlines()) if log.exists() else {}
+    if coverage:
+        # Resume only after a cooldown. Fill missing authors before sampling more programs.
+        def author(row):
+            return tuple(sorted(row["ranks"].items()))
+
+        covered = set()
+        for file in cache.glob("*.json"):
+            row = json.loads(file.read_bytes())
+            if row["status"] == "analyzed":
+                covered.add(author(row))
+        subset = []
+        for pick in picks:
+            key = author(pick)
+            if key not in covered and pick["version"] not in seen:
+                covered.add(key)
+                subset.append(pick)
+        picks = subset
     tasks = iter(p["version"] for p in picks if not (cache / f"{p['version']}.gz").exists()
                  and seen.get(p["version"], "connection") in ("connection", "http-503", "http-429", "paused", "saved"))
     pending, stop = {}, threading.Event()
     status = Counter()
-    with log.open("a") as out, ThreadPoolExecutor(max_workers=4) as pool:
+    workers = 1 if coverage else 4
+    with log.open("a") as out, ThreadPoolExecutor(max_workers=workers) as pool:
         while True:
-            while len(pending) < 4 and not stop.is_set() and (key := next(tasks, None)) is not None:
+            while len(pending) < workers and not stop.is_set() and (key := next(tasks, None)) is not None:
                 pending[pool.submit(fetch, key, cache, stop)] = key
-                time.sleep(0.26)
+                time.sleep(1.35 if coverage else 0.26)
             if not pending:
                 break
             for f in wait(pending, return_when=FIRST_COMPLETED).done:
@@ -121,13 +139,30 @@ def main():
     parser.add_argument("meta", type=Path)
     parser.add_argument("--ranks", type=Path)
     parser.add_argument("--download", action="store_true")
+    parser.add_argument("--coverage", action="store_true", help="One untried source per missing author")
+    parser.add_argument("--selection", type=Path, help="Local published status ledger for exact replay")
     args = parser.parse_args()
     ranks = rankings(args.ranks or args.meta / "UserAchievements.csv")
     picks = sample(args.meta, ranks)
     print(len(ranks), "users,", len(picks), "versions", flush=True)
     (args.meta / "selection.json").write_text(json.dumps(picks, sort_keys=True))
+    if args.selection:
+        with gzip.open(args.selection) as stream:
+            receipt = [json.loads(line) for line in stream]
+        if len(receipt) != len(picks) or any(
+                any(item[k] != v for k, v in p.items()) for p, item in zip(picks, receipt, strict=True)):
+            raise ValueError("Selection metadata differs from the publication")
+        picks = [p for p, row in zip(picks, receipt, strict=True) if "sha256" in row]
+        print(len(picks), "published downloads")
     if args.download:
-        download(picks, args.meta / "public-code")
+        download(picks, args.meta / "public-code", coverage=args.coverage)
+        if args.selection:
+            from hashlib import sha256
+            for row in receipt:
+                if "sha256" in row:
+                    file = args.meta / "public-code" / f"{row['version']}.gz"
+                    if sha256(gzip.decompress(file.read_bytes())).hexdigest() != row["sha256"]:
+                        raise ValueError(f"Different content at version {row['version']}")
 
 
 if __name__ == "__main__":

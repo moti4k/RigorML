@@ -115,7 +115,7 @@ def analyze(raw):
                 method = ":".join(techniques.CALLS[name])
             if not method:
                 continue
-            key = (method, cell or 0, node.lineno)
+            key = (method, cell or 0, node.lineno, node.col_offset, node.end_lineno, node.end_col_offset)
             calls.setdefault(key, "heuristic" if name in techniques.UNCERTAIN_RECEIVER or name.islower() else "call")
     if not parsed:
         return {"status": "no-python"}
@@ -125,16 +125,16 @@ def analyze(raw):
     for relation, up, down in trace.edges:
         refs = []
         for site in (up, down):
-            key = (site.method, site.cell or 0, site.line)
+            key = (site.method, site.cell or 0, site.line, site.column, site.end_line, site.end_column)
             calls[key] = "trace"
             refs.append(key)
         edges.append([*refs, relation])
-    ordered = sorted(calls, key=lambda x: (x[1], x[2], x[0]))
+    ordered = sorted(calls, key=lambda x: (*x[1:], x[0]))
     ids = {site: i for i, site in enumerate(ordered)}
     return dict(status="analyzed", format=path.suffix[1:], code_sha256=digest.hexdigest(),
                 parsed=parsed, units=len(units), trace_errors=errors,
-                steps=[[*site, calls[site]] for site in ordered],
-                edges=sorted([ids[u], ids[v], rel] for u, v, rel in edges))
+                steps=[[*site[:3], calls[site], *site[3:]] for site in ordered],
+                edges=[list(edge) for edge in sorted({(ids[u], ids[v], rel) for u, v, rel in edges if u != v})])
 
 
 def row_for(pick, cache, failures):
@@ -159,7 +159,7 @@ def build(meta, out):
     out.mkdir(exist_ok=True, parents=True)
     records, seen = [], {}
     for pick in picks:
-        saved = cache / f"{pick['version']}.json"
+        saved = cache / f"{pick['version']}.spans.json"
         if saved.exists():
             fields = json.loads(saved.read_text())
             row = {**fields, **pick}

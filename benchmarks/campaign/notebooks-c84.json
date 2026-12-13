@@ -1,0 +1,100 @@
+{
+  "archive": "https://github.com/sajedjalil/Data-Science-Pipeline-Detector/tree/d45eb220eb6a28da69b4781fbc18945e2cb47e21/dataset",
+  "archive_scan": {
+    "analyzed": 91630,
+    "files": 92656,
+    "no-python": 887,
+    "other-language": 10,
+    "unsupported-ValueError": 129
+  },
+  "calls": 1166551,
+  "contest_counts": {
+    "cross_method": 432,
+    "graphs": 456,
+    "methods": 542,
+    "notebooks": 566,
+    "prior_source_match": 341,
+    "programs": 570,
+    "ranked_author": 421,
+    "ranked_author_graph": 251
+  },
+  "coverage": {
+    "archive_handle": {
+      "Competitions": 81,
+      "Scripts": 44,
+      "unique": 115
+    },
+    "combined": {
+      "Competitions": 174,
+      "Scripts": 188,
+      "unique": 342
+    },
+    "direct": {
+      "Competitions": 170,
+      "Scripts": 186,
+      "unique": 336
+    },
+    "eligible": {
+      "Competitions": 198,
+      "Scripts": 221,
+      "unique": 397
+    }
+  },
+  "direct_status": {
+    "analyzed": 553,
+    "duplicate": 3,
+    "http-429": 3,
+    "no-python": 12,
+    "other-language": 5,
+    "pending": 4474,
+    "size": 68
+  },
+  "distinct_relations": 1933,
+  "edges": 309428,
+  "files": {
+    "notebooks-c84-graphs.jsonl.gz": "c09c3e8eb59923d6084e5d855007f001b8e18438fc88c97ab3ced9546e9a91e4",
+    "notebooks-c84-index.json.gz": "87f5ac185a1acaf1c4334b7eb16ce9204cd04c9bd43fc28433a3955c84cbad4a",
+    "notebooks-c84-selection.jsonl.gz": "6d7e217da5f435e08a501b4d9dbdf6fda9244f1bf6738acb15863591ca0f3aa4"
+  },
+  "meta_version": 2428,
+  "methods": 192,
+  "programs": {
+    "archive_handle_files": 2050,
+    "cross_method": 30927,
+    "direct_files": 556,
+    "graphs": 36992,
+    "methods": 71339,
+    "notebooks": 75843,
+    "prior_source_match": 377,
+    "programs": 84863,
+    "ranked_author": 2487,
+    "ranked_author_graph": 808
+  },
+  "ranks": {
+    "Competitions": 250,
+    "Scripts": 250,
+    "unique": 478
+  },
+  "relations": {
+    "declared_candidate": 572,
+    "declared_component": 23608,
+    "declared_model_output": 2791,
+    "declared_step_order": 81335,
+    "declared_training_setting": 15974,
+    "passes_explicit_value": 136886,
+    "scores_predictions": 3480,
+    "uses_declared_estimator": 1297,
+    "uses_declared_recipe": 1720,
+    "uses_declared_splitter": 590,
+    "uses_fitted_estimator": 39308,
+    "wraps_declared_layer": 1867
+  },
+  "sources": {
+    "Competitions": "aabebfe8500aec9b53bd1af0dbb4152b359c46b3cacf83ea8782875f9da2015e",
+    "KernelVersionCompetitionSources": "b711dfeaf3f8695623bc870e97906365def3149ef53b038e47706c281ab8b20b",
+    "Kernels": "4c7cdda711081552ad02153d595589b51833d8d95d100e20319735ec762e47b7",
+    "UserAchievements": "939d5a94d421e64756beeb729df5bf9e6244147fc213931f7e5bb986202f0c12",
+    "Users": "734fe28857c7e75bff77f3e212140cf1c6c9a184ff7551c5fb456bf35f729d43"
+  },
+  "version": 1
+}
