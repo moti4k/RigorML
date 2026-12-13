@@ -41,7 +41,13 @@ def check_graph(source, *, reference):
     # graph validator strict and use only its structure checks for these unranked records.
     slug = identity(source["family"])
     nodes = source["nodes"]
-    verify_graph(dict(case=slug,slug=slug,nodes=nodes,role="superml_plan"))
+    ranked = reference and source.get("role") == "ranked_reference"
+    if ranked:
+        verify_graph(source)
+        if slug != source["slug"]:
+            raise ValueError("Mismatched archive lineage")
+    else:
+        verify_graph(dict(case=slug,slug=slug,nodes=nodes,role="superml_plan"))
     for n in nodes:
         if not isinstance(n["requires"],list):
             raise ValueError("Explicit dependency lists required")
@@ -50,7 +56,7 @@ def check_graph(source, *, reference):
             url = urlsplit(n["evidence"])
             if kind not in {"code","author_report","secondary"} or url.scheme != "https" or not url.hostname:
                 raise ValueError("Unknown evidence type or missing public source")
-            if kind == "code":
+            if kind == "code" and not ranked:
                 import re
                 if url.hostname != "github.com" or not re.search(r"/blob/[a-f0-9]{40}/.+#L[0-9]+(?:-L[0-9]+)?$",n["evidence"]):
                     raise ValueError("Code needs pinned GitHub lines")
@@ -299,10 +305,68 @@ def lessons(state, target, exclude=()):
     return answer
 
 
+def archived(slug):
+    """Import task-specific comparison records only AFTER the local answer is sealed."""
+    root = Path(__file__).resolve().parents[1]/"benchmarks"/"campaign"
+    output = []
+    for path in sorted(root.glob("*graph*.json")):
+        for graph in json.loads(path.read_bytes()):
+            if graph.get("role") == "ranked_reference" and graph["slug"] == slug:
+                verify_graph(graph)
+                output.append(dict(graph, family=slug, id="entry-"+str(graph["rank"])))
+    if not output:
+        raise ValueError("No matching ranked mechanism graphs. Supply explicit references.")
+    return sorted(output,key=lambda r:r["rank"])
+
+
+def diagram(state):
+    """Mermaid with identifier-only labels. Source text cannot inject links or directives."""
+    if not state.get("sources"):
+        raise ValueError("Reveal graphs first")
+    lines = ["flowchart TB"]
+    changed = {r["source"]: r for r in state["comparison"]}
+    for index,graph in enumerate([state["own"],*state["sources"]]):
+        ref = graph["id"] if index else "original"
+        lines.append(f'  subgraph g{index}["{ref}"]')
+        ids = {n["id"]: f"n{index}_{j}" for j,n in enumerate(graph["nodes"])}
+        for node in graph["nodes"]:
+            key = node["stage"] + "/" + node["method"]
+            tag = ""
+            if index:
+                if node["evidence_kind"] == "secondary":
+                    tag = "secondary report"
+                elif key in changed[ref]["rewired"]:
+                    tag = "different inputs"
+                elif key in changed[ref]["absent_from_record"]:
+                    tag = "not in original"
+            elif node.get("status") == "tested-separately":
+                tag = "tested separately"
+            label = key if not tag else f"{key} ({tag})"
+            lines.append(f'    {ids[node["id"]]}["{label}"]')
+            for parent in node["requires"]:
+                lines.append(f'    {ids[parent]} --> {ids[node["id"]]}')
+        lines.append("  end")
+    return "\n".join(lines)
+
+
+def verify_results(state, folder):
+    for trial, receipt in state["results"].items():
+        file = Path(folder)/(identity(trial)+".npz")
+        if not file.is_file() or sha(file) != receipt["artifact"]:
+            raise ValueError("Changed evaluation panel")
+        obs = paired(file,state["trials"][trial]["metric"])
+        for k,v in obs.items():
+            if isinstance(v,str):
+                if receipt[k] != v:
+                    raise ValueError("Changed verdict")
+            elif not np.allclose(v,receipt[k],rtol=1e-10,atol=1e-12):
+                raise ValueError("Changed result")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="action",required=True)
-    for name in ("seal","reveal","register","measure","verify","lessons"):
+    for name in ("seal","reveal","archive","register","measure","verify","diagram","lessons"):
         sub = commands.add_parser(name)
         sub.add_argument("root",type=Path)
         if name in ("seal","reveal","register"):
@@ -313,14 +377,23 @@ def main():
             sub.add_argument("trial")
             sub.add_argument("file",type=Path)
         if name == "verify":
+            sub.add_argument("--results",type=Path)
             sub.add_argument("--head")
             sub.add_argument("--artifact",type=Path)
         if name == "lessons":
             sub.add_argument("--target",required=True)
             sub.add_argument("--exclude",action="append",default=[])
     args = cli.parse_args()
-    if args.action == "measure":
+    if args.action == "archive":
+        prior = replay(args.root)
+        if not prior.get("own") or prior.get("sources"):
+            raise ValueError("Seal exactly one original before reading the archive")
+        answer = record(args.root,"reveal",archived(prior["own"]["family"]),previous=prior["head"])
+    elif args.action == "measure":
         answer = measure(args.root,args.trial,args.file)
+    elif args.action == "diagram":
+        print(diagram(replay(args.root)))
+        return
     elif args.action in ("verify","lessons"):
         state = replay(args.root)
         if not state["length"]:
@@ -330,6 +403,8 @@ def main():
                 raise ValueError("Unexpected ledger head")
             if args.artifact and sha(args.artifact) != state["own"]["artifact"]:
                 raise ValueError("Changed original solution")
+            if args.results:
+                verify_results(state,args.results)
             answer = state
         else:
             answer = lessons(state,args.target,args.exclude)

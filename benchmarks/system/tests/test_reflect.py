@@ -113,3 +113,25 @@ class ReflectTest(unittest.TestCase):
         np.savez(path,unit=[1,1],fold=[0,0],control=[0,1],candidate=[0,0])
         with self.assertRaisesRegex(ValueError,"duplicate"):
             r.paired(path,"rmse")
+
+    def test_import_verified_archive(self):
+        for family,total in [("otto-recommender-system",10), ("m5-forecasting-accuracy",6)]:
+            refs = r.archived(family)
+            self.assertEqual(len(refs),total)
+            for ref in refs:
+                r.check_graph(ref,reference=True)
+        with self.assertRaises(ValueError):
+            r.archived("unknown-source")
+
+    def test_diagram_and_result_verification(self):
+        self.start()
+        p = self.trial("new","a",.8)
+        state = r.replay(self.root)
+        diagram = r.diagram(state)
+        self.assertIn("different inputs",diagram)
+        self.assertIn("secondary report",diagram)
+        self.assertNotIn("https:",diagram)
+        r.verify_results(state,self.root)
+        p.write_bytes(b"corrupt")
+        with self.assertRaises(ValueError):
+            r.verify_results(state,self.root)
