@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from copy import deepcopy
+from hashlib import sha256
 from importlib.metadata import version
 import json
 import math
@@ -83,7 +84,6 @@ def fingerprint(csv):
     columns = []
     for col in table:
         values = pd.util.hash_pandas_object(table[col], index=False).to_numpy()
-        from hashlib import sha256
         columns.append(sha256(np.sort(values).tobytes()).hexdigest())
     return digest(sorted(columns))
 
@@ -260,22 +260,35 @@ def compare(panel, scope, results):
     return rows
 
 
-def cycle(root, protocol, jobs=1, replay=False):
+def inherit(parent):
+    if parent is None:
+        return START, [], None
+    history = records(parent)
+    registration = read(parent / "registration.json")
+    if not history or history[0]["registration"] != digest(registration):
+        raise ValueError("Invalid parent registration")
+    if registration["implementation"] != lab.snapshot() or registration["supervisor"] != sha(Path(__file__)):
+        raise ValueError("A different runtime needs a fresh baseline")
+    return history[-1]["active"], registration["identities"], digest(history[-1])
+
+
+def cycle(root, protocol, jobs=1, replay=False, parent_registry=None):
     root.mkdir(exist_ok=True, parents=True, mode=0o700)
     (root / "events").mkdir(exist_ok=True)
     with lock(root):
         timeline = records(root)
         plan = read(protocol)
-        fixed = register(plan)
-        contract = dict(**fixed, replay=replay)
+        initial, previous, parent_hash = inherit(parent_registry)
+        fixed = register(plan, previous=previous)
+        contract = dict(**fixed, replay=replay, parent=parent_hash)
         lab.bind(root / "registration.json", contract)
         if not timeline:
-            append(root, timeline, START, action="baseline", registration=digest(contract))
+            append(root, timeline, initial, action="baseline", registration=digest(contract))
         if timeline[0]["registration"] != digest(contract):
             raise ValueError("Changed registration")
         completed = {e["round"] for e in timeline if "round" in e}
         with ProcessPoolExecutor(max_workers=jobs) as pool:
-            works = [(root / f"research-{i}", c, lab.BASE, plan["purpose"], False)
+            works = [(root / f"research-{i}", c, resolve(initial, c["config"]), plan["purpose"], False)
                      for i, c in enumerate(plan["research"])]
             observations_by_case = list(pool.map(execute, works))
             evidence = [o for group in observations_by_case for o in group]
@@ -321,6 +334,7 @@ def main():
     run.add_argument("registry", type=Path)
     run.add_argument("protocol", type=Path)
     run.add_argument("--jobs", type=int, default=1)
+    run.add_argument("--parent", type=Path, help="Carry forward active policies and used source identities")
     run.add_argument("--replay", action="store_true", help="Exercise known sources with release disabled")
     undo = cmd.add_parser("rollback")
     undo.add_argument("registry", type=Path)
@@ -329,7 +343,7 @@ def main():
     status.add_argument("registry", type=Path)
     args = parser.parse_args()
     if args.action == "run":
-        result = cycle(args.registry, args.protocol, args.jobs, args.replay)
+        result = cycle(args.registry, args.protocol, args.jobs, args.replay, args.parent)
     elif args.action == "rollback":
         result = rollback(args.registry, args.version)
     else:

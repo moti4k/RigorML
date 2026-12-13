@@ -10,8 +10,7 @@ from .sealed import read
 def initial(proposals):
     """Deduplicate implementations, retaining each independently registered rationale."""
     entries = {}
-    for branch in ("a", "b"):
-        p = proposals[branch]
+    for branch, p in sorted(proposals.items()):
         entries.setdefault(p["recipe"], []).append(branch)
     return [dict(recipe=r, authors=authors, why="guaranteed first test") for r, authors in entries.items()]
 

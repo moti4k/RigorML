@@ -1,0 +1,755 @@
+{
+  "live2-gpt-6.2-sol": {
+    "report": {
+      "selected": "trial2",
+      "backup": "control",
+      "reason": "insufficient_support",
+      "uncertain": true,
+      "control": 9.108834380168267,
+      "score": 2.1525226981848955,
+      "gain": 6.956311681983371,
+      "predictions": "67cf38cc74b6e81476d957e320f74ac10b3e2b4bbba3323f1084c714e7d1ada9",
+      "rows": 70,
+      "fallback_rows": 0,
+      "decision": "4535dbc3163f0a819f2f11b3b1910164d34781657695bd153e3c13d2ecf65d73",
+      "run": "3e66fb003fe7835d7783fce4f927c0f5bc649668808eada7cb398fa2a8da7ce3",
+      "metric": "rmse",
+      "family": "uci-243",
+      "isolation": "macos",
+      "fits_charged": 16,
+      "failed": []
+    },
+    "queue": [
+      {
+        "recipe": "lab_shape",
+        "authors": [
+          "a",
+          "b"
+        ],
+        "why": "guaranteed first test"
+      }
+    ],
+    "proposals": {
+      "a": {
+        "recipe": "lab_shape",
+        "hypothesis": "Nonlinear marginal effects can capture curvature in resistance, while the linear path can extrapolate across shifted hull geometries. With only 182 rows, this additive structure may reduce estimation variance.",
+        "observable": "Development slices show substantial shifts in prismatic (0.90), beam_draught (0.70), and length_beam (0.60).",
+        "falsifier": "Using identical hull-group folds, compare lab_shape with extra_trees_ordinal. Reject the extrapolation hypothesis if lab_shape has equal or higher pooled RMSE on held-out rows whose prismatic value falls outside the corresponding training range. If no such rows exist, the test is inconclusive.",
+        "transfer": "The advantage may disappear when resistance depends strongly on interactions between speed and hull geometry, or when marginal effects change direction beyond the observed range.",
+        "reference": "none",
+        "tested_hypothesis": "Nonlinear marginal effects plus a linear path permit extrapolation without tree interactions.",
+        "source": null,
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "513a18f98f04c3d028409d2c14ac812dbef1be048a9176f7602a2fbe2a8a70e3",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11815,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 236,
+              "reasoning_output_tokens": 49
+            }
+          ],
+          "seconds": 11.323
+        },
+        "packet": "e8705108ada5f626ccfec101d22ff13505c84238b339c6dd48d956108d5a0c8b",
+        "branch": "a"
+      },
+      "b": {
+        "recipe": "lab_shape",
+        "hypothesis": "Nonlinear marginal effects can capture curvature in the resistance response, while the linear path can carry a fitted trend beyond the training range. If that curvature generalizes across hull designs, lab_shape should lower RMSE relative to the regularized linear control.",
+        "observable": "Prismatic shows the largest reported shift between development slices at 0.90. Beam_draught shifts by 0.70 and frequently falls beyond the outer IQR fences.",
+        "falsifier": "Fit lab_shape and the regularized linear control on identical grouped folds using the same six inputs. Keep all rows for each hull design in one fold. Pool the held-out predictions and compute row-level RMSE for each model. The predicted gain is refuted on this evaluation if lab_shape has equal or higher RMSE.",
+        "transfer": "A gain on held-out hulls applies to the designs and speeds represented in those folds. Outside that coverage, the linear trend may fail if the resistance response changes slope or depends on interactions between inputs.",
+        "reference": "validation:grouped-cv",
+        "tested_hypothesis": "Nonlinear marginal effects plus a linear path permit extrapolation without tree interactions.",
+        "source": "https://github.com/jxzly/kaggle-american-express-default-prediction-1st-solution/blob/03b86f584bb61a34e31eb6343bd33ae753a92c02/S3_series_feature.py#L59-L68",
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.2-sol",
+          "effort": "high",
+          "prompt": "36136f65d36667a239fd91a121fb60837247c52ca25611e6a9eeb88660e45f7d",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 14915,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 608,
+              "reasoning_output_tokens": 362
+            }
+          ],
+          "seconds": 17.183
+        },
+        "packet": "1928d9d0e8baae2cc8d02e8640cf44f195f53ec14fbb2ce34bf6b5e28d5c04c5",
+        "branch": "b"
+      }
+    },
+    "cv": {
+      "control": {
+        "pooled": 8.669871106535487,
+        "folds": [
+          8.224508634174985,
+          9.093930719439204,
+          8.777181067450854
+        ]
+      },
+      "trial1": {
+        "pooled": 4.0922406666477045,
+        "folds": [
+          3.7680160327339247,
+          4.457564757647943,
+          4.099828635740426
+        ]
+      },
+      "trial2": {
+        "pooled": 2.217213087824896,
+        "folds": [
+          1.0122835338474618,
+          3.2116103078389604,
+          2.0932682315295117
+        ]
+      },
+      "trial3": {
+        "pooled": 5.761038056186533,
+        "folds": [
+          5.554726873437782,
+          6.0140243055740354,
+          5.755765950726781
+        ]
+      },
+      "control+trial1": {
+        "pooled": 6.063223270034103,
+        "folds": [
+          5.606101913544222,
+          6.50391025726274,
+          6.155678387195609
+        ]
+      },
+      "control+trial2": {
+        "pooled": 5.132298881099746,
+        "folds": [
+          4.4012826609990245,
+          5.912489128172229,
+          5.141493882888454
+        ]
+      },
+      "control+trial3": {
+        "pooled": 6.394832968404004,
+        "folds": [
+          5.9491186922967145,
+          6.831888416090106,
+          6.48000172886614
+        ]
+      },
+      "trial1+trial2": {
+        "pooled": 2.9329651121986737,
+        "folds": [
+          2.2226990236968485,
+          3.672894995662284,
+          2.8795447207636276
+        ]
+      },
+      "trial1+trial3": {
+        "pooled": 4.690226485860079,
+        "folds": [
+          4.4090731787109245,
+          5.009693854080053,
+          4.700775383648264
+        ]
+      },
+      "trial2+trial3": {
+        "pooled": 3.6173306294394605,
+        "folds": [
+          3.0807553607034595,
+          4.266209532561807,
+          3.5301773471544964
+        ]
+      },
+      "control+trial1+trial2": {
+        "pooled": 4.594594381224952,
+        "folds": [
+          3.9453915403295188,
+          5.271624624447918,
+          4.621774310449652
+        ]
+      },
+      "control+trial1+trial3": {
+        "pooled": 5.512778088288247,
+        "folds": [
+          5.080964420332631,
+          5.939999757365729,
+          5.587128143907948
+        ]
+      },
+      "control+trial2+trial3": {
+        "pooled": 4.807466266826021,
+        "folds": [
+          4.183236022947654,
+          5.4787323973719415,
+          4.818951181020237
+        ]
+      },
+      "trial1+trial2+trial3": {
+        "pooled": 3.6498147874996287,
+        "folds": [
+          3.1518571233897754,
+          4.226873326439365,
+          3.606871035859536
+        ]
+      }
+    },
+    "assignment": {
+      "a": "gpt-6.3-astra",
+      "b": "gpt-6.2-sol"
+    },
+    "steps": [
+      {
+        "recipe": "lab_shape",
+        "authors": [
+          "a",
+          "b"
+        ],
+        "why": "guaranteed first test"
+      },
+      {
+        "recipe": "extra_trees_ordinal",
+        "authors": [
+          "coordinator"
+        ],
+        "why": "Test whether the strongest smooth model misses localized residuals.",
+        "parent": "trial1",
+        "utility": {
+          "trial1": 4.529668249597837
+        }
+      },
+      {
+        "recipe": "hist_ordinal",
+        "authors": [
+          "coordinator"
+        ],
+        "why": "Separate nonlinear signal from sensitivity to partitioning.",
+        "parent": "trial2",
+        "utility": {
+          "trial1": 4.529668249597837,
+          "trial2": 6.179288572694269
+        }
+      }
+    ]
+  },
+  "live2-gpt-6.3-astra": {
+    "report": {
+      "selected": "trial2",
+      "backup": "control",
+      "reason": "insufficient_support",
+      "uncertain": true,
+      "control": 9.108834380168267,
+      "score": 2.1525226981848955,
+      "gain": 6.956311681983371,
+      "predictions": "ddba31d9e43c2fa2fbc7d94962452242960d414af95a5eff6a72e0e287279ca7",
+      "rows": 70,
+      "fallback_rows": 0,
+      "decision": "59ed00fbcc2ed764673206e42e7578b8a9e488173a58f39c9c806290e5e1ecde",
+      "run": "c5460abb4ed80d60b6cb85a6a8b37bf37f5ad736eaf1fc72632c64d9145c6c86",
+      "metric": "rmse",
+      "family": "uci-243",
+      "isolation": "macos",
+      "fits_charged": 16,
+      "failed": []
+    },
+    "queue": [
+      {
+        "recipe": "lab_shape",
+        "authors": [
+          "a",
+          "b"
+        ],
+        "why": "guaranteed first test"
+      }
+    ],
+    "proposals": {
+      "a": {
+        "recipe": "lab_shape",
+        "hypothesis": "Nonlinear marginal effects can capture curved resistance relationships, while the linear path allows trends to continue beyond observed hull geometry ranges. This may reduce extrapolation error on unseen designs.",
+        "observable": "Development slices show substantial shifts in prismatic (0.90), beam_draught (0.70), and length_beam (0.60). The 182 rows also contain repeated entities.",
+        "falsifier": "Using identical group folds that hold out entire hulls, pool predictions for validation rows whose prismatic value falls outside the corresponding training range. Reject the extrapolation advantage if lab_shape RMSE is greater than or equal to extra_trees_ordinal RMSE on those rows. If no rows qualify, the test is inconclusive.",
+        "transfer": "The linear continuation may fail where resistance changes abruptly or speed effects depend strongly on hull geometry. Marginal effects alone cannot represent such interactions.",
+        "reference": "none",
+        "tested_hypothesis": "Nonlinear marginal effects plus a linear path permit extrapolation without tree interactions.",
+        "source": null,
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "513a18f98f04c3d028409d2c14ac812dbef1be048a9176f7602a2fbe2a8a70e3",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11815,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 401,
+              "reasoning_output_tokens": 202
+            }
+          ],
+          "seconds": 17.76
+        },
+        "packet": "e8705108ada5f626ccfec101d22ff13505c84238b339c6dd48d956108d5a0c8b",
+        "branch": "a"
+      },
+      "b": {
+        "recipe": "lab_shape",
+        "hypothesis": "Nonlinear marginal effects can capture curvature in resistance while the linear path permits extrapolation to unfamiliar hull geometries. With only 182 rows and repeated hulls, avoiding explicit interactions may reduce estimation variance.",
+        "observable": "Five geometry inputs shift across development slices, led by prismatic (0.90), beam_draught (0.70), and length_beam (0.60). Two inputs also exhibit heavy tails.",
+        "falsifier": "Using identical grouped folds that keep each hull entirely within one fold, compare pooled out-of-fold RMSE against the regularized linear control. Reject the hypothesis of improved generalization if lab_shape RMSE is greater than or equal to control RMSE.",
+        "transfer": "Grouped validation estimates performance on unseen hulls. The recipe may fail when resistance depends strongly on speed–geometry interactions or when extrapolated marginal trends change outside the observed range.",
+        "reference": "validation:grouped-cv",
+        "tested_hypothesis": "Nonlinear marginal effects plus a linear path permit extrapolation without tree interactions.",
+        "source": "https://github.com/jxzly/kaggle-american-express-default-prediction-1st-solution/blob/03b86f584bb61a34e31eb6343bd33ae753a92c02/S3_series_feature.py#L59-L68",
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "36136f65d36667a239fd91a121fb60837247c52ca25611e6a9eeb88660e45f7d",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 12957,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 283,
+              "reasoning_output_tokens": 80
+            }
+          ],
+          "seconds": 13.663
+        },
+        "packet": "1928d9d0e8baae2cc8d02e8640cf44f195f53ec14fbb2ce34bf6b5e28d5c04c5",
+        "branch": "b"
+      }
+    },
+    "cv": {
+      "control": {
+        "pooled": 8.669871106535487,
+        "folds": [
+          8.224508634174985,
+          9.093930719439204,
+          8.777181067450854
+        ]
+      },
+      "trial1": {
+        "pooled": 4.0922406666477045,
+        "folds": [
+          3.7680160327339247,
+          4.457564757647943,
+          4.099828635740426
+        ]
+      },
+      "trial2": {
+        "pooled": 2.217213087824896,
+        "folds": [
+          1.0122835338474618,
+          3.2116103078389604,
+          2.0932682315295117
+        ]
+      },
+      "trial3": {
+        "pooled": 5.761038056186533,
+        "folds": [
+          5.554726873437782,
+          6.0140243055740354,
+          5.755765950726781
+        ]
+      },
+      "control+trial1": {
+        "pooled": 6.063223270034103,
+        "folds": [
+          5.606101913544222,
+          6.50391025726274,
+          6.155678387195609
+        ]
+      },
+      "control+trial2": {
+        "pooled": 5.132298881099746,
+        "folds": [
+          4.4012826609990245,
+          5.912489128172229,
+          5.141493882888454
+        ]
+      },
+      "control+trial3": {
+        "pooled": 6.394832968404004,
+        "folds": [
+          5.9491186922967145,
+          6.831888416090106,
+          6.48000172886614
+        ]
+      },
+      "trial1+trial2": {
+        "pooled": 2.9329651121986737,
+        "folds": [
+          2.2226990236968485,
+          3.672894995662284,
+          2.8795447207636276
+        ]
+      },
+      "trial1+trial3": {
+        "pooled": 4.690226485860079,
+        "folds": [
+          4.4090731787109245,
+          5.009693854080053,
+          4.700775383648264
+        ]
+      },
+      "trial2+trial3": {
+        "pooled": 3.6173306294394605,
+        "folds": [
+          3.0807553607034595,
+          4.266209532561807,
+          3.5301773471544964
+        ]
+      },
+      "control+trial1+trial2": {
+        "pooled": 4.594594381224952,
+        "folds": [
+          3.9453915403295188,
+          5.271624624447918,
+          4.621774310449652
+        ]
+      },
+      "control+trial1+trial3": {
+        "pooled": 5.512778088288247,
+        "folds": [
+          5.080964420332631,
+          5.939999757365729,
+          5.587128143907948
+        ]
+      },
+      "control+trial2+trial3": {
+        "pooled": 4.807466266826021,
+        "folds": [
+          4.183236022947654,
+          5.4787323973719415,
+          4.818951181020237
+        ]
+      },
+      "trial1+trial2+trial3": {
+        "pooled": 3.6498147874996287,
+        "folds": [
+          3.1518571233897754,
+          4.226873326439365,
+          3.606871035859536
+        ]
+      }
+    },
+    "assignment": {
+      "a": "gpt-6.3-astra",
+      "b": "gpt-6.3-astra"
+    },
+    "steps": [
+      {
+        "recipe": "lab_shape",
+        "authors": [
+          "a",
+          "b"
+        ],
+        "why": "guaranteed first test"
+      },
+      {
+        "recipe": "extra_trees_ordinal",
+        "authors": [
+          "coordinator"
+        ],
+        "why": "Test whether the strongest smooth model misses localized residuals.",
+        "parent": "trial1",
+        "utility": {
+          "trial1": 4.529668249597837
+        }
+      },
+      {
+        "recipe": "hist_ordinal",
+        "authors": [
+          "coordinator"
+        ],
+        "why": "Separate nonlinear signal from sensitivity to partitioning.",
+        "parent": "trial2",
+        "utility": {
+          "trial1": 4.529668249597837,
+          "trial2": 6.179288572694269
+        }
+      }
+    ]
+  },
+  "authored": {
+    "report": {
+      "selected": "control+trial2",
+      "backup": "control",
+      "reason": "insufficient_support",
+      "uncertain": true,
+      "control": 1.2256591519428668,
+      "score": 1.2275066202255613,
+      "gain": -0.0018474682826945532,
+      "predictions": "9457f04789cd66a19dfaba46e3800b433b9abcc85285b93488f0431288345282",
+      "rows": 70,
+      "fallback_rows": 0,
+      "decision": "ca1832edbf90d920cfac08cc85f2aa4bae1f90a1c27e0c5380940227693b48b8",
+      "run": "57d856c3c30365872425fbde73625405e29e46f4f0bd609ff6ce1c91a77aa3f9",
+      "metric": "rmse",
+      "family": "uci-243",
+      "isolation": "macos",
+      "fits_charged": 16,
+      "failed": []
+    },
+    "queue": [
+      {
+        "recipe": "custom-04953da954ceefb397bd47b6d4414cbd245cf726703c5fcec88b16363f772d73",
+        "authors": [
+          "a"
+        ],
+        "why": "guaranteed first test"
+      },
+      {
+        "recipe": "custom-2225eb12d710089d86a4e445fd957f57824cddf7c34642d70865ed3653dc627c",
+        "authors": [
+          "b"
+        ],
+        "why": "guaranteed first test"
+      }
+    ],
+    "proposals": {
+      "a": {
+        "hypothesis": "Amplitude-and-phase coupled ridge regression. Hull geometry may affect resistance through both a change in the magnitude of the common speed curve and a small displacement along the Froude axis. The model learns a covariance over speed-specific geometry coefficients using the pooled resistance curve, its derivative and a smooth local component. Grouped validation selects the coupling strength, geometry representation and regularization.",
+        "observable": "Measure pooled out-of-fold RMSE with complete hull geometries held out. Compare the coupled model with independently regularized speed-specific coefficients, especially at high Froude values. The estimator records the validation RMSE for each candidate in group_rmse_.",
+        "falsifier": "The mechanism loses support if independently regularized speed coefficients consistently achieve lower held-hull RMSE, or if coupling increases high-speed errors across held-out geometries. The implementation allows validation to select the independent model.",
+        "transfer": "A shared dimensionless speed response could transfer between related hull families with different proportions. Regularization limits the influence of sparsely observed geometry combinations. Transfer may fail for unfamiliar hull regimes, substantially different speed ranges or geometry effects unrelated to the common curve. Because no entity identifier is supplied, identical tuples of the five geometry inputs are treated as hull groups. The model uses constant extrapolation outside the training speed range. No empirical performance is claimed from the packet alone.",
+        "reference": "none",
+        "code": "import numpy as np\nimport pandas as pd\nfrom scipy.linalg import cholesky, solve_triangular\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import Ridge\nfrom sklearn.model_selection import GroupKFold\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import (\n    FunctionTransformer, PolynomialFeatures, SplineTransformer,\n    StandardScaler\n)\n\n\n_GEOMETRY = [\n    'buoyancy_position', 'prismatic', 'length_displacement',\n    'beam_draught', 'length_beam'\n]\n_SPEED = 'froude'\n\n\ndef _single_thread():\n    try:\n        from sklearn.utils.parallel import _get_threadpool_controller\n        return _get_threadpool_controller().limit(limits=1)\n    except ImportError:\n        from sklearn.utils.fixes import threadpool_limits\n        return threadpool_limits(limits=1)\n\n\ndef _make_design(x, kind):\n    speed = x[_SPEED].to_numpy(dtype=float)\n    observed = speed[np.isfinite(speed)]\n    knots = np.unique(observed)\n    if knots.size > 18:\n        knots = np.unique(np.quantile(observed, np.linspace(0, 1, 18)))\n    if knots.size == 0:\n        knots = np.array([0.0])\n    k = len(knots)\n\n    if k == 1:\n        speed_basis = PolynomialFeatures(degree=0, include_bias=True)\n    else:\n        speed_basis = SplineTransformer(\n            knots=knots[:, None], degree=1, include_bias=True,\n            extrapolation='constant'\n        )\n\n    speed_pipe = Pipeline([\n        ('fill', SimpleImputer(strategy='median', keep_empty_features=True)),\n        ('basis', speed_basis)\n    ])\n    geometry_steps = [\n        ('fill', SimpleImputer(strategy='median', keep_empty_features=True)),\n        ('scale', StandardScaler())\n    ]\n    if kind in ('compressed', 'quadratic'):\n        geometry_steps.extend([\n            ('compress', FunctionTransformer(np.arcsinh, validate=False)),\n            ('rescale', StandardScaler())\n        ])\n    if kind == 'quadratic':\n        geometry_steps.extend([\n            ('expand', PolynomialFeatures(degree=2, include_bias=False)),\n            ('center', StandardScaler(with_std=False))\n        ])\n\n    front = ColumnTransformer([\n        ('speed', speed_pipe, [_SPEED]),\n        ('geometry', Pipeline(geometry_steps), _GEOMETRY)\n    ], sparse_threshold=0.0, n_jobs=1)\n    base = front.fit_transform(x)\n    d = base.shape[1] - k\n\n    products = PolynomialFeatures(\n        degree=2, interaction_only=True, include_bias=False\n    )\n    expanded = products.fit_transform(base)\n    powers = products.powers_\n    keep = np.flatnonzero(powers[:, :k].sum(axis=1) == 1)\n    select = ColumnTransformer([\n        ('terms', 'passthrough', keep.tolist())\n    ], sparse_threshold=0.0, n_jobs=1)\n    design = select.fit_transform(expanded)\n    transform = Pipeline([\n        ('inputs', front), ('products', products), ('select', select)\n    ])\n    return transform, np.asarray(design, dtype=float), knots, d\n\n\ndef _speed_prior(h, y, knots):\n    k = len(knots)\n    eye = np.eye(k)\n    pooled = np.linalg.solve(h.T @ h + 1e-7 * eye, h.T @ y)\n    peak = np.max(np.abs(pooled))\n    if peak <= 1e-12:\n        return np.ones(k), eye\n    curve = pooled / peak\n    scale = np.sqrt(curve ** 2 + 0.025 ** 2)\n    if k == 1:\n        return scale, eye\n\n    amplitude = curve / scale\n    phase = knots * np.gradient(curve, knots) / scale\n    amplitude /= max(np.sqrt(np.mean(amplitude ** 2)), 1e-8)\n    phase /= max(np.sqrt(np.mean(phase ** 2)), 1e-8)\n    span = knots[-1] - knots[0]\n    distance = (knots[:, None] - knots[None, :]) / (0.18 * span)\n    local = np.exp(-0.5 * distance ** 2)\n    coupled = (\n        0.15 * eye + 0.25 * local\n        + 0.30 * np.outer(amplitude, amplitude)\n        + 0.30 * np.outer(phase, phase)\n    )\n    coupled *= k / np.trace(coupled)\n    return scale, coupled\n\n\ndef _prepare_system(design, y, knots, d):\n    k = len(knots)\n    h = design[:, :k]\n    scale, coupled = _speed_prior(h, y, knots)\n    row_scale = np.maximum(h @ scale, 1e-10)\n    weighted_x = design / row_scale[:, None]\n    weighted_y = y / row_scale\n    geometry_penalty = np.ones(d)\n    geometry_penalty[len(_GEOMETRY):] = 3.0\n    return weighted_x, weighted_y, scale, coupled, geometry_penalty\n\n\ndef _penalty(scale, coupled, geometry_penalty, coupling):\n    k = len(scale)\n    covariance = (1.0 - coupling) * np.eye(k) + coupling * coupled\n    root = cholesky(covariance, lower=True, check_finite=False)\n    whitening = solve_triangular(\n        root, np.diag(1.0 / scale), lower=True, check_finite=False\n    )\n    block = np.kron(whitening, np.diag(geometry_penalty))\n    return np.pad(block, ((0, 0), (k, 0)))\n\n\ndef _fit_ridge(weighted_x, weighted_y, penalty, strength):\n    augmented_x = np.vstack([weighted_x, np.sqrt(strength) * penalty])\n    augmented_y = np.concatenate([\n        weighted_y, np.zeros(penalty.shape[0], dtype=float)\n    ])\n    regressor = Ridge(alpha=1e-8, fit_intercept=False, solver='cholesky')\n    regressor.fit(augmented_x, augmented_y)\n    return regressor\n\n\ndef fit(x, y, *, metric, seed):\n    if str(metric).lower() != 'rmse':\n        raise ValueError('This estimator is designed for RMSE regression.')\n    if not isinstance(x, pd.DataFrame):\n        raise TypeError('x must be a pandas DataFrame.')\n    x = x.loc[:, _GEOMETRY + [_SPEED]].astype(float).reset_index(drop=True)\n    y = np.asarray(y, dtype=float)\n    if y.ndim != 1 or len(y) != len(x) or len(y) == 0:\n        raise ValueError('Expected one target per training row.')\n    if not np.all(np.isfinite(y)):\n        raise ValueError('Targets must be finite.')\n    if np.isinf(x.to_numpy()).any():\n        raise ValueError('Infinite feature values are unsupported.')\n\n    groups = pd.MultiIndex.from_frame(x[_GEOMETRY]).factorize()[0]\n    group_count = len(np.unique(groups))\n    kinds = ('linear', 'compressed', 'quadratic')\n    couplings = (0.0, 0.65, 1.0)\n    strengths = (0.15, 1.0, 6.0, 30.0)\n    candidates = [\n        (kind, coupling, strength)\n        for kind in kinds\n        for coupling in couplings\n        for strength in strengths\n    ]\n    losses = {candidate: 0.0 for candidate in candidates}\n\n    with _single_thread():\n        if group_count >= 2:\n            splitter = GroupKFold(n_splits=min(group_count, 12))\n            for train, valid in splitter.split(x, y, groups):\n                train_x = x.iloc[train]\n                valid_x = x.iloc[valid]\n                train_y = y[train]\n                for kind in kinds:\n                    transform, design, knots, d = _make_design(train_x, kind)\n                    valid_design = transform.transform(valid_x)\n                    wx, wy, scale, coupled, gp = _prepare_system(\n                        design, train_y, knots, d\n                    )\n                    for coupling in couplings:\n                        penalty = _penalty(scale, coupled, gp, coupling)\n                        for strength in strengths:\n                            model = _fit_ridge(wx, wy, penalty, strength)\n                            residual = model.predict(valid_design) - y[valid]\n                            key = (kind, coupling, strength)\n                            losses[key] += float(residual @ residual)\n            scores = {\n                key: float(np.sqrt(value / len(y)))\n                for key, value in losses.items()\n            }\n            best = min(candidates, key=scores.get)\n        else:\n            scores = {}\n            best = ('linear', 0.65, 6.0)\n\n        kind, coupling, strength = best\n        transform, design, knots, d = _make_design(x, kind)\n        wx, wy, scale, coupled, gp = _prepare_system(design, y, knots, d)\n        penalty = _penalty(scale, coupled, gp, coupling)\n        regressor = _fit_ridge(wx, wy, penalty, strength)\n        estimator = Pipeline([\n            ('design', transform), ('regressor', regressor)\n        ])\n        estimator.group_rmse_ = scores\n        estimator.selected_parameters_ = {\n            'geometry': kind,\n            'coupling': coupling,\n            'strength': strength\n        }\n        estimator.training_group_count_ = group_count\n        estimator.speed_knots_ = knots.copy()\n        return estimator\n",
+        "recipe": "custom-04953da954ceefb397bd47b6d4414cbd245cf726703c5fcec88b16363f772d73",
+        "branch": "a",
+        "packet": "ff94829038932ef0bb5ba0914d31eb80d5ca432ebf1d98abf005c26f3d397913",
+        "source": null,
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "3a277b01a5c6118915cbb14d202ad8df130913e0835f611839b7f6a757998796",
+          "events": {
+            "events": 5,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11857,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 9223,
+              "reasoning_output_tokens": 6600
+            }
+          ],
+          "seconds": 260.831
+        },
+        "script": "04953da954ceefb397bd47b6d4414cbd245cf726703c5fcec88b16363f772d73"
+      },
+      "b": {
+        "hypothesis": "A Froude-gated geometry kernel should improve RMSE on unseen hulls by shrinking geometry corrections at low speeds and allowing them to vary smoothly as speed rises. The model combines a shared speed curve with geometry corrections based on individual ratios and their joint configuration.",
+        "observable": "Measure paired out-of-fold RMSE on hull-disjoint folds using the evaluation group IDs. Compare the fitted model with geometry_gate=False, keeping the kernel settings and folds fixed. Report pooled RMSE and RMSE below the median Froude number of each fold's training set. The largest gain is expected in that lower-speed band.",
+        "falsifier": "The proposed benefit fails the check if the ungated model ties or improves on lower-speed RMSE, or if gating increases pooled RMSE. Use paired resampling of held-out hulls to assess uncertainty in both differences.",
+        "transfer": "Froude number and dimensionless hull ratios let designs at different scales share a speed curve. The individual-ratio similarities can still share information when one ratio shifts, and median-centered compression limits the influence of extreme values. Transfer can fail for unfamiliar hull families, flow regimes outside the training speed range, or families with strong geometry effects at low speeds.",
+        "reference": "validation:grouped-cv",
+        "code": "import numpy as np\nfrom sklearn.base import BaseEstimator, RegressorMixin\nfrom sklearn.utils.validation import check_is_fitted\n\n\n_COLUMNS = (\n    'froude',\n    'buoyancy_position',\n    'prismatic',\n    'length_displacement',\n    'beam_draught',\n    'length_beam',\n)\n\n\ndef _numeric_features(x):\n    return x.loc[:, list(_COLUMNS)].to_numpy(dtype=float, na_value=np.nan)\n\n\ndef _solve_positive_definite(matrix, target):\n    # Cholesky updates and triangular solves use single-threaded array operations.\n    factor = matrix.copy()\n    solution = target.copy()\n    size = len(solution)\n    for i in range(size):\n        factor[i, i] = np.sqrt(factor[i, i])\n        column = factor[i + 1:, i]\n        column /= factor[i, i]\n        factor[i + 1:, i + 1:] -= column[:, None] * column[None, :]\n        solution[i] /= factor[i, i]\n        solution[i + 1:] -= column * solution[i]\n    for i in range(size - 1, -1, -1):\n        trailing = np.sum(factor[i + 1:, i] * solution[i + 1:])\n        solution[i] = (solution[i] - trailing) / factor[i, i]\n    return solution\n\n\n# Define the estimator at module scope so joblib can resolve its class on load.\nclass FroudeShapeRegressor(RegressorMixin, BaseEstimator):\n    def __init__(self, alpha=0.025, geometry_gate=True):\n        self.alpha = alpha\n        self.geometry_gate = geometry_gate\n\n    def _transform(self, raw):\n        values = np.where(np.isfinite(raw), raw, self.center_)\n        speed = np.zeros(len(raw))\n        if self.speed_span_ > 0:\n            speed = (values[:, 0] - self.speed_min_) / self.speed_span_\n            speed = np.clip(speed, -0.5, 1.5)\n        with np.errstate(over='ignore'):\n            shape = (values[:, 1:] - self.center_[1:]) / self.shape_scale_\n        return speed, np.arcsinh(np.clip(shape, -20.0, 20.0))\n\n    def _kernel(self, speed, shape, other_speed, other_shape):\n        speed_distance = np.abs(speed[:, None] - other_speed[None, :])\n        scaled_distance = np.sqrt(3.0) * speed_distance / 0.25\n        speed_similarity = (1.0 + scaled_distance) * np.exp(-scaled_distance)\n        speed_trend = (speed[:, None] - 0.5) * (other_speed[None, :] - 0.5)\n\n        shape_distance = shape[:, None, :] - other_shape[None, :, :]\n        shape_distance **= 2\n        shape_distance /= 2.0 * 0.8 ** 2\n        additive = np.mean(np.exp(-shape_distance), axis=2)\n        joint = np.exp(-np.mean(shape_distance, axis=2))\n        linear = np.einsum('ik,jk->ij', shape, other_shape, optimize=False)\n        linear /= shape.shape[1]\n        geometry = 0.30 * additive + 0.25 * joint + 0.12 * linear\n\n        if self.geometry_gate and self.speed_span_ > 0:\n            gate = 0.25 + 0.75 * np.clip(speed, 0.0, 1.0) ** 1.5\n            other_gate = 0.25 + 0.75 * np.clip(other_speed, 0.0, 1.0) ** 1.5\n            geometry *= gate[:, None] * other_gate[None, :]\n        return 2.0 * speed_similarity + 0.6 * speed_trend + (\n            0.25 + 0.75 * speed_similarity\n        ) * geometry\n\n    def fit(self, x, y):\n        raw = _numeric_features(x)\n        target = np.asarray(y, dtype=float)\n        if target.ndim != 1 or target.size == 0 or target.size != len(raw):\n            raise ValueError('y must be a nonempty vector with one value per row.')\n        if not np.all(np.isfinite(target)):\n            raise ValueError('y must contain only finite values.')\n        if not np.isfinite(self.alpha) or self.alpha <= 0:\n            raise ValueError('alpha must be finite and positive.')\n\n        self.n_features_in_ = x.shape[1]\n        self.feature_names_in_ = x.columns.to_numpy(dtype=object)\n        self.center_ = np.zeros(len(_COLUMNS))\n        self.shape_scale_ = np.ones(len(_COLUMNS) - 1)\n        self.speed_min_ = 0.0\n        self.speed_span_ = 0.0\n        for i, column in enumerate(raw.T):\n            observed = column[np.isfinite(column)]\n            if observed.size == 0:\n                continue\n            if i == 0:\n                self.center_[i] = np.median(observed)\n                self.speed_min_ = float(observed.min())\n                self.speed_span_ = float(observed.max()) - self.speed_min_\n                continue\n            q05, q25, median, q75, q95 = np.quantile(\n                observed, [0.05, 0.25, 0.50, 0.75, 0.95]\n            )\n            self.center_[i] = median\n            spread = max(q75 - q25, 0.25 * (q95 - q05))\n            if spread > 0:\n                self.shape_scale_[i - 1] = spread\n\n        self.speed_, self.shape_ = self._transform(raw)\n        self.target_mean_ = float(np.mean(target))\n        kernel = self._kernel(self.speed_, self.shape_, self.speed_, self.shape_)\n        kernel.flat[::target.size + 1] += self.alpha\n        self.dual_ = _solve_positive_definite(kernel, target - self.target_mean_)\n        return self\n\n    def predict(self, x):\n        check_is_fitted(self, 'dual_')\n        speed, shape = self._transform(_numeric_features(x))\n        prediction = np.empty(len(speed))\n        for start in range(0, len(speed), 512):\n            batch = slice(start, start + 512)\n            kernel = self._kernel(speed[batch], shape[batch], self.speed_, self.shape_)\n            prediction[batch] = self.target_mean_ + np.sum(kernel * self.dual_, axis=1)\n        return prediction\n\n\ndef fit(x, y, *, metric, seed):\n    if metric != 'rmse':\n        raise ValueError('This estimator is specified for RMSE.')\n    # Fixed kernel settings and a deterministic solve make the seed immaterial.\n    return FroudeShapeRegressor().fit(x, y)\n",
+        "recipe": "custom-2225eb12d710089d86a4e445fd957f57824cddf7c34642d70865ed3653dc627c",
+        "branch": "b",
+        "packet": "2c3caf89f7087084d6fbf5c218ebe699b116f0d9147d036b44421e196d96c811",
+        "source": "https://github.com/jxzly/kaggle-american-express-default-prediction-1st-solution/blob/03b86f584bb61a34e31eb6343bd33ae753a92c02/S3_series_feature.py#L59-L68",
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.2-sol",
+          "effort": "high",
+          "prompt": "154c07d56d00ef0911b16454da4c8becd7b8735e3715409ce46c04dfc16abb21",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 14958,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 6333,
+              "reasoning_output_tokens": 4423
+            }
+          ],
+          "seconds": 132.768
+        },
+        "script": "2225eb12d710089d86a4e445fd957f57824cddf7c34642d70865ed3653dc627c"
+      }
+    },
+    "cv": {
+      "control": {
+        "pooled": 1.0386779649912437,
+        "folds": [
+          0.8544230103364926,
+          1.406195453486125,
+          0.7850698819016052
+        ]
+      },
+      "trial1": {
+        "pooled": 1.121081990554083,
+        "folds": [
+          0.7319290488509135,
+          1.5552958800018746,
+          0.9980407085784284
+        ]
+      },
+      "trial2": {
+        "pooled": 1.0502723331324493,
+        "folds": [
+          0.8799717074124879,
+          1.258461695370759,
+          1.0165236439172471
+        ]
+      },
+      "trial3": {
+        "pooled": 4.0922406666477045,
+        "folds": [
+          3.7680160327339247,
+          4.457564757647943,
+          4.099828635740426
+        ]
+      },
+      "control+trial1": {
+        "pooled": 1.03179127082962,
+        "folds": [
+          0.7459699400869678,
+          1.430525913453131,
+          0.8473102488864691
+        ]
+      },
+      "control+trial2": {
+        "pooled": 0.9886046727526884,
+        "folds": [
+          0.798356453574897,
+          1.2879117252556167,
+          0.8490697856806029
+        ]
+      },
+      "control+trial3": {
+        "pooled": 2.224902513225232,
+        "folds": [
+          1.92054327716402,
+          2.6476711351343423,
+          2.113610853316755
+        ]
+      },
+      "trial1+trial2": {
+        "pooled": 1.0397923094615795,
+        "folds": [
+          0.7754862783771823,
+          1.324276527160663,
+          1.0041733524757441
+        ]
+      },
+      "trial1+trial3": {
+        "pooled": 2.2277027870664994,
+        "folds": [
+          1.804223423034665,
+          2.722769510234032,
+          2.155491253344302
+        ]
+      },
+      "trial2+trial3": {
+        "pooled": 2.228937780213177,
+        "folds": [
+          1.8836121874132246,
+          2.6419727159974364,
+          2.1752053623533882
+        ]
+      },
+      "control+trial1+trial2": {
+        "pooled": 1.0029763025454597,
+        "folds": [
+          0.7557765371329902,
+          1.3272888205967823,
+          0.8908879982287956
+        ]
+      },
+      "control+trial1+trial3": {
+        "pooled": 1.660912269119719,
+        "folds": [
+          1.2709146106781422,
+          2.150295794706637,
+          1.5240551660908896
+        ]
+      },
+      "control+trial2+trial3": {
+        "pooled": 1.6551071975741944,
+        "folds": [
+          1.324683769668406,
+          2.0860542358735006,
+          1.5355384489542385
+        ]
+      },
+      "trial1+trial2+trial3": {
+        "pooled": 1.6647200315992519,
+        "folds": [
+          1.252125696639351,
+          2.12697628758666,
+          1.588363928241491
+        ]
+      }
+    },
+    "assignment": {
+      "a": "gpt-6.3-astra",
+      "b": "gpt-6.2-sol"
+    },
+    "steps": [
+      {
+        "recipe": "custom-04953da954ceefb397bd47b6d4414cbd245cf726703c5fcec88b16363f772d73",
+        "authors": [
+          "a"
+        ],
+        "why": "guaranteed first test"
+      },
+      {
+        "recipe": "custom-2225eb12d710089d86a4e445fd957f57824cddf7c34642d70865ed3653dc627c",
+        "authors": [
+          "b"
+        ],
+        "why": "guaranteed first test"
+      },
+      {
+        "recipe": "lab_shape",
+        "authors": [
+          "coordinator"
+        ],
+        "why": "Uncertain first round. Explore a distinct inductive bias.",
+        "parent": "trial2",
+        "utility": {
+          "trial1": -0.15512486998927852,
+          "trial2": -0.08909112084522573
+        }
+      }
+    ]
+  }
+}

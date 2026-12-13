@@ -44,6 +44,48 @@ class LabTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 lab_agents.propose(pair["a"], "a", {"hist_ordinal": BANK[2]}, engine="codex")
 
+    def test_new_entities_in_future_windows(self):
+        time = np.repeat(np.arange(100), 2)
+        frame = pd.DataFrame(dict(t=time, sensor=np.arange(200), y=time+.1,
+                                  id=np.where(np.arange(200) % 2, time, -1), label_time=time+1))
+        cfg = lab.policy.contract(dict(task=dict(name="new", target="y", metric="rmse", split="time",
+                                                group="id", time="t", gap=1), label_end="label_time"), frame)
+        parts, folds = lab.policy.partition(frame, cfg)
+        groups = [set(frame.id.iloc[r]) for r in parts.values()]
+        self.assertTrue(all(groups[i].isdisjoint(groups[j]) for i in range(3) for j in range(i)))
+        dev = frame.iloc[parts["dev"]]
+        for a, b in folds:
+            self.assertLess(dev.iloc[a].label_time.max(), dev.iloc[b].t.min())
+            self.assertTrue(set(dev.iloc[a].id).isdisjoint(dev.iloc[b].id))
+        ids = lab.policy.grouped_time_blocks([0, 1, 1, 2, 3], [1, 1, 3, 3, 4])
+        self.assertEqual(len(set(ids)), 2)
+        with self.assertRaisesRegex(ValueError, "newly observed"):
+            lab.policy.partition(frame.assign(id=1), cfg)
+
+    def test_excluding_retrieval_and_branches(self):
+        for branches in ("a", "both", "b"):
+            path = self.work / branches
+            with patch("ml_system.semantic_catalog.allowed_rows") as rows, patch("ml_system.semantic.retrieve") as query:
+                lab.begin(path, self.csv, self.cfg, family="devices", mode="phases",
+                          branches=branches, retrieval=(branches == "a"))
+                lab.resume(path, "packets")
+                context = read(path / "packets.json")["packets"]
+                self.assertEqual(set(context), set("ab" if branches == "both" else branches))
+                if "b" in context:
+                    self.assertEqual(context["b"]["evidence"], [])
+                self.assertIsNone(read(path / "run.json")["lab"]["snapshot"]["catalog"])
+                rows.assert_not_called()
+                query.assert_not_called()
+                if branches == "a":
+                    report = lab.resume(path)
+                    self.assertEqual(lab.resume(path, "verify"), report)
+                    self.assertEqual(set(read(path / "frozen.json")["proposals"]), {"a"})
+                    self.assertFalse((path / "proposal-b.json").exists())
+                    self.assertEqual(report["fits_charged"], 9)
+        with self.assertRaisesRegex(ValueError, "retrieval"):
+            lab.begin(self.folder, self.csv, self.cfg, family="devices", branches="a",
+                      history=[{"test": "prior"}], mode="phases")
+
     def test_control_reservation(self):
         with self.assertRaisesRegex(ValueError, "Reserve"):
             lab.begin(self.folder, self.csv, dict(self.cfg, max_fits=8), family="alpha", mode="phases")

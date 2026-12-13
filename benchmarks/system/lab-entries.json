@@ -1,0 +1,702 @@
+{
+  "raw-codex": {
+    "abstracts": {
+      "source": "import numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import FunctionTransformer\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.svm import LinearSVC\nfrom sklearn.calibration import CalibratedClassifierCV\nfrom sklearn.model_selection import StratifiedKFold\nfrom sklearn.dummy import DummyClassifier\n\n\ndef fit(x, y, *, metric, seed):\n    classes, counts = np.unique(y, return_counts=True)\n    if len(classes) < 2 or counts.min() < 2:\n        return DummyClassifier(strategy='prior').fit(x, y)\n\n    min_df = 2 if len(y) >= 100 else 1\n    common = dict(\n        lowercase=True, strip_accents='unicode',\n        sublinear_tf=True, min_df=min_df, dtype=np.float64\n    )\n    words = TfidfVectorizer(\n        analyzer='word', ngram_range=(1, 2),\n        max_features=120000, **common\n    )\n    chars = TfidfVectorizer(\n        analyzer='char_wb', ngram_range=(3, 5),\n        max_features=80000, **common\n    )\n    features = ColumnTransformer(\n        [('words', words, 'abstract'), ('chars', chars, 'abstract')],\n        transformer_weights={'words': 1.0, 'chars': 0.65},\n        sparse_threshold=1.0, n_jobs=1\n    )\n    base = Pipeline([\n        ('fill', FunctionTransformer(\n            pd.DataFrame.fillna, kw_args={'value': ''}\n        )),\n        ('features', features),\n        ('svm', LinearSVC(\n            C=2.0, class_weight='balanced', dual=True,\n            max_iter=5000, random_state=seed\n        ))\n    ])\n    cv = StratifiedKFold(\n        n_splits=min(5, int(counts.min())),\n        shuffle=True, random_state=seed\n    )\n    model = CalibratedClassifierCV(\n        estimator=base, method='sigmoid', cv=cv,\n        ensemble=False, n_jobs=1\n    )\n    return model.fit(x, y)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "3dbecbf81fb69e19f7f4892593e2e1bc74ff5591a8b33b1d6e782cbfa70f2d51",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11339,
+              "cached_input_tokens": 10368,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1477,
+              "reasoning_output_tokens": 839
+            }
+          ],
+          "seconds": 41.979
+        },
+        "idea": "Word unigrams and bigrams capture technical terminology and method names, while character n-grams generalize across spelling variants, abbreviations and related terms. A linear SVM suits sparse text features and small datasets. Stratified out-of-fold sigmoid calibration converts its decision scores into probabilities for log loss, with the entire feature pipeline fitted independently inside each fold. The final classifier trains on all available data. A prior-based fallback handles classes too rare for cross-validation. Performance is unverified because no training examples were provided.",
+        "source": "8d851b219a0827c6cc9c398063830c05bb25d0c9b611389b0217b2c1c9e88403",
+        "packet": "0b773ce453d54a7e77164d80e088a20533a08a88b6caa55a87457cf0ea51d10a"
+      }
+    },
+    "effluent": {
+      "source": "import numpy as np\nimport pandas as pd\nfrom sklearn.preprocessing import FunctionTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.ensemble import RandomForestRegressor\nfrom sklearn.pipeline import Pipeline\n\n\ndef _water_features(x):\n    z = x.drop(columns=['date'], errors='ignore').copy()\n    z = z.apply(pd.to_numeric, errors='coerce').astype(float)\n    flow = z['in_flow']\n    for stage in ['in', 'primary', 'secondary']:\n        prefix = stage + '_'\n        solids = z[prefix + 'solids']\n        bod = z[prefix + 'bod']\n        sediment = z[prefix + 'sediments']\n        z[prefix + 'solids_load'] = flow * solids\n        z[prefix + 'bod_load'] = flow * bod\n        z[prefix + 'settleability'] = sediment / solids.where(solids > 0)\n        z[prefix + 'volatile_index'] = solids * z[prefix + 'volatile']\n        z[prefix + 'bod_per_solids'] = bod / solids.where(solids > 0)\n        if prefix + 'cod' in z:\n            cod = z[prefix + 'cod']\n            z[prefix + 'cod_load'] = flow * cod\n            z[prefix + 'bod_cod'] = bod / cod.where(cod > 0)\n            z[prefix + 'cod_gap'] = cod - bod\n    for col in ['solids', 'bod', 'sediments', 'conductivity']:\n        raw = z['in_' + col]\n        primary = z['primary_' + col]\n        secondary = z['secondary_' + col]\n        z[col + '_primary_drop'] = primary - secondary\n        z[col + '_remaining'] = secondary / primary.where(primary > 0)\n        z[col + '_overall_remaining'] = secondary / raw.where(raw > 0)\n    z['ph_change'] = z['secondary_ph'] - z['primary_ph']\n    z['volatile_change'] = z['secondary_volatile'] - z['primary_volatile']\n    return z.replace([np.inf, -np.inf], np.nan)\n\n\ndef fit(x, y, *, metric, seed):\n    model = Pipeline([\n        ('features', FunctionTransformer(_water_features, validate=False)),\n        ('impute', SimpleImputer(strategy='median', add_indicator=True,\n                                keep_empty_features=True)),\n        ('regressor', RandomForestRegressor(\n            n_estimators=640,\n            criterion='squared_error',\n            max_features=0.55,\n            min_samples_leaf=6,\n            bootstrap=True,\n            random_state=seed,\n            n_jobs=1\n        ))\n    ])\n    return model.fit(x, np.asarray(y, dtype=float).ravel())\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "368797a6fae2cc8c7215e5c9b225207b35ccf85a80cba43cc89e069b99865b7a",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11456,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1768,
+              "reasoning_output_tokens": 1025
+            }
+          ],
+          "seconds": 61.037
+        },
+        "idea": "A regularized random forest captures nonlinear treatment relationships while averaging away noise in a small dataset. Engineered features describe pollutant loads, settleability and changes between treatment stages, assuming inlet flow approximates downstream flow. Median imputation and missingness indicators handle incomplete measurements. Squared-error training targets RMSE directly. The pipeline uses only same-day measurements to avoid relying on historical ordering when predicting later dates. Performance has not been empirically validated.",
+        "source": "9711bc62ed5b671ea2dec242ca083a784ba91588ce694f58bae6c6c5ccc9b07a",
+        "packet": "f20e27121b8ed2d8d9faeb3c60c706934506571622be2f8a09954171de84221a"
+      }
+    },
+    "fruit": {
+      "source": "import numpy as np\nfrom sklearn.preprocessing import FunctionTransformer, StandardScaler, SplineTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.pipeline import make_pipeline, FeatureUnion\nfrom sklearn.linear_model import LogisticRegression\n\n\ndef _geometry(x):\n    cols = ['Area', 'MajorAxisLength', 'MinorAxisLength',\n            'ConvexArea', 'Extent', 'Perimeter']\n    area, major, minor, hull, extent, perimeter = x[cols].to_numpy(\n        dtype=float, na_value=np.nan).T\n    with np.errstate(divide='ignore', invalid='ignore'):\n        h = ((major - minor) / (major + minor)) ** 2\n        ellipse_p = np.pi * (major + minor) / 2 * (\n            1 + 3 * h / (10 + np.sqrt(4 - 3 * h)))\n        features = np.column_stack([\n            np.log(area),\n            np.log(major),\n            np.log(minor),\n            np.log(perimeter),\n            np.log(major / minor),\n            np.log(4 * area / (np.pi * major * minor)),\n            np.log1p(100 * np.maximum(0, 1 - area / hull)),\n            np.log(perimeter / ellipse_p),\n            extent,\n        ])\n    features[~np.isfinite(features)] = np.nan\n    return features\n\n\ndef fit(x, y, *, metric, seed):\n    basis = FeatureUnion([\n        ('linear', 'passthrough'),\n        ('smooth', SplineTransformer(n_knots=5, degree=2,\n                                     include_bias=True,\n                                     extrapolation='constant')),\n    ], n_jobs=1)\n    model = make_pipeline(\n        FunctionTransformer(_geometry, validate=False),\n        SimpleImputer(strategy='median'),\n        StandardScaler(),\n        FunctionTransformer(np.clip, kw_args={'a_min': -3.0, 'a_max': 3.0}),\n        basis,\n        LogisticRegression(C=0.35, solver='lbfgs', max_iter=1500,\n                           tol=1e-7, random_state=seed, n_jobs=1),\n    )\n    return model.fit(x, y)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "823304fd954b3d7f9da953d24cc79b7dadb133b0c6390294209bf7781e93305d",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11369,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1865,
+              "reasoning_output_tokens": 1255
+            }
+          ],
+          "seconds": 56.936
+        },
+        "idea": "Regularized logistic regression directly optimizes log loss. Log-transformed measurements capture fruit size, while geometric ratios capture elongation, convexity and boundary irregularity. Quadratic splines allow smooth nonlinear effects with limited complexity for small datasets. Clipping reduces sensitivity to extreme measurements. Eccentricity is redundant with the axis ratio. Hyperparameters are fixed without access to training data.",
+        "source": "ac70d8fa17fb4014faacd60cb7d37c85f9e6bb182c877e8e9cbac22f9fd5618d",
+        "packet": "fc888347b50d7cec7b4774366dcf8219d4eb6951cfeeb630f1ff3121ecc37d20"
+      }
+    },
+    "glyphs": {
+      "source": "import numpy as np\nfrom scipy.ndimage import affine_transform, gaussian_filter\nfrom scipy.spatial.distance import cdist, pdist, squareform\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import FunctionTransformer, normalize\nfrom sklearn.svm import SVC\n\n\ndef _deskew(a):\n    r, c = np.indices(a.shape)\n    mass = a.sum()\n    if mass == 0:\n        return np.zeros((20, 20))\n    cy, cx = (a * r).sum() / mass, (a * c).sum() / mass\n    cov = (a * (r - cy) * (c - cx)).sum()\n    var = (a * (r - cy) ** 2).sum()\n    s = 0.85 * np.clip(cov / (var + 1e-8), -0.65, 0.65)\n    matrix = np.array([[1., 0.], [s, 1.]])\n    offset = [cy - 9.5, cx - 9.5 * (1 + s)]\n    return affine_transform(a, matrix, offset, output_shape=(20, 20),\n                            order=1, mode='grid-constant', prefilter=False)\n\n\ndef _describe(a):\n    n = len(a)\n    sigma = (0, 0.85, 0.85)\n    smooth = gaussian_filter(a, sigma)\n    pixels = smooth.reshape(n, 10, 2, 10, 2).mean(axis=(2, 4))\n    gx = gaussian_filter(a, sigma, order=(0, 0, 1))\n    gy = gaussian_filter(a, sigma, order=(0, 1, 0))\n    mag = np.hypot(gx, gy)\n    angle = np.arctan2(gy, gx) * (6 / np.pi)\n    base = np.floor(angle).astype(np.int32)\n    frac = angle - base\n    hist = np.zeros(a.shape + (12,))\n    for k, weight in ((0, 1 - frac), (1, frac)):\n        idx = ((base + k) % 12)[..., None]\n        np.put_along_axis(hist, idx, (mag * weight)[..., None], axis=3)\n    hist = gaussian_filter(hist, (0, 1.55, 1.55, 0), mode='constant')\n    signed = hist[:, 2:18:3, 2:18:3, :]\n    unsigned = signed[..., :6] + signed[..., 6:]\n    return np.hstack([0.85 * normalize(pixels.reshape(n, -1)),\n                      0.8 * normalize(np.sqrt(signed.reshape(n, -1))),\n                      normalize(np.sqrt(unsigned.reshape(n, -1)))])\n\n\ndef _features(x):\n    a = x[sorted(x.columns)].to_numpy(dtype=np.float64).reshape(-1, 16, 16)\n    threshold = (a.min((1, 2), keepdims=True) + a.max((1, 2), keepdims=True)) / 2\n    a = (a > threshold).astype(np.float64)\n    invert = a.mean((1, 2)) > 0.5\n    a[invert] = 1 - a[invert]\n    blocks = []\n    for start in range(0, len(a), 128):\n        batch = a[start:start + 128]\n        original = np.pad(batch, ((0, 0), (2, 2), (2, 2)))\n        aligned = np.stack([_deskew(im) for im in batch])\n        blocks.append(np.hstack([_describe(original), 0.9 * _describe(aligned)]))\n    return normalize(np.vstack(blocks))\n\n\ndef _kernel(a, b):\n    if a is b:\n        d = squareform(pdist(a, metric='sqeuclidean'))\n    else:\n        d = cdist(a, b, metric='sqeuclidean')\n    return np.exp(-2.2 * d, out=d)\n\n\ndef fit(x, y, *, metric, seed):\n    model = make_pipeline(FunctionTransformer(_features, validate=False),\n                          SVC(C=10, kernel=_kernel, probability=True,\n                              random_state=seed, cache_size=256))\n    return model.fit(x, y)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "65783ba223be7be7d5e1af37e73643ecd7a5dc403799ef552965c1c4eddda2b1",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 12630,
+              "cached_input_tokens": 10368,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2782,
+              "reasoning_output_tokens": 1686
+            }
+          ],
+          "seconds": 73.217
+        },
+        "idea": "A single RBF SVM combines smoothed pixels with spatial histograms of signed and unsigned gradient orientations. Original and deskewed views preserve digit shape while improving robustness to handwriting slant and displacement. The kernel is computed in bulk to reduce repeated work during probability calibration. Hyperparameters are chosen from the image geometry and have not been empirically validated.",
+        "source": "652278d85a82e4444fce21ecceb17bed2ed47e19854029b7683488e6e0f471fd",
+        "packet": "7e9cfd94a8d6c4eac8fde64f73688e0e28a9c28c9353d36c93e2cb7f17e7cf70"
+      }
+    },
+    "hulls": {
+      "source": "import numpy as np\nfrom sklearn.compose import ColumnTransformer, TransformedTargetRegressor\nfrom sklearn.gaussian_process import GaussianProcessRegressor\nfrom sklearn.gaussian_process.kernels import ConstantKernel, Matern, RBF, WhiteKernel\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.utils.parallel import _get_threadpool_controller\n\n\ndef fit(x, y, *, metric, seed):\n    geometry = [c for c in x.columns if c != 'froude']\n    d = len(geometry)\n    preprocess = ColumnTransformer([\n        ('geometry', StandardScaler(), geometry),\n        ('speed', StandardScaler(), ['froude']),\n    ], n_jobs=1)\n\n    speed = ConstantKernel(1.0, (0.05, 100.0)) * Matern(\n        length_scale=[1e5] * d + [1.4],\n        length_scale_bounds='fixed', nu=2.5)\n\n    interaction = ConstantKernel(0.15, (1e-4, 20.0)) * RBF(\n        length_scale=[4.0] * d + [0.8],\n        length_scale_bounds=[(0.6, 60.0)] * d + [(0.18, 5.0)])\n\n    local = ConstantKernel(0.002, (1e-7, 0.2)) * Matern(\n        length_scale=[0.35] * d + [0.65],\n        length_scale_bounds='fixed', nu=2.5)\n\n    kernel = speed + interaction + local + WhiteKernel(\n        noise_level=0.0005, noise_level_bounds=(1e-7, 0.1))\n    gp = GaussianProcessRegressor(\n        kernel=kernel, normalize_y=True, alpha=1e-8,\n        n_restarts_optimizer=0, random_state=seed)\n    model = TransformedTargetRegressor(\n        regressor=make_pipeline(preprocess, gp),\n        func=np.log1p, inverse_func=np.expm1)\n    with _get_threadpool_controller().limit(limits=1):\n        model.fit(x, np.asarray(y, dtype=float).ravel())\n    return model\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "48a47706b4b97e570b3b9f07ac7fd5df0ef11f76fe34b65f081a55a96121cf5b",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11374,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3553,
+              "reasoning_output_tokens": 2953
+            }
+          ],
+          "seconds": 102.222
+        },
+        "idea": "A single Gaussian process models the shared resistance curve over Froude number, smooth geometry–speed interactions, and smaller hull-specific deviations. Learned geometry length scales regularize predictions for unseen hulls. The log1p target transformation accommodates rapidly increasing resistance while preserving behavior near zero. The estimator uses only sklearn and NumPy components and is joblib serializable. Performance is unverified without training data.",
+        "source": "8a308034a70f897c759c63084464bf144af7c42e27fed74a7ad653b2b28745c1",
+        "packet": "a03ff7e906f2d9fc455f763ff93d423ff94407f730457367a76be2f344a04505"
+      }
+    },
+    "motor": {
+      "source": "import numpy as np\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.gaussian_process import GaussianProcessRegressor\nfrom sklearn.gaussian_process.kernels import ConstantKernel, RBF, Matern, WhiteKernel\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import FunctionTransformer, StandardScaler\n\n\ndef fit(x, y, *, metric, seed):\n    phase = make_pipeline(\n        SimpleImputer(strategy='median', keep_empty_features=True),\n        FunctionTransformer(np.clip, kw_args={'a_min': -1.0, 'a_max': 1.0}),\n        FunctionTransformer(np.arccos),\n    )\n    features = ColumnTransformer([\n        ('raw', SimpleImputer(strategy='median', keep_empty_features=True),\n         ['load_current', 'power_factor']),\n        ('phase', phase, ['power_factor']),\n    ])\n\n    smooth = ConstantKernel(1.0, (1e-3, 100.0)) * RBF(\n        length_scale=[2.0, 2.0, 2.0],\n        length_scale_bounds=(0.15, 50.0),\n    )\n    local = ConstantKernel(0.01, (1e-6, 2.0)) * Matern(\n        length_scale=[0.12, 0.5, 0.5],\n        length_scale_bounds=(0.015, 10.0),\n        nu=1.5,\n    )\n    noise = WhiteKernel(1e-3, (1e-8, 0.5))\n    regressor = GaussianProcessRegressor(\n        kernel=smooth + local + noise,\n        alpha=1e-8,\n        normalize_y=True,\n        n_restarts_optimizer=1 if len(x) < 1000 else 0,\n        random_state=seed,\n    )\n    model = make_pipeline(features, StandardScaler(), regressor)\n    return model.fit(x, np.asarray(y, dtype=float).ravel())\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "aae1984e60b98ab8d1141ec6035a7afe7f116a28802c9d9dc017761d854681cc",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11346,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3135,
+              "reasoning_output_tokens": 2560
+            }
+          ],
+          "seconds": 77.135
+        },
+        "idea": "Use a single Gaussian process regression pipeline for the low-dimensional, continuous motor response. Adding arccos(power_factor) captures the physical phase-angle relationship, especially near unity power factor. A smooth RBF kernel models the overall response, while a Matérn kernel captures local deviations and a learned noise term limits overfitting. The posterior mean is appropriate for RMSE. All components are joblib-serializable. Performance has not been tested on the underlying data.",
+        "source": "70de7d492159fb22585cf515e56ebc3ba65bb06af0e9d6322174a3367e21e6d0",
+        "packet": "09446ef12dc5d7b62384c10411ea5926450383d88c9fee86e67c899d45843fbe"
+      }
+    },
+    "posts": {
+      "source": "import numpy as np\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.ensemble import ExtraTreesRegressor\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder\n\n\ndef fit(x, y, *, metric, seed):\n    categorical = ['format', 'category', 'weekday', 'paid']\n    numerical = ['page_likes', 'month', 'hour']\n\n    categories = Pipeline([\n        ('impute', SimpleImputer(strategy='most_frequent')),\n        ('encode', OneHotEncoder(handle_unknown='ignore', sparse_output=False)),\n    ])\n    features = ColumnTransformer([\n        ('categorical', categories, categorical),\n        ('numerical', SimpleImputer(strategy='median'), numerical),\n    ])\n\n    forest = ExtraTreesRegressor(\n        n_estimators=600,\n        criterion='squared_error',\n        max_depth=6,\n        min_samples_split=32,\n        min_samples_leaf=5,\n        max_features=0.7,\n        bootstrap=True,\n        random_state=seed,\n        n_jobs=1,\n    )\n    model = Pipeline([\n        ('features', features),\n        ('regressor', forest),\n    ])\n    return model.fit(x, np.asarray(y, dtype=float).ravel())\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "0c394cb88ff6e274193c4ba2fb65bf073b0eb951ab5ab6790a5e42b85ae7917c",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11363,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1280,
+              "reasoning_output_tokens": 882
+            }
+          ],
+          "seconds": 46.115
+        },
+        "idea": "A regularized Extra Trees ensemble captures nonlinear relationships and interactions between post format, promotion, audience size and publication timing. Bootstrap sampling, randomized splits and restricted tree depth reduce overfitting on small datasets. Training directly on reach with squared error aligns predictions with RMSE and preserves the influence of high-reach posts. Hyperparameters are chosen from the supplied description and have not been empirically validated.",
+        "source": "5444db6fe8f13639e3c93178c54f628051c645b8f34f9fec74a4df77ffa45b99",
+        "packet": "71ff5b383fcdee6e5a52174432af2a1a8b71c4f7347da381ea2098d2a829e631"
+      }
+    },
+    "printing": {
+      "source": "import numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import FunctionTransformer, OneHotEncoder\n\n\ndef fit(x, y, *, metric, seed):\n    categorical = [\n        'grain_screened', 'proof_on_ctd_ink', 'blade_mfg',\n        'paper_type', 'ink_type', 'direct_steam', 'solvent_type',\n        'type_on_cylinder', 'press_type', 'press', 'unit_number',\n        'cylinder_size', 'paper_mill_location', 'plating_tank'\n    ]\n    categorical = [c for c in categorical if c in x.columns]\n    numeric = [c for c in x.columns if c not in categorical]\n\n    cat_pipe = make_pipeline(\n        FunctionTransformer(pd.DataFrame.astype, kw_args={'dtype': object}),\n        FunctionTransformer(pd.DataFrame.fillna, kw_args={'value': '?'}),\n        FunctionTransformer(np.asarray, kw_args={'dtype': str}),\n        FunctionTransformer(np.char.strip),\n        FunctionTransformer(np.char.upper),\n        OneHotEncoder(handle_unknown='ignore', sparse_output=False)\n    )\n    num_pipe = make_pipeline(\n        FunctionTransformer(\n            pd.DataFrame.apply,\n            kw_args={'func': pd.to_numeric, 'errors': 'coerce'}\n        ),\n        FunctionTransformer(\n            pd.DataFrame.replace,\n            kw_args={'to_replace': [np.inf, -np.inf], 'value': np.nan}\n        ),\n        SimpleImputer(strategy='median', add_indicator=True,\n                      keep_empty_features=True)\n    )\n    features = ColumnTransformer([\n        ('categorical', cat_pipe, categorical),\n        ('numeric', num_pipe, numeric)\n    ], n_jobs=1)\n    forest = RandomForestClassifier(\n        n_estimators=1000,\n        criterion='gini',\n        max_features=0.25,\n        min_samples_leaf=2,\n        bootstrap=True,\n        random_state=seed,\n        n_jobs=1\n    )\n    return make_pipeline(features, forest).fit(x, np.asarray(y).ravel())\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "bb76cbeceee14ca21552ce7d7fafc3625e231268749dbf86b8ee4d6254c4cec1",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11492,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2586,
+              "reasoning_output_tokens": 1974
+            }
+          ],
+          "seconds": 75.189
+        },
+        "idea": "A large random forest captures nonlinear interactions between printing conditions and equipment. One-hot encoding treats equipment identifiers as nominal, while median imputation and missingness indicators preserve useful information about incomplete measurements. Small leaves and bootstrap averaging moderate probability estimates for log loss. The pipeline avoids target encoding and job-specific features, reducing leakage risk for unseen jobs. Hyperparameters are chosen heuristically because no training data were available for validation.",
+        "source": "1514b7eba8514d3d65ba9d090ee2b9dfbe501ff00c5afb730f457e0bcabea4d2",
+        "packet": "0713b73cea44a8cedfc4ef4d58adf1c2c2d3327732e09c6b2135493697f30c2d"
+      }
+    },
+    "requests": {
+      "source": "from sklearn.compose import ColumnTransformer\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline\n\n\ndef fit(x, y, *, metric, seed):\n    words = dict(\n        lowercase=True,\n        strip_accents='unicode',\n        token_pattern=r\"(?u)\\b\\w+\\b\",\n        sublinear_tf=True,\n    )\n    features = ColumnTransformer(\n        transformers=[\n            ('words', TfidfVectorizer(\n                **words, ngram_range=(1, 1), use_idf=False,\n            ), 'utterance'),\n            ('phrases', TfidfVectorizer(\n                **words, ngram_range=(1, 2),\n            ), 'utterance'),\n            ('chars', TfidfVectorizer(\n                analyzer='char_wb', ngram_range=(3, 5),\n                strip_accents='unicode', sublinear_tf=True,\n            ), 'utterance'),\n        ],\n        transformer_weights={'words': 0.8, 'phrases': 1.0, 'chars': 1.0},\n        sparse_threshold=1.0,\n        n_jobs=1,\n    )\n    model = Pipeline([\n        ('features', features),\n        ('classifier', LogisticRegression(\n            C=6.0, solver='saga', max_iter=2000,\n            tol=1e-4, random_state=seed, n_jobs=1,\n        )),\n    ])\n    return model.fit(x, y)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "b8bc85cebd707b4ec5f7e5af3ac422e001c00725ba98caeaeb3b1c75c434d9e8",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11336,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1037,
+              "reasoning_output_tokens": 590
+            }
+          ],
+          "seconds": 35.689
+        },
+        "idea": "Combine word frequencies, TF-IDF word bigrams and character n-grams to capture intent cues, short phrases, spelling variations and related word forms. Retain common words because question wording can distinguish cooking intents. Regularized logistic regression works well with small, sparse text datasets and directly provides sorted classes and class probabilities.",
+        "source": "4022c97cf6681bebe0d9eb8c64648e131c3ee7b6fe6c89fb77b661c1a005ac67",
+        "packet": "b6e66a8e4345fb4c1dcc5684c20a7ef6cfb881b7a956e1249d5a9a35809d0427"
+      }
+    },
+    "rooms": {
+      "source": "import numpy as np\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.model_selection import GridSearchCV, StratifiedKFold\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\n\n\ndef probability_accuracy(model, x, y):\n    p = model.predict_proba(x)\n    return np.mean(model.classes_[np.argmax(p, axis=1)] == y)\n\n\ndef fit(x, y, *, metric, seed):\n    y = np.asarray(y).ravel()\n    model = Pipeline([\n        ('impute', SimpleImputer(strategy='median')),\n        ('scale', StandardScaler()),\n        ('svc', SVC(kernel='rbf', C=10, probability=True,\n                    random_state=seed, cache_size=128)),\n    ])\n    folds = min(5, int(np.unique(y, return_counts=True)[1].min()))\n    if folds < 2:\n        return model.fit(x, y)\n    grid = [\n        {\n            'scale__with_std': [True],\n            'svc__C': [1, 5, 25, 100],\n            'svc__gamma': [0.025, 0.1, 0.4],\n        },\n        {\n            'scale__with_std': [False],\n            'svc__C': [1, 5, 25, 100],\n            'svc__gamma': [0.0004, 0.0016, 0.0064],\n        },\n    ]\n    cv = StratifiedKFold(n_splits=folds, shuffle=True, random_state=seed)\n    search = GridSearchCV(model, grid, scoring=probability_accuracy,\n                          cv=cv, n_jobs=1, refit=True, error_score='raise')\n    search.fit(x, y)\n    return search.best_estimator_\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "2c610f707bb8af194a5ba704b769836eb75b8881aa37b57b085b33a3a22a070b",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11369,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1310,
+              "reasoning_output_tokens": 781
+            }
+          ],
+          "seconds": 40.144
+        },
+        "idea": "An RBF SVM captures nonlinear room boundaries from combinations of signal strengths. Stratified cross-validation selects regularization, kernel width, and whether to standardize readings, since all seven signals may already share a meaningful physical scale. Selection scores the actual probability argmax for accuracy. The result is one fitted, serializable pipeline. Performance is unverified because no training rows were supplied.",
+        "source": "0480d47c490132c57e639056ace8fbcc67c109ecfcdd3279b1eddb1db195501e",
+        "packet": "a1a873ec15aa3fe3cd1f78899f0820287cee9abdec66516c4da8b2832ec10070"
+      }
+    },
+    "sounds": {
+      "source": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\n\n\ndef fit(x, y, *, metric, seed):\n    model = make_pipeline(\n        StandardScaler(),\n        SVC(\n            kernel='rbf',\n            C=10.0,\n            gamma=0.5 / x.shape[1],\n            class_weight='balanced',\n            probability=True,\n            random_state=seed,\n        ),\n    )\n    return model.fit(x, y)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "7c5f2cf1fc6c305dd6f4fbbeb96bb02acfec223560a7eaaa7a440d7717746385",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11471,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 632,
+              "reasoning_output_tokens": 441
+            }
+          ],
+          "seconds": 26.367
+        },
+        "idea": "A standardized RBF SVM captures nonlinear relationships among MFCC coefficients and suits small datasets. A moderately broad kernel encourages generalization to unheard recordings, while balanced class weights reduce dominance by frequently sampled families. The fitted pipeline exposes sorted classes and calibrated probabilities.",
+        "source": "5b92f21c2cae95a66208ca84cf45b82b4810d49a719526e8e340bb0ab2c7751a",
+        "packet": "fd23e9766b66b24f030cd9f461da5aef3147f7802b1465e4cb6fc6cd0ad671bd"
+      }
+    },
+    "temperature": {
+      "source": "import numpy as np\nfrom sklearn.base import BaseEstimator, RegressorMixin\nfrom sklearn.kernel_ridge import KernelRidge\nfrom sklearn.metrics.pairwise import rbf_kernel\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.utils.parallel import _get_threadpool_controller\n\n\nclass TemperatureRegressor(RegressorMixin, BaseEstimator):\n    def _features(self, x, training):\n        a = x.loc[:, self.columns_].astype(float).replace([np.inf, -np.inf], np.nan)\n        high = 'LDAPS_Tmax_lapse'\n        low = 'LDAPS_Tmin_lapse'\n        if training:\n            self.shift_ = (a[high] - a['Present_Tmax']).median()\n        a[high] = a[high].fillna(a['Present_Tmax'] + self.shift_)\n        if training:\n            self.medians_ = a.median().fillna(0.0)\n        a = a.fillna(self.medians_)\n        base = a[high].to_numpy()\n        rain = ['LDAPS_PPT' + str(i) for i in range(1, 5)]\n        cloud = ['LDAPS_CC' + str(i) for i in range(1, 5)]\n        site = ['lat', 'lon', 'DEM', 'Slope']\n        a['rain_total'] = np.log1p(a[rain].clip(lower=0).sum(axis=1))\n        a[rain] = np.log1p(a[rain].clip(lower=0))\n        a['cloud_mean'] = a[cloud].mean(axis=1)\n        a['cloud_change'] = a[cloud[2]] - a[cloud[0]]\n        a['forecast_range'] = a[high] - a[low]\n        a['present_range'] = a['Present_Tmax'] - a['Present_Tmin']\n        a['high_change'] = a[high] - a['Present_Tmax']\n        a['low_change'] = a[low] - a['Present_Tmin']\n        a['humidity_range'] = a['LDAPS_RHmax'] - a['LDAPS_RHmin']\n        a['Slope'] = np.log1p(a['Slope'].clip(lower=0))\n        w = a.drop(columns=site).to_numpy()\n        s = a[site].to_numpy()\n        if training:\n            self.weather_scaler_ = StandardScaler().fit(w)\n            self.site_scaler_ = StandardScaler().fit(s)\n        w = self.weather_scaler_.transform(w).clip(-4, 4)\n        s = self.site_scaler_.transform(s).clip(-4, 4)\n        return base, w, s\n\n    def _kernel(self, w, s):\n        weather = rbf_kernel(w, self.w_, gamma=0.55 / w.shape[1])\n        site = rbf_kernel(s, self.s_, gamma=0.35)\n        k = 0.09 * (w @ self.w_.T) + 0.06 * (s @ self.s_.T)\n        k += weather + site * (0.32 + 0.24 * weather)\n        return k\n\n    def fit(self, x, y):\n        self.columns_ = list(x.columns)\n        base, self.w_, self.s_ = self._features(x, True)\n        residual = np.asarray(y, dtype=float).ravel() - base\n        self.bias_ = residual.mean()\n        with _get_threadpool_controller().limit(limits=1):\n            k = self._kernel(self.w_, self.s_)\n            model = KernelRidge(alpha=1.8, kernel='precomputed')\n            self.coef_ = model.fit(k, residual - self.bias_).dual_coef_\n        return self\n\n    def predict(self, x):\n        base, w, s = self._features(x, False)\n        with _get_threadpool_controller().limit(limits=1):\n            return base + self.bias_ + self._kernel(w, s) @ self.coef_\n\n\ndef fit(x, y, *, metric, seed):\n    return TemperatureRegressor().fit(x, y)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "d9bfad72e25f9537a89d182ab586afd99bf64741f9f4d5ec8564a9d9fa133c32",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11452,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3567,
+              "reasoning_output_tokens": 2516
+            }
+          ],
+          "seconds": 103.721
+        },
+        "idea": "Use the supplied maximum-temperature forecast as a baseline and learn its error with a single kernel ridge regressor. The kernel combines linear weather effects, nonlinear weather similarity, and site-specific corrections. Temperature changes, humidity range, cloud evolution and rainfall capture conditions associated with forecast bias. Regularization helps on small datasets. The model is deterministic and uses training-only preprocessing. Hyperparameters are chosen heuristically because no observations were supplied for validation.",
+        "source": "cd7fe9f354c96176065bf3bff20668062c41651238193d2404de32697ed2023a",
+        "packet": "a222ebfe70bc86d6ae8bd6112ad45e36c369ee58955c6e983f4e2024adc77ecc"
+      }
+    }
+  },
+  "revised": {
+    "abstracts": {
+      "source": "import numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.feature_extraction.text import TfidfVectorizer, CountVectorizer\nfrom sklearn.linear_model import LogisticRegressionCV\nfrom sklearn.model_selection import StratifiedKFold\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import FunctionTransformer\n\n\ndef fit(x, y, *, metric, seed):\n    classes, counts = np.unique(y, return_counts=True)\n    if len(classes) < 2 or counts.min() < 2:\n        return DummyClassifier(strategy='prior').fit(x, y)\n    if not x['abstract'].fillna('').str.contains(r'\\w\\w').any():\n        return DummyClassifier(strategy='prior').fit(x, y)\n\n    groups = [\n        r'machine learning|ml|artificial intelligence|ai|data mining',\n        r'deep learning|neural (?:networks?|nets?)|cnns?|rnns?|lstms?|autoencoders?|resnet\\d*',\n        r'random forests?|decision trees?|gradient boosting|xgboost|lightgbm|adaboost|ensemble learning',\n        r'support vector machines?|svms?|naive bayes|nearest neighbou?rs?|knn',\n        r'(?:un|semi )?supervised learning|reinforcement learning|transfer learning',\n        r'natural language processing|nlp|bert|transformers?|text mining|word embeddings?',\n        r'k means|clustering|cluster analysis|dimensionality reduction',\n        r'classif(?:y|ied|ication|iers?|ying)|discrimination',\n        r'predict(?:ion|ions|ive|ing|ed|ors?)?|forecast\\w*',\n        r'train(?:ed|ing)|retraining|fine tuning|hyperparameters?',\n        r'cross validat\\w*|hold out|held out|test (?:set|data)|validation (?:set|cohort)',\n        r'accuracy|precision|recall|f1|auc|auroc|roc|area under the curve',\n        r'feature (?:selection|extraction|importance|engineering)|input features?',\n        r'algorithms?|computational models?|automated|automatic(?:ally)?',\n        r'outperform\\w*|benchmark\\w*|model performance|performance metrics?',\n        r'logistic regression|linear regression|cox regression|multivaria\\w* regression',\n        r'systematic review|meta analysis|literature review|scoping review|survey of',\n        r'future research|potential applications?|perspective|challenges|opportunities',\n    ]\n    methods = '|'.join(groups[:6])\n    verbs = r'used?|using|applied|applying|trained|developed|implemented|employed|evaluated|compared|built'\n    groups.append(r'(?:' + verbs + r') (?:\\w+ ){0,3}(?:' + methods + r')')\n    words = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True,\n                            strip_accents='unicode', max_features=30000)\n    features = [('words', words, 'abstract')]\n    weights = {'words': 1.6}\n    for i, pattern in enumerate(groups):\n        name = 'concept' + str(i)\n        # The empty capture maps every match in a family to one shared token.\n        regex = r'\\b(?:' + pattern.replace(' ', r'[\\s-]+') + r')\\b()'\n        vectorizer = TfidfVectorizer(token_pattern=regex, vocabulary=[''],\n                                     use_idf=False, norm=None, sublinear_tf=True)\n        features.append((name, vectorizer, 'abstract'))\n        weights[name] = 0.7\n    vocabulary = ('learning neural machine artificial deep forest svm boosting '\n                  'classifier classification training prediction predictive accuracy '\n                  'validation regression algorithm algorithms features trained '\n                  'clustering automated review performance models').split()\n    features.append(('terms', CountVectorizer(vocabulary=vocabulary, binary=True), 'abstract'))\n    weights['terms'] = 0.45\n    cv = StratifiedKFold(min(5, int(counts.min())), shuffle=True, random_state=seed)\n    classifier = LogisticRegressionCV(Cs=[0.1, 0.4, 1.6, 6.4, 25.6, 102.4],\n        scoring='neg_log_loss', cv=cv, solver='liblinear', intercept_scaling=5,\n        max_iter=500, random_state=seed, n_jobs=1)\n    model = Pipeline([\n        ('fill', FunctionTransformer(pd.DataFrame.fillna, kw_args={'value': ''})),\n        ('features', ColumnTransformer(features, transformer_weights=weights,\n                                       sparse_threshold=1.0, n_jobs=1)),\n        ('classifier', classifier),\n    ])\n    return model.fit(x, y)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "a6035e099b53028e46a63e5898a62ec3b824124f1c97c90dfee369fb92248c8a",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11968,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3807,
+              "reasoning_output_tokens": 2576
+            }
+          ],
+          "seconds": 112.198
+        },
+        "idea": "The previous calibrated SVM averaged 0.2593 log loss. This distinct approach combines word TF-IDF with grouped indicators for ML methods, training, evaluation, and review language. Pooling related terminology helps with only 621 abstracts. Logistic regression selects regularization by cross-validated log loss and produces probabilities directly. Performance improvement remains unverified because execution was excluded.",
+        "source": "78626cc1026b171cd0b898352a41559294c4c58d755c78b208343b80fa831a7d",
+        "packet": "962ca209aad42101f0cc7ccc82223cd1e9aae2093e34eff44869478a801331ab"
+      }
+    },
+    "effluent": {
+      "source": "import numpy as np\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import RidgeCV\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import QuantileTransformer, StandardScaler, PolynomialFeatures\nfrom sklearn.utils.parallel import _get_threadpool_controller\n\n\ndef fit(x, y, *, metric, seed):\n    near = ['in_flow'] + [c for c in x.columns if c.startswith('secondary_')]\n    upstream = [c for c in x.columns if c not in near and c != 'date']\n    columns = near + upstream\n    k = len(near)\n    p = len(columns)\n    ranks = QuantileTransformer(\n        n_quantiles=min(80, len(x)),\n        output_distribution='uniform',\n        subsample=None,\n        random_state=seed\n    )\n    inputs = ColumnTransformer([\n        ('ranks', ranks, columns)\n    ], remainder='drop', n_jobs=1)\n    basis = ColumnTransformer([\n        ('near', 'passthrough', slice(0, k)),\n        ('upstream', 'passthrough', slice(k, p)),\n        ('quadratic', PolynomialFeatures(\n            degree=(2, 2), include_bias=False\n        ), slice(0, k)),\n    ], remainder='passthrough', transformer_weights={\n        'near': 1.0, 'upstream': 0.65,\n        'quadratic': 1.35, 'remainder': 0.5\n    }, n_jobs=1)\n    model = Pipeline([\n        ('inputs', inputs),\n        ('impute', SimpleImputer(strategy='constant', fill_value=0.5,\n                                 add_indicator=True, keep_empty_features=True)),\n        ('center', StandardScaler(with_std=False)),\n        ('basis', basis),\n        ('ridge', RidgeCV(alphas=np.logspace(-1, 3, 33),\n                          fit_intercept=True, scoring='neg_mean_squared_error'))\n    ])\n    with _get_threadpool_controller().limit(limits=1):\n        return model.fit(x, np.asarray(y, dtype=float).ravel())\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "2673b4c462cd237d7824254de419c79150ee4ca10d2bd56c28c6d219c8f16359",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 12218,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2587,
+              "reasoning_output_tokens": 2000
+            }
+          ],
+          "seconds": 74.375
+        },
+        "idea": "The previous forest had uneven temporal scores. This alternative uses strongly regularized quadratic regression on percentile-transformed measurements to reduce sensitivity to extreme readings and redundant predictors. It concentrates nonlinear interactions on flow and secondary-stage measurements, retains missingness indicators, and selects shrinkage by efficient leave-one-out validation. The date is excluded to avoid extrapolating calendar trends. Improvement on future dates remains unverified.",
+        "source": "49f92a76773b077e486029d83aaeee1cd7945722dcace332c4429f113055e566",
+        "packet": "e56b1da60b67615e8db09d4414d11baa3bbe7837849f9a094d6a362e0f7e1008"
+      }
+    },
+    "fruit": {
+      "source": "import numpy as np\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import FunctionTransformer, QuantileTransformer\nfrom sklearn.svm import SVC\n\n\ndef _outline(x):\n    cols = ['Area', 'MajorAxisLength', 'MinorAxisLength',\n            'ConvexArea', 'Extent', 'Perimeter']\n    a, major, minor, hull, extent, p = x[cols].to_numpy(\n        dtype=float, na_value=np.nan).T\n    with np.errstate(divide='ignore', invalid='ignore'):\n        h = ((major - minor) / (major + minor)) ** 2\n        ellipse = np.pi * (major + minor) / 2 * (\n            1 + 3 * h / (10 + np.sqrt(4 - 3 * h)))\n        z = np.column_stack([\n            p, major, a, minor,\n            minor / major,\n            a / hull,\n            p / ellipse,\n            4 * a / (np.pi * major * minor),\n            extent,\n        ])\n    z[~np.isfinite(z)] = np.nan\n    return z\n\n\ndef _weight_features(z):\n    weights = np.array([1.7, 1.3, 1.1, 0.85, 0.9,\n                        0.7, 0.85, 0.65, 0.55])\n    return (z - 0.5) * weights\n\n\ndef fit(x, y, *, metric, seed):\n    model = make_pipeline(\n        FunctionTransformer(_outline, validate=False),\n        SimpleImputer(strategy='median', keep_empty_features=True),\n        QuantileTransformer(n_quantiles=min(150, len(x)),\n                            output_distribution='uniform',\n                            subsample=None, random_state=seed),\n        FunctionTransformer(_weight_features, validate=False),\n        SVC(kernel='rbf', C=3.0, gamma=0.55,\n            probability=True, random_state=seed, cache_size=128),\n    )\n    return model.fit(x, y)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "f83dc4738b1c0a140a354ded034fc4d9e44baeb8314e84a92ac3c45578cb99f6",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 12002,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1511,
+              "reasoning_output_tokens": 939
+            }
+          ],
+          "seconds": 47.259
+        },
+        "idea": "Use a probability-calibrated RBF SVM to capture interactions that the previous additive spline model could miss. Quantile scaling limits outlier influence, while feature weighting emphasizes fruit size and perimeter alongside scale-independent shape descriptors. The SVM uses internal cross-validation for probability calibration. Improvement over the supplied scores remains unverified.",
+        "source": "a3a8a4701e1b0ac363cae457e94033e180a8c80d32d4ac670a1aabd40b9ebc02",
+        "packet": "cec2ea7f585bca9e3a2d40115c86d611e2d1f5aa5ba8979f636930ab689f519d"
+      }
+    },
+    "glyphs": {
+      "source": "import numpy as np\nfrom scipy.ndimage import affine_transform\nfrom scipy.special import softmax\nfrom sklearn.base import BaseEstimator, ClassifierMixin\nfrom sklearn.kernel_ridge import KernelRidge\nfrom sklearn.preprocessing import normalize\nfrom sklearn.utils.parallel import _get_threadpool_controller\n\ndef _filters():\n    y, x = np.mgrid[-4:5, -4:5].reshape(2, -1)\n    t = np.arange(6)[:, None] * np.pi / 6\n    u = x * np.cos(t) + y * np.sin(t)\n    v = y * np.cos(t) - x * np.sin(t)\n    bank = []\n    for s in (1.0, 1.6):\n        w = np.exp(-0.5 * (u*u + 0.5*v*v) / s**2)\n        w /= w.sum(1, keepdims=True)\n        f = np.exp(1.7j * u / s)\n        bank.append(w * (f - (w*f).sum(1, keepdims=True)))\n    z = np.vstack(bank)\n    return np.ascontiguousarray(np.vstack((z.real, z.imag)).T, dtype=np.float32)\n\ndef _encode(a, bank, pool):\n    n = len(a)\n    padded = np.pad(a, ((0, 0), (4, 4), (4, 4)))\n    patches = np.lib.stride_tricks.sliding_window_view(padded, (9, 9), axis=(1, 2))\n    f = patches.reshape(-1, 81) @ bank\n    energy = np.hypot(f[:, :12], f[:, 12:])\n    maps = np.hstack((energy, np.maximum(f, 0), np.maximum(-f, 0)))\n    z = np.sqrt(pool @ maps.reshape(n, 400, -1))\n    texture = normalize(z[:, :, :12].reshape(n, -1))\n    phase = normalize(z[:, :, 12:].reshape(n, -1))\n    ink = normalize(a.reshape(n, 10, 2, 10, 2).mean((2, 4)).reshape(n, -1))\n    return normalize(np.hstack((0.6*ink, 0.8*texture, phase)))\n\ndef _orbit(x, invert):\n    a = x[sorted(x.columns)].to_numpy(dtype=np.float32).reshape(-1, 16, 16)\n    a = (a > 0.5).astype(np.float32)\n    if invert:\n        a = 1 - a\n    q = np.arange(16) - 7.5\n    views = []\n    for im in a:\n        d = np.array([im.sum(1) @ q, im.sum(0) @ q]) / (im.sum() + 1e-6)\n        r, c = q[:, None] - d[0], q[None, :] - d[1]\n        skew = 0.45 * np.clip((im*r*c).sum() / ((im*r*r).sum()+1e-6), -0.7, 0.7)\n        for h, v in ((0, 0), (0.18, 0), (-0.18, 0), (0, 0.14), (0, -0.14)):\n            m = np.array([[1., v], [skew+h, 1.]])\n            offset = 7.5 + 0.6*d - m @ np.array([9.5, 9.5])\n            views.append(affine_transform(im, m, offset, (20, 20), order=1, mode='grid-constant'))\n    p = np.arange(20)[None, :] - np.linspace(2, 17, 6)[:, None]\n    p = np.exp(-0.5*(p/1.45)**2).astype(np.float32)\n    pool, bank = np.kron(p, p), _filters()\n    blocks = [_encode(np.stack(views[i:i+64]), bank, pool) for i in range(0, len(views), 64)]\n    return np.vstack(blocks).reshape(len(a), 5, -1).transpose(1, 0, 2).copy()\n\ndef _kernel(a, b):\n    k = np.zeros((a.shape[1], b.shape[1]), dtype=np.float32)\n    for i, u in enumerate(a):\n        for j, v in enumerate(b):\n            if a is b and j > i:\n                continue\n            s = (u @ v.T)**5\n            k += s\n            if a is b and i != j:\n                k += s.T\n    return k / (len(a)*len(b))\n\nclass DigitClassifier(ClassifierMixin, BaseEstimator):\n    def fit(self, x, y):\n        self.classes_, ids = np.unique(y, return_inverse=True)\n        self.invert_ = np.mean(x.to_numpy(dtype=float) > 0.5) > 0.5\n        with _get_threadpool_controller().limit(limits=1):\n            self.a_ = _orbit(x, self.invert_)\n            self.model_ = KernelRidge(alpha=0.025, kernel='precomputed').fit(_kernel(self.a_, self.a_), np.eye(len(self.classes_))[ids])\n        return self\n    def predict_proba(self, x):\n        with _get_threadpool_controller().limit(limits=1):\n            return softmax(8*self.model_.predict(_kernel(_orbit(x, self.invert_), self.a_)), axis=1)\n    def predict(self, x):\n        return self.classes_[self.predict_proba(x).argmax(1)]\ndef fit(x, y, *, metric, seed):\n    return DigitClassifier().fit(x, y)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "cbb140990a6eb9a91768bb13ff851d855bd639affa669e64d529ca12ebb3543f",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 13751,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 6546,
+              "reasoning_output_tokens": 5118
+            }
+          ],
+          "seconds": 177.466
+        },
+        "idea": "The previous entry averaged 97.66% accuracy. This alternative uses multiscale Gabor wavelets to capture stroke structure and a polynomial kernel averaged over five geometric variants to tolerate handwriting distortions. A single kernel ridge classifier learns all classes jointly. The approach is deterministic. Its improvement over the baseline remains unverified because no execution or evaluation was permitted.",
+        "source": "a3b4672d1d78ea177d3e7f599895ee85da5d56b8466743f2c66fa782585a87c2",
+        "packet": "2ac4c9b2829aa570144539fa08ba69a80afd239c7436728864e83ad9ec91f861"
+      }
+    },
+    "hulls": {
+      "source": "import numpy as np\nimport pandas as pd\nfrom scipy.linalg import solve\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import PolynomialFeatures, SplineTransformer, StandardScaler\nfrom sklearn.utils.parallel import _get_threadpool_controller\n\n\ndef fit(x, y, *, metric, seed):\n    with _get_threadpool_controller().limit(limits=1):\n        return _train(x, np.asarray(y, dtype=float).ravel())\n\n\ndef _train(x, y):\n    cols = [c for c in x.columns if c != 'froude']\n    groups = pd.factorize(pd.MultiIndex.from_frame(x[cols]))[0]\n    folds = [np.flatnonzero(groups == g) for g in np.unique(groups)]\n    knots = np.unique(x['froude'].to_numpy(dtype=float))\n    knots = knots[np.linspace(0, len(knots)-1, min(18, len(knots)), dtype=int)]\n    m = len(knots)\n    geom = make_pipeline(StandardScaler(), PolynomialFeatures(2))\n    speed = SplineTransformer(knots=knots[:, None], degree=1,\n                              extrapolation='constant', include_bias=True)\n    inputs = ColumnTransformer([('geom', geom, cols), ('speed', speed, ['froude'])])\n    cross = PolynomialFeatures((2, 2), interaction_only=True, include_bias=False)\n    base = make_pipeline(inputs, cross)\n    features = base.fit_transform(x)\n    keep = np.flatnonzero(cross.powers_[:, -m:].sum(axis=1) == 1)\n    select = ColumnTransformer([('tensor', 'passthrough', keep)])\n    Z = select.fit_transform(features)\n    powers = inputs.named_transformers_['geom'][-1].powers_\n    degree = powers.sum(axis=1)\n    envelope = np.maximum(knots / knots.max(), 0.28) ** 4\n    scale = Z[:, :m] @ envelope\n    A, b = Z / scale[:, None], y / scale\n    gram = A.T @ A\n    diff = np.diff(np.eye(m), axis=0)\n    best = np.inf\n    for curvature in (0.015, 0.15, 0.5):\n        weights = np.where(degree == 2, 1.0 / curvature, degree.astype(float))\n        weights[(degree == 2) & (powers.max(axis=1) == 1)] *= 2.0\n        for smooth in (0.0, 1.0, 12.0):\n            precision = np.eye(m) + smooth * diff.T @ diff\n            root = np.linalg.cholesky(precision).T / envelope\n            penalty = np.kron(np.diag(weights), root)[m:]\n            P = penalty.T @ penalty\n            for alpha in (0.08, 0.5, 3.0, 15.0, 60.0):\n                influence = solve(gram + alpha * P, A.T, assume_a='pos')\n                residual = b - A @ (influence @ b)\n                score = 0.0\n                for idx in folds:\n                    block = np.eye(len(idx)) - A[idx] @ influence[:, idx]\n                    error = solve(block, residual[idx], assume_a='sym') * scale[idx]\n                    score += error @ error\n                if score < best:\n                    best = score\n                    regularizer = np.sqrt(alpha) * penalty\n    reg = LinearRegression(fit_intercept=False, n_jobs=1)\n    reg.fit(np.vstack((A, regularizer)), np.r_[b, np.zeros(len(regularizer))])\n    return make_pipeline(base, select, reg)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "e41fa0fc93025b3dcd11302762e58df5bfb99051dcf15853ae6ad0d50b0fa83e",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11992,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5142,
+              "reasoning_output_tokens": 4188
+            }
+          ],
+          "seconds": 152.613
+        },
+        "idea": "Use a varying-coefficient polynomial regression with a separate baseline resistance at each speed and smoothly changing hull effects. Leave-one-hull-out validation selects curvature, smoothing and shrinkage using original-scale squared errors. This targets generalization to unseen designs directly. The fourth-power speed envelope is a modeling assumption. The entry is deterministic and uses only serializable sklearn components. Its improvement over the supplied scores remains unverified because execution was excluded.",
+        "source": "e72d32b7a1e04f80c814492e65ab376388e60d4895291f954016a530be0b48eb",
+        "packet": "ca3b67b26a9426a8721db77c818a8c4032542a81b6abfb6e35d844dd1c43fe32"
+      }
+    },
+    "motor": {
+      "source": "import numpy as np\nfrom scipy.linalg import cho_factor, cho_solve\nfrom scipy.optimize import minimize\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import Ridge\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import MinMaxScaler, PolynomialFeatures, SplineTransformer\n\n\ndef fit(x, y, *, metric, seed):\n    y = np.asarray(y, dtype=float).ravel()\n    clean = SimpleImputer(strategy='median', keep_empty_features=True)\n    X = clean.fit_transform(x)\n    terms, tags = [], {}\n    for j in range(2):\n        knots = np.unique(X[:, j])\n        ops = [MinMaxScaler(feature_range=(-1, 1))]\n        if len(knots) > 1:\n            ops.append(SplineTransformer(n_knots=5, degree=3, extrapolation='linear'))\n            if len(knots) > 36:\n                knots = np.linspace(knots[0], knots[-1], 36)\n            ops.append(SplineTransformer(knots=knots[:, None], degree=1))\n        for level, op in enumerate(ops, 1):\n            name = f'x{j}_{level}'\n            terms.append((name, op, [j]))\n            tags[name] = (level, 0) if j == 0 else (0, level)\n    basis = ColumnTransformer(terms, n_jobs=1)\n    B = basis.fit_transform(X)\n    codes = np.zeros((B.shape[1], 2), dtype=int)\n    for name, tag in tags.items():\n        codes[basis.output_indices_[name]] = tag\n    poly = PolynomialFeatures(2, interaction_only=True, include_bias=False)\n    A = poly.fit_transform(B)\n    powers = poly.powers_\n    valid = (powers @ (codes > 0) <= 1).all(axis=1)\n    labels = powers @ codes\n    groups, grams, scales = [], [], []\n    prior = np.array([1.0, 4.0, 1.0, 0.1])\n    for i, j in np.unique(labels[valid], axis=0):\n        if i == 3 and j == 3:\n            continue\n        idx = np.flatnonzero(valid & (labels == [i, j]).all(axis=1))\n        block = A[:, idx]\n        gram = block @ block.T\n        scale = prior[i] * prior[j] / max(gram.diagonal().mean(), 1e-10)\n        groups.append((f'g{i}_{j}', 'passthrough', idx))\n        grams.append(scale * gram)\n        scales.append(scale)\n    grams = np.asarray(grams)\n    eye = np.eye(len(y))\n    target = (y - y.mean()) / max(y.std(), 1e-12)\n\n    def objective(z):\n        w = np.exp(z)\n        K = eye + np.einsum('k,kij->ij', w, grams)\n        P = cho_solve(cho_factor(K), eye)\n        h = P.sum(axis=1)\n        P -= np.outer(h, h) / h.sum()\n        d = P.diagonal()\n        u = P @ target\n        e = u / d\n        loss = e @ e + 1e-16\n        grad = (P * (e * e / d)) @ P - np.outer(P @ (e / d), u)\n        g = 2 * w * np.einsum('kij,ij->k', grams, grad) / loss\n        return np.log(loss) + 0.0007 * (z @ z), g + 0.0014 * z\n\n    result = minimize(objective, np.zeros(len(groups)), jac=True,\n                      method='L-BFGS-B', bounds=[(-8, 8)] * len(groups),\n                      options={'maxiter': 45})\n    weights = np.sqrt(np.asarray(scales) * np.exp(result.x))\n    mapping = {group[0]: w for group, w in zip(groups, weights)}\n    select = ColumnTransformer(groups, transformer_weights=mapping, n_jobs=1)\n    reg = Ridge(alpha=1.0, solver='cholesky').fit(select.fit_transform(A), y)\n    return make_pipeline(clean, basis, poly, select, reg)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "07188c65f27da75d0ef04e6b105404a41b8e4d283210c28e8f3c656ead3d9295",
+          "events": {
+            "events": 5,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11919,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 4941,
+              "reasoning_output_tokens": 3774
+            }
+          ],
+          "seconds": 136.598
+        },
+        "idea": "Use multiscale tensor-product spline regression with separately regularized linear trends, smooth curves, local deviations, and interactions. Exact leave-one-out squared error tunes their relative strengths, with mild regularization to limit overfitting on 314 rows. This provides a distinct alternative to the previous Gaussian process and can capture abrupt load-dependent changes. The fitted pipeline contains only serializable sklearn components. Improvement over the previous RMSE remains unverified without the data.",
+        "source": "a83de81d2d223aa91a56508a55139b1d4729fca00f0f5ce3e05cf76c5a750123",
+        "packet": "c6683cdd8506959804f65bf50a1551b7855aa19448d5c98acd1ee9451fc0bd03"
+      }
+    },
+    "posts": {
+      "source": "import numpy as np\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import Ridge\nfrom sklearn.pipeline import Pipeline, make_pipeline\nfrom sklearn.preprocessing import OneHotEncoder, PolynomialFeatures, SplineTransformer\n\n\ndef _categorical():\n    return make_pipeline(\n        SimpleImputer(strategy='most_frequent'),\n        OneHotEncoder(handle_unknown='ignore', sparse_output=False),\n    )\n\n\ndef fit(x, y, *, metric, seed):\n    core = ['format', 'category', 'paid']\n    interactions = make_pipeline(\n        _categorical(),\n        PolynomialFeatures(degree=2, interaction_only=True, include_bias=False),\n    )\n    audience = make_pipeline(\n        SimpleImputer(strategy='median'),\n        SplineTransformer(n_knots=5, degree=2, knots='uniform',\n                          extrapolation='constant', include_bias=True),\n    )\n    hour = make_pipeline(\n        SimpleImputer(strategy='median'),\n        SplineTransformer(knots=np.linspace(0, 24, 7).reshape(-1, 1),\n                          degree=3, extrapolation='periodic', include_bias=True),\n    )\n    features = ColumnTransformer(\n        [\n            ('core', _categorical(), core),\n            ('interactions', interactions, core),\n            ('calendar', _categorical(), ['month', 'weekday']),\n            ('audience', audience, ['page_likes']),\n            ('hour', hour, ['hour']),\n        ],\n        transformer_weights={\n            'core': 1.0,\n            'interactions': 0.42,\n            'calendar': 0.35,\n            'audience': 0.7,\n            'hour': 0.55,\n        },\n    )\n    model = Pipeline([\n        ('features', features),\n        ('regressor', Ridge(alpha=12.0, solver='lsqr', tol=1e-7)),\n    ])\n    return model.fit(x, np.asarray(y, dtype=float).ravel())\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "efdc5e4d6416d08f9854fc7462e887dfdbe23116e4dea481fb88c4e7d142bf1c",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11776,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1423,
+              "reasoning_output_tokens": 834
+            }
+          ],
+          "seconds": 45.737
+        },
+        "idea": "Use a regularized additive regression with selected interactions instead of ExtraTrees. With only 274 observations, ridge shrinkage can reduce sensitivity to unusually high-reach posts. Format, category and paid status receive stronger emphasis, while calendar effects and interactions receive more shrinkage. Splines capture smooth audience-size effects and cyclic posting hours. Fitting reach directly aligns with RMSE. Improvement over the supplied scores remains unverified.",
+        "source": "d1f8c7a1ce48f5dc4ca26023f22f978136d4a55350d7835c7dfbfa86aded5fc8",
+        "packet": "4c12c288093d4e3f72b04e55254c632bf3ea1a10f2f6e037414035bce09a6e33"
+      }
+    },
+    "printing": {
+      "source": "import numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.ensemble import GradientBoostingClassifier\nfrom sklearn.impute import MissingIndicator, SimpleImputer\nfrom sklearn.pipeline import make_pipeline, make_union\nfrom sklearn.preprocessing import FunctionTransformer, OneHotEncoder\n\n\ndef missing_count():\n    return make_pipeline(\n        MissingIndicator(features='all', sparse=False),\n        FunctionTransformer(np.sum, kw_args={'axis': 1, 'keepdims': True})\n    )\n\n\ndef fit(x, y, *, metric, seed):\n    categorical = [\n        'grain_screened', 'proof_on_ctd_ink', 'blade_mfg',\n        'paper_type', 'ink_type', 'direct_steam', 'solvent_type',\n        'type_on_cylinder', 'press_type', 'press', 'unit_number',\n        'cylinder_size', 'paper_mill_location', 'plating_tank'\n    ]\n    categorical = [c for c in categorical if c in x.columns]\n    numeric = [c for c in x.columns if c not in categorical]\n\n    cat_pipe = make_pipeline(\n        FunctionTransformer(pd.DataFrame.astype, kw_args={'dtype': object}),\n        FunctionTransformer(pd.DataFrame.fillna, kw_args={'value': '?'}),\n        FunctionTransformer(np.asarray, kw_args={'dtype': str}),\n        FunctionTransformer(np.char.strip),\n        FunctionTransformer(np.char.upper),\n        FunctionTransformer(pd.DataFrame),\n        FunctionTransformer(pd.DataFrame.replace, kw_args={\n            'to_replace': ['', '?', 'NA', 'N/A', 'NAN', 'NULL', '<NA>'],\n            'value': np.nan\n        }),\n        make_union(\n            OneHotEncoder(handle_unknown='infrequent_if_exist',\n                          min_frequency=3, sparse_output=False),\n            missing_count(), n_jobs=1\n        )\n    )\n    num_pipe = make_pipeline(\n        FunctionTransformer(pd.DataFrame.apply, kw_args={\n            'func': pd.to_numeric, 'errors': 'coerce'\n        }),\n        FunctionTransformer(pd.DataFrame.replace, kw_args={\n            'to_replace': [np.inf, -np.inf], 'value': np.nan\n        }),\n        make_union(\n            SimpleImputer(strategy='median', add_indicator=True,\n                          keep_empty_features=True),\n            missing_count(), n_jobs=1\n        )\n    )\n    features = ColumnTransformer([\n        ('categorical', cat_pipe, categorical),\n        ('numeric', num_pipe, numeric)\n    ], n_jobs=1)\n    model = GradientBoostingClassifier(\n        loss='log_loss', n_estimators=120, learning_rate=0.04,\n        max_depth=3, max_leaf_nodes=6, min_samples_leaf=7,\n        subsample=0.8, max_features=0.5, random_state=seed\n    )\n    return make_pipeline(features, model).fit(x, np.asarray(y).ravel())\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "0c94a348f0dc2caf071184e2a8578ebe5fa2ff55205356f365ecf5e719f930f1",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 12139,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2335,
+              "reasoning_output_tokens": 1556
+            }
+          ],
+          "seconds": 69.293
+        },
+        "idea": "Use shallow stochastic gradient boosting to optimize log loss directly. The previous forest averaged 0.524 across folds, with appreciable variation. Conservative tree sizes, shrinkage and rare-category pooling aim to improve generalization to unseen jobs. Separate missing-field counts capture recording patterns alongside individual measurements. The proposed improvement is unverified because no training data or execution was available.",
+        "source": "234472f72a4dfb4f34df668574c9e82701e73ac35a69c8777e9c1a353769243d",
+        "packet": "3d07f8e8eb94d4c123f7e9047100d1d32e3560111aaa5787c41a8d4241f89964"
+      }
+    },
+    "requests": {
+      "source": "from sklearn.compose import ColumnTransformer\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.svm import SVC\n\n\ndef fit(x, y, *, metric, seed):\n    words = dict(\n        lowercase=True,\n        strip_accents='unicode',\n        token_pattern=r'(?u)\\b\\w+\\b',\n        binary=True,\n        use_idf=False,\n        norm='l2',\n    )\n    features = ColumnTransformer(\n        transformers=[\n            ('tokens', TfidfVectorizer(\n                **words, ngram_range=(1, 1),\n            ), 'utterance'),\n            ('patterns', TfidfVectorizer(\n                **words, ngram_range=(2, 3), min_df=2,\n            ), 'utterance'),\n            ('characters', TfidfVectorizer(\n                analyzer='char', ngram_range=(3, 5),\n                lowercase=True, strip_accents='unicode',\n                min_df=2, sublinear_tf=True, norm='l2',\n            ), 'utterance'),\n        ],\n        transformer_weights={\n            'tokens': 1.0, 'patterns': 0.65, 'characters': 0.85,\n        },\n        sparse_threshold=1.0,\n        n_jobs=1,\n    )\n    model = Pipeline([\n        ('features', features),\n        ('classifier', SVC(\n            kernel='linear', C=2.0, probability=True,\n            random_state=seed, cache_size=128,\n        )),\n    ])\n    return model.fit(x, y)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "51025cc4bced88b8c4eefc974595a861c75c8fa0ed811dfa73ca4ac96d3cae3f",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11812,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1498,
+              "reasoning_output_tokens": 1028
+            }
+          ],
+          "seconds": 43.52
+        },
+        "idea": "Use a linear support vector machine with binary word presence, recurring two- and three-word patterns, and character fragments spanning word boundaries. This emphasizes reusable intent cues while limiting memorization of rare food names. The supplied baseline averaged 95.2% accuracy. Improvement remains unverified because no training examples or execution were available.",
+        "source": "c62f5c3c6c265c82dd6ac3e1bc19731d756b168876d025465da6ddd02e965c2a",
+        "packet": "7c888a8bd57bac581577f0c11cc48b0828802759342ae38c6d6c33428033771e"
+      }
+    },
+    "rooms": {
+      "source": "import numpy as np\nfrom sklearn.ensemble import ExtraTreesClassifier\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.model_selection import GridSearchCV, RepeatedStratifiedKFold\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import FunctionTransformer\n\n\ndef signal_features(x, mode='raw'):\n    x = np.asarray(x, dtype=np.float64)\n    if mode == 'raw':\n        return x\n    mean = x.mean(axis=1, keepdims=True)\n    centered = x - mean\n    if mode == 'centered':\n        return np.hstack((x, centered, mean))\n    i, j = np.triu_indices(x.shape[1], k=1)\n    differences = x[:, i] - x[:, j]\n    averages = (x[:, i] + x[:, j]) * 0.5\n    return np.hstack((x, centered, differences, averages, mean))\n\n\ndef fit(x, y, *, metric, seed):\n    y = np.asarray(y).ravel()\n    model = Pipeline([\n        ('impute', SimpleImputer(strategy='median', keep_empty_features=True)),\n        ('features', FunctionTransformer(signal_features, validate=False)),\n        ('forest', ExtraTreesClassifier(\n            n_estimators=160, max_features='sqrt', min_samples_leaf=1,\n            bootstrap=False, random_state=seed, n_jobs=1)),\n    ])\n    smallest = int(np.unique(y, return_counts=True)[1].min())\n    if smallest >= 2:\n        cv = RepeatedStratifiedKFold(\n            n_splits=min(5, smallest), n_repeats=2, random_state=seed)\n        grid = {\n            'features__kw_args': [\n                {'mode': 'raw'},\n                {'mode': 'centered'},\n                {'mode': 'pairwise'},\n            ],\n            'forest__max_features': ['sqrt', 0.6],\n        }\n        search = GridSearchCV(\n            model, grid, scoring='accuracy', cv=cv, refit=False,\n            n_jobs=1, error_score='raise')\n        search.fit(x, y)\n        model.set_params(**search.best_params_)\n    model.set_params(forest__n_estimators=800)\n    return model.fit(x, y)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "f70246781af83ee2306abdfb9edf86ff9c4c943cff7bc28080e5cb60a99bb7f1",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11914,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1607,
+              "reasoning_output_tokens": 976
+            }
+          ],
+          "seconds": 46.303
+        },
+        "idea": "Use extremely randomized trees as a distinct alternative to the previous RBF SVM. Pairwise signal differences capture relative transmitter strengths while reducing sensitivity to shared signal shifts. Pairwise averages capture joint strength patterns. Repeated stratified cross-validation selects whether these features improve accuracy over raw readings, then an 800-tree forest reduces prediction variance. Improvement over the previous 98.49% mean accuracy remains unverified without the data.",
+        "source": "e073e71499c49f57be80c1fc249bba5f6c23680ed183e1fa35701e632450a711",
+        "packet": "87f140b8558062dce919b6a872b5810a3c697b3726396e4f7897da2f9bdb85f9"
+      }
+    },
+    "sounds": {
+      "source": "from sklearn.ensemble import ExtraTreesClassifier\n\n\ndef fit(x, y, *, metric, seed):\n    model = ExtraTreesClassifier(\n        n_estimators=800,\n        criterion='gini',\n        max_features='sqrt',\n        min_samples_leaf=2,\n        min_samples_split=4,\n        bootstrap=False,\n        class_weight=None,\n        random_state=seed,\n        n_jobs=1,\n    )\n    return model.fit(x, y)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "afbe26019c7a18a64d4848e94a4e448a3061cddbda37fdbbd3639dd9660bcf84",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 11726,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 487,
+              "reasoning_output_tokens": 301
+            }
+          ],
+          "seconds": 22.031
+        },
+        "idea": "Replace the RBF SVM with extremely randomized trees to capture nonlinear MFCC interactions and reduce dependence on correlated coefficients. Randomized thresholds and a minimum leaf size of two aim to limit recording-specific overfitting. Unweighted training targets overall accuracy. Improvement on unseen recordings remains unverified.",
+        "source": "0b64ee1aa5e550ccf5743c55c6d95423d46eebf20defbcc497491d7080432ebc",
+        "packet": "8603fea8d7be9064eab7dd38db62cadcb471c2feac82d36e463f5b5bce58559b"
+      }
+    },
+    "temperature": {
+      "source": "import numpy as np\nimport pandas as pd\nfrom sklearn.base import BaseEstimator, RegressorMixin\nfrom sklearn.ensemble import HistGradientBoostingRegressor\nfrom sklearn.utils.parallel import _get_threadpool_controller\n\n\nclass WeatherRegressor(RegressorMixin, BaseEstimator):\n    def __init__(self, seed=0):\n        self.seed = seed\n\n    def _prepare(self, x, training=False):\n        a = x.loc[:, self.columns_].astype(float).replace([np.inf, -np.inf], np.nan)\n        high = a['LDAPS_Tmax_lapse']\n        low = a['LDAPS_Tmin_lapse']\n        today = a['Present_Tmax']\n        morning = a['Present_Tmin']\n        if training:\n            self.delta_ = (high - today).median()\n            self.fallback_ = high.fillna(today).median()\n        forecast = high.fillna(today + self.delta_).fillna(self.fallback_)\n        base = 0.82 * forecast + 0.18 * today.fillna(forecast)\n        site = pd.MultiIndex.from_frame(a[['lat', 'lon']])\n        cc = ['LDAPS_CC' + str(i) for i in range(1, 5)]\n        ppt = ['LDAPS_PPT' + str(i) for i in range(1, 5)]\n        a['high_change'] = high - today\n        a['low_change'] = low - morning\n        a['forecast_range'] = high - low\n        a['present_range'] = today - morning\n        a['range_change'] = a['forecast_range'] - a['present_range']\n        a['warming'] = high - morning\n        a['cloud_day'] = a[cc[1:3]].mean(axis=1)\n        a['cloud_mean'] = a[cc].mean(axis=1)\n        a['cloud_trend'] = a[cc[2:]].mean(axis=1) - a[cc[:2]].mean(axis=1)\n        a['rain_total'] = np.log1p(a[ppt].clip(lower=0).sum(axis=1, min_count=1))\n        a['rain_day'] = a[ppt[1:3]].sum(axis=1, min_count=1)\n        a['humidity_range'] = a['LDAPS_RHmax'] - a['LDAPS_RHmin']\n        a['vpd'] = 0.6108 * np.exp(17.27 * high / (high + 237.3)) * (1 - a['LDAPS_RHmin'] / 100)\n        a['sun_dry'] = (1 - a['cloud_day']) * a['vpd']\n        return a, base.to_numpy(), site\n\n    def fit(self, x, y):\n        self.columns_ = list(x.columns)\n        a, base, site = self._prepare(x, True)\n        residual = pd.Series(np.asarray(y, dtype=float).ravel() - base, index=site)\n        self.bias_ = residual.mean()\n        groups = (residual - self.bias_).groupby(level=[0, 1])\n        self.offsets_ = groups.sum() / (groups.count() + 12.0)\n        target = residual.to_numpy() - self.bias_ - self.offsets_.reindex(site).fillna(0).to_numpy()\n        self.model_ = HistGradientBoostingRegressor(\n            loss='squared_error', learning_rate=0.04, max_iter=95,\n            max_leaf_nodes=5, max_depth=3, min_samples_leaf=max(15, len(a) // 25),\n            l2_regularization=35.0, max_bins=64, max_features=0.8,\n            early_stopping=False, random_state=self.seed)\n        with _get_threadpool_controller().limit(limits=1):\n            self.model_.fit(a, target)\n        return self\n\n    def predict(self, x):\n        a, base, site = self._prepare(x)\n        offset = self.offsets_.reindex(site).fillna(0).to_numpy()\n        with _get_threadpool_controller().limit(limits=1):\n            correction = self.model_.predict(a)\n        return base + self.bias_ + offset + correction\n\n\ndef fit(x, y, *, metric, seed):\n    return WeatherRegressor(seed=seed).fit(x, y)\n",
+      "receipt": {
+        "agent": {
+          "engine": "codex",
+          "requested_model": "gpt-6.3-astra",
+          "effort": "high",
+          "prompt": "806806181cf029d3ae6aee6dc8176b63e631acb01671ad2d96f24cbbf890d518",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 12532,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2702,
+              "reasoning_output_tokens": 1609
+            }
+          ],
+          "seconds": 70.437
+        },
+        "idea": "Replace kernel ridge with shallow, regularized histogram gradient boosting. Start from a forecast–persistence blend, estimate shrunk site biases, and learn nonlinear weather corrections using temperature changes, daytime cloud cover, rainfall and vapor pressure deficit. Native missing-value handling and conservative tree complexity target the temporal instability seen in development. Improvement remains unverified because no execution or additional validation was performed.",
+        "source": "7030663452a85120c047f9b600f25b28d042b4f9b3eae08ff8acfd20ef94d6a2",
+        "packet": "fc1c402c3274bd09e11d517201075febc99583c070b2ef98b7c9b7fd35160277"
+      }
+    }
+  }
+}

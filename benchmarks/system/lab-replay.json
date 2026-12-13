@@ -1,0 +1,515 @@
+{
+  "scope": "rehearsal",
+  "development": [
+    "hulls",
+    "effluent",
+    "requests",
+    "fruit"
+  ],
+  "cycles": [
+    "knowledge",
+    "skill",
+    "coordination",
+    "proposer"
+  ],
+  "events": [
+    {
+      "action": "baseline",
+      "registration": "5caa878869b409ea97ba4bda1ec6047054cbc0dec2ba105621d64eddf2360313",
+      "previous": null,
+      "active": {
+        "general": {
+          "depth": 5,
+          "queries": [],
+          "skill": {},
+          "lessons": [],
+          "instability": 0.5,
+          "components": 3,
+          "extend": [],
+          "priorities": [
+            "knowledge",
+            "skill",
+            "coordination"
+          ]
+        },
+        "specialists": {}
+      },
+      "version": "480951a917e15616662f6b6a06d1c3099871fae1bc9437e148d21283bfebf386"
+    },
+    {
+      "action": "keep",
+      "round": 0,
+      "proposal": "09cfbf6b894d2c6130863ccfda09407df35608dfb50b1765be873e2c7f10c8f7",
+      "result": {
+        "accept": false,
+        "reason": "insufficient_families",
+        "families": {
+          "uci-1125": 0.0,
+          "uci-422": 0.0
+        },
+        "lower": 0.0,
+        "upper": 0.0,
+        "mean": 0.0,
+        "unaffected": 0
+      },
+      "rows": [
+        {
+          "family": "uci-1125",
+          "eligible": true,
+          "higher": false,
+          "old": 0.3001731009794179,
+          "new": 0.3001731009794179,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.3001731009794179,
+              "control": 0.3193307353263967,
+              "higher": false,
+              "failed": [],
+              "folds": "8c75578d08d95a9ff8f6341b9681664a75773b48889720c26f76260dab7deadb",
+              "rows": {
+                "dev": "196d7fa2fdec849b1d7150a51294cd742ce19030821c974d97b0136e906cde7b",
+                "confirm": "4b06a613e3fcbb3cf170ad4a9a3fe88b5cc0611ef8c53b96276ee7f7934c68a3",
+                "audit": "2a296e84ed3940b3d35bb9af32c8f9c719c517f44d056f042feecd783670999c"
+              },
+              "fits": 16,
+              "report": "d6cee4c2a83d8b50bf7ed615a201a504edd8e24a48028a3f41830e591572b29f",
+              "seconds": 10.273
+            },
+            {
+              "score": 0.3001731009794179,
+              "control": 0.3193307353263967,
+              "higher": false,
+              "failed": [],
+              "folds": "8c75578d08d95a9ff8f6341b9681664a75773b48889720c26f76260dab7deadb",
+              "rows": {
+                "dev": "196d7fa2fdec849b1d7150a51294cd742ce19030821c974d97b0136e906cde7b",
+                "confirm": "4b06a613e3fcbb3cf170ad4a9a3fe88b5cc0611ef8c53b96276ee7f7934c68a3",
+                "audit": "2a296e84ed3940b3d35bb9af32c8f9c719c517f44d056f042feecd783670999c"
+              },
+              "fits": 16,
+              "report": "e16d7c4a3f1714c87340e281ec7ec5f54f9839b50b2fd33d7f41d411d78f709f",
+              "seconds": 10.193
+            }
+          ]
+        },
+        {
+          "family": "uci-422",
+          "eligible": true,
+          "higher": true,
+          "old": 0.984,
+          "new": 0.984,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.984,
+              "control": 0.98,
+              "higher": true,
+              "failed": [],
+              "folds": "2d1f809be616a69a709b1fad6a48ccdb660f06e98ad0f05490b44832bc1424ff",
+              "rows": {
+                "dev": "5fc64739cddf1e1ca1235fc209f57328fc0f8214e6e9f7339ffbb1712999664d",
+                "confirm": "569bc7dea8b46a89a4a34f9a89d29f3a5766429a6e92a7ef657bcc987d8624f2",
+                "audit": "3884578a4f0ca751db1cf3e37513964ae6671cad462d26f7d921e79ce1a0be6d"
+              },
+              "fits": 16,
+              "report": "c093cc8021a85c8d91fae70e88af315b5f46a768893898d79c8631d4d86f381e",
+              "seconds": 3.7430000000000003
+            },
+            {
+              "score": 0.984,
+              "control": 0.98,
+              "higher": true,
+              "failed": [],
+              "folds": "2d1f809be616a69a709b1fad6a48ccdb660f06e98ad0f05490b44832bc1424ff",
+              "rows": {
+                "dev": "5fc64739cddf1e1ca1235fc209f57328fc0f8214e6e9f7339ffbb1712999664d",
+                "confirm": "569bc7dea8b46a89a4a34f9a89d29f3a5766429a6e92a7ef657bcc987d8624f2",
+                "audit": "3884578a4f0ca751db1cf3e37513964ae6671cad462d26f7d921e79ce1a0be6d"
+              },
+              "fits": 16,
+              "report": "12ed37848308cdd228eb4771a77fb0847234c9a3a0a67945c05a521383d09d59",
+              "seconds": 3.724
+            }
+          ]
+        }
+      ],
+      "replay": true,
+      "previous": "dcdfde8ece866e6ccb4c0580c8b7e546b73270e5cbb5ab3c8fddefb972cce271",
+      "active": {
+        "general": {
+          "depth": 5,
+          "queries": [],
+          "skill": {},
+          "lessons": [],
+          "instability": 0.5,
+          "components": 3,
+          "extend": [],
+          "priorities": [
+            "knowledge",
+            "skill",
+            "coordination"
+          ]
+        },
+        "specialists": {}
+      },
+      "version": "480951a917e15616662f6b6a06d1c3099871fae1bc9437e148d21283bfebf386"
+    },
+    {
+      "action": "keep",
+      "round": 1,
+      "proposal": "aa08d7531400a3da14abb260bff95796cccb21690fb7e4b3ffa9c1c8a45f2b54",
+      "result": {
+        "accept": false,
+        "reason": "insufficient_families",
+        "families": {
+          "uci-406": 0.0
+        },
+        "lower": 0.0,
+        "upper": 0.0,
+        "mean": 0.0,
+        "unaffected": 1
+      },
+      "rows": [
+        {
+          "family": "uci-406",
+          "eligible": true,
+          "higher": true,
+          "old": 0.785063752276867,
+          "new": 0.785063752276867,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.785063752276867,
+              "control": 0.7030965391621129,
+              "higher": true,
+              "failed": [],
+              "folds": "76f65b27ab74673df53e3479612c1d9bfb1d69056408a4f9ed00c66b90fe2a2d",
+              "rows": {
+                "dev": "0c59dda036d5559eb6c5dfa6346270b0c8b5767d246a20e11779dc8b278babf8",
+                "confirm": "a40681f23c85e3f6c828423827ad49f281a261b7325295e75bccc033f3b57a33",
+                "audit": "702b1d83061431b5ebdb700b2a3a1973073241d0dad9fe201ff118536e02fc6c"
+              },
+              "fits": 16,
+              "report": "c281b67e48cb3eb2d5dac11dcd240e1b81369ef31b038e03a3f15c8c668b464b",
+              "seconds": 3.468
+            },
+            {
+              "score": 0.785063752276867,
+              "control": 0.7030965391621129,
+              "higher": true,
+              "failed": [],
+              "folds": "76f65b27ab74673df53e3479612c1d9bfb1d69056408a4f9ed00c66b90fe2a2d",
+              "rows": {
+                "dev": "0c59dda036d5559eb6c5dfa6346270b0c8b5767d246a20e11779dc8b278babf8",
+                "confirm": "a40681f23c85e3f6c828423827ad49f281a261b7325295e75bccc033f3b57a33",
+                "audit": "702b1d83061431b5ebdb700b2a3a1973073241d0dad9fe201ff118536e02fc6c"
+              },
+              "fits": 16,
+              "report": "817d9bdb3c601036d38d1a1d0fb571d621eff4155058e766b0a0d12dbd316935",
+              "seconds": 3.4619999999999997
+            }
+          ]
+        },
+        {
+          "family": "uci-607",
+          "eligible": false,
+          "higher": false,
+          "old": 0.01996411756285137,
+          "new": 0.01996411756285137,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.01996411756285137,
+              "control": 0.06067996692787961,
+              "higher": false,
+              "failed": [],
+              "folds": "033e1f756dfa6cd2ef44ed05da490c83c6d4b0cfe476027cc06ad1f0b8300c09",
+              "rows": {
+                "dev": "d0c1f0a8f84691b0c5659b895ecfd34f959c38c631ea832585f9a2e5187b7897",
+                "confirm": "622f17ce36ee42583facbb6efedcfe0f303320378d0c22895786b7b8a66455e4",
+                "audit": "f8a2e7ed20d8fa59024a00aa764b0c25074cdea2b9e7dc4441f3d86532f93771"
+              },
+              "fits": 16,
+              "report": "0f1d34071959cafa7abd8a5d4195c139d44586197e8b1f81769c58598921af04",
+              "seconds": 2.644
+            },
+            {
+              "score": 0.01996411756285137,
+              "control": 0.06067996692787961,
+              "higher": false,
+              "failed": [],
+              "folds": "033e1f756dfa6cd2ef44ed05da490c83c6d4b0cfe476027cc06ad1f0b8300c09",
+              "rows": {
+                "dev": "d0c1f0a8f84691b0c5659b895ecfd34f959c38c631ea832585f9a2e5187b7897",
+                "confirm": "622f17ce36ee42583facbb6efedcfe0f303320378d0c22895786b7b8a66455e4",
+                "audit": "f8a2e7ed20d8fa59024a00aa764b0c25074cdea2b9e7dc4441f3d86532f93771"
+              },
+              "fits": 16,
+              "report": "1509535975420656371d1da964c57497f4d851f067538b274ca155565a8e6281",
+              "seconds": 2.646
+            }
+          ]
+        }
+      ],
+      "replay": true,
+      "previous": "f2c7067b7a62d9d53d4884260adc103b709b5e610e7b591b7c9e31abe09efeb8",
+      "active": {
+        "general": {
+          "depth": 5,
+          "queries": [],
+          "skill": {},
+          "lessons": [],
+          "instability": 0.5,
+          "components": 3,
+          "extend": [],
+          "priorities": [
+            "knowledge",
+            "skill",
+            "coordination"
+          ]
+        },
+        "specialists": {}
+      },
+      "version": "480951a917e15616662f6b6a06d1c3099871fae1bc9437e148d21283bfebf386"
+    },
+    {
+      "action": "keep",
+      "round": 2,
+      "proposal": "6987b0f9fcb4a92712549fa757c8b1ca34b15578b8eda70f0230ca8e20f3f82b",
+      "result": {
+        "accept": false,
+        "reason": "insufficient_families",
+        "families": {
+          "uci-368": 0.0,
+          "uci-514": 0.0
+        },
+        "lower": 0.0,
+        "upper": 0.0,
+        "mean": 0.0,
+        "unaffected": 0
+      },
+      "rows": [
+        {
+          "family": "uci-368",
+          "eligible": true,
+          "higher": false,
+          "old": 20553.23661692306,
+          "new": 20553.23661692306,
+          "error": null,
+          "measurements": [
+            {
+              "score": 20553.23661692306,
+              "control": 20553.23661692306,
+              "higher": false,
+              "failed": [],
+              "folds": "bf803596a601388ed4979ebf9544afb648f3055fab4d74517adddd0f5780b6ae",
+              "rows": {
+                "dev": "10d950b967ba1cbe75d0ff26ed908e361ce9e37b8de5a1239d43b52880569163",
+                "confirm": "2e7d0592bc4c80ea48bc227779bac05f85a2e212b9b22a6793da7b58582e7e44",
+                "audit": "b9030d4d0a5a1db431151eaa356803458e504e949d7db5f45f3d90ecf52714a2"
+              },
+              "fits": 16,
+              "report": "c634e703d9abbccb0af1c3ffdf86694c659f2548b99027a5992c45ebfcc57615",
+              "seconds": 2.5549999999999997
+            },
+            {
+              "score": 20553.23661692306,
+              "control": 20553.23661692306,
+              "higher": false,
+              "failed": [],
+              "folds": "bf803596a601388ed4979ebf9544afb648f3055fab4d74517adddd0f5780b6ae",
+              "rows": {
+                "dev": "10d950b967ba1cbe75d0ff26ed908e361ce9e37b8de5a1239d43b52880569163",
+                "confirm": "2e7d0592bc4c80ea48bc227779bac05f85a2e212b9b22a6793da7b58582e7e44",
+                "audit": "b9030d4d0a5a1db431151eaa356803458e504e949d7db5f45f3d90ecf52714a2"
+              },
+              "fits": 16,
+              "report": "582e52eae7b28478e42a0d48132c9ead5212add7bbf2f7e87a084f26b5f0490a",
+              "seconds": 2.706
+            }
+          ]
+        },
+        {
+          "family": "uci-514",
+          "eligible": true,
+          "higher": false,
+          "old": 1.776934547292796,
+          "new": 1.776934547292796,
+          "error": null,
+          "measurements": [
+            {
+              "score": 1.776934547292796,
+              "control": 2.002481810073193,
+              "higher": false,
+              "failed": [],
+              "folds": "f721aca513b5239c5d5ad6b3b486eaac282bfdd536ccdc432c63fdc4f71ce670",
+              "rows": {
+                "dev": "c70026ab1ba646f4495e022376bc2882517bbbf56c93a880e42f64186861f3df",
+                "confirm": "47b25e9ede00a37343a63fbf53a73d0f5ff2dfc9a0f889f1f3ad923ad1b7b00d",
+                "audit": "cdb4347813e3bbd383a544d3e53011ea825ab8d39e38dee667a4bd4707ba5d3d"
+              },
+              "fits": 16,
+              "report": "4a383cb81d34aba33b45f619beff067c66937c0468487700e9fdc120c1d58781",
+              "seconds": 3.599
+            },
+            {
+              "score": 1.776934547292796,
+              "control": 2.002481810073193,
+              "higher": false,
+              "failed": [],
+              "folds": "f721aca513b5239c5d5ad6b3b486eaac282bfdd536ccdc432c63fdc4f71ce670",
+              "rows": {
+                "dev": "c70026ab1ba646f4495e022376bc2882517bbbf56c93a880e42f64186861f3df",
+                "confirm": "47b25e9ede00a37343a63fbf53a73d0f5ff2dfc9a0f889f1f3ad923ad1b7b00d",
+                "audit": "cdb4347813e3bbd383a544d3e53011ea825ab8d39e38dee667a4bd4707ba5d3d"
+              },
+              "fits": 16,
+              "report": "3948a94d1c4730b8893a69606d26764b95de45825085fa83fd467488d9225ac7",
+              "seconds": 3.582
+            }
+          ]
+        }
+      ],
+      "replay": true,
+      "previous": "4c8ebc2830d19c01dd8a7b718236a25c70bfbd0aa3c3325403c62f3302bb5b7a",
+      "active": {
+        "general": {
+          "depth": 5,
+          "queries": [],
+          "skill": {},
+          "lessons": [],
+          "instability": 0.5,
+          "components": 3,
+          "extend": [],
+          "priorities": [
+            "knowledge",
+            "skill",
+            "coordination"
+          ]
+        },
+        "specialists": {}
+      },
+      "version": "480951a917e15616662f6b6a06d1c3099871fae1bc9437e148d21283bfebf386"
+    },
+    {
+      "action": "keep",
+      "round": 3,
+      "proposal": "13328aab563d8f62d91fc8b4605f0e61dddd59c8a1f40eac9f4aacfbcb6a1c89",
+      "result": {
+        "accept": false,
+        "reason": "insufficient_families",
+        "families": {
+          "uci-32": 0.0,
+          "uci-178": 0.0
+        },
+        "lower": 0.0,
+        "upper": 0.0,
+        "mean": 0.0,
+        "unaffected": 0
+      },
+      "rows": [
+        {
+          "family": "uci-32",
+          "eligible": true,
+          "higher": false,
+          "old": 0.5079301494314461,
+          "new": 0.5079301494314461,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.5079301494314461,
+              "control": 0.6573893860751104,
+              "higher": false,
+              "failed": [],
+              "folds": "ff4e8686b796307d4ce385403f4d129180071bd585b3cb19817a0908e4fe4c79",
+              "rows": {
+                "dev": "8eff50f4399052b2cfe37c613d870ac17ea7e031c13a01651c6e24482e23d1e0",
+                "confirm": "f4ff79fe912eed2d2ef2c62297e796d3d4b9eea60668445f3a1745dd84a55343",
+                "audit": "1fd65c231f33ad64d3fcb939a1cb48749274548c3284ad74699baf92f3d3e734"
+              },
+              "fits": 16,
+              "report": "3b52adf8a213ee238aae0b605b02ebf110516709480ebd5732576fcef962d2e7",
+              "seconds": 3.18
+            },
+            {
+              "score": 0.5079301494314461,
+              "control": 0.6573893860751104,
+              "higher": false,
+              "failed": [],
+              "folds": "ff4e8686b796307d4ce385403f4d129180071bd585b3cb19817a0908e4fe4c79",
+              "rows": {
+                "dev": "8eff50f4399052b2cfe37c613d870ac17ea7e031c13a01651c6e24482e23d1e0",
+                "confirm": "f4ff79fe912eed2d2ef2c62297e796d3d4b9eea60668445f3a1745dd84a55343",
+                "audit": "1fd65c231f33ad64d3fcb939a1cb48749274548c3284ad74699baf92f3d3e734"
+              },
+              "fits": 16,
+              "report": "b1690acef45df417ef3fd0b75889a1a9c4b31e8e232545faf634cb190b967d75",
+              "seconds": 3.1740000000000004
+            }
+          ]
+        },
+        {
+          "family": "uci-178",
+          "eligible": true,
+          "higher": true,
+          "old": 0.949748743718593,
+          "new": 0.949748743718593,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.949748743718593,
+              "control": 0.914572864321608,
+              "higher": true,
+              "failed": [],
+              "folds": "b629e9f2c54f4f346c5e3741f6ada04650036b4019511b8a41882a3baed5857d",
+              "rows": {
+                "dev": "38b74087d1a1b3c720c27ad27616019f79456ab1d6edc75b806f10ab1629fba8",
+                "confirm": "1a8980904435040432ec519baab1ec26a6369a112c532a5ce131087819b81ea0",
+                "audit": "2cd12cd7de9efb6e01845d78b948c351c9f7c3342d87a2f6ebf9845978cb654f"
+              },
+              "fits": 16,
+              "report": "c55d789181bea449f7d9b32ae6dd7dc8a76341946deb65382037d540aed853e3",
+              "seconds": 24.566
+            },
+            {
+              "score": 0.949748743718593,
+              "control": 0.914572864321608,
+              "higher": true,
+              "failed": [],
+              "folds": "b629e9f2c54f4f346c5e3741f6ada04650036b4019511b8a41882a3baed5857d",
+              "rows": {
+                "dev": "38b74087d1a1b3c720c27ad27616019f79456ab1d6edc75b806f10ab1629fba8",
+                "confirm": "1a8980904435040432ec519baab1ec26a6369a112c532a5ce131087819b81ea0",
+                "audit": "2cd12cd7de9efb6e01845d78b948c351c9f7c3342d87a2f6ebf9845978cb654f"
+              },
+              "fits": 16,
+              "report": "ad8d9330a10aa999b216715dde6d694f2fd6b2d401adc063913c9843a5390b9b",
+              "seconds": 25.195
+            }
+          ]
+        }
+      ],
+      "replay": true,
+      "previous": "a1ca1655268d2a71be064a473eea77fa0e5a45ae6d5b547391a5e328713fdb14",
+      "active": {
+        "general": {
+          "depth": 5,
+          "queries": [],
+          "skill": {},
+          "lessons": [],
+          "instability": 0.5,
+          "components": 3,
+          "extend": [],
+          "priorities": [
+            "knowledge",
+            "skill",
+            "coordination"
+          ]
+        },
+        "specialists": {}
+      },
+      "version": "480951a917e15616662f6b6a06d1c3099871fae1bc9437e148d21283bfebf386"
+    }
+  ]
+}

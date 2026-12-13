@@ -1,0 +1,25 @@
+{
+  "scope": "simulated mechanism test only",
+  "actions": [
+    "baseline",
+    "promote",
+    "rollback"
+  ],
+  "comparison": {
+    "accept": true,
+    "reason": "accepted",
+    "families": {
+      "simulation-sine": 0.3268928490004689,
+      "simulation-exponential": 0.383656686864976,
+      "simulation-saturation": 0.4437100165948983,
+      "simulation-cosine": 0.36974114961310617,
+      "simulation-elbow": 0.3696985749081348
+    },
+    "lower": 0.34680676175490355,
+    "upper": 0.41411395486118713,
+    "mean": 0.3787398553963168,
+    "unaffected": 1
+  },
+  "rollback": "480951a917e15616662f6b6a06d1c3099871fae1bc9437e148d21283bfebf386",
+  "supervisor": "4eb0251a72fa5ba0c157aca5a92043505f49fe3414fd4da414ff61ab72440bae"
+}

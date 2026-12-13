@@ -111,16 +111,34 @@ def brief(args):
     from ml_system.campaign import briefing
     if not args.text.strip() or args.limit < 1:
         raise ValueError("Provide a nonempty brief and a positive limit")
+    if getattr(args, "reranker", None) and not args.encoder:
+        raise ValueError("A local reranker requires --encoder")
+    if getattr(args, "encoder", None) and not args.semantic:
+        raise ValueError("Use --encoder together with --semantic")
+    if getattr(args, "with_code", False) and not args.semantic:
+        raise ValueError("Use --with-code together with --semantic")
     if getattr(args, "semantic", False):
         from ml_system.semantic import retrieve
         if args.source != "all" or args.with_trials:
             raise ValueError("Semantic retrieval already includes all source types and local trials")
         if set(args.available) & set(args.unavailable):
             raise ValueError("Contradictory capabilities")
-        items = retrieve(args.text, profile={"available": args.available, "unavailable": args.unavailable},
-                         limit=args.limit, exclude=args.exclude)
+        profile = {"available": args.available, "unavailable": args.unavailable}
+        if args.encoder:
+            from ml_system.semantic_dense import batch
+            result = batch([args.text], encoder=args.encoder, reranker=args.reranker, device=args.device,
+                           profile=profile, limit=args.limit, exclude=args.exclude)[0]
+            items = result["reranked" if args.reranker else "fused"]
+        else:
+            items = retrieve(args.text, profile=profile, limit=args.limit, exclude=args.exclude)
+        extra = {}
+        if args.with_code:
+            from ml_system.code_analogies import connect
+            extra["code"] = connect(args.text, items, exclude=args.exclude, limit=args.limit)
+            if args.exclude:
+                extra["code_policy"] = "Excluded source lineages disable notebook examples"
         if args.json:
-            print(json.dumps({"matches": items}, indent=2, ensure_ascii=False))
+            print(json.dumps({"matches": items, **extra}, indent=2, ensure_ascii=False))
         elif not items:
             print("No supported analogy. Keep the data-only hypothesis.")
         else:
@@ -129,6 +147,10 @@ def brief(args):
                 print(item["mechanism"], item["experiment"], item["scope"], item["source"], sep="\n")
                 if item["missing"]:
                     print("Check prerequisites · " + ", ".join(item["missing"]))
+            for snippet in extra.get("code", []):
+                print(" → ".join(snippet["edge"]), snippet["source"], snippet["interpretation"], sep="\n")
+            if "code_policy" in extra:
+                print(extra["code_policy"])
         return
     cards, checksum = briefing.catalog()
     result = briefing.search(cards, args.text, args.available, args.unavailable,
@@ -218,6 +240,10 @@ def main():
     plan.add_argument("--source", choices=("all", "paper", "competition"), default="all")
     plan.add_argument("--limit", type=int, default=2, help="Results per category")
     plan.add_argument("--exclude", action="append", default=[], help="Exclude a source slug from ideas and trials")
+    plan.add_argument("--encoder", type=Path, help="Local BGE-M3 directory")
+    plan.add_argument("--reranker", type=Path, help="Local BGE reranker v2 M3 directory")
+    plan.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    plan.add_argument("--with-code", action="store_true", help="Trace compatible notebook call sites")
     plan.add_argument("--semantic", action="store_true", help="Hybrid multilingual retrieval with lineage filtering")
     plan.add_argument("--with-trials", action="store_true", help="Include local experiments and failed transfers")
     plan.add_argument("--json", action="store_true", help="Return all evidence fields")

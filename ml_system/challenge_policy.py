@@ -32,7 +32,9 @@ def contract(config, frame):
     task = task_from(cfg)
     if task.multi_target:
         raise ValueError("The challenge adapter currently requires one target")
-    if (task.group is not None) != (task.split == "group") or (task.time is not None) != (task.split == "time"):
+    if ((task.time is not None) != (task.split == "time") or (task.split == "group" and not task.group)
+            or (task.split == "iid" and task.group is not None)
+            or (task.group is not None and task.group == task.time)):
         raise ValueError("Declare the split key appropriate to the split")
     if task.target in {task.time, task.group} or type(task.gap) is not int:
         raise ValueError("Invalid split key or gap")
@@ -40,7 +42,7 @@ def contract(config, frame):
     if clocks:
         if not task.time or any(not isinstance(c, str) or not c or c not in frame for c in clocks):
             raise ValueError("Release and label clocks require named columns and a time split")
-        if len(set(clocks)) != len(clocks) or set(clocks) & {task.target, task.time, task.text, *task.features}:
+        if len(set(clocks)) != len(clocks) or set(clocks) & {task.target, task.group, task.time, task.text, *task.features}:
             raise ValueError("Keep the clock columns separate from the task inputs")
         cfg["task"] = {**cfg["task"], "drop": list(dict.fromkeys([*task.drop, *clocks]))}
         task = task_from(cfg)
@@ -95,12 +97,24 @@ def partition(frame, cfg):
         order = np.arange(len(frame))
         np.random.default_rng(cfg["seed"]).shuffle(unique)
 
+    first = None
+    if task.time and task.group:
+        first = pd.Series(units).groupby(frame[task.group].to_numpy(), sort=False).transform("min").to_numpy()
+
+    def new_entities(rows):
+        if first is None:
+            return rows
+        eligible = rows[first[rows] >= units[rows].min()]
+        if not len(eligible):
+            raise ValueError("No newly observed entities in a required time window")
+        return eligible
+
     def cut(values):
         end = len(values) - max(1, len(values) // 4)
         if end <= task.gap:
             raise ValueError("Not enough units for held partitions and gaps")
         held = order[np.isin(units[order], values[end:])]
-        return values[:end-task.gap], held
+        return values[:end-task.gap], new_entities(held)
 
     remaining, audit = cut(unique)
     remaining, confirm = cut(remaining)
@@ -130,6 +144,9 @@ def partition(frame, cfg):
         splits = []
         for a, b in segments:
             val = rows(b)
+            if first is not None:
+                cohort = new_entities(dev[val])
+                val = val[np.isin(dev[val], cohort)]
             kept_indices = purge(dev[rows(a)], dev[val])
             train = np.flatnonzero(np.isin(dev, kept_indices))
             splits.append((train, val))
@@ -182,11 +199,30 @@ def screen(cfg, control, arms):
     return dict(finalist=finalist, development=results)
 
 
+def grouped_time_blocks(units, groups):
+    """Treat time blocks connected by a repeated entity as one bootstrap unit."""
+    parent = list(range(int(max(units))+1))
+
+    def root(k):
+        while parent[k] != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+
+    seen = {}
+    for unit, group in zip(units, groups, strict=True):
+        prior = seen.setdefault(group, unit)
+        parent[root(unit)] = root(prior)
+    return np.asarray([root(u) for u in units])
+
+
 def confirm(cfg, frame, labels, control, challenger):
     task = task_from(cfg)
     units = keys(frame, task)
     if task.time:
         units = np.unique(units, return_inverse=True)[1] // cfg["time_block"]
+        if task.group:
+            units = grouped_time_blocks(units, frame[task.group])
     estimate = paired(task, task.target_values(frame), labels, units,
                       {"selected": challenger, "control": control}, {"control": ["control"]},
                       draws=1000, seed=cfg["seed"] + 2)

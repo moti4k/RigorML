@@ -36,10 +36,12 @@ def evaluate(args):
                 raise ValueError("Entry changed")
         if not (root / "run.json").exists():
             lab.begin(root, csv, config(row, seed), family=row["family"], purpose=opts.purpose, control=entry,
+                      branches=opts.branches, retrieval=not opts.no_retrieval,
                       route=opts.route, image=bool(row.get("image_shape")))
         run = Run(root)
         meta = run.run["lab"]
         if (run.run["source_sha256"] != sha(csv) or run.cfg["seed"] != seed or meta["purpose"] != opts.purpose
+                or meta["branches"] != opts.branches or meta["retrieval"] != (not opts.no_retrieval and opts.branches != "a")
                 or meta["route"] != opts.route or run.attempt("control")["script"] != (sha(entry) if entry else None)):
             raise ValueError("Output directory belongs to another panel")
         report = lab.resume(root, opts.stage)
@@ -56,7 +58,8 @@ def evaluate(args):
         record = dict(key=key, seed=seed, metric=run.task.metric, family=row["family"],
                       source=run.run["source_sha256"], folds=run.run["folds"], rows=run.run["rows"],
                       purpose=meta["purpose"], traits=context["profile"]["traits"],
-                      route=context["packets"]["b"]["route"]["specialist"], version=meta["version"],
+                      branches=meta["branches"], retrieval=meta["retrieval"],
+                      route=context["packets"].get("b", {}).get("route", {}).get("specialist"), version=meta["version"],
                       implementation=digest(meta["snapshot"]), ledger=sha(run.shortlist),
                       decision=decisions["reason"], validation=slate["scores"], report=report,
                       proposals=read(root / "frozen.json")["proposals"],
@@ -77,6 +80,8 @@ def main():
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--stage", choices=("development", "audit", "verify"), default="audit")
     parser.add_argument("--purpose", choices=("production", "contest"), default="contest")
+    parser.add_argument("--branches", choices=("both", "a", "b"), default="both")
+    parser.add_argument("--no-retrieval", action="store_true")
     parser.add_argument("--route", choices=("static", "general", "auto"), default="static")
     parser.add_argument("--only", nargs="+")
     parser.add_argument("--seeds", nargs="+", type=int, default=SEEDS)

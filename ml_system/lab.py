@@ -22,18 +22,45 @@ BASE = {"depth": 5, "queries": [], "skill": {}, "lessons": [], "instability": .5
         "components": 3, "extend": [], "priorities": ["knowledge", "skill", "coordination"]}
 IMPLEMENTATION = ("challenge.py", "challenge_policy.py", "challenge_worker.py", "diagnose.py", "resampled.py",
                   "lab_models.py", "lab_agents.py", "lab_policy.py", "lab.py", "task.py", "recipes.py",
-                  "runner.py", "workflow.py", "discovery.py", "specialists.py", "semantic.py", "semantic_catalog.py", "semantic_terms.py")
+                  "runner.py", "workflow.py", "discovery.py", "specialists.py", "semantic.py", "semantic_catalog.py", "semantic_terms.py",
+                  "code_analogies.py", "semantic_dense.py", "campaign/notebooks.py", "campaign/expanded.py")
 
 
-def snapshot():
-    from .semantic_catalog import allowed_rows
-    return dict(catalog=agents.digest(allowed_rows()),
+def snapshot(retrieval=True, exclude=()):
+    catalog, notebook_index = None, {}
+    if retrieval:
+        from .semantic_catalog import allowed_rows, exclusion_keys
+        from .campaign.ideas import CATALOG
+        catalog = agents.digest(allowed_rows(exclusion_keys(exclude)))
+        if not exclude:
+            notebook_index = {p: sha(CATALOG.parent / p) for p in ("notebooks-c84.json", "notebooks-c110.json")}
+    return dict(catalog=catalog, notebooks=notebook_index,
                 files={p: sha(Path(__file__).parent / p) for p in IMPLEMENTATION},
                 packages={p: version(p) for p in ("scikit-learn", "numpy", "pandas", "joblib", "pyarrow", "scipy", "nltk")})
 
 
+def checkpoints(neural):
+    result = {}
+    if neural:
+        for role in ("encoder", "reranker"):
+            if not neural.get(role):
+                continue
+            folder = Path(neural[role])
+            if not folder.is_dir():
+                raise ValueError("Missing local model directory")
+            result[role] = {p.name: sha(p) for p in sorted(folder.iterdir()) if p.is_file()
+                            and p.suffix in (".json", ".model", ".bin", ".safetensors")}
+    return result
+
+
 def begin(root, csv, cfg, *, family, purpose="production", mode="strict", route="auto",
-          engine="offline", models=None, control=None, rules=None, image=False, hide=(), history=()):
+          engine="offline", models=None, control=None, rules=None, image=False, hide=(), history=(), neural=None,
+          branches="both", retrieval=True):
+    if branches not in ("both", "a", "b"):
+        raise ValueError("Invalid proposal branches")
+    retrieval = retrieval and branches != "a"
+    if not retrieval and (neural or history or (rules and rules != BASE)):
+        raise ValueError("Disable external policy, history and neural search without retrieval")
     if engine == "author" and mode == "phases":
         raise ValueError("Authored scripts require OS isolation and review")
     if purpose not in ("contest", "production") or not isinstance(family, str) or not family.strip():
@@ -45,9 +72,14 @@ def begin(root, csv, cfg, *, family, purpose="production", mode="strict", route=
     if cfg.get("exclude") and (history or policy_version != BASE):
         raise ValueError("Disable cross-run learning on excluded benchmarks")
     baseline = None if control else ("text_word_only" if cfg["task"].get("text") else "linear_onehot")
-    settings = dict(family=family.strip().casefold(), purpose=purpose, route=route, engine=engine,
+    if neural:
+        # Keep local paths out of both proposer contexts and hash the actual model bytes.
+        neural = {k: str(Path(v).resolve()) if k in {"encoder", "reranker"} and v else v
+                  for k, v in neural.items()}
+    settings = dict(neural=neural, checkpoints=checkpoints(neural), family=family.strip().casefold(), purpose=purpose, route=route, engine=engine,
                     models=models or {}, image=image, rules=policy_version, history=list(history),
-                    version=agents.digest(policy_version), snapshot=snapshot())
+                    branches=branches, retrieval=retrieval, version=agents.digest(policy_version),
+                    snapshot=snapshot(retrieval, cfg.get("exclude", [])))
     challenge.start(root, csv, cfg, control, "Protected original model or fixed additive control.",
                     mode=mode, hide=hide, control_recipe=baseline, lab=settings)
 
@@ -64,6 +96,8 @@ def prepare(run):
     path = run.root / "packets.json"
     if not path.exists():
         from .discovery import analyze
+        if checkpoints(meta["neural"]) != meta["checkpoints"]:
+            raise ValueError("Changed retrieval checkpoint")
         cols = list(dict.fromkeys([*x, task.target, *filter(None, [task.group, task.time])]))
         profile = analyze(dev.loc[:, cols], target=task.target, metric=task.metric,
                           task="classification" if task.classification else "regression",
@@ -73,7 +107,9 @@ def prepare(run):
         if task.text or meta["image"]:
             profile["traits"].append("text-input" if task.text else "image-input")
         packets = agents.packets(run.cfg["brief"], profile, options, meta["rules"], run.cfg["exclude"],
-                                 route_mode=meta["route"], history=meta["history"])
+                                 route_mode=meta["route"], history=meta["history"],
+                                 with_code=meta["engine"] in ("codex", "author"), neural=meta["neural"],
+                                 branches=meta["branches"], retrieval=meta["retrieval"])
         if meta["engine"] == "author":
             for packet in packets.values():
                 packet["inputs"] = {str(c): str(x[c].dtype) for c in x}
@@ -84,9 +120,13 @@ def prepare(run):
     return options, blob
 
 
+def active(meta):
+    return ["a", "b"] if meta.get("branches", "both") == "both" else [meta["branches"]]
+
+
 def freeze(run, options, blob):
     meta = run.run["lab"]
-    paths = {k: run.root / f"proposal-{k}.json" for k in ("a", "b")}
+    paths = {k: run.root / f"proposal-{k}.json" for k in active(meta)}
     def work(k):
         packet = blob["packets"][k]
         if not paths[k].exists():
@@ -249,10 +289,12 @@ def finish(run, slate, *, verify_only=False):
 def resume(root, stop="audit", *, reviewed=None):
     run = Run(root)
     with lock(run.root):
-        if not run.run.get("lab") or run.run["lab"]["snapshot"] != snapshot():
+        meta = run.run.get("lab")
+        if not meta or meta["snapshot"] != snapshot(meta["retrieval"], run.cfg["exclude"]):
             raise ValueError("Resume in the identical Lab checkout and environment")
+        inputs = ["packets.json", *(f"proposal-{k}.json" for k in active(meta))]
         if stop == "verify":
-            for name in ("packets.json", "proposal-a.json", "proposal-b.json", "frozen.json",
+            for name in (*inputs, "frozen.json",
                          "shortlist.json", "decision.json", "audit.json"):
                 if not (run.root / name).is_file():
                     raise ValueError("Incomplete run")
@@ -262,7 +304,7 @@ def resume(root, stop="audit", *, reviewed=None):
                 raise ValueError("Untrusted selection artifacts")
             for filename, expected in existing["ledger"].items():
                 verify(run.root / filename, expected)
-            for k in ("packets.json", "proposal-a.json", "proposal-b.json"):
+            for k in inputs:
                 if not (run.root / k).is_file():
                     raise ValueError("Cannot regenerate sealed proposals")
         options, blob = prepare(run)
@@ -275,7 +317,7 @@ def resume(root, stop="audit", *, reviewed=None):
             if not approval.exists() and reviewed != expected:
                 if run.shortlist.exists():
                     raise ValueError("Missing original code review")
-                return dict(status="review_required", drafts=["draft-a.py", "draft-b.py"], sha256=expected)
+                return dict(status="review_required", drafts=[f"draft-{k}.py" for k in active(meta)], sha256=expected)
             bind(approval, dict(approved=expected))
         slate = develop(run, options, frozen)
         if stop == "development":
@@ -308,12 +350,18 @@ def main():
     start.add_argument("config", type=Path)
     start.add_argument("--family", required=True)
     start.add_argument("--purpose", choices=["contest", "production"], default="production")
+    start.add_argument("--branches", choices=["both", "a", "b"], default="both")
+    start.add_argument("--no-retrieval", action="store_true", help="Disable the corpus, code lookup and learned priors")
     start.add_argument("--route", choices=["general", "static", "auto", "learned"], default="auto")
     start.add_argument("--engine", choices=["offline", "codex", "author"], default="offline")
     for k in ("a", "b"):
         start.add_argument("--model-" + k)
+    start.add_argument("--encoder", type=Path)
+    start.add_argument("--reranker", type=Path)
+    start.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     start.add_argument("--control", type=Path)
     start.add_argument("--registry", type=Path)
+    start.add_argument("--history", type=Path, help="Approved development comparisons for specialist selection")
     start.add_argument("--image", action="store_true")
     start.add_argument("--hide", action="append", type=Path, default=[])
     start.add_argument("--isolation", choices=["strict", "phases"], default="strict")
@@ -332,13 +380,19 @@ def main():
     args = parser.parse_args()
     if args.action == "run":
         cfg = read(args.config)
+        if args.reranker and not args.encoder:
+            parser.error("--reranker requires --encoder")
+        neural = dict(encoder=args.encoder, reranker=args.reranker, device=args.device) if args.encoder else None
         rules = None
+        if args.registry and (args.no_retrieval or args.branches == "a"):
+            parser.error("Use a fresh policy without retrieval")
         if args.registry:
             from .evolution import current
             rules = current(args.registry, cfg, args.family)
         begin(args.root, args.csv, cfg, family=args.family, purpose=args.purpose, mode=args.isolation,
               route=args.route, engine=args.engine, control=args.control, hide=args.hide, image=args.image,
-              rules=rules, models={"a": args.model_a, "b": args.model_b})
+              branches=args.branches, retrieval=not args.no_retrieval,
+              rules=rules, neural=neural, history=read(args.history) if args.history else (), models={"a": args.model_a, "b": args.model_b})
     result = (predict(args.root, args.csv, args.output, args.backup) if args.action == "predict"
               else resume(args.root, "verify" if args.action == "verify" else args.stop,
                           reviewed=getattr(args, "reviewed", None)))

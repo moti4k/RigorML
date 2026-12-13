@@ -52,22 +52,53 @@ def codex(packet, instruction, fields, *, model=None, timeout=240, effort="high"
                             prompt=digest(prompt), events=audit, usage=usage, seconds=round(monotonic()-started, 3))
 
 
-def packets(brief, profile, options, rules, exclude, *, route_mode="auto", history=()):
-    from .semantic import retrieve
-    from .specialists import route
-    routing = route(profile, history=history, mode=route_mode)
+def packets(brief, profile, options, rules, exclude, *, route_mode="auto", history=(), with_code=False, neural=None,
+            branches="both", retrieval=True):
     neutral = {k: profile[k] for k in ("task", "metric", "rows", "split", "traits")}
     neutral.update(brief=brief, observations=profile["observations"][:12], options={key: spec.hypothesis for key, spec in options.items()})
     # No bibliography, previous policy, branch suggestions, lineage, scores or file handles in A.
     a = json.loads(json.dumps(neutral))
+    if branches == "a":
+        return {"a": a}
+    from .specialists import route
+    routing = route(profile, history=history, mode=route_mode)
     topics = [brief, *routing.get("queries", [])[:2], *rules.get("queries", [])[:2]]
-    hits = retrieve(" ".join(topics), profile={**profile, "specialist": routing["specialist"]},
-                    exclude=tuple(exclude), limit=rules.get("depth", 5))
+    context = {**profile, "specialist": routing["specialist"]}
+    depth = rules.get("depth", 5)
+    if not retrieval:
+        lists = []
+    elif neural:
+        from .semantic_dense import batch
+        result = batch(topics, profile=context, exclude=exclude, limit=depth, **neural)
+        channel = "reranked" if neural.get("reranker") else "fused"
+        lists = [record[channel] for record in result]
+    else:
+        from .semantic import retrieve
+        lists = [retrieve(text, profile=context, exclude=tuple(exclude), limit=depth) for text in topics]
+    # Give the exact user query a full vote. Additional queries share a second vote.
+    score, unique = {}, {}
+    for i, rows in enumerate(lists):
+        for pos, hit in enumerate(rows):
+            key = hit["id"]
+            weight = 1 if i == 0 else 1/max(1, len(lists)-1)
+            score[key] = score.get(key, 0) + weight/(pos+10)
+            unique[key] = hit
+    hits, seen = [], set()
+    for key in sorted(unique, key=lambda k: (-score[k], k)):
+        row = unique[key]
+        if row["source"] not in seen:
+            hits.append(row)
+            seen.add(row["source"])
+        if len(hits) == depth:
+            break
     evidence = [{k: row.get(k) for k in ("id", "title", "mechanism", "experiment", "source", "method", "scope", "decision", "missing")}
                 for row in hits]
     b = dict(neutral, route=routing, evidence=evidence, queries=topics,
              skill=rules.get("skill", {}), lessons=rules.get("lessons", []))
-    return {"a": a, "b": b}
+    if with_code and retrieval:
+        from .code_analogies import connect
+        b["program_fragments"] = connect(" ".join(topics), hits, exclude=exclude)
+    return {"b": b} if branches == "b" else {"a": a, "b": b}
 
 
 def order(packet, branch):
