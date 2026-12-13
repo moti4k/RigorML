@@ -1,0 +1,1728 @@
+{
+  "study": "C109",
+  "original": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+  "alternative": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+  "isolation": "macos",
+  "panels": {
+    "ionosphere-1091": {
+      "csv": "bbc1a962e428ad84bb2cac34cca32954646cdc1955053b2616598b39e5db0669",
+      "metric": "log_loss",
+      "split": "group",
+      "rows": {
+        "dev": 198,
+        "confirm": 65,
+        "audit": 88
+      },
+      "arms": {
+        "boost": {
+          "scores": {
+            "pooled": 0.3568419839840024,
+            "folds": [
+              0.49450857301513174,
+              0.3391732961689038,
+              0.2368440827679717
+            ]
+          },
+          "recipe": "hist_ordinal",
+          "oof": "89dd22221582ddde4429796336e35c01e3cc7afedcef86bfc6bd63e37ea56e2b",
+          "script": null,
+          "model": "1a9ae18927d0295444c803959b3ddfb945628b0cf1010ba6d9e60ede865c1166",
+          "seconds": 1.764,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html"
+        },
+        "control": {
+          "scores": {
+            "pooled": 0.2464932227372733,
+            "folds": [
+              0.28136809061575724,
+              0.24929003433218053,
+              0.20882154326388191
+            ]
+          },
+          "recipe": null,
+          "oof": "cc4d03057444fce24927e3cfbf6a854228fba903838ae32a416b31c43ae3075c",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "51628c798272c99d4aff8234d7ba7095da630b9634e3a4487e658bc7596dcd02",
+          "seconds": 1.983,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "kernel": {
+          "scores": {
+            "pooled": 0.19907415154298094,
+            "folds": [
+              0.22350298318699433,
+              0.2006613268481571,
+              0.17305814459379135
+            ]
+          },
+          "recipe": null,
+          "oof": "acf7ccbc642de3994e2c98dde52a4b6a580ad5c67df65d381591ebc201752b3e",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "32975d399132cd028ed4b8ef16cd611f98841d1f9d73dbec2b81a875f9b83418",
+          "seconds": 1.807,
+          "status": "ok",
+          "origin": "independent",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "boost": {
+          "gain": -0.1103487612467291,
+          "folds": [
+            -0.2131404823993745,
+            -0.08988326183672327,
+            -0.028022539504089783
+          ],
+          "eligible": false
+        },
+        "kernel": {
+          "gain": 0.04741907119429237,
+          "folds": [
+            0.05786510742876291,
+            0.048628707484023426,
+            0.03576339867009057
+          ],
+          "eligible": true
+        }
+      },
+      "finalist": "kernel",
+      "selected": "kernel",
+      "reason": "confirmed",
+      "confirmation": {
+        "selected": 0.13031987732485512,
+        "comparisons": {
+          "control": {
+            "reference": 0.1866847067631724,
+            "gain": 0.05636482943831728,
+            "interval": [
+              0.029430930574702183,
+              0.08255188280533346
+            ],
+            "status": "positive"
+          }
+        },
+        "seed": 1093,
+        "draws": 1000,
+        "valid": 1000,
+        "units": 65
+      },
+      "audit": {
+        "control": 0.248287500285167,
+        "selected_score": 0.23101258657611615,
+        "gain": 0.01727491370905085,
+        "predictions": "3b380475c8a514e9b2b562b5a213580c3d2f1ed34e0af621e631b721e8a7cee4"
+      }
+    },
+    "ionosphere-1092": {
+      "csv": "bbc1a962e428ad84bb2cac34cca32954646cdc1955053b2616598b39e5db0669",
+      "metric": "log_loss",
+      "split": "group",
+      "rows": {
+        "dev": 199,
+        "confirm": 65,
+        "audit": 87
+      },
+      "arms": {
+        "boost": {
+          "scores": {
+            "pooled": 0.24819712930718701,
+            "folds": [
+              0.36413149293065034,
+              0.17640576372214584,
+              0.207514858541107
+            ]
+          },
+          "recipe": "hist_ordinal",
+          "oof": "71b5f994588579987da9e3c2bb3acb0c691844592b7dacfc2d12c0f4a504126f",
+          "script": null,
+          "model": "b509364f436dd4dd910787ab55e355af5c033951b22cc1c1053aa0b77a22814a",
+          "seconds": 1.766,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html"
+        },
+        "control": {
+          "scores": {
+            "pooled": 0.23756135459988248,
+            "folds": [
+              0.2598831007525508,
+              0.22488718051497408,
+              0.2285801033127993
+            ]
+          },
+          "recipe": null,
+          "oof": "ad86996c7af96a07184e8ec5699d22d9da82856c0cb4626696f859c2c68e8748",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "eae4c6228180ae70570e9135826d5b198b4a6a643246ab8e31d0758dd527e1c9",
+          "seconds": 1.989,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "kernel": {
+          "scores": {
+            "pooled": 0.2088013200269536,
+            "folds": [
+              0.2116451277913935,
+              0.23361573749052583,
+              0.18122798458295453
+            ]
+          },
+          "recipe": null,
+          "oof": "57f208f1620d7eb89161684ba6c3224910ff00e2ffbea6f214525bb24c9d5451",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "561742608e2cee1fb4155fe55de81c4c75c8342d6ae9767e68a7b35de9e029b2",
+          "seconds": 1.803,
+          "status": "ok",
+          "origin": "independent",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "boost": {
+          "gain": -0.010635774707304535,
+          "folds": [
+            -0.10424839217809956,
+            0.04848141679282825,
+            0.021065244771692304
+          ],
+          "eligible": false
+        },
+        "kernel": {
+          "gain": 0.02876003457292889,
+          "folds": [
+            0.04823797296115728,
+            -0.008728556975551749,
+            0.04735211872984477
+          ],
+          "eligible": true
+        }
+      },
+      "finalist": "kernel",
+      "selected": "control",
+      "reason": "margin_unconfirmed",
+      "confirmation": {
+        "selected": 0.2305104263036694,
+        "comparisons": {
+          "control": {
+            "reference": 0.2837312057840795,
+            "gain": 0.053220779480410096,
+            "interval": [
+              -0.0009513575828298005,
+              0.1070631324513353
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 1094,
+        "draws": 1000,
+        "valid": 1000,
+        "units": 65
+      },
+      "audit": {
+        "control": 0.21613820600226163,
+        "selected_score": 0.21613820600226163,
+        "gain": -0.0,
+        "predictions": "50b640e644f4bd56d34dd3dc841772cb716d3cb4de0b2a04e8d675efb1a4f3f2"
+      }
+    },
+    "wine-1091": {
+      "csv": "f731aa35d4c551525224c8a24e6eafc993662e5051b417af0dcd172769b0edaa",
+      "metric": "accuracy",
+      "split": "iid",
+      "rows": {
+        "dev": 101,
+        "confirm": 33,
+        "audit": 44
+      },
+      "arms": {
+        "boost": {
+          "scores": {
+            "pooled": 0.9504950495049505,
+            "folds": [
+              0.8823529411764706,
+              1.0,
+              0.9696969696969697
+            ]
+          },
+          "recipe": "hist_ordinal",
+          "oof": "47117f6eb3ddc326305dbb1eaba97c4780ffa182a8b7d7d5704b815fd8a1c0b9",
+          "script": null,
+          "model": "b566f907e12a38a0d15fdf60cb69ff03c7d5fe2f82a5541ff9a2ccfb478e975a",
+          "seconds": 1.779,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html"
+        },
+        "control": {
+          "scores": {
+            "pooled": 0.9900990099009901,
+            "folds": [
+              0.9705882352941176,
+              1.0,
+              1.0
+            ]
+          },
+          "recipe": null,
+          "oof": "b4030107746adaaec019d45c90d3e1a8f5afc1c8f363f42494e520f39afa997a",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "3d057c5d13f168a222de509bcdd4adb534c17f2f1f6f323b45885c38561d0418",
+          "seconds": 2.011,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "kernel": {
+          "scores": {
+            "pooled": 0.9900990099009901,
+            "folds": [
+              1.0,
+              1.0,
+              0.9696969696969697
+            ]
+          },
+          "recipe": null,
+          "oof": "032a5e0267b4bf232325c441c057542d7c04dd7b70bf4120b2763cc901cefb40",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "b17e38bf60bb9f03a982e49f68247124e064acc7049a697547056a6565d972e3",
+          "seconds": 1.803,
+          "status": "ok",
+          "origin": "independent",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "boost": {
+          "gain": -0.03960396039603964,
+          "folds": [
+            -0.08823529411764708,
+            0.0,
+            -0.030303030303030276
+          ],
+          "eligible": false
+        },
+        "kernel": {
+          "gain": 0.0,
+          "folds": [
+            0.02941176470588236,
+            0.0,
+            -0.030303030303030276
+          ],
+          "eligible": false
+        }
+      },
+      "finalist": null,
+      "selected": "control",
+      "reason": "no_development_winner",
+      "confirmation": null,
+      "audit": {
+        "control": 1.0,
+        "selected_score": 1.0,
+        "gain": 0.0,
+        "predictions": "ba13f95b5187ab92c9733fed0309dd04677c757620e69d8b8bcf66af7defa824"
+      }
+    },
+    "wine-1092": {
+      "csv": "f731aa35d4c551525224c8a24e6eafc993662e5051b417af0dcd172769b0edaa",
+      "metric": "accuracy",
+      "split": "iid",
+      "rows": {
+        "dev": 101,
+        "confirm": 33,
+        "audit": 44
+      },
+      "arms": {
+        "boost": {
+          "scores": {
+            "pooled": 0.9702970297029703,
+            "folds": [
+              0.9705882352941176,
+              0.9705882352941176,
+              0.9696969696969697
+            ]
+          },
+          "recipe": "hist_ordinal",
+          "oof": "a8a7901d655019b57083120299c18a149c3606c01490d993fc949c11d514df47",
+          "script": null,
+          "model": "413508a32b72303d5bc897c1e7ff2dd53852833b05887ab5cf6b2be613d95b1e",
+          "seconds": 1.797,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html"
+        },
+        "control": {
+          "scores": {
+            "pooled": 0.9801980198019802,
+            "folds": [
+              1.0,
+              0.9411764705882353,
+              1.0
+            ]
+          },
+          "recipe": null,
+          "oof": "b606056f2eba33654fd422852c943536eb194f9a03842f06f15d36f26b2b9565",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "6df1540bef8964d3abfe5b6b67dd1d0debeac05b45bf84d3a8461bc1e5e31903",
+          "seconds": 1.77,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "kernel": {
+          "scores": {
+            "pooled": 0.9801980198019802,
+            "folds": [
+              1.0,
+              0.9411764705882353,
+              1.0
+            ]
+          },
+          "recipe": null,
+          "oof": "0a990046dda7d1e7b0ece513bcdbf6f50f4a981d7862b85d6c636579836a4b1d",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "9a0e9a9790ede82bf29b5188ae8c6e05a6737fc622521962a6160adc53dd8f1a",
+          "seconds": 1.561,
+          "status": "ok",
+          "origin": "independent",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "boost": {
+          "gain": -0.00990099009900991,
+          "folds": [
+            -0.02941176470588236,
+            0.02941176470588236,
+            -0.030303030303030276
+          ],
+          "eligible": false
+        },
+        "kernel": {
+          "gain": 0.0,
+          "folds": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "eligible": false
+        }
+      },
+      "finalist": null,
+      "selected": "control",
+      "reason": "no_development_winner",
+      "confirmation": null,
+      "audit": {
+        "control": 0.9772727272727273,
+        "selected_score": 0.9772727272727273,
+        "gain": 0.0,
+        "predictions": "18fea33f7b3def6c20ae5739056a6944c6c3c6ec7b8ef50313f8041acc5045b8"
+      }
+    },
+    "concrete-1091": {
+      "csv": "660e88d922f93d11bab96fb32e7e8e5a05cffc401c87c293384e611dc95dc7a7",
+      "metric": "rmse",
+      "split": "group",
+      "rows": {
+        "dev": 574,
+        "confirm": 185,
+        "audit": 271
+      },
+      "arms": {
+        "boost": {
+          "scores": {
+            "pooled": 6.171078461029946,
+            "folds": [
+              6.417869949795883,
+              5.571060233206559,
+              6.312630305303264
+            ]
+          },
+          "recipe": "hist_ordinal",
+          "oof": "1de5fcf752f7c7073104877a2cb61775c6c979e602a47a94e4737ea6ce0b5e75",
+          "script": null,
+          "model": "17ad3032a583bcb0b75a67923cbd51925b0c971c84ed0761612e1a82dd5117b4",
+          "seconds": 1.814,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html"
+        },
+        "control": {
+          "scores": {
+            "pooled": 6.324871537466662,
+            "folds": [
+              6.0765930082628055,
+              5.3174423796394965,
+              7.214884586115484
+            ]
+          },
+          "recipe": null,
+          "oof": "6d7908d350b127533a37ceee3a9d46b81e47afc3e65d360e627f9cdb8de73a5f",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "4e54b55b74f8e287b1c72c36dcf7434152e5b9b67fd8ff52cbc47c59f1ac0279",
+          "seconds": 1.965,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "kernel": {
+          "scores": {
+            "pooled": 6.646644876620444,
+            "folds": [
+              6.613616891104084,
+              5.414144845493757,
+              7.458290639934726
+            ]
+          },
+          "recipe": null,
+          "oof": "08056c821b8c8dc620727d9dd0d8e89fe1e1bd465eb112b75bd66718e5f96e19",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "bb60da1c073336ce37493519415d124eb60e595b583265bfbaae62e747f26857",
+          "seconds": 1.608,
+          "status": "ok",
+          "origin": "independent",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "boost": {
+          "gain": 0.15379307643671591,
+          "folds": [
+            -0.34127694153307786,
+            -0.25361785356706257,
+            0.9022542808122198
+          ],
+          "eligible": false
+        },
+        "kernel": {
+          "gain": -0.3217733391537818,
+          "folds": [
+            -0.5370238828412788,
+            -0.09670246585426057,
+            -0.24340605381924263
+          ],
+          "eligible": false
+        }
+      },
+      "finalist": null,
+      "selected": "control",
+      "reason": "no_development_winner",
+      "confirmation": null,
+      "audit": {
+        "control": 6.109965772915457,
+        "selected_score": 6.109965772915457,
+        "gain": -0.0,
+        "predictions": "9f33c43013565ad72a4cc871ceba222539f8d1aec0bba9f24c394da8b5d57363"
+      }
+    },
+    "concrete-1092": {
+      "csv": "660e88d922f93d11bab96fb32e7e8e5a05cffc401c87c293384e611dc95dc7a7",
+      "metric": "rmse",
+      "split": "group",
+      "rows": {
+        "dev": 573,
+        "confirm": 209,
+        "audit": 248
+      },
+      "arms": {
+        "boost": {
+          "scores": {
+            "pooled": 6.768525755560774,
+            "folds": [
+              6.7681422295864895,
+              7.066075962305541,
+              6.443697804758959
+            ]
+          },
+          "recipe": "hist_ordinal",
+          "oof": "ecd3144f147d74ea34c1ff8ea9a1a4299b142d5dd8bc86f28d923413ee1f1b1c",
+          "script": null,
+          "model": "7436fe0a867a4f34c4b8181d53bf5b59b16c58fe20dad0401e794f540bc656b5",
+          "seconds": 1.829,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html"
+        },
+        "control": {
+          "scores": {
+            "pooled": 6.68165648208101,
+            "folds": [
+              6.687555226527563,
+              6.773865898218093,
+              6.577398856507883
+            ]
+          },
+          "recipe": null,
+          "oof": "b68d1f3e20d91b01b8221d35abe48cb26e62ff7e19184a1ca0e078b2f25c9782",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "97ce4477bace5fcde5c60013f8890ceb1288a1f7cdbc16e4c3b2e33be6d6e083",
+          "seconds": 1.962,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "kernel": {
+          "scores": {
+            "pooled": 7.666989271064073,
+            "folds": [
+              7.585589968576301,
+              7.91484732438422,
+              7.491464508268143
+            ]
+          },
+          "recipe": null,
+          "oof": "7bd3b57cb6f3f9b64e026e7dc9a91622478d27c3b5e45bed95514329c1168ee0",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "b5d9e43c3eabfc2984947a0395fe07b0a5c4814bcd68cb75a47b19fa2e34af86",
+          "seconds": 1.572,
+          "status": "ok",
+          "origin": "independent",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "boost": {
+          "gain": -0.08686927347976425,
+          "folds": [
+            -0.08058700305892685,
+            -0.2922100640874481,
+            0.13370105174892366
+          ],
+          "eligible": false
+        },
+        "kernel": {
+          "gain": -0.9853327889830625,
+          "folds": [
+            -0.898034742048738,
+            -1.1409814261661273,
+            -0.9140656517602599
+          ],
+          "eligible": false
+        }
+      },
+      "finalist": null,
+      "selected": "control",
+      "reason": "no_development_winner",
+      "confirmation": null,
+      "audit": {
+        "control": 6.250607216418105,
+        "selected_score": 6.250607216418105,
+        "gain": -0.0,
+        "predictions": "029e542b5f015dca25e194a385b43e1c98d5a077e9507498f6c9d713d1b58a41"
+      }
+    },
+    "amazon_cells-1091": {
+      "csv": "8e7f20ecb95d352d6bb4311120bc3f8d43be2dcc5d8096fba54362f76edc5200",
+      "metric": "accuracy",
+      "split": "group",
+      "rows": {
+        "dev": 559,
+        "confirm": 185,
+        "audit": 256
+      },
+      "arms": {
+        "control": {
+          "scores": {
+            "pooled": 0.7996422182468694,
+            "folds": [
+              0.7807486631016043,
+              0.8010752688172043,
+              0.8172043010752689
+            ]
+          },
+          "recipe": null,
+          "oof": "10dc9179c98ea59e6071b793a9170f23416201caebf24bc5b3457b12ea10941e",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "0a1ddb65aee58bf184bdd1a5599b7cd549c18b33d13129f3d8066ca416c6e3d6",
+          "seconds": 1.754,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "log_ratio": {
+          "scores": {
+            "pooled": 0.7835420393559929,
+            "folds": [
+              0.7914438502673797,
+              0.7526881720430108,
+              0.8064516129032258
+            ]
+          },
+          "recipe": null,
+          "oof": "d5cca10369abcfeb059ab0d887770e4bcf81c24b51013b66fd15ee64a760dc60",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "0f0b57af5d0a466f8298891304b2327be7a8312386cc2ee7db18dce34eae26d6",
+          "seconds": 1.643,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://aclanthology.org/P12-2018/"
+        },
+        "mixed_text": {
+          "scores": {
+            "pooled": 0.8032200357781754,
+            "folds": [
+              0.8128342245989305,
+              0.8010752688172043,
+              0.7956989247311828
+            ]
+          },
+          "recipe": "text_word_char",
+          "oof": "a35c743bbe75d547aa984d55ed4f9275c05d0550f7f8f3ef545c6d4ce36cf60e",
+          "script": null,
+          "model": "352cd83a5b8e8beec8512d1153b9f80bd5d870fae4717d387e03afd6c46782ed",
+          "seconds": 1.894,
+          "status": "ok",
+          "origin": "data",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "log_ratio": {
+          "gain": -0.01610017889087656,
+          "folds": [
+            0.010695187165775444,
+            -0.048387096774193505,
+            -0.010752688172043112
+          ],
+          "eligible": false
+        },
+        "mixed_text": {
+          "gain": 0.003577817531305927,
+          "folds": [
+            0.03208556149732622,
+            0.0,
+            -0.021505376344086113
+          ],
+          "eligible": false
+        }
+      },
+      "finalist": null,
+      "selected": "control",
+      "reason": "no_development_winner",
+      "confirmation": null,
+      "audit": {
+        "control": 0.8203125,
+        "selected_score": 0.8203125,
+        "gain": 0.0,
+        "predictions": "252f34585186cf67734286bdb2536cc63d434ca4072fb8b9e960c38fdc6edb25"
+      }
+    },
+    "amazon_cells-1092": {
+      "csv": "8e7f20ecb95d352d6bb4311120bc3f8d43be2dcc5d8096fba54362f76edc5200",
+      "metric": "accuracy",
+      "split": "group",
+      "rows": {
+        "dev": 567,
+        "confirm": 185,
+        "audit": 248
+      },
+      "arms": {
+        "control": {
+          "scores": {
+            "pooled": 0.8095238095238095,
+            "folds": [
+              0.8181818181818182,
+              0.8105263157894737,
+              0.8
+            ]
+          },
+          "recipe": null,
+          "oof": "2cecafa59a73ecf130bde53def003c48ca0b011505135e2d9ebd1f4d71146aca",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "7054f1b29c6c701e4235ef862989a50d10c2726281f6817ce1ea49e1ec80f740",
+          "seconds": 1.748,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "log_ratio": {
+          "scores": {
+            "pooled": 0.800705467372134,
+            "folds": [
+              0.8181818181818182,
+              0.7789473684210526,
+              0.8052631578947368
+            ]
+          },
+          "recipe": null,
+          "oof": "4d5a0723095acef70a3f6563807498cccb7183f99518535363e0010809a5b08f",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "21d26629f8685d76933ed763907d30a6919ef1ad0a645474c63b8a192c1cd860",
+          "seconds": 1.611,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://aclanthology.org/P12-2018/"
+        },
+        "mixed_text": {
+          "scores": {
+            "pooled": 0.8165784832451499,
+            "folds": [
+              0.8342245989304813,
+              0.8263157894736842,
+              0.7894736842105263
+            ]
+          },
+          "recipe": "text_word_char",
+          "oof": "994d880f5b0458b1baf9fc3ac4f64d70874c6ff36237117565995d3fa65df6b5",
+          "script": null,
+          "model": "cacba6cc40e65617dd0a0f91dc424be0213c78df9d2f919becc9e685e3770bc6",
+          "seconds": 1.892,
+          "status": "ok",
+          "origin": "data",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "log_ratio": {
+          "gain": -0.00881834215167554,
+          "folds": [
+            0.0,
+            -0.03157894736842104,
+            0.0052631578947367474
+          ],
+          "eligible": false
+        },
+        "mixed_text": {
+          "gain": 0.007054673721340388,
+          "folds": [
+            0.016042780748663055,
+            0.015789473684210575,
+            -0.010526315789473717
+          ],
+          "eligible": true
+        }
+      },
+      "finalist": "mixed_text",
+      "selected": "control",
+      "reason": "margin_unconfirmed",
+      "confirmation": {
+        "selected": 0.7945945945945946,
+        "comparisons": {
+          "control": {
+            "reference": 0.7891891891891892,
+            "gain": 0.00540540540540535,
+            "interval": [
+              -0.027027027027027084,
+              0.03783783783783767
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 1094,
+        "draws": 1000,
+        "valid": 1000,
+        "units": 185
+      },
+      "audit": {
+        "control": 0.7862903225806451,
+        "selected_score": 0.7862903225806451,
+        "gain": 0.0,
+        "predictions": "3d4996e4ce7eb0d763c2d4bd78901e34f1ab277702d9f30c724490d32b0e6fc4"
+      }
+    },
+    "sms-1091": {
+      "csv": "21877011fe074dd394facf5cf06d9bbccfe1f8e9fe66fabe7f7e38bcd3dc52a7",
+      "metric": "f1",
+      "split": "group",
+      "rows": {
+        "dev": 3113,
+        "confirm": 1044,
+        "audit": 1417
+      },
+      "arms": {
+        "control": {
+          "scores": {
+            "pooled": 0.9263157894736842,
+            "folds": [
+              0.9084507042253521,
+              0.9163879598662207,
+              0.9558823529411765
+            ]
+          },
+          "recipe": null,
+          "oof": "49347f5ab6e4e76b32bd3ecc9fba201e305dc9ce570146f78b678239a22e973b",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "03cdf036886e4a39613eb7cdaaca5dbf1c7049eb000872ca208ee5f6b68f7204",
+          "seconds": 2.116,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "log_ratio": {
+          "scores": {
+            "pooled": 0.8772845953002611,
+            "folds": [
+              0.8605577689243028,
+              0.8921933085501859,
+              0.8780487804878049
+            ]
+          },
+          "recipe": null,
+          "oof": "542436944255c63e2dd5c83673ab95370d73d017bb8c1d9b9628c0d841a2633e",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "933c06b39a1568c92b115e2b0e4d7649598efe9ded6b69ff09ffbf363f8fd738",
+          "seconds": 1.994,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://aclanthology.org/P12-2018/"
+        },
+        "mixed_text": {
+          "scores": {
+            "pooled": 0.8962868117797695,
+            "folds": [
+              0.875,
+              0.8921933085501859,
+              0.921875
+            ]
+          },
+          "recipe": "text_word_char",
+          "oof": "b211ca518c2c50c2eab1946bb5a082b6f713444745cb4ffb576906268169134f",
+          "script": null,
+          "model": "8d4eb23fd427707cad1240ab1df25adaa3c6dd59d14ab4610a20c5c73371a36b",
+          "seconds": 4.061,
+          "status": "ok",
+          "origin": "data",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "log_ratio": {
+          "gain": -0.049031194173423054,
+          "folds": [
+            -0.04789293530104932,
+            -0.02419465131603482,
+            -0.07783357245337164
+          ],
+          "eligible": false
+        },
+        "mixed_text": {
+          "gain": -0.03002897769391466,
+          "folds": [
+            -0.033450704225352124,
+            -0.02419465131603482,
+            -0.034007352941176516
+          ],
+          "eligible": false
+        }
+      },
+      "finalist": null,
+      "selected": "control",
+      "reason": "no_development_winner",
+      "confirmation": null,
+      "audit": {
+        "control": 0.9219143576826196,
+        "selected_score": 0.9219143576826196,
+        "gain": 0.0,
+        "predictions": "de2648ddcafa4a2367cb842ca907e75cac200160a6dd074cde121cd112df6733"
+      }
+    },
+    "sms-1092": {
+      "csv": "21877011fe074dd394facf5cf06d9bbccfe1f8e9fe66fabe7f7e38bcd3dc52a7",
+      "metric": "f1",
+      "split": "group",
+      "rows": {
+        "dev": 3113,
+        "confirm": 1050,
+        "audit": 1411
+      },
+      "arms": {
+        "control": {
+          "scores": {
+            "pooled": 0.933997509339975,
+            "folds": [
+              0.9343629343629344,
+              0.9172413793103448,
+              0.952755905511811
+            ]
+          },
+          "recipe": null,
+          "oof": "f45ae1f82bd2a4d15e9237d8680894e64c5297c29b0acdd4669f533e2107a65a",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "d89fd82830f11c08eba9faab4283790ba650cb1b19461b0b0fc9098a0369be70",
+          "seconds": 2.146,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "log_ratio": {
+          "scores": {
+            "pooled": 0.9012178619756428,
+            "folds": [
+              0.8823529411764706,
+              0.8947368421052632,
+              0.9276595744680851
+            ]
+          },
+          "recipe": null,
+          "oof": "339428a32a4a7d4b754d63eb10f27405f4e0a2682e41b8950df4ecdc229086d4",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "0ef5eb8b81e43f9e005cec9169067eb212cabd029c89edb0faeb7eebf28b0806",
+          "seconds": 2.076,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://aclanthology.org/P12-2018/"
+        },
+        "mixed_text": {
+          "scores": {
+            "pooled": 0.9273447820343461,
+            "folds": [
+              0.9008264462809917,
+              0.9230769230769231,
+              0.9586776859504132
+            ]
+          },
+          "recipe": "text_word_char",
+          "oof": "4f446501a2249cc7a3acef773ee84c504d1a868e43dbc54485f5d252dbf22f7b",
+          "script": null,
+          "model": "188a39c5d229067b5face0a6223a8396cf0371e01b6112543c06ff0bc4b35a74",
+          "seconds": 3.995,
+          "status": "ok",
+          "origin": "data",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "log_ratio": {
+          "gain": -0.032779647364332254,
+          "folds": [
+            -0.05200999318646382,
+            -0.02250453720508161,
+            -0.025096331043725884
+          ],
+          "eligible": false
+        },
+        "mixed_text": {
+          "gain": -0.006652727305628936,
+          "folds": [
+            -0.03353648808194265,
+            0.005835543766578355,
+            0.005921780438602253
+          ],
+          "eligible": false
+        }
+      },
+      "finalist": null,
+      "selected": "control",
+      "reason": "no_development_winner",
+      "confirmation": null,
+      "audit": {
+        "control": 0.9230769230769231,
+        "selected_score": 0.9230769230769231,
+        "gain": 0.0,
+        "predictions": "7634acdda08bd185bb77c689cbfb7e3b38467e26a74c0053e9f69bf68a82ee74"
+      }
+    },
+    "airfoil-1091": {
+      "csv": "21a70fb30c9f819117b75de5e60889efd6b1c927cf4de28cb35a722f98ca5146",
+      "metric": "rmse",
+      "split": "group",
+      "rows": {
+        "dev": 828,
+        "confirm": 294,
+        "audit": 381
+      },
+      "arms": {
+        "boost": {
+          "scores": {
+            "pooled": 3.3747571187338377,
+            "folds": [
+              3.303667914065846,
+              3.1797481672032926,
+              3.635333515487293
+            ]
+          },
+          "recipe": "hist_ordinal",
+          "oof": "ade3eb12e56c2852266cddf6725e14e48054e8058d028f325011d75b7b3037ab",
+          "script": null,
+          "model": "61084ded95713b70e3ad3e2e26f9e23719145a1b56f64320cac9363b3634f4be",
+          "seconds": 1.871,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html"
+        },
+        "control": {
+          "scores": {
+            "pooled": 3.5118821004733642,
+            "folds": [
+              3.083329974938104,
+              3.7122687962279155,
+              3.6900116886210053
+            ]
+          },
+          "recipe": null,
+          "oof": "e6fb2d6d900d9fb2696b194274f49667da8025a26ab99de0aea30b2210549bbc",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "6a913c6afc7b1972b0223fe639db55e7ed2efb5901f4297da77b22967e890dca",
+          "seconds": 2.085,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "kernel": {
+          "scores": {
+            "pooled": 3.704090697693302,
+            "folds": [
+              3.539295803147639,
+              3.820090585453788,
+              3.7396819724104136
+            ]
+          },
+          "recipe": null,
+          "oof": "fa58fd74bdd3216e435e283ae86de60842bad205243c33bf6fe5fce5d2a75772",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "0a36c0d0a13b88616fee59ec48681dfcf34e1366e95f0fe7c67c649de53a8671",
+          "seconds": 1.646,
+          "status": "ok",
+          "origin": "independent",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "boost": {
+          "gain": 0.13712498173952659,
+          "folds": [
+            -0.22033793912774202,
+            0.5325206290246229,
+            0.05467817313371226
+          ],
+          "eligible": true
+        },
+        "kernel": {
+          "gain": -0.19220859721993788,
+          "folds": [
+            -0.45596582820953513,
+            -0.1078217892258726,
+            -0.0496702837894083
+          ],
+          "eligible": false
+        }
+      },
+      "finalist": "boost",
+      "selected": "control",
+      "reason": "margin_unconfirmed",
+      "confirmation": {
+        "selected": 2.8666383238362894,
+        "comparisons": {
+          "control": {
+            "reference": 2.8588144458833105,
+            "gain": -0.007823877952978897,
+            "interval": [
+              -0.2596035429491769,
+              0.28854243095293375
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 1093,
+        "draws": 1000,
+        "valid": 1000,
+        "units": 20
+      },
+      "audit": {
+        "control": 2.6491904669113753,
+        "selected_score": 2.6491904669113753,
+        "gain": -0.0,
+        "predictions": "ef6296fe0a51d2d5231dcdeaf06d725916b165df7d960f6828ffec424d439402"
+      }
+    },
+    "airfoil-1092": {
+      "csv": "21a70fb30c9f819117b75de5e60889efd6b1c927cf4de28cb35a722f98ca5146",
+      "metric": "rmse",
+      "split": "group",
+      "rows": {
+        "dev": 852,
+        "confirm": 294,
+        "audit": 357
+      },
+      "arms": {
+        "boost": {
+          "scores": {
+            "pooled": 3.337645373807489,
+            "folds": [
+              3.593971978970791,
+              3.2768928739222,
+              3.12396991794361
+            ]
+          },
+          "recipe": "hist_ordinal",
+          "oof": "337f380a6d041bf8107389b236676ef5331baf7e6c3c096ba896847998b66341",
+          "script": null,
+          "model": "6daaa692b9f2853cff35636dea0f3d67e6f4eb6237681a81ea93b008c68a6615",
+          "seconds": 1.906,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html"
+        },
+        "control": {
+          "scores": {
+            "pooled": 3.540135002621845,
+            "folds": [
+              3.9248954420931628,
+              3.514515124981712,
+              3.138916011377967
+            ]
+          },
+          "recipe": null,
+          "oof": "5ca13595710c0fa8ea86cad8d3e59782d2a7ef897e5bdbff61d0dd6b0f060adc",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "27ff3acf346f2ded5a9e3fdd565e8c1ccec54bae8a4fbf25120cedae32c220e6",
+          "seconds": 2.202,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "kernel": {
+          "scores": {
+            "pooled": 4.187773658640504,
+            "folds": [
+              4.364091589327243,
+              4.333720739341254,
+              3.8538672964027114
+            ]
+          },
+          "recipe": null,
+          "oof": "d466e63675eadf47cad4d7fcdbe2f3f8a5cc6d4774366e0f514a889df9bbace7",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "38d4c53336137f5731f7921fe99cf10659ef112678c7cf9b8db079b25b0b19b1",
+          "seconds": 1.605,
+          "status": "ok",
+          "origin": "independent",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "boost": {
+          "gain": 0.20248962881435606,
+          "folds": [
+            0.33092346312237186,
+            0.23762225105951185,
+            0.014946093434357266
+          ],
+          "eligible": true
+        },
+        "kernel": {
+          "gain": -0.6476386560186587,
+          "folds": [
+            -0.4391961472340804,
+            -0.8192056143595416,
+            -0.7149512850247444
+          ],
+          "eligible": false
+        }
+      },
+      "finalist": "boost",
+      "selected": "control",
+      "reason": "margin_unconfirmed",
+      "confirmation": {
+        "selected": 2.3635427505964053,
+        "comparisons": {
+          "control": {
+            "reference": 2.5482218418257463,
+            "gain": 0.184679091229341,
+            "interval": [
+              -0.2247406036151689,
+              0.6240996617375711
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 1094,
+        "draws": 1000,
+        "valid": 1000,
+        "units": 20
+      },
+      "audit": {
+        "control": 2.9628566779337984,
+        "selected_score": 2.9628566779337984,
+        "gain": -0.0,
+        "predictions": "8ab42b80d14a03d3a48b769b7e61c08d308fc8b4484840a33f87b13d0637429a"
+      }
+    },
+    "seoul-1091": {
+      "csv": "7419e241ed5ea7e0480d3e8fc813b86f7f3ec0600b139e10133bf34e2cd4ef46",
+      "metric": "rmsle",
+      "split": "time",
+      "rows": {
+        "dev": 4896,
+        "confirm": 1632,
+        "audit": 2184
+      },
+      "arms": {
+        "boost": {
+          "scores": {
+            "pooled": 1.0922208476453807,
+            "folds": [
+              0.663641558060548,
+              1.3513909133108852,
+              1.1454962339219288
+            ]
+          },
+          "recipe": "hist_ordinal",
+          "oof": "551ade4e530a089f105a31557c115b5ef3195f5d897f18ef99df8f2215b3c52d",
+          "script": null,
+          "model": "b48bd0e0baa0b1701a43f60ec6ea665d987f2758109578a21e03d8b763b02959",
+          "seconds": 2.075,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html"
+        },
+        "control": {
+          "scores": {
+            "pooled": 1.1461184083210496,
+            "folds": [
+              0.6617063280841144,
+              1.3342178281882038,
+              1.3125432335718774
+            ]
+          },
+          "recipe": null,
+          "oof": "84c9361f1ebe65d3722dcef3949d2af96ba45d63a04c661740c80bfca8c035c2",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "b1b3b71d52c7856763a6c925208677d4cc80307f0fe78b70b584abb114d365f5",
+          "seconds": 2.608,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "profile": {
+          "scores": {
+            "pooled": 1.1146186020764526,
+            "folds": [
+              0.692343168622189,
+              1.2926829122127852,
+              1.2556893364283443
+            ]
+          },
+          "recipe": null,
+          "oof": "47f12e1473ac32debdd67639290e6d8d02a43a1e5b2727823caefe9c88f59cbf",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "5ffc8fef40ce48bc95408bb71271b495889aae8707bce0902994559e8e9a35ab",
+          "seconds": 1.651,
+          "status": "ok",
+          "origin": "competition",
+          "fit_charge": 4,
+          "source": "https://github.com/drivendataorg/power-laws-cold-start/blob/a22192b86b31c9f9f9f55cf108f1c3aa9c9ce9b1/README.md#L28"
+        }
+      },
+      "screen": {
+        "boost": {
+          "gain": 0.053897560675668865,
+          "folds": [
+            -0.0019352299764335834,
+            -0.017173085122681453,
+            0.16704699964994862
+          ],
+          "eligible": false
+        },
+        "profile": {
+          "gain": 0.03149980624459703,
+          "folds": [
+            -0.030636840538074583,
+            0.041534915975418585,
+            0.05685389714353306
+          ],
+          "eligible": true
+        }
+      },
+      "finalist": "profile",
+      "selected": "profile",
+      "reason": "confirmed",
+      "confirmation": {
+        "selected": 0.9362224197586033,
+        "comparisons": {
+          "control": {
+            "reference": 0.9600452534671117,
+            "gain": 0.02382283370850835,
+            "interval": [
+              0.0018919993971902446,
+              0.04343057933371388
+            ],
+            "status": "positive"
+          }
+        },
+        "seed": 1093,
+        "draws": 1000,
+        "valid": 1000,
+        "units": 10
+      },
+      "audit": {
+        "control": 0.6960320813611817,
+        "selected_score": 0.8372943730610557,
+        "gain": -0.14126229169987403,
+        "predictions": "8bd48dbf81773b77805f0e2da25891f48e1fce2fb2a94d3d009edf34332bfe75"
+      }
+    },
+    "bikes-1091": {
+      "csv": "0c44b92c0aaa06756fcfecc74bf631103b786fe84a3661cf9a8cedc7eebcf5ac",
+      "metric": "rmse",
+      "split": "time",
+      "rows": {
+        "dev": 9721,
+        "confirm": 3282,
+        "audit": 4328
+      },
+      "arms": {
+        "boost": {
+          "scores": {
+            "pooled": 93.99484122785921,
+            "folds": [
+              112.58476446670556,
+              67.02028729556048,
+              96.48539204682267
+            ]
+          },
+          "recipe": "hist_ordinal",
+          "oof": "202f3b74ba36f0cae49fe0bd4199631956fb99c417ddb54b8c065d2447cb320f",
+          "script": null,
+          "model": "763a4e270689b4cd82083b38799dce189559b9c8e9547a95c2243063757fe16b",
+          "seconds": 2.302,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html"
+        },
+        "control": {
+          "scores": {
+            "pooled": 92.84849213559359,
+            "folds": [
+              112.58389673997227,
+              68.2398786139878,
+              92.2106174566027
+            ]
+          },
+          "recipe": null,
+          "oof": "d8c718b2d77ef66ff8a568deb2eef95a75f0f8a06cb3e8ffdff4341a5fd8ecc8",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "f950e1fdd5b274467328ea4f1b693200d146dfb5ec8c4a4d274c4007862bac9e",
+          "seconds": 3.697,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "profile": {
+          "scores": {
+            "pooled": 104.4379363246789,
+            "folds": [
+              139.0132455172932,
+              77.5495354514572,
+              85.65971907111727
+            ]
+          },
+          "recipe": null,
+          "oof": "785237b0cbefeb9cfdf3228671f6cb4387086fd65c9ba824e3124b5c36bd00a7",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "c0841188b71bac6cd97fc10393a1dc856f8fa6ec99da9d20baa4389e4647d29e",
+          "seconds": 1.791,
+          "status": "ok",
+          "origin": "competition",
+          "fit_charge": 4,
+          "source": "https://github.com/drivendataorg/power-laws-cold-start/blob/a22192b86b31c9f9f9f55cf108f1c3aa9c9ce9b1/README.md#L28"
+        }
+      },
+      "screen": {
+        "boost": {
+          "gain": -1.1463490922656234,
+          "folds": [
+            -0.0008677267332899419,
+            1.2195913184273195,
+            -4.2747745902199625
+          ],
+          "eligible": false
+        },
+        "profile": {
+          "gain": -11.589444189085313,
+          "folds": [
+            -26.429348777320925,
+            -9.309656837469404,
+            6.550898385485439
+          ],
+          "eligible": false
+        }
+      },
+      "finalist": null,
+      "selected": "control",
+      "reason": "no_development_winner",
+      "confirmation": null,
+      "audit": {
+        "control": 144.8065769013882,
+        "selected_score": 144.8065769013882,
+        "gain": -0.0,
+        "predictions": "63bf788fc7b24088e6c88b8686e4c95bbf30512780c52f4aab6edaba3e023860"
+      }
+    },
+    "youtube-1091": {
+      "csv": "25a9c6f2d9574136e83ae4d44303a229814847fe49470716d91bca16b782a0d8",
+      "metric": "log_loss",
+      "split": "group",
+      "rows": {
+        "dev": 1012,
+        "confirm": 346,
+        "audit": 316
+      },
+      "arms": {
+        "control": {
+          "scores": {
+            "pooled": 0.3116037096431883,
+            "folds": [
+              0.36074817154674865,
+              0.29558189873614454,
+              0.274495813099692
+            ]
+          },
+          "recipe": null,
+          "oof": "0d6c5aa908c02f3b3d10e599a391670d767aa696794d99410587564ccfa960ad",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "0517d7363804cce1026f03cf9c598d9a4cf96ae99ec44d70e92cff39255f3498",
+          "seconds": 1.758,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "log_ratio": {
+          "scores": {
+            "pooled": 0.2336496332323457,
+            "folds": [
+              0.31515381658045416,
+              0.1443219963384027,
+              0.255346600553294
+            ]
+          },
+          "recipe": null,
+          "oof": "ccfb8796627c4ba3cda6475740c9db312e800a8187854e9da12a89b23abedb54",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "881cc1775ee00a5bd2630c027fa2b5134f2abcb775490b9a11d51aa62cc4ef31",
+          "seconds": 1.851,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://aclanthology.org/P12-2018/"
+        },
+        "mixed_text": {
+          "scores": {
+            "pooled": 0.23591649920280508,
+            "folds": [
+              0.289209761469537,
+              0.20750313732479123,
+              0.21031791775203754
+            ]
+          },
+          "recipe": "text_word_char",
+          "oof": "2dccb373d4e56866f57b3fa5f59c68f21568f49098a9d3f218c21d4db4954be9",
+          "script": null,
+          "model": "5f8c43a8f0a04a4ebe8ae42e7074a5a429c58974c26ba166051782fdf0f936b6",
+          "seconds": 2.685,
+          "status": "ok",
+          "origin": "data",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "log_ratio": {
+          "gain": 0.0779540764108426,
+          "folds": [
+            0.04559435496629449,
+            0.15125990239774184,
+            0.01914921254639801
+          ],
+          "eligible": true
+        },
+        "mixed_text": {
+          "gain": 0.0756872104403832,
+          "folds": [
+            0.07153841007721168,
+            0.08807876141135332,
+            0.06417789534765447
+          ],
+          "eligible": true
+        }
+      },
+      "finalist": "log_ratio",
+      "selected": "control",
+      "reason": "insufficient_support",
+      "confirmation": {
+        "selected": 0.19084244504208148,
+        "comparisons": {
+          "control": {
+            "reference": 0.2997470799543387,
+            "gain": 0.10890463491225721,
+            "interval": [
+              null,
+              null
+            ],
+            "status": "insufficient_units"
+          }
+        },
+        "seed": 1093,
+        "draws": 1000,
+        "valid": 0,
+        "units": 1
+      },
+      "audit": {
+        "control": 0.3020683369900861,
+        "selected_score": 0.3020683369900861,
+        "gain": -0.0,
+        "predictions": "708060c7e518af7ae6cabf03efeb54667ba68486a322cf5674a450147810b337"
+      }
+    },
+    "youtube-1092": {
+      "csv": "25a9c6f2d9574136e83ae4d44303a229814847fe49470716d91bca16b782a0d8",
+      "metric": "log_loss",
+      "split": "group",
+      "rows": {
+        "dev": 950,
+        "confirm": 342,
+        "audit": 382
+      },
+      "arms": {
+        "control": {
+          "scores": {
+            "pooled": 0.36778433808744604,
+            "folds": [
+              0.41776621282652066,
+              0.35577800067648996,
+              0.32091028934488464
+            ]
+          },
+          "recipe": null,
+          "oof": "d6028c87e5d76c692f8d84d32a796126d6111c9e97052eae9a9521af9fe2b688",
+          "script": "b25e5f2bd8106bfc2d1f4236ec63ed4acce6990b2c7eba76d08f368e3a8c86b9",
+          "model": "2ec28a9ec8aa39c29cf5ff8d0544b52b1823e980d8469cbed60501abf02ce77f",
+          "seconds": 1.712,
+          "status": "ok",
+          "origin": "original",
+          "fit_charge": 4,
+          "source": null
+        },
+        "log_ratio": {
+          "scores": {
+            "pooled": 0.38334238403573523,
+            "folds": [
+              0.527305363891789,
+              0.31018508249189686,
+              0.2906566765970488
+            ]
+          },
+          "recipe": null,
+          "oof": "cd03a122a8fa39a67d74d2390e11f1c6e60ec1d2723c0285ca578bdf1f427cb1",
+          "script": "537f5140e2ab36bb3b83c7110b3254c098e6a53503ed6e374a7c8b39bd7bab4d",
+          "model": "0f8d98fbd28a49eafb745255e2c937d65025937b310e1f017d25fbd0ae2163af",
+          "seconds": 1.883,
+          "status": "ok",
+          "origin": "paper",
+          "fit_charge": 4,
+          "source": "https://aclanthology.org/P12-2018/"
+        },
+        "mixed_text": {
+          "scores": {
+            "pooled": 0.311861325405609,
+            "folds": [
+              0.37440731745481526,
+              0.286833467444793,
+              0.26418038744238825
+            ]
+          },
+          "recipe": "text_word_char",
+          "oof": "dfa01b87ba725377f1a54fb46653dbd99c082dd8bb2d18ce68561b2415fdb8d9",
+          "script": null,
+          "model": "734bde0b58598c1622e603a64a86d49cd0bdec91b413dc10684e987ed6f81125",
+          "seconds": 2.287,
+          "status": "ok",
+          "origin": "data",
+          "fit_charge": 4,
+          "source": null
+        }
+      },
+      "screen": {
+        "log_ratio": {
+          "gain": -0.01555804594828919,
+          "folds": [
+            -0.10953915106526829,
+            0.0455929181845931,
+            0.030253612747835834
+          ],
+          "eligible": false
+        },
+        "mixed_text": {
+          "gain": 0.055923012681837025,
+          "folds": [
+            0.0433588953717054,
+            0.06894453323169697,
+            0.05672990190249638
+          ],
+          "eligible": true
+        }
+      },
+      "finalist": "mixed_text",
+      "selected": "control",
+      "reason": "insufficient_support",
+      "confirmation": {
+        "selected": 0.1923343255260382,
+        "comparisons": {
+          "control": {
+            "reference": 0.26297970017964184,
+            "gain": 0.07064537465360363,
+            "interval": [
+              null,
+              null
+            ],
+            "status": "insufficient_units"
+          }
+        },
+        "seed": 1094,
+        "draws": 1000,
+        "valid": 0,
+        "units": 1
+      },
+      "audit": {
+        "control": 0.25077304277628554,
+        "selected_score": 0.25077304277628554,
+        "gain": -0.0,
+        "predictions": "baebae0c40bf085bd4af13071ffc927c788d1b10eadc144235b94cd3bcc530f6"
+      }
+    }
+  }
+}
