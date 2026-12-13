@@ -1,0 +1,1901 @@
+{
+  "ballots": {
+    "00-plain": {
+      "p": {
+        "A": 0.52,
+        "B": 0.49,
+        "C": 0.48,
+        "D": 0.51,
+        "E": 0.51,
+        "F": 0.54
+      },
+      "prompt_sha256": "f801d690d15d85d99d8320c7d198ac8838921f3afe8fce112cc75d238709cbed",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12226,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "00-reverse": {
+      "p": {
+        "A": 0.51,
+        "B": 0.475,
+        "C": 0.465,
+        "D": 0.485,
+        "E": 0.49,
+        "F": 0.535
+      },
+      "prompt_sha256": "24d637f2b426feb25293c7e721a1c89277f74842004aff7331e8fdcbb9c198b1",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12247,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "00-review": {
+      "p": {
+        "A": 0.48,
+        "B": 0.46,
+        "C": 0.47,
+        "D": 0.49,
+        "E": 0.48,
+        "F": 0.54
+      },
+      "prompt_sha256": "d9d2abff92b3509574780aec91e184e09f3be58b58cf63df2467f4e50d8f8a52",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12245,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "01-plain": {
+      "p": {
+        "A": 0.53,
+        "B": 0.5,
+        "C": 0.52,
+        "D": 0.51,
+        "E": 0.48,
+        "F": 0.54
+      },
+      "prompt_sha256": "7d4f6e5775aa2441203cf280752075306ab1485c6dbc752499257e1b91986854",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12224,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "01-review": {
+      "p": {
+        "A": 0.514,
+        "B": 0.491,
+        "C": 0.518,
+        "D": 0.511,
+        "E": 0.477,
+        "F": 0.523
+      },
+      "prompt_sha256": "47eba1d92d6f52e1009e4d60d706e901ebc92855486aad234823491a39b0544e",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12245,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "02-plain": {
+      "p": {
+        "A": 0.49,
+        "B": 0.5,
+        "C": 0.51,
+        "D": 0.53,
+        "E": 0.47,
+        "F": 0.49
+      },
+      "prompt_sha256": "941b318a2bdd8bbd7880a8a49d026bb3705039bd4d6b607a07e0b0e8cbe1dff5",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 11136,
+        "input_tokens": 12228,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "02-review": {
+      "p": {
+        "A": 0.486,
+        "B": 0.499,
+        "C": 0.506,
+        "D": 0.517,
+        "E": 0.482,
+        "F": 0.489
+      },
+      "prompt_sha256": "c83a5219ae483b39dfe2c0c9ef249fb9fc3fc723564e87617fe01aa67fbeb0ba",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12245,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "03-plain": {
+      "p": {
+        "A": 0.558,
+        "B": 0.533,
+        "C": 0.507,
+        "D": 0.521,
+        "E": 0.516,
+        "F": 0.493
+      },
+      "prompt_sha256": "8a9f6e68a43872e0469cc3626fae0e7bef993110ee2fd29d9766c0761445847b",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12228,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "03-reverse": {
+      "p": {
+        "A": 0.558,
+        "B": 0.536,
+        "C": 0.491,
+        "D": 0.508,
+        "E": 0.512,
+        "F": 0.484
+      },
+      "prompt_sha256": "5678c46d56b9f1ca018d63057ebc2aeef074c57ec945db4c381239a939514e42",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 11136,
+        "input_tokens": 12245,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "03-review": {
+      "p": {
+        "A": 0.55,
+        "B": 0.53,
+        "C": 0.49,
+        "D": 0.51,
+        "E": 0.52,
+        "F": 0.48
+      },
+      "prompt_sha256": "d8b81d9882d2abe8025d32d5d437362acfe3bb2e6048cd2d716e03b552b0e1a8",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12247,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "04-plain": {
+      "p": {
+        "A": 0.51,
+        "B": 0.52,
+        "C": 0.54,
+        "D": 0.53,
+        "E": 0.51,
+        "F": 0.53
+      },
+      "prompt_sha256": "45b7d2cc6374ce90343c6f3fb0125d79d995765b7256555eb88cd704d9712aa4",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12228,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "04-review": {
+      "p": {
+        "A": 0.496,
+        "B": 0.515,
+        "C": 0.508,
+        "D": 0.523,
+        "E": 0.504,
+        "F": 0.489
+      },
+      "prompt_sha256": "50aa9d80bb76940f4774a9261eff2337440d17ffbb2b7fdfc3226ef6f8eda569",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12249,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "05-plain": {
+      "p": {
+        "A": 0.52,
+        "B": 0.56,
+        "C": 0.53,
+        "D": 0.57,
+        "E": 0.5,
+        "F": 0.55
+      },
+      "prompt_sha256": "c0cfa3e54d77827f79f72e6459a778f3467f845e8d12b6c9ebad4c6c00a1f4c0",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12228,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "05-review": {
+      "p": {
+        "A": 0.514,
+        "B": 0.543,
+        "C": 0.528,
+        "D": 0.551,
+        "E": 0.505,
+        "F": 0.54
+      },
+      "prompt_sha256": "7779b64533d32487fbf48dfd658551404035effff3b5fc4a06a50dd2e9797269",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12247,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "06-plain": {
+      "p": {
+        "A": 0.51,
+        "B": 0.49,
+        "C": 0.53,
+        "D": 0.56,
+        "E": 0.52,
+        "F": 0.55
+      },
+      "prompt_sha256": "93c8f32c6bc79576294cf7eb08f86f4b674a9f512d7c2deeff9eddc10025603d",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12226,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "06-reverse": {
+      "p": {
+        "A": 0.498,
+        "B": 0.487,
+        "C": 0.513,
+        "D": 0.542,
+        "E": 0.506,
+        "F": 0.523
+      },
+      "prompt_sha256": "951a95a89eceae340272b7ddb58148cde634075ea9fa314017802757e8ec5e50",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12243,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "06-review": {
+      "p": {
+        "A": 0.493,
+        "B": 0.485,
+        "C": 0.507,
+        "D": 0.538,
+        "E": 0.512,
+        "F": 0.524
+      },
+      "prompt_sha256": "152d3dc3445e81b2a11e4199c4b2be7fc575fd906dd728436cd807e6fae5a4d7",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12247,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "07-plain": {
+      "p": {
+        "A": 0.47,
+        "B": 0.5,
+        "C": 0.51,
+        "D": 0.52,
+        "E": 0.55,
+        "F": 0.54
+      },
+      "prompt_sha256": "7c0b066c761e32950c45d0834f04b28ed2783e7ef0fb74b1d6c75419de329dad",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12226,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "07-review": {
+      "p": {
+        "A": 0.469,
+        "B": 0.496,
+        "C": 0.498,
+        "D": 0.505,
+        "E": 0.532,
+        "F": 0.519
+      },
+      "prompt_sha256": "b9d15b995d1e03102a1db694a2f39205e5f8fdddfb44859e6c8742833f525256",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12247,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "08-plain": {
+      "p": {
+        "A": 0.55,
+        "B": 0.54,
+        "C": 0.56,
+        "D": 0.54,
+        "E": 0.46,
+        "F": 0.52
+      },
+      "prompt_sha256": "fc327a5476bf74010894ddb4e56b67c8867f68db36d45748067868f8ef571561",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12226,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "08-review": {
+      "p": {
+        "A": 0.54,
+        "B": 0.53,
+        "C": 0.56,
+        "D": 0.52,
+        "E": 0.46,
+        "F": 0.53
+      },
+      "prompt_sha256": "fbbb8298cdc93ed3bdf7210164fd57a9d22cab738c79c6542566f856b2e215cb",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 11136,
+        "input_tokens": 12247,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "09-plain": {
+      "p": {
+        "A": 0.55,
+        "B": 0.54,
+        "C": 0.51,
+        "D": 0.56,
+        "E": 0.53,
+        "F": 0.49
+      },
+      "prompt_sha256": "16938412b61c35198342808892a3cba6ac26408db724d378587a581335256ebd",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12226,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "09-reverse": {
+      "p": {
+        "A": 0.54,
+        "B": 0.53,
+        "C": 0.51,
+        "D": 0.55,
+        "E": 0.52,
+        "F": 0.48
+      },
+      "prompt_sha256": "bc23425c0f37a5494f84952910aa793a4cda33a58b531c241c8dc6f175466fb4",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12249,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "09-review": {
+      "p": {
+        "A": 0.523,
+        "B": 0.519,
+        "C": 0.492,
+        "D": 0.538,
+        "E": 0.511,
+        "F": 0.481
+      },
+      "prompt_sha256": "233266eb93ced973b51c6d71884b579cee39a3fd78cc8131b7a0cdc8837c2573",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12245,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "10-plain": {
+      "p": {
+        "A": 0.532,
+        "B": 0.527,
+        "C": 0.519,
+        "D": 0.524,
+        "E": 0.548,
+        "F": 0.556
+      },
+      "prompt_sha256": "76d8300eadd2d3ebb3120d81e2ad7a4266aac2f6b0fca232f4124e591fa1450b",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12226,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "10-review": {
+      "p": {
+        "A": 0.531,
+        "B": 0.524,
+        "C": 0.507,
+        "D": 0.516,
+        "E": 0.538,
+        "F": 0.554
+      },
+      "prompt_sha256": "64d25689ee158920eb81229100fdf1c5f121fb5dbe52d2ed7a30eb8f2f6c3a1d",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12249,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "11-plain": {
+      "p": {
+        "A": 0.536,
+        "B": 0.551,
+        "C": 0.565,
+        "D": 0.516,
+        "E": 0.544,
+        "F": 0.529
+      },
+      "prompt_sha256": "971a6956d7a3af62ab2c7a26d16924229a151699aabee45cc59f2cfd3b7870a6",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12226,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "11-review": {
+      "p": {
+        "A": 0.522,
+        "B": 0.535,
+        "C": 0.548,
+        "D": 0.505,
+        "E": 0.529,
+        "F": 0.518
+      },
+      "prompt_sha256": "692996c1d36fb98c8e99ec3ef80c847a95bd2587bbd3c46b98c707f392987adb",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12243,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "12-plain": {
+      "p": {
+        "A": 0.55,
+        "B": 0.53,
+        "C": 0.49,
+        "D": 0.52,
+        "E": 0.53,
+        "F": 0.51
+      },
+      "prompt_sha256": "b72f07803c702795a72a696463d16e71134eb5cc3c183fd20ae787be1971d904",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12228,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "12-reverse": {
+      "p": {
+        "A": 0.55,
+        "B": 0.52,
+        "C": 0.49,
+        "D": 0.53,
+        "E": 0.53,
+        "F": 0.51
+      },
+      "prompt_sha256": "8c62739d3b32ab188aa4f29f29e859b0dcd169e131e28524daf50c0c4a91fc15",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12247,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "12-review": {
+      "p": {
+        "A": 0.536,
+        "B": 0.529,
+        "C": 0.487,
+        "D": 0.508,
+        "E": 0.514,
+        "F": 0.496
+      },
+      "prompt_sha256": "aad82d1f61091411e4b44484b200d8884a1a3cfcd4929e4e265eed046adb6008",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12245,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "13-plain": {
+      "p": {
+        "A": 0.53,
+        "B": 0.51,
+        "C": 0.52,
+        "D": 0.49,
+        "E": 0.52,
+        "F": 0.54
+      },
+      "prompt_sha256": "cb8642d5072753c1adab1df73dcd1b416963f0720d5953cf71fb730f8a065171",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12226,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "13-review": {
+      "p": {
+        "A": 0.514,
+        "B": 0.512,
+        "C": 0.503,
+        "D": 0.526,
+        "E": 0.517,
+        "F": 0.531
+      },
+      "prompt_sha256": "1892df11c17323675d6a56aa586d407c862abe5258c457c4312d36fb39e1c834",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12247,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "14-plain": {
+      "p": {
+        "A": 0.51,
+        "B": 0.53,
+        "C": 0.5,
+        "D": 0.54,
+        "E": 0.48,
+        "F": 0.5
+      },
+      "prompt_sha256": "e1f61849adc9a6c791505f7fe3fcb58ddf6676c446232dc196b6cce15f13cb33",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12226,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "14-review": {
+      "p": {
+        "A": 0.502,
+        "B": 0.513,
+        "C": 0.493,
+        "D": 0.521,
+        "E": 0.476,
+        "F": 0.484
+      },
+      "prompt_sha256": "0d91602733be3e867a592a894ed776c81f74702be732f0dbe9437b601c4cede5",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 11136,
+        "input_tokens": 12245,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "15-plain": {
+      "p": {
+        "A": 0.52,
+        "B": 0.51,
+        "C": 0.56,
+        "D": 0.52,
+        "E": 0.53,
+        "F": 0.51
+      },
+      "prompt_sha256": "4b25a6001bd3428aa74fca537a77b44f7955c927374d09cbdc7d5ed82392f61f",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12228,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "15-reverse": {
+      "p": {
+        "A": 0.515,
+        "B": 0.503,
+        "C": 0.533,
+        "D": 0.492,
+        "E": 0.506,
+        "F": 0.498
+      },
+      "prompt_sha256": "c02c43eeaba45f853f4c0ea097781cbf9e3ca31f931af44039d41f72c6c10234",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12247,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "15-review": {
+      "p": {
+        "A": 0.514,
+        "B": 0.498,
+        "C": 0.536,
+        "D": 0.493,
+        "E": 0.505,
+        "F": 0.496
+      },
+      "prompt_sha256": "2d8d7a9268b82d0e69b735d87eca1ee6cc4c678c15770e10902cbb482feb901a",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12247,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "16-plain": {
+      "p": {
+        "A": 0.514,
+        "B": 0.532,
+        "C": 0.501,
+        "D": 0.526,
+        "E": 0.509,
+        "F": 0.518
+      },
+      "prompt_sha256": "acdb354dc5c7a7f80a3ceaa1ff5ee7fb187f980fc37967d4ac3246f56d49353f",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12228,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "16-review": {
+      "p": {
+        "A": 0.49,
+        "B": 0.51,
+        "C": 0.48,
+        "D": 0.47,
+        "E": 0.51,
+        "F": 0.52
+      },
+      "prompt_sha256": "7c95fe897bc3266bde8841e9248e432703b2e67f63f8eac82d1d25acce8ea724",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12245,
+        "output_tokens": 61,
+        "reasoning_output_tokens": 12
+      }
+    },
+    "17-plain": {
+      "p": {
+        "A": 0.53,
+        "B": 0.54,
+        "C": 0.51,
+        "D": 0.53,
+        "E": 0.52,
+        "F": 0.55
+      },
+      "prompt_sha256": "be5959810664af59b70a1a7b6e4b93487d31ae4fc505ba6a6cd6d4c643d4e4d6",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 11136,
+        "input_tokens": 12228,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "17-review": {
+      "p": {
+        "A": 0.49,
+        "B": 0.485,
+        "C": 0.505,
+        "D": 0.49,
+        "E": 0.48,
+        "F": 0.475
+      },
+      "prompt_sha256": "ab7758156c1948e1a63d5f0295d90b2901d425c2f61b6f866cc35405237d4134",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12247,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    }
+  },
+  "cli": "codex-cli 0.177.3",
+  "failures": [],
+  "inputs": {
+    "BNBUSDT-1d-2026-05.zip": "57fdd7420c15964ac2e64b36c9b673ee00dc17a73ac1cb40d5e88c74962fa0f4",
+    "BNBUSDT-1d-2026-06.zip": "21c09cc8a91e8ee4ac1876016c47535c8659493658c08c17a8475ade9e1f3706",
+    "BNBUSDT-1d-2026-07.zip": "37e8ac736c88e4b4311d63fb2a28d5867939bc1b3aea62a0bebd21a001baa04c",
+    "BNBUSDT-1d-2026-08.zip": "a40275d0befbee8674d84562a3e3e322f2dff5002de58fcc74bc9c784b416e84",
+    "BNBUSDT-1d-2026-09.zip": "cc18e6cc061a8af29e8715edbc61928507e47a9ea428691ba56c045379d4dee9",
+    "BNBUSDT-1d-2026-10.zip": "302c93cfdaaa7c67fc00f3fa0213015b88d67c783c24a39e776ccc7e9d053389",
+    "BNBUSDT-1d-2026-11.zip": "d9b3617c30d7865d812d6dc1d77ae08556660f94cd21ed25126be1793f329fae",
+    "BTCUSDT-1d-2026-05.zip": "978936e8f1f80b570248f8d4478d6fe08d94b98bc1c7d372feb27573ff466cde",
+    "BTCUSDT-1d-2026-06.zip": "7020d4d850a875b93f0b0fa6df4a4c36ab615273e2ab03f9e896852330dad77e",
+    "BTCUSDT-1d-2026-07.zip": "74ddc3e39aae9445b9f9dae00d53fe2ce6ff503ee469417e207a8f5970bad11a",
+    "BTCUSDT-1d-2026-08.zip": "fd8374a811ac7d3f4144d9c857c4f10796402c178316a25ed0c2f0ca6e16a8c1",
+    "BTCUSDT-1d-2026-09.zip": "4944279ced64d3b1822c7c535043f2bbf41bc97d9000b8d857753352c1949769",
+    "BTCUSDT-1d-2026-10.zip": "be8a089a8c5902915ed13abdf7a5ce78f7cc4c4b8e0ed0c0b489f7bcf6eb08e8",
+    "BTCUSDT-1d-2026-11.zip": "df3ba0e39dbec673a17de89459a745efec95e03265146ed73013cce6bfeecc94",
+    "ETHUSDT-1d-2026-05.zip": "68144fec96f98d4dee301b12c58de1769024de73d3675edf0897467ea1885f37",
+    "ETHUSDT-1d-2026-06.zip": "d22d6b4c69773795dfa271c571814efe19b6a579366e056e7f740fe937fd408d",
+    "ETHUSDT-1d-2026-07.zip": "6d4ae181331392a59efb8064c24392ccbfc80818bf0261a403900d7143966a10",
+    "ETHUSDT-1d-2026-08.zip": "6c9cc2988041dea44dfd0a16dcc8c201ead6ead44a24e642db279e378239f3f1",
+    "ETHUSDT-1d-2026-09.zip": "89fab70a5619b0da4bddc7d174e1ae6abf6ecd7656c89804d67b649dc716e2c4",
+    "ETHUSDT-1d-2026-10.zip": "93d89721f5f0d5ab9dae2fac65dd15ed93e95784eea33530e512a82f0086ad46",
+    "ETHUSDT-1d-2026-11.zip": "f06c99c64263c6fb2989d47e12971537c911be00238389a0ac5b49535e81b2da",
+    "LTCUSDT-1d-2026-05.zip": "5fbe3c09cd7e63e423c7b67fc870f2e7682f2533d5459c73f818fec786ac7c82",
+    "LTCUSDT-1d-2026-06.zip": "533b22b8c7f87266b9bd2598194479329b67332e68e5611c6933165fcce8212d",
+    "LTCUSDT-1d-2026-07.zip": "98fe8b95405ee78472afc192f4d324abea199f3fff4b2233214b5552e07754a2",
+    "LTCUSDT-1d-2026-08.zip": "16fcea26f011236b0f2b547f50e97e611373b412991fda58e2b6b8b033413f3c",
+    "LTCUSDT-1d-2026-09.zip": "b5fe113b2646c1752e2f9825c644fff1ba51470f41dd14302e0092024a9a4d6b",
+    "LTCUSDT-1d-2026-10.zip": "86ba2f0abcb6e97e3e761e2f7b6f75f4e8d34aeed71ac88ef8aef85754298d3f",
+    "LTCUSDT-1d-2026-11.zip": "e4172d2af2298efc1d637401977daad70e8ad154bea3768bc676f360576f2616",
+    "SOLUSDT-1d-2026-05.zip": "58427ebb87a6df1cd1a9253bb5bdc1ee33fa500bf7a28ead928d6549061f342e",
+    "SOLUSDT-1d-2026-06.zip": "f6a0a60bfd68aabbf1f7e0b8f1f2144fed2ba96ff63df9489f147c3cfa1fd479",
+    "SOLUSDT-1d-2026-07.zip": "b961b1e117dc89b4eeaaa91e9aa5b5f15169a8ef54833aed1c894e2a3a9abc2f",
+    "SOLUSDT-1d-2026-08.zip": "d46f1ad6a295e30d0265a0db7ac9cf56215c66fd8a4931eb9eca41a1910cba53",
+    "SOLUSDT-1d-2026-09.zip": "8a41acebec9cd840944ee4ad1206b1b397ec4d2d42623c0801674dd55000c44a",
+    "SOLUSDT-1d-2026-10.zip": "fd0428484a28021326edf32aff4143bd4c3c1fa1f94fa2497fef24e1989bce3d",
+    "SOLUSDT-1d-2026-11.zip": "cefd2da25e80247eb2f1ae757afd7b3fec70b5886e1832cb4407a8b7a189b312",
+    "XRPUSDT-1d-2026-05.zip": "69c62dd8ddd541c940a6a4407f7c9d1ba62bea66197a42b0047b32568f04f981",
+    "XRPUSDT-1d-2026-06.zip": "a35b38fde8c3f1e43111f093780b24a5f53a0c3ddf97ddcd28897d92bcf6ed22",
+    "XRPUSDT-1d-2026-07.zip": "f8edf0043650724294b91071e60395c7b89104a9e398e6375e26dc9bd394ded7",
+    "XRPUSDT-1d-2026-08.zip": "c18fd681145168a70d5939373e76e2f59f2a634d1ea20e8cd65451799d26298c",
+    "XRPUSDT-1d-2026-09.zip": "d3f01d012a8d9a9aa96d828b22be1703fd06881350a2fb9a3ff5a39f3b0d44c0",
+    "XRPUSDT-1d-2026-10.zip": "52bd2fc26984573113b0730830b64d649a74453265aa8dbc39ec995a9bcc1f8d",
+    "XRPUSDT-1d-2026-11.zip": "37cf2bac97a17f38f390d98976f89a26a55d2d1669d30c9728d1a970fde478b8"
+  },
+  "model_requested": "gpt-6.3-astra",
+  "rounds": [
+    {
+      "available": "2026-06-02T00:00:00+00:00",
+      "decision": "2026-06-02T00:15:00+00:00",
+      "entry": "2026-06-02T23:59:59.999999+00:00",
+      "exit": "2026-06-09T23:59:59.999999+00:00",
+      "late_entry": "2026-06-03T23:59:59.999999+00:00",
+      "late_exit": "2026-06-10T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": -0.05494416963408155,
+        "BTC": -0.04102973445946734,
+        "ETH": -0.10560105898899641,
+        "LTC": -0.11455239711497667,
+        "SOL": -0.11758134338779502,
+        "XRP": -0.08674658674658675
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.55,
+          "BTC": 0.45,
+          "ETH": 0.45,
+          "LTC": 0.45,
+          "SOL": 0.45,
+          "XRP": 0.45
+        },
+        "plain": {
+          "BNB": 0.54,
+          "BTC": 0.52,
+          "ETH": 0.48,
+          "LTC": 0.51,
+          "SOL": 0.49,
+          "XRP": 0.51
+        },
+        "reverse": {
+          "BNB": 0.535,
+          "BTC": 0.51,
+          "ETH": 0.465,
+          "LTC": 0.49,
+          "SOL": 0.475,
+          "XRP": 0.485
+        },
+        "review": {
+          "BNB": 0.54,
+          "BTC": 0.48,
+          "ETH": 0.47,
+          "LTC": 0.48,
+          "SOL": 0.46,
+          "XRP": 0.49
+        }
+      },
+      "return": {
+        "BNB": -0.08798352518096175,
+        "BTC": -0.07535601339887477,
+        "ETH": -0.11846180316586374,
+        "LTC": -0.08271157535706664,
+        "SOL": -0.12488212313080982,
+        "XRP": -0.06123627960716349
+      }
+    },
+    {
+      "available": "2026-06-12T00:00:00+00:00",
+      "decision": "2026-06-12T00:15:00+00:00",
+      "entry": "2026-06-12T23:59:59.999999+00:00",
+      "exit": "2026-06-19T23:59:59.999999+00:00",
+      "late_entry": "2026-06-13T23:59:59.999999+00:00",
+      "late_exit": "2026-06-20T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": -0.03546297055687686,
+        "BTC": -0.002482236109988545,
+        "ETH": 0.03562973625667687,
+        "LTC": 0.004511617414843183,
+        "SOL": 0.0620829706991588,
+        "XRP": -0.0006952289910490128
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.45,
+          "BTC": 0.45,
+          "ETH": 0.45,
+          "LTC": 0.45,
+          "SOL": 0.45,
+          "XRP": 0.45
+        },
+        "plain": {
+          "BNB": 0.51,
+          "BTC": 0.54,
+          "ETH": 0.5,
+          "LTC": 0.48,
+          "SOL": 0.53,
+          "XRP": 0.52
+        },
+        "review": {
+          "BNB": 0.511,
+          "BTC": 0.523,
+          "ETH": 0.491,
+          "LTC": 0.477,
+          "SOL": 0.514,
+          "XRP": 0.518
+        }
+      },
+      "return": {
+        "BNB": -0.03711309474520985,
+        "BTC": -0.0005677885234682822,
+        "ETH": 0.026872138309299576,
+        "LTC": 0.023218017181332762,
+        "SOL": 0.04369949117030836,
+        "XRP": 0.003002207505518717
+      }
+    },
+    {
+      "available": "2026-06-22T00:00:00+00:00",
+      "decision": "2026-06-22T00:15:00+00:00",
+      "entry": "2026-06-22T23:59:59.999999+00:00",
+      "exit": "2026-06-29T23:59:59.999999+00:00",
+      "late_entry": "2026-06-23T23:59:59.999999+00:00",
+      "late_exit": "2026-06-30T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": -0.05459451978964858,
+        "BTC": -0.065511886030302,
+        "ETH": -0.057056138393526634,
+        "LTC": -0.005691249703580814,
+        "SOL": 0.056806770908047755,
+        "XRP": -0.06322615509321805
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.45,
+          "BTC": 0.45,
+          "ETH": 0.45,
+          "LTC": 0.45,
+          "SOL": 0.45,
+          "XRP": 0.45
+        },
+        "plain": {
+          "BNB": 0.47,
+          "BTC": 0.49,
+          "ETH": 0.51,
+          "LTC": 0.5,
+          "SOL": 0.53,
+          "XRP": 0.49
+        },
+        "review": {
+          "BNB": 0.482,
+          "BTC": 0.489,
+          "ETH": 0.506,
+          "LTC": 0.499,
+          "SOL": 0.517,
+          "XRP": 0.486
+        }
+      },
+      "return": {
+        "BNB": -0.05190205879861054,
+        "BTC": -0.058728513163306295,
+        "ETH": -0.06661304601924567,
+        "LTC": -0.030520646319569078,
+        "SOL": 0.04461431549687278,
+        "XRP": -0.06241699867197881
+      }
+    },
+    {
+      "available": "2026-07-02T00:00:00+00:00",
+      "decision": "2026-07-02T00:15:00+00:00",
+      "entry": "2026-07-02T23:59:59.999999+00:00",
+      "exit": "2026-07-09T23:59:59.999999+00:00",
+      "late_entry": "2026-07-03T23:59:59.999999+00:00",
+      "late_exit": "2026-07-10T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": 0.0028232341715899167,
+        "BTC": 0.02522176057942649,
+        "ETH": 0.02197689695770122,
+        "LTC": -0.0008924587237839621,
+        "SOL": -0.05112946320136036,
+        "XRP": -0.026612618963694046
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.45,
+          "BTC": 0.45,
+          "ETH": 0.45,
+          "LTC": 0.55,
+          "SOL": 0.55,
+          "XRP": 0.45
+        },
+        "plain": {
+          "BNB": 0.493,
+          "BTC": 0.516,
+          "ETH": 0.521,
+          "LTC": 0.533,
+          "SOL": 0.558,
+          "XRP": 0.507
+        },
+        "reverse": {
+          "BNB": 0.484,
+          "BTC": 0.512,
+          "ETH": 0.508,
+          "LTC": 0.536,
+          "SOL": 0.558,
+          "XRP": 0.491
+        },
+        "review": {
+          "BNB": 0.48,
+          "BTC": 0.52,
+          "ETH": 0.51,
+          "LTC": 0.53,
+          "SOL": 0.55,
+          "XRP": 0.49
+        }
+      },
+      "return": {
+        "BNB": 0.017460998998139354,
+        "BTC": 0.027128005198180594,
+        "ETH": 0.026220620145010365,
+        "LTC": 0.005971520440973821,
+        "SOL": -0.03332094636442462,
+        "XRP": 0.004687069203198169
+      }
+    },
+    {
+      "available": "2026-07-12T00:00:00+00:00",
+      "decision": "2026-07-12T00:15:00+00:00",
+      "entry": "2026-07-12T23:59:59.999999+00:00",
+      "exit": "2026-07-19T23:59:59.999999+00:00",
+      "late_entry": "2026-07-13T23:59:59.999999+00:00",
+      "late_exit": "2026-07-20T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": 0.006660910324410851,
+        "BTC": 0.04685991004663226,
+        "ETH": 0.07207100724931337,
+        "LTC": 0.08721597429423911,
+        "SOL": 0.0378616184508731,
+        "XRP": 0.04206088992974255
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.45,
+          "BTC": 0.45,
+          "ETH": 0.55,
+          "LTC": 0.55,
+          "SOL": 0.55,
+          "XRP": 0.45
+        },
+        "plain": {
+          "BNB": 0.51,
+          "BTC": 0.52,
+          "ETH": 0.53,
+          "LTC": 0.51,
+          "SOL": 0.54,
+          "XRP": 0.53
+        },
+        "review": {
+          "BNB": 0.496,
+          "BTC": 0.515,
+          "ETH": 0.523,
+          "LTC": 0.504,
+          "SOL": 0.508,
+          "XRP": 0.489
+        }
+      },
+      "return": {
+        "BNB": -0.0049659354254151244,
+        "BTC": 0.014777986829727308,
+        "ETH": 0.03621319459818473,
+        "LTC": 0.06952965235173836,
+        "SOL": -0.0070202808112325155,
+        "XRP": 0.011051759071652345
+      }
+    },
+    {
+      "available": "2026-07-22T00:00:00+00:00",
+      "decision": "2026-07-22T00:15:00+00:00",
+      "entry": "2026-07-22T23:59:59.999999+00:00",
+      "exit": "2026-07-29T23:59:59.999999+00:00",
+      "late_entry": "2026-07-23T23:59:59.999999+00:00",
+      "late_exit": "2026-07-30T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": 0.04331964540632005,
+        "BTC": -0.004899463079062638,
+        "ETH": 0.021257679489772974,
+        "LTC": -0.029386712095400447,
+        "SOL": -0.018054823405376785,
+        "XRP": -0.022388733411573436
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.55,
+          "BTC": 0.55,
+          "ETH": 0.55,
+          "LTC": 0.55,
+          "SOL": 0.55,
+          "XRP": 0.55
+        },
+        "plain": {
+          "BNB": 0.52,
+          "BTC": 0.57,
+          "ETH": 0.56,
+          "LTC": 0.55,
+          "SOL": 0.5,
+          "XRP": 0.53
+        },
+        "review": {
+          "BNB": 0.514,
+          "BTC": 0.551,
+          "ETH": 0.543,
+          "LTC": 0.54,
+          "SOL": 0.505,
+          "XRP": 0.528
+        }
+      },
+      "return": {
+        "BNB": 0.0015934720179309192,
+        "BTC": -0.03222001712483913,
+        "ETH": -0.012164921804316942,
+        "LTC": -0.03585065761561301,
+        "SOL": -0.055021161985378875,
+        "XRP": -0.05988967691095337
+      }
+    },
+    {
+      "available": "2026-08-01T00:00:00+00:00",
+      "decision": "2026-08-01T00:15:00+00:00",
+      "entry": "2026-08-01T23:59:59.999999+00:00",
+      "exit": "2026-08-08T23:59:59.999999+00:00",
+      "late_entry": "2026-08-02T23:59:59.999999+00:00",
+      "late_exit": "2026-08-09T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": 0.023400061176630516,
+        "BTC": 0.02094683026584865,
+        "ETH": 0.013413883820596606,
+        "LTC": 0.017229805325576164,
+        "SOL": 0.035854950427814725,
+        "XRP": -0.05244272702180508
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.55,
+          "BTC": 0.45,
+          "ETH": 0.55,
+          "LTC": 0.45,
+          "SOL": 0.45,
+          "XRP": 0.45
+        },
+        "plain": {
+          "BNB": 0.56,
+          "BTC": 0.52,
+          "ETH": 0.55,
+          "LTC": 0.53,
+          "SOL": 0.49,
+          "XRP": 0.51
+        },
+        "reverse": {
+          "BNB": 0.542,
+          "BTC": 0.506,
+          "ETH": 0.523,
+          "LTC": 0.513,
+          "SOL": 0.487,
+          "XRP": 0.498
+        },
+        "review": {
+          "BNB": 0.538,
+          "BTC": 0.512,
+          "ETH": 0.524,
+          "LTC": 0.507,
+          "SOL": 0.485,
+          "XRP": 0.493
+        }
+      },
+      "return": {
+        "BNB": 0.04438996400813733,
+        "BTC": 0.034047056171848666,
+        "ETH": 0.038917254761672515,
+        "LTC": 0.040000000000000036,
+        "SOL": 0.05642807505211955,
+        "XRP": -0.01952093549603917
+      }
+    },
+    {
+      "available": "2026-08-11T00:00:00+00:00",
+      "decision": "2026-08-11T00:15:00+00:00",
+      "entry": "2026-08-11T23:59:59.999999+00:00",
+      "exit": "2026-08-18T23:59:59.999999+00:00",
+      "late_entry": "2026-08-12T23:59:59.999999+00:00",
+      "late_exit": "2026-08-19T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": 0.02796343620994679,
+        "BTC": 0.09223063834761147,
+        "ETH": 0.19841898915315914,
+        "LTC": 0.042548451770995754,
+        "SOL": 0.12891709639032123,
+        "XRP": 0.09995027349577335
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.55,
+          "BTC": 0.45,
+          "ETH": 0.45,
+          "LTC": 0.45,
+          "SOL": 0.45,
+          "XRP": 0.45
+        },
+        "plain": {
+          "BNB": 0.55,
+          "BTC": 0.5,
+          "ETH": 0.51,
+          "LTC": 0.52,
+          "SOL": 0.54,
+          "XRP": 0.47
+        },
+        "review": {
+          "BNB": 0.532,
+          "BTC": 0.496,
+          "ETH": 0.498,
+          "LTC": 0.505,
+          "SOL": 0.519,
+          "XRP": 0.469
+        }
+      },
+      "return": {
+        "BNB": -0.020674893382412574,
+        "BTC": 0.017695283018867913,
+        "ETH": 0.018729516251547063,
+        "LTC": -0.024615384615384595,
+        "SOL": 0.009829619921362998,
+        "XRP": -0.020529866067064195
+      }
+    },
+    {
+      "available": "2026-08-21T00:00:00+00:00",
+      "decision": "2026-08-21T00:15:00+00:00",
+      "entry": "2026-08-21T23:59:59.999999+00:00",
+      "exit": "2026-08-28T23:59:59.999999+00:00",
+      "late_entry": "2026-08-22T23:59:59.999999+00:00",
+      "late_exit": "2026-08-29T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": -0.0038833275802553358,
+        "BTC": 0.014986325644408716,
+        "ETH": 0.014476182613720967,
+        "LTC": -0.06539561487130596,
+        "SOL": 0.12566616926028562,
+        "XRP": -0.044804706204254696
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.55,
+          "BTC": 0.55,
+          "ETH": 0.55,
+          "LTC": 0.55,
+          "SOL": 0.55,
+          "XRP": 0.55
+        },
+        "plain": {
+          "BNB": 0.54,
+          "BTC": 0.54,
+          "ETH": 0.52,
+          "LTC": 0.55,
+          "SOL": 0.56,
+          "XRP": 0.46
+        },
+        "review": {
+          "BNB": 0.52,
+          "BTC": 0.53,
+          "ETH": 0.53,
+          "LTC": 0.54,
+          "SOL": 0.56,
+          "XRP": 0.46
+        }
+      },
+      "return": {
+        "BNB": 0.006506550218340568,
+        "BTC": -0.006282516933346471,
+        "ETH": -0.02920955370981204,
+        "LTC": -0.0722211773556517,
+        "SOL": 0.11128894579598803,
+        "XRP": -0.048542354235423524
+      }
+    },
+    {
+      "available": "2026-08-31T00:00:00+00:00",
+      "decision": "2026-08-31T00:15:00+00:00",
+      "entry": "2026-08-31T23:59:59.999999+00:00",
+      "exit": "2026-09-07T23:59:59.999999+00:00",
+      "late_entry": "2026-09-01T23:59:59.999999+00:00",
+      "late_exit": "2026-09-08T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": 0.10105417276720341,
+        "BTC": 0.013130334844200009,
+        "ETH": 0.02749145156021937,
+        "LTC": 0.09542061730885609,
+        "SOL": 0.03370000000000006,
+        "XRP": 0.04830596242047647
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.55,
+          "BTC": 0.55,
+          "ETH": 0.55,
+          "LTC": 0.55,
+          "SOL": 0.55,
+          "XRP": 0.55
+        },
+        "plain": {
+          "BNB": 0.53,
+          "BTC": 0.55,
+          "ETH": 0.54,
+          "LTC": 0.49,
+          "SOL": 0.56,
+          "XRP": 0.51
+        },
+        "reverse": {
+          "BNB": 0.52,
+          "BTC": 0.54,
+          "ETH": 0.53,
+          "LTC": 0.48,
+          "SOL": 0.55,
+          "XRP": 0.51
+        },
+        "review": {
+          "BNB": 0.511,
+          "BTC": 0.523,
+          "ETH": 0.519,
+          "LTC": 0.481,
+          "SOL": 0.538,
+          "XRP": 0.492
+        }
+      },
+      "return": {
+        "BNB": 0.07020131898646298,
+        "BTC": 0.006753770522219815,
+        "ETH": 0.009122039187080766,
+        "LTC": 0.1371781668383112,
+        "SOL": 0.007180283330098902,
+        "XRP": 0.012248151906073534
+      }
+    },
+    {
+      "available": "2026-09-10T00:00:00+00:00",
+      "decision": "2026-09-10T00:15:00+00:00",
+      "entry": "2026-09-10T23:59:59.999999+00:00",
+      "exit": "2026-09-17T23:59:59.999999+00:00",
+      "late_entry": "2026-09-11T23:59:59.999999+00:00",
+      "late_exit": "2026-09-18T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": 0.04755417956656349,
+        "BTC": 0.047369852264207424,
+        "ETH": 0.03803404028723234,
+        "LTC": 0.09119909926815528,
+        "SOL": 0.10013663868826872,
+        "XRP": 0.029416101445001397
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.55,
+          "BTC": 0.55,
+          "ETH": 0.55,
+          "LTC": 0.55,
+          "SOL": 0.55,
+          "XRP": 0.55
+        },
+        "plain": {
+          "BNB": 0.548,
+          "BTC": 0.527,
+          "ETH": 0.532,
+          "LTC": 0.556,
+          "SOL": 0.519,
+          "XRP": 0.524
+        },
+        "review": {
+          "BNB": 0.538,
+          "BTC": 0.524,
+          "ETH": 0.531,
+          "LTC": 0.554,
+          "SOL": 0.507,
+          "XRP": 0.516
+        }
+      },
+      "return": {
+        "BNB": 0.04182187605824583,
+        "BTC": -0.001981357400254402,
+        "ETH": 0.0036952429386409857,
+        "LTC": 0.035111281657713045,
+        "SOL": 0.030100334448160515,
+        "XRP": -0.028622808332084526
+      }
+    },
+    {
+      "available": "2026-09-20T00:00:00+00:00",
+      "decision": "2026-09-20T00:15:00+00:00",
+      "entry": "2026-09-20T23:59:59.999999+00:00",
+      "exit": "2026-09-27T23:59:59.999999+00:00",
+      "late_entry": "2026-09-21T23:59:59.999999+00:00",
+      "late_exit": "2026-09-28T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": -0.04434520458838387,
+        "BTC": -0.03601927961209883,
+        "ETH": -0.0315108115798991,
+        "LTC": 0.11641405998065135,
+        "SOL": -8.410428931882041e-05,
+        "XRP": -0.025711124129401908
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.55,
+          "BTC": 0.55,
+          "ETH": 0.55,
+          "LTC": 0.55,
+          "SOL": 0.55,
+          "XRP": 0.55
+        },
+        "plain": {
+          "BNB": 0.551,
+          "BTC": 0.536,
+          "ETH": 0.544,
+          "LTC": 0.565,
+          "SOL": 0.529,
+          "XRP": 0.516
+        },
+        "review": {
+          "BNB": 0.535,
+          "BTC": 0.522,
+          "ETH": 0.529,
+          "LTC": 0.548,
+          "SOL": 0.518,
+          "XRP": 0.505
+        }
+      },
+      "return": {
+        "BNB": 0.008206482344413457,
+        "BTC": 0.0405774963660106,
+        "ETH": 0.016422136616752514,
+        "LTC": 0.2134831460674158,
+        "SOL": 0.097328415939552,
+        "XRP": 0.07529244948599767
+      }
+    },
+    {
+      "available": "2026-09-30T00:00:00+00:00",
+      "decision": "2026-09-30T00:15:00+00:00",
+      "entry": "2026-09-30T23:59:59.999999+00:00",
+      "exit": "2026-10-07T23:59:59.999999+00:00",
+      "late_entry": "2026-10-01T23:59:59.999999+00:00",
+      "late_exit": "2026-10-08T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": -0.046219630709426585,
+        "BTC": -0.03682372948649304,
+        "ETH": -0.08558169094227797,
+        "LTC": -0.07281268349970649,
+        "SOL": -0.07423359513554595,
+        "XRP": -0.0759086953611352
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.55,
+          "BTC": 0.55,
+          "ETH": 0.55,
+          "LTC": 0.55,
+          "SOL": 0.55,
+          "XRP": 0.55
+        },
+        "plain": {
+          "BNB": 0.49,
+          "BTC": 0.53,
+          "ETH": 0.52,
+          "LTC": 0.53,
+          "SOL": 0.55,
+          "XRP": 0.51
+        },
+        "reverse": {
+          "BNB": 0.49,
+          "BTC": 0.53,
+          "ETH": 0.53,
+          "LTC": 0.52,
+          "SOL": 0.55,
+          "XRP": 0.51
+        },
+        "review": {
+          "BNB": 0.487,
+          "BTC": 0.514,
+          "ETH": 0.508,
+          "LTC": 0.529,
+          "SOL": 0.536,
+          "XRP": 0.496
+        }
+      },
+      "return": {
+        "BNB": 0.004133789176752112,
+        "BTC": -0.003608909446615627,
+        "ETH": -0.04164913756836364,
+        "LTC": -0.016951672862453582,
+        "SOL": -0.015408059600406476,
+        "XRP": -0.04597315436241611
+      }
+    },
+    {
+      "available": "2026-10-10T00:00:00+00:00",
+      "decision": "2026-10-10T00:15:00+00:00",
+      "entry": "2026-10-10T23:59:59.999999+00:00",
+      "exit": "2026-10-17T23:59:59.999999+00:00",
+      "late_entry": "2026-10-11T23:59:59.999999+00:00",
+      "late_exit": "2026-10-18T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": -0.04094187526516757,
+        "BTC": -0.01978104671283576,
+        "ETH": -0.0499144638816843,
+        "LTC": -0.08553750966744023,
+        "SOL": -0.06502020655590479,
+        "XRP": -0.07317592001701778
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.45,
+          "BTC": 0.55,
+          "ETH": 0.45,
+          "LTC": 0.55,
+          "SOL": 0.45,
+          "XRP": 0.45
+        },
+        "plain": {
+          "BNB": 0.52,
+          "BTC": 0.54,
+          "ETH": 0.53,
+          "LTC": 0.49,
+          "SOL": 0.52,
+          "XRP": 0.51
+        },
+        "review": {
+          "BNB": 0.517,
+          "BTC": 0.531,
+          "ETH": 0.514,
+          "LTC": 0.526,
+          "SOL": 0.503,
+          "XRP": 0.512
+        }
+      },
+      "return": {
+        "BNB": -0.04283143371325737,
+        "BTC": -0.01804253030184,
+        "ETH": -0.041372101559133734,
+        "LTC": -0.0809122149328334,
+        "SOL": -0.06013261876646381,
+        "XRP": -0.07722475755847125
+      }
+    },
+    {
+      "available": "2026-10-20T00:00:00+00:00",
+      "decision": "2026-10-20T00:15:00+00:00",
+      "entry": "2026-10-20T23:59:59.999999+00:00",
+      "exit": "2026-10-27T23:59:59.999999+00:00",
+      "late_entry": "2026-10-21T23:59:59.999999+00:00",
+      "late_exit": "2026-10-28T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": 0.018142594900242726,
+        "BTC": -0.03270077492388823,
+        "ETH": -0.04611603389172769,
+        "LTC": -0.03783696005196491,
+        "SOL": -0.04234832195942784,
+        "XRP": -0.028856012889995508
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.45,
+          "BTC": 0.45,
+          "ETH": 0.45,
+          "LTC": 0.45,
+          "SOL": 0.45,
+          "XRP": 0.45
+        },
+        "plain": {
+          "BNB": 0.54,
+          "BTC": 0.53,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.51,
+          "XRP": 0.48
+        },
+        "review": {
+          "BNB": 0.521,
+          "BTC": 0.513,
+          "ETH": 0.484,
+          "LTC": 0.493,
+          "SOL": 0.502,
+          "XRP": 0.476
+        }
+      },
+      "return": {
+        "BNB": 0.004381884614865994,
+        "BTC": -0.0255139973611358,
+        "ETH": -0.04035603462355042,
+        "LTC": -0.07156767283349552,
+        "SOL": -0.048714097991364835,
+        "XRP": -0.0033687677796078175
+      }
+    },
+    {
+      "available": "2026-10-30T00:00:00+00:00",
+      "decision": "2026-10-30T00:15:00+00:00",
+      "entry": "2026-10-30T23:59:59.999999+00:00",
+      "exit": "2026-11-06T23:59:59.999999+00:00",
+      "late_entry": "2026-10-31T23:59:59.999999+00:00",
+      "late_exit": "2026-11-07T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": -0.011009304638113449,
+        "BTC": -0.02209829029973709,
+        "ETH": -0.006836136651800384,
+        "LTC": -0.06453926138400867,
+        "SOL": -0.059974879631568,
+        "XRP": -0.07021327582075254
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.45,
+          "BTC": 0.45,
+          "ETH": 0.45,
+          "LTC": 0.45,
+          "SOL": 0.45,
+          "XRP": 0.45
+        },
+        "plain": {
+          "BNB": 0.56,
+          "BTC": 0.52,
+          "ETH": 0.51,
+          "LTC": 0.52,
+          "SOL": 0.51,
+          "XRP": 0.53
+        },
+        "reverse": {
+          "BNB": 0.533,
+          "BTC": 0.515,
+          "ETH": 0.503,
+          "LTC": 0.492,
+          "SOL": 0.498,
+          "XRP": 0.506
+        },
+        "review": {
+          "BNB": 0.536,
+          "BTC": 0.514,
+          "ETH": 0.498,
+          "LTC": 0.493,
+          "SOL": 0.496,
+          "XRP": 0.505
+        }
+      },
+      "return": {
+        "BNB": -0.015260781919877342,
+        "BTC": -0.019707822678323605,
+        "ETH": -0.003059397739519132,
+        "LTC": -0.06104962513388079,
+        "SOL": -0.06484747873002694,
+        "XRP": -0.0618285987109094
+      }
+    },
+    {
+      "available": "2026-11-09T00:00:00+00:00",
+      "decision": "2026-11-09T00:15:00+00:00",
+      "entry": "2026-11-09T23:59:59.999999+00:00",
+      "exit": "2026-11-16T23:59:59.999999+00:00",
+      "late_entry": "2026-11-10T23:59:59.999999+00:00",
+      "late_exit": "2026-11-17T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": -0.12211643010373507,
+        "BTC": -0.11990762108437769,
+        "ETH": -0.1112063549271628,
+        "LTC": -0.10546027991326623,
+        "SOL": -0.09790041991601672,
+        "XRP": -0.06890676762896353
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.45,
+          "BTC": 0.45,
+          "ETH": 0.45,
+          "LTC": 0.45,
+          "SOL": 0.45,
+          "XRP": 0.45
+        },
+        "plain": {
+          "BNB": 0.518,
+          "BTC": 0.509,
+          "ETH": 0.532,
+          "LTC": 0.514,
+          "SOL": 0.501,
+          "XRP": 0.526
+        },
+        "review": {
+          "BNB": 0.52,
+          "BTC": 0.51,
+          "ETH": 0.51,
+          "LTC": 0.49,
+          "SOL": 0.48,
+          "XRP": 0.47
+        }
+      },
+      "return": {
+        "BNB": -0.14492942265417108,
+        "BTC": -0.13912380531843516,
+        "ETH": -0.14732301755306187,
+        "LTC": -0.13457798521975883,
+        "SOL": -0.17477519022365684,
+        "XRP": -0.1306761306761306
+      }
+    },
+    {
+      "available": "2026-11-19T00:00:00+00:00",
+      "decision": "2026-11-19T00:15:00+00:00",
+      "entry": "2026-11-19T23:59:59.999999+00:00",
+      "exit": "2026-11-26T23:59:59.999999+00:00",
+      "late_entry": "2026-11-20T23:59:59.999999+00:00",
+      "late_exit": "2026-11-27T23:59:59.999999+00:00",
+      "late_return": {
+        "BNB": 0.02566378226462529,
+        "BTC": 0.01648117240762792,
+        "ETH": 0.024268524850747708,
+        "LTC": 0.11193111931119315,
+        "SOL": 0.04036004645760749,
+        "XRP": 0.041945756011859014
+      },
+      "p": {
+        "coin": {
+          "BNB": 0.5,
+          "BTC": 0.5,
+          "ETH": 0.5,
+          "LTC": 0.5,
+          "SOL": 0.5,
+          "XRP": 0.5
+        },
+        "momentum": {
+          "BNB": 0.45,
+          "BTC": 0.45,
+          "ETH": 0.45,
+          "LTC": 0.45,
+          "SOL": 0.45,
+          "XRP": 0.45
+        },
+        "plain": {
+          "BNB": 0.52,
+          "BTC": 0.55,
+          "ETH": 0.54,
+          "LTC": 0.53,
+          "SOL": 0.53,
+          "XRP": 0.51
+        },
+        "review": {
+          "BNB": 0.48,
+          "BTC": 0.475,
+          "ETH": 0.485,
+          "LTC": 0.49,
+          "SOL": 0.49,
+          "XRP": 0.505
+        }
+      },
+      "return": {
+        "BNB": -0.04487720809995688,
+        "BTC": -0.022739544415393498,
+        "ETH": -0.038393690392188096,
+        "LTC": 0.03472714386959597,
+        "SOL": -0.028981544771018553,
+        "XRP": -0.017284464806330724
+      }
+    }
+  ]
+}

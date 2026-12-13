@@ -4,6 +4,8 @@ The strongest new result is a **48-hour forecast conditioned on the previous day
 
 [Contracts and measured effects](temporal-results.json) · [Per-series errors](temporal-results.errors.json.gz) · [Paired checks](temporal_audit.py) · [Paper and source notes](../campaign/temporal-sources.json) · [Indexed comparisons](../campaign/reports/context-c79.json)
 
+For LLM forecasts, daily limit orders and exposure-matched spot portfolios, use the [trading skill and studies](TRADING.md).
+
 ## Reproduce the four studies
 
 Run from the root of SuperML with Python 3.12, [pinned packages](../../ml_system/requirements.txt), curl and bsdtar with RAR support. The tested host used macOS sandbox-exec. On Linux the runner requires Bubblewrap and network namespace support. That backend has not been tested for these trials.

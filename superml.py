@@ -18,6 +18,7 @@ COMMANDS = {
     "classify": ("ml_system.classify", "Fit or serve calibrated probabilities for numeric or text CSVs"),
     "guard": ("ml_system.probability_guard", "Limit per-row log loss relative to baseline probabilities"),
     "compare": ("ml_system.paired", "Compare two CSVs with paired row or group intervals"),
+    "trading": ("ml_system.trading", "Research market hypotheses and audit offline forecasts and costs"),
     "forecast": ("ml_system.forecast", "Forecast a daily series or backtest a horizon"),
     "submission": ("ml_system.submission", "Refit and replay a local competition CSV"),
     "index": ("ml_system.campaign.research_index", "Search methods and ranked pipelines"),
@@ -62,10 +63,12 @@ def doctor():
     """Check the checkout and packages without loading estimators or accessing the network."""
     coverage = json.loads((RESEARCH / "research-index-coverage-20261210.json").read_bytes())["portable"]
     bundle = coverage["bundle"]
-    skills = list((ROOT / "skills").glob("*/SKILL.md"))
+    skills = {f.parent.name for f in (ROOT / "skills").glob("*/SKILL.md")}
+    expected = {"ml-competition", "ml-debug", "ml-experiment", "ml-iterate", "ml-plan",
+                "ml-research", "ml-trading", "ml-verify", "using-superml"}
     checks = [
         ("Python 3.12", sys.version_info[:2] == (3, 12), sys.version.split()[0]),
-        ("Skill files", len(skills) == 8, len(skills)),
+        ("Skill files", skills == expected, len(skills) if skills == expected else sorted(expected ^ skills)),
         ("Research index", sha256((RESEARCH / bundle["file"]).read_bytes()).hexdigest() == bundle["sha256"],
          f"{coverage['method_guides']} method guides"),
     ]
@@ -109,10 +112,19 @@ def brief(args):
             raise ValueError("Install the core requirements for --with-trials") from e
         local = context(args.text, args.available, args.unavailable, args.exclude, args.limit)
         supplement = dict(trials=local["trials"], policy=local["policy"])
+    if not args.exclude and args.source == "all":
+        from ml_system.trading import market_tracks
+        tracks = market_tracks(args.text)
+    else:
+        tracks = []
     if args.json:
-        print(json.dumps({"catalog_sha256": checksum, **result, **supplement}, indent=2, ensure_ascii=False))
+        routing = {"market_tracks": tracks} if tracks else {}
+        print(json.dumps({**routing, "catalog_sha256": checksum, **result, **supplement}, indent=2, ensure_ascii=False))
         return
     print(f"# {args.text.strip()}")
+    if tracks:
+        print('Market checks available with python -m superml trading plan "your task" ' +
+              " ".join("--track " + t for t in tracks))
     if not any(result.values()) and not supplement.get("trials"):
         print("\nNo matching cards. Try a broader mechanism or a different source.")
     for key, title in (("ready", "Ready to test"), ("needs_data", "Check availability"),

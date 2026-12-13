@@ -1,0 +1,1480 @@
+{
+  "as_of": "2026-12-13",
+  "sources": [
+    {
+      "id": "commodity-momentum",
+      "kind": "example",
+      "tags": [
+        "commodities",
+        "futures",
+        "trend"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/commodities/commodity-momentum.md",
+      "mechanism": "Rank contracts on carry-adjusted trailing changes using historical roll instructions.",
+      "control": "Keep the same rolls but weight all contracts equally.",
+      "reject_if": "Rank spread disappears when rolls and bid/ask are charged."
+    },
+    {
+      "id": "commodity-skewness",
+      "kind": "example",
+      "tags": [
+        "commodities",
+        "futures",
+        "tail"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/commodities/commodity-skewness.md",
+      "mechanism": "Estimate trailing asymmetry at a fixed window and rank within commodity sectors.",
+      "control": "Hold volatility and sector weights fixed.",
+      "reject_if": "Removing one price-limit event reverses the order."
+    },
+    {
+      "id": "commodity-term-structure",
+      "kind": "example",
+      "tags": [
+        "commodities",
+        "futures",
+        "carry"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/commodities/commodity-term-structure.md",
+      "mechanism": "Use calendar-spread slope between tradable expiries, normalized by remaining days.",
+      "control": "Match season and underlying, randomize curve ranks within sector.",
+      "reject_if": "Seasonal or roll-day shifts explain the spread."
+    },
+    {
+      "id": "crypto-cross-sectional-factors",
+      "kind": "example",
+      "tags": [
+        "crypto",
+        "spot",
+        "ranking",
+        "momentum"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/crypto/crypto-cross-sectional-factors.md",
+      "mechanism": "Build the eligible universe at each date, including subsequent delistings, and rank past returns.",
+      "control": "Compare with a liquidity-matched portfolio on the same exchange.",
+      "reject_if": "Gains require today's survivor list or filling above available depth."
+    },
+    {
+      "id": "crypto-trend-following",
+      "kind": "example",
+      "tags": [
+        "crypto",
+        "spot",
+        "trend",
+        "timing"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/crypto/crypto-trend-following.md",
+      "mechanism": "Separate a lagged moving-average gate from a per-coin exposure cap.",
+      "control": "Run each alone, their product and a basket with the same target exposure (C93).",
+      "reject_if": "The basket matches net return, or stress breaks the peak-loss limit.",
+      "implementation": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/strategies/crypto_trend.py"
+    },
+    {
+      "id": "funding-rate-basis",
+      "kind": "example",
+      "tags": [
+        "crypto",
+        "perpetual",
+        "funding",
+        "basis"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/crypto/funding-rate-basis.md",
+      "mechanism": "Join each published funding estimate to the actual cash payment and hedge the contract multiplier.",
+      "control": "Hold both legs on the same schedule without funding selection.",
+      "reject_if": "Borrow, unwind or maintenance margin invalidates the apparent carry."
+    },
+    {
+      "id": "currency-momentum",
+      "kind": "example",
+      "tags": [
+        "currencies",
+        "fx",
+        "trend"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/currencies/currency-momentum.md",
+      "mechanism": "Rank trailing currency excess returns on synchronized fixes.",
+      "control": "Match carry, dollar exposure and trade hours.",
+      "reject_if": "The effect depends on illiquid quotes or stale fixes."
+    },
+    {
+      "id": "currency-value",
+      "kind": "example",
+      "tags": [
+        "currencies",
+        "fx",
+        "value"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/currencies/currency-value.md",
+      "mechanism": "Construct relative PPP gaps from real-time inflation vintages.",
+      "control": "Compare to interest differentials at the same horizon.",
+      "reject_if": "Convergence appears only with revised inflation data."
+    },
+    {
+      "id": "dollar-carry",
+      "kind": "example",
+      "tags": [
+        "currencies",
+        "fx",
+        "carry"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/currencies/dollar-carry.md",
+      "mechanism": "Use the published short-rate gap between the dollar and a currency basket to gate exposure.",
+      "control": "Use an always-on dollar basket scaled to comparable risk.",
+      "reject_if": "A single regime switch determines cumulative gains."
+    },
+    {
+      "id": "fx-carry",
+      "kind": "example",
+      "tags": [
+        "currencies",
+        "fx",
+        "carry"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/currencies/fx-carry.md",
+      "mechanism": "Compare forward-implied yields at common value dates.",
+      "control": "Hold a basket with matched global equity beta.",
+      "reject_if": "Roll conventions, funding spreads or crash losses remove the premium."
+    },
+    {
+      "id": "52-week-high",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "momentum",
+        "ranking"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/52-week-high.md",
+      "mechanism": "Rank closeness to the split-adjusted trailing high with a corporate-action ledger.",
+      "control": "Match trailing total return and sector.",
+      "reject_if": "Split dates or stale quotes account for the difference."
+    },
+    {
+      "id": "accrual-anomaly",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "fundamental",
+        "cashflow"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/accrual-anomaly.md",
+      "mechanism": "Separate earnings and operating cash at actual filing release time.",
+      "control": "Match industry and profitability using the same vintages.",
+      "reject_if": "Restated statements or sector weights account for performance."
+    },
+    {
+      "id": "asset-growth",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "fundamental",
+        "investment"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/asset-growth.md",
+      "mechanism": "Rank annual growth in reported assets after both filings arrive.",
+      "control": "Compare inside size and investment-factor buckets.",
+      "reject_if": "The signal is redundant after factor matching."
+    },
+    {
+      "id": "betting-against-beta",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "risk",
+        "factor"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/betting-against-beta.md",
+      "mechanism": "Estimate shrunk beta on prior returns, with explicit financing for each side.",
+      "control": "Use low-risk exposure under the same margin limit.",
+      "reject_if": "Borrow or changing beta leaves residual market risk above the mandate.",
+      "implementation": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/strategies/betting_against_beta.py"
+    },
+    {
+      "id": "cross-sectional-momentum",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "momentum",
+        "ranking"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/cross-sectional-momentum.md",
+      "mechanism": "Freeze the lookback and skip period before ranking past winners.",
+      "control": "Match sector, liquidity and market exposure by date.",
+      "reject_if": "A rebound or an unavailable short inventory explains the apparent gain.",
+      "implementation": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/strategies/momentum_cross_sectional.py"
+    },
+    {
+      "id": "earnings-announcement-premium",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "earnings",
+        "event"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/earnings-announcement-premium.md",
+      "mechanism": "Trade a research calendar built from the announcement dates known before entry.",
+      "control": "Match issuer weeks without announcements.",
+      "reject_if": "Shifting to real calendar vintages or including postponements removes the result."
+    },
+    {
+      "id": "industry-momentum",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "momentum",
+        "sector"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/industry-momentum.md",
+      "mechanism": "Rank constituent-weighted industry returns with membership known at formation.",
+      "control": "Compare to stock momentum and a static industry allocation.",
+      "reject_if": "Concentration in one industry accounts for the excess."
+    },
+    {
+      "id": "low-volatility",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "risk",
+        "allocation"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/low-volatility.md",
+      "mechanism": "Form a low-volatility portfolio from historical covariance estimates.",
+      "control": "Keep sector and duration exposures fixed.",
+      "reject_if": "Interest rate sensitivity rather than selection explains excess.",
+      "implementation": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/strategies/low_volatility.py"
+    },
+    {
+      "id": "overnight-vs-intraday",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "execution",
+        "auction"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/overnight-vs-intraday.md",
+      "mechanism": "Reconcile open and close auctions with split factors and dividends.",
+      "control": "Compare a full-session round trip with the two subperiods.",
+      "reject_if": "The edge needs a fill at an auction whose cutoff has passed.",
+      "implementation": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/strategies/overnight_vs_intraday.py"
+    },
+    {
+      "id": "pairs-trading",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "spread",
+        "mean-reversion"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/pairs-trading.md",
+      "mechanism": "Choose pairs on a training span, lock a hedge and estimate residual scale causally.",
+      "control": "Match sector and hedge cost with random eligible pairs.",
+      "reject_if": "Spread breaks, borrow or the number of screened pairs invalidates the gain.",
+      "implementation": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/strategies/pairs_trading.py"
+    },
+    {
+      "id": "pca-statistical-arbitrage",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "spread",
+        "residual"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/pca-statistical-arbitrage.md",
+      "mechanism": "Fit rolling factors on prior returns and test residual reversal with delayed hedges.",
+      "control": "Compare to sector residuals at equal turnover.",
+      "reject_if": "Projection drift or costs exceed the residual spread."
+    },
+    {
+      "id": "piotroski-f-score",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "fundamental",
+        "value"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/piotroski-f-score.md",
+      "mechanism": "Build the nine accounting flags only after all inputs become public.",
+      "control": "Compare within the same valuation bucket and capacity limit.",
+      "reject_if": "Rare high scores or tiny firms drive all of the effect."
+    },
+    {
+      "id": "post-earnings-drift",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "earnings",
+        "event"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/post-earnings-drift.md",
+      "mechanism": "Align surprise versus archived estimates with the first executable post-release quote.",
+      "control": "Control for the announcement gap, date and industry.",
+      "reject_if": "A delayed entry loses the entire effect."
+    },
+    {
+      "id": "quality-profitability",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "fundamental",
+        "quality"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/quality-profitability.md",
+      "mechanism": "Lock a single profitability definition and filing vintage.",
+      "control": "Match value and size exposures before scoring.",
+      "reject_if": "The selected definition wins only after trying many variants."
+    },
+    {
+      "id": "residual-momentum",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "residual",
+        "momentum"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/residual-momentum.md",
+      "mechanism": "Use rolling fit-only factor exposures to construct a trailing idiosyncratic return.",
+      "control": "Raw momentum with identical skip, risk and turnover targets.",
+      "reject_if": "A future factor revision or additional turnover consumes the gain."
+    },
+    {
+      "id": "short-interest",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "borrow",
+        "sentiment"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/short-interest.md",
+      "mechanism": "Use publication dates of short balances plus a contemporaneous borrow tape.",
+      "control": "Same universe with availability and fee matching.",
+      "reject_if": "Unavailable shares or recalled loans dominate returns."
+    },
+    {
+      "id": "short-term-reversal",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "reversal",
+        "liquidity"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/short-term-reversal.md",
+      "mechanism": "Sort by recent losses with a one-session execution delay.",
+      "control": "Compare midquote formation with last-sale formation and equal deployment.",
+      "reject_if": "Bid/ask bounce, outliers or turnover accounts for performance.",
+      "implementation": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/strategies/short_term_reversal.py"
+    },
+    {
+      "id": "size-small-caps",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "liquidity",
+        "factor"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/size-small-caps.md",
+      "mechanism": "Use point-in-time float and delisting outcomes for the size breakpoints.",
+      "control": "Cap the participation rate and match quality and liquidity.",
+      "reject_if": "Results require microcaps larger than feasible order capacity."
+    },
+    {
+      "id": "turn-of-the-month",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "calendar",
+        "timing"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/turn-of-the-month.md",
+      "mechanism": "Predeclare a month boundary window using actual trading sessions.",
+      "control": "Shift windows within each month while preserving exposure days.",
+      "reject_if": "Placebo windows or auction costs explain the gain.",
+      "implementation": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/strategies/turn_of_month.py"
+    },
+    {
+      "id": "value-book-to-market",
+      "kind": "example",
+      "tags": [
+        "equities",
+        "fundamental",
+        "value"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/equities/value-book-to-market.md",
+      "mechanism": "Use book equity as originally reported against then-current market value.",
+      "control": "Match sector and distress exposure.",
+      "reject_if": "Restatements, survivorship or a single distressed cohort explains the difference."
+    },
+    {
+      "id": "market-making",
+      "kind": "example",
+      "tags": [
+        "market-microstructure",
+        "hft",
+        "queue",
+        "execution"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/market-microstructure/market-making.md",
+      "mechanism": "Condition realized spread and inventory markouts on simulated queue advancement and cancel lag.",
+      "control": "Static two-sided quotes under the same position constraints.",
+      "reject_if": "Profits depend on occupying the front of the queue."
+    },
+    {
+      "id": "optimal-execution",
+      "kind": "example",
+      "tags": [
+        "market-microstructure",
+        "hft",
+        "impact",
+        "execution"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/market-microstructure/optimal-execution.md",
+      "mechanism": "Measure implementation shortfall from the timestamped parent order including remaining quantity.",
+      "control": "Match size, arrival time and horizon with uniform slices.",
+      "reject_if": "Ignoring unfilled quantity or changing participation explains the improvement."
+    },
+    {
+      "id": "order-book-imbalance",
+      "kind": "example",
+      "tags": [
+        "market-microstructure",
+        "hft",
+        "lob",
+        "microprice"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/market-microstructure/order-book-imbalance.md",
+      "mechanism": "Predict markouts from displayed depth imbalance sampled on the local receipt clock.",
+      "control": "Compare a spread-only predictor and recent order flow on identical events.",
+      "reject_if": "Latency, queue assumptions or crossing both legs wipes out the signal."
+    },
+    {
+      "id": "prediction-market-mispricing",
+      "kind": "example",
+      "tags": [
+        "market-microstructure",
+        "prediction",
+        "polymarket",
+        "kalshi",
+        "brier"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/market-microstructure/prediction-market-mispricing.md",
+      "mechanism": "Compare calibrated event probabilities with side-specific executable depth at the decision time.",
+      "control": "Market midpoint for Brier, matched executable asks and settlements for cash.",
+      "reject_if": "Rules differ across contracts, execution fails or calibrated edge falls below fees."
+    },
+    {
+      "id": "dual-momentum",
+      "kind": "example",
+      "tags": [
+        "multi-asset",
+        "trend",
+        "allocation"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/multi-asset/dual-momentum.md",
+      "mechanism": "Separate relative ranking from a positive excess-return gate.",
+      "control": "Use a ranking-only and a gate-only ablation.",
+      "reject_if": "One switch between instruments drives the entire return.",
+      "implementation": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/strategies/dual_momentum.py"
+    },
+    {
+      "id": "halloween-sell-in-may",
+      "kind": "example",
+      "tags": [
+        "multi-asset",
+        "calendar",
+        "timing"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/multi-asset/halloween-sell-in-may.md",
+      "mechanism": "Compare two fixed seasonal windows using actual cash rates.",
+      "control": "Rotate windows and match days at risk.",
+      "reject_if": "Counting trading days as independent annual cycles overstates certainty."
+    },
+    {
+      "id": "risk-parity",
+      "kind": "example",
+      "tags": [
+        "multi-asset",
+        "risk",
+        "allocation"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/multi-asset/risk-parity.md",
+      "mechanism": "Estimate contribution to portfolio risk with lagged covariance and constrained leverage.",
+      "control": "Equal capital and simple inverse volatility with identical leverage.",
+      "reject_if": "A correlation shock or financing stress breaches the risk bound.",
+      "implementation": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/strategies/risk_parity.py"
+    },
+    {
+      "id": "time-series-momentum",
+      "kind": "example",
+      "tags": [
+        "multi-asset",
+        "trend",
+        "futures"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/multi-asset/time-series-momentum.md",
+      "mechanism": "Form a lagged trend sign per market and hold the scale estimator fixed.",
+      "control": "Compare against always-positive positions with matching volatility scaling.",
+      "reject_if": "Roll methodology or realized costs explains the premium.",
+      "implementation": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/strategies/time_series_momentum.py"
+    },
+    {
+      "id": "trend-filter-asset-allocation",
+      "kind": "example",
+      "tags": [
+        "multi-asset",
+        "trend",
+        "timing"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/multi-asset/trend-filter-asset-allocation.md",
+      "mechanism": "Use past closes to switch each sleeve between invested and cash at the next execution time.",
+      "control": "Use uniform allocation at the same total exposure schedule.",
+      "reject_if": "Fewer invested days explain drawdown reduction with no timing advantage.",
+      "implementation": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/strategies/gtaa_trend_filter.py"
+    },
+    {
+      "id": "value-and-momentum-everywhere",
+      "kind": "example",
+      "tags": [
+        "multi-asset",
+        "factor",
+        "momentum"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/multi-asset/value-and-momentum-everywhere.md",
+      "mechanism": "Build separate ranks on synchronized, investable value and trend inputs.",
+      "control": "Run each leg alone and a fixed half blend.",
+      "reject_if": "Only post-hoc weights improve the result."
+    },
+    {
+      "id": "volatility-targeting",
+      "kind": "example",
+      "tags": [
+        "multi-asset",
+        "risk",
+        "timing"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/multi-asset/volatility-targeting.md",
+      "mechanism": "Scale exposure inversely to lagged volatility with a fixed cap and cash sleeve.",
+      "control": "Compare constant exposure and the same aggregate cap applied uniformly (C94).",
+      "reject_if": "The improvement disappears on new names or when deleveraging is delayed.",
+      "implementation": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/strategies/volatility_targeting.py"
+    },
+    {
+      "id": "dispersion-trading",
+      "kind": "example",
+      "tags": [
+        "options-volatility",
+        "options",
+        "correlation"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/options-volatility/dispersion-trading.md",
+      "mechanism": "Compare implied index variance to constituent variance under one expiry and weights.",
+      "control": "Hedge common vega and reprice both directions on actual surfaces.",
+      "reject_if": "Single-name gaps or crossing many spreads removes the difference."
+    },
+    {
+      "id": "vix-futures-basis",
+      "kind": "example",
+      "tags": [
+        "options-volatility",
+        "volatility",
+        "futures",
+        "carry"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/options-volatility/vix-futures-basis.md",
+      "mechanism": "Model tradable volatility futures and their roll schedule separately from the spot index.",
+      "control": "Fix maturity and compare to a constant rolled position.",
+      "reject_if": "The result assumes direct execution on an untradable index."
+    },
+    {
+      "id": "volatility-risk-premium",
+      "kind": "example",
+      "tags": [
+        "options-volatility",
+        "options",
+        "tail"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/strategies/options-volatility/volatility-risk-premium.md",
+      "mechanism": "Compare implied volatility with a forecast available before quoting, then reconcile hedges.",
+      "control": "Test the same option universe under a fixed hedge calendar and risk budget.",
+      "reject_if": "Skip marks during stress, margin calls or tail gaps erase the spread."
+    },
+    {
+      "id": "desk-identity",
+      "kind": "code",
+      "tags": [
+        "astra",
+        "llm",
+        "codex",
+        "fallback"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/desk/openai_tradingagents/stages.py#L44-L55",
+      "mechanism": "The Codex path in vibe_env maps Astra requests to a configured fallback. Record the provider and model at each stage.",
+      "control": "Run a strict request with fallback disabled, preserving transport failures.",
+      "reject_if": "An alias, changed provider or unrecorded fallback confounds attribution."
+    },
+    {
+      "id": "desk-entry",
+      "kind": "code",
+      "tags": [
+        "backtest",
+        "limit",
+        "barriers",
+        "fills"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/desk/openai_tradingagents/score.py#L19-L83",
+      "mechanism": "The resolver compares target and stop after the signal day. Test whether a resting entry could fill before either.",
+      "control": "Replay the same horizon with entry, expiry, adverse gaps and OHLC bounds (C92).",
+      "reject_if": "Wins include unfilled orders or the bound crosses zero."
+    },
+    {
+      "id": "desk-veto",
+      "kind": "code",
+      "tags": [
+        "risk",
+        "agent",
+        "llm"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/desk/openai_tradingagents/laws.py#L124-L165",
+      "mechanism": "Separate a proposal from deterministic data-quality vetoes. Evaluate the latest eligible observation by timestamp.",
+      "control": "Inject stale, missing and contradictory data and require the rule to block it.",
+      "reject_if": "Any prose approval overrides a hard limit."
+    },
+    {
+      "id": "desk-lag",
+      "kind": "code",
+      "tags": [
+        "turnover",
+        "execution",
+        "allocation"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/code/qtlib.py#L86-L107",
+      "mechanism": "Trace the delayed weight shift from signal to the first earned return. Independently account for drift and final liquidation.",
+      "control": "Use flat prices, one jump, then a second holding day and an explicit sale.",
+      "reject_if": "The signal earns its own formation return or a full round trip is free."
+    },
+    {
+      "id": "desk-sizing",
+      "kind": "code",
+      "tags": [
+        "llm",
+        "risk",
+        "sizing"
+      ],
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/desk/openai_tradingagents/laws.py#L236-L265",
+      "mechanism": "Treat a probability-derived position cap as an assumption that needs calibration on held forecasts.",
+      "control": "Use fixed notional at identical decisions and perturb probability estimates.",
+      "reject_if": "Sizing improves only at in-sample probabilities or violates a loss limit."
+    },
+    {
+      "id": "tradingagents-risk",
+      "kind": "code",
+      "tags": [
+        "llm",
+        "risk",
+        "benchmark"
+      ],
+      "url": "https://github.com/TauricResearch/TradingAgents/blob/1441337941cfca71085719daa1997cb3a4335694/src/compute/risk.ts",
+      "mechanism": "Risk summaries in TradingAgents carry dates and use an explicit risk-free rate and observation requirements.",
+      "control": "Match benchmark sessions, cash rate and start equity.",
+      "reject_if": "Annualization over short or mismatched histories determines the ranking."
+    },
+    {
+      "id": "vibe-margin",
+      "kind": "code",
+      "tags": [
+        "funding",
+        "perpetual",
+        "crypto"
+      ],
+      "url": "https://github.com/HKUDS/Vibe-Trading/blob/0acef795cc3aa51c3248ead04e9de6ea74f20755/agent/backtest/perpetual_risk.py",
+      "mechanism": "Vibe-Trading separates account state, maintenance brackets and valuation. Version contract tiers with the data snapshot.",
+      "control": "Replay a margin-tier boundary and an adverse mark before settlement.",
+      "reject_if": "The simulated account survives only with today's tiers."
+    },
+    {
+      "id": "hedge-clock",
+      "kind": "code",
+      "tags": [
+        "equities",
+        "agent",
+        "calendar"
+      ],
+      "url": "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/hedge_fund/backtesting/fund.py",
+      "mechanism": "The fund replay builds its schedule from benchmark sessions. Distinguish warm-up from assessment dates.",
+      "control": "Test an exchange holiday and a short week with price availability cutoffs.",
+      "reject_if": "A holiday creates a fictitious rebalance or a missing day leaks a stale price."
+    },
+    {
+      "id": "agent-ranking",
+      "kind": "code",
+      "tags": [
+        "llm",
+        "agent",
+        "leaderboard"
+      ],
+      "url": "https://github.com/HKUDS/AI-Trader/blob/d03ff6c056b32ced735adf7c19ed8175adb1c8df/research/scripts/compute_metrics.py",
+      "mechanism": "AI-Trader reports participation, rank variation and drawdown. Predeclare exactly who competes on each date.",
+      "control": "Compare matched challenges under a common start and repeated seeds.",
+      "reject_if": "A winner only participated in a favorable subset."
+    },
+    {
+      "id": "qlib-exchange",
+      "kind": "code",
+      "tags": [
+        "execution",
+        "capacity",
+        "equities"
+      ],
+      "url": "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/qlib/backtest/exchange.py",
+      "mechanism": "Qlib models suspension, price limits, volume constraints and separate order costs.",
+      "control": "Stress a locked limit, volume cap and minimum ticket fee.",
+      "reject_if": "A strategy needs transfers that the simulator should reject."
+    },
+    {
+      "id": "finrl-ledger",
+      "kind": "code",
+      "tags": [
+        "rl",
+        "execution",
+        "fees"
+      ],
+      "url": "https://github.com/AI4Finance-Foundation/FinRL/blob/18ac1ee242aaf69f6a3617e278208d990f47d6b7/finrl/meta/env_stock_trading/env_stocktrading.py",
+      "mechanism": "FinRL's environment charges the sell side and checks purchase affordability. Audit RL rewards against the cash ledger.",
+      "control": "Reprice an identical signed trade trace outside the training environment.",
+      "reject_if": "Shaped reward grows while liquidation wealth falls."
+    },
+    {
+      "id": "hft-queue",
+      "kind": "code",
+      "tags": [
+        "hft",
+        "lob",
+        "queue",
+        "fill"
+      ],
+      "url": "https://github.com/nkaz001/hftbacktest/blob/5f3ec40b2afb764e0fea112f941ed85523ef4e88/hftbacktest/src/backtest/models/queue.rs",
+      "mechanism": "hftbacktest has a conservative queue model. Separate advancing by observed trades from advancing by cancellations.",
+      "control": "Use the same orders with conservative and probabilistic queue advancement.",
+      "reject_if": "Profits depend on an optimistic allocation of cancellations."
+    },
+    {
+      "id": "nautilus-fill",
+      "kind": "code",
+      "tags": [
+        "hft",
+        "latency",
+        "execution"
+      ],
+      "url": "https://github.com/nautechsystems/nautilus_trader/blob/62e77a343d9bba929876cc2468bd96802113779a/crates/execution/src/models/fill.rs",
+      "mechanism": "NautilusTrader separates fill, slippage and simulated book behavior. Calibrate them on different logs where possible.",
+      "control": "Freeze order times and vary latency, fills and slippage separately.",
+      "reject_if": "The sign depends on undocumented fill defaults."
+    },
+    {
+      "id": "polybench-depth",
+      "kind": "code",
+      "tags": [
+        "prediction",
+        "polymarket",
+        "slippage"
+      ],
+      "url": "https://github.com/NostalgiaJohn/PolyBench/blob/280fbb3b29d925f1167005ee03b6116f78761504/evaluation/evaluate_mimo.py",
+      "mechanism": "PolyBench walks ask levels up to a budget. Keep the unspent amount and fees in the accounting.",
+      "control": "Compare VWAP at increasing size to the displayed best ask.",
+      "reject_if": "The result assumes infinite size at the first level."
+    },
+    {
+      "id": "predibench-marks",
+      "kind": "code",
+      "tags": [
+        "prediction",
+        "polymarket",
+        "pricing"
+      ],
+      "url": "https://github.com/PresageLabs/PrediBench/blob/7599973b807463b67f17bf2ffa3d44b0872e9229/predibench-core/src/predibench/backend/pnl.py",
+      "mechanism": "PrediBench interpolates some daily marks for reporting. Separate reporting marks from executable observations.",
+      "control": "Mask the next quote and replay each historical decision.",
+      "reject_if": "Removing future prices changes features, actions or claimed fills."
+    },
+    {
+      "id": "freqtrade-prefix",
+      "kind": "code",
+      "tags": [
+        "leakage",
+        "lookahead",
+        "crypto"
+      ],
+      "url": "https://github.com/freqtrade/freqtrade/blob/a6456ff8d9a8c8662f96853a27bdfd5025cdb63b/freqtrade/optimize/analysis/lookahead.py",
+      "mechanism": "Freqtrade compares full and truncated signal computations. Repeat the test at actual entry and exit decisions.",
+      "control": "Truncate immediately after each sampled input, then alter the suffix.",
+      "reject_if": "Any pre-cutoff feature or decision changes."
+    },
+    {
+      "id": "astra-card",
+      "kind": "docs",
+      "tags": [
+        "astra",
+        "llm",
+        "cutoff"
+      ],
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "mechanism": "Record the model's declared knowledge boundary, request ID class and available effort. Model cards describe capabilities.",
+      "control": "Use dates after the declared cutoff with no tools or future packets.",
+      "reject_if": "Claiming independence solely from the cutoff ignores subsequent updates and selection."
+    },
+    {
+      "id": "astra-finance",
+      "kind": "report",
+      "tags": [
+        "astra",
+        "llm",
+        "finance",
+        "documents"
+      ],
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "mechanism": "The release discusses investment banking and document analysis. Test structured extraction separately from direction forecasts.",
+      "control": "Measure filing-date accuracy, reconstructed cash flow and citation correctness against human labels.",
+      "reject_if": "An analyst benchmark is being presented as traded returns."
+    },
+    {
+      "id": "rogo-workflow",
+      "kind": "report",
+      "tags": [
+        "astra",
+        "llm",
+        "finance",
+        "documents"
+      ],
+      "url": "https://rogo.com/blog/GPT-6.3",
+      "mechanism": "Rogo evaluates finance reasoning and artifact creation. Audit each extracted cell and its original vintage.",
+      "control": "Compare deterministic parsing with the same documents and held discrepancies.",
+      "reject_if": "Improved presentation masks a wrong unit, sign or reporting period."
+    },
+    {
+      "id": "quant-arena",
+      "kind": "report",
+      "tags": [
+        "llm",
+        "trading",
+        "research",
+        "benchmark"
+      ],
+      "url": "https://lab.einsia.ai/quant-arena/",
+      "mechanism": "A public quant-research ranking is a lead for strategy-generation evaluation. Preserve model versions and the executable evaluator.",
+      "control": "Make a solver generate rules on old data, then evaluate locked code on untouched dates.",
+      "reject_if": "An older Astra, a proprietary baseline or opaque data is cited as an Astra 6.3 trading result."
+    },
+    {
+      "id": "challenge-period",
+      "kind": "report",
+      "tags": [
+        "llm",
+        "trading",
+        "benchmark"
+      ],
+      "url": "https://aistockchallenge.com/evaluations",
+      "mechanism": "The public dashboard separates judged reasoning and portfolio outcomes with different starts.",
+      "control": "Rebase all strategies on matched dates and normalize target exposure.",
+      "reject_if": "Different evaluation windows or judge ratings explain the ranking."
+    },
+    {
+      "id": "spot-source",
+      "kind": "docs",
+      "tags": [
+        "crypto",
+        "spot",
+        "data"
+      ],
+      "url": "https://github.com/binance/binance-public-data",
+      "mechanism": "Verify publisher checksums, daily completeness and the 2025 spot change from millisecond to microsecond timestamps.",
+      "control": "Reconstruct the first open and last close of every UTC month.",
+      "reject_if": "Mixed units or a revised archive invalidates the run."
+    },
+    {
+      "id": "paper-limits",
+      "kind": "docs",
+      "tags": [
+        "paper",
+        "execution",
+        "risk"
+      ],
+      "url": "https://docs.alpaca.markets/docs/paper-trading",
+      "mechanism": "Paper simulation can omit impact and queue effects. Reconcile all opportunities, including rejects.",
+      "control": "Compare order lifetimes and partial fills with a historical execution log.",
+      "reject_if": "Missing effects dominate simulated profit."
+    },
+    {
+      "id": "lob-fills",
+      "kind": "docs",
+      "tags": [
+        "hft",
+        "queue",
+        "execution"
+      ],
+      "url": "https://hftbacktest.readthedocs.io/en/latest/order_fill.html",
+      "mechanism": "Replay cannot change historical market depth. Bound participation and queue priority.",
+      "control": "Replay identical instructions at reduced size and pessimistic fill priority.",
+      "reject_if": "The strategy consumes displayed liquidity repeatedly or needs book impact to be zero."
+    },
+    {
+      "id": "poly-fees",
+      "kind": "docs",
+      "tags": [
+        "prediction",
+        "polymarket",
+        "fees"
+      ],
+      "url": "https://docs.polymarket.com/trading/fees",
+      "mechanism": "Read the fee schedule and rounding for the particular market and date. Persist the actual charged amounts.",
+      "control": "Reconcile buy and sell fills at several prices and sizes.",
+      "reject_if": "Midpoint edge disappears after executable fees and rounding."
+    },
+    {
+      "id": "poly-resolution",
+      "kind": "docs",
+      "tags": [
+        "prediction",
+        "polymarket",
+        "settlement"
+      ],
+      "url": "https://docs.polymarket.com/concepts/resolution",
+      "mechanism": "Separate event occurrence, proposal, dispute and finalized payout. Read the actual resolution source.",
+      "control": "Hold collateral through finality, including disputed cases.",
+      "reject_if": "A payoff or capital release is assumed before finalization."
+    },
+    {
+      "id": "kalshi-book",
+      "kind": "docs",
+      "tags": [
+        "prediction",
+        "kalshi",
+        "orderbook"
+      ],
+      "url": "https://docs.kalshi.com/getting_started/orderbook_responses",
+      "mechanism": "For binary opposite bids infer the complementary ask only at the quoted size and precision.",
+      "control": "Reconcile both sides with the same snapshot and tick grid.",
+      "reject_if": "The complement has different settlement conditions or insufficient quantity."
+    },
+    {
+      "id": "kalshi-event",
+      "kind": "docs",
+      "tags": [
+        "prediction",
+        "kalshi",
+        "settlement"
+      ],
+      "url": "https://docs.kalshi.com/api-reference/market/get-market",
+      "mechanism": "Pin rules, contract identifier, close and settlement terms before mapping events across venues.",
+      "control": "Try to construct an outcome where one venue pays and the other does not.",
+      "reject_if": "Any such outcome defeats a guaranteed-arbitrage claim."
+    },
+    {
+      "id": "binance-funding",
+      "kind": "docs",
+      "tags": [
+        "crypto",
+        "perpetual",
+        "funding"
+      ],
+      "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History",
+      "mechanism": "Historical funding payments are settlement facts. Forecast features need separately timestamped prior observations.",
+      "control": "Remove final funding rates from the signal packet and retain cash flows only at their effective times.",
+      "reject_if": "Using the final rate at entry explains the carry."
+    },
+    {
+      "id": "amm-price",
+      "kind": "docs",
+      "tags": [
+        "crypto",
+        "memecoin",
+        "amm",
+        "defi"
+      ],
+      "url": "https://docs.uniswap.org/contracts/v2/concepts/advanced-topics/pricing",
+      "mechanism": "Test swap output against independent reference prices and the actual curve state. Run both directions.",
+      "control": "Compare tiny and intended-size round trips after price impact.",
+      "reject_if": "A later reserve state, a one-way route or infeasible size drives the result."
+    },
+    {
+      "id": "solana-clock",
+      "kind": "docs",
+      "tags": [
+        "solana",
+        "memecoin",
+        "clock"
+      ],
+      "url": "https://solana.com/docs/rpc",
+      "mechanism": "Tag chain observations with receipt time, slot and commitment. Track dropped transactions.",
+      "control": "Replay with finality delay, failed swaps and priority fees.",
+      "reject_if": "An unconfirmed observation is treated as an irrevocable fill."
+    },
+    {
+      "id": "llm-versus-beta",
+      "kind": "preprint",
+      "tags": [
+        "agent",
+        "llm",
+        "exposure",
+        "attribution"
+      ],
+      "url": "https://arxiv.org/abs/2611.19530",
+      "mechanism": "Wang compares blinded and named runs with style and sector controls. Capture exposure, market drift and random seed dispersion.",
+      "control": "Replay matched random selections within date and sector, then remove news.",
+      "reject_if": "A factor sleeve or a no-news version captures the same gain."
+    },
+    {
+      "id": "live-trade-bench",
+      "kind": "preprint",
+      "tags": [
+        "llm",
+        "agent",
+        "prediction",
+        "benchmark"
+      ],
+      "url": "https://arxiv.org/abs/2511.03628",
+      "mechanism": "A live stream permits forward evaluation with sequential decisions. Freeze the opportunity set at each forecast time.",
+      "control": "Match tools, deadlines, starting positions and refresh rate.",
+      "reject_if": "General model rank is the sole argument for trading rank."
+    },
+    {
+      "id": "ticker-placebo",
+      "kind": "preprint",
+      "tags": [
+        "llm",
+        "event",
+        "memorization"
+      ],
+      "url": "https://arxiv.org/abs/2611.22177",
+      "mechanism": "Compare staged and single-call reactions around earnings. Related evidence to the same author's factor study.",
+      "control": "Try ticker plus date alone, masked inputs and simple gap conditioning.",
+      "reject_if": "The apparent information edge survives only before the model cutoff."
+    },
+    {
+      "id": "fincad",
+      "kind": "preprint",
+      "tags": [
+        "llm",
+        "leakage",
+        "cutoff"
+      ],
+      "url": "https://arxiv.org/abs/2605.24564",
+      "mechanism": "Parametric lookahead can persist despite a clean prompt. Use pre/post-cutoff controls. Check access to logits before considering a decoding intervention.",
+      "control": "Compare names, pseudonyms and ticker-only predictions on identical events.",
+      "reject_if": "Information encoded during training accounts for the advantage."
+    },
+    {
+      "id": "recency-probe",
+      "kind": "preprint",
+      "tags": [
+        "llm",
+        "forecast",
+        "momentum"
+      ],
+      "url": "https://arxiv.org/abs/2612.04972",
+      "mechanism": "Estimate how much the last return influences an LLM forecast when history length and framing change.",
+      "control": "Fit a lag-only surrogate on matured prefixes and compare held forecasts.",
+      "reject_if": "The surrogate matches the apparent reasoning effect."
+    },
+    {
+      "id": "decay-clock",
+      "kind": "preprint",
+      "tags": [
+        "llm",
+        "execution",
+        "latency",
+        "news"
+      ],
+      "url": "https://arxiv.org/abs/2611.03985",
+      "mechanism": "Measure the move already realized before the inference response could arrive.",
+      "control": "Backtest first eligible post-response prices against immediate publication prices.",
+      "reject_if": "The forecast explains the overnight gap but nothing available after response."
+    },
+    {
+      "id": "reasoning-cost",
+      "kind": "preprint",
+      "tags": [
+        "llm",
+        "agent",
+        "inference"
+      ],
+      "url": "https://arxiv.org/abs/2609.30705",
+      "mechanism": "Vary reasoning effort independently of market information. Repeated generations can change actual selections.",
+      "control": "Fix action mapping, mask names, repeat the same messages and compare under common deadlines.",
+      "reject_if": "Differences fit within sampling variation or disappear after inference costs."
+    },
+    {
+      "id": "prediction-arena",
+      "kind": "preprint",
+      "tags": [
+        "llm",
+        "prediction",
+        "polymarket",
+        "kalshi"
+      ],
+      "url": "https://arxiv.org/abs/2604.07355",
+      "mechanism": "Separate quality of beliefs from translation into trades. Distinguish paper from live cohorts.",
+      "control": "Compare identical probabilities under flat stakes and the proposed staking policy.",
+      "reject_if": "Unmatched dates, limits or real versus simulated execution explain rank."
+    },
+    {
+      "id": "timeseek",
+      "kind": "preprint",
+      "tags": [
+        "llm",
+        "prediction",
+        "kalshi",
+        "brier"
+      ],
+      "url": "https://arxiv.org/abs/2604.04220",
+      "mechanism": "Measure incremental forecast value at fixed time-to-close buckets and market uncertainty levels.",
+      "control": "Compare search on and off against a simultaneous market probability by event.",
+      "reject_if": "A pooled score masks losses near settlement or repeated observations of one event."
+    },
+    {
+      "id": "tradingagents-debate",
+      "kind": "preprint",
+      "tags": [
+        "llm",
+        "agent",
+        "debate"
+      ],
+      "url": "https://arxiv.org/abs/2412.20138",
+      "mechanism": "Separate evidence gathering, counterarguments and the decision role. Audit their incremental cost and effect.",
+      "control": "Use one direct call and an equally expensive independent vote with the same evidence.",
+      "reject_if": "Shared hallucination or extra calls account for apparent agreement."
+    },
+    {
+      "id": "stockbench",
+      "kind": "preprint",
+      "tags": [
+        "llm",
+        "agent",
+        "benchmark"
+      ],
+      "url": "https://arxiv.org/abs/2510.02209",
+      "mechanism": "Evaluate an evolving portfolio rather than isolated language answers.",
+      "control": "Use fixed evaluation dates, market baseline, turnover and end-of-window liquidation.",
+      "reject_if": "Asset direction looks good while portfolio drawdown or net return fails."
+    },
+    {
+      "id": "llm-audit",
+      "kind": "preprint",
+      "tags": [
+        "llm",
+        "validation",
+        "selection"
+      ],
+      "url": "https://arxiv.org/abs/2611.24133",
+      "mechanism": "Require a record of point-in-time information, configuration search and how reported results were generated.",
+      "control": "Have an independent runner reconstruct decisions and metrics from frozen records.",
+      "reject_if": "The trial count, provider identity or information timestamps cannot be recovered."
+    },
+    {
+      "id": "flow-imbalance",
+      "kind": "preprint",
+      "tags": [
+        "hft",
+        "lob",
+        "order-flow"
+      ],
+      "url": "https://arxiv.org/abs/1011.6402",
+      "mechanism": "Depth-conditioned order-flow imbalance is a starting point for price impact. Separate contemporaneous impact from prediction.",
+      "control": "Fix the future horizon after receipt and compare static depth, trades only and signed events.",
+      "reject_if": "The apparent effect explains the same interval used to build the feature."
+    },
+    {
+      "id": "deeplob",
+      "kind": "preprint",
+      "tags": [
+        "hft",
+        "lob",
+        "cnn",
+        "lstm"
+      ],
+      "url": "https://arxiv.org/abs/1808.03668",
+      "mechanism": "Compare a spatial book encoder with temporal state to a small causal baseline.",
+      "control": "Hold the label, event stride and chronological split fixed. Measure inference tails.",
+      "reject_if": "Only label smoothing, overlap or unrealistic response speed explains accuracy."
+    },
+    {
+      "id": "event-consistency",
+      "kind": "preprint",
+      "tags": [
+        "prediction",
+        "polymarket",
+        "arbitrage"
+      ],
+      "url": "https://arxiv.org/abs/2508.03474",
+      "mechanism": "Represent mutually exclusive and conditional claims as possible joint settlement states.",
+      "control": "Price every leg at executable size plus fees and simulate one leg failing.",
+      "reject_if": "Any allowed state or partial execution invalidates the apparent locked payoff."
+    },
+    {
+      "id": "rug-detector",
+      "kind": "preprint",
+      "tags": [
+        "memecoin",
+        "solana",
+        "liquidity"
+      ],
+      "url": "https://arxiv.org/abs/2603.24625",
+      "mechanism": "Model liquidity withdrawal and coordinated activity as hazards. Separate forensic labels from early warnings.",
+      "control": "Cut data at each age and split developers and pools across chronological folds.",
+      "reject_if": "The warning only becomes accurate after the exit is impossible."
+    },
+    {
+      "id": "rug-early",
+      "kind": "preprint",
+      "tags": [
+        "memecoin",
+        "solana",
+        "selection"
+      ],
+      "url": "https://arxiv.org/abs/2608.20271",
+      "mechanism": "Assess early token risk at frozen launch ages using only observations received by then.",
+      "control": "Report recall at fixed false alarms, warning lead time and executable exit coverage.",
+      "reject_if": "The label requires longer survival than the risk horizon or reused creators cross folds."
+    },
+    {
+      "id": "launch-factory",
+      "kind": "preprint",
+      "tags": [
+        "memecoin",
+        "pump.fun",
+        "manipulation"
+      ],
+      "url": "https://arxiv.org/abs/2609.10246",
+      "mechanism": "Cluster related issuers and promotion bursts to stress independence of launch samples.",
+      "control": "Group entire launch families and compare volume with distinct counterparties.",
+      "reject_if": "One organizer accounts for validation gains."
+    },
+    {
+      "id": "meme-volume",
+      "kind": "preprint",
+      "tags": [
+        "memecoin",
+        "manipulation",
+        "liquidity"
+      ],
+      "url": "https://arxiv.org/abs/2507.01963",
+      "mechanism": "Treat unusual volume as a potential data-quality alert before attributing it to demand.",
+      "control": "Compare raw volume to participant diversity and immediate exit depth.",
+      "reject_if": "Self-trading or a shallow pool explains the apparent activity."
+    },
+    {
+      "id": "crypto-momentum-study",
+      "kind": "study",
+      "tags": [
+        "crypto",
+        "spot",
+        "trend"
+      ],
+      "url": "https://www.nber.org/papers/w24877",
+      "mechanism": "Use cryptocurrency time-series momentum as a candidate mechanism and preserve the original sampling horizon.",
+      "control": "Compare lagged trend with an exposure-matched basket across new dates.",
+      "reject_if": "Past positive association does not survive delayed entry or costs."
+    },
+    {
+      "id": "vol-managed",
+      "kind": "study",
+      "tags": [
+        "timing",
+        "allocation",
+        "risk"
+      ],
+      "url": "https://www.nber.org/papers/w22208",
+      "mechanism": "Test scaling market risk with past volatility. Distinguish a capped inverse-volatility variant from inverse variance.",
+      "control": "Compare fixed and time-varying allocation with the same funding and leverage constraints.",
+      "reject_if": "Returns depend only on a lower average gross exposure or one panic period."
+    },
+    {
+      "id": "survivor-bias",
+      "kind": "study",
+      "tags": [
+        "crypto",
+        "delisting",
+        "data"
+      ],
+      "url": "https://www.sebastianstoeckl.com/publications/wp2022_liebi_survivorship/",
+      "mechanism": "Reconstruct eligible listings and delisting outcomes. Asset removal changes the inference population.",
+      "control": "Compare contemporary constituent histories with a survivor-only run.",
+      "reject_if": "The effect needs hindsight selection of surviving symbols."
+    },
+    {
+      "id": "liquidity-reversal",
+      "kind": "study",
+      "tags": [
+        "crypto",
+        "reversal",
+        "liquidity",
+        "momentum"
+      ],
+      "url": "https://ideas.repec.org/a/eee/finana/v78y2021ics1057521921002349.html",
+      "mechanism": "Stratify reversal by ex-ante liquidity and horizon rather than assuming a common sign.",
+      "control": "Keep listings, turnover and first tradable prices fixed across buckets.",
+      "reject_if": "Only last-sale prices or unavailable size support the result."
+    },
+    {
+      "id": "deflated-sharpe",
+      "kind": "study",
+      "tags": [
+        "statistics",
+        "selection",
+        "overfit"
+      ],
+      "url": "https://davidhbailey.com/dhbpapers/deflated-sharpe.pdf",
+      "mechanism": "Log the number and dependence of alternatives and return skewness before interpreting a selected Sharpe.",
+      "control": "Compare with a no-skill family selected under the same search.",
+      "reject_if": "The claim treats the selected result as the only attempt."
+    },
+    {
+      "id": "bootstrap-rules",
+      "kind": "study",
+      "tags": [
+        "statistics",
+        "selection",
+        "overfit"
+      ],
+      "url": "https://www.kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf",
+      "mechanism": "Evaluate the family of tested rules with shared time resamples. Preserve dependence across strategies.",
+      "control": "Report a predeclared rule and a selection-aware diagnostic side by side.",
+      "reject_if": "The highest estimated effect looks ordinary after accounting for search."
+    },
+    {
+      "id": "stepdown",
+      "kind": "study",
+      "tags": [
+        "statistics",
+        "multiple-testing"
+      ],
+      "url": "https://www.ssc.wisc.edu/~bhansen/718/RomanoWolf2005.pdf",
+      "mechanism": "Use resampling-based multiplicity control when claiming several individual discoveries.",
+      "control": "Fix the hypothesis family and resample the vector of outcomes by block.",
+      "reject_if": "Claims require unadjusted marginal thresholds or incompatible samples."
+    },
+    {
+      "id": "astra-social",
+      "kind": "claim",
+      "tags": [
+        "astra",
+        "llm",
+        "x",
+        "social"
+      ],
+      "url": "https://teapawt.net/51bodila/status/2131510522814091535",
+      "mechanism": "A mirror of the December 11 X post links the desk with Astra 6.3. No independently reconciled trade tape was available in the post.",
+      "control": "Require provider receipts, fixed dates, attempts, net ledger and a matched rule before crediting performance.",
+      "reject_if": "Any component silently uses a different model or cannot be checked."
+    },
+    {
+      "id": "earlier-social",
+      "kind": "claim",
+      "tags": [
+        "astra",
+        "llm",
+        "x",
+        "social"
+      ],
+      "url": "https://zamantika.com/tl/51bodila/status/2122784973128192288",
+      "mechanism": "An earlier X mirror promotes a different Astra version. Keep chronology and model ID in the source record.",
+      "control": "Separate claims about 6.2 from the 6.3 test.",
+      "reject_if": "A reused promotion is being counted as independent evidence."
+    },
+    {
+      "id": "permutation-story",
+      "kind": "claim",
+      "tags": [
+        "github",
+        "permutation",
+        "agents"
+      ],
+      "url": "https://github.com/HKUDS/Vibe-Trading/discussions/275",
+      "mechanism": "A community account describes strategies failing permutation checks. Map its null to the actual data structure.",
+      "control": "Compare a date-preserving cross-sectional null with shared contiguous time blocks.",
+      "reject_if": "Independent row shuffling destroys the dependence under study."
+    },
+    {
+      "id": "live-gap-story",
+      "kind": "claim",
+      "tags": [
+        "reddit",
+        "execution",
+        "selection"
+      ],
+      "url": "https://www.reddit.com/r/algotrading/comments/1tyc4nb/i_ran_an_evolutionary_system_live_for_60_days/",
+      "mechanism": "A self-reported gap between development and live profit factor suggests auditing the handoff.",
+      "control": "Reconcile every signal with submitted, acknowledged and filled quantities from independent records.",
+      "reject_if": "Only aggregate screenshots or unmatched periods are available."
+    },
+    {
+      "id": "availability-story",
+      "kind": "claim",
+      "tags": [
+        "reddit",
+        "llm",
+        "leakage",
+        "data"
+      ],
+      "url": "https://www.reddit.com/r/ai_trading/comments/1xfrw6e/after_a_year_building_strategies_with_ai_here_is/",
+      "mechanism": "The author describes feature vintages and a common backtest and production implementation.",
+      "control": "Replace late releases with the as-of vintage and compare prefix outputs.",
+      "reject_if": "A recommendation relies on revised values unavailable at execution."
+    },
+    {
+      "id": "c91",
+      "kind": "experiment",
+      "tags": [
+        "astra",
+        "llm",
+        "brier",
+        "crypto",
+        "signal"
+      ],
+      "url": "https://github.com/moti4k/superml/blob/main/benchmarks/system/trading-c91-results.json",
+      "mechanism": "The review prompt cut entries to four of 108 and split the Brier comparison 9–9 by date.",
+      "control": "Direct forecast, 0.5 and fixed momentum with the same inputs.",
+      "reject_if": "An interval spanning zero cannot justify preferring the review prompt on this evidence."
+    },
+    {
+      "id": "c92",
+      "kind": "experiment",
+      "tags": [
+        "execution",
+        "barriers",
+        "ohlc",
+        "limit"
+      ],
+      "url": "https://github.com/moti4k/superml/blob/main/benchmarks/system/trading-c92-results.json",
+      "mechanism": "On our 108 hypothetical limits the entry-blind rule counted 34 apparent wins without entry.",
+      "control": "Resolve finite entry, gaps and expiry before scoring.",
+      "reject_if": "Different feasible paths change the sign of mean net return."
+    },
+    {
+      "id": "c93",
+      "kind": "experiment",
+      "tags": [
+        "crypto",
+        "spot",
+        "trend",
+        "momentum",
+        "volatility",
+        "reversal"
+      ],
+      "url": "https://github.com/moti4k/superml/blob/main/benchmarks/system/trading-c93-results.json",
+      "mechanism": "Six rules failed the combined family and stress screen across 1,461 dates.",
+      "control": "Uniform allocation at the same target exposure, including both rebalancing costs.",
+      "reject_if": "A positive backtest is explained by cash, costs or a small set of calendar years."
+    },
+    {
+      "id": "c94",
+      "kind": "experiment",
+      "tags": [
+        "crypto",
+        "volatility",
+        "risk",
+        "timing"
+      ],
+      "url": "https://github.com/moti4k/superml/blob/main/benchmarks/system/trading-c94-results.json",
+      "mechanism": "An exposure schedule that looked promising on a second basket lost to static allocation in the later window.",
+      "control": "Compare to fixed two-thirds and report the retrospective mean-exposure diagnostic separately.",
+      "reject_if": "A later window reverses growth and drawdown advantages."
+    }
+  ]
+}

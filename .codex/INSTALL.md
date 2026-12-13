@@ -16,6 +16,8 @@ Open the target project in Codex. Type `$` to find the installed names. Codex 0.
 
 Use `$superml:ml-verify` directly for a code audit. For bundled research and training, tell Codex where the checkout is, then follow the [field guide](../GUIDE.md). Run Python commands from the SuperML checkout with absolute paths for your data.
 
+For a market-research task, try `$superml:ml-trading` or `$ml-trading` with your market, forecast horizon and available data. The [trading walkthrough](../benchmarks/system/TRADING.md) includes offline checks for an existing checkout.
+
 ## Update or remove
 
 Review changes before updating. Run `git pull --ff-only` in the checkout to refresh linked files. Rerun the same installation command to add any new skills.

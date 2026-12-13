@@ -1,0 +1,228 @@
+{
+  "observations": 108,
+  "paired_brier": {
+    "better": 9,
+    "candidate": "review",
+    "control": "plain",
+    "interval95": [
+      -0.01180700925925928,
+      0.004078574074074068
+    ],
+    "mean": -0.0031859814814814962,
+    "ties": 0,
+    "worse": 9
+  },
+  "positive": 44,
+  "repeat": {
+    "flips": 2,
+    "mean_absolute_change": 0.007833333333333338,
+    "n": 36
+  },
+  "rounds": 18,
+  "scenarios": {
+    "late_return_10bp": {
+      "cash": {
+        "compounded": 0.0,
+        "excess_mean_round": 0.0,
+        "matched_compounded": 0.0,
+        "max_round_drawdown": -0.0,
+        "mean_round": 0.0
+      },
+      "coin": {
+        "compounded": 0.0,
+        "excess_mean_round": 0.0,
+        "matched_compounded": 0.0,
+        "max_round_drawdown": -0.0,
+        "mean_round": 0.0
+      },
+      "equal": {
+        "compounded": -0.14120842999881944,
+        "excess_mean_round": 0.0,
+        "matched_compounded": -0.14120842999881944,
+        "max_round_drawdown": 0.27317205810675016,
+        "mean_round": -0.007046522609092771
+      },
+      "momentum": {
+        "compounded": 0.035620172245818926,
+        "excess_mean_round": -6.27675364545245e-05,
+        "matched_compounded": 0.0368709460068779,
+        "max_round_drawdown": 0.08916257292434127,
+        "mean_round": 0.002277069284240143
+      },
+      "plain": {
+        "compounded": 0.027963789720492738,
+        "excess_mean_round": -0.00015446966523516834,
+        "matched_compounded": 0.03078717359347949,
+        "max_round_drawdown": 0.014817321243271064,
+        "mean_round": 0.001554226443092535
+      },
+      "review": {
+        "compounded": 0.02537958983657318,
+        "excess_mean_round": 0.0009379804473491618,
+        "matched_compounded": 0.008527269504651658,
+        "max_round_drawdown": 0.009975352363265189,
+        "mean_round": 0.0014122498418782186
+      }
+    },
+    "late_return_25bp": {
+      "cash": {
+        "compounded": 0.0,
+        "excess_mean_round": 0.0,
+        "matched_compounded": 0.0,
+        "max_round_drawdown": -0.0,
+        "mean_round": 0.0
+      },
+      "coin": {
+        "compounded": 0.0,
+        "excess_mean_round": 0.0,
+        "matched_compounded": 0.0,
+        "max_round_drawdown": -0.0,
+        "mean_round": 0.0
+      },
+      "equal": {
+        "compounded": -0.18635343658334558,
+        "excess_mean_round": 0.0,
+        "matched_compounded": -0.18635343658334558,
+        "max_round_drawdown": 0.286137960004363,
+        "mean_round": -0.01002092886789294
+      },
+      "momentum": {
+        "compounded": 0.011584225913958468,
+        "excess_mean_round": -6.257951540668142e-05,
+        "matched_compounded": 0.012796282726053931,
+        "max_round_drawdown": 0.0954818008538787,
+        "mean_round": 0.0009666448813751528
+      },
+      "plain": {
+        "compounded": 0.019216460145204728,
+        "excess_mean_round": -0.00015400694915678826,
+        "matched_compounded": 0.02200318206967422,
+        "max_round_drawdown": 0.01576388411074847,
+        "mean_round": 0.0010780546088627937
+      },
+      "review": {
+        "compounded": 0.023270279138962735,
+        "excess_mean_round": 0.0009351707135834307,
+        "matched_compounded": 0.0064935081578874065,
+        "max_round_drawdown": 0.010938786488466912,
+        "mean_round": 0.0012970744563812558
+      }
+    },
+    "return_10bp": {
+      "cash": {
+        "compounded": 0.0,
+        "excess_mean_round": 0.0,
+        "matched_compounded": 0.0,
+        "max_round_drawdown": -0.0,
+        "mean_round": 0.0
+      },
+      "coin": {
+        "compounded": 0.0,
+        "excess_mean_round": 0.0,
+        "matched_compounded": 0.0,
+        "max_round_drawdown": -0.0,
+        "mean_round": 0.0
+      },
+      "equal": {
+        "compounded": -0.28797980521136723,
+        "excess_mean_round": 0.0,
+        "matched_compounded": -0.28797980521136723,
+        "max_round_drawdown": 0.28797980521136723,
+        "mean_round": -0.017451995090331997
+      },
+      "momentum": {
+        "compounded": 0.04201340330762493,
+        "excess_mean_round": 7.709108851459458e-05,
+        "matched_compounded": 0.04067078621107534,
+        "max_round_drawdown": 0.0390145206301904,
+        "mean_round": 0.0025469502019591335
+      },
+      "plain": {
+        "compounded": 0.027995361454132395,
+        "excess_mean_round": 0.0007206920157871242,
+        "matched_compounded": 0.015042089935831005,
+        "max_round_drawdown": 0.020135995595341516,
+        "mean_round": 0.00158419967787602
+      },
+      "review": {
+        "compounded": 0.011976824950012066,
+        "excess_mean_round": 0.0009069756163924992,
+        "matched_compounded": -0.004218582673646387,
+        "max_round_drawdown": 0.01153422505764845,
+        "mean_round": 0.0006732009166802948
+      }
+    },
+    "return_25bp": {
+      "cash": {
+        "compounded": 0.0,
+        "excess_mean_round": 0.0,
+        "matched_compounded": 0.0,
+        "max_round_drawdown": -0.0,
+        "mean_round": 0.0
+      },
+      "coin": {
+        "compounded": 0.0,
+        "excess_mean_round": 0.0,
+        "matched_compounded": 0.0,
+        "max_round_drawdown": -0.0,
+        "mean_round": 0.0
+      },
+      "equal": {
+        "compounded": -0.32540932537072864,
+        "excess_mean_round": 0.0,
+        "matched_compounded": -0.32540932537072864,
+        "max_round_drawdown": 0.32540932537072864,
+        "mean_round": -0.020395231608375253
+      },
+      "momentum": {
+        "compounded": 0.01786165539838036,
+        "excess_mean_round": 7.686016106291257e-05,
+        "matched_compounded": 0.016548230261901553,
+        "max_round_drawdown": 0.04818798150011605,
+        "mean_round": 0.0012357173669680901
+      },
+      "plain": {
+        "compounded": 0.019248779209437128,
+        "excess_mean_round": 0.0007185331726074274,
+        "matched_compounded": 0.006428112717315804,
+        "max_round_drawdown": 0.022056277546603886,
+        "mean_round": 0.0011079380583953388
+      },
+      "review": {
+        "compounded": 0.009927908970461585,
+        "excess_mean_round": 0.0009042587580387072,
+        "matched_compounded": -0.00619513754139267,
+        "max_round_drawdown": 0.012492271604968574,
+        "mean_round": 0.0005602393627461587
+      }
+    }
+  },
+  "scoring": {
+    "coin": {
+      "brier": 0.25,
+      "coverage": 0.0,
+      "entries": 0,
+      "mean_probability": 0.5
+    },
+    "momentum": {
+      "brier": 0.240462962962963,
+      "coverage": 0.4351851851851852,
+      "entries": 47,
+      "mean_probability": 0.4935185185185185
+    },
+    "plain": {
+      "brier": 0.25139662037037036,
+      "coverage": 0.1574074074074074,
+      "entries": 17,
+      "mean_probability": 0.522175925925926
+    },
+    "review": {
+      "brier": 0.2482106388888889,
+      "coverage": 0.037037037037037035,
+      "entries": 4,
+      "mean_probability": 0.5087685185185186
+    }
+  },
+  "sha256": "2491781a2069600e92d546fe6ece5431c335bad848560a5b71427584eadaff5f",
+  "threshold": 0.55
+}

@@ -33,6 +33,17 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn("https://", text)
         self.command(*args, "--unavailable", "target-history", success=False)
 
+    def test_offline_market_commands_and_blind_routing(self):
+        r = json.loads(self.command("trading", "plan", "HFT queue", "--have", "book").stdout)
+        self.assertIn("receipt_clock", r["checks"][0]["missing"])
+        args = ["brief", "HFT queue", "--json"]
+        self.assertEqual(json.loads(self.command(*args).stdout)["market_tracks"], ["hft"])
+        self.assertNotIn("market_tracks", json.loads(self.command(*args, "--source", "paper").stdout))
+        sample = "skills/ml-trading/references/limits.json"
+        out = json.loads(self.command("trading", "barriers", sample).stdout)
+        self.assertEqual(out["result"]["statuses"], dict(unfilled=1, ambiguous=1))
+        self.command("trading", "panel", sample, success=False)
+
     def test_paper_source_and_unknown_topic(self):
         self.assertIn("https://", self.command("brief", "forecast", "--source", "paper").stdout)
         self.assertIn("No matching cards", self.command("brief", "unknownwordxyz").stdout)
@@ -42,7 +53,8 @@ class ReleaseTests(unittest.TestCase):
             target = Path(base) / ".agents/skills"
             for _ in range(2):
                 superml.link_skills(Path(base))
-                self.assertEqual(len(list(target.glob("*/SKILL.md"))), 8)
+                self.assertEqual(len(list(target.glob("*/SKILL.md"))), 9)
+                self.assertTrue((target / "ml-trading/references/library.json").is_file())
             user = target / "custom-skill"
             user.mkdir()
             for _ in range(2):
@@ -118,7 +130,9 @@ class ReleaseTests(unittest.TestCase):
 
     def test_public_links(self):
         for name in ("README.md", "README.ru.md", "BENCHMARKS.md", "GUIDE.md",
-                     ".codex/INSTALL.md", "CONTRIBUTING.md"):
+                     ".codex/INSTALL.md", "CONTRIBUTING.md", "benchmarks/system/TRADING.md",
+                     "skills/ml-trading/SKILL.md", "skills/ml-trading/references/markets.md",
+                     "skills/ml-trading/references/formats.md", "skills/ml-trading/references/forecasts.md"):
             path = superml.ROOT / name
             for dest in re.findall(r"\]\(([^)]+)\)", path.read_text()):
                 if dest.startswith(("https://", "#")):

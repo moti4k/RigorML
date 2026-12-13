@@ -16,7 +16,9 @@ each recommendation and record failed experiments as well as improvements.
   Source · `skills/ml-plan/SKILL.md`
 - **ml-research** — Research ML techniques and compare approaches using primary sources and project evidence.
   Source · `skills/ml-research/SKILL.md`
+- **ml-trading** — Research and test trading signals, LLM forecasts, portfolio rules and execution in HFT, crypto, prediction markets and other financial markets. Use for an offline backtest, signal audit or paper ledger.
+  Source · `skills/ml-trading/SKILL.md`
 - **ml-verify** — Verify ML code, loss math, configurations, evaluation, and inference before expensive runs.
   Source · `skills/ml-verify/SKILL.md`
-- **using-superml** — Route ML research, planning, verification, debugging, iteration, and experiment logging to the appropriate SuperML skill.
+- **using-superml** — Route ML research, planning, verification, debugging, iteration, trading studies and experiment logging to the appropriate SuperML skill.
   Source · `skills/using-superml/SKILL.md`

@@ -7,6 +7,7 @@
   <a href="GUIDE.md">Field guide</a> ·
   <a href="BENCHMARKS.md">Benchmarks</a> ·
   <a href="benchmarks/campaign/RESEARCH-INDEX.md">Research index</a> ·
+  <a href="benchmarks/system/TRADING.md">Trading</a> ·
   <a href="README.ru.md">По-русски</a>
 </p>
 
@@ -14,7 +15,7 @@
 
 **An ML/AI engineering harness for Codex and Claude Code.** Give your agent a task, data boundaries and a compute budget. SuperML helps it find a defensible baseline, test a hypothesis, check for leakage and show whether the exported model still works on unseen data.
 
-Use the **eight agent skills** with your own stack, from forecasting and computer vision to retrieval, fine-tuning and inference. For supported tasks, the **Python runner** also trains models, records fit attempts, freezes selection and checks exported predictions before scoring.
+Use the **nine agent skills** with your own stack, from forecasting and computer vision to retrieval, fine-tuning and inference. For supported tasks, the **Python runner** also trains models, records fit attempts, freezes selection and checks exported predictions before scoring.
 
 > **Example request**
 > “Predict demand 28 days ahead. Promotion data arrives late. Check what we know on each forecast date, compare two approaches with a seasonal baseline, and show me the weeks where the winner loses.”
@@ -60,6 +61,18 @@ python3.12 -m superml brief "Forecast store demand from recent sales history" \
 | Blocked | Future schedules are unavailable | Keep future promotion values out of the model. |
 
 Each proposal includes its control, scope and links to the original evidence. Use `--source paper` to restrict the search to research papers or `--json` to feed another tool.
+
+### Audit a trading idea
+
+Use `$superml:ml-trading` in Codex or `/superml:ml-trading` in Claude Code. The [trading skill](skills/ml-trading/SKILL.md) routes a brief to market data checks, a matched control and a way to disprove the idea. It covers HFT, crypto, prediction markets and LLM forecasts. The following commands run offline.
+
+```bash
+python3.12 -m superml trading plan "LLM crypto volatility" --have daily_closes
+python3.12 -m superml trading research "queue latency" --limit 3
+python3.12 -m superml trading verify
+```
+
+[Four historical studies](benchmarks/system/TRADING.md) show how conclusions change after checking fills, exposure and other assets. A counterargument prompt beat direct forecasts on 9 of 18 dates. None of six spot rules passed the registered transfer checks. The [110 research cards](skills/ml-trading/references/library.json) separate implementation notes, research, unaudited claims and local results. [Use your own data](skills/ml-trading/references/formats.md).
 
 ### Inspect a solution and its counterexamples
 
@@ -150,8 +163,9 @@ The first two rows measure response quality. The last two measure trained models
 | [ml-iterate](skills/ml-iterate/SKILL.md) | Rank the next ML experiments from prior results, uncertainty, and deployment constraints. |
 | [ml-plan](skills/ml-plan/SKILL.md) | Design ML training and deployment workflows with explicit data boundaries, checks, and resource limits. |
 | [ml-research](skills/ml-research/SKILL.md) | Research ML techniques and compare approaches using primary sources and project evidence. |
+| [ml-trading](skills/ml-trading/SKILL.md) | Research and test trading signals, LLM forecasts, portfolio rules and execution in HFT, crypto, prediction markets and other financial markets. Use for an offline backtest, signal audit or paper ledger. |
 | [ml-verify](skills/ml-verify/SKILL.md) | Verify ML code, loss math, configurations, evaluation, and inference before expensive runs. |
-| [using-superml](skills/using-superml/SKILL.md) | Route ML research, planning, verification, debugging, iteration, and experiment logging to the appropriate SuperML skill. |
+| [using-superml](skills/using-superml/SKILL.md) | Route ML research, planning, verification, debugging, iteration, trading studies and experiment logging to the appropriate SuperML skill. |
 <!-- END_SKILLS_TABLE -->
 
 ## Contribute

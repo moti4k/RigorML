@@ -1,0 +1,692 @@
+{
+  "ambiguous_outcomes": 8,
+  "brier": [
+    0.25,
+    0.25
+  ],
+  "calls": 108,
+  "cases": {
+    "2026-06-01/BNB": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-06-01/BTC": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-06-01/ETH": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-06-01/LTC": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-06-01/SOL": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-06-01/XRP": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-06-11/BNB": [
+      "target",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-06-11/BTC": [
+      "target",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-06-11/ETH": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-06-11/LTC": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-06-11/SOL": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-06-11/XRP": [
+      "target",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-06-21/BNB": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-06-21/BTC": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-06-21/ETH": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-06-21/LTC": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-06-21/SOL": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-06-21/XRP": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-07-01/BNB": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-07-01/BTC": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-07-01/ETH": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-07-01/LTC": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-07-01/SOL": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-07-01/XRP": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-07-11/BNB": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-07-11/BTC": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-07-11/ETH": [
+      "target",
+      "ambiguous",
+      1,
+      1
+    ],
+    "2026-07-11/LTC": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-07-11/SOL": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-07-11/XRP": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-07-21/BNB": [
+      "open",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-07-21/BTC": [
+      "open",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-07-21/ETH": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-07-21/LTC": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-07-21/SOL": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-07-21/XRP": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-07-31/BNB": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-07-31/BTC": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-07-31/ETH": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-07-31/LTC": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-07-31/SOL": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-07-31/XRP": [
+      "target",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-08-10/BNB": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-08-10/BTC": [
+      "open",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-08-10/ETH": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-08-10/LTC": [
+      "open",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-08-10/SOL": [
+      "open",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-08-10/XRP": [
+      "open",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-08-20/BNB": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-08-20/BTC": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-08-20/ETH": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-08-20/LTC": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-08-20/SOL": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-08-20/XRP": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-08-30/BNB": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-08-30/BTC": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-08-30/ETH": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-08-30/LTC": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-08-30/SOL": [
+      "target",
+      "ambiguous",
+      1,
+      1
+    ],
+    "2026-08-30/XRP": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-09-09/BNB": [
+      "target",
+      "ambiguous",
+      1,
+      1
+    ],
+    "2026-09-09/BTC": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-09-09/ETH": [
+      "target",
+      "ambiguous",
+      0,
+      1
+    ],
+    "2026-09-09/LTC": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-09-09/SOL": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-09-09/XRP": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-09-19/BNB": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-09-19/BTC": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-09-19/ETH": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-09-19/LTC": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-09-19/SOL": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-09-19/XRP": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-09-29/BNB": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-09-29/BTC": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-09-29/ETH": [
+      "target",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-09-29/LTC": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-09-29/SOL": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-09-29/XRP": [
+      "target",
+      "ambiguous",
+      1,
+      1
+    ],
+    "2026-10-09/BNB": [
+      "target",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-10-09/BTC": [
+      "target",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-10-09/ETH": [
+      "target",
+      "ambiguous",
+      0,
+      1
+    ],
+    "2026-10-09/LTC": [
+      "target",
+      "ambiguous",
+      0,
+      1
+    ],
+    "2026-10-09/SOL": [
+      "target",
+      "ambiguous",
+      0,
+      1
+    ],
+    "2026-10-09/XRP": [
+      "target",
+      "stop",
+      0,
+      0
+    ],
+    "2026-10-19/BNB": [
+      "target",
+      "unfilled",
+      0,
+      0
+    ],
+    "2026-10-19/BTC": [
+      "target",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-10-19/ETH": [
+      "target",
+      "expiry",
+      0,
+      0
+    ],
+    "2026-10-19/LTC": [
+      "target",
+      "ambiguous",
+      0,
+      1
+    ],
+    "2026-10-19/SOL": [
+      "target",
+      "stop",
+      0,
+      0
+    ],
+    "2026-10-19/XRP": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-10-29/BNB": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-10-29/BTC": [
+      "target",
+      "target",
+      1,
+      1
+    ],
+    "2026-10-29/ETH": [
+      "target",
+      "ambiguous",
+      0,
+      1
+    ],
+    "2026-10-29/LTC": [
+      "target",
+      "ambiguous",
+      1,
+      1
+    ],
+    "2026-10-29/SOL": [
+      "stop",
+      "ambiguous",
+      0,
+      1
+    ],
+    "2026-10-29/XRP": [
+      "target",
+      "ambiguous",
+      0,
+      1
+    ],
+    "2026-11-08/BNB": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-11-08/BTC": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-11-08/ETH": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-11-08/LTC": [
+      "target",
+      "stop",
+      0,
+      0
+    ],
+    "2026-11-08/SOL": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-11-08/XRP": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-11-18/BNB": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-11-18/BTC": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-11-18/ETH": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-11-18/LTC": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-11-18/SOL": [
+      "stop",
+      "stop",
+      0,
+      0
+    ],
+    "2026-11-18/XRP": [
+      "stop",
+      "stop",
+      0,
+      0
+    ]
+  },
+  "certain_targets": 23,
+  "filled": 74,
+  "mature": 108,
+  "mean_return_per_call": [
+    -0.0017201873195737596,
+    0.0031114473785917945
+  ],
+  "naive": {
+    "open": 6,
+    "stop": 26,
+    "target": 76
+  },
+  "possible_targets": 31,
+  "statuses": {
+    "ambiguous": 13,
+    "expiry": 15,
+    "stop": 28,
+    "target": 18,
+    "unfilled": 34
+  },
+  "target_rate": [
+    0.21296296296296297,
+    0.28703703703703703
+  ],
+  "transition": {
+    "open to expiry": 6,
+    "stop to ambiguous": 1,
+    "stop to stop": 25,
+    "target to ambiguous": 12,
+    "target to expiry": 9,
+    "target to stop": 3,
+    "target to target": 18,
+    "target to unfilled": 34
+  }
+}

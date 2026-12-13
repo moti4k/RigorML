@@ -23,6 +23,7 @@ The skills work with an existing codebase. To run the included Python tools, kee
 | Decision | Skill | Output to request |
 | --- | --- | --- |
 | Where to start | [using-superml](skills/using-superml/SKILL.md) | Route the request using the evaluator, constraints and past runs. |
+| Market research and trading | [ml-trading](skills/ml-trading/SKILL.md) | Decision clock, executable control, fees, risk attribution and a rejection rule. |
 | What the evidence says | [ml-research](skills/ml-research/SKILL.md) | A source, comparator, mechanism, uncertainty and cheapest transfer test for each idea. |
 | What a top team actually implemented | [ml-competition](skills/ml-competition/SKILL.md) | A dependency graph with code locations, missing steps and alternatives that failed. |
 | How to evaluate | [ml-plan](skills/ml-plan/SKILL.md) | A split, inference-time schema, primary metric, budget and stop rule. |
@@ -35,6 +36,12 @@ For a language-model fine-tune, ask for a tokenizer and loss-mask audit, a tiny 
 
 
 For an unfamiliar dataset, begin with [investigation and paired probes](benchmarks/system/INVESTIGATION.md). Use [notebook diagrams](benchmarks/campaign/NOTEBOOKS.md) to review preprocessing and validation order. Keep the assessment file closed until the hypothesis, data boundary and metric are frozen.
+
+### Market data
+
+Use `python -m superml trading plan "HFT queue" --have book` to see which clocks and events are missing. If the task spans markets, repeat `--track` with `llm`, `spot`, `limits`, `hft`, `binary`, `perpetual` or `onchain`. A declared input remains subject to verification. The planner uses keywords and accepts explicit tracks when names are ambiguous.
+
+For the next step choose the [data format](skills/ml-trading/references/formats.md). The spot and forecast evaluators require aligned prices or outcomes. For books and binary contracts follow the [venue checks](skills/ml-trading/references/markets.md) before choosing an execution model. For model-generated predictions, use [blinded packets](skills/ml-trading/references/forecasts.md). Restrict community reports to leads for negative controls.
 
 ## Your first dataset
 
@@ -102,6 +109,7 @@ The CSV runner supports IID, group and time splits. For ordered data set `time` 
 | Document retrieval | `run RUN --contract SPEC --retrieval-data DIR` | [Corpus and queries in Parquet, judgments in TSV](benchmarks/system/README.md#run-a-document-retrieval-contract) |
 | Binary image classification | `run RUN --contract SPEC --image-data DIR` | [CSV and ZIP inputs](benchmarks/system/README.md#run-binary-image-classification-from-a-sealed-contract). Install `ml_system/requirements-vision.txt`. |
 | Daily history | `forecast run RUN --contract SPEC --csv FILE` | [Single-series forecasts](benchmarks/system/ORIGINS.md) with gap plus horizon up to 35 days |
+| Market forecasts, limits and portfolio rules | [Trading studies](benchmarks/system/TRADING.md) | Blinded forecast evaluation, daily OHLC path bounds and cost-aware spot replays. |
 | Panels, hourly data and market events | [Temporal studies](benchmarks/system/TEMPORAL.md) | Dedicated adapters for M4, ETT and quote replay. Offline studies include fees, delays and inventory constraints. |
 | Agent or model evaluation | `benchmarks` | [Paired review totals, held-out results, MLE-bench receipts](BENCHMARKS.md) |
 

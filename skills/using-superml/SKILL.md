@@ -1,6 +1,6 @@
 ---
 name: using-superml
-description: Route ML research, planning, verification, debugging, iteration, and experiment logging to the appropriate SuperML skill.
+description: Route ML research, planning, verification, debugging, iteration, trading studies and experiment logging to the appropriate SuperML skill.
 ---
 
 # Use SuperML
@@ -9,6 +9,7 @@ Read the relevant skill for the current task. Start by checking the repository's
 
 | Task | Skill |
 | --- | --- |
+| Test market predictions, portfolio risk, trade execution or an LLM backtest | `ml-trading` |
 | Review a paper, write-up, or technique | `ml-research` |
 | Extract methods and test transfer from a contest solution | `ml-competition` |
 | Design a training or deployment workflow | `ml-plan` |
@@ -29,5 +30,14 @@ When the SuperML checkout is available, run its tools from that directory using 
 - Look for failed transfer checks with `python -m superml evidence "mechanism"`. Register a matched control and a falsifiable change before fitting.
 - For supported inputs, choose the [adapter](../../GUIDE.md#choose-an-adapter) and check the environment with `python -m superml doctor`. For a custom training stack, preserve its own evaluator, verify an end-to-end example and check the exported model with the real serving interface.
 - Report the control and candidate on identical rows, the difference in the correct direction, uncertainty, costs and failed checks. Keep the control when a win disappears under a reasonable stress test. Name the smallest next experiment that could change that decision.
+
+## Hand off one decision at a time
+
+Carry the same short record across skills. Include the decision unit, available inputs and time boundary, matched control, proposed change, rejection rule, budget, current evidence and next unresolved check. Reuse an existing record when possible.
+
+- For a source review, finish with an executable comparison and the evidence still missing. Avoid starting an unrelated training run.
+- For a run, freeze the protocol, verify a tiny example, then test one change. Send a failing invariant to `ml-debug` before tuning. Preserve failed trials and identical baselines in `ml-experiment`.
+- For market decisions, start with `ml-trading` and open only the necessary venue and model checks. A generic time-series forecast such as inventory demand stays on the forecasting path. Keep contest exclusions intact.
+- For a noisy gain, ask `ml-iterate` for the cheapest observation that would reverse the decision. Retain the control when the evidence is inconclusive.
 
 For targeted requests, run only the relevant checks. Stay within the user’s budget, data permissions and publication scope.
