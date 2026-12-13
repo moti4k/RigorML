@@ -7,16 +7,16 @@
     "other-language": 10,
     "unsupported-ValueError": 129
   },
-  "calls": 1166551,
+  "calls": 1167201,
   "contest_counts": {
-    "cross_method": 432,
-    "graphs": 456,
-    "methods": 542,
-    "notebooks": 566,
+    "cross_method": 435,
+    "graphs": 461,
+    "methods": 546,
+    "notebooks": 572,
     "prior_source_match": 341,
-    "programs": 570,
-    "ranked_author": 421,
-    "ranked_author_graph": 251
+    "programs": 576,
+    "ranked_author": 427,
+    "ranked_author_graph": 256
   },
   "coverage": {
     "archive_handle": {
@@ -25,14 +25,14 @@
       "unique": 115
     },
     "combined": {
-      "Competitions": 174,
-      "Scripts": 188,
-      "unique": 342
+      "Competitions": 195,
+      "Scripts": 212,
+      "unique": 386
     },
     "direct": {
-      "Competitions": 170,
-      "Scripts": 186,
-      "unique": 336
+      "Competitions": 193,
+      "Scripts": 211,
+      "unique": 383
     },
     "eligible": {
       "Competitions": 198,
@@ -41,34 +41,34 @@
     }
   },
   "direct_status": {
-    "analyzed": 553,
+    "analyzed": 600,
     "duplicate": 3,
     "http-429": 3,
-    "no-python": 12,
+    "no-python": 15,
     "other-language": 5,
-    "pending": 4474,
-    "size": 68
+    "pending": 4414,
+    "size": 78
   },
-  "distinct_relations": 1933,
-  "edges": 309428,
+  "distinct_relations": 1934,
+  "edges": 309719,
   "files": {
-    "notebooks-c84-graphs.jsonl.gz": "c09c3e8eb59923d6084e5d855007f001b8e18438fc88c97ab3ced9546e9a91e4",
-    "notebooks-c84-index.json.gz": "87f5ac185a1acaf1c4334b7eb16ce9204cd04c9bd43fc28433a3955c84cbad4a",
-    "notebooks-c84-selection.jsonl.gz": "6d7e217da5f435e08a501b4d9dbdf6fda9244f1bf6738acb15863591ca0f3aa4"
+    "notebooks-c84-graphs.jsonl.gz": "9df14f8e0b04e32a257e413b0d0fee59c0a7713400e5217739237d88d7bb8037",
+    "notebooks-c84-index.json.gz": "100c5e1d7b8e6c292cc2c926f957296210af83fc477d6631909bf548b057ee41",
+    "notebooks-c84-selection.jsonl.gz": "5a9285c42c204391bcc1f7528c21e8438ae76fb90b0bdf4bfaadd17b0a8a9842"
   },
   "meta_version": 2428,
   "methods": 192,
   "programs": {
     "archive_handle_files": 2050,
-    "cross_method": 30927,
-    "direct_files": 556,
-    "graphs": 36992,
-    "methods": 71339,
-    "notebooks": 75843,
+    "cross_method": 30941,
+    "direct_files": 603,
+    "graphs": 37010,
+    "methods": 71370,
+    "notebooks": 75886,
     "prior_source_match": 377,
-    "programs": 84863,
-    "ranked_author": 2487,
-    "ranked_author_graph": 808
+    "programs": 84907,
+    "ranked_author": 2531,
+    "ranked_author_graph": 826
   },
   "ranks": {
     "Competitions": 250,
@@ -77,16 +77,16 @@
   },
   "relations": {
     "declared_candidate": 572,
-    "declared_component": 23608,
+    "declared_component": 23708,
     "declared_model_output": 2791,
-    "declared_step_order": 81335,
+    "declared_step_order": 81410,
     "declared_training_setting": 15974,
-    "passes_explicit_value": 136886,
-    "scores_predictions": 3480,
+    "passes_explicit_value": 136954,
+    "scores_predictions": 3487,
     "uses_declared_estimator": 1297,
-    "uses_declared_recipe": 1720,
+    "uses_declared_recipe": 1729,
     "uses_declared_splitter": 590,
-    "uses_fitted_estimator": 39308,
+    "uses_fitted_estimator": 39340,
     "wraps_declared_layer": 1867
   },
   "sources": {

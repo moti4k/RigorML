@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from contextlib import closing
 import csv
 import gzip
-from hashlib import sha256
+from hashlib import file_digest, sha256
 import json
 from pathlib import Path
 import re
@@ -55,6 +55,25 @@ def old_scope():
     return result
 
 
+def batches(direct, archive):
+    # Keep the initial page order stable as additional sources arrive.
+    yield direct, (r for r in rows(direct) if r.get("batch", 1) == 1)
+    yield archive, rows(archive)
+    yield direct, (r for r in rows(direct) if r.get("batch") == 2)
+
+
+def source_digest(meta, name):
+    """Streaming projections keep the digest of the complete public download."""
+    receipt = meta / f"{name}.sha"
+    if receipt.exists():
+        digest = receipt.read_text().strip()
+        if not re.fullmatch(r"[a-f0-9]{64}", digest):
+            raise ValueError(f"Bad digest for {name}")
+        return digest
+    with (meta / f"{name}.csv").open("rb") as stream:
+        return file_digest(stream, "sha256").hexdigest()
+
+
 def pack(meta, out):
     out.mkdir(exist_ok=True, parents=True)
     direct = meta / (NAME + ".jsonl.gz")
@@ -69,8 +88,8 @@ def pack(meta, out):
     archive = meta / "full.jsonl.gz"
     methods, relationships = Counter(), Counter()
     receipts, direct_states = [], Counter()
-    for path in (direct, archive):
-        for row in rows(path):
+    for path, entries in batches(direct, archive):
+        for row in entries:
             live = path == direct
             if live:
                 authors["eligible"].add(tuple(sorted(row["ranks"].items())))
@@ -129,8 +148,8 @@ def pack(meta, out):
             stream.write(raw)
             page.clear()
 
-        for path in (direct, archive):
-            for row in rows(path):
+        for path, entries in batches(direct, archive):
+            for row in entries:
                 if row["status"] != "analyzed" or (h := row["code_sha256"]) in cache:
                     continue
                 cache.add(h)
@@ -162,13 +181,15 @@ def pack(meta, out):
                     flush()
         if page:
             flush()
+    order = {p["version"]: i for i, p in enumerate(json.loads((meta / "selection.json").read_bytes()))}
+    receipts.sort(key=lambda r: order[r["version"]])
     receipts_file = out / (NAME + "-selection.jsonl.gz")
     receipts_file.write_bytes(gzip.compress(b"".join(encode(r) + b"\n" for r in receipts), mtime=0))
     keyfile = out / (NAME + "-index.json.gz")
     keyfile.write_bytes(gzip.compress(encode(dict(atoms=atoms, pages=pages, block=BLOCK, rows=index)), mtime=0))
     files = {f.name: sha256(f.read_bytes()).hexdigest() for f in (detail, keyfile, receipts_file)}
     stats = dict(version=1, archive=ARCHIVE, archive_scan=json.loads(archive.with_suffix(".counts").read_bytes()),
-                 meta_version=2428, sources={t: (meta / f"{t}.sha").read_text().strip() for t in
+                 meta_version=2428, sources={t: source_digest(meta, t) for t in
                  ("UserAchievements", "Users", "Kernels", "Competitions", "KernelVersionCompetitionSources")},
                  files=files, ranks=tracks(inventory), coverage={k: tracks(v) for k, v in authors.items()},
                  programs=dict(summary), contest_counts={k: len(v) for k, v in contests.items()},

@@ -154,19 +154,34 @@ def row_for(pick, cache, failures):
 
 def build(meta, out):
     cache = meta / "public-code"
-    failures = dict(json.loads(line) for line in (cache / "status.jsonl").read_text().splitlines())
+    log = cache / "status.jsonl"
+    failures = dict(json.loads(line) for line in log.read_text().splitlines()) if log.exists() else {}
     picks = json.loads((meta / "selection.json").read_text())
     out.mkdir(exist_ok=True, parents=True)
+    previous = meta / "published.json"
+    baseline = meta / "c84-base.jsonl.gz"
+    if previous.exists():
+        published = json.loads(previous.read_bytes())
+        later = {r["version"] for r in published if r.get("batch") == 2}
+        failures.update({r["version"]: r["status"] for r in published if "sha256" not in r})
+    elif baseline.exists():
+        with gzip.open(baseline) as stream:
+            later = {r["version"] for r in map(json.loads, stream) if r["status"] == "pending"}
+    else:
+        later = set()
     records, seen = [], {}
-    for pick in picks:
+    for pick in sorted(picks, key=lambda p: p["version"] in later):
         saved = cache / f"{pick['version']}.spans.json"
-        if saved.exists():
-            fields = json.loads(saved.read_text())
+        raw = cache / f"{pick['version']}.gz"
+        fields = json.loads(saved.read_text()) if raw.exists() and saved.exists() else {}
+        if fields and fields["sha256"] == sha256(gzip.decompress(raw.read_bytes())).hexdigest():
             row = {**fields, **pick}
         else:
             row = row_for(pick, cache, failures)
             if "sha256" in row:
                 saved.write_text(json.dumps(row))
+        if pick["version"] in later and "sha256" in row:
+            row["batch"] = 2
         if row.get("status") == "analyzed":
             first = seen.setdefault(row["code_sha256"], row["version"])
             if first != row["version"]:

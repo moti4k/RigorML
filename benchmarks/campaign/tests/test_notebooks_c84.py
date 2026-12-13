@@ -13,7 +13,7 @@ class NotebookIndexTest(unittest.TestCase):
 
     def test_stats_reconcile(self):
         report = self.catalog.report
-        self.assertEqual(len(self.catalog.ids), 84863)
+        self.assertEqual(len(self.catalog.ids), 84907)
         self.assertEqual(sum(r[2] for r in self.catalog.rows), report["edges"])
         self.assertEqual(sum(bool(r[2]) for r in self.catalog.rows), report["programs"]["graphs"])
         self.assertEqual(sum(bool(r[-1]) for r in self.catalog.rows), report["programs"]["ranked_author"])

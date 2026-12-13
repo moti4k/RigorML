@@ -120,7 +120,7 @@ def download(picks, cache, *, coverage=False):
         while True:
             while len(pending) < workers and not stop.is_set() and (key := next(tasks, None)) is not None:
                 pending[pool.submit(fetch, key, cache, stop)] = key
-                time.sleep(1.35 if coverage else 0.26)
+                time.sleep(2.2 if coverage else 0.8)
             if not pending:
                 break
             for f in wait(pending, return_when=FIRST_COMPLETED).done:
@@ -152,6 +152,7 @@ def main():
         if len(receipt) != len(picks) or any(
                 any(item[k] != v for k, v in p.items()) for p, item in zip(picks, receipt, strict=True)):
             raise ValueError("Selection metadata differs from the publication")
+        (args.meta / "published.json").write_text(json.dumps(receipt))
         picks = [p for p, row in zip(picks, receipt, strict=True) if "sha256" in row]
         print(len(picks), "published downloads")
     if args.download:
