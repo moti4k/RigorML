@@ -1,0 +1,514 @@
+{
+  "car": [
+    {
+      "prompt": "3e77fd54eef32687a03925b749a1b88c8df9a20df9b469efe402994b4b9bfb07",
+      "response": {
+        "choice": 12,
+        "usage": {
+          "input_tokens": 14478,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 7.934024833004514
+      },
+      "index": 28
+    },
+    {
+      "prompt": "8e03c39c41e0eb232211ce628fc3868c1cc872a3408b0f41d7965e0745dda5b7",
+      "response": {
+        "choice": 23,
+        "usage": {
+          "input_tokens": 14478,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 6.742754083003092
+      },
+      "index": 28
+    }
+  ],
+  "glass": [
+    {
+      "prompt": "88011f73390ac6bd077e7bb1897516d346e2ec2889d3f22e2fd06ede2fba3955",
+      "response": {
+        "choice": 26,
+        "usage": {
+          "input_tokens": 14414,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.705294749997847
+      },
+      "index": 8
+    },
+    {
+      "prompt": "90dd4f642440920b2265610734a7775d96ea7831aa896accfcfcd934c90c50e4",
+      "response": {
+        "choice": 35,
+        "usage": {
+          "input_tokens": 14412,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.672052624999196
+      },
+      "index": 8
+    }
+  ],
+  "tictactoe": [
+    {
+      "prompt": "5832a2a338ad480ca2758f133cdf0b95a4d8e039b4261f3e75aeaf7713b96bd6",
+      "response": {
+        "choice": 12,
+        "usage": {
+          "input_tokens": 12817,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 43,
+          "reasoning_output_tokens": 26
+        },
+        "seconds": 7.31351316600194
+      },
+      "index": 12
+    },
+    {
+      "prompt": "947d32998301af60258e13a04cd6582728996e2f5bd8af544f597ed5047681d5",
+      "response": {
+        "choice": 10,
+        "usage": {
+          "input_tokens": 12821,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 29,
+          "reasoning_output_tokens": 12
+        },
+        "seconds": 7.756137999997009
+      },
+      "index": 4
+    }
+  ],
+  "default": [
+    {
+      "prompt": "c92410035e290a0a1be6904e8eea6d7d6d06a215a5449815cb153b78300f1013",
+      "response": {
+        "choice": 31,
+        "usage": {
+          "input_tokens": 14479,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 30,
+          "reasoning_output_tokens": 13
+        },
+        "seconds": 7.867359582996869
+      },
+      "index": 3
+    },
+    {
+      "prompt": "c0412059caff51140fba579320b12e483893d9069f91b2611540c39a6dc7a11c",
+      "response": {
+        "choice": 8,
+        "usage": {
+          "input_tokens": 14475,
+          "cached_input_tokens": 11136,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 28,
+          "reasoning_output_tokens": 11
+        },
+        "seconds": 7.422110957995756
+      },
+      "index": 12
+    }
+  ],
+  "pulsar": [
+    {
+      "prompt": "41c6cc57c434a50f8d43610eb51c7c9fdd8d712a6cc1c6fc5d7a0b7d8386b82f",
+      "response": {
+        "choice": 9,
+        "usage": {
+          "input_tokens": 15276,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.563467125000898
+      },
+      "index": 16
+    },
+    {
+      "prompt": "c9d8deed9dd998299058d38bead519a5b09568256548fd38a2326c326ea55fa8",
+      "response": {
+        "choice": 27,
+        "usage": {
+          "input_tokens": 15280,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.785879958006262
+      },
+      "index": 16
+    }
+  ],
+  "shop": [
+    {
+      "prompt": "795361eecbd96880f76c0b3e32c2c9284e76dad14403d50056056436e7926f47",
+      "response": {
+        "choice": 50,
+        "usage": {
+          "input_tokens": 15248,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 33,
+          "reasoning_output_tokens": 16
+        },
+        "seconds": 6.8864359999934095
+      },
+      "index": 47
+    },
+    {
+      "prompt": "dfa82df5d2640f8ac4279a10c7f388d6963ff2ebe1785ad1d72387aa75492631",
+      "response": {
+        "choice": 44,
+        "usage": {
+          "input_tokens": 15250,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.7651363750046585
+      },
+      "index": 47
+    }
+  ],
+  "grid": [
+    {
+      "prompt": "549cb40a1f4fa6a06b7aa28a4db90eff12bb408281f8fc78b10ab3fc9ace15d4",
+      "response": {
+        "choice": 12,
+        "usage": {
+          "input_tokens": 12824,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.372157042002073
+      },
+      "index": 5
+    },
+    {
+      "prompt": "0c112e71276f039125177e1afd60d3b85624a62e95053154e10cc9d936687fc0",
+      "response": {
+        "choice": 1,
+        "usage": {
+          "input_tokens": 12824,
+          "cached_input_tokens": 11136,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 7.315294874999381
+      },
+      "index": 5
+    }
+  ],
+  "banknote": [
+    {
+      "prompt": "5d468c3e6d7cc4b63db32ac0cfe3e1f4182d129e1a144c0d46eba42171186438",
+      "response": {
+        "choice": 8,
+        "usage": {
+          "input_tokens": 12737,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 6.102472040998691
+      },
+      "index": 9
+    },
+    {
+      "prompt": "db5078fa5d6394ca1a691ce9bb2bc1cc7cc5218a5c21bba91ef70f73eeb21941",
+      "response": {
+        "choice": 3,
+        "usage": {
+          "input_tokens": 12737,
+          "cached_input_tokens": 11136,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.6966153329994995
+      },
+      "index": 9
+    }
+  ],
+  "airfoil": [
+    {
+      "prompt": "5a8f2075eaa47b4c42a02f32413dc7d9c08f99dac08d9dbd65b473bd649ea3ec",
+      "response": {
+        "choice": 4,
+        "usage": {
+          "input_tokens": 12739,
+          "cached_input_tokens": 11136,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 6.172600333004084
+      },
+      "index": 5
+    },
+    {
+      "prompt": "f4519d201589d8377b3b00c76c6781193c234082662df0422690c1d26154b1dc",
+      "response": {
+        "choice": 11,
+        "usage": {
+          "input_tokens": 12739,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.541454916005023
+      },
+      "index": 5
+    }
+  ],
+  "power": [
+    {
+      "prompt": "1c53d6eb4e0ad4229aec83a2cf76b0b46c1478ecd24110d969dc8460691e7666",
+      "response": {
+        "choice": 4,
+        "usage": {
+          "input_tokens": 12738,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 6.063888874996337
+      },
+      "index": 5
+    },
+    {
+      "prompt": "79afecd96291b4f699420863c14f9f8ede6af8de910b168d1cc523b456006e1b",
+      "response": {
+        "choice": 10,
+        "usage": {
+          "input_tokens": 12744,
+          "cached_input_tokens": 11136,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 6.395126374998654
+      },
+      "index": 5
+    }
+  ],
+  "student": [
+    {
+      "prompt": "3cd72ed57abf608004e0d62dd45994f6ca9fbd43357a61bbebbbf7e20924b20f",
+      "response": {
+        "choice": 9,
+        "usage": {
+          "input_tokens": 12743,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 6.4035716250000405
+      },
+      "index": 12
+    },
+    {
+      "prompt": "344264c43cecdff6d2aad0ec45cf5f91fcb954972ef40fa48c5889e4bde9d5bf",
+      "response": {
+        "choice": 11,
+        "usage": {
+          "input_tokens": 12743,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.6552385410032
+      },
+      "index": 12
+    }
+  ],
+  "absence": [
+    {
+      "prompt": "1c13b7f1342cd576fefb383d127e03885040a9033854110561ba7e516af82aad",
+      "response": {
+        "choice": 9,
+        "usage": {
+          "input_tokens": 13415,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 6.119885666004848
+      },
+      "index": 18
+    },
+    {
+      "prompt": "0e8b43b0a6ccd169d540ae94baffa3de968bae6eba7609a6026262b5b2147bf3",
+      "response": {
+        "choice": 10,
+        "usage": {
+          "input_tokens": 13417,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.416790250004851
+      },
+      "index": 18
+    }
+  ],
+  "seoul": [
+    {
+      "prompt": "fdcfe572957dc94230fe94e17a46cd3e23e5d0e432237b288b0990da9c9197c4",
+      "response": {
+        "choice": 12,
+        "usage": {
+          "input_tokens": 13143,
+          "cached_input_tokens": 11136,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 36,
+          "reasoning_output_tokens": 19
+        },
+        "seconds": 7.410671749996254
+      },
+      "index": 10
+    },
+    {
+      "prompt": "6f295288a0e8832b16c7e1f042e736a05a65fbc8427e78165a315f28873d0987",
+      "response": {
+        "choice": 9,
+        "usage": {
+          "input_tokens": 13143,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 45,
+          "reasoning_output_tokens": 28
+        },
+        "seconds": 8.502760333001788
+      },
+      "index": 2
+    }
+  ],
+  "garment": [
+    {
+      "prompt": "db2fef48940f527fa3eefcb6e8230aa556b164f18b8aa9872bebeedd6e984b59",
+      "response": {
+        "choice": 7,
+        "usage": {
+          "input_tokens": 12721,
+          "cached_input_tokens": 11136,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.913264834001893
+      },
+      "index": 12
+    },
+    {
+      "prompt": "d8bf40b52d3e3ac139906f87832cd5c4fbf7b2232d061ef8dabf82a6a0438038",
+      "response": {
+        "choice": 2,
+        "usage": {
+          "input_tokens": 12717,
+          "cached_input_tokens": 11136,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 6.615619500000321
+      },
+      "index": 12
+    }
+  ],
+  "bikes": [
+    {
+      "prompt": "096cf98822fddeefb91ee72f242f7b7d37bc1e3695596eb8822fd80e018e1acb",
+      "response": {
+        "choice": 6,
+        "usage": {
+          "input_tokens": 12651,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.857934792002197
+      },
+      "index": 2
+    },
+    {
+      "prompt": "9491da9209039163acb60ef0763a612200cd4f30377dc9d608f35d0ee12ad3be",
+      "response": {
+        "choice": 10,
+        "usage": {
+          "input_tokens": 12649,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.91026962500473
+      },
+      "index": 2
+    }
+  ],
+  "youtube": [
+    {
+      "prompt": "9f8f4fa525a8524bde651c258df4656c4029e9effd21d2688763d1ddb9d1193f",
+      "response": {
+        "choice": 13,
+        "usage": {
+          "input_tokens": 14465,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 5.977305000000342
+      },
+      "index": 15
+    },
+    {
+      "prompt": "2a8010c47968eda2518c47d459af2ad26a5db79667b3405d76345ce1cab9bf0e",
+      "response": {
+        "choice": 34,
+        "usage": {
+          "input_tokens": 14467,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 6.661895333003486
+      },
+      "index": 15
+    }
+  ]
+}

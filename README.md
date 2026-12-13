@@ -100,6 +100,18 @@ This CPU example uses an included scikit-learn dataset. In our run, the selected
 
 [Use your own CSV](GUIDE.md#your-first-dataset) · [Task contracts](GUIDE.md#choose-an-adapter) · [Isolation and trusted models](GUIDE.md#data-boundaries)
 
+### Choose a prediction rule
+
+When you have a labeled CSV and a metric, [freeze a task contract](benchmarks/system/DECISION.md#run-on-your-data) and try three predictors on the same splits. The default budget of 12 pipeline fits covers validation and refitting. Use an untouched final test for confirmation.
+
+```bash
+python -m superml solve .superml-runs/test --contract case.json --csv train.csv --strategy resampled
+python -m superml diagnose .superml-runs/test
+python -m superml solve .superml-runs/test --predict incoming.csv --out forecasts.csv
+```
+
+The diagnostic checks paired uncertainty and isolates the decision threshold on F1 tasks. In [one of two 16-task studies](benchmarks/system/DECISION.md#c96--average-over-uncertain-decisions), resampling had 11 wins, 2 ties and 3 losses against our earlier rule. Against plain Codex picking from the original grid it went 7/3/6. Both studies leave the broader comparison open. No model API is needed to run these commands.
+
 ### Test a plan on your own data
 
 Keep assessment data separate. For a table of customers with a binary outcome and repeated records per customer, try the [research → EDA → paired tests workflow](benchmarks/system/INVESTIGATION.md).

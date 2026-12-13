@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from . import decision, sealed, stability, workflow
+from . import decision, resampled, sealed, stability, workflow
 from .campaign.blind import digest
 from .campaign.ideas import load_catalog
 from .campaign.research_index import materialize, profile_index
@@ -42,6 +42,14 @@ def normalize(contract):
         raise ValueError("Expected integer folds and registered search settings")
     options.setdefault("max_fits", 3 * (options["folds"] + 1))
     result = dict(contract, search=options)
+    if (task.split == "time") != bool(task.time) or (task.split == "group") != bool(task.group):
+        raise ValueError("Declare only the split key used by this split. Put unused identifiers in drop.")
+    if set(task.targets) & {task.group, task.time}:
+        raise ValueError("A label cannot be its own split key")
+    if type(options["seed"]) is not int or not 0 <= options["seed"] <= 2**32 - options["folds"]:
+        raise ValueError("Invalid seed for the requested folds")
+    if not isinstance(options["candidates"], list) or not all(isinstance(n, str) for n in options["candidates"]):
+        raise ValueError("Expected registered candidate names")
     stability.validate(result)
     if not np.isfinite(options["minimum_gain"]) or options["minimum_gain"] < 0:
         raise ValueError("Invalid replacement margin")
@@ -49,7 +57,8 @@ def normalize(contract):
 
 
 def sources():
-    return dict(stability.sources(), decision=sha(Path(decision.__file__)), solve=sha(Path(__file__)))
+    return dict(stability.sources(), decision=sha(Path(decision.__file__)), solve=sha(Path(__file__)),
+                resampled=sha(Path(resampled.__file__)))
 
 
 def output_frame(task, labels, values, rule, index):
@@ -66,8 +75,12 @@ def apply(bundle, data):
     x = feature_frame(data, replace(task, features=tuple(bundle["features"])))
     with threadpool_limits(limits=1):
         values = [predictions(m, x, task, labels) if m is not None else None for m in bundle["models"]]
-        result = decision.combine(task, values, rule)
+        result = resampled.combine(task, values, rule)
     return output_frame(task, labels, result, rule, data.index)
+
+
+def rule_for(table, index, averaged):
+    return averaged["rule"] if index == "resampled" else table["options"][index]["rule"]
 
 
 def worker(location, fit):
@@ -96,13 +109,23 @@ def worker(location, fit):
     train = pd.read_parquet(public / "train.parquet")
     held = pd.read_parquet(public / "holdout.parquet")
     labels = np.array(prior["class_order"]) if task.classification else None
+    averaged = None
+    if inputs["strategy"] != "transfer":
+        choices["transfer"] = table["selected"]
+        if inputs["strategy"] == "resampled":
+            with threadpool_limits(limits=1):
+                averaged = resampled.fit(location, task, train, table, contract["search"]["seed"])
+            choices["selected"] = "resampled"
+        else:
+            choices["selected"] = table["pooled"]
     with threadpool_limits(limits=1):
         models, ledger = stability.models(location, task, contract["search"], train, fit)
         x = feature_frame(held, task)
         native = [predictions(models[name], x, task, labels) for name in table["recipes"]]
-    selected = table["options"][choices["selected"]]["rule"]
+    selected = rule_for(table, choices["selected"], averaged)
+    members = zip(table["recipes"], resampled.active(selected), strict=True)
     bundle = dict(task=task, rule=selected, labels=labels, features=list(x.columns),
-                  models=[models[n] if w else None for n, w in zip(table["recipes"], selected["parts"], strict=True)])
+                  models=[models[name] if active else None for name, active in members])
 
     def export(folder, write):
         model = folder / "predictor.joblib"
@@ -113,8 +136,8 @@ def worker(location, fit):
         replay = apply(joblib.load(model), held)
         outputs = {}
         for role, index in choices.items():
-            rule = table["options"][index]["rule"]
-            frame = output_frame(task, labels, decision.combine(task, native, rule), rule, x.index)
+            rule = rule_for(table, index, averaged)
+            frame = output_frame(task, labels, resampled.combine(task, native, rule), rule, x.index)
             if role == "selected" and not replay.equals(frame):
                 raise ValueError("The saved predictor differs from the native decision")
             if role == "incumbent":
@@ -126,7 +149,7 @@ def worker(location, fit):
             if not frame.equals(pd.read_parquet(path)):
                 raise ValueError("Failure replaying " + role)
             outputs[role] = sha(path)
-        return dict(outputs=outputs, choices=choices, model=sha(model), budget=ledger,
+        return dict(outputs=outputs, choices=choices, model=sha(model), budget=ledger, averaged=averaged,
                     table=sha(location / "decision.json"), inputs=sha(location / "solve-inputs.json"),
                     control=sha(location / "sealed/receipt.json"))
 
@@ -173,7 +196,7 @@ def grade(location):
         if sha(path) != receipt["outputs"][role]:
             raise ValueError("Held predictions changed")
         frame = pd.read_parquet(path)
-        rule = table["options"][index]["rule"]
+        rule = rule_for(table, index, receipt["averaged"])
         if not frame.index.equals(truth.index):
             raise ValueError("Misaligned holdout")
         if task.classification:
@@ -183,23 +206,32 @@ def grade(location):
         if not frame.equals(output_frame(task, labels, output, rule, truth.index)):
             raise ValueError("Wrong decision or column order")
         scores[role] = score(task, y, decision.for_metric(output, rule), labels)
+    selected = rule_for(table, receipt["choices"]["selected"], receipt["averaged"])
+    active = [name for name, on in zip(table["recipes"], resampled.active(selected), strict=True) if on]
     summary = dict(task=task.name, metric=task.metric, higher=task.higher, split=task.split,
                    held_rows=len(y), units=int(truth.unit.nunique()), scores=scores,
-                   selected=table["options"][table["selected"]]["rule"], recipes=table["recipes"],
+                   strategy=inputs["strategy"], recipes=table["recipes"],
+                   selected=selected, active_models=active,
                    fits=receipt["budget"]["attempts"], isolation=inputs["isolation"],
-                   development=dict(reasons=table["reasons"], pooled_gain=table["pooled_gain"],
+                   development=dict(transfer_vetoes=table["reasons"], pooled_gain=table["pooled_gain"],
                                     transfer_gain=table["transfer_gain"]),
                    freeze=sha(location / "solve-lock.json"))
+    if receipt["averaged"]:
+        summary["resampling"] = {k: v for k, v in receipt["averaged"].items() if k != "rule"}
     freeze(location / "result.json", summary)
     return summary
 
 
-def run(contract, csv, location, *, hide=(), isolation="strict", comparators=(), defer=False):
+def run(contract, csv, location, *, hide=(), isolation="strict", comparators=(), defer=False, strategy="transfer"):
     """Freeze a prediction policy before opening any held labels. Replays consume no new fits."""
     location, csv = Path(location).resolve(), Path(csv).resolve(strict=True)
     hide = sorted(set(Path(p).resolve(strict=True) for p in hide))
     if csv.is_relative_to(location) or any(location.is_relative_to(p) or p.is_relative_to(location) for p in hide):
         raise ValueError("Keep the CSV and masked copies separate from the run")
+    if strategy not in ("transfer", "resampled", "pooled"):
+        raise ValueError("Invalid prediction strategy")
+    if isolation not in ("strict", "phases", "macos", "linux"):
+        raise ValueError("Explicitly select strict isolation or non-isolated phases")
     if isolation == "strict":
         isolation = "macos" if workflow.MACOS_SANDBOX.is_file() else "linux"
     mode = workflow.isolation_mode(isolation)
@@ -219,7 +251,7 @@ def run(contract, csv, location, *, hide=(), isolation="strict", comparators=(),
             raise ValueError("Changed source or contract")
         with materialize(profile_index(payload.get("research", {}))) as db:
             index = sha(db) if db else None
-        inputs = dict(sources=sources(), registration=digest(registration), isolation=mode,
+        inputs = dict(sources=sources(), registration=digest(registration), isolation=mode, strategy=strategy,
                       comparators=list(comparators), hide=digest(list(map(str, hide))),
                       catalog=load_catalog()[1], index=index)
         freeze(location / "solve-inputs.json", inputs)
@@ -269,6 +301,8 @@ def main():
     cli.add_argument("--csv", type=Path)
     cli.add_argument("--contract", type=Path)
     cli.add_argument("--hide", action="append", type=Path, default=[])
+    cli.add_argument("--strategy", choices=("transfer", "pooled", "resampled"), default="transfer",
+                     help="Freeze this rule before seeing any test results")
     cli.add_argument("--isolation", choices=("strict", "phases"), default="strict")
     cli.add_argument("--predict", type=Path, help="Apply a trusted run to an unlabeled CSV")
     cli.add_argument("--out", type=Path)
@@ -279,8 +313,13 @@ def main():
     elif args.predict and args.out and not (args.contract or args.csv):
         predict(args.directory, args.predict, args.out)
     elif args.contract and args.csv and not (args.predict or args.out):
-        print(json.dumps(run(args.contract, args.csv, args.directory, isolation=args.isolation, hide=args.hide),
-                         indent=2, allow_nan=False))
+        report = run(args.contract, args.csv, args.directory, isolation=args.isolation, hide=args.hide,
+                     strategy=args.strategy)
+        if "resampling" in report:
+            # Keep full precision mixture weights in result.json.
+            report["selected"] = {k: v for k, v in report["selected"].items() if k != "mixture"}
+            report["selected"]["details"] = "result.json"
+        print(json.dumps(report, indent=2, allow_nan=False))
     else:
         cli.error("Use --contract with --csv, or --predict with --out")
 

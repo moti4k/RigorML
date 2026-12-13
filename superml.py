@@ -14,6 +14,7 @@ COMMANDS = {
     "demo": ("benchmarks.system.workflow_demo", "Train and verify an offline example"),
     "run": ("ml_system.workflow", "Evaluate a CSV, retrieval or image contract"),
     "solve": ("ml_system.solve", "Test blends and metric-specific rules on three CSV models"),
+    "diagnose": ("ml_system.diagnose", "Estimate paired uncertainty for a completed solve run"),
     "fit": ("ml_system", "Fit a trusted local predictor from a CSV"),
     "predict": ("ml_system", "Predict with a trusted local joblib model"),
     "classify": ("ml_system.classify", "Fit or serve calibrated probabilities for numeric or text CSVs"),

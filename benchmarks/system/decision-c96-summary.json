@@ -1,0 +1,411 @@
+{
+  "tasks": [
+    {
+      "source": "19",
+      "name": "car",
+      "family": "classification",
+      "metric": "log_loss",
+      "higher": false,
+      "split": "iid",
+      "panels": 1,
+      "scores": {
+        "selected": 0.01617532802023684,
+        "incumbent": 0.013413982970019996,
+        "pooled": 0.014100255065120372,
+        "codex": 0.014100255065120372,
+        "transfer": 0.013413982970019996
+      }
+    },
+    {
+      "source": "42",
+      "name": "glass",
+      "family": "classification",
+      "metric": "log_loss",
+      "higher": false,
+      "split": "group",
+      "panels": 1,
+      "scores": {
+        "selected": 0.8127523340704406,
+        "incumbent": 1.3085460917718603,
+        "pooled": 0.9031975451035881,
+        "codex": 0.9031975451035881,
+        "transfer": 1.3085460917718603
+      }
+    },
+    {
+      "source": "101",
+      "name": "tictactoe",
+      "family": "classification",
+      "metric": "accuracy",
+      "higher": true,
+      "split": "group",
+      "panels": 1,
+      "scores": {
+        "selected": 1.0,
+        "incumbent": 1.0,
+        "pooled": 1.0,
+        "codex": 1.0,
+        "transfer": 1.0
+      }
+    },
+    {
+      "source": "350",
+      "name": "default",
+      "family": "classification",
+      "metric": "log_loss",
+      "higher": false,
+      "split": "group",
+      "panels": 1,
+      "scores": {
+        "selected": 0.44033442462106154,
+        "incumbent": 0.44064036854025507,
+        "pooled": 0.44064036854025507,
+        "codex": 0.4432044744914313,
+        "transfer": 0.44064036854025507
+      }
+    },
+    {
+      "source": "372",
+      "name": "pulsar",
+      "family": "classification",
+      "metric": "f1",
+      "higher": true,
+      "split": "iid",
+      "panels": 1,
+      "scores": {
+        "selected": 0.8494623655913979,
+        "incumbent": 0.7954545454545454,
+        "pooled": 0.8556149732620321,
+        "codex": 0.8526315789473684,
+        "transfer": 0.7954545454545454
+      }
+    },
+    {
+      "source": "468",
+      "name": "shop",
+      "family": "classification",
+      "metric": "f1",
+      "higher": true,
+      "split": "group",
+      "panels": 1,
+      "scores": {
+        "selected": 0.4266666666666667,
+        "incumbent": 0.26548672566371684,
+        "pooled": 0.4329004329004329,
+        "codex": 0.4329004329004329,
+        "transfer": 0.4329004329004329
+      }
+    },
+    {
+      "source": "471",
+      "name": "grid",
+      "family": "classification",
+      "metric": "auc",
+      "higher": true,
+      "split": "iid",
+      "panels": 1,
+      "scores": {
+        "selected": 0.9846861841047458,
+        "incumbent": 0.9836345542958209,
+        "pooled": 0.9846644562161317,
+        "codex": 0.9846644562161317,
+        "transfer": 0.9846644562161317
+      }
+    },
+    {
+      "source": "267",
+      "name": "banknote",
+      "family": "classification",
+      "metric": "accuracy",
+      "higher": true,
+      "split": "group",
+      "panels": 1,
+      "scores": {
+        "selected": 1.0,
+        "incumbent": 1.0,
+        "pooled": 1.0,
+        "codex": 1.0,
+        "transfer": 1.0
+      }
+    },
+    {
+      "source": "291",
+      "name": "airfoil",
+      "family": "regression",
+      "metric": "rmse",
+      "higher": false,
+      "split": "group",
+      "panels": 1,
+      "scores": {
+        "selected": 2.435261050059681,
+        "incumbent": 2.5231833027365416,
+        "pooled": 2.4379924569729363,
+        "codex": 2.4379924569729363,
+        "transfer": 2.4379924569729363
+      }
+    },
+    {
+      "source": "294",
+      "name": "power",
+      "family": "regression",
+      "metric": "rmse",
+      "higher": false,
+      "split": "group",
+      "panels": 1,
+      "scores": {
+        "selected": 3.5558334567103183,
+        "incumbent": 3.5941723067661253,
+        "pooled": 3.5559390075669666,
+        "codex": 3.5559390075669666,
+        "transfer": 3.5559390075669666
+      }
+    },
+    {
+      "source": "320",
+      "name": "student",
+      "family": "regression",
+      "metric": "rmse",
+      "higher": false,
+      "split": "iid",
+      "panels": 1,
+      "scores": {
+        "selected": 3.0495176434444917,
+        "incumbent": 3.0377869485151403,
+        "pooled": 3.0377869485151403,
+        "codex": 3.0377869485151403,
+        "transfer": 3.0377869485151403
+      }
+    },
+    {
+      "source": "445",
+      "name": "absence",
+      "family": "regression",
+      "metric": "rmsle",
+      "higher": false,
+      "split": "group",
+      "panels": 1,
+      "scores": {
+        "selected": 0.713172606278203,
+        "incumbent": 0.715897082072406,
+        "pooled": 0.715897082072406,
+        "codex": 0.7111297692750035,
+        "transfer": 0.715897082072406
+      }
+    },
+    {
+      "source": "560",
+      "name": "seoul",
+      "family": "time",
+      "metric": "rmsle",
+      "higher": false,
+      "split": "time",
+      "panels": 1,
+      "scores": {
+        "selected": 0.8080972640768974,
+        "incumbent": 0.8235443882128501,
+        "pooled": 0.8083066602527432,
+        "codex": 0.8159255242327967,
+        "transfer": 0.8235443882128501
+      }
+    },
+    {
+      "source": "597",
+      "name": "garment",
+      "family": "time",
+      "metric": "rmse",
+      "higher": false,
+      "split": "time",
+      "panels": 1,
+      "scores": {
+        "selected": 0.14158906987964093,
+        "incumbent": 0.13991127926386548,
+        "pooled": 0.13991127926386548,
+        "codex": 0.13991127926386548,
+        "transfer": 0.13991127926386548
+      }
+    },
+    {
+      "source": "275",
+      "name": "bikes",
+      "family": "time",
+      "metric": "rmse",
+      "higher": false,
+      "split": "time",
+      "panels": 1,
+      "scores": {
+        "selected": 95.48888299621606,
+        "incumbent": 95.56154953344233,
+        "pooled": 95.56154953344233,
+        "codex": 95.56154953344233,
+        "transfer": 95.56154953344233
+      }
+    },
+    {
+      "source": "380",
+      "name": "youtube",
+      "family": "text",
+      "metric": "log_loss",
+      "higher": false,
+      "split": "group",
+      "panels": 1,
+      "scores": {
+        "selected": 0.13891892840497347,
+        "incumbent": 0.1806182846212225,
+        "pooled": 0.13891892840497347,
+        "codex": 0.13891892840497347,
+        "transfer": 0.13891892840497347
+      }
+    }
+  ],
+  "comparisons": {
+    "codex": {
+      "wins": 7,
+      "ties": 3,
+      "losses": 6,
+      "by_family": {
+        "classification": {
+          "wins": 3,
+          "ties": 2,
+          "losses": 3
+        },
+        "regression": {
+          "wins": 2,
+          "ties": 0,
+          "losses": 2
+        },
+        "time": {
+          "wins": 2,
+          "ties": 0,
+          "losses": 1
+        },
+        "text": {
+          "wins": 0,
+          "ties": 1,
+          "losses": 0
+        }
+      },
+      "net_rate": 0.0625,
+      "interval": [
+        -0.375,
+        0.5
+      ],
+      "passed": false
+    },
+    "incumbent": {
+      "wins": 11,
+      "ties": 2,
+      "losses": 3,
+      "by_family": {
+        "classification": {
+          "wins": 5,
+          "ties": 2,
+          "losses": 1
+        },
+        "regression": {
+          "wins": 3,
+          "ties": 0,
+          "losses": 1
+        },
+        "time": {
+          "wins": 2,
+          "ties": 0,
+          "losses": 1
+        },
+        "text": {
+          "wins": 1,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "net_rate": 0.5,
+      "interval": [
+        0.125,
+        0.875
+      ],
+      "passed": true
+    },
+    "pooled": {
+      "wins": 8,
+      "ties": 3,
+      "losses": 5,
+      "by_family": {
+        "classification": {
+          "wins": 3,
+          "ties": 2,
+          "losses": 3
+        },
+        "regression": {
+          "wins": 3,
+          "ties": 0,
+          "losses": 1
+        },
+        "time": {
+          "wins": 2,
+          "ties": 0,
+          "losses": 1
+        },
+        "text": {
+          "wins": 0,
+          "ties": 1,
+          "losses": 0
+        }
+      },
+      "net_rate": 0.1875,
+      "interval": [
+        -0.25,
+        0.625
+      ],
+      "passed": false
+    },
+    "transfer": {
+      "wins": 9,
+      "ties": 3,
+      "losses": 4,
+      "by_family": {
+        "classification": {
+          "wins": 4,
+          "ties": 2,
+          "losses": 2
+        },
+        "regression": {
+          "wins": 3,
+          "ties": 0,
+          "losses": 1
+        },
+        "time": {
+          "wins": 2,
+          "ties": 0,
+          "losses": 1
+        },
+        "text": {
+          "wins": 0,
+          "ties": 1,
+          "losses": 0
+        }
+      },
+      "net_rate": 0.3125,
+      "interval": [
+        -0.125,
+        0.6875
+      ],
+      "passed": false
+    }
+  },
+  "sources": 16,
+  "panels": 16,
+  "answers": 32,
+  "different_choices_after_shuffle": 3,
+  "replacements": 16,
+  "declined_pooled": 5,
+  "codex_tokens": {
+    "input_tokens": 433784,
+    "cached_input_tokens": 89088,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 619,
+    "reasoning_output_tokens": 125
+  },
+  "inference_seconds": 205.51898449502914,
+  "fits": 192,
+  "training_seconds": 19.79224882501876,
+  "gate": false
+}

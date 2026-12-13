@@ -11,6 +11,12 @@ description: Design ML training and deployment workflows with explicit data boun
 - Verify versioned API behavior against official docs or the installed implementation. Calculate batch size, update count, and memory estimates from the actual configuration when relevant. State assumptions for estimates.
 - Preflight with a tiny end-to-end run. Confirm outputs with the production entry point and metric. Include recovery, reproducibility, and a final deployment performance check.
 
+## Separate the training and decision budgets
+
+Reserve held labels before testing alternatives. For a classifier, distinguish ranking, calibration and the operating point. For regression, specify the loss scale and how multiple outputs count. For a generative or retrieval pipeline, separate candidate generation from reranking and score against the same requests. Write down what can change after the base predictors are fixed, its search cost and what would justify the extra serving cost.
+
+With a compatible supervised CSV and a three-model budget, [solve](../../benchmarks/system/DECISION.md) can test this layer. Freeze one strategy using the objective, sample dependence and cost of a bad switch. Use `transfer` for a conservative replacement test, `pooled` for a transparent grid control or `resampled` to investigate an unstable choice. A diagnostic does not authorize choosing a strategy from its held score.
+
 ## From research to a testable plan
 
 1. Research the decision before looking at potential predictors. Follow `ml-research` to compare mechanisms, counterexamples and their transfer conditions. Identify the assessment boundary first. Keep solution-blind cases out of retrieval and external reading.

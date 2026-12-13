@@ -40,6 +40,17 @@ The [ten-task comparison](benchmarks/system/INVESTIGATION.md#what-changes-when-c
 
 The added diagnostics tied plain on nine tasks and lost on one. No default change. Each model saw two option orders and two grouped splits. Token budgets differed. [Votes](benchmarks/system/planning-c86-votes.json), [paired intervals](benchmarks/system/planning-c86-summary.json) and a [separate ten-fit model screen](benchmarks/system/planning-c87-summary.json) are published separately from the historical release totals above.
 
+## Prediction rules under a common fit budget
+
+Two [held CSV studies](benchmarks/system/DECISION.md) compared one numerical policy per study with the earlier SuperML rule and ordinary Codex (`gpt-6.3-astra`) choosing from a grid. Each split used 12 shared pipeline fits. Codex saw anonymous score tables, twice in shuffled order. SuperML could recompute metrics on individual development predictions. These experiments isolate the selection stage. They do not measure autonomous end-to-end agent competence.
+
+| Study | Tasks | Against prior SuperML · W/T/L | Against Codex · W/T/L | Net wins / tasks vs Codex, 95% interval |
+|---|---:|---:|---:|---:|
+| [Transfer check](benchmarks/system/decision-c95-summary.json) | 16 | 9/6/1 | 3/9/4 | −0.063 [−0.357, 0.286] |
+| [Resampled rule](benchmarks/system/decision-c96-summary.json) | 16 | 11/2/3 | 7/3/6 | +0.063 [−0.375, 0.500] |
+
+The policies used different source panels. Neither passed its promotion gate. Across 45 evaluated splits, 540 pipeline fits and 90 Codex ballots, the [paired follow-up](benchmarks/system/decision-c97.json) isolated an F1 gain from the decision threshold on five of six panels with a positive lower bound. Four datasets supplied those six panels. The follow-up is descriptive and uses no new fits. Both tools are opt-in. The original `run` path remains unchanged.
+
 ## Model search
 
 Each comparison uses the same held population and metric for both arms. A win is any positive difference in the correct direction at stored precision. Win counts do not measure statistical significance. Two seeds on each dataset share a task definition.

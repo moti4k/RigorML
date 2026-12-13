@@ -71,3 +71,77 @@ python -m benchmarks.system.decision_trial grade /tmp/superml-study
 mkdir /tmp/superml-summary
 python -m benchmarks.system.decision_report --collect /tmp/superml-study --directory /tmp/superml-summary
 ```
+
+## C96 · Average over uncertain decisions
+
+Choose one policy before exposing any test scores. Repeating the command with a different policy in the same directory fails. Opening multiple test reports for selection consumes that test as development data.
+
+| `--strategy` | What will be served | What it costs |
+|---|---|---|
+| `transfer` (default for `solve`) | Keep the incumbent unless repeated selection transfers across development blocks | The original grid plus repeated decisions on subsets |
+| `pooled` | Best pooled grid score with the incumbent breaking exact ties | Same learners and no resampling |
+| `resampled` | Average decisions that win across reweighted development samples | 128 weight draws, up to three active base predictors |
+
+```bash
+python -m superml solve .superml-runs/retention-avg --contract case.json --csv train.csv --strategy resampled
+python -m superml diagnose .superml-runs/retention-avg
+python -m superml solve .superml-runs/retention-avg --predict future.csv --out decisions.csv
+```
+
+An alternative to a veto is to ask how different the winner would be if a few typical groups had more influence. Inspired by [Lacoste et al.](https://proceedings.mlr.press/v32/lacoste14.html), assign an independent exponential weight to each development row, group or block of seven observed time units on every draw. Reuse out-of-fold predictions. All examples in a group share one weight. Compute the pooled metric on each draw. Split votes equally across candidates within 1e-12 of the optimum. The resulting shares weight the forecasts. Use probability means for classification, arithmetic means for RMSE, log-space means for log errors and a weighted mean cutoff for F1. Averaging the F1 cutoffs is equivalent to thresholding the mean signed margin at zero. Check the exported rule independently. This finite-grid adaptation is experimental.
+
+The new panel used 16 distinct [UCI sources](decision-c96.json) with one split per task. It does not overlap C95 by source ID. C96 removes PageValues from the shopper data and the continuous stability outcome from the grid task. It keeps equivalent game boards together under rotations and reflections. For YouTube, remove repeated normalized comments and hold whole videos out. Group airfoil rows by geometry, angle and velocity and absences by employee. The two bike datasets use calendar and service information only. The garment task uses declared production inputs. [Transformations and sampling](decision_validation.py)
+
+| Comparator | Wins | Ties | Losses | Net wins / tasks, 95% source interval |
+|---|---:|---:|---:|---:|
+| Plain Codex menu selection | 7 | 3 | 6 | +0.063 [−0.375, 0.500] |
+| Pooled grid | 8 | 3 | 5 | +0.188 [−0.250, 0.625] |
+| C95 transfer check | 9 | 3 | 4 | +0.313 [−0.125, 0.688] |
+| Existing single or equal triple | 11 | 2 | 3 | +0.500 [0.125, 0.875] |
+
+The largest log-loss improvement over Codex occurred on Glass (0.90320 to 0.81275). The method lost to Codex on Car (0.01410 to 0.01618), Pulsar (F1 0.85263 to 0.84946), Shop, Student, Absence and Garment. On Grid the AUC advantage was just 0.000022. The two required lower bounds vs Codex and pooled selection crossed zero. Existing `run` defaults stay unchanged.
+
+Codex chose twice from the original grid. The resampled policy could combine these options using row-level predictions that the CLI never saw. This control answers whether additional numerical work helps a menu decision under a fixed training budget. It does not compare the two systems on data exploration, autonomous coding or model invention. There were 192 fits totaling 19.79 seconds in the training ledger, plus 32 Codex calls totaling 205.52 seconds. Three choices changed with presentation order. The ledger excludes policy calculation, storage, replay and waiting for idle workers. [Menus](decision-c96-menus.json.gz) · [Votes](decision-c96-votes.json) · [Results and predictor hashes](decision-c96-results.json) · [All comparisons](decision-c96-summary.json)
+
+## C97 · Separate the operating point from the model
+
+After grading, `python -m superml diagnose RUN` verifies the saved scores, labels, choices, row order and predictions. It runs without opening a pickle or changing a model. Each paired draw uses the same held rows for all methods. It recomputes each metric before taking the difference. A positive gain always favors the selected method. The ordinary Codex comparator is the mean of two separately graded choices. Averaging the probabilities first would test a different competitor.
+
+For binary F1, take exactly the exported probabilities and compare the selected decision with the standard 0.50 cutoff. This isolates the operating point even when the learner or mixture also changed.
+
+| Panel | Fixed 0.50 | Chosen cutoff | Selected F1 | Gain, paired 95% interval |
+|---|---:|---:|---:|---:|
+| Bank 271 | 0.2680 | 0.20 | 0.4437 | +0.1757 [0.0974, 0.2576] |
+| Bank 811 | 0.3209 | 0.20 | 0.4388 | +0.1180 [0.0422, 0.1945] |
+| SMS 271 | 0.8924 | 0.20 | 0.9535 | +0.0611 [0.0283, 0.1014] |
+| SMS 811 | 0.8817 | 0.20 | 0.9628 | +0.0811 [0.0497, 0.1184] |
+| Pulsar | 0.8333 | 0.3852 | 0.8495 | +0.0161 [−0.0114, 0.0455] |
+| Shop | 0.1969 | 0.20 | 0.4267 | +0.2298 [0.1425, 0.3153] |
+
+This is a post hoc analysis on four datasets with six panels. Learn the cutoff only from development predictions for the task at hand. A different prevalence or error cost can change the best decision. On Shop, Codex picked a rule scoring 0.4329 and still beat the selected mixture. A useful component and a winning system are distinct claims.
+
+Across both studies, 3 of 45 panel-level intervals against Codex were strictly positive (Ionosphere 811, Default, Seoul), 1 negative (Concrete 811) and 38 included zero. MPG, Estate and YouTube had a single registered held unit, so there is no interval for those three. Use 2,000 paired draws of rows, whole groups or seven-observation time blocks. Binary F1, ROC AUC and AP exclude one-class draws. These are exploratory pointwise intervals conditional on trained predictors, without a multiple-testing adjustment. Time blocks can remain correlated. Intervals for the net win fraction in C95 and C96 use a different experiment unit, the source dataset. [45 panel records](decision-c97.json)
+
+### Release replay
+
+With the original CSVs, test labels, grades and network masked, the current selector reproduced all 45 development tables. All 16 resampled policies matched the stored weights exactly. Every saved model reproduced its held predictions on reload. With one numerical thread the replay took 6.27 s (C95) and 1.51 s (C96) to audit and recompute the menus, another 0.28 s for all 16 mixtures, and 1.50 s and 0.93 s to open and replay the respective predictor files. These are warm local measurements, excluding model training and process startup. A separate grading pass regenerated all nine public result files byte for byte.
+
+### Replay C96 and C97
+
+The offline commands verify the saved receipts and summaries without credentials. A fresh numerical run needs the archives listed in each manifest. New ballot calls require a signed-in Codex CLI and use account quota. Use the same code revision throughout a fresh study.
+
+```bash
+python -m benchmarks.system.decision_report --study c96
+python -m benchmarks.system.decision_diagnostics
+```
+
+```bash
+python -m benchmarks.system.decision_validation /tmp/superml-second
+python -m benchmarks.system.decision_confirmation /tmp/superml-second
+python -m benchmarks.system.decision_trial freeze /tmp/superml-second
+python -m benchmarks.system.decision_trial grade /tmp/superml-second
+python -m benchmarks.system.decision_report --study c96 --collect /tmp/superml-second --directory /tmp/superml-summary
+python -m benchmarks.system.decision_diagnostics --collect /tmp/superml-study /tmp/superml-second --reports /tmp/superml-summary --output /tmp/diagnostics.json
+```
+
+Use `--reports` to validate new diagnostics against the two independent result files in your own summary directory. The individual `diagnose` command works on any completed `solve` directory.

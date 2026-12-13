@@ -1,0 +1,2190 @@
+{
+  "panels": {
+    "c95": {
+      "ionosphere-271": {
+        "task": "ionosphere",
+        "metric": "log_loss",
+        "split": "group",
+        "held_rows": 88,
+        "freeze": "632d9e00d04b49183fbbc40d76ed6a3462db31a62d41286fbb1f0143f084490a",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.09091341082403742,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.12338497077652825,
+            "gain": 0.03247155995249083,
+            "interval": [
+              0.023006350373298477,
+              0.0415732790038974
+            ],
+            "status": "positive"
+          },
+          "pooled": {
+            "reference": 0.09091341082403742,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.09091341082403742,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 87
+      },
+      "ionosphere-811": {
+        "task": "ionosphere",
+        "metric": "log_loss",
+        "split": "group",
+        "held_rows": 87,
+        "freeze": "d5f6cc73d1c8b64bdc744e2750725f352d65fe7fcc783ec2be4e935eeaa2ba4f",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.15517358433443518,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.16297748012653732,
+            "gain": 0.007803895792102139,
+            "interval": [
+              -0.026927653974469737,
+              0.03200841481351878
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.15517358433443518,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.16597003352034437,
+            "gain": 0.01079644918590919,
+            "interval": [
+              0.002663629138690571,
+              0.020650607606198457
+            ],
+            "status": "positive"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 87
+      },
+      "spambase-271": {
+        "task": "spambase",
+        "metric": "average_precision",
+        "split": "group",
+        "held_rows": 1124,
+        "freeze": "87dc11df0682c3ddbcbcf471b658d49a3fe2e7d7a46515b1628842dcec89d73b",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.9795195581761801,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.9795195581761801,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.9798253452442213,
+            "gain": -0.0003057870680411856,
+            "interval": [
+              -0.005800198470040052,
+              0.005548205685740753
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.9798253452442213,
+            "gain": -0.0003057870680411856,
+            "interval": [
+              -0.005800198470040052,
+              0.005548205685740753
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 1042
+      },
+      "spambase-811": {
+        "task": "spambase",
+        "metric": "average_precision",
+        "split": "group",
+        "held_rows": 1209,
+        "freeze": "3f820ae649ed547f2b6b6e09928a26e87899a11e36edb3c1cd70e5a23739b3b9",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.9806111175690735,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.9747725722222486,
+            "gain": 0.00583854534682493,
+            "interval": [
+              0.00048208226467292,
+              0.013739236114117426
+            ],
+            "status": "positive"
+          },
+          "pooled": {
+            "reference": 0.9806111175690735,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.9806111175690735,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 1042
+      },
+      "wine-271": {
+        "task": "wine",
+        "metric": "accuracy",
+        "split": "iid",
+        "held_rows": 45,
+        "freeze": "6744347bcdcf4b4e6c87c7c543df36cf1e7235ef42194d63537adc1c14fb4f92",
+        "unit": "row",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 1.0,
+        "comparisons": {
+          "incumbent": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 45
+      },
+      "wine-811": {
+        "task": "wine",
+        "metric": "accuracy",
+        "split": "iid",
+        "held_rows": 45,
+        "freeze": "a57fd849482db1ebd0fe9cd210fa91c484c564684bdf4c7654d8b1fd950c1678",
+        "unit": "row",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 1.0,
+        "comparisons": {
+          "incumbent": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 45
+      },
+      "german-271": {
+        "task": "german",
+        "metric": "log_loss",
+        "split": "iid",
+        "held_rows": 250,
+        "freeze": "c25d788e26dc7b7f45cd003745db3ad15c4cd71e3699eee25e06a5a43e8b576f",
+        "unit": "row",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.49479978394077306,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.49466573408740416,
+            "gain": -0.00013404985336890052,
+            "interval": [
+              -0.015474360948349903,
+              0.014796309125003803
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.49479978394077306,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.49479978394077306,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 250
+      },
+      "german-811": {
+        "task": "german",
+        "metric": "log_loss",
+        "split": "iid",
+        "held_rows": 250,
+        "freeze": "517ec393417f2cdc2e127054be196dc53bb0233d554a2b67d6077bb3836b5c7f",
+        "unit": "row",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.5053393616834848,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.5053393616834848,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.5053393616834848,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.5053393616834848,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 250
+      },
+      "bank-271": {
+        "task": "bank",
+        "metric": "f1",
+        "split": "iid",
+        "held_rows": 1250,
+        "freeze": "89a6a7e552051e992caa04715c77db0d82bda53fcec1d5ce2c326cefb4310e11",
+        "unit": "row",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.44370860927152317,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.2604166666666667,
+            "gain": 0.18329194260485648,
+            "interval": [
+              0.10368542296276399,
+              0.2680416048435945
+            ],
+            "status": "positive"
+          },
+          "pooled": {
+            "reference": 0.44370860927152317,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.44370860927152317,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "same_probabilities_at_0.5": {
+            "reference": 0.26804123711340205,
+            "gain": 0.17566737215812112,
+            "interval": [
+              0.09737823993855056,
+              0.2575754302297048
+            ],
+            "status": "positive"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 1250
+      },
+      "bank-811": {
+        "task": "bank",
+        "metric": "f1",
+        "split": "iid",
+        "held_rows": 1250,
+        "freeze": "10cb9cacec8f46749787dfdc586057291bd19ac8386a3b9e7916020444e0251a",
+        "unit": "row",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.43884892086330934,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.328042328042328,
+            "gain": 0.11080659282098132,
+            "interval": [
+              0.03733884821781146,
+              0.18705757985057103
+            ],
+            "status": "positive"
+          },
+          "pooled": {
+            "reference": 0.43884892086330934,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.43884892086330934,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "same_probabilities_at_0.5": {
+            "reference": 0.32085561497326204,
+            "gain": 0.1179933058900473,
+            "interval": [
+              0.0422058186911128,
+              0.1944775587154371
+            ],
+            "status": "positive"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 1250
+      },
+      "magic-271": {
+        "task": "magic",
+        "metric": "auc",
+        "split": "group",
+        "held_rows": 1248,
+        "freeze": "6ad878de31ee0e38f64160968805c88a19dee1634a4153b75dbfd580c8d88c3c",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.9205136334812938,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.9202023404623276,
+            "gain": 0.00031129301896615225,
+            "interval": [
+              -0.003855834528501781,
+              0.004454343172283019
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.9205136334812938,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.9205136334812938,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 1248
+      },
+      "magic-811": {
+        "task": "magic",
+        "metric": "auc",
+        "split": "group",
+        "held_rows": 1250,
+        "freeze": "a4efad1312470e71acdb1bf678070d6ad86f788237c15e4f8c83ffedcaa53915",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.9240713688601417,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.9198535806868365,
+            "gain": 0.004217788173305204,
+            "interval": [
+              0.0008120861306975674,
+              0.0076559864436404335
+            ],
+            "status": "positive"
+          },
+          "pooled": {
+            "reference": 0.9240713688601417,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.9240713688601417,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 1248
+      },
+      "concrete-271": {
+        "task": "concrete",
+        "metric": "rmse",
+        "split": "group",
+        "held_rows": 253,
+        "freeze": "e4560e4cc4b3fad93484f3c35debf304044e3647f6f70cbbf1b8bdc51acd3fb5",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 6.406591171412838,
+        "comparisons": {
+          "incumbent": {
+            "reference": 6.605177776365954,
+            "gain": 0.19858660495311575,
+            "interval": [
+              -0.1368349379109069,
+              0.5399873395680941
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 6.406591171412838,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 6.406591171412838,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 107
+      },
+      "concrete-811": {
+        "task": "concrete",
+        "metric": "rmse",
+        "split": "group",
+        "held_rows": 253,
+        "freeze": "1f102ee313d0babffff365bf47a612341d3eb3a73110e6ede410da26cbb82d08",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 6.798568710574824,
+        "comparisons": {
+          "incumbent": {
+            "reference": 7.196023053698008,
+            "gain": 0.39745434312318384,
+            "interval": [
+              0.18951475676632162,
+              0.5994507461629518
+            ],
+            "status": "positive"
+          },
+          "pooled": {
+            "reference": 6.798568710574824,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 6.63945827186277,
+            "gain": -0.15911043871205433,
+            "interval": [
+              -0.2606824189161931,
+              -0.05556487001369172
+            ],
+            "status": "negative"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 107
+      },
+      "fires-271": {
+        "task": "fires",
+        "metric": "rmsle",
+        "split": "group",
+        "held_rows": 128,
+        "freeze": "5b0e31af8baf95528cb7277eefc5467308d56d0c7611a2e978ffc384a3a629e3",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 1.3935271265105662,
+        "comparisons": {
+          "incumbent": {
+            "reference": 1.3935271265105662,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 1.3935271265105662,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 1.3935271265105662,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 126
+      },
+      "fires-811": {
+        "task": "fires",
+        "metric": "rmsle",
+        "split": "group",
+        "held_rows": 131,
+        "freeze": "72770c62877f8cd3ce7b204fb2185bcbed62541a28fe9cc4b2e85ff8ba76e090",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 1.3956878262806716,
+        "comparisons": {
+          "incumbent": {
+            "reference": 1.3956878262806716,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 1.3956878262806716,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 1.3956878262806716,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 126
+      },
+      "efficiency-271": {
+        "task": "efficiency",
+        "metric": "rmse",
+        "split": "group",
+        "held_rows": 192,
+        "freeze": "2e4af1bb36c44bbe29933aa68d25839a54085289669bc1d817030237da95f1a3",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 7.221457422488469,
+        "comparisons": {
+          "incumbent": {
+            "reference": 7.221457422488469,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 7.221457422488469,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 7.221457422488469,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 3
+      },
+      "efficiency-811": {
+        "task": "efficiency",
+        "metric": "rmse",
+        "split": "group",
+        "held_rows": 192,
+        "freeze": "50eb7d93ab530402f1f64a10f64f7ce1762ba1dd0437fa3772a37b0f67350bd1",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 2.29612198543428,
+        "comparisons": {
+          "incumbent": {
+            "reference": 2.29612198543428,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 2.29612198543428,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 2.29612198543428,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 3
+      },
+      "mpg-271": {
+        "task": "mpg",
+        "metric": "rmse",
+        "split": "time",
+        "held_rows": 89,
+        "freeze": "2efa53013a2750282697acb2b3c028a7f0d42dd29781a45c7d7971644f3cabb3",
+        "unit": "seven observed times",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 7.101401901072909,
+        "comparisons": {
+          "incumbent": {
+            "reference": 7.101401901072909,
+            "gain": -0.0,
+            "interval": [
+              null,
+              null
+            ],
+            "status": "insufficient_units"
+          },
+          "pooled": {
+            "reference": 7.149578876115355,
+            "gain": 0.04817697504244656,
+            "interval": [
+              null,
+              null
+            ],
+            "status": "insufficient_units"
+          },
+          "mean_alternative_score": {
+            "reference": 7.149578876115355,
+            "gain": 0.04817697504244656,
+            "interval": [
+              null,
+              null
+            ],
+            "status": "insufficient_units"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 0,
+        "units": 1
+      },
+      "estate-271": {
+        "task": "estate",
+        "metric": "log_rmse",
+        "split": "time",
+        "held_rows": 128,
+        "freeze": "3289bb773f04c72cc664e65198acae0cc23d82fce31ca7354df5d3664cb1acf0",
+        "unit": "seven observed times",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.1980033081043014,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.1980033081043014,
+            "gain": -0.0,
+            "interval": [
+              null,
+              null
+            ],
+            "status": "insufficient_units"
+          },
+          "pooled": {
+            "reference": 0.1978361557436887,
+            "gain": -0.00016715236061268235,
+            "interval": [
+              null,
+              null
+            ],
+            "status": "insufficient_units"
+          },
+          "mean_alternative_score": {
+            "reference": 0.1978361557436887,
+            "gain": -0.00016715236061268235,
+            "interval": [
+              null,
+              null
+            ],
+            "status": "insufficient_units"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 0,
+        "units": 1
+      },
+      "appliances-271": {
+        "task": "appliances",
+        "metric": "rmsle",
+        "split": "time",
+        "held_rows": 810,
+        "freeze": "18dcf4b450ce30bb0e1ea7d7e22b6ea33a1efe4d6644885d376da098e7adf05e",
+        "unit": "seven observed times",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.4622627224889521,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.4622627224889521,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.4606867493792546,
+            "gain": -0.0015759731096975371,
+            "interval": [
+              -0.005940817391053621,
+              0.00230180607695607
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.46335427778732563,
+            "gain": 0.0010915552983735144,
+            "interval": [
+              -0.0012428158669784417,
+              0.0044544205117583325
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 5
+      },
+      "imdb-271": {
+        "task": "imdb",
+        "metric": "log_loss",
+        "split": "group",
+        "held_rows": 251,
+        "freeze": "b2f21a3f9c0560cea1ace5a834db71891fbab6d1e996300092f28aef39ac4301",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.500361275471724,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.50801148765469,
+            "gain": 0.00765021218296591,
+            "interval": [
+              -0.006745652658427781,
+              0.021274517197068875
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.500361275471724,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.500361275471724,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 249
+      },
+      "imdb-811": {
+        "task": "imdb",
+        "metric": "log_loss",
+        "split": "group",
+        "held_rows": 250,
+        "freeze": "aecbd713e8f5424139439a0bf13542003f0fafd664c9896bf6ae51d8191d955c",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.43568513025825867,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.4609745400423707,
+            "gain": 0.025289409784112038,
+            "interval": [
+              0.013424180152744686,
+              0.03662270969367765
+            ],
+            "status": "positive"
+          },
+          "pooled": {
+            "reference": 0.43568513025825867,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.43568513025825867,
+            "gain": -0.0,
+            "interval": [
+              -0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 249
+      },
+      "amazon_cells-271": {
+        "task": "amazon_cells",
+        "metric": "accuracy",
+        "split": "group",
+        "held_rows": 248,
+        "freeze": "4d32ea69530b58289704977b8716b83eba52681dca72d070f9dde1cc72459c0b",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.842741935483871,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.8346774193548387,
+            "gain": 0.008064516129032251,
+            "interval": [
+              -0.01619433198380571,
+              0.03238866396761131
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.842741935483871,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.842741935483871,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 246
+      },
+      "amazon_cells-811": {
+        "task": "amazon_cells",
+        "metric": "accuracy",
+        "split": "group",
+        "held_rows": 248,
+        "freeze": "ccdff001d090e6687daf23932cc24a2caff74344ba0f63a133722a83a7f7812d",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.8709677419354839,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.8709677419354839,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.8709677419354839,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.8709677419354839,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 246
+      },
+      "yelp-271": {
+        "task": "yelp",
+        "metric": "auc",
+        "split": "group",
+        "held_rows": 250,
+        "freeze": "baea5057367e33d1384ec0b83572abb0dd41f6dee6bcbb0a3084d8f98a301dbe",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.9133281972265023,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.9133281972265023,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.9145480225988701,
+            "gain": -0.0012198253723678665,
+            "interval": [
+              -0.006656042609307758,
+              0.003782085779517341
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.9145480225988701,
+            "gain": -0.0012198253723678665,
+            "interval": [
+              -0.006656042609307758,
+              0.003782085779517341
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 249
+      },
+      "yelp-811": {
+        "task": "yelp",
+        "metric": "auc",
+        "split": "group",
+        "held_rows": 250,
+        "freeze": "81b2c9254fc82777d86c8b2fd0b73520989b78b2b6c4cce335fe7af514a55558",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.9023937532002049,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.902073732718894,
+            "gain": 0.0003200204813108565,
+            "interval": [
+              -0.005205833131215323,
+              0.005550589447714652
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.9023937532002049,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.9023937532002049,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 249
+      },
+      "sms-271": {
+        "task": "sms",
+        "metric": "f1",
+        "split": "group",
+        "held_rows": 1416,
+        "freeze": "d2ef28265a9de68297aaf908767b0d9b07cae487578116bd9f81c4877c8aad23",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.9534883720930233,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.9197530864197531,
+            "gain": 0.03373528567327022,
+            "interval": [
+              0.008619866084111796,
+              0.06157946779184804
+            ],
+            "status": "positive"
+          },
+          "pooled": {
+            "reference": 0.9534883720930233,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.9534883720930233,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "same_probabilities_at_0.5": {
+            "reference": 0.8924050632911392,
+            "gain": 0.06108330880188406,
+            "interval": [
+              0.02827973237012086,
+              0.10141533791374989
+            ],
+            "status": "positive"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 1285
+      },
+      "sms-811": {
+        "task": "sms",
+        "metric": "f1",
+        "split": "group",
+        "held_rows": 1373,
+        "freeze": "d48b46e2aa4545160bb5dc94398f541f0ccfcfc0099f90d5baafd87f29e58671",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.9627791563275434,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.9194805194805195,
+            "gain": 0.04329863684702395,
+            "interval": [
+              0.02167172487455271,
+              0.06984769683566698
+            ],
+            "status": "positive"
+          },
+          "pooled": {
+            "reference": 0.9627791563275434,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.9627791563275434,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "same_probabilities_at_0.5": {
+            "reference": 0.8817204301075269,
+            "gain": 0.08105872622001653,
+            "interval": [
+              0.049742485849313074,
+              0.11838841764650726
+            ],
+            "status": "positive"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 1284
+      }
+    },
+    "c96": {
+      "car": {
+        "task": "car",
+        "metric": "log_loss",
+        "split": "iid",
+        "held_rows": 432,
+        "freeze": "d33773ca82f6d0ea20609bd8fdd1e19a0c11f334a7c5e6cdfcf3fcbbb1e661ee",
+        "unit": "row",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.01617532802023684,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.013413982970019996,
+            "gain": -0.002761345050216843,
+            "interval": [
+              -0.0038029048723658976,
+              -0.0013882210849356124
+            ],
+            "status": "negative"
+          },
+          "pooled": {
+            "reference": 0.014100255065120372,
+            "gain": -0.0020750729551164675,
+            "interval": [
+              -0.005474891959635148,
+              0.00011476881817659804
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.014100255065120372,
+            "gain": -0.0020750729551164675,
+            "interval": [
+              -0.005474891959635148,
+              0.00011476881817659804
+            ],
+            "status": "unresolved"
+          },
+          "transfer": {
+            "reference": 0.013413982970019996,
+            "gain": -0.002761345050216843,
+            "interval": [
+              -0.0038029048723658976,
+              -0.0013882210849356124
+            ],
+            "status": "negative"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 432
+      },
+      "glass": {
+        "task": "glass",
+        "metric": "log_loss",
+        "split": "group",
+        "held_rows": 53,
+        "freeze": "08696edc7395200d2cec1c2f11667020f17485aa996929afc9f74c74e1e6dfc2",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.8127523340704406,
+        "comparisons": {
+          "incumbent": {
+            "reference": 1.3085460917718603,
+            "gain": 0.49579375770141976,
+            "interval": [
+              -0.04032063597480556,
+              1.5413131029992575
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.9031975451035881,
+            "gain": 0.09044521103314751,
+            "interval": [
+              -0.030677515202424118,
+              0.3166388897689218
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.9031975451035881,
+            "gain": 0.09044521103314751,
+            "interval": [
+              -0.030677515202424118,
+              0.3166388897689218
+            ],
+            "status": "unresolved"
+          },
+          "transfer": {
+            "reference": 1.3085460917718603,
+            "gain": 0.49579375770141976,
+            "interval": [
+              -0.04032063597480556,
+              1.5413131029992575
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 53
+      },
+      "tictactoe": {
+        "task": "tictactoe",
+        "metric": "accuracy",
+        "split": "group",
+        "held_rows": 237,
+        "freeze": "fe7e3ca09c05db829a4bffba93d3fea2d903d40c1a6e39dce664e219a57ec20c",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 1.0,
+        "comparisons": {
+          "incumbent": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "transfer": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 35
+      },
+      "default": {
+        "task": "default",
+        "metric": "log_loss",
+        "split": "group",
+        "held_rows": 1000,
+        "freeze": "b858ec46b5d684a1bdbafb9332b63da460b1ff5157bd1686599f161e40debb14",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.44033442462106154,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.44064036854025507,
+            "gain": 0.0003059439191935298,
+            "interval": [
+              -0.0017346076538874197,
+              0.0024663727894807972
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.44064036854025507,
+            "gain": 0.0003059439191935298,
+            "interval": [
+              -0.0017346076538874197,
+              0.0024663727894807972
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.4432044744914313,
+            "gain": 0.002870049870369762,
+            "interval": [
+              0.0013701893327481506,
+              0.004444592033372391
+            ],
+            "status": "positive"
+          },
+          "transfer": {
+            "reference": 0.44064036854025507,
+            "gain": 0.0003059439191935298,
+            "interval": [
+              -0.0017346076538874197,
+              0.0024663727894807972
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 1000
+      },
+      "pulsar": {
+        "task": "pulsar",
+        "metric": "f1",
+        "split": "iid",
+        "held_rows": 1000,
+        "freeze": "164a7249ce761916de4de6f7e798ffa72243b03e739bb19900b3b9d32132b790",
+        "unit": "row",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.8494623655913979,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.7954545454545454,
+            "gain": 0.05400782013685246,
+            "interval": [
+              0.016752078283593548,
+              0.095933257918552
+            ],
+            "status": "positive"
+          },
+          "pooled": {
+            "reference": 0.8556149732620321,
+            "gain": -0.0061526076706341915,
+            "interval": [
+              -0.02013751706189796,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.8526315789473684,
+            "gain": -0.003169213355970535,
+            "interval": [
+              -0.026001145501203242,
+              0.01597340307000324
+            ],
+            "status": "unresolved"
+          },
+          "transfer": {
+            "reference": 0.7954545454545454,
+            "gain": 0.05400782013685246,
+            "interval": [
+              0.016752078283593548,
+              0.095933257918552
+            ],
+            "status": "positive"
+          },
+          "same_probabilities_at_0.5": {
+            "reference": 0.8333333333333334,
+            "gain": 0.016129032258064502,
+            "interval": [
+              -0.011442264471545976,
+              0.045505277154492006
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 1000
+      },
+      "shop": {
+        "task": "shop",
+        "metric": "f1",
+        "split": "group",
+        "held_rows": 997,
+        "freeze": "c346bdd1a1d5291026ae5704fd3a88e997a2cddd6f8ca60fe4509023baa0eac1",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.4266666666666667,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.26548672566371684,
+            "gain": 0.16117994100294986,
+            "interval": [
+              0.08446775076086438,
+              0.23842607085440212
+            ],
+            "status": "positive"
+          },
+          "pooled": {
+            "reference": 0.4329004329004329,
+            "gain": -0.0062337662337662025,
+            "interval": [
+              -0.027505401210959086,
+              0.014044557067067698
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.4329004329004329,
+            "gain": -0.0062337662337662025,
+            "interval": [
+              -0.027505401210959086,
+              0.014044557067067698
+            ],
+            "status": "unresolved"
+          },
+          "transfer": {
+            "reference": 0.4329004329004329,
+            "gain": -0.0062337662337662025,
+            "interval": [
+              -0.027505401210959086,
+              0.014044557067067698
+            ],
+            "status": "unresolved"
+          },
+          "same_probabilities_at_0.5": {
+            "reference": 0.19689119170984457,
+            "gain": 0.22977547495682213,
+            "interval": [
+              0.1425273852429913,
+              0.3153048389434233
+            ],
+            "status": "positive"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 995
+      },
+      "grid": {
+        "task": "grid",
+        "metric": "auc",
+        "split": "iid",
+        "held_rows": 1000,
+        "freeze": "c7bb95a348c7db1eaddb20bc959e78da8d988176b8276b45aefaee0fe2d1b38e",
+        "unit": "row",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.9846861841047458,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.9836345542958209,
+            "gain": 0.0010516298089249254,
+            "interval": [
+              -0.0001981224257041586,
+              0.0023486513545628467
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.9846644562161317,
+            "gain": 2.1727888614098134e-05,
+            "interval": [
+              -6.502542494102315e-05,
+              0.00011642081359647914
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.9846644562161317,
+            "gain": 2.1727888614098134e-05,
+            "interval": [
+              -6.502542494102315e-05,
+              0.00011642081359647914
+            ],
+            "status": "unresolved"
+          },
+          "transfer": {
+            "reference": 0.9846644562161317,
+            "gain": 2.1727888614098134e-05,
+            "interval": [
+              -6.502542494102315e-05,
+              0.00011642081359647914
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 1000
+      },
+      "banknote": {
+        "task": "banknote",
+        "metric": "accuracy",
+        "split": "group",
+        "held_rows": 345,
+        "freeze": "3968081ba68fb29e1cc4d57756acfd59903c0f05323dec36fb4829e3f0e84fee",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 1.0,
+        "comparisons": {
+          "incumbent": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          },
+          "transfer": {
+            "reference": 1.0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 336
+      },
+      "airfoil": {
+        "task": "airfoil",
+        "metric": "rmse",
+        "split": "group",
+        "held_rows": 372,
+        "freeze": "99956204381dd97f60f4d70f44af3bf2bc5011658068a9bb32457adfc6db5c13",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 2.435261050059681,
+        "comparisons": {
+          "incumbent": {
+            "reference": 2.5231833027365416,
+            "gain": 0.0879222526768606,
+            "interval": [
+              -0.0022496086038239485,
+              0.18709862804463068
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 2.4379924569729363,
+            "gain": 0.002731406913255352,
+            "interval": [
+              -0.00402707515070615,
+              0.009307830451891614
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 2.4379924569729363,
+            "gain": 0.002731406913255352,
+            "interval": [
+              -0.00402707515070615,
+              0.009307830451891614
+            ],
+            "status": "unresolved"
+          },
+          "transfer": {
+            "reference": 2.4379924569729363,
+            "gain": 0.002731406913255352,
+            "interval": [
+              -0.00402707515070615,
+              0.009307830451891614
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 27
+      },
+      "power": {
+        "task": "power",
+        "metric": "rmse",
+        "split": "group",
+        "held_rows": 998,
+        "freeze": "0389c99d9f6c7eee16ab7690ee4392cc5633c9c0493fb45a0a20c1694333a982",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 3.5558334567103183,
+        "comparisons": {
+          "incumbent": {
+            "reference": 3.5941723067661253,
+            "gain": 0.03833885005580706,
+            "interval": [
+              -0.010385778445431171,
+              0.08523213217929579
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 3.5559390075669666,
+            "gain": 0.00010555085664831765,
+            "interval": [
+              -8.485582610301412e-05,
+              0.00029762537556154983
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 3.5559390075669666,
+            "gain": 0.00010555085664831765,
+            "interval": [
+              -8.485582610301412e-05,
+              0.00029762537556154983
+            ],
+            "status": "unresolved"
+          },
+          "transfer": {
+            "reference": 3.5559390075669666,
+            "gain": 0.00010555085664831765,
+            "interval": [
+              -8.485582610301412e-05,
+              0.00029762537556154983
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 998
+      },
+      "student": {
+        "task": "student",
+        "metric": "rmse",
+        "split": "iid",
+        "held_rows": 163,
+        "freeze": "4949274c6f5fdc059c92d3cd28bc7e27b3bbdf8ce90decf45f350cbd667bd864",
+        "unit": "row",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 3.0495176434444917,
+        "comparisons": {
+          "incumbent": {
+            "reference": 3.0377869485151403,
+            "gain": -0.011730694929351415,
+            "interval": [
+              -0.031632493587818736,
+              0.010922011128859162
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 3.0377869485151403,
+            "gain": -0.011730694929351415,
+            "interval": [
+              -0.031632493587818736,
+              0.010922011128859162
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 3.0377869485151403,
+            "gain": -0.011730694929351415,
+            "interval": [
+              -0.031632493587818736,
+              0.010922011128859162
+            ],
+            "status": "unresolved"
+          },
+          "transfer": {
+            "reference": 3.0377869485151403,
+            "gain": -0.011730694929351415,
+            "interval": [
+              -0.031632493587818736,
+              0.010922011128859162
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 163
+      },
+      "absence": {
+        "task": "absence",
+        "metric": "rmsle",
+        "split": "group",
+        "held_rows": 212,
+        "freeze": "5cb31ed7a552d91abfd53f7f8823d40e84119d6b17e9458fdcbf1ae6afc096e2",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.713172606278203,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.715897082072406,
+            "gain": 0.002724475794202985,
+            "interval": [
+              -0.0020613978292436165,
+              0.00902953374233817
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.715897082072406,
+            "gain": 0.002724475794202985,
+            "interval": [
+              -0.0020613978292436165,
+              0.00902953374233817
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.7111297692750035,
+            "gain": -0.0020428370031995158,
+            "interval": [
+              -0.008200102641169257,
+              0.003040659145298708
+            ],
+            "status": "unresolved"
+          },
+          "transfer": {
+            "reference": 0.715897082072406,
+            "gain": 0.002724475794202985,
+            "interval": [
+              -0.0020613978292436165,
+              0.00902953374233817
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 9
+      },
+      "seoul": {
+        "task": "seoul",
+        "metric": "rmsle",
+        "split": "time",
+        "held_rows": 2184,
+        "freeze": "89a47723948457dde5a83be613865232e610e228bb57c57c88b36ee7ab2a1d6e",
+        "unit": "seven observed times",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.8080972640768974,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.8235443882128501,
+            "gain": 0.015447124135952728,
+            "interval": [
+              0.0069953584057567825,
+              0.02400725682691281
+            ],
+            "status": "positive"
+          },
+          "pooled": {
+            "reference": 0.8083066602527432,
+            "gain": 0.00020939617584581072,
+            "interval": [
+              -0.001772479936722246,
+              0.0023590153024182687
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.8159255242327967,
+            "gain": 0.007828260155899325,
+            "interval": [
+              0.0046296588100812166,
+              0.011133293581702819
+            ],
+            "status": "positive"
+          },
+          "transfer": {
+            "reference": 0.8235443882128501,
+            "gain": 0.015447124135952728,
+            "interval": [
+              0.0069953584057567825,
+              0.02400725682691281
+            ],
+            "status": "positive"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 13
+      },
+      "garment": {
+        "task": "garment",
+        "metric": "rmse",
+        "split": "time",
+        "held_rows": 294,
+        "freeze": "468d33410426fb789c8996710b2ce8606fb57056a02af4fcd8e58db5c1417627",
+        "unit": "seven observed times",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.14158906987964093,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.13991127926386548,
+            "gain": -0.001677790615775443,
+            "interval": [
+              -0.004261595367945431,
+              0.0012665885407864008
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 0.13991127926386548,
+            "gain": -0.001677790615775443,
+            "interval": [
+              -0.004261595367945431,
+              0.0012665885407864008
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 0.13991127926386548,
+            "gain": -0.001677790615775443,
+            "interval": [
+              -0.004261595367945431,
+              0.0012665885407864008
+            ],
+            "status": "unresolved"
+          },
+          "transfer": {
+            "reference": 0.13991127926386548,
+            "gain": -0.001677790615775443,
+            "interval": [
+              -0.004261595367945431,
+              0.0012665885407864008
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 2
+      },
+      "bikes": {
+        "task": "bikes",
+        "metric": "rmse",
+        "split": "time",
+        "held_rows": 4328,
+        "freeze": "ad785649aa1f9bda48fcc6acada7a900005706cb3b6a9bd25731b10d0c089f10",
+        "unit": "seven observed times",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 95.48888299621606,
+        "comparisons": {
+          "incumbent": {
+            "reference": 95.56154953344233,
+            "gain": 0.0726665372262687,
+            "interval": [
+              -0.015655657218561103,
+              0.1656757455887489
+            ],
+            "status": "unresolved"
+          },
+          "pooled": {
+            "reference": 95.56154953344233,
+            "gain": 0.0726665372262687,
+            "interval": [
+              -0.015655657218561103,
+              0.1656757455887489
+            ],
+            "status": "unresolved"
+          },
+          "mean_alternative_score": {
+            "reference": 95.56154953344233,
+            "gain": 0.0726665372262687,
+            "interval": [
+              -0.015655657218561103,
+              0.1656757455887489
+            ],
+            "status": "unresolved"
+          },
+          "transfer": {
+            "reference": 95.56154953344233,
+            "gain": 0.0726665372262687,
+            "interval": [
+              -0.015655657218561103,
+              0.1656757455887489
+            ],
+            "status": "unresolved"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 2000,
+        "units": 26
+      },
+      "youtube": {
+        "task": "youtube",
+        "metric": "log_loss",
+        "split": "group",
+        "held_rows": 342,
+        "freeze": "1dc3c9ea8561e64c1b1114367d6d01d7ebaefa3a045efeb229188fe0626724bf",
+        "unit": "group",
+        "scope": "pointwise held uncertainty conditional on frozen predictors",
+        "selected": 0.13891892840497347,
+        "comparisons": {
+          "incumbent": {
+            "reference": 0.1806182846212225,
+            "gain": 0.04169935621624904,
+            "interval": [
+              null,
+              null
+            ],
+            "status": "insufficient_units"
+          },
+          "pooled": {
+            "reference": 0.13891892840497347,
+            "gain": -0.0,
+            "interval": [
+              null,
+              null
+            ],
+            "status": "insufficient_units"
+          },
+          "mean_alternative_score": {
+            "reference": 0.13891892840497347,
+            "gain": -0.0,
+            "interval": [
+              null,
+              null
+            ],
+            "status": "insufficient_units"
+          },
+          "transfer": {
+            "reference": 0.13891892840497347,
+            "gain": -0.0,
+            "interval": [
+              null,
+              null
+            ],
+            "status": "insufficient_units"
+          }
+        },
+        "seed": 97,
+        "draws": 2000,
+        "valid": 0,
+        "units": 1
+      }
+    }
+  },
+  "counts": {
+    "c95": {
+      "incumbent": {
+        "positive": 9,
+        "unresolved": 18,
+        "insufficient_units": 2
+      },
+      "pooled": {
+        "unresolved": 27,
+        "insufficient_units": 2
+      },
+      "mean_alternative_score": {
+        "unresolved": 25,
+        "positive": 1,
+        "negative": 1,
+        "insufficient_units": 2
+      },
+      "same_probabilities_at_0.5": {
+        "positive": 4
+      }
+    },
+    "c96": {
+      "incumbent": {
+        "negative": 1,
+        "unresolved": 11,
+        "positive": 3,
+        "insufficient_units": 1
+      },
+      "pooled": {
+        "unresolved": 15,
+        "insufficient_units": 1
+      },
+      "mean_alternative_score": {
+        "unresolved": 13,
+        "positive": 2,
+        "insufficient_units": 1
+      },
+      "transfer": {
+        "negative": 1,
+        "unresolved": 12,
+        "positive": 2,
+        "insufficient_units": 1
+      },
+      "same_probabilities_at_0.5": {
+        "unresolved": 1,
+        "positive": 1
+      }
+    }
+  }
+}

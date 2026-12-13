@@ -29,6 +29,7 @@ When the SuperML checkout is available, run its tools from that directory using 
 - Use `python -m superml brief "task" --available TRAIT --unavailable TRAIT` with distinct, known capability names. Follow the links and check the applicability limits. For a solution-blind task use the frozen-plan workflow before looking at solutions and use `python -m superml index search "mechanism" --exclude CONTEST` for filtered research.
 - Look for failed transfer checks with `python -m superml evidence "mechanism"`. Register a matched control and a falsifiable change before fitting.
 - For supported inputs, choose the [adapter](../../GUIDE.md#choose-an-adapter) and check the environment with `python -m superml doctor`. For a custom training stack, preserve its own evaluator, verify an end-to-end example and check the exported model with the real serving interface.
+- When a CSV task needs a decision about combining predictors, freeze the label mapping and the selection strategy. Consider [solve](../../benchmarks/system/DECISION.md) with 12 pipeline fits. Use `diagnose` after grading. For other model types, carry the same matched comparisons to the native evaluator.
 - Report the control and candidate on identical rows, the difference in the correct direction, uncertainty, costs and failed checks. Keep the control when a win disappears under a reasonable stress test. Name the smallest next experiment that could change that decision.
 
 ## Hand off one decision at a time

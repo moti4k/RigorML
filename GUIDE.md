@@ -43,6 +43,12 @@ Use `python -m superml trading plan "HFT queue" --have book` to see which clocks
 
 For the next step choose the [data format](skills/ml-trading/references/formats.md). The spot and forecast evaluators require aligned prices or outcomes. For books and binary contracts follow the [venue checks](skills/ml-trading/references/markets.md) before choosing an execution model. For model-generated predictions, use [blinded packets](skills/ml-trading/references/forecasts.md). Restrict community reports to leads for negative controls.
 
+## Decide whether an ensemble helps
+
+Use [the selection workflow](benchmarks/system/DECISION.md) when three CSV pipelines fit the budget and the decision layer matters. Predeclare one of `transfer`, `pooled` or `resampled`. The latter averages over 128 perturbations of development units. Before comparing, verify group or time boundaries, the direction and scale of the metric, and the positive label. For F1 inspect the actual operating point. For ranking inspect pair or query coverage.
+
+`python -m superml solve RUN --csv TRAIN.csv --contract CASE.json --strategy resampled` expects a contract with a `task` and optional registered search settings. Start with the task alone. The `neutral` example further below is specific to `run`. Use `python -m superml diagnose RUN` after opening the held results. A high score on uncertain units calls for a new independent measurement. None of the policies has demonstrated general dominance over Codex.
+
 ## Your first dataset
 
 Use `python -m superml --help` for all commands. Start with the [demo contract](benchmarks/system/workflow-demo.json). For your own CSV, copy the contract to a new file, set the target and feature allowlist, and choose a split appropriate for deployment. For example, save this as `retention.json` for a dataset with repeated customers and binary labels 0 and 1.
