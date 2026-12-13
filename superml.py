@@ -23,6 +23,7 @@ COMMANDS = {
     "index": ("ml_system.campaign.research_index", "Search methods and ranked pipelines"),
     "evidence": ("ml_system.campaign.trial_lookup", "Find transfer tests, outcomes and papers"),
     "effects": ("ml_system.campaign.effects", "Compare reported gains and failures in ranked team writeups"),
+    "atlas": ("ml_system.campaign.atlas", "Explore code paths and team reports in an offline HTML file"),
     "notebooks": ("ml_system.campaign.notebooks", "Search notebook steps, diagrams and matched differences"),
     "measured": ("ml_system.campaign.measured", "Inspect controlled local gains and losses by task"),
     "investigate": ("ml_system.investigate", "Research a task, inspect development data and propose tests"),

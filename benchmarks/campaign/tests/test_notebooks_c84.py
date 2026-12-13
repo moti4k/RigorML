@@ -3,6 +3,7 @@ import json
 import unittest
 
 from benchmarks.campaign.notebook_build import analyze
+from ml_system.campaign import atlas
 from ml_system.campaign.notebooks import Catalog, NAME, compare, diagram
 
 
@@ -76,3 +77,22 @@ class NotebookIndexTest(unittest.TestCase):
         self.assertLess(direct["programs"], cohort["programs"])
         with self.assertRaises(ValueError):
             self.catalog.patterns(method="typo")
+
+    def test_self_contained_atlas(self):
+        slug = "cure-bench"
+        data = atlas.dataset(self.catalog, contest=slug)
+        self.assertTrue(data["programs"])
+        self.assertTrue(all(slug in row["tags"] for row in data["programs"]))
+        with self.assertRaises(ValueError):
+            atlas.dataset(self.catalog, contest=slug, exclude=["Cure_Bench"])
+        selected = atlas.dataset(self.catalog)
+        self.assertEqual(len(selected["programs"]), 2531)
+        self.assertEqual(sum(bool(row["edges"]) for row in selected["programs"]), 867)
+        self.assertEqual(len(selected["reports"]), 63)
+        self.assertTrue(all(row["matches"] for row in selected["programs"]))
+        payload = {"value": "</script><script>unexpected()"}
+        view = atlas.render(payload, "ru")
+        self.assertNotIn(payload["value"], view)
+        self.assertIn('lang="ru"', view)
+        embedded = view.split('id="records">', 1)[1].split('</script>', 1)[0]
+        self.assertEqual(json.loads(embedded), payload)

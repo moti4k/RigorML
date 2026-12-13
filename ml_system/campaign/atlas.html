@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>SuperML · Atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e3b;--green:#00675e;--sub:#4c6572;--line:#d5e0e3;--soft:#f4f8fa;--mint:#dff5ec;--bad:#9b3815}
+body{margin:0;color:var(--ink);font:15px/1.48 system-ui,sans-serif;background:#f8fafb}
+header{background:#102e38;color:white}
+.wrap,main{max-width:1480px;margin:auto;padding:20px 4vw}
+.flex,nav,.tools,.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flex{justify-content:space-between}
+header b{font-size:23px;letter-spacing:-.7px}header b span{font-weight:400;color:#8ce4c5}
+header small{color:#c6e4eb}
+header p{max-width:980px;color:#d4eaee;margin:8px 0 0}
+a{color:var(--green);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #b6c8cf;border-radius:8px;padding:8px 12px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover,select:hover{border-color:var(--green);background:var(--soft)}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #1ca391}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+#language{font-size:.82rem;background:transparent;color:white;border-color:#7899a1}
+.tools{margin:16px 0 12px}.tools input{flex:2 1 270px;min-width:0}.tools select{min-width:0;flex:1 1 175px}
+label,.muted,small{font-size:.855rem;color:var(--sub)}
+label{display:flex;align-items:center;gap:5px}
+input[type=checkbox]{accent-color:var(--green);width:16px;height:16px}
+#view{display:grid;grid-template-columns: minmax(225px,25%) minmax(0,1fr);gap:18px;margin:12px 0}
+#list{max-height:68vh;overflow:auto;scrollbar-width:thin}
+#list button{display:block;width:100%;margin-bottom:5px;padding:10px 12px;text-align:left;border-color:transparent;background:transparent}
+#list button.current{background:var(--mint);border-color:#9bd3be}
+#list button:hover{border-color:#9bb6bd}
+#list b,#list small{display:block;overflow-wrap:anywhere}
+#list b{font-size:.89rem}#list small{font-size:.78rem}
+#details,#duo,article,.card,.step{min-width:0}
+#duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:14px}
+article,.card{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;overflow-wrap:anywhere}
+.card{margin-bottom:12px;padding:12px 18px}
+h1,h2,h3,p{margin:0 0 10px}
+h2{font-size:1.15rem;line-height:1.3}
+h3{font-size:.93rem;margin-top:18px}
+code,.mono{font:12px/1.4 ui-monospace,monospace}
+.chips{gap:5px}
+.chip{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 7px;font-size:.81rem}
+.good{color:#005843;background:var(--mint);border-color:#a1d9c6}
+.bad{background:#fff1e9;color:var(--bad);border-color:#eab9a6}
+.flow{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:stretch}
+.step{font-size:14px;padding:8px 10px;background:var(--soft);border-radius:7px;line-height:1.4}
+.step small,.step b{display:block}
+.step small{font-size:11px}.step code{font-size:11px;color:var(--sub)}
+.arrow{align-self:center;text-align:center;color:var(--green);font-size:20px}
+.flow>.mono{grid-column:1/-1;color:var(--sub);margin-top:5px}
+summary{font-size:.91rem;color:var(--green);margin:12px 0 6px}
+li{margin:5px 0}ul{padding-left:17px}
+#count{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media(max-width:780px){
+.wrap,main{padding:14px}#stats{order:3}header p{font-size:.85rem}
+.tools{display:grid;grid-template-columns:1fr 1fr}.tools input,.tools select{width:100%}
+#query{grid-row:1;grid-column:1/3;padding-right:98px}
+#reset{grid-row:1;grid-column:2;justify-self:end}
+#view{display:block}#list{max-height:184px;margin-bottom:12px}
+#list button{padding:6px 9px;margin-bottom:2px}.tools select{flex-basis:45%}
+article,.card{padding:14px}nav button{flex:1 1 auto;padding:7px 8px;font-size:.86rem}
+.flow{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="flex">
+<b>SuperML <span> / Atlas</span></b><small id="stats"></small><button id="language"></button></div>
+<p id="intro"></p></div></header>
+<main>
+<nav><button id="programs"></button><button id="reports"></button></nav>
+<div class="tools"><input type="search" id="query" autocomplete="off">
+<select id="track"></select><select id="method"></select><button id="reset"></button></div>
+<div class="flex"><span id="count" aria-live="polite"></span>
+<label id="traces"><input type="checkbox" id="edges"><span></span></label>
+<label id="strong"><input type="checkbox" id="direct"><span></span></label></div>
+<div id="view"><aside id="list"></aside><div id="details"></div></div>
+</main>
+<script type="application/json" id="records">/* INSERT RECORDS */</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("records").textContent);
+$("records").remove();
+let ru=document.documentElement.lang==="ru", mode=db.programs.length?"programs":"reports";
+let pinned=null, active=null, filtered=[], shown=0;
+const t=(a,b)=>ru?b:a;
+const unique=a=>[...new Set(a)];
+const words=s=>s.toLowerCase().replace(/[-_:]/g," ");
+const label=s=>s.replace(/[-_]/g," ");
+function el(tag,txt,cls){
+  const n=document.createElement(tag);
+  if(txt!==undefined)n.textContent=txt;
+  if(cls)n.className=cls;
+  return n;
+}
+function anchor(title,url){
+  const a=el("a",title);
+  if(/^https:\/\/(www\.kaggle\.com|api\.github\.com)\//.test(url))a.href=url;
+  a.target="_blank";a.rel="noopener noreferrer";return a;
+}
+function button(title,fn){
+  const b=el("button",title);b.onclick=fn;return b;
+}
+function bar(...nodes){const row=el("div",undefined,"flex");row.append(...nodes);return row;}
+function chips(items,cls=""){
+  const row=el("div",undefined,"chips");
+  items.forEach(item=>row.append(el("span",item,"chip "+cls)));
+  return row;
+}
+const isCode=()=>mode==="programs";
+const title=r=>r.id?r.tags.map(label).join(" / "):label(r.contest);
+const types=r=>r.id?r.methods:[r.method];
+const reportSigns=r=>Object.entries(r.outcomes).map(([panel,result])=>{
+  const signs={"better":"↑","worse":"↓","no reported gain":"≈","unclear":"?"};
+  return panel.toUpperCase()+" "+signs[result];
+});
+const rank=m=>Object.entries(m.r).map(([k,v])=>k+" #"+v).join(" · ");
+for(const r of db.programs){
+  r.methods=unique(r.sites.map(s=>s[0])).sort();
+  r.search=words([r.id,...r.tags,...r.methods].join(" "));
+}
+for(const r of db.reports)r.search=words([r.contest,r.method,r.change,r.control,r.scope].join(" "));
+const importance=r=>r.id==="ca61fa1d91f31e37"?4:r.id==="38f960c3467142f9"?3:
+  Number(Boolean(r.edges.length))*2+Number(r.matches.some(m=>m.direct));
+db.programs.sort((a,b)=>importance(b)-importance(a)||title(a).localeCompare(title(b)));
+db.reports.sort((a,b)=>Number(b.method.endsWith("dart"))-Number(a.method.endsWith("dart"))||
+  a.contest.localeCompare(b.contest)||a.rank-b.rank);
+function select(name,items){
+  const box=$(name),old=box.value;box.replaceChildren();
+  items.forEach(([value,text])=>box.add(new Option(text,value)));
+  box.value=items.some(([key])=>key===old)?old:"";
+  box.setAttribute("aria-label",items[0][1]);
+}
+function configure(){
+  const code=isCode();
+  $("language").textContent=ru?"English":"Русский";
+  document.documentElement.lang=ru?"ru":"en";
+  $("stats").textContent=[t("Programs ","Программы ")+db.programs.length,
+    t("Graphs ","Графы ")+db.programs.filter(r=>r.edges.length).length,
+    t("Comparisons ","Сравнения ")+db.reports.length].join("   /   ");
+  $("intro").textContent=code?
+    t("A rank describes the author. A traced connection shows how the code is written. Check the original before running a test.",
+      "Рейтинг относится к автору. Связи восстановлены по коду. Перед экспериментом проверьте исходный пример."):
+    t("These are team reports. Arrows mark improvement or deterioration on each panel. The ≈ symbol means no reported gain.",
+      "Здесь собраны наблюдения команд. Стрелки показывают улучшение или ухудшение на каждой выборке. Знак ≈ означает, что авторы не сообщили о приросте.");
+  $("programs").textContent=t("Programs","Программы");
+  $("reports").textContent=t("Team reports","Отчёты команд");
+  for(const name of ["programs","reports"]){
+    $(name).setAttribute("aria-pressed",mode===name);
+    $(name).hidden=!db[name].length;
+  }
+  $("query").placeholder=t("Competition, method or ID","Соревнование, метод или ID");
+  $("query").setAttribute("aria-label",$("query").placeholder);
+  $("reset").textContent=t("Reset","Сбросить");
+  $("traces").hidden=$("strong").hidden=!code;
+  $("traces").lastElementChild.textContent=t("With dependencies","Только с графами");
+  $("strong").lastElementChild.textContent=t("Author ID verified","Связь по ID автора");
+  select("track",code?[["",t("All tracks","Все рейтинги")],["Competitions","Competitions"],["Scripts","Scripts"]]:
+    [["",t("All outcomes","Все исходы")],["better",t("Better","Улучшение")],["worse",t("Worse","Ухудшение")],
+     ["no reported gain",t("No reported gain","Без прироста")],["unclear",t("Unclear","Неясно")]]);
+  select("method",[["",t("All methods","Все методы")],...unique(db[mode].flatMap(types)).sort().map(m=>[m,m])]);
+  refresh();
+}
+function refresh(){
+  const tokens=words($("query").value).split(/\s+/).filter(Boolean);
+  const check=$("track").value, method=$("method").value;
+  filtered=db[mode].filter(r=>{
+    if(!tokens.every(w=>r.search.includes(w))||(method&&!types(r).includes(method)))return false;
+    if(!r.id)return !check||Object.values(r.outcomes).includes(check);
+    if($("edges").checked&&!r.edges.length)return false;
+    if(!check&&!$("direct").checked)return true;
+    return r.matches.some(m=>(!check||m.r[check])&&(!$("direct").checked||m.direct));
+  });
+  if(!filtered.includes(active))active=filtered[0]||null;
+  $("count").textContent=t("Matches","Найдено")+"  "+filtered.length+" / "+db[mode].length;
+  $("list").replaceChildren();shown=0;more();detail();
+}
+function more(){
+  $("more")?.remove();
+  for(const r of filtered.slice(shown,shown+36)){
+    const b=button("",()=>{active=r;detail()});b.record=r;
+    b.append(el("b",title(r)),el("small",r.id?
+      r.form+" · "+t("methods ","методы ")+r.methods.length+" · "+t("edges ","связи ")+r.edges.length:
+      "#"+r.rank+" · "+r.method+" · "+reportSigns(r).join(" ")));
+    b.classList.toggle("current",r===active);
+    $("list").append(b);shown++;
+  }
+  if(filtered.length>shown){
+    const b=button(t("Show more","Показать ещё"),more);b.id="more";$("list").append(b);
+  }
+}
+function step(s){
+  const item=el("div",undefined,"step");
+  const [stage,name]=s[0].split(":");
+  item.append(el("small",stage),el("b",label(name)),el("code",(s[1]||t("script","скрипт"))+"/"+s[2]+"+"+s[4]));
+  return item;
+}
+function program(r,box){
+  box.append(bar(el("code",r.id),anchor(t("Canonical source ↗","Источник ↗"),r.url)));
+  const methods=el("details");
+  methods.append(el("summary",t("Methods and sites","Методы и позиции")+" · "+r.sites.length));
+  const sites=el("ul");
+  for(const s of r.sites)sites.append(el("li",s[0]+" · "+(s[1]||"script")+"/"+s[2]+"+"+s[4]+" · "+s[3],"mono"));
+  methods.append(sites);
+  if(r.tags.length>1)box.append(el("small",t("Canonical task · ","Задача исходника · ")+r.source.join(", ")));
+  for(const m of r.matches){
+    const row=el("div",undefined,"muted");
+    row.append(anchor(rank(m),m.url)," · "+(m.direct?t("author ID","ID автора"):t("historical handle","архивный ник")));
+    if(m.url!==r.url)row.append(" · "+m.tags.join(", "));
+    box.append(row);
+  }
+  box.append(methods);
+  if(!r.edges.length){box.append(el("p",t("No traced dependency.","Подтверждённых связей нет.")));return;}
+  box.append(el("h3",t("Dependencies","Связи")+" · "+r.edges.length),
+    el("p",t("Cell / line + byte offset","Ячейка / строка + смещение в байтах"),"muted"));
+  for(const [a,b,kind] of r.edges){
+    const node=el("div",undefined,"flow");
+    const relations={passes_explicit_value:"передача значения",uses_fitted_estimator:"применение обученной модели",
+      declared_step_order:"порядок шагов",declared_training_setting:"параметр обучения",declared_component:"компонент",
+      declared_model_output:"выход модели",declared_candidate:"кандидат",uses_declared_recipe:"применение преобразования",
+      scores_predictions:"оценка прогнозов",uses_declared_estimator:"использование модели",
+      uses_declared_splitter:"разбиение данных",wraps_declared_layer:"обёртка слоя"};
+    const arrow=el("span",ru&&relations[kind]?relations[kind]:label(kind),"mono");arrow.title=kind;
+    node.append(step(r.sites[a]),el("span","→","arrow"),step(r.sites[b]),arrow);box.append(node);
+  }
+}
+function team(r,box){
+  box.append(bar(el("code",r.method),anchor(t("Writeup","Разбор")+" #"+r.rank+" ↗",r.url)));
+  for(const [k,v] of [[t("Control","Контроль"),r.control],[t("Change","Изменение"),r.change],[t("Caveats and follow-up","Оговорки и что перепроверить"),r.scope]]){
+    box.append(el("h3",k),el("p",v));
+  }
+  const row=el("div",undefined,"chips");
+  for(const [panel,outcome] of Object.entries(r.outcomes)){
+    const names={"better":"улучшение","worse":"ухудшение","no reported gain":"без прироста","unclear":"неясно"};
+    row.append(el("span",panel.toUpperCase()+" · "+(ru?names[outcome]:outcome),
+      "chip "+(outcome==="better"?"good":outcome==="worse"?"bad":"")));
+  }
+  box.append(row,el("p",t("Normalized lines","Строки в архиве")+" "+unique(r.lines).join("–"),"muted"));
+}
+function detail(){
+  for(const b of $("list").children)b.classList.toggle("current",b.record===active);
+  const area=$("details");area.replaceChildren();
+  if(pinned){
+    const top=el("div",undefined,"card");
+    top.append(bar(el("b",t("Pinned","Закреплено")+" · "+title(pinned)),
+      button(t("Unpin","Открепить"),()=>{pinned=null;detail()})));
+    if(active&&active!==pinned&&isCode()){
+      const common=types(pinned).filter(m=>types(active).includes(m));
+      top.append(el("h3",t("Shared methods","Общие методы")+" · "+common.length),chips(common,"good"));
+      for(const [k,r] of [["A",pinned],["B",active]]){
+        const diff=types(r).filter(m=>!common.includes(m));
+        top.append(el("h3",t("Only in ","Только в ")+k+" · "+diff.length),chips(diff));
+      }
+    }else if(active===pinned)top.append(el("small",t("Choose another entry to compare.","Выберите второй пример из списка.")));
+    area.append(top);
+  }
+  if(!active){area.append(el("p",t("No matches. Change a filter.","Совпадений нет. Измените фильтр.")));return;}
+  const pair=pinned&&pinned!==active?[pinned,active]:[active];
+  const duo=el("div");duo.id="duo";
+  for(const [i,r] of pair.entries()){
+    const box=el("article");
+    box.append(el("h2",(pair.length===2?(i?"B · ":"A · "):"")+title(r)));
+    if(!pinned)box.append(button(t("Pin to compare","Закрепить для сравнения"),()=>{pinned=r;detail()}));
+    if(r.id)program(r,box);else team(r,box);
+    duo.append(box);
+  }
+  area.append(duo);
+}
+function reset(){
+  $("query").value=$("track").value=$("method").value="";
+  $("edges").checked=$("direct").checked=false;
+  pinned=active=null;configure();
+}
+for(const id of ["programs","reports"])$(id).onclick=()=>{mode=id;reset()};
+$("language").onclick=()=>{ru=!ru;configure()};
+$("reset").onclick=reset;
+for(const id of ["track","method","edges","direct"])$(id).onchange=refresh;
+$("query").oninput=refresh;
+configure();
+</script>
+</body></html>

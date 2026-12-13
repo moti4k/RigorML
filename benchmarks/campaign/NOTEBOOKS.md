@@ -4,6 +4,19 @@
 
 Ask three different questions. **What does the code connect?** Inspect a path and its source locations. **What did the author say worked?** Read their comparison, including the evaluation population and failures. **Does it transfer?** Run a paired change on your own development folds.
 
+## Browse the atlas
+
+```bash
+python -m superml atlas --out atlas.html
+python -m superml atlas --contest house-prices-advanced-regression-techniques --out housing.html
+```
+
+Open the file in a browser. Use `--language ru` for Russian controls or switch languages on the page. The default file contains the 2,531 programs linked to ranked authors and 63 comparisons reported by teams. Search a method, toggle **With dependencies**, pin a program, then choose another one. The view separates shared methods from methods that occur only on one side. **Team reports** has a separate filter for positive and negative outcomes. Try `DART` and pin either report.
+
+A competition export covers programs tagged to that competition, including authors outside the ranking sample. Repeat `--exclude` to remove protected sources before export. The file embeds derived records and works without a server or external assets. Links to the original material require a connection. A Kaggle link can download source text. Review it before considering any execution.
+
+## Query with the CLI
+
 ```bash
 python -m superml notebooks tfidf --track notebooks --direct --edges-only --limit 3
 python -m superml notebooks --patterns --method features:tfidf --length 3 --limit 4

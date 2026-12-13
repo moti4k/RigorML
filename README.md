@@ -64,12 +64,13 @@ Each proposal includes its control, scope and links to the original evidence. Us
 ### Inspect a solution and its counterexamples
 
 ```bash
+python3.12 -m superml atlas --out atlas.html
 python3.12 -m superml notebooks --patterns --method features:tfidf --length 3 --limit 3
 python3.12 -m superml notebooks --diagram ca61fa1d91f31e37
 python3.12 -m superml effects DART --limit 2
 ```
 
-The [source archive](benchmarks/campaign/NOTEBOOKS.md) has **39,442 programs with traced dependencies** across 464 competition tags. Compare their diagrams and open the exact code sites. The last command surfaces two top-ten teams that both saw better validation with DART and reported opposite leaderboard effects. Code examples, team reports and local tests have separate records.
+Open `atlas.html` to filter the ranked-author sample and compare two programs or team reports side by side. The [source archive](benchmarks/campaign/NOTEBOOKS.md) has **39,442 programs with traced dependencies** across 464 competition tags. Compare their diagrams and open the exact code sites. The last command surfaces two top-ten teams that both saw better validation with DART and reported opposite leaderboard effects. Code examples, team reports and local tests have separate records.
 
 ### Run a real experiment
 
