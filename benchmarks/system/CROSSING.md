@@ -31,12 +31,19 @@ For 0.001 BTC the simulation buys at the ask and sells at the bid, reversing the
 
 [Gould and Bonart](https://arxiv.org/abs/1512.03492) study next-tick direction in equities. [Cont, Kukanov and Stoikov](https://arxiv.org/abs/1011.6402) study contemporary price changes and order flow. Moving the flow window entirely before the trade and checking executable sides are separate transfer tests.
 
+## A second attempt on later files
+
+The initial trade did not cover the modeled fee. We [registered a follow-up](https://github.com/moti4k/superml/commit/6660104) on the 14 following partitions, March 18–31. Could a longer hold amortize the same cost? Both versions use the agreement rule, identical entries on a new **15-second grid**, a 250 ms delay and a 0.5 bp fee per side. We score an entry only if both exits can be measured. That filter applies during evaluation, never to the entry signal.
+
+The [paired results](crossing/horizon.json) include 9,682,626 additional depth rows. There were 21,853 matched trips and 147 unresolved decisions. Mean modeled net moved from **−0.801 bp** at one second to **−0.539 bp** at ten. The longer hold improved the result on all 14 files and cleared zero on none. The longer hold also takes more market risk. Repeating on one instrument over the same month leaves other regimes untested.
+
 ### Reproduce
 
 ```bash
 python -m benchmarks.system.btc_data private-books --download --workers 2
 python -m benchmarks.system.btc_replay private-books new-report
+python -m benchmarks.system.btc_horizon later-books new-horizon.json --download --workers 2
 python -m superml crossing my-quotes.csv --delay 250 --size 0.001 --fee 0 .5 2
 ```
 
-The first command downloads only the pinned public parquet partitions. For your own CSV use `ms,bid,ask,bid_size,ask_size,bid_five,ask_five,segment`. Use one instrument, ordered numeric milliseconds, five-level cumulative quantities including level one and a nondecreasing segment number. Increment it whenever a snapshot resets or a predecessor is missing. Supply comparable positive price and size units. The local command does not download any data.
+The two download commands request only the pinned public parquet partitions. For your own CSV use `ms,bid,ask,bid_size,ask_size,bid_five,ask_five,segment`. Use one instrument, ordered numeric milliseconds, five-level cumulative quantities including level one and a nondecreasing segment number. Increment it whenever a snapshot resets or a predecessor is missing. Supply comparable positive price and size units. The local command does not download any data.

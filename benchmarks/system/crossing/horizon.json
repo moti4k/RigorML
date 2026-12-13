@@ -1,0 +1,294 @@
+{
+  "clears_hurdle": false,
+  "clock": {
+    "age": 300,
+    "delay": 250,
+    "size": 0.001,
+    "step": 15000
+  },
+  "daily": [
+    {
+      "decisions": 1893,
+      "long_sum": -1008.1972043297621,
+      "paired": 1878,
+      "short_sum": -1517.2223677668494,
+      "source": {
+        "crossed": 0,
+        "part": "18",
+        "quotes_sha256": "87bdcebdfb935052bd4faade8acdd20922026427745772259dd7101d3f38ed49",
+        "rows": 807444,
+        "segments": 30,
+        "sha256": "659b63fc1904ab4c60b9d76ab17288673cba9af5185fde0440882a97357fac6f",
+        "start": 1773792149299,
+        "stop": 1773878400035,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-18_BTCUSDT_depth20.parquet"
+      }
+    },
+    {
+      "decisions": 1750,
+      "long_sum": -969.6418869115777,
+      "paired": 1745,
+      "short_sum": -1344.0368444548378,
+      "source": {
+        "crossed": 0,
+        "part": "19",
+        "quotes_sha256": "ab2b3acf774a0422a191a65d291a5f2571947778c753259a17da0be85e243f7f",
+        "rows": 799010,
+        "segments": 14,
+        "sha256": "da8c883d608c4263f11bd69c11fe512be6bdd5da88b646915696e209481b8b34",
+        "start": 1773879026047,
+        "stop": 1773964800101,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-19_BTCUSDT_depth20.parquet"
+      }
+    },
+    {
+      "decisions": 1820,
+      "long_sum": -1124.4459189859044,
+      "paired": 1809,
+      "short_sum": -1382.3817028657063,
+      "source": {
+        "crossed": 0,
+        "part": "20",
+        "quotes_sha256": "3d448d3d641d2b0122f55804c8aac1e7f34cee35a23ef5c2bd203c47a1efb698",
+        "rows": 808221,
+        "segments": 20,
+        "sha256": "3235ea77e0643c2aa226f841687648b54d499ffdf3d9b74bcd5d09775891fbed",
+        "start": 1773965073889,
+        "stop": 1774051200026,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-20_BTCUSDT_depth20.parquet"
+      }
+    },
+    {
+      "decisions": 1663,
+      "long_sum": -945.4244159440718,
+      "paired": 1633,
+      "short_sum": -1469.0801847687221,
+      "source": {
+        "crossed": 0,
+        "part": "21",
+        "quotes_sha256": "4591819df4098a90e540ba82500befd74b36dbe8ff2ea84d0dfa12eb0a372917",
+        "rows": 768736,
+        "segments": 134,
+        "sha256": "0216f3e85d5a8f1ef71451c84d435b367d415dd769f0445447452f22cd284ce8",
+        "start": 1774051313115,
+        "stop": 1774137600036,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-21_BTCUSDT_depth20.parquet"
+      }
+    },
+    {
+      "decisions": 1724,
+      "long_sum": -913.947596373659,
+      "paired": 1714,
+      "short_sum": -1384.2618531620328,
+      "source": {
+        "crossed": 0,
+        "part": "22",
+        "quotes_sha256": "2a57eabb53462746d405729e7b30e124f684aa5d439d4737fa2edd7ace364c08",
+        "rows": 794212,
+        "segments": 28,
+        "sha256": "e7bbd562e769251084379924c74d8533501939a2326e43519096c7e85883e000",
+        "start": 1774137680073,
+        "stop": 1774224000102,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-22_BTCUSDT_depth20.parquet"
+      }
+    },
+    {
+      "decisions": 1893,
+      "long_sum": -841.5131281489095,
+      "paired": 1887,
+      "short_sum": -1411.9527966662529,
+      "source": {
+        "crossed": 0,
+        "part": "23",
+        "quotes_sha256": "363193bb5d9baa8f6ca53223e7cd9b31d4a40f6a8c199a28873001c49c226c43",
+        "rows": 816389,
+        "segments": 14,
+        "sha256": "5868acbd61d8c7876d459d55b2631eaa3123c729bd092e060976995e5794db36",
+        "start": 1774224159163,
+        "stop": 1774310400026,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-23_BTCUSDT_depth20.parquet"
+      }
+    },
+    {
+      "decisions": 1865,
+      "long_sum": -857.5106947360764,
+      "paired": 1858,
+      "short_sum": -1418.5850275050834,
+      "source": {
+        "crossed": 0,
+        "part": "24",
+        "quotes_sha256": "4ba0d86bfd9485d6ba12dffedc5a15eeb5504c9726c7b52c321f9fb6f013066b",
+        "rows": 796000,
+        "segments": 20,
+        "sha256": "93e4976ba5cfeed4cc20be5616eabaed0e3cd891971f9e650123848a1fe8b814",
+        "start": 1774310564638,
+        "stop": 1774480696166,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-24_BTCUSDT_depth20.parquet"
+      }
+    },
+    {
+      "decisions": 54,
+      "long_sum": -22.39048824059503,
+      "paired": 53,
+      "short_sum": -43.33383699602408,
+      "source": {
+        "crossed": 0,
+        "part": "25",
+        "quotes_sha256": "539152fc7b5aa0022ad2f0c6b1f260130e74b848a94d3b16dcbd350377e4ebea",
+        "rows": 22648,
+        "segments": 3,
+        "sha256": "c11a76761719f8a81bcb9d69afb99c4d4d6a88b07d4cc070777b44697ff787e5",
+        "start": 1774480696274,
+        "stop": 1774483200044,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-25_BTCUSDT_depth20.parquet"
+      }
+    },
+    {
+      "decisions": 748,
+      "long_sum": -400.20839569325335,
+      "paired": 741,
+      "short_sum": -614.9414289507297,
+      "source": {
+        "crossed": 0,
+        "part": "26",
+        "quotes_sha256": "9c9501ce17c25d8b8f917dd0d0c39fd99539041e676ceaeeb2018f8d42332d04",
+        "rows": 322674,
+        "segments": 32,
+        "sha256": "1ee26b536eb0fc6e718c9995a7658aa70ef2a089edcea5b726064cdc39e19c8e",
+        "start": 1774483293078,
+        "stop": 1774569600089,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-26_BTCUSDT_depth20.parquet"
+      }
+    },
+    {
+      "decisions": 1724,
+      "long_sum": -776.48457822475,
+      "paired": 1716,
+      "short_sum": -1347.5883073454693,
+      "source": {
+        "crossed": 0,
+        "part": "27",
+        "quotes_sha256": "a2c8285f9576178e7074af6573604155507ed8bab7616df6cb2a3aa646da188b",
+        "rows": 801504,
+        "segments": 16,
+        "sha256": "31ace6afaae75f12c2be1e63b1e505554c8986d47629524e5fffa4a2fe7ccd90",
+        "start": 1774569681965,
+        "stop": 1774656000027,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-27_BTCUSDT_depth20.parquet"
+      }
+    },
+    {
+      "decisions": 1503,
+      "long_sum": -805.6404969137654,
+      "paired": 1483,
+      "short_sum": -1284.2843871112627,
+      "source": {
+        "crossed": 0,
+        "part": "28",
+        "quotes_sha256": "27ea599c8fb8e420fd43273644974ff5d03e5ef4420ca1d0e8b6ccf1b40335b4",
+        "rows": 782323,
+        "segments": 54,
+        "sha256": "c129e5333937de7e51f58ae6b71d0d680f9a42e2011fa9873c1f79b2353789b1",
+        "start": 1774656167565,
+        "stop": 1774742400101,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-28_BTCUSDT_depth20.parquet"
+      }
+    },
+    {
+      "decisions": 1794,
+      "long_sum": -1060.2685815525126,
+      "paired": 1773,
+      "short_sum": -1526.734180931293,
+      "source": {
+        "crossed": 0,
+        "part": "29",
+        "quotes_sha256": "1a68ba31f775a0493575299eeed4abfe9331364b04cba9590218fe3958c37af0",
+        "rows": 783370,
+        "segments": 56,
+        "sha256": "ead698d42f87a7c912efd7bcb6656161a2aa72ae689d4edbc8367e6f1a483b81",
+        "start": 1774742540900,
+        "stop": 1774828800041,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-29_BTCUSDT_depth20.parquet"
+      }
+    },
+    {
+      "decisions": 2123,
+      "long_sum": -1214.7597469455416,
+      "paired": 2119,
+      "short_sum": -1595.2729849328107,
+      "source": {
+        "crossed": 0,
+        "part": "30",
+        "quotes_sha256": "2ddc622e2eed089be8ba4237c03ab335f756dd3f024d3ffdc709a5352b014e3a",
+        "rows": 813598,
+        "segments": 23,
+        "sha256": "5a7d41aec9845951d51b19aecde581651c95144f6587b5c4a298fb92abe97c0e",
+        "start": 1774828952007,
+        "stop": 1774915200015,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-30_BTCUSDT_depth20.parquet"
+      }
+    },
+    {
+      "decisions": 1446,
+      "long_sum": -832.417170676658,
+      "paired": 1444,
+      "short_sum": -1155.3674422480276,
+      "source": {
+        "crossed": 0,
+        "part": "31",
+        "quotes_sha256": "f86601cede332cddbd15c633ecc0ae64e526852619e9a5f5559fb197730ceeaa",
+        "rows": 566497,
+        "segments": 30,
+        "sha256": "f15b0bd36dccf11a337e2880c1cae58b41a5cf4c48a44cc7106c9d67142dac82",
+        "start": 1774915338084,
+        "stop": 1775001600075,
+        "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-31_BTCUSDT_depth20.parquet"
+      }
+    }
+  ],
+  "fee_per_side": 0.5,
+  "improved_files": 14,
+  "increment": 0.26184931323058913,
+  "one_second_net": -0.8005785633874114,
+  "paired": 21853,
+  "positive_long_files": 0,
+  "rule": "agreement",
+  "ten_second_net": -0.5387292501568223,
+  "unmatched": 147,
+  "unpaired": {
+    "1000": {
+      "break_even_side_bps": 0.09957945528533334,
+      "decisions": 22000,
+      "files": 14,
+      "gross_per_trip": 0.19915886378429973,
+      "insufficient_size": 0,
+      "measured": 21939,
+      "midpoint_per_trip": 0.2141743527740181,
+      "net_per_trip": {
+        "0.0": 0.19915886378429973,
+        "0.5": -0.800840901295923,
+        "2.0": -3.8008401965365906
+      },
+      "opportunities": 68746,
+      "positive_gross_files": 14,
+      "unknown_clock": 61
+    },
+    "10000": {
+      "break_even_side_bps": 0.2303994560212732,
+      "decisions": 22000,
+      "files": 14,
+      "gross_per_trip": 0.46079897728898583,
+      "insufficient_size": 0,
+      "measured": 21878,
+      "midpoint_per_trip": 0.47575966514350904,
+      "net_per_trip": {
+        "0.0": 0.46079897728898583,
+        "0.5": -0.5392011643051839,
+        "2.0": -3.539201589087693
+      },
+      "opportunities": 68746,
+      "positive_gross_files": 14,
+      "unknown_clock": 122
+    }
+  }
+}

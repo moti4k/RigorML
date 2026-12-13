@@ -7,7 +7,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from benchmarks.system import repair_report, repair_first
+from benchmarks.system import repair_report, repair_first, btc_horizon
 from ml_system import repair, papers, crossing
 
 
@@ -174,3 +174,28 @@ class QuoteTest(unittest.TestCase):
                                      metrics["insufficient_size"] + metrics["measured"])
             self.assertLess(record["pooled"]["250"]["agreement"]["net_per_trip"]["0.5"], 0)
             self.assertEqual(record["code"], repair_first.digest(Path(crossing.__file__)))
+
+    def test_paired_exits_use_one_signal(self):
+        t = np.arange(14000, 25600, 100)
+        mid = np.where(t >= 25200, 104., np.where(t >= 16200, 103., 100.))
+        x = pd.DataFrame(dict(ms=t, bid=mid-.5, ask=mid+.5, bid_size=np.where(t < 15000,3.,10.),
+                              ask_size=1., bid_five=20., ask_five=4., segment=1))
+        pair = btc_horizon.matched(x)
+        self.assertEqual((pair["decisions"],pair["paired"]), (1,1))
+        self.assertAlmostEqual(pair["short_sum"], 200-.5*2.03)
+        self.assertAlmostEqual(pair["long_sum"], 300-.5*2.04)
+        x.loc[x.ms>=21000,"segment"] = 2
+        failed = btc_horizon.matched(x)
+        self.assertEqual((failed["decisions"],failed["paired"]), (1,0))
+
+    def test_horizon_receipt(self):
+        root = Path(__file__).parents[1]/"crossing"
+        record = json.loads((root/"horizon.json").read_text())
+        rows = record["daily"]
+        self.assertEqual([x["source"]["part"] for x in rows],btc_horizon.PARTS)
+        self.assertEqual(sum(r["paired"] for r in rows),record["paired"])
+        self.assertEqual(sum(r["decisions"]-r["paired"] for r in rows),record["unmatched"])
+        for key,reported in [("short_sum","one_second_net"),("long_sum","ten_second_net")]:
+            self.assertAlmostEqual(sum(r[key] for r in rows)/record["paired"],record[reported])
+        self.assertTrue(all(r["short_sum"] < r["long_sum"] < 0 for r in rows))
+        self.assertFalse(record["clears_hurdle"])

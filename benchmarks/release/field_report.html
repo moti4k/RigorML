@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SuperML 1.2 · Field report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#14203b;font:16px/1.5 system-ui,sans-serif}
+header{background:#121c3b;color:white;padding:28px 0 42px}main,.wrap{width:min(1140px,93%);margin:auto}
+nav,form,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between}
+nav a{color:#c8cdfc;text-decoration:none;margin-left:14px}nav a:hover,a:hover{text-decoration:underline}
+.brand{font-weight:770;letter-spacing:-.4px}.brand i{background:#71e4d1;color:#14203b;font-size:12px;padding:4px 8px;border-radius:4px;font-style:normal;margin-left:6px}
+h1,h2{line-height:1.13;letter-spacing:-.04em;margin:.55em 0 .28em}h1{font-size:clamp(34px,5vw,58px)}h2{font-size:clamp(25px,3vw,34px)}
+h3{margin:0;font-size:19px}p{margin:.6em 0;max-width:83ch}header p{color:#cbd5ef}
+section{padding:32px 0;border-bottom:1px solid #d5dced}small,.muted,label{color:#4b5977;font-size:14px}small{display:block}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600}select,input{font:inherit;background:white;border:1px solid #c5ccdf;border-radius:7px;padding:8px 11px;color:#182344;max-width:100%}form{align-items:flex-end;margin:20px 0}
+a{color:#354bb7}button,select{cursor:pointer}input[type=range]{padding:6px 0;width:180px;accent-color:#435ac2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.box,details,.scroll{background:white;border:1px solid #dce1ed;border-radius:12px}
+.box{padding:17px 20px}.box b{display:block;font:650 clamp(20px,3vw,32px)/1.4 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.scroll{overflow:auto;max-height:430px}table{width:100%;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:11px 15px;text-align:right}
+td:first-child,th:first-child,td:nth-child(2){text-align:left}th{position:sticky;top:0;background:#e8ecfa;z-index:1}td{border-top:1px solid #e8ecf5}tr:hover td{background:#f3f6ff}
+.pos{color:#067360}.neg{color:#ab3645}.chip{font:700 11px system-ui;letter-spacing:.13em;text-transform:uppercase;color:#4a59ae}
+.track{display:flex;height:12px;border-radius:5px;overflow:hidden;background:#d1d9ec;margin:12px 0 20px}.win{background:#098978}.loss{background:#ca5364}.point{color:#0a6c5a;font-weight:700}
+details{margin:9px 0;padding:13px 18px}summary{cursor:pointer;font-weight:650}summary span{margin-right:10px}details p{max-width:93ch}footer{padding:30px 0;color:#52617d}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.box{padding:12px}nav a{margin:0 12px 0 0}form{gap:9px}td,th{padding:9px}label{max-width:100%}}
+</style>
+<header><div class="wrap"><nav><span class="brand">SuperML <i>v1.2</i></span>
+<div><a href="#tasks">Models</a><a href="#costs">Trading</a><a href="#papers">Papers</a></div></nav>
+<h1>What survived a second test?</h1>
+<p>100 classification tasks, six short-horizon rules and 22 papers. Inspect every regression, switch the reference model or vary the cost of a round trip.</p></div></header>
+<main>
+<section id="tasks">
+<span class="chip">01 &nbsp; / &nbsp; Model selection</span><h2>Start with a stronger comparison</h2>
+<p>Each task gets one vote. “Fixed” uses a forest for tables and multiscale contrasts with differences for waveforms. The adaptive model can keep the linear attempt.</p>
+<form>
+<label>Compare against<select id="ref"><option value="fixed">Fixed alternatives</option><option value="linear">Linear attempt</option></select></label>
+<label>Task type<select id="kind"><option value="">All tasks</option><option value="series">Waveform</option><option value="table">Table</option></select></label>
+<label>Wave<select id="wave"><option value="">Both</option><option value="1">First 64</option><option value="2">Next 36</option></select></label>
+<label>Outcome<select id="outcome"><option value="">All results</option><option value="-1">Losses</option><option value="0">Ties</option><option value="1">Wins</option></select></label>
+<label>Find task<input type="search" id="search" placeholder="Name or OpenML ID"></label></form>
+<div class="stats" id="stats" aria-live="polite"></div><div class="track" id="bar"></div>
+<div class="scroll"><table><thead><tr><th>Dataset</th><th>Selected model</th><th>Wave</th><th>Examples</th><th>Reference</th><th>Adaptive</th><th>Change, pp</th></tr></thead><tbody id="grades"></tbody></table></div>
+<p class="muted">Rows run from the largest loss to the largest gain. The two waves contain related sources. Scores measure classification on complete recordings and stratified table splits. They do not measure future returns or an agent leaderboard.</p>
+</section>
+<section id="costs">
+<span class="chip">02 &nbsp; / &nbsp; BTCUSDT</span><h2>How much signal survives costs?</h2>
+<p>One second between entry and exit. Hypothetical orders cross both sides of the recorded book. The comparison uses 0.001 BTC, displayed sizes, a five-second grid and the venue event clock.</p>
+<form>
+<label>Partition<select id="part"><option value="later">Later six files</option><option value="early">First six files</option></select></label>
+<label>Delay<select id="delay"><option>250</option><option>0</option><option>750</option></select></label>
+<label>Fee per side in bp <output id="feeOut"></output><input type="range" min="0" max="2" step=".01" value=".5" id="fee"></label></form>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Measured</th><th>Unresolved</th><th>Mid, bp</th><th>Cross, bp</th><th>Net, bp</th></tr></thead><tbody id="quotes"></tbody></table></div>
+<p class="muted">Delay is in milliseconds. One basis point equals 0.01%. The figures are per measured round trip and exclude unresolved decisions. Quote simulation cannot establish fills or trading profitability. Zero is the abstention hurdle.</p>
+<div class="box"><h3>Did a longer hold fix it?</h3>
+<p id="followup"></p><small>14 subsequent partitions · 15-second decision grid · fixed 250 ms delay · 0.5 bp per side. This separate paired comparison is independent of the sliders above.</small></div>
+</section>
+<section id="papers"><span class="chip">03 &nbsp; / &nbsp; Reading notes</span><h2>Where could the idea fail?</h2>
+<p>Each reading has two PDF locators, a limitation and a proposed test. The tests are research leads. Only an independent result can validate a transfer.</p>
+<form><label>Research area<select id="topic"><option value="">All topics</option></select></label></form><div id="reading"></div></section>
+<footer>SuperML 1.2 · Local report · <a href="https://github.com/moti4k/superml/tree/v1.2.0/benchmarks/system" rel="noreferrer">Protocols and receipts</a></footer>
+</main>
+<script type="application/json" id="data">__REPORT__</script>
+<script>
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+const data=JSON.parse(el("data").textContent);
+function add(host,tag,text,cls=""){const n=document.createElement(tag); n.textContent=text; n.className=cls; host.append(n);return n}
+const f=(v,d=2)=>v.toFixed(d), percent=v=>f(100*v)+"%", signed=v=>(v>0?"+":"")+f(v,3), color=v=>v<0?"neg":v>0?"pos":"";
+function stats(){
+ const active=data.tasks.map(t=>{
+   const fixed=t.fixed_correct[t.kind==="table"?"forest":"levels_changes"], base=val("ref")==="linear"?t.linear:fixed;
+   return {...t,base,d:(t.final-base)/t.test};
+ }).filter(t=>(!val("kind")||val("kind")===t.kind)&&(!val("wave")||Number(val("wave"))===t.wave)&&
+   (val("outcome")===""||Math.sign(t.d)===Number(val("outcome")))&&(t.name+" "+t.id).toLowerCase().includes(val("search").toLowerCase())).sort((a,b)=>a.d-b.d);
+ const n=active.length, w=active.filter(t=>t.d>0).length, l=active.filter(t=>t.d<0).length;
+ const mean=k=>n?percent(active.reduce((sum,t)=>sum+t[k]/t.test,0)/n):"—";
+ el("stats").replaceChildren();el("grades").replaceChildren();el("bar").replaceChildren();
+ for(const [key,value] of [["Tasks",n],["Reference",mean("base")],["Adaptive",mean("final")],["Wins / ties / losses",[w,n-w-l,l].join(" / ")]]){
+   const b=add(el("stats"),"div","","box");add(b,"small",key);add(b,"b",value)
+ }
+ if(!n){add(el("grades"),"tr","No matching tasks");return}
+ for(const [k,v] of [["win",w],["tie",n-w-l],["loss",l]])add(el("bar"),"span","",k).style.width=percent(v/n);
+ for(const t of active){
+   const r=add(el("grades"),"tr","");
+   const name=add(r,"td",t.name); if(t.kind==="table")add(name,"small",t.id);
+   for(const v of [t.selected.replaceAll("_"," + "),t.wave,t.test,percent(t.base/t.test),percent(t.final/t.test)])add(r,"td",v);
+   add(r,"td",signed(100*t.d),color(t.d))
+ }
+}
+function prices(){
+ const rules=data.books[val("part")][val("delay")], fee=Number(val("fee"));
+ el("feeOut").textContent=f(fee);el("quotes").replaceChildren();
+ for(const [name,r] of Object.entries(rules)){
+  if(!r.measured)continue;
+  const sum=r.gross_per_trip-fee*(r.gross_per_trip-r.net_per_trip["2.0"])/2;
+  const row=add(el("quotes"),"tr","");
+  for(const s of [name,r.measured,r.decisions-r.measured,signed(r.midpoint_per_trip),signed(r.gross_per_trip)])add(row,"td",s);
+  add(row,"td",signed(sum),color(sum))
+ }
+}
+for(const t of [...new Set(data.papers.map(p=>p.topic))].sort())add(el("topic"),"option",t).value=t;
+function read(){
+ el("reading").replaceChildren();
+ for(const p of data.papers.filter(p=>!val("topic")||p.topic===val("topic"))){
+   const card=add(el("reading"),"details",""),head=add(card,"summary","");add(head,"span",p.topic,"chip");head.append(p.title);
+   for(const [l,key] of [["Scope","scope"],["Reported","reported"],["Limit","limit"],["Try","test"]]){
+     const line=add(card,"p","");add(line,"strong",l+"  ·  ");line.append(p[key])
+   }
+   for(const a of p.anchors){const link=add(card,"a","p. "+a.page+" · "+a.find);link.href="https://arxiv.org/pdf/"+p.id+"#page="+a.page;link.rel="noreferrer";card.append("　")}
+ }
+}
+for(const form of document.forms)form.onsubmit=e=>e.preventDefault();
+for(const id of ["kind","wave","ref","outcome","search"])el(id).oninput=stats;
+for(const id of ["delay","fee","part"])el(id).oninput=prices;
+const h=data.horizon;
+el("followup").textContent=h.paired.toLocaleString("en-US")+" matched entries. Average simulated net changed from "+signed(h.one_second_net)+" bp at one second to "+signed(h.ten_second_net)+" bp at ten seconds. The longer hold improved "+h.improved_files+" files and cleared zero in "+h.positive_long_files+".";
+el("topic").oninput=read;stats();prices();read();
+</script></html>

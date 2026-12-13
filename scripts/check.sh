@@ -8,6 +8,8 @@ trap 'rm -rf -- "$work"' EXIT
 
 bash scripts/publish.sh --check
 python -m superml doctor
+python -m superml papers --audit
+python -m benchmarks.release.field_report "$work/report.html"
 python -m superml benchmarks
 python -m superml evidence --verify
 python -m benchmarks.system.skill_audit
