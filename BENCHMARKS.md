@@ -55,6 +55,8 @@ The policies used different source panels. Neither passed its promotion gate. Ac
 
 [C100 and C101](benchmarks/system/STACKING.md) test greedy combination. The 12-fit strategy scored 7/6/19 against 32 historical Codex menu choices aggregated from 90 votes. The richer 24-fit strategy scored 6/2/8 against the same-budget feature replacement method on 16 further tasks. Run `python -m benchmarks.system.stack_report` for paired source intervals.
 
+[C102–C104](benchmarks/system/CALIBRATION.md) test probability calibration. Among seven previously studied log-loss tasks the calibrated variant beat the historical Codex menu score six times. On seven additional official text test sets totaling 26,399 examples, calibration improved log loss on five and hurt on two with all top-class predictions unchanged. No new Codex ballots. Reproduce the scores with `python -m benchmarks.system.calibration_report` and the loss breakdown with `python -m benchmarks.system.confidence_audit`.
+
 ## Model search
 
 Each comparison uses the same held population and metric for both arms. A win is any positive difference in the correct direction at stored precision. Win counts do not measure statistical significance. Two seeds on each dataset share a task definition.

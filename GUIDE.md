@@ -53,6 +53,8 @@ With twice the budget on a single-target numerical or mixed table, try [three ma
 
 To test the contribution of an extra member while preserving existing ones, use [greedy stacking](benchmarks/system/STACKING.md). Use `--strategy stack` on three learners or `--strategy feature-stack` for six. Check whether the solution used several models, which metric determined the weights, and whether an isolated decision threshold or calibration test explains a loss.
 
+For class probabilities with `metric` set to `log_loss`, use [`--strategy calibrated`](benchmarks/system/CALIBRATION.md) to isolate the effect of one temperature after voting. In a classification run `python -m superml diagnose RUN` also reports correct and incorrect rows’ contributions, confidence bins and high-confidence error counts. It measures the top class separately from an F1 operating threshold.
+
 ## Your first dataset
 
 Use `python -m superml --help` for all commands. Start with the [demo contract](benchmarks/system/workflow-demo.json). For your own CSV, copy the contract to a new file, set the target and feature allowlist, and choose a split appropriate for deployment. For example, save this as `retention.json` for a dataset with repeated customers and binary labels 0 and 1.

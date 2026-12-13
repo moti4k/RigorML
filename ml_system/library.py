@@ -60,3 +60,31 @@ def fit(task, y, labels, forecasts, names):
             task, y, decision.for_metric(prediction, {"threshold": t}), labels))
     value = score(task, y, decision.for_metric(prediction, rule), labels)
     return dict(models=names, objective=objective, sequence=sequence, rule=rule, development_score=value)
+
+
+def calibrate(task, y, labels, forecasts, stack):
+    """Fit one inverse temperature after averaging. Keep the vote counts fixed."""
+    from scipy.optimize import minimize_scalar
+
+    if task.metric != "log_loss":
+        raise ValueError("Temperature fitting requires log_loss")
+    rule = stack["rule"]
+    if set(rule) != {"parts"}:
+        raise ValueError("Expected unscaled stack probabilities")
+    p = decision.combine(task, forecasts, rule)
+
+    def loss(beta):
+        values = decision.combine(task, [p], {"parts": [1], "temperature": 1. / float(beta)})
+        return score(task, y, values, labels)
+
+    baseline = score(task, y, p, labels)
+    result = minimize_scalar(loss, bounds=(.25, 4.), method="bounded")
+    if not result.success or not np.isfinite(result.fun):
+        raise ValueError("No finite calibration optimum")
+    chosen = dict(rule)
+    if result.fun < baseline - 1e-12:
+        chosen["temperature"] = 1. / float(result.x)
+    output = decision.combine(task, forecasts, chosen)
+    if not np.array_equal(output.argmax(axis=1), p.argmax(axis=1)):
+        raise ValueError("Calibration changed class decisions")
+    return dict(rule=chosen, development_before=baseline, development_after=score(task, y, output, labels))

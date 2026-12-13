@@ -112,9 +112,15 @@ python -m superml solve .superml-runs/test --predict incoming.csv --out forecast
 
 The diagnostic checks paired uncertainty and isolates the decision threshold on F1 tasks. In [one of two 16-task studies](benchmarks/system/DECISION.md#c96--average-over-uncertain-decisions), resampling had 11 wins, 2 ties and 3 losses against our earlier rule. Against plain Codex picking from the original grid it went 7/3/6. Both studies leave the broader comparison open. No model API is needed to run these commands.
 
-For single-target numeric tables, `--strategy features` tests three feature changes against their own controls in 24 fits. [Two studies covering 40 tables](benchmarks/system/FEATURES.md) found that nonlinear ramps helped the linear learner 30 times. The full policy tied a two-seed control on wins, 8 to 8. Use it as an experiment.
+Choose a research strategy before opening test results. The default stays unchanged.
 
-[Greedy stacking](benchmarks/system/STACKING.md) retains the original learners alongside feature variants. The three-model version lost to historical Codex menu choices on 19 of 32 tasks, including all five text tasks. These research modes are opt-in.
+| Question | Strategy | Fits with three folds | Evidence |
+| --- | --- | ---: | --- |
+| Can confidence improve at fixed class decisions? | `calibrated` | 12 | [Log loss improved on five of seven text tasks](benchmarks/system/CALIBRATION.md), with two regressions. |
+| Does a feature help its own learner? | `features` | 24 | [Ramps helped on 30 of 40 tables](benchmarks/system/FEATURES.md). The full policy tied two seeds on wins, 8 to 8. |
+| Do more candidate models help the blend? | `stack` or `feature-stack` | 12 or 24 | [The three-model stack lost to historical Codex menu choices on 19 of 32 tasks](benchmarks/system/STACKING.md). |
+
+For classifiers, `diagnose` separates confidence gains on correct decisions from losses on mistakes. On AG News, log loss improved while the error rate among ≥90% confident predictions rose from 3.2% to 4.8%.
 
 ### Test a plan on your own data
 

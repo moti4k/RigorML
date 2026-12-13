@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from . import decision, feature_search, resampled, sealed, solve, synthesis
+from . import confidence, decision, feature_search, resampled, sealed, solve, synthesis
 from .campaign.blind import digest
 from .fit_budget import sha
 from .sealed import read
@@ -64,7 +64,7 @@ def paired(task, y, labels, units, forecasts, contrasts, draws, seed):
     return dict(selected=point["selected"], comparisons=results, seed=seed, draws=draws, valid=valid, units=total)
 
 
-def inspect(location, *, draws=2000, seed=97):
+def inspect(location, *, draws=2000, seed=97, include_confidence=False):
     """Historical runs are read as signed-off tables. Verify local hashes, row order and grades."""
     folder = location / "solution"
     _, registration = sealed.prepared(location)
@@ -90,9 +90,11 @@ def inspect(location, *, draws=2000, seed=97):
     contrasts = {"incumbent": ["incumbent"], "pooled": ["pooled"]}
     alternatives = []
     neutral = None
+    probabilities = {}
+    ref = next(k for k in ("unscaled", "original", "incumbent") if k in receipt["choices"])
     for role, index in receipt["choices"].items():
         if role not in {"incumbent", "pooled", "transfer", "selected", "original", "replacement",
-                        "raw_stack", *feature_search.SINGLES}:
+                        "raw_stack", "unscaled", *feature_search.SINGLES}:
             if not role.startswith("alternative") or not role[len("alternative"):].isdigit():
                 raise ValueError("Unrecognized forecast role")
             alternatives.append(role)
@@ -109,6 +111,8 @@ def inspect(location, *, draws=2000, seed=97):
             raw = df.drop(columns="decision").to_numpy()
             if not np.array_equal(labels[decision.decisions(raw, rule)], df.decision):
                 raise ValueError("Wrong decisions")
+            if include_confidence and role in (ref, "selected"):
+                probabilities[role] = raw
             value = decision.for_metric(raw, rule)
             if role == "selected" and task.metric == "f1":
                 neutral = raw
@@ -119,7 +123,7 @@ def inspect(location, *, draws=2000, seed=97):
         if score(task, y, value, labels) != result["scores"][role]:
             raise ValueError("Inconsistent grade")
         forecasts[role] = value
-    for role in ("original", "replacement", "raw_stack"):
+    for role in ("original", "replacement", "raw_stack", "unscaled"):
         if role in forecasts:
             contrasts[role] = [role]
     if "raw_stack" in forecasts:
@@ -137,6 +141,8 @@ def inspect(location, *, draws=2000, seed=97):
         contrasts["same_probabilities_at_0.5"] = ["cut_0.5"]
     with threadpool_limits(limits=1):
         estimates = paired(task, y, labels, truth.unit.to_numpy(), forecasts, contrasts, draws, seed)
+    if probabilities:
+        estimates["confidence"] = confidence.compare(y, labels, probabilities["selected"], probabilities[ref], ref)
     return dict(task=task.name, metric=task.metric, split=task.split, held_rows=len(y), freeze=result["freeze"],
                 unit={"group": "group", "iid": "row", "time": "seven observed times"}[task.split],
                 scope="pointwise held uncertainty conditional on frozen predictors", **estimates)
@@ -148,7 +154,7 @@ def main():
     cli.add_argument("--draws", type=int, default=2000)
     cli.add_argument("--seed", type=int, default=97)
     args = cli.parse_args()
-    print(json.dumps(inspect(args.directory.resolve(), draws=args.draws, seed=args.seed),
+    print(json.dumps(inspect(args.directory.resolve(), draws=args.draws, seed=args.seed, include_confidence=True),
                      indent=2, allow_nan=False))
 
 

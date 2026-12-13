@@ -1,0 +1,122 @@
+{
+  "datasets/emotion/test_labels.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/emotion/test_labels.txt",
+    "length": 2842,
+    "sha256": "245072348c711961785be6d395997f97cf7fcda3effeae7805664171dc75f913"
+  },
+  "datasets/emotion/test_text.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/emotion/test_text.txt",
+    "length": 132523,
+    "sha256": "7e1070f5d3e3fcece5bc73680bff9981e90d8f7b2f1009bfe7a01d059d1c6091"
+  },
+  "datasets/emotion/train_labels.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/emotion/train_labels.txt",
+    "length": 6514,
+    "sha256": "987e767d8679e18abdf7de37a6d2bcd0a40a296ddd704e8d515cf0e3033c8d9c"
+  },
+  "datasets/emotion/train_text.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/emotion/train_text.txt",
+    "length": 306630,
+    "sha256": "2c62f67aeb3eac1aea0e5a9c3d0f4bc337992581f3f858061786a1fb4d79d95e"
+  },
+  "datasets/hate/test_labels.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/hate/test_labels.txt",
+    "length": 5940,
+    "sha256": "c14adca6b3627616a835c5ccea8a1cceb0235cd79417257f093eb0e16a69c62f"
+  },
+  "datasets/hate/test_text.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/hate/test_text.txt",
+    "length": 399242,
+    "sha256": "bc4762876a8dd8baa55c3cd7b03108e3231a5d691e80b8b1ef97c5be31b9da9a"
+  },
+  "datasets/hate/train_labels.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/hate/train_labels.txt",
+    "length": 18000,
+    "sha256": "4e8fde025a453a25c94632794254131dedeac4e57228ad64157c41571cc88f71"
+  },
+  "datasets/hate/train_text.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/hate/train_text.txt",
+    "length": 1133852,
+    "sha256": "6572bb3a42143128a5dfa99af8debeb0668e637c34b2d1e3140dac47316fe2c2"
+  },
+  "datasets/irony/test_labels.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/irony/test_labels.txt",
+    "length": 1568,
+    "sha256": "08e2095e1725e74907a380614c220204e356bb46e3e8c93deb74e83e5b15ab38"
+  },
+  "datasets/irony/test_text.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/irony/test_text.txt",
+    "length": 68057,
+    "sha256": "53103da934a7308eee82f05f2a9781a8ea3e88604fdc1e02d3101108505c64be"
+  },
+  "datasets/irony/train_labels.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/irony/train_labels.txt",
+    "length": 5724,
+    "sha256": "fc69e6106c0f1f433a91536e08f83c71a391d7b219f7684d42f243a8089af77d"
+  },
+  "datasets/irony/train_text.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/irony/train_text.txt",
+    "length": 231594,
+    "sha256": "a888125a44f7dfaa25b026318748d0e62cc9a300d20f66eafd62011a19eaea23"
+  },
+  "datasets/offensive/test_labels.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/offensive/test_labels.txt",
+    "length": 1720,
+    "sha256": "41d05a7aa0b01f5dafab21b95adb4f979cb4226c046ff315702774d10dac1605"
+  },
+  "datasets/offensive/test_text.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/offensive/test_text.txt",
+    "length": 126921,
+    "sha256": "25b08c3333c26190f1023961c4508ec9aab24d4722b1a3ea7a6040724c120547"
+  },
+  "datasets/offensive/train_labels.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/offensive/train_labels.txt",
+    "length": 23832,
+    "sha256": "c0b7d6ebdaa4ebcf6fc557ef1e775d92eda160218a0e3b1dd48eb8234dc892a6"
+  },
+  "datasets/offensive/train_text.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/offensive/train_text.txt",
+    "length": 1529074,
+    "sha256": "78a7a32e38b10af7d8970b008bf17f661c8d0a90dad145fa0fa6a944669650db"
+  },
+  "datasets/sentiment/test_labels.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/sentiment/test_labels.txt",
+    "length": 24568,
+    "sha256": "6afb4afe9374d1f983bcf9a7c79b108d0f37fdf020a83f30488309bed215db9d"
+  },
+  "datasets/sentiment/test_text.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/sentiment/test_text.txt",
+    "length": 1156877,
+    "sha256": "09a93a55c63fd93f97485ef7302889d7edb4091cd49733aa37da094f0bfa0675"
+  },
+  "datasets/sentiment/train_labels.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/sentiment/train_labels.txt",
+    "length": 91230,
+    "sha256": "122bfb1732fb6995b0e5c5f726c0ba457c469c3b6e60513007ce5037f23e65d4"
+  },
+  "datasets/sentiment/train_text.txt": {
+    "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/sentiment/train_text.txt",
+    "length": 4970029,
+    "sha256": "368f01052ea6fd8ffc408a2a2e6ac9669e31542581a0396ef16591ea26eb98a6"
+  },
+  "banking_data/test.csv": {
+    "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/test.csv",
+    "length": 239961,
+    "sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d"
+  },
+  "banking_data/train.csv": {
+    "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/train.csv",
+    "length": 839073,
+    "sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b"
+  },
+  "data/ag_news_csv/test.csv": {
+    "url": "https://raw.githubusercontent.com/mhjabreel/CharCnn_Keras/555590db4219b1243abb1918effd6a7425a2d75f/data/ag_news_csv/test.csv",
+    "length": 1857427,
+    "sha256": "521465c2428ed7f02f8d6db6ffdd4b5447c1c701962353eb2c40d548c3c85699"
+  },
+  "data/ag_news_csv/train.csv": {
+    "url": "https://raw.githubusercontent.com/mhjabreel/CharCnn_Keras/555590db4219b1243abb1918effd6a7425a2d75f/data/ag_news_csv/train.csv",
+    "length": 29470338,
+    "sha256": "76a0a2d2f92b286371fe4d4044640910a04a803fdd2538e0f3f29a5c6f6b672e"
+  }
+}

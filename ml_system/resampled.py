@@ -116,7 +116,7 @@ def sampling_units(task, train, rows, folds):
     return rows
 
 
-def fit(location, task, train, table, seed, *, stack=False):
+def fit(location, task, train, table, seed, *, stack=False, calibrate=False):
     """Rebind the forecasts to the exact OOF rows verified by decision.audit."""
     splits = read(location / "public/development-splits.json")
     folds, rows = checked_splits(task, train, splits)
@@ -140,4 +140,6 @@ def fit(location, task, train, table, seed, *, stack=False):
     result = choose(task, y[rows], labels, units, forecasts, [o["rule"] for o in table["options"]], seed=seed)
     if stack:
         result["stack"] = library.fit(task, y[rows], labels, forecasts, table["recipes"])
+        if calibrate:
+            result["calibration"] = library.calibrate(task, y[rows], labels, forecasts, result["stack"])
     return result

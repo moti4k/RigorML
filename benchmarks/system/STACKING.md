@@ -45,6 +45,8 @@ The five text tasks went 0/0/5. Every text panel assigned all 32 votes to the jo
 
 ## Recheck
 
+The archived model locks use [revision 8ef9977](https://github.com/moti4k/superml/tree/8ef9977). Use that revision for the stored predictors. A fresh run on a later revision has a different source fingerprint.
+
 ```bash
 python -m benchmarks.system.stack_report
 ```

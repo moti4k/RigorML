@@ -55,6 +55,8 @@ The primary C99 contrasts were ramps against raw linear and the entire policy ag
 
 ## Reproduce
 
+The original training receipts use [revision 415e7c6](https://github.com/moti4k/superml/tree/415e7c6). For a stored run, use the code revision that created its lock. Later revisions can check the public report and train a fresh run in another directory.
+
 Run `python -m benchmarks.system.feature_report` offline for the aggregate and decision checks. It rechecks the published task list, controls, switches, fit counts, signed gains and archived grades. To refit on macOS with the [pinned packages](../../ml_system/requirements.txt), use separate empty directories. Add `--hide` for any extra copies of the input tables and prior runs. The first step downloads public tables and fits isolated processes. The second opens the locked evaluation data.
 
 ```bash
