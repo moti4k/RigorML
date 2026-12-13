@@ -7,30 +7,48 @@ from pathlib import Path
 
 import pandas as pd
 
-from .campaign import briefing, effects, literature, measured
+from .campaign import briefing, effects, ideas, literature, measured
+from .campaign.notebooks import scope
 from .exploration import describe
 
 
-def research(text, task, metric, group=None, time=None, exclude=()):
+def research(text, task, metric, group=None, time=None, exclude=(), available=(), unavailable=()):
     """No frame is available at this stage. All retrieval is local and source-filtered."""
     if not text.strip() or not metric.strip():
         raise ValueError("Provide the task and evaluation metric")
     cards, digest = briefing.catalog()
-    traits = ["tabular-input", "supervised-" + task]
+    traits = ["tabular-input", "supervised-" + task, *available]
     if group:
         traits.append("repeated-entities")
     if time:
         traits.append("time-order")
     query = text + " " + metric
-    result = briefing.search(cards, query, traits, [], "all", 4, exclude)
-    selected = result["ready"] + result["needs_data"]
+    # A single generic word can otherwise route a numeric table to an image,
+    # simulator or forecasting experiment. Match the task type as well.
+    result = briefing.search(cards, query + " tabular " + task, traits, unavailable, "all",
+                             len(cards), [scope(term) for term in exclude])
+    selected = result["ready"][:5]
+    pending = {"high-cardinality-input"}
+    if task == "classification" and metric.lower().replace(" ", "_") in ("logloss", "log_loss", "nll", "brier"):
+        pending.update({"class-probabilities", "calibration-set"})
+    selected.extend(row for row in result["needs_data"]
+                    if set(row["unverified_capabilities"]) <= pending)
     papers = literature.load_papers(effects.ROOT / "investigation-papers-c85.json")
-    reports = effects.search(query, exclude=exclude, limit=4)
+    # Require a mechanism or scope term. Matching a contest title alone is insufficient.
+    specific = effects.tokens(text) - ideas.PAPER_STOP_WORDS - set(
+        "predict predicting prediction classify estimate task from classification accuracy regression "
+        "model features method using training data label target score improve validation loss "
+        "paired balance values прогноза прогноз модель для предсказать признаков данных".split())
+    reports = [r for r in effects.search(query, exclude=exclude, limit=10000)
+               if specific & effects.tokens(" ".join([r["method"], r["change"], r["control"]]))][:4]
     for card in selected:
+        if card["unverified_capabilities"]:
+            continue
         for record in card["evidence"]:
             if record.get("kind") == "paper_analysis":
                 papers.setdefault(record["id"], record)
-    return dict(catalog_sha256=digest, papers=list(papers.values()), team_reports=reports,
+    return dict(contract=[text, task, metric, group, time, sorted(available), sorted(unavailable)],
+                catalog_sha256=digest, papers=list(papers.values()), team_reports=reports,
                 task_ideas=[{k: row[k] for k in ("id", "mechanism", "experiment", "unverified_capabilities",
                                                   "scope", "competitions")} for row in selected],
                 constraints=["Document collection, release times and prediction unit before feature work.",
@@ -163,7 +181,7 @@ def prioritize(tests_for_data, prior, eda, task, metric, k, time, available, una
         traits.add("high-cardinality-input")
     if traits.intersection(unavailable):
         raise ValueError("Declared capabilities contradict observed roles")
-    links = {"boosted-tree-tuning-control": "boosting", "class-temperature-scaling": "calibration",
+    links = {"class-temperature-scaling": "calibration",
              "pool-infrequent-categories": "category-pooling"}
     evidence = {r["id"]: r for r in prior["task_ideas"]}
     extras = {
@@ -217,8 +235,10 @@ def plan_digest(report):
 
 def plan(text, frame, target, *, task, metric, ids=(), group=None, time=None, reference=None, k=5,
          exclude=(), use_notebooks=True, prior=None, available=(), unavailable=()):
-    prior = research(text, task, metric, group, time, exclude) if prior is None else prior
-    if prior["excluded"] != sorted(set(exclude)):
+    if prior is None:
+        prior = research(text, task, metric, group, time, exclude, available, unavailable)
+    if (prior["excluded"] != sorted(set(exclude)) or
+            prior["contract"] != [text, task, metric, group, time, sorted(available), sorted(unavailable)]):
         raise ValueError("Research scope changed")
     eda = describe(frame, target, task=task, group=group, time=time, ids=ids, reference=reference)
     if not 1 <= k <= 30:
@@ -252,15 +272,19 @@ def html(plan, outcomes=None):
     dev = plan["development"]
     if outcomes is not None and outcomes.get("plan_sha256") != plan["plan_sha256"]:
         raise ValueError("Different plan and outcome receipts")
+    status = "development results" if outcomes is not None else plan["status"]
     out = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">',
+           '<link rel="icon" href="data:,">',
            '<title>SuperML · Development review</title><style>body{font:16px/1.5 system-ui;color:#172d40;'
            'max-width:980px;margin:3em auto;padding:0 1em}h2{border-top:2px solid #16665c;padding-top:1em}'
            'summary{cursor:pointer;padding:7px}b{color:#17665e}table{width:100%;text-align:left}td{padding:4px}'
            'i{background:#207969;display:inline-block;width:7%;margin-right:1px}article{padding:0 1em;'
            'border-left:3px solid #ccdfe0}small{overflow-wrap:anywhere}strong{color:#a73513}</style></head><body>',
-           f'<b>SuperML · {e(plan["status"])}</b><h1>{e(plan["task"])}</h1>',
+           f'<b>SuperML · {e(status)}</b><h1>{e(plan["task"])}</h1>',
            f'<small>{e(plan["plan_sha256"])}</small><h2>1. Research</h2>']
     out.append(f'<p>Target <b>{e(plan["target"])}</b> · {e(plan["objective"])} · {e(plan["metric"])}</p>')
+    if outcomes is not None:
+        out.append('<p><a href="#outcomes">Jump to the paired results ↓</a></p>')
     for p in plan["research"]["papers"]:
         out.append(f'<details><summary>{e(p["title"])}</summary>{e(p["reported_finding"])} '
                    f'{e(p["limitations"])} <a href="{url(p["url"])}">Source</a></details>')
@@ -276,7 +300,7 @@ def html(plan, outcomes=None):
         bars = [int(n) for n in c.get("histogram", c.get("top_counts", []))]
         glyphs = "".join(f'<i title="{v}" style="height:{v*36/max(max(bars),1):.1f}px"></i>' for v in bars)
         out.append(f'<tr><td>{e(key)}</td><td>{int(c["unique"])}</td><td>{c["missing"]:.1%}</td><td>{glyphs}</td></tr>')
-    out.append('</table><h2>3. Matched tests</h2>')
+    out.append('</table><h2 id="outcomes">3. Matched tests</h2>')
     if outcomes is not None:
         out.append(f'<p>{e(outcomes["scope"])}</p><p>{e(outcomes["control"])} · {outcomes["fits"]} fits · '
                    f'{outcomes["shared_control_fits_saved"]} duplicate fits avoided</p>')
@@ -339,7 +363,8 @@ def main():
     parser.add_argument("--no-notebooks", action="store_true")
     args = parser.parse_args()
     try:
-        prior = research(args.text, args.task, args.metric, args.group, args.time, args.exclude)
+        prior = research(args.text, args.task, args.metric, args.group, args.time, args.exclude,
+                         args.available, args.unavailable)
         result = plan(args.text, pd.read_csv(args.csv), args.target, task=args.task, metric=args.metric,
                       group=args.group, time=args.time, ids=args.id, exclude=args.exclude, prior=prior,
                       k=args.k, reference=pd.read_csv(args.contrast) if args.contrast else None,

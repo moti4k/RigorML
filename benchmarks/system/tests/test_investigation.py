@@ -19,6 +19,24 @@ class InvestigationTest(unittest.TestCase):
         self.frame = pd.DataFrame(dict(row=range(16), unit=np.repeat(range(4), 4), t=np.tile(range(4), 4),
             x=[0, 9, 0, 3, 10, 4, 8, 3] * 2, z=list(range(16)), y=[0, 0, 1, 1] * 4))
 
+    def test_capabilities_before_lexical_similarity(self):
+        def read(text, **kw):
+            return investigate.research(text, "classification", "accuracy", **kw)
+        balance = read("Predict balance direction from paired loads and distances")
+        ids = {x["id"] for x in balance["task_ideas"]}
+        self.assertIn("boosted-tree-tuning-control", ids)
+        self.assertTrue(ids.isdisjoint({"local-residual-denoising", "direct-horizon",
+                                      "matched-game-resource-coverage-and-worker-assignment"}))
+        self.assertEqual(balance["team_reports"], [])
+        query = "text classification NB log ratios"
+        allowed = read(query, available=["text-input"])
+        blocked = read(query, unavailable=["text-input"])
+        self.assertIn("nbsvm", [r["id"] for r in allowed["papers"]])
+        self.assertNotIn("nbsvm", [r["id"] for r in blocked["papers"]])
+        self.assertEqual(len(read("DART")["team_reports"]), 2)
+        with self.assertRaises(ValueError):
+            investigate.plan(query, self.frame, "y", prior=balance, task="classification", metric="accuracy")
+
     def test_incomplete_or_same_role(self):
         for kw in [{"time": "y"}, {"group": "unknown"}, {"reference": self.frame}]:
             with self.assertRaises(ValueError):
