@@ -6,7 +6,7 @@ Use the bundled [compressed SQLite snapshot](research-index.sqlite3.gz) to resea
 
 ## Search code and evidence separately
 
-The [notebook archive](NOTEBOOKS.md) adds a parallel, offline search over 84,907 distinct programs. Use `python -m superml notebooks --patterns --method features:tfidf --length 3` for paths, `python -m superml effects DART` for attributed results and `python -m superml measured interactions` for paired measurements. A program may also occur in the historical index. Do not combine counts. The [investigation workflow](../system/INVESTIGATION.md) uses source exclusions, a development audit and a frozen test plan to connect code examples to new evaluations.
+The [notebook archive](NOTEBOOKS.md) adds a parallel, offline search over 85,295 distinct programs. The [research notebook](STUDY.md) adds receiver chains, directly cited methodology and comparisons between different ranks. Use `python -m superml notebooks --patterns --method features:tfidf --length 3` for paths, `python -m superml effects DART` for attributed results and `python -m superml measured interactions` for paired measurements. A program may also occur in the historical index. Do not combine counts. The [investigation workflow](../system/INVESTIGATION.md) uses source exclusions, a development audit and a frozen test plan to connect code examples to new evaluations.
 
 ## Search while planning a task
 

@@ -11,7 +11,7 @@ python -m superml atlas --out atlas.html
 python -m superml atlas --contest house-prices-advanced-regression-techniques --out housing.html
 ```
 
-Open the file in a browser. Use `--language ru` for Russian controls or switch languages on the page. The default file contains the 2,531 programs linked to ranked authors and 63 comparisons reported by teams. Search a method, toggle **With dependencies**, pin a program, then choose another one. The view separates shared methods from methods that occur only on one side. **Team reports** has a separate filter for positive and negative outcomes. Try `DART` and pin either report.
+Open the file in a browser. Use `--language ru` for Russian controls or switch languages on the page. The default file contains the 2,919 programs linked to ranked authors and 63 comparisons reported by teams. Search a method, toggle **With dependencies**, pin a program, then choose another one. The view separates shared methods from methods that occur only on one side. **Team reports** has a separate filter for positive and negative outcomes. Try `DART` and pin either report.
 
 A competition export covers programs tagged to that competition, including authors outside the ranking sample. Repeat `--exclude` to remove protected sources before export. The file embeds derived records and works without a server or external assets. Links to the original material require a connection. A Kaggle link can download source text. Review it before considering any execution.
 
@@ -45,7 +45,7 @@ flowchart LR
 
 The reverse ordering can suggest a useful audit. In [version 160930052](https://www.kaggle.com/kernels/scriptcontent/160930052/download) a TF-IDF result in cell 17 line 4 enters a holdout split at line 5. Find the vocabulary fit and inspect the permissible inputs before deciding whether this is leakage. In [version 381510846](https://www.kaggle.com/kernels/scriptcontent/381510846/download) a grouped split feeds scaling and logistic regression in cell 10. The tasks and data differ. Reproduce the split and fit-scope change on the same task to isolate its effect.
 
-`--patterns` counts each normalized program once for each typed path. Adjacent steps must have different method labels. Three-step paths join at the exact same intermediate site. Repeated calls to a method at different positions cannot bridge a gap. The denominator includes eligible programs with no matching path. The full archive has **5,561 distinct three-site paths in 16,721 programs**. For TF-IDF, 2,690 programs contain a recognized call, 373 have a three-site path involving it and 53 contain the split → TF-IDF → logistic regression path with two explicit value transfers. Only three of 1,628 rolling-window records have a traced three-site path. Inspect the sources wherever coverage is sparse.
+`--patterns` counts each normalized program once for each typed path. Adjacent steps must have different method labels. Three-step paths join at the exact same intermediate site. Repeated calls to a method at different positions cannot bridge a gap. The denominator includes eligible programs with no matching path. The full archive has **5,583 distinct three-site paths in 16,795 programs**. For TF-IDF, 2,705 programs contain a recognized call, 375 have a three-site path involving it and 53 contain the split → TF-IDF → logistic regression path with two explicit value transfers. Only three of 1,653 rolling-window records have a traced three-site path. Inspect the sources wherever coverage is sparse.
 
 ## What changed a score?
 
@@ -56,6 +56,10 @@ For example, the [winning team](https://www.kaggle.com/competitions/um-game-play
 These are attributed reports. The [paired experiments](../system/INVESTIGATION.md) have a separate source of truth. No direction is inferred from which team placed higher, how often an API appears or whether two notebooks use different approaches.
 
 ## Who and what was covered?
+
+The [current combined coverage](STUDY.md#coverage-and-audit-trail) includes a separate C110 and C112 supplement with 388 new programs. The CLI uses the combined index. Counts below describe the reproducible C84 base.
+
+### Original C84 release
 
 [Meta Kaggle v2428](https://www.kaggle.com/datasets/kaggle/meta-kaggle/versions/2428) supplies two lists from `UserAchievements.CurrentRanking`. The **Competitions** and **Scripts** tracks each contribute 250 positions. Scripts covers notebooks and code. There are 478 unique authors after the 22 overlaps.
 

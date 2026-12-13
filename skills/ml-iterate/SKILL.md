@@ -11,6 +11,10 @@ Rank up to three mechanisms. For each, provide the hypothesis, a matched control
 
 Use paired comparisons at the independent unit where appropriate, inspect adverse regimes and sources, and include runtime if it could reverse the shipping choice. Register the comparison before launch. Scale or combine changes only after measuring the individual effects, and record failed as well as successful results.
 
+## Break a plateau
+
+Inspect out-of-fold errors conditioned on information available at prediction. Compare failure frequency and contribution to the actual metric. Ask whether unexpected skill survives a source holdout, clock perturbation and a negative control. Translate a mechanism from a different domain with an explicit failure condition. A reversal after a seasonal change or a new class of events warrants checking support before a wider sweep. Preserve the first model and log the loss even if the next run changes the guard.
+
 ## Decide from predictions
 
 When both models have exported forecasts, compare the same IDs and define the smallest useful gain before opening held scores. In a SuperML checkout, use `python -m superml compare --help` for aligned CSVs. Specify an independent resampling unit or explicitly justify IID rows. Keep uncertainty about the test sample separate from sensitivity to seeds. Report the worst group, the number of groups that regressed, and the cost of each run.

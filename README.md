@@ -59,6 +59,26 @@ Open `.superml-runs/demo/run/result.json`. Our run tied the control at **53.2042
 
 [Bring your own CSV](GUIDE.md#your-first-dataset) · [Task adapters](GUIDE.md#choose-an-adapter) · [Data boundaries](GUIDE.md#data-boundaries)
 
+## Keep the first solution
+
+Ask the agent to save a working model before consulting external recipes. [Challenge](benchmarks/system/CHALLENGE.md) accepts standalone Python scripts. It records every attempt, scores pooled out-of-fold predictions, sends one finalist to confirmation and preserves the original for serving.
+
+Use [Study](benchmarks/campaign/STUDY.md) on development data to investigate what the first model missed. It connects data checks, papers, ranked teams, notebook cells and unsuccessful tests. Open the HTML locally.
+
+```bash
+python -m superml study "Forecast demand with changing seasons" --html research.html
+python -m superml study --contrasts --contest m5-forecasting-accuracy
+python -m superml atlas --out code.html
+```
+
+| Evidence | What you can inspect |
+| --- | --- |
+| **85,295 programs** · 722 contest tags | 39,614 code graphs with 343,205 dependency edges |
+| **2,478 top-ten posts** · 538 competitions | Within-contest differences between distinct ranks in 334 competitions |
+| **988 programs inspected for call chains** | 5,177 chains with cell locations and potential look-ahead checks |
+
+These catalogs overlap. Author ranks, final team placements and measured effects describe different evidence.
+
 ## Solution explorer
 
 Search **3,318 sources from 626 contests** with Python and the standard library. Select a contest to compare teams, open a source and turn one difference into a local experiment. No account or API key required.
@@ -88,6 +108,8 @@ In a [retrospective comparison](benchmarks/system/METRIC-POLICY.md), an ordinary
 
 The interval for net wins per task spans zero. These tasks helped shape the rule. A separate [12-dataset test](benchmarks/system/METRIC-POLICY.md#c105--does-every-fold-need-to-agree) found that pooled calibration beat SuperML’s transfer rule on 11 tasks. Requiring agreement from every fold made it worse on eight.
 
+[A separate test of the protected original](benchmarks/system/CHALLENGE.md) ran 192 fits on nine public datasets across 16 splits. The system kept the original 14 times, won once and lost once. The loss came after a seasonal change. This comparison used one fixed agent-authored solution and additional training for alternatives. A fair end-to-end comparison against fresh agents at equal budgets remains open.
+
 **MLE-bench** · Seven of 75 tasks have local pilots. Four cleared a reference medal threshold on all three seeds. SuperML has no official agent rank. [Task scores, estimated placements, agent reviews and FLAML comparisons](BENCHMARKS.md)
 
 ## Choose a workflow
@@ -115,11 +137,11 @@ The [field guide](GUIDE.md) lists the supported runners. Bring your own trainer 
 |-------|-------------|
 | [ml-competition](skills/ml-competition/SKILL.md) | Analyze a competition solution, audit its evidence, and turn promising techniques into controlled ML experiments. |
 | [ml-debug](skills/ml-debug/SKILL.md) | Diagnose ML failures, regressions, and silent data or configuration errors using discriminating checks. |
-| [ml-experiment](skills/ml-experiment/SKILL.md) | Use when starting, logging, or reviewing ML experiments — maintains a persistent experiment journal with hypotheses, results, and learnings across sessions |
+| [ml-experiment](skills/ml-experiment/SKILL.md) | Register a controlled ML comparison, record successes and failures, and carry scoped lessons into later experiments. |
 | [ml-iterate](skills/ml-iterate/SKILL.md) | Rank the next ML experiments from prior results, uncertainty, and deployment constraints. |
 | [ml-plan](skills/ml-plan/SKILL.md) | Design ML training and deployment workflows with explicit data boundaries, checks, and resource limits. |
 | [ml-research](skills/ml-research/SKILL.md) | Research ML techniques and compare approaches using primary sources and project evidence. |
-| [ml-trading](skills/ml-trading/SKILL.md) | Research and test trading signals, LLM forecasts, portfolio rules and execution in HFT, crypto, prediction markets and other financial markets. Use for an offline backtest, signal audit or paper ledger. |
+| [ml-trading](skills/ml-trading/SKILL.md) | Research and test trading signals, forecast probabilities, portfolio rules and execution in HFT, crypto, prediction markets and other financial markets. Use for an offline backtest, signal audit or paper ledger. |
 | [ml-verify](skills/ml-verify/SKILL.md) | Verify ML code, loss math, configurations, evaluation, and inference before expensive runs. |
 | [using-superml](skills/using-superml/SKILL.md) | Choose the next step for an ML task, from data inspection and research to training, evaluation and deployment. |
 <!-- END_SKILLS_TABLE -->

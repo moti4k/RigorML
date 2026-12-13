@@ -10,3 +10,7 @@ Start from the exact error, first failing step, package versions, hardware, and 
 Rank a few hypotheses by evidence and cost to falsify. For each, state the expected observation and an isolated diagnostic. Use a minimal reproducer, a single batch, or a synthetic fixture when possible. For divergence, inspect non-finite inputs, loss components, gradient scales, and update sequence. For memory, identify peak allocation by phase. For quality regressions, check data and scorer parity before tuning.
 
 Apply the narrowest fix supported by the evidence and rerun the failing path. Report the verified effect, residual uncertainty, and any unrun checks. Record learned facts in the experiment journal.
+
+## When validation wins but deployment loses
+
+Reproduce the exact metric, mask and weights from the same raw predictions. Inspect availability clocks and cohort support before tuning. Decompose the loss by operating state, population share, label maturity and independent source. For each adverse state distinguish fewer eligible examples from a larger conditional error. A signal in a later period becomes a new hypothesis. Preserve the measured loss and reserve a different period for its test. See the [seasonal reversal](../../benchmarks/system/CHALLENGE.md).

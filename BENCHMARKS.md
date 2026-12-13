@@ -10,6 +10,8 @@ The [original comparison](benchmarks/release/comparisons.json) and [seventh refe
 
 | Question | Matched comparison | Result |
 |---|---|---|
+| Can research improve an agent's original model? | [Nine datasets and 16 panels](benchmarks/system/CHALLENGE.md), 192 fits and a separate audit | One improvement, one regression, 14 retained originals. Extra compute for alternatives |
+| Does short-term direction translate to an executable gain? | [Five level-one books](benchmarks/system/MICROSTUDY.md), one historical day | Queue sign gave +0.066 basis points on the midpoint and −3.509 crossing both sides at 100 ms. Quote diagnostic only |
 | Can an agent pick a rule from the metric alone? | [32 historical tasks](benchmarks/system/METRIC-POLICY.md) with 90 recorded Codex choices | 16 wins, four ties and 12 losses. The interval spans zero |
 | Does pooled calibration help? | [12 PMLB datasets](benchmarks/system/consensus-results.json), two seeds per dataset | 11 wins over the SuperML transfer control and one loss |
 | Should all folds have to agree? | Same forecasts, with and without a veto | Four wins and eight losses for the veto |

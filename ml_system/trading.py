@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / "skills/ml-trading/references/library.json"
 KINDS = ("experiment", "docs", "study", "preprint", "code", "example", "report", "claim")
 ALIASES = {
-    "астра": "astra", "криптовалюте": "crypto", "криптоактивов": "crypto", "bitcoin": "crypto", "btc": "crypto", "eth": "crypto", "крипте": "crypto", "gpt": "llm", "модель": "llm", "агент": "agent", "агенты": "agent",
+    "астра": "astra", "криптовалюте": "crypto", "криптоактивов": "crypto", "bitcoin": "crypto", "btc": "crypto", "eth": "crypto", "крипте": "crypto", "gpt": "llm", "ллм": "llm", "нейросеть": "neural",
     "очереди": "queue", "стакану": "lob", "заявки": "orders", "заявок": "orders",
     "meme": "memecoin", "ohlcv": "ohlc", "бэктест": "backtest", "бэктеста": "backtest",
     "ассеты": "assets", "риск": "risk", "просадка": "drawdown", "плечо": "margin",
@@ -25,7 +25,9 @@ ALIASES = {
     "криптовалют": "crypto", "спот": "spot", "фьючерсы": "futures",
     "фандинг": "funding", "perps": "perpetual", "perp": "perpetual",
     "полимаркет": "polymarket", "калши": "kalshi", "мемкоины": "memecoin",
-    "мемкоин": "memecoin", "memecoins": "memecoin", "сигнал": "signal",
+    "акций": "stocks", "акции": "stocks", "мемкоинах": "memecoin", "мемкоинов": "memecoin",
+    "мемкоин": "memecoin", "солана": "solana", "солане": "solana", "микроструктура": "lob",
+    "микроструктуры": "lob", "микроструктуру": "lob", "microstructure": "lob", "memecoins": "memecoin", "сигнал": "signal",
     "полимаркете": "polymarket", "арбитраж": "arbitrage", "скальпинг": "hft",
     "лимитка": "limit", "рынки": "markets", "предсказаний": "prediction",
     "моментум": "momentum", "тренд": "trend", "волатильность": "volatility",
@@ -35,7 +37,7 @@ TRACKS = {
     "llm": ("astra llm agent debate".split(), "point_in_time prompts outcomes",
             "Compare blinded probabilities with a simple rule and 0.5 on every decision.",
             "Check model identity, tool calls, repeated generations and publication cutoffs."),
-    "spot": ("spot crypto momentum trend reversal volatility allocation".split(), "daily_closes",
+    "spot": ("spot crypto momentum trend reversal volatility allocation equities stocks".split(), "daily_closes",
              "trading rules. Compare timing and selection at matched exposure.",
              "Reject stale inputs and check dead listings, turnover and forced liquidation."),
     "limits": ("ohlc barriers limit".split(), "ohlc orders",
@@ -122,17 +124,19 @@ def market_tracks(query):
     specific = {"trading", "трейдинг", "трейдинга", "backtest", "crypto", "lob", "hft", "ohlc",
                 "polymarket", "kalshi", "amm", "memecoin", "solana", "defi", "equities", "stocks"}
     if words & specific:
-        return select_tracks(query)
+        return select_tracks(query) or ["spot"]
     if re.search(r"\b(prediction markets?|рын(?:ок|ке|ки) предсказаний|funding rates?|"
                  r"perpetual (?:futures?|swaps?|basis)|stock market|market (?:returns?|volatility))\b",
                  query.casefold().replace("-", " ")):
-        return select_tracks(query)
+        return select_tracks(query) or ["spot"]
     return []
 
 
 def select_tracks(query):
     q = tokens(query)
     names = [name for name, (hints, *_) in TRACKS.items() if q.intersection(hints)]
+    if "llm" in names and not q.intersection({"llm", "astra", "debate"}):
+        names.remove("llm")
     if "binary" in names and not q.intersection({"kalshi", "polymarket", "markets", "market", "binary"}):
         names.remove("binary")
     if "hft" in names and "binary" in names and not q.intersection({"hft", "queue", "latency"}):

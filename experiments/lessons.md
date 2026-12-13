@@ -37,3 +37,9 @@ A verified team rank can coexist with a discarded method. Inspect the cited span
 ## C108 · A finer threshold search can lose recall
 
 Separate the probability model, ensemble weights and decision cutoff. Preserve tied scores as a block. In [six historical F1 panels](../benchmarks/system/threshold-c108.json) a finer median-fold cutoff lost on both SMS repeats. Measure precision and recall on the same held units and retain the original operating point as a control.
+
+## 2026-12-13 · Production support and research provenance
+
+- In [C109](../benchmarks/system/CHALLENGE.md), summer evidence did not support a reliable autumn switch. Record missing regimes, the count of distinct temporal blocks and the original model before confirming. Test any new fallback prospectively.
+- In [C110 and C112](../benchmarks/campaign/STUDY.md), a negative shift in one program constructed its target. Check the downstream consumer and release clock. Similar lag families occurred in distinct notebooks. Do not equate program counts with independent replication.
+- In [C111](../benchmarks/system/MICROSTUDY.md), a small signed midpoint change disappeared when both sides crossed the spread. Hold eligibility, entry delay and quote age fixed when comparing signals. Keep missing intervals visible and evaluate passive queues separately.

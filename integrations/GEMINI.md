@@ -8,7 +8,7 @@ each recommendation and record failed experiments as well as improvements.
   Source · `skills/ml-competition/SKILL.md`
 - **ml-debug** — Diagnose ML failures, regressions, and silent data or configuration errors using discriminating checks.
   Source · `skills/ml-debug/SKILL.md`
-- **ml-experiment** — Use when starting, logging, or reviewing ML experiments — maintains a persistent experiment journal with hypotheses, results, and learnings across sessions
+- **ml-experiment** — Register a controlled ML comparison, record successes and failures, and carry scoped lessons into later experiments.
   Source · `skills/ml-experiment/SKILL.md`
 - **ml-iterate** — Rank the next ML experiments from prior results, uncertainty, and deployment constraints.
   Source · `skills/ml-iterate/SKILL.md`
@@ -16,7 +16,7 @@ each recommendation and record failed experiments as well as improvements.
   Source · `skills/ml-plan/SKILL.md`
 - **ml-research** — Research ML techniques and compare approaches using primary sources and project evidence.
   Source · `skills/ml-research/SKILL.md`
-- **ml-trading** — Research and test trading signals, LLM forecasts, portfolio rules and execution in HFT, crypto, prediction markets and other financial markets. Use for an offline backtest, signal audit or paper ledger.
+- **ml-trading** — Research and test trading signals, forecast probabilities, portfolio rules and execution in HFT, crypto, prediction markets and other financial markets. Use for an offline backtest, signal audit or paper ledger.
   Source · `skills/ml-trading/SKILL.md`
 - **ml-verify** — Verify ML code, loss math, configurations, evaluation, and inference before expensive runs.
   Source · `skills/ml-verify/SKILL.md`

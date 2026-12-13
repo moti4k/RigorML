@@ -1,0 +1,9 @@
+version	cell	lines	observation	test
+115125741	10	1	The negative shift constructs a next-period target within a county. A flag by itself would misclassify it as a feature leak.	Trace every later use. Purge training rows whose one-step outcomes mature after the cutoff.
+115125741	5	2	A grouped lag is followed by a backward fill on the resulting series.	Mutate future rows and the adjacent county. Require earlier predictors to remain unchanged. Compare with a missing indicator.
+154475693	14	21-31	Grouped momentum and spread changes coexist with a five-row mid-price difference without an explicit group at that call.	Check actual row ordering and session boundaries. Perturb one instrument, then compare the affected rows in another instrument.
+253402793	11	33-39	A shared window generates per-stock lag, relative move and difference features.	Compare each transformation alone. Track denominators near zero and reset state on session changes.
+153211630	9	33-39	The same family of calls appears at another location in a different program.	Cluster related recipes before counting support. Compare event count windows to wall-clock windows.
+216310265	7	43-53	The weighted score uses the second moment around zero in its denominator.	Recompute from pooled residual and target sums on a fixture with nonzero mean. Standard centered R-squared can rank alternatives differently across panels.
+216310265	8	49	A forward fill is followed by a zero fallback in the callback input path.	Test isolated symbols, mixed-symbol batches and prefix equivalence. Availability order and symbol order need separate checks.
+246871835	2	152-175	Multiple learners accept sample weights through separate fit paths.	Check one weighted row against a replicated-row control where the objective permits it. Compare the same learner with uniform weights under temporal holdout.

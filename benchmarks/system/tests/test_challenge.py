@@ -50,6 +50,30 @@ class ChallengeTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             p.contract(bad, self.x)
 
+    def test_variable_label_delay(self):
+        df = pd.concat([self.x, self.x], ignore_index=True)
+        df["known"] = df.t - 1
+        df["resolved"] = df.t + 4
+        df.loc[60, "resolved"] = 145
+        df.loc[130, "resolved"] = 150
+        cfg = p.contract(dict(self.cfg, available_at="known", label_end="resolved"), df)
+        self.assertEqual(cfg["task"]["features"], ["a", "season"])
+        parts, folds = p.partition(df, cfg)
+        dev, confirm, audit = (df.iloc[parts[k]] for k in ("dev", "confirm", "audit"))
+        self.assertNotIn(60, dev.t.values)
+        self.assertNotIn(130, confirm.t.values)
+        for a, b in [(dev, confirm), (confirm, audit), *[(dev.iloc[a], dev.iloc[b]) for a, b in folds]]:
+            self.assertLess(a.resolved.max(), b.t.min())
+            self.assertTrue((a.t.value_counts() == 2).all())
+        with self.assertRaisesRegex(ValueError, "released"):
+            p.partition(df.assign(known=df.t + 1), cfg)
+        with self.assertRaisesRegex(ValueError, "released"):
+            p.clock_values(df.assign(known=df.t + 1), cfg, serving=True)
+        dates = df.copy()
+        for col in ("t", "resolved", "known"):
+            dates[col] = pd.to_datetime(dates[col], unit="s", utc=True).astype(str)
+        self.assertEqual(p.partition(dates, cfg)[1], folds)
+
     def test_latest_fold_and_evidence(self):
         cfg = p.contract(self.cfg, self.x)
         control = dict(pooled=1, folds=[1., 1., 1.])
@@ -75,6 +99,11 @@ class ChallengeTest(unittest.TestCase):
     def test_full_path(self):
         r = self.start()
         self.assertEqual((r.arms/"control/entry.py").read_text(), SIMPLE)
+        r.research(brief="Forecast demand ahead")
+        saved = c.read(self.root / "refined.json")
+        self.assertEqual(saved["control"], r.result("control")["model"])
+        self.assertIn("original_errors", saved["study"]["structure"])
+        self.assertTrue((self.root / "refined.study.html").is_file())
         with self.assertRaises(ValueError):
             r.audit()
         with self.assertRaises(ValueError):

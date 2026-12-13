@@ -306,10 +306,11 @@ def main():
             raise ValueError("Use --length with --patterns")
         if args.patterns and (args.query or args.edges_only):
             raise ValueError("Use --method for path filtering. Programs without edges stay in the denominator.")
+        from .expanded import Expanded
+        db = Expanded()
         if args.stats:
-            result = summary()
+            result = dict(combined=db.report["combined"], supplement=db.report["supplement"], original=summary())
         else:
-            db = Catalog()
             if args.verify:
                 result = db.verify()
             elif args.patterns:

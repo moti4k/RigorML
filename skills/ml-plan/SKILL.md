@@ -11,6 +11,12 @@ description: Design ML training and deployment workflows with explicit data boun
 - Verify versioned API behavior against official docs or the installed implementation. Calculate batch size, update count, and memory estimates from the actual configuration when relevant. State assumptions for estimates.
 - Preflight with a tiny end-to-end run. Confirm outputs with the production entry point and metric. Include recovery, reproducibility, and a final deployment performance check.
 
+## Design a comparison that can fail
+
+On an end-to-end job, save the unconstrained first solution before examining outside recipes. Review the development examples it gets wrong. Run [study](../../benchmarks/campaign/STUDY.md) or inspect the report from [challenge](../../benchmarks/system/CHALLENGE.md). Trace every proposed input from observation to release, join, transform and decision. With repeated sessions, include unavailable states, inactive decisions and rejected actions. Reserve an independent check before searching.
+
+Write down one explanation based on the data, a competing mechanism from another field, and a negative control that should destroy only the suspected signal. Prefer the cheapest test that separates them. Verify supported regimes for a switch to a new model. A chronological gap in row count can fail when label lifetimes vary.
+
 ## Separate the training and decision budgets
 
 Reserve held labels before testing alternatives. For a classifier, distinguish ranking, calibration and the operating point. For regression, specify the loss scale and how multiple outputs count. For a generative or retrieval pipeline, separate candidate generation from reranking and score against the same requests. Write down what can change after the base predictors are fixed, its search cost and what would justify the extra serving cost.

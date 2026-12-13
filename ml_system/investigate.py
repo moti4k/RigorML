@@ -248,8 +248,8 @@ def plan(text, frame, target, *, task, metric, ids=(), group=None, time=None, re
     audits, proposals = prioritize(tests(eda, task, metric, k=30, group=group, time=time),
                                     prior, eda, task, metric, k, time, available, unavailable)
     if use_notebooks:
-        from .campaign.notebooks import Catalog
-        catalog = Catalog()
+        from .campaign.expanded import Expanded
+        catalog = Expanded()
     for test in proposals:
         test["local_test"] = measured.measured(test["id"], exclude) if task == "classification" and not time else None
         test["reports"] = [r for r in effects.search(test["method"], exclude=exclude, limit=64)

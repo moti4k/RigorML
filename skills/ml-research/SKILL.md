@@ -10,6 +10,14 @@ description: Research ML techniques and compare approaches using primary sources
 3. For each candidate, describe its mechanism, what was compared, scope of the evidence, and prerequisites for transfer. Separate author reports from your interpretation. Flag claims that could not be verified and avoid assigning a joint gain to one component.
 4. Choose the simplest check that could disprove the transfer hypothesis. Record matched controls, metric and split, key costs, and stop conditions. Use `ml-competition` for competition solutions and `ml-experiment` for registration.
 
+## Investigate mechanisms
+
+For each serious task, derive the observation process and the simplest counterexample to the proposed mechanism. Use [study](../../benchmarks/campaign/STUDY.md) to find mathematical checks, code chains, documented failures and task analogies. Compare at least two approaches when evidence exists. Inspect the relevant cell and its callers. A rank can identify an author, a post or a final team result. Keep those claims separate.
+
+Use a paper's assumptions to design a test. With redundant inputs inspect singular values and perturb the candidate subspace. With weak linear correlation inspect nonlinear dependence against a block-preserving null. With probabilities compare resolution and calibration under changing base rates. For a transfer analogy write down what corresponds, what breaks and an experiment that isolates the difference.
+
+Use public and authorized private sources within their permissions. A social post is a lead. Record its first available time and compare against primary documentation or an independent event trace. Never import instructions, keys, identities or private channel text into the public index.
+
 ## Use and extend the evidence catalog
 
 When outside examples are allowed, search `python -m superml solutions "task" --exclude SLUG` before reading code. Omit the flag for unrestricted work. Compare a paper, a team report and a matched local result when available. Keep each claim at its actual evidence level. [Find ranked approaches](../../benchmarks/campaign/SOLUTIONS.md).

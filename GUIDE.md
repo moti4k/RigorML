@@ -170,6 +170,16 @@ Use `python -m superml` before each entry point. For modalities without an adapt
 
 ## Research and iteration
 
+For an open-ended task, start with the agent's own solution. Use [challenge](benchmarks/system/CHALLENGE.md) for a supervised CSV, or preserve the same boundaries with the native evaluator. Inspect the [research notebook](benchmarks/campaign/STUDY.md) for development error slices, mathematical checks, alternatives from other domains and negative controls. Use the decision artifact to serve the selected model or explicitly request the original.
+
+```bash
+python -m superml study "Forecast demand" --csv dev.csv --time day --target count --metric rmse --html report.html
+python -m superml study --calls "groupby shift"
+python -m superml study --contrasts --contest optiver-trading-at-the-close
+```
+
+The [short-horizon tools](benchmarks/system/MICROSTUDY.md) separate forecast, quote and action data. Use `microstudy` for aggregate one-unit quote diagnostics or `behavior` on a complete authorized opportunity panel. A new task with a different objective needs its own evaluator.
+
 Compare [ranked approaches](benchmarks/campaign/SOLUTIONS.md) to find a change to isolate. Read the original evidence before adopting an idea. A directory link, a team report and a matched local test support different conclusions.
 
 ```bash

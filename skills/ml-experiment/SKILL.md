@@ -1,141 +1,36 @@
 ---
 name: ml-experiment
-description: Use when starting, logging, or reviewing ML experiments — maintains a persistent experiment journal with hypotheses, results, and learnings across sessions
+description: Register a controlled ML comparison, record successes and failures, and carry scoped lessons into later experiments.
 ---
 
-# Experiment Journal
+# Keep a reproducible experiment journal
 
-Externalize your experimental reasoning. Every ML project is a sequence of hypotheses tested — this skill makes that sequence visible, persistent, and learnable.
+Read the project's existing evaluator, journal and lessons before spending a search budget. Reuse its tracker when available. Otherwise append to `experiments/journal.md` and `experiments/lessons.md` in the target project. Keep private datasets, raw traces, credentials, weights and user-specific paths out of public records.
 
-## The Iron Law
+## Before measurement
 
-```
-NO NEW EXPERIMENT WITHOUT LOGGING THE HYPOTHESIS FIRST
-```
+Record one short entry per comparison or prespecified batch. Give it an ID and a timestamp.
 
-If you're about to change a hyperparameter, swap a dataset, try a new architecture, or modify a training recipe — write down what you expect to happen and why BEFORE running it. This is how you learn from experiments instead of just running them.
+- Define the decision to change, the mechanism, a competing explanation and the cheapest observable difference between them.
+- Pin input versions, features available at prediction, label maturity, unit of independence, metric formula, direction and minimum useful gain. Separate exploration, confirmation and final assessment. List previous exposure to these tasks.
+- Save the original solution including code, split and prediction digests, fit scope, actual estimator and a working inference command. Mark a historical replay, retrospective choice or proxy baseline explicitly.
+- Specify the challenger, changed factors, all planned variants, data and compute budgets, uncertainty method, deployment limits, adverse slice, rejection rule and stopping condition. If multiple factors change, attribute a result to the complete recipe.
+- Cite the source and what it establishes. Record one internally derived test even when the archive suggests several approaches. Preserve blind-task restrictions.
 
-## File Structure
+For a supported CSV and a new script use [challenge](../../benchmarks/system/CHALLENGE.md) to create attempt receipts before fitting. For other tasks retain equivalent evidence with the native evaluator. A planning request can end with a hypothesis and missing evidence.
 
-Maintain these files in the project root (create if they don't exist):
+## When evidence arrives
 
-```
-experiments/
-├── journal.md    — Running experiment log (append-only)
-└── lessons.md    — Distilled patterns and rules (curated)
-```
+Append measured results or the concrete failure. Report the control and challenger on matched units, signed gain, uncertainty, regimes, elapsed time, memory, cost, failures and which artifact the decision retained. Record failed trials and censored cases in the denominator. Preserve the earlier entry if the plan changes. Separate post-hoc diagnostics from tests that were registered in advance.
 
-## Phases
+| Decision | Matched control | Falsification |
+| --- | --- | --- |
+| A lag improves a forecast | Last released value at each origin | Shift publication times, purge immature labels and hold out the next regime |
+| An event probability is usable | Unadjusted probabilities on the same events | Check Brier, log loss and reliability by event family |
+| A short-horizon signal is executable | Lagged signal on the same eligible grid | Compare observable quotes after delay and costs, keeping missing exits visible |
+| A new image representation transfers | Same source-group split and crop policy | Leave out one acquisition site and measure performance on small structures |
+| A larger adapter helps | Same supported tasks, prompt budget and decoding | Hold out source families and compare inference cost and quality |
 
-### Phase 1: Before Any Experiment — Log the Hypothesis
+## Carry one decision forward
 
-Before changing anything or running anything new:
-
-1. Read `experiments/journal.md` (if it exists) to see what's been tried
-2. Write a new entry:
-
-```markdown
-### YYYY-MM-DD HH:MM — [Experiment Name]
-
-**Status**: PLANNED
-
-**Hypothesis**: [What you expect to happen and why]
-**Change**: [Exactly what's being modified — one variable at a time]
-**Config**:
-- key_param_1: old_value → new_value
-- key_param_2: value (unchanged)
-**Expected outcome**: [Specific metric target or qualitative expectation]
-**Baseline**: [Current best metric to beat]
-```
-
-**Gate**: Entry is written before any code runs. No exceptions.
-
-### Phase 2: After the Experiment — Log the Result
-
-Once results are in:
-
-1. Update the journal entry:
-
-```markdown
-**Status**: COMPLETED
-**Actual outcome**: [What actually happened — metrics, behavior]
-**Delta**: [How this compared to expectation — better/worse/different than expected]
-**Duration**: [Wall time, GPU hours]
-**Learning**: [One sentence — what this taught you]
-**Next**: [What to try based on this result]
-```
-
-**Gate**: Result is logged before starting the next experiment.
-
-### Phase 3: Before the Next Iteration — Review History
-
-Before proposing or starting the next experiment:
-
-1. Read `experiments/journal.md` — scan recent entries
-2. Check: Has this exact approach been tried before? What happened?
-3. Read `experiments/lessons.md` — are there rules that apply?
-4. Only then propose the next experiment
-
-**Gate**: You can articulate why this experiment is different from previous attempts.
-
-### Phase 4: Periodically — Distill Lessons
-
-After every 3-5 experiments, or when a pattern emerges:
-
-1. Review recent journal entries for patterns
-2. Add rules to `experiments/lessons.md`:
-
-```markdown
-## Lessons
-
-- [YYYY-MM-DD] [Context]: [Lesson]. Source: [user correction / experiment result / KB finding]
-  Example: "2024-03-15 QLoRA: alpha/r ratio matters more than absolute rank for 7B models. Source: experiments showed r=32/alpha=64 outperformed r=64/alpha=64"
-
-## Rules (hard-won)
-
-- NEVER [thing that always fails] because [reason]. Learned: [date]
-- ALWAYS [thing that always works] when [condition]. Learned: [date]
-```
-
-**Gate**: Lessons file has been updated before closing out a series of experiments.
-
-## After This
-
-- Starting a new experiment? Loop back to Phase 1.
-- Need ideas for what to try next? Invoke **ml-iterate** — it reads your journal and proposes ranked options.
-- Debugging a failed experiment? Invoke **ml-debug** — include the journal entry as context.
-- Want to verify a config before running? Invoke **ml-verify** — catch mistakes before wasting GPU time.
-
-## Anti-Patterns
-
-| Mistake | Why it happens | What to do instead |
-|---------|---------------|-------------------|
-| Running without logging | "I'll just try this quick thing" | Even quick experiments get logged — they compound into knowledge |
-| Changing multiple variables | "Let me also bump the LR while I'm at it" | One variable per experiment. Otherwise you can't attribute the result. |
-| Not recording the baseline | "I'll remember what the old score was" | Write the baseline metric in the entry. Memory is unreliable. |
-| Skipping the review step | "I know what I tried before" | Read the journal. You'll find experiments you forgot about. |
-| Never distilling lessons | "The journal has everything" | A 200-entry journal is noise. Lessons are signal. Distill regularly. |
-
-## Examples
-
-**Starting a fine-tuning experiment:**
-```
-User: "Let's try QLoRA with rank 64 instead of 32"
-Agent: [Reads experiments/journal.md]
-Agent: [Writes new entry with hypothesis: "Higher rank captures more task-specific features, expecting +2% accuracy"]
-Agent: [Proceeds with implementation]
-```
-
-**After getting results:**
-```
-User: "Training finished, eval accuracy went from 78% to 81%"
-Agent: [Updates journal entry with actual outcome, delta (+3% vs expected +2%), learning]
-Agent: [Suggests next experiment based on result]
-```
-
-**Before next iteration:**
-```
-User: "What should we try next?"
-Agent: [Reads journal — sees rank 64 worked, rank 16 didn't, data augmentation untested]
-Agent: [Invokes ml-iterate with full history context]
-```
+Summarize what changed, applicable populations, conditions where the result reversed, unresolved risks and the next observation that could refute the lesson. Include source IDs and the time boundary. Reuse a lesson as a hypothesis. Opened audit results belong to development for future choices. Return the decision to `ml-iterate` or send an invariant failure to `ml-debug`.

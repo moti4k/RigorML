@@ -1,6 +1,6 @@
 ---
 name: ml-trading
-description: Research and test trading signals, LLM forecasts, portfolio rules and execution in HFT, crypto, prediction markets and other financial markets. Use for an offline backtest, signal audit or paper ledger.
+description: Research and test trading signals, forecast probabilities, portfolio rules and execution in HFT, crypto, prediction markets and other financial markets. Use for an offline backtest, signal audit or paper ledger.
 ---
 
 # Test a market hypothesis
@@ -17,12 +17,18 @@ Start with the exact decision the user needs to make. Keep this workflow offline
 When the SuperML checkout is available, run these offline commands from its root. Use the user's inputs in their project. The installed skill also works from the checklists and the [research library](references/library.json) alone.
 
 ```bash
-python -m superml trading plan "LLM crypto volatility" --have daily_closes
+python -m superml trading plan "crypto volatility" --have daily_closes
 python -m superml trading research "queue latency" --limit 4
 python -m superml trading verify
 ```
 
 Read one closely matched failure as well as a positive lead. A catalog entry describes a comparison to try. Check `kind`, `url` and any implementation before relying on it. To inspect unaudited accounts explicitly use `--kind claim`. Record discrepancies as questions to test. No number of mentions establishes an effect.
+
+## Short horizons and observable behavior
+
+Read [market diagnostics](../../benchmarks/system/MICROSTUDY.md) for a one-day failure and the two offline commands. Separate signed mid-price movement, feasible crossing, uncertain passive fills and actual net cash. In prediction markets verify the settlement predicate, fees, complementary sides and unresolved outcomes. On chain distinguish local first observation, inclusion, commitment, fork changes and usable proceeds. Include failed routes, inactive pools, launch selection and unavailable exits.
+
+For authorized action histories define the full opportunity set and inactivity first. Match earlier observable market states, compare to lagged activity and a within-state placebo on later sessions, then evaluate feasible execution separately. Public fills alone cannot establish unobserved intent, hidden inventory or returns. Keep identities out of reports.
 
 ## Freeze one comparison
 

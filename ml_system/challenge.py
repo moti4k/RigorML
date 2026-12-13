@@ -82,6 +82,7 @@ def start(root, csv, cfg, script, idea, *, mode="strict", hide=()):
         write(root / "folds.json", folds)
         seal(root / "run.json", dict(config=cfg, source=str(csv), source_sha256=source_hash, isolation=mode,
                                       hidden=hidden, files=files, labels=labels, folds=sha(root / "folds.json"),
+                                      excluded_rows=len(frame)-sum(map(len, parts.values())),
                                       rows={k: len(v) for k, v in parts.items()}))
         run = Run(root)
         return run.fit(CONTROL, "original", idea, script=script)
@@ -174,6 +175,9 @@ class Run:
                 shutil.copyfile(arm / "model.joblib", work / "model.joblib")
                 verify(work / "model.joblib", saved["model"])
                 data = feature_frame(data, self.task)
+            else:
+                # The worker does not need release metadata, the absolute clock, or excluded inputs.
+                data = data.loc[:, [*self.cfg["task"]["features"], self.task.target]]
             write(work / "job.json", dict(task=self.cfg["task"], labels=self.run["labels"], splits=folds,
                                           action="predict" if folds is None else "fit",
                                           seed=self.cfg["seed"], recipe=info["recipe"]))
@@ -267,12 +271,28 @@ class Run:
                                   exclude=self.cfg["exclude"])
         geometry = structure.analyze(dev[columns], task.target, time=task.time, group=task.group,
                                      classification=task.classification, seed=self.cfg["seed"])
+        geometry["original_errors"] = structure.error_slices(
+            dev, task, read(verify(self.root / "folds.json", self.run["folds"])),
+            np.load(self.arms / CONTROL / "oof.npy", allow_pickle=False), self.labels)
+        from .campaign import study
+        capabilities = ["development", "folds", "target"]
+        if task.classification:
+            capabilities.append("class_labels")
+        if task.time:
+            capabilities.append("ordered")
+        if task.text:
+            capabilities.append("text")
+        if geometry["numeric_total"]:
+            capabilities.append("numeric")
+        dossier = study.build(report["task"], exclude=self.cfg["exclude"], have=capabilities,
+                              time=task.time, metric=task.metric, geometry=geometry)
+        path.with_suffix(".study.html").write_text(study.render(dossier), encoding="utf-8")
         research = report["research"]
         summary = {k: len(research[k]) for k in ("papers", "team_reports", "solution_paths", "task_ideas")}
-        summary.update(status=report["status"], tests=[h["id"] for h in report["hypotheses"]],
+        summary.update(routes=dossier["routes"], status=report["status"], tests=[h["id"] for h in report["hypotheses"]],
                        has_prior=bool(previous))
         path.with_suffix(".html").write_text(investigate.html(report), encoding="utf-8")
-        seal(path, dict(structure=geometry, control=original["model"], run=self.id, summary=summary, report=report, prior=previous))
+        seal(path, dict(study=dossier, control=original["model"], run=self.id, summary=summary, report=report, prior=previous))
         return summary
 
     def nominate(self):
@@ -388,6 +408,7 @@ class Run:
     def predict(self, csv, output, baseline=False):
         name = CONTROL if baseline or not self.decision.exists() else self.choice()["selected"]
         frame = pd.read_csv(csv)
+        policy.clock_values(frame, self.cfg, serving=True)
         mask = self.fallback_mask(frame, "serve") if name != CONTROL else np.zeros(len(frame), bool)
         pred = self.worker(name, frame)
         if mask.any():
@@ -406,7 +427,7 @@ class Run:
         for name in names:
             file = self.arms / name / "result.json"
             states[name] = read(file)["status"] if file.exists() else "incomplete"
-        return dict(rows=self.run["rows"], isolation=self.run["isolation"], arms=states,
+        return dict(rows=self.run["rows"], excluded_rows=self.run.get("excluded_rows"), isolation=self.run["isolation"], arms=states,
                     fit_charge=len(names)*(self.cfg["folds"]+1), budget=self.cfg["max_fits"],
                     decision=self.choice() if self.decision.exists() else None,
                     audit=read(self.report) if self.report.exists() else None)

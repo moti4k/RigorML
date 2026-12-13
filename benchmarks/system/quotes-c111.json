@@ -1,0 +1,372 @@
+{
+  "AAPL": {
+    "sha256": "b50994786f2996ae3c349d6b11a07b412c981a417a17ece44f068f9e12e45058",
+    "events": 118497,
+    "scenarios": [
+      {
+        "grid": 4680,
+        "eligible": 3119,
+        "evaluated": 2829,
+        "unmeasured": 290,
+        "seconds": {
+          "step": 5.0,
+          "delay": 0.1,
+          "horizon": 1.0,
+          "max_age": 2.0
+        },
+        "fee_bps_per_side": 0.0,
+        "results": {
+          "queue": {
+            "nonzero": 2513,
+            "signed_mid_bps": 0.005401488553967269,
+            "cross_bps": -2.349065245897487,
+            "after_fee_bps": -2.349065245897487
+          },
+          "flow": {
+            "nonzero": 2213,
+            "signed_mid_bps": 0.03889583525634239,
+            "cross_bps": -2.035757319676844,
+            "after_fee_bps": -2.035757319676844
+          },
+          "lagged_queue": {
+            "nonzero": 2511,
+            "signed_mid_bps": -0.019651032616204604,
+            "cross_bps": -2.3574492446766118,
+            "after_fee_bps": -2.3574492446766118
+          }
+        },
+        "scope": "Common observed intervals, neutral contributes zero. Missing exits remain unknown. Venue clocks omit feed delay. No queue, fills, inventory, impact, borrow or profit estimates."
+      },
+      {
+        "grid": 4680,
+        "eligible": 3119,
+        "evaluated": 2709,
+        "unmeasured": 410,
+        "seconds": {
+          "step": 5.0,
+          "delay": 0.5,
+          "horizon": 1.0,
+          "max_age": 2.0
+        },
+        "fee_bps_per_side": 0.0,
+        "results": {
+          "queue": {
+            "nonzero": 2404,
+            "signed_mid_bps": -0.005256359542716682,
+            "cross_bps": -2.362651139254053,
+            "after_fee_bps": -2.362651139254053
+          },
+          "flow": {
+            "nonzero": 2114,
+            "signed_mid_bps": 0.02447950418445394,
+            "cross_bps": -2.0514304846621894,
+            "after_fee_bps": -2.0514304846621894
+          },
+          "lagged_queue": {
+            "nonzero": 2404,
+            "signed_mid_bps": -0.004470574264455938,
+            "cross_bps": -2.350981626005341,
+            "after_fee_bps": -2.350981626005341
+          }
+        },
+        "scope": "Common observed intervals, neutral contributes zero. Missing exits remain unknown. Venue clocks omit feed delay. No queue, fills, inventory, impact, borrow or profit estimates."
+      }
+    ]
+  },
+  "AMZN": {
+    "sha256": "60f646b628ef73edd37aacde208c992c2454a0012c437a191a0d9cf20b84fd10",
+    "events": 57515,
+    "scenarios": [
+      {
+        "grid": 4680,
+        "eligible": 1771,
+        "evaluated": 1414,
+        "unmeasured": 357,
+        "seconds": {
+          "step": 5.0,
+          "delay": 0.1,
+          "horizon": 1.0,
+          "max_age": 2.0
+        },
+        "fee_bps_per_side": 0.0,
+        "results": {
+          "queue": {
+            "nonzero": 1286,
+            "signed_mid_bps": 0.03263494485409337,
+            "cross_bps": -5.3655297224306056,
+            "after_fee_bps": -5.3655297224306056
+          },
+          "flow": {
+            "nonzero": 1029,
+            "signed_mid_bps": 0.05551935481751195,
+            "cross_bps": -4.225720046295746,
+            "after_fee_bps": -4.225720046295746
+          },
+          "lagged_queue": {
+            "nonzero": 1282,
+            "signed_mid_bps": -0.028371158924581395,
+            "cross_bps": -5.332376744175018,
+            "after_fee_bps": -5.332376744175018
+          }
+        },
+        "scope": "Common observed intervals, neutral contributes zero. Missing exits remain unknown. Venue clocks omit feed delay. No queue, fills, inventory, impact, borrow or profit estimates."
+      },
+      {
+        "grid": 4680,
+        "eligible": 1771,
+        "evaluated": 1296,
+        "unmeasured": 475,
+        "seconds": {
+          "step": 5.0,
+          "delay": 0.5,
+          "horizon": 1.0,
+          "max_age": 2.0
+        },
+        "fee_bps_per_side": 0.0,
+        "results": {
+          "queue": {
+            "nonzero": 1182,
+            "signed_mid_bps": 0.012392836358747905,
+            "cross_bps": -5.359036767374727,
+            "after_fee_bps": -5.359036767374727
+          },
+          "flow": {
+            "nonzero": 916,
+            "signed_mid_bps": 0.03861528153284239,
+            "cross_bps": -4.142151432147199,
+            "after_fee_bps": -4.142151432147199
+          },
+          "lagged_queue": {
+            "nonzero": 1173,
+            "signed_mid_bps": -0.04046377828584117,
+            "cross_bps": -5.335394304319756,
+            "after_fee_bps": -5.335394304319756
+          }
+        },
+        "scope": "Common observed intervals, neutral contributes zero. Missing exits remain unknown. Venue clocks omit feed delay. No queue, fills, inventory, impact, borrow or profit estimates."
+      }
+    ]
+  },
+  "GOOG": {
+    "sha256": "34ec126261ac19831972f47edd8ab874d52d93b54a9ab623ee4ce89d3f90f5cc",
+    "events": 49482,
+    "scenarios": [
+      {
+        "grid": 4680,
+        "eligible": 1695,
+        "evaluated": 1286,
+        "unmeasured": 409,
+        "seconds": {
+          "step": 5.0,
+          "delay": 0.1,
+          "horizon": 1.0,
+          "max_age": 2.0
+        },
+        "fee_bps_per_side": 0.0,
+        "results": {
+          "queue": {
+            "nonzero": 1123,
+            "signed_mid_bps": 0.04260823859487091,
+            "cross_bps": -4.394593900062431,
+            "after_fee_bps": -4.394593900062431
+          },
+          "flow": {
+            "nonzero": 888,
+            "signed_mid_bps": 0.055736383695980295,
+            "cross_bps": -3.462618076233458,
+            "after_fee_bps": -3.462618076233458
+          },
+          "lagged_queue": {
+            "nonzero": 1139,
+            "signed_mid_bps": 0.04113767581709797,
+            "cross_bps": -4.380149662421305,
+            "after_fee_bps": -4.380149662421305
+          }
+        },
+        "scope": "Common observed intervals, neutral contributes zero. Missing exits remain unknown. Venue clocks omit feed delay. No queue, fills, inventory, impact, borrow or profit estimates."
+      },
+      {
+        "grid": 4680,
+        "eligible": 1695,
+        "evaluated": 1187,
+        "unmeasured": 508,
+        "seconds": {
+          "step": 5.0,
+          "delay": 0.5,
+          "horizon": 1.0,
+          "max_age": 2.0
+        },
+        "fee_bps_per_side": 0.0,
+        "results": {
+          "queue": {
+            "nonzero": 1034,
+            "signed_mid_bps": 0.05099589127872628,
+            "cross_bps": -4.396498479313193,
+            "after_fee_bps": -4.396498479313193
+          },
+          "flow": {
+            "nonzero": 795,
+            "signed_mid_bps": 0.025627821497995498,
+            "cross_bps": -3.4076735449248776,
+            "after_fee_bps": -3.4076735449248776
+          },
+          "lagged_queue": {
+            "nonzero": 1053,
+            "signed_mid_bps": 0.02547149308630443,
+            "cross_bps": -4.446845478891247,
+            "after_fee_bps": -4.446845478891247
+          }
+        },
+        "scope": "Common observed intervals, neutral contributes zero. Missing exits remain unknown. Venue clocks omit feed delay. No queue, fills, inventory, impact, borrow or profit estimates."
+      }
+    ]
+  },
+  "INTC": {
+    "sha256": "e081fde3506cb383f38d018d4a9b49db8b0ebc059ec504c96d02bc82c32d0acd",
+    "events": 404986,
+    "scenarios": [
+      {
+        "grid": 4680,
+        "eligible": 4037,
+        "evaluated": 3905,
+        "unmeasured": 132,
+        "seconds": {
+          "step": 5.0,
+          "delay": 0.1,
+          "horizon": 1.0,
+          "max_age": 2.0
+        },
+        "fee_bps_per_side": 0.0,
+        "results": {
+          "queue": {
+            "nonzero": 3902,
+            "signed_mid_bps": 0.09703457117950563,
+            "cross_bps": -3.651171842732451,
+            "after_fee_bps": -3.651171842732451
+          },
+          "flow": {
+            "nonzero": 3380,
+            "signed_mid_bps": 0.0406095280422307,
+            "cross_bps": -3.2054734912226106,
+            "after_fee_bps": -3.2054734912226106
+          },
+          "lagged_queue": {
+            "nonzero": 3902,
+            "signed_mid_bps": 0.021772512462254295,
+            "cross_bps": -3.7255017548981706,
+            "after_fee_bps": -3.7255017548981706
+          }
+        },
+        "scope": "Common observed intervals, neutral contributes zero. Missing exits remain unknown. Venue clocks omit feed delay. No queue, fills, inventory, impact, borrow or profit estimates."
+      },
+      {
+        "grid": 4680,
+        "eligible": 4037,
+        "evaluated": 3847,
+        "unmeasured": 190,
+        "seconds": {
+          "step": 5.0,
+          "delay": 0.5,
+          "horizon": 1.0,
+          "max_age": 2.0
+        },
+        "fee_bps_per_side": 0.0,
+        "results": {
+          "queue": {
+            "nonzero": 3844,
+            "signed_mid_bps": 0.09207632464355582,
+            "cross_bps": -3.6517008759109033,
+            "after_fee_bps": -3.6517008759109033
+          },
+          "flow": {
+            "nonzero": 3331,
+            "signed_mid_bps": 0.049452834164127484,
+            "cross_bps": -3.193339429704944,
+            "after_fee_bps": -3.193339429704944
+          },
+          "lagged_queue": {
+            "nonzero": 3844,
+            "signed_mid_bps": 0.021008822857413692,
+            "cross_bps": -3.722294116060101,
+            "after_fee_bps": -3.722294116060101
+          }
+        },
+        "scope": "Common observed intervals, neutral contributes zero. Missing exits remain unknown. Venue clocks omit feed delay. No queue, fills, inventory, impact, borrow or profit estimates."
+      }
+    ]
+  },
+  "MSFT": {
+    "sha256": "613f9638c95b4b04894d046f784ac7bb7cbc0744f5bd873ee2d67d2cb7570928",
+    "events": 411409,
+    "scenarios": [
+      {
+        "grid": 4680,
+        "eligible": 3719,
+        "evaluated": 3442,
+        "unmeasured": 277,
+        "seconds": {
+          "step": 5.0,
+          "delay": 0.1,
+          "horizon": 1.0,
+          "max_age": 2.0
+        },
+        "fee_bps_per_side": 0.0,
+        "results": {
+          "queue": {
+            "nonzero": 3440,
+            "signed_mid_bps": 0.10265678158561559,
+            "cross_bps": -3.206878366333126,
+            "after_fee_bps": -3.206878366333126
+          },
+          "flow": {
+            "nonzero": 2861,
+            "signed_mid_bps": 0.04247392027164786,
+            "cross_bps": -2.711461681253038,
+            "after_fee_bps": -2.711461681253038
+          },
+          "lagged_queue": {
+            "nonzero": 3441,
+            "signed_mid_bps": 0.01748385944006856,
+            "cross_bps": -3.294391846274838,
+            "after_fee_bps": -3.294391846274838
+          }
+        },
+        "scope": "Common observed intervals, neutral contributes zero. Missing exits remain unknown. Venue clocks omit feed delay. No queue, fills, inventory, impact, borrow or profit estimates."
+      },
+      {
+        "grid": 4680,
+        "eligible": 3719,
+        "evaluated": 3350,
+        "unmeasured": 369,
+        "seconds": {
+          "step": 5.0,
+          "delay": 0.5,
+          "horizon": 1.0,
+          "max_age": 2.0
+        },
+        "fee_bps_per_side": 0.0,
+        "results": {
+          "queue": {
+            "nonzero": 3348,
+            "signed_mid_bps": 0.09610280239088898,
+            "cross_bps": -3.2148809064909507,
+            "after_fee_bps": -3.2148809064909507
+          },
+          "flow": {
+            "nonzero": 2767,
+            "signed_mid_bps": 0.04792415092937305,
+            "cross_bps": -2.6884670039594463,
+            "after_fee_bps": -2.6884670039594463
+          },
+          "lagged_queue": {
+            "nonzero": 3349,
+            "signed_mid_bps": 0.021426364971849517,
+            "cross_bps": -3.291000881136988,
+            "after_fee_bps": -3.291000881136988
+          }
+        },
+        "scope": "Common observed intervals, neutral contributes zero. Missing exits remain unknown. Venue clocks omit feed delay. No queue, fills, inventory, impact, borrow or profit estimates."
+      }
+    ]
+  }
+}

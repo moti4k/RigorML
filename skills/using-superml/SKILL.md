@@ -20,6 +20,14 @@ Read the relevant skill for the current task. Start by checking the repository's
 
 Ground claims in primary sources, installed version information, and local measurements when available. Put citations next to the claims they support. Mark assumptions and missing evidence explicitly. Prefer a small controlled check when a missing fact changes the decision. Follow the user's constraints on network access, compute, and deployment.
 
+## Choose the evaluator before the toolkit
+
+Read the metric and the data-generating process before choosing a framework. Determine the information available at the decision, independent unit, intervention, horizon and cost of errors. A demand forecast needs rolling origins. A probability needs resolved outcomes. A market action additionally needs observable quotes, fills and costs. A neural training stack is appropriate only where the representation and constraints justify it.
+
+For a complete solution, preserve the agent's own first model before importing leaderboard recipes. With a supported CSV run [challenge](../../benchmarks/system/CHALLENGE.md) using the host's script, then its research step. Otherwise save native code, predictions and a runnable export. Keep the original accessible throughout. Investigate development data, propose an independent mechanism and a transfer from another domain, screen matched alternatives and confirm a single frozen finalist. A user seeking only research needs no training run.
+
+Run [study](../../benchmarks/campaign/STUDY.md) on the task and development data when outside research is permitted. It links mathematical checks, papers, ranked comparisons, source locations and measured reversals. Follow primary links and check for newer work. Use the smallest relevant evidence set. For solution-blind work skip retrieval until the plan is frozen and follow its exclusions.
+
 ## From a brief to a decision
 
 For a new project, summarize the prediction or decision unit, the metric and its direction, the inputs available at decision time, the evaluation population and the resource limit. State any unresolved assumption that could change the split or model choice. For an existing project, recover these from code and run records first.

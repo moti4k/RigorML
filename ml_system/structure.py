@@ -128,3 +128,48 @@ def analyze(frame, target, *, time=None, group=None, classification=False, seed=
             flags.append("inspect_sign_reversal")
         report["associations"].append(dict(column=c, pearson=r, distance_correlation=dc, chunks=parts, flags=flags))
     return report
+
+
+def error_slices(frame, task, folds, prediction, labels):
+    """Diagnose held development errors without touching the confirmation partition."""
+    from .task import feature_frame
+    rows = np.concatenate([val for _, val in folds])
+    data = frame.iloc[rows]
+    y = task.target_values(data)
+    x = feature_frame(data, task)
+    masks = {"missing_input": x.isna().any(axis=1).to_numpy(),
+             "repeated_input": x.duplicated(keep=False).to_numpy()}
+    if task.classification:
+        col = np.searchsorted(labels, y)
+        loss = -np.log(np.clip(prediction[np.arange(len(y)), col], 1e-15, 1))
+        measure = "diagnostic_log_loss"
+        masks["high_confidence"] = prediction.max(axis=1) >= .9
+    else:
+        if task.metric == "rmsle":
+            loss = (np.log1p(y)-np.log1p(np.maximum(0, prediction)))**2
+        elif task.metric == "log_rmse":
+            loss = (np.log(y)-np.log(np.maximum(prediction, np.finfo(float).tiny)))**2
+        else:
+            loss = (y-prediction)**2
+        measure = "squared_error_on_metric_scale"
+        masks["large_prediction"] = np.abs(prediction) >= np.quantile(np.abs(prediction), .9)
+    unseen = np.zeros(len(rows), dtype=bool)
+    cursor = 0
+    inputs = feature_frame(frame, task)
+    for i, (tr, val) in enumerate(folds):
+        mask = np.zeros(len(rows), dtype=bool)
+        mask[cursor:cursor+len(val)] = True
+        masks[f"fold_{i}"] = mask
+        for c in inputs.columns[:48]:
+            train = inputs[c].iloc[tr]
+            if train.nunique(dropna=False) <= 64:
+                unseen[cursor:cursor+len(val)] |= ~inputs[c].iloc[val].isin(train).to_numpy()
+        cursor += len(val)
+    masks["unseen_state"] = unseen
+    total = float(loss.sum())
+    summary = {}
+    for key, mask in masks.items():
+        summary[key] = dict(rows=int(mask.sum()), mean_loss=float(loss[mask].mean()) if mask.any() else None,
+                            share=float(loss[mask].sum()/total) if total else None)
+    return dict(rows=len(rows), metric=measure, mean_loss=float(loss.mean()), slices=summary,
+                scope="Development-only slices can overlap. They do not replace the primary score.")

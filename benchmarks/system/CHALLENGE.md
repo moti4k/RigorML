@@ -46,9 +46,15 @@ python -m superml challenge predict run --csv future.csv --out predictions.csv
 python -m superml challenge predict run --csv future.csv --out original.csv --baseline
 ```
 
-Substitute the host's own `--script initial.py` for the example. Challengers can also supply `--script alternative.py`. Implement `fit(x, y, *, metric, seed)` with fold-local transforms and return a joblib-serializable object. Regression requires `predict`. Classification requires `predict_proba`, sorted `classes_` and one probability per class. Predictions follow input order. Use the same class and feature order at serving. The CSV adapter supports tabular and short text tasks with one target. It assumes rowwise predictions. Stateful inference, overlapping labels of varying duration, mixed group/time constraints, retrieval, generation and vision need a native evaluator with equivalent checks.
+Substitute the host's own `--script initial.py` for the example. Challengers can also supply `--script alternative.py`. Implement `fit(x, y, *, metric, seed)` with fold-local transforms and return a joblib-serializable object. Regression requires `predict`. Classification requires `predict_proba`, sorted `classes_` and one probability per class. Predictions follow input order. Use the same class and feature order at serving. The CSV adapter supports tabular and short text tasks with one target. It assumes rowwise predictions. Stateful inference, mixed group/time constraints, retrieval, generation and vision need a native evaluator with equivalent checks.
 
 Use `--origin paper|competition|prior` with `--source` or `--origin data|independent`. Preserve one idea derived from the error analysis and one from a different mechanism if budget permits. Inspect `research.html` and `research.json` for development checks, papers and competition paths. A corrected `research --brief` is recorded separately before any challenger. A prior completed run can supply hypotheses via `research --prior OTHER_RUN` on a different file with a matching split, objective and modality. Review semantic compatibility. With `exclude` set to contest slugs, this memory is disabled. Skip retrieval altogether if the protocol requires full blindness.
+
+## Delayed inputs and variable label maturity
+
+For a chronological contract optionally add top-level `"available_at": "published"` and `"label_end": "resolved"`. Store the latest actual release time of any input in `published` and the time when the full target could be computed in `resolved`. Use one numeric time unit or unambiguous UTC timestamps throughout. Release cannot follow the decision. A serving file must include the release and decision clocks when the release check is configured. It never needs targets or their future timestamps.
+
+The runner applies the fixed gap, then removes every training instant with at least one label unavailable strictly before the next partition begins. This also applies between confirmation and audit and inside each development fold. Equal timestamps stay together. The status shows total excluded outer rows. These checks rely on correctly reconstructed clocks. A raw event timestamp cannot establish when a revision arrived. The original C109 sample did not include these additional columns.
 
 ## How a replacement earns its place
 

@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 
 from . import effects
-from .notebooks import Catalog, link, scope
+from .notebooks import link, scope
+from .expanded import Expanded
 
 
 def dataset(catalog, *, exclude=(), contest=None):
@@ -43,7 +44,7 @@ def main():
     parser.add_argument("--exclude", action="append", default=[], help="Remove a contest before serialization")
     args = parser.parse_args()
     try:
-        data = dataset(Catalog(), exclude=args.exclude, contest=args.contest)
+        data = dataset(Expanded(), exclude=args.exclude, contest=args.contest)
         with args.out.open("x", encoding="utf-8") as file:
             file.write(render(data, args.language))
         print(json.dumps(dict(programs=len(data["programs"]), reports=len(data["reports"]))))

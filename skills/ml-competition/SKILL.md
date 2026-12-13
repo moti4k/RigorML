@@ -14,6 +14,8 @@ description: Analyze a competition solution, audit its evidence, and turn promis
 
 Deliver a concise analysis with source anchors, the strongest supported lessons, open questions, and ranked tests. When asked for structured output, use the requested schema.
 
+When outside evidence is permitted, run `python -m superml study --contrasts --contest SLUG` for line-anchored differences between top-ten accounts. Use `study --calls "groupby shift"` or `study --review-sites` with the same exclusions to inspect explicit call chains. Trace suspected leakage to predictors versus label construction. Verify rankings independently of a notebook author's ranking and check whether an idea was only mentioned or actually evaluated.
+
 ## Review an archive with several ranks
 
 After any required freeze, run `python -m superml solutions --contest SLUG` from the checkout. Compare steps across teams, identify one difference and hold the other steps fixed. A community listing needs verification. A method mention may describe a failed attempt. Use the [source guide](../../benchmarks/campaign/SOLUTIONS.md) for exclusions, exact source lines and controls.

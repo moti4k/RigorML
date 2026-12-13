@@ -2,6 +2,7 @@
 import math
 
 import numpy as np
+import pandas as pd
 from sklearn.model_selection import GroupKFold, KFold, StratifiedGroupKFold, StratifiedKFold, TimeSeriesSplit
 
 from .diagnose import paired
@@ -10,7 +11,7 @@ from .sealed import task_from
 from .task import feature_frame, score
 
 DEFAULTS = dict(folds=3, seed=42, max_fits=12, margin=0., min_units=8, time_block=7,
-                exclude=[], guard=[], brief="", timeout=1800)
+                exclude=[], guard=[], brief="", timeout=1800, available_at=None, label_end=None)
 EPS = 1e-12
 
 
@@ -35,6 +36,14 @@ def contract(config, frame):
         raise ValueError("Declare the split key appropriate to the split")
     if task.target in {task.time, task.group} or type(task.gap) is not int:
         raise ValueError("Invalid split key or gap")
+    clocks = [cfg[k] for k in ("available_at", "label_end") if cfg[k] is not None]
+    if clocks:
+        if not task.time or any(not isinstance(c, str) or not c or c not in frame for c in clocks):
+            raise ValueError("Release and label clocks require named columns and a time split")
+        if len(set(clocks)) != len(clocks) or set(clocks) & {task.target, task.time, task.text, *task.features}:
+            raise ValueError("Keep the clock columns separate from the task inputs")
+        cfg["task"] = {**cfg["task"], "drop": list(dict.fromkeys([*task.drop, *clocks]))}
+        task = task_from(cfg)
     task.validate(frame)
     # Pin the serving schema, including the inputs excluded from model fitting.
     cfg["task"] = {**cfg["task"], "features": list(feature_frame(frame, task).columns)}
@@ -52,10 +61,32 @@ def keys(frame, task):
     return np.arange(len(frame))
 
 
+def clock_values(frame, cfg, *, serving=False):
+    """Use one numeric unit or one parsed UTC clock throughout a panel."""
+    available = cfg.get("available_at")
+    maturity = None if serving else cfg.get("label_end")
+    if not available and not maturity:
+        return None, None
+    cols = list(filter(None, (cfg["task"]["time"], available, maturity)))
+    if not set(cols) <= set(frame) or frame[cols].isna().any().any():
+        raise ValueError("Missing decision or event clock")
+    values = time_key(pd.concat([frame[c] for c in cols], ignore_index=True))
+    if values.isna().any():
+        raise ValueError("Unusable event clock")
+    blocks = dict(zip(cols, np.split(values.to_numpy(), len(cols))))
+    decision = blocks[cols[0]]
+    if available and (blocks[available] > decision).any():
+        raise ValueError("A feature was released after the decision")
+    if maturity and (blocks[maturity] < decision).any():
+        raise ValueError("A label matured before its decision")
+    return decision, blocks.get(maturity)
+
+
 def partition(frame, cfg):
     """Split twice without using labels. CV indices refer exclusively to development rows."""
     task = task_from(cfg)
-    units = keys(frame, task)
+    clock, end = clock_values(frame, cfg)
+    units = keys(frame, task) if clock is None else clock
     unique = np.unique(units)
     n = cfg["folds"]
     if task.time:
@@ -74,6 +105,19 @@ def partition(frame, cfg):
     remaining, audit = cut(unique)
     remaining, confirm = cut(remaining)
     dev = order[np.isin(units[order], remaining)]
+    def purge(train, test):
+        if end is None:
+            return train
+        # Drop a complete decision instant if any of its outcomes is still unknown.
+        late = units[train][end[train] >= units[test].min()]
+        kept = train[~np.isin(units[train], late)]
+        if not len(kept):
+            raise ValueError("No matured training labels before the next partition")
+        return kept
+
+    dev = purge(dev, confirm)
+    confirm = purge(confirm, audit)
+    remaining = np.unique(units[dev])
     y = task.target_values(frame.iloc[dev])
     seed = cfg["seed"] + 1
     if task.time:
@@ -83,7 +127,12 @@ def partition(frame, cfg):
         def rows(indices):
             return np.arange(bounds[indices[0]], bounds[indices[-1]+1])
 
-        splits = [(rows(a), rows(b)) for a, b in segments]
+        splits = []
+        for a, b in segments:
+            val = rows(b)
+            kept_indices = purge(dev[rows(a)], dev[val])
+            train = np.flatnonzero(np.isin(dev, kept_indices))
+            splits.append((train, val))
     elif task.group:
         cv = StratifiedGroupKFold if task.classification else GroupKFold
         splits = list(cv(n, shuffle=True, random_state=seed).split(dev, y, units[dev]))
