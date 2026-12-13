@@ -29,14 +29,29 @@ def choose(report, adapted):
     return max(choices,key=choices.get),choices
 
 
-def build(root, datasets, output):
+def supported(held):
+    scores = [held["scored"], *held["folds"].values()]
+    return held["contrasts"]["joint"]["interval"][0]>0 and all(
+        table["joint"+suffix]["wp"]>table["future_student"+suffix]["wp"]
+        for table in scores for suffix in ("","/113","/419"))
+
+
+def build(root, datasets, output, confirmed=False):
     from utils import DataPoint, FEATURE_COLUMNS
     torch.set_num_threads(1)
     output.mkdir(exist_ok=True,parents=True)
     grade = json.loads((root/"graded.json").read_bytes())
     adapt = json.loads((root/"adapt"/"results.json").read_bytes())
     selected,eligible = choose(grade,adapt)
-    sub = root/("adapt" if selected.startswith("adapt_") else "panel")/"f0"
+    if confirmed:
+        held = json.loads((root/"confirmation/results.json").read_bytes())
+        if not supported(held):
+            raise ValueError("Insufficient repeat evidence for a joint export")
+        selected = "joint"
+        eligible = {name:held["scored"][name]["wp"] for name in ("future_student","joint")}
+        sub = root/"confirmation/f0"
+    else:
+        sub = root/("adapt" if selected.startswith("adapt_") else "panel")/"f0"
     name = selected.removeprefix("adapt_")
     if FEATURE_COLUMNS != core.COLUMNS or name.endswith("teacher"):
         raise ValueError("Wrong deployment type")
@@ -66,6 +81,8 @@ def build(root, datasets, output):
         spec.loader.exec_module(module)
         callback = module.PredictionModel()
         split = json.loads((root/"panel/f0/split.json").read_bytes())
+        if confirmed:
+            split = {"valid":json.loads((sub/"split.json").read_bytes())}
         pqfile = pq.ParquetFile(datasets/"valid.parquet")
         checks,first = [],None
         for row in [*split["valid"][:2],split["valid"][0]]:
@@ -98,5 +115,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for k in ("root","datasets","output"):
         cli.add_argument(k,type=Path)
+    cli.add_argument("--confirmed",action="store_true",help="Require evidence for the joint model on the second panel")
     args = cli.parse_args()
-    build(args.root,args.datasets,args.output)
+    build(args.root,args.datasets,args.output,args.confirmed)

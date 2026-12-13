@@ -6,6 +6,10 @@
 
 The [original comparison](benchmarks/release/comparisons.json) and [seventh reference panel](benchmarks/release/documents-c82.json) are separate records. Use `python -m superml benchmarks` to recompute the review totals, model comparisons and task medians from the local files. The [full verification](#reproduce) also checks 28 external files.
 
+## Does better retrieval improve predictions?
+
+The [catalogue reader](benchmarks/system/READERS.md) found the annotated ID in the top five for 50 of 50 Russian prompts. The saved dense fusion run found 31. In a separate three-task comparison, the final predictions matched exactly under both full and lightweight review. The [conditional fill study](benchmarks/system/FLOW.md) reports a small gain with an uncertain final interval. The [retrospective protocol](benchmarks/system/REFLECT.md) retains the unsuccessful tests as well.
+
 ## SuperML Lab · December 2026
 
 [Scores by task and seed](benchmarks/system/LAB-RESULTS.md) · [Data and terms](benchmarks/system/PILOT-SOURCES.md) · [Agent programs](benchmarks/system/lab-entries.json) · [Retrieval](benchmarks/system/SEMANTIC.md) · [External exams](benchmarks/system/LAB-EXAMS.md)

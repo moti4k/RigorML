@@ -35,3 +35,9 @@ Freeze your own approach first. Build a graph of the data, model, validation and
 When the [local source archive](../../benchmarks/campaign/NOTEBOOKS.md) is available, use `python -m superml notebooks --track competitions --direct --edges-only` to find author-linked programs. Filter by method and exclude held tasks. Inspect `--diagram ID`, then `--compare FIRST SECOND`. Verify dependencies in the cited cells. Check whether a rank belongs to the author, a specific competition entry or a writeup. Only an entry's verified rank supports a placement claim.
 
 Use `python -m superml effects --direction worse` to include reported failures. Separate selection folds, leaderboard scores, private scores and unknown panels. Carry one transferable intervention into a matched fit-only test. Report untested steps even when they occur in many programs.
+
+## Learn after submitting or grading
+
+1. Keep the independent answer, its predictions or runnable export and its actual score on a named population. Mark prior exposure. Seal with `python -m superml reflect seal STUDY own.json --artifact SOLUTION` before reading the matching archive. Retain the returned hash separately.
+2. Run `python -m superml reflect archive STUDY` for a supported family or `reflect reveal STUDY sources.json` for a curated set. Inspect `reflect diagram STUDY` and the dependency differences in `reflect verify STUDY`. Distinguish shared operators with different inputs, changes absent from your record, and unsupported secondhand reports. An unexplained score gap remains unexplained until tested.
+3. Register a matched change before measuring it. Preserve failures and frozen controls. Transfer to unrelated tasks through the research branch only. See the [complete protocol](../../benchmarks/system/REFLECT.md).

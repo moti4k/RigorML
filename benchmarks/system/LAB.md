@@ -23,6 +23,10 @@ flowchart TD
     X --> Z["Serve with the same model"]
 ```
 
+## Test a missed idea
+
+For open research, choose `--engine author --analogy --read-all` to let A formulate an independent mechanism and B read all eligible method cards. Add `--study PATH` for a reviewed [reflection ledger](REFLECT.md) from another family. Lab snapshots those lessons at the start. Only B sees them. Read-all adds a hosted session. The default lightweight mode remains useful when the same model would be selected. See the [paired measurement](READERS.md) and [time-series study](FLOW.md).
+
 ## Run the complete local example
 
 Activate the [Python environment](../../README.md#quickstart) in a checkout. Default isolation uses Bubblewrap on Linux and sandbox-exec on macOS. This exercise runs offline and writes to a new temporary directory. The deliberately curved signal tests whether a nonlinear alternative can replace a linear baseline on new devices.

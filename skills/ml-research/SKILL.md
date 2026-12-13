@@ -45,3 +45,9 @@ For market tasks record event, receipt, decision, arrival and outcome availabili
 For a new task, state what evidence would change the decision before reading a notebook. Check `python -m superml effects "mechanism"` for positive, negative and unclear observations on separate panels. Check `python -m superml notebooks --patterns --method features:tfidf --length 3` with an appropriate method label to locate directed paths. Open the sources and inspect where encoders fit, where labels enter, what reaches inference and which controls the team actually ran. Use `--exclude` for each known held source. Frequencies measure coverage. They cannot establish effectiveness.
 
 For tabular data, follow the [investigation workflow](../../benchmarks/system/INVESTIGATION.md) to relate this evidence to the observed sample. Use `python -m superml measured interactions` or the corresponding registered intervention for earlier local gains and losses. Keep the assessment set closed during exploration.
+
+## Choose a reading budget
+
+When the eligible catalogue fits the context, compare reading every card against a shortlist. Export with `python -m superml readall "question" --exclude SLUG --output reading.json`. Give the reader just the request and instructions. Check cited sources and unmet requirements after decoding. Keep abstention possible. Use neural pruning only after verifying candidate recall on representative tasks. A ranking improvement still needs a downstream comparison at the same fit budget. See the [reading experiment](../../benchmarks/system/READERS.md).
+
+For an independent idea, translate a distant mechanism into an exact operator with a measurable signature, availability time, a failure condition and an ablation that removes only that operator. In Lab use `--analogy` on A and consider `--read-all` on B with an explicit hosted engine. Preserve A's separation from external ideas. Prior exposure and a plausible analogy do not establish novelty.

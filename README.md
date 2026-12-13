@@ -20,6 +20,12 @@ The agent should keep each customer in one split, check which columns existed be
 
 [**Try SuperML Lab**](benchmarks/system/LAB.md) · [Compare 12 tasks against Codex](benchmarks/system/LAB-RESULTS.md) · [Search by meaning in English or Russian](benchmarks/system/SEMANTIC.md)
 
+### What did the original solution miss?
+
+[Freeze an answer and compare it with other teams](benchmarks/system/REFLECT.md) · [Test full reading against neural search](benchmarks/system/READERS.md) · [Test an analogy on new data](benchmarks/system/FLOW.md) · [See the GRU experiment](benchmarks/system/CONNECTOME.md)
+
+A teacher can use historical observations or privileged training inputs. Both approaches might be called distillation. SuperML records which inputs each step received, turns the difference into a controlled trial and carries the result into later research with its limitations.
+
 ## Quickstart
 
 ### Add SuperML to your agent

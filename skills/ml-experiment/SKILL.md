@@ -38,3 +38,7 @@ Append measured results or the concrete failure. Report the control and challeng
 ## Carry one decision forward
 
 Summarize what changed, applicable populations, conditions where the result reversed, unresolved risks and the next observation that could refute the lesson. Include source IDs and the time boundary. Reuse a lesson as a hypothesis. Opened audit results belong to development for future choices. Return the decision to `ml-iterate` or send an invariant failure to `ml-debug`.
+
+## Revisit a missed mechanism
+
+After a completed solution and its reference graphs have been recorded, use `superml reflect register` before preparing a paired panel. Keep the original metric, directions, release clocks, split units and deployment constraints explicit. Recompute the metric inside resamples. Record negative and null transfers alongside gains. A reusable research card needs a source anchor or a falsifiable analogy, the strongest matched control, scope and a failure condition. A general policy change still requires separate evaluation. See [retrospective and prospective runs](../../benchmarks/system/REFLECT.md).
