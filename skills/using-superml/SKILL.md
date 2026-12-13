@@ -28,6 +28,12 @@ For a complete solution, preserve the agent's own first model before importing l
 
 Run [study](../../benchmarks/campaign/STUDY.md) on the task and development data when outside research is permitted. It links mathematical checks, papers, ranked comparisons, source locations and measured reversals. Follow primary links and check for newer work. Use the smallest relevant evidence set. For solution-blind work skip retrieval until the plan is frozen and follow its exclusions.
 
+## Explore independent alternatives
+
+For a supported single-target CSV and a budget of at least three complete trials, use [Lab](../../benchmarks/system/LAB.md). Keep the agent's first solution as the control. Set the purpose before training. Give branch A development observations alone and branch B filtered research and relevant past failures. Keep both drafts separate until frozen. If solution access is forbidden, obey the benchmark rules and omit retrieval where required. Generalize this workflow to a native evaluator for other modalities.
+
+Use offline proposals for a reproducible local run. For original code, review both drafts and their data access before approving the exact digest. Compare the selected predictor with its saved backup on identical audit examples. Report extra training, agent calls, uncertainty and regressions.
+
 ## From a brief to a decision
 
 For a new project, summarize the prediction or decision unit, the metric and its direction, the inputs available at decision time, the evaluation population and the resource limit. State any unresolved assumption that could change the split or model choice. For an existing project, recover these from code and run records first.

@@ -1,6 +1,6 @@
 # Competition methods to test on new tasks
 
-[Five transfer cards](lab-transfers.json) describe methods from five public competitions. They are separate from the existing catalogs and search indexes. Each card pairs an ordered account of the submitted approach with a proposed experiment and a failure condition. A placing describes the team's complete system in the specified track. It cannot establish the contribution of an individual step or its value on another dataset.
+[Five transfer cards](lab-transfers.json) describe methods from five public competitions. The [semantic search](SEMANTIC.md) includes these records alongside the earlier frozen catalogues. Each card pairs an ordered account of the submitted approach with a proposed experiment and a failure condition. A placing describes the team's complete system in the specified track. It cannot establish the contribution of an individual step or its value on another dataset.
 
 ## Primary sources and review notes
 

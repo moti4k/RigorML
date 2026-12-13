@@ -7,6 +7,10 @@ description: Register a controlled ML comparison, record successes and failures,
 
 Read the project's existing evaluator, journal and lessons before spending a search budget. Reuse its tracker when available. Otherwise append to `experiments/journal.md` and `experiments/lessons.md` in the target project. Keep private datasets, raw traces, credentials, weights and user-specific paths out of public records.
 
+## Register independent proposals
+
+For [Lab](../../benchmarks/system/LAB.md), preserve each branch's observation, hypothesis, implementation, falsifier and supporting source if available. Deduplicate identical implementations and retain both reasons. Record later allocations and their development evidence. Keep first, revised and selected controls identifiable. Report failed attempts, nested searches and additional resources separately from the top-level fit count.
+
 ## Before measurement
 
 Record one short entry per comparison or prespecified batch. Give it an ID and a timestamp.

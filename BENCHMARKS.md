@@ -6,6 +6,23 @@
 
 The [original comparison](benchmarks/release/comparisons.json) and [seventh reference panel](benchmarks/release/documents-c82.json) are separate records. Use `python -m superml benchmarks` to recompute the review totals, model comparisons and task medians from the local files. The [full verification](#reproduce) also checks 28 external files.
 
+## SuperML Lab · December 2026
+
+[Scores by task and seed](benchmarks/system/LAB-RESULTS.md) · [Data and terms](benchmarks/system/PILOT-SOURCES.md) · [Agent programs](benchmarks/system/lab-entries.json) · [Retrieval](benchmarks/system/SEMANTIC.md) · [External exams](benchmarks/system/LAB-EXAMS.md)
+
+| Comparison | Wins | Ties | Losses | Scope |
+|---|---:|---:|---:|---|
+| Production vs first Codex program | 2 | 10 | 0 | Three seeds |
+| Contest vs first Codex program | 5 | 4 | 3 | Three seeds |
+| Production vs Codex with one revision opportunity | 1 | 11 | 0 | Seed 42 only |
+| Contest vs Codex with one revision opportunity | 3 | 7 | 2 | Seed 42 only |
+| Both branches vs A alone | 1 | 6 | 5 | Equal fit cap, contest |
+| Experimental source transfers vs standard proposals | 2 | 7 | 3 | Same known tasks, equal fit cap, contest |
+
+Each task contributes one signed comparison after averaging seeds. Lab could spend extra training to challenge Codex. The last two rows isolate decisions within Lab. A tie frequently means the original predictor was retained. These measurements share datasets and cannot establish a general advantage across new tasks. The separate [Leaf replay](benchmarks/system/LAB-EXAMS.md) earned no medals in three runs and adds no new task to historical coverage.
+
+A [separate five-source study](benchmarks/system/LAB-WAVE.md) tested an allocation update on 5,509 additional rows. Two wins, a tie and two losses left the mean effect unresolved. The registry retained its previous version.
+
 ## What changed in the latest studies?
 
 | Question | Matched comparison | Result |

@@ -11,6 +11,10 @@ description: Design ML training and deployment workflows with explicit data boun
 - Verify versioned API behavior against official docs or the installed implementation. Calculate batch size, update count, and memory estimates from the actual configuration when relevant. State assumptions for estimates.
 - Preflight with a tiny end-to-end run. Confirm outputs with the production entry point and metric. Include recovery, reproducibility, and a final deployment performance check.
 
+## Reserve independent attempts
+
+For [Lab](../../benchmarks/system/LAB.md) reserve one control and one full attempt per distinct initial proposal. Charge each for all development folds plus a refit. Assign remaining trials only from development evidence. Choose production for a confirmation requirement or contest when an uncertain development win is acceptable. Set this choice, the unit of resampling, exclusion list, gap and decision-time information before accessing confirmation. Reserve an untouched audit population even when the baseline looks weak.
+
 ## Design a comparison that can fail
 
 On an end-to-end job, save the unconstrained first solution before examining outside recipes. Review the development examples it gets wrong. Run [study](../../benchmarks/campaign/STUDY.md) or inspect the report from [challenge](../../benchmarks/system/CHALLENGE.md). Trace every proposed input from observation to release, join, transform and decision. With repeated sessions, include unavailable states, inactive decisions and rejected actions. Reserve an independent check before searching.

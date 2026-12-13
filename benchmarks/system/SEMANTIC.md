@@ -99,3 +99,58 @@ literal TF-IDF found zero, and existing ideas found one. Hybrid retrieved the ta
 formulations on 14 of 50 tasks. Both comparators did so on zero. The tradeoff was six false positives
 on 30 negative probes, against one for matched TF-IDF and 20 for existing ideas. Search results require
 review before any experiment. The pilot does not measure downstream ML quality.
+
+## Neural search and source inspection
+
+The optional search adds sparse BM25 and a multilingual encoder. Try the lightweight version first.
+
+```bash
+python -m superml brief "Repeated measurements on previously unseen machines" --semantic --with-code
+python -m superml brief "Проверка прогноза для новых датчиков" --semantic \
+  --encoder "$ENCODER" --device cuda --json
+python -m benchmarks.system.lab_dense "$ENCODER" "$RERANKER" /tmp/lab-dense.json --device cuda
+```
+
+Set `ENCODER` and `RERANKER` to existing trusted local [BGE-M3](https://huggingface.co/BAAI/bge-m3)
+and [BGE reranker v2 M3](https://huggingface.co/BAAI/bge-reranker-v2-m3) directories.
+The optional path was tested with PyTorch 2.8.0+cu128 and Transformers 4.56.0. Loading is local only,
+remote code is disabled and the CPU path uses float32. GPU inference uses float16. Lab hashes model
+artifacts and stores the retrieved packet. Keep the optional environment pinned for repeatability.
+The same `--encoder`, `--device` and optional `--reranker` flags work for Lab's research branch.
+
+The [BGE-M3 paper](https://arxiv.org/abs/2402.03216) motivates multilingual representations.
+Here BM25 is an independent lexical index. [The implementation](../../ml_system/semantic_dense.py)
+computes normalized first-token vectors on up to 320 tokens per input, keeps cosine above .45,
+and combines ranked lists from BM25, the encoder and the lightweight hybrid by reciprocal rank
+fusion with offset 20. The pilot takes 12 per list before cutting to five. Optional cross-encoder
+reranking discards logits at or below −4. These thresholds are fixed heuristics.
+[BEIR](https://arxiv.org/abs/2104.08663) motivates comparing both lexical and neural methods
+across formulations. Our authored queries cover one collection.
+
+| Top five contained the target | Direct English /50 | Descriptive English /50 | Russian /50 | No literal overlap /61 | Correct abstentions /30 |
+|---|---:|---:|---:|---:|---:|
+| Lightweight hybrid | 50 | **31** | 19 | 19 | 24 |
+| BM25 | 50 | 14 | 3 | 0 | 13 |
+| BGE-M3 dense | 50 | 24 | 29 | **30** | 18 |
+| Three-list fusion | 50 | 27 | **31** | **30** | 10 |
+| Fusion with strict reranking | 50 | 4 | 7 | 7 | **30** |
+
+The [GPU receipt](lab-dense.json) covers the same 180 prompts as the first pilot.
+It took about 72 seconds including model loading on an RTX 4080 SUPER. Fusion improved Russian
+target recall but gave irrelevant answers to 20 of the 30 negative probes. Strict reranking
+discarded useful analogies. Both paths remain optional. Changing thresholds on these queries
+requires a new independent evaluation.
+
+### From a match to code
+
+`--with-code` looks for an actual call site for each endpoint of an indexed pipeline edge.
+[The bridge](../../ml_system/code_analogies.py) joins compatible methods to the existing static
+notebook collection. A code graph indicates operations and dependencies found by inspection.
+It cannot identify a causal score gain or establish a leaderboard rank. Follow the source, verify
+the data timing and isolate the change on development data.
+
+When an exclusion list is present the bridge returns no snippets because derivative provenance is
+incomplete. For tasks prohibiting research use `lab run ... --no-retrieval` and keep prior solutions
+outside the workspace. For permitted research, Lab keeps the original query and gives the specialist
+and prior follow-ups one combined extra vote. Repeated source URLs get one slot. Only B receives
+this evidence.

@@ -1,0 +1,688 @@
+{
+  "scope": "Repaired public transfer panel. Releases disabled.",
+  "events": [
+    {
+      "action": "baseline",
+      "registration": "e042a463f2b4a5856aa03e58caffb325f652881888e7d866d48e4bf818ec4167",
+      "previous": null,
+      "active": {
+        "general": {
+          "depth": 5,
+          "queries": [],
+          "skill": {},
+          "lessons": [],
+          "instability": 0.5,
+          "components": 3,
+          "extend": [],
+          "priorities": [
+            "knowledge",
+            "skill",
+            "coordination"
+          ]
+        },
+        "specialists": {}
+      },
+      "version": "480951a917e15616662f6b6a06d1c3099871fae1bc9437e148d21283bfebf386"
+    },
+    {
+      "action": "keep",
+      "round": 0,
+      "proposal": "48535342d1fa51de50f12e50a0eb1041fa2af3c7969b96ba4ebb4f3cbc3595d2",
+      "result": {
+        "accept": false,
+        "reason": "unconfirmed",
+        "families": {
+          "uci-236": 0.0,
+          "uci-182": -0.0030798024028399077,
+          "uci-149": -0.008620689655172402,
+          "uci-252": 0.009315158068769511,
+          "uci-545": 0.0021809905152978303
+        },
+        "lower": -0.005120328662083657,
+        "upper": 0.005409332463753291,
+        "mean": -4.086869478899368e-05,
+        "unaffected": 2
+      },
+      "rows": [
+        {
+          "family": "uci-236",
+          "eligible": true,
+          "higher": true,
+          "old": 0.9615384615384616,
+          "new": 0.9615384615384616,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.9615384615384616,
+              "control": 0.9807692307692307,
+              "higher": true,
+              "failed": [],
+              "folds": "c156de9c8b78406a39fe31b477fb5073f9ccd5c8528c68ecff1aacf917608eb8",
+              "rows": {
+                "dev": "71d73f271fa6374b7e04362d6a7bf139b5eeaeae59d8b7a605b4b257a67c6b9e",
+                "confirm": "b89b9af5d6f94cd835339719475f512deed08274a2dbb6cd7f169f7c4141e80f",
+                "audit": "ad24efcb0364ca1442b048afae76c1b4f0d0962d7d26c1b3e3fd6ddda9d68eb0"
+              },
+              "fits": 16,
+              "report": "4af6a22180ae245fbe99bec93fa8c5185236f62ec895c6f3687dfa5378682066",
+              "seconds": 3.2129999999999996
+            },
+            {
+              "score": 0.9615384615384616,
+              "control": 0.9807692307692307,
+              "higher": true,
+              "failed": [],
+              "folds": "c156de9c8b78406a39fe31b477fb5073f9ccd5c8528c68ecff1aacf917608eb8",
+              "rows": {
+                "dev": "71d73f271fa6374b7e04362d6a7bf139b5eeaeae59d8b7a605b4b257a67c6b9e",
+                "confirm": "b89b9af5d6f94cd835339719475f512deed08274a2dbb6cd7f169f7c4141e80f",
+                "audit": "ad24efcb0364ca1442b048afae76c1b4f0d0962d7d26c1b3e3fd6ddda9d68eb0"
+              },
+              "fits": 16,
+              "report": "5ea63cf89fe413e09e304011da34cc034f907e42c67bd388d71cbece0f898c97",
+              "seconds": 3.164
+            }
+          ]
+        },
+        {
+          "family": "uci-236",
+          "eligible": true,
+          "higher": true,
+          "old": 0.9423076923076923,
+          "new": 0.9423076923076923,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.9423076923076923,
+              "control": 0.9230769230769231,
+              "higher": true,
+              "failed": [],
+              "folds": "928a1b8a4a688a1996c54e2d57365f488aa6dabc245d7cbdaf91482dbfc8af70",
+              "rows": {
+                "dev": "1e2c31f9d86e4f361c6c85dadc446f59b122f83dd0b0eed6b207eba7a3d2d53c",
+                "confirm": "787188e042d58ed25c4f49b0ff62b801e53ba6f83aa6b90d98b693995960ae7c",
+                "audit": "8b4b752d2e1d821c3442c8bd3dc8d9afdeae05a5599d90362d575038d62c40d8"
+              },
+              "fits": 16,
+              "report": "94595232fd96365051c56abe813ea094e910432d0b35dbc8c83d34972260a951",
+              "seconds": 3.231
+            },
+            {
+              "score": 0.9423076923076923,
+              "control": 0.9230769230769231,
+              "higher": true,
+              "failed": [],
+              "folds": "928a1b8a4a688a1996c54e2d57365f488aa6dabc245d7cbdaf91482dbfc8af70",
+              "rows": {
+                "dev": "1e2c31f9d86e4f361c6c85dadc446f59b122f83dd0b0eed6b207eba7a3d2d53c",
+                "confirm": "787188e042d58ed25c4f49b0ff62b801e53ba6f83aa6b90d98b693995960ae7c",
+                "audit": "8b4b752d2e1d821c3442c8bd3dc8d9afdeae05a5599d90362d575038d62c40d8"
+              },
+              "fits": 16,
+              "report": "ee4e025f07ea42cb3863a91b0c48e77518e331f46d76689bc603e3fcab284337",
+              "seconds": 3.1679999999999997
+            }
+          ]
+        },
+        {
+          "family": "uci-182",
+          "eligible": true,
+          "higher": false,
+          "old": 9.036837498169545,
+          "new": 9.148854171975582,
+          "error": null,
+          "measurements": [
+            {
+              "score": 9.036837498169545,
+              "control": 9.223774777337912,
+              "higher": false,
+              "failed": [],
+              "folds": "a1a7e91be429ce1b14dff4759fc608ae43dd8c5e65902dfc15c14cc79f93a23a",
+              "rows": {
+                "dev": "e97fdffda4845172ccfa8450376ff14f673e06eb4b5bca8bf547599c77b60fcf",
+                "confirm": "fc04b90b1a0ba79d690f0fd402a45770c80b01f758569ff903c0f6a341ba2b95",
+                "audit": "c821fc738e071656c61620dd83ca588c0a195865f1791d2c17ab56c1c64fe001"
+              },
+              "fits": 16,
+              "report": "156242cd66311e0d50a961791cf7cf1eb83c5573d09a63eaaa11cb06b9d19b68",
+              "seconds": 2.971
+            },
+            {
+              "score": 9.148854171975582,
+              "control": 9.223774777337912,
+              "higher": false,
+              "failed": [],
+              "folds": "a1a7e91be429ce1b14dff4759fc608ae43dd8c5e65902dfc15c14cc79f93a23a",
+              "rows": {
+                "dev": "e97fdffda4845172ccfa8450376ff14f673e06eb4b5bca8bf547599c77b60fcf",
+                "confirm": "fc04b90b1a0ba79d690f0fd402a45770c80b01f758569ff903c0f6a341ba2b95",
+                "audit": "c821fc738e071656c61620dd83ca588c0a195865f1791d2c17ab56c1c64fe001"
+              },
+              "fits": 16,
+              "report": "7c2d3713cec3956910fd8f58ff3d8c96c0e63f340e2e43f927668dd410e2ae66",
+              "seconds": 2.971
+            }
+          ]
+        },
+        {
+          "family": "uci-182",
+          "eligible": true,
+          "higher": false,
+          "old": 8.258119286157484,
+          "new": 8.258119286157484,
+          "error": null,
+          "measurements": [
+            {
+              "score": 8.258119286157484,
+              "control": 7.598414237269023,
+              "higher": false,
+              "failed": [],
+              "folds": "43bb49aced1e0237b0e0bef71c8c297533157c75f7e4265a279d9c8095621307",
+              "rows": {
+                "dev": "ff138e2ab4326ed66e60d5677ff9fed82d257f4402e4e4772c336fa4e69e9cdb",
+                "confirm": "24f33025b0c800aa0ddbf2f9c6c2c7b8f43013640d19498926deb1390ed4a670",
+                "audit": "92a933b81d70530ce27ef3877a841e7c31c243e2530a89435b28d660d6b3fc7f"
+              },
+              "fits": 16,
+              "report": "6df72c0ab736e19ee18e1e72773db4dee63d4bd74fab5779a0148ff887de8194",
+              "seconds": 3.001
+            },
+            {
+              "score": 8.258119286157484,
+              "control": 7.598414237269023,
+              "higher": false,
+              "failed": [],
+              "folds": "43bb49aced1e0237b0e0bef71c8c297533157c75f7e4265a279d9c8095621307",
+              "rows": {
+                "dev": "ff138e2ab4326ed66e60d5677ff9fed82d257f4402e4e4772c336fa4e69e9cdb",
+                "confirm": "24f33025b0c800aa0ddbf2f9c6c2c7b8f43013640d19498926deb1390ed4a670",
+                "audit": "92a933b81d70530ce27ef3877a841e7c31c243e2530a89435b28d660d6b3fc7f"
+              },
+              "fits": 16,
+              "report": "ada1271ddccba6a9f06ccd0999ac6a93a0cb23e8f5af780828e89b7a4de599d6",
+              "seconds": 2.924
+            }
+          ]
+        },
+        {
+          "family": "uci-149",
+          "eligible": true,
+          "higher": true,
+          "old": 0.8388625592417062,
+          "new": 0.8104265402843602,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.8388625592417062,
+              "control": 0.8009478672985783,
+              "higher": true,
+              "failed": [],
+              "folds": "4c8c0b736c0120f19c31dc277f6a7b901cabf222ebfb62d7d3727270c8042047",
+              "rows": {
+                "dev": "c53effa0a5c9a87b0be56137d6328ae2e7117a55fc2db977e41da602e9d359c4",
+                "confirm": "1988f08a97e4c8c2d4eafc167ed9090c878866d2d12babd598cd9f739453287f",
+                "audit": "e8022af33eed1622fca89da1fa5895853fc5280bbf7753b256a665ed62767cbc"
+              },
+              "fits": 16,
+              "report": "0c19b96ebb2fa72ab393f08a11592d3b931d7053571b71586fc336343ef13865",
+              "seconds": 3.823
+            },
+            {
+              "score": 0.8104265402843602,
+              "control": 0.8009478672985783,
+              "higher": true,
+              "failed": [],
+              "folds": "4c8c0b736c0120f19c31dc277f6a7b901cabf222ebfb62d7d3727270c8042047",
+              "rows": {
+                "dev": "c53effa0a5c9a87b0be56137d6328ae2e7117a55fc2db977e41da602e9d359c4",
+                "confirm": "1988f08a97e4c8c2d4eafc167ed9090c878866d2d12babd598cd9f739453287f",
+                "audit": "e8022af33eed1622fca89da1fa5895853fc5280bbf7753b256a665ed62767cbc"
+              },
+              "fits": 16,
+              "report": "6010566dcf333c94a5501f2805d9557a952f8ff35b19e93092f7d140dfbd01fd",
+              "seconds": 3.731
+            }
+          ]
+        },
+        {
+          "family": "uci-149",
+          "eligible": true,
+          "higher": true,
+          "old": 0.7345971563981043,
+          "new": 0.7345971563981043,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.7345971563981043,
+              "control": 0.7725118483412322,
+              "higher": true,
+              "failed": [],
+              "folds": "73e156e627b55b96438bdbbcac2bc661b8424a70790c7d0c252fc1006321ec22",
+              "rows": {
+                "dev": "b907510d9b90e6afe381206b148591f1fc46a5d502e40aeaac883fb1712fafb4",
+                "confirm": "b2561b6296af90b1c5ba6eb5da0ea74cafcb33cef4a82fecb604bb9f1ec94daa",
+                "audit": "2034234e98c37d17dc8cfb36cce6889b7ad27382a01618824307cc51e8adee6f"
+              },
+              "fits": 16,
+              "report": "be4406c002aabf323e3db724b3c37641f4dbbb76c7a0022541b6e552b4dab316",
+              "seconds": 3.836
+            },
+            {
+              "score": 0.7345971563981043,
+              "control": 0.7725118483412322,
+              "higher": true,
+              "failed": [],
+              "folds": "73e156e627b55b96438bdbbcac2bc661b8424a70790c7d0c252fc1006321ec22",
+              "rows": {
+                "dev": "b907510d9b90e6afe381206b148591f1fc46a5d502e40aeaac883fb1712fafb4",
+                "confirm": "b2561b6296af90b1c5ba6eb5da0ea74cafcb33cef4a82fecb604bb9f1ec94daa",
+                "audit": "2034234e98c37d17dc8cfb36cce6889b7ad27382a01618824307cc51e8adee6f"
+              },
+              "fits": 16,
+              "report": "7ba161140dbe8be19eb676a7876800839e8dc19f7ff71c809eaeaa7cc388468f",
+              "seconds": 3.8120000000000003
+            }
+          ]
+        },
+        {
+          "family": "uci-252",
+          "eligible": true,
+          "higher": false,
+          "old": 0.10260444842915596,
+          "new": 0.09885126480391053,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.10260444842915596,
+              "control": 0.08547361821900025,
+              "higher": false,
+              "failed": [],
+              "folds": "3f641fb3292e1dddff83a4a0f09ec5a3bc8fd12ae5766ecae7ba50306a9bbd8e",
+              "rows": {
+                "dev": "35e7a463d4b9658390abaec60d9bd7d163658be511966c1e9f28d44a12e31da6",
+                "confirm": "72b2e62c90c38b44921babe1ab39e75a370ecd507e1bf516da5f36957c011a79",
+                "audit": "6c494cb88b6fdaf350430587e6c46e2d335fc8feddc1ed828caf296cbfe1d3ee"
+              },
+              "fits": 16,
+              "report": "af075a84e760b3633e38f659022996137befede064a3991da6ac63e79fc7a992",
+              "seconds": 3.312
+            },
+            {
+              "score": 0.09885126480391053,
+              "control": 0.08547361821900025,
+              "higher": false,
+              "failed": [],
+              "folds": "3f641fb3292e1dddff83a4a0f09ec5a3bc8fd12ae5766ecae7ba50306a9bbd8e",
+              "rows": {
+                "dev": "35e7a463d4b9658390abaec60d9bd7d163658be511966c1e9f28d44a12e31da6",
+                "confirm": "72b2e62c90c38b44921babe1ab39e75a370ecd507e1bf516da5f36957c011a79",
+                "audit": "6c494cb88b6fdaf350430587e6c46e2d335fc8feddc1ed828caf296cbfe1d3ee"
+              },
+              "fits": 16,
+              "report": "17da851a94e143cbac528c4564ee736230ca2c1d0f6635be57c25123bede8acf",
+              "seconds": 3.2729999999999997
+            }
+          ]
+        },
+        {
+          "family": "uci-252",
+          "eligible": true,
+          "higher": false,
+          "old": 0.20877542754167683,
+          "new": 0.20877542754167683,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.20877542754167683,
+              "control": 0.20877542754167683,
+              "higher": false,
+              "failed": [],
+              "folds": "9275de3352b6a70c92e1b2985a1e14f9f3f5a4d5bca0ebe440fb82215da7de3b",
+              "rows": {
+                "dev": "6a48523dfc5bb0349930e873281f2143a1bd2c1b3c748f8f0bdde782eed195c6",
+                "confirm": "086bf6a7aa3a0b24e44b39ad5f5b3d6134bb48527fc160209a99e911b850b2d8",
+                "audit": "da1957ddb80c1000c60e9ba395387e740455e684a739906bf7d855d27e7c56a8"
+              },
+              "fits": 16,
+              "report": "e404d5a79974c746043b1e94cb0a1ffdbdac957c26e2aa06b7a93ae6fae67e7f",
+              "seconds": 3.24
+            },
+            {
+              "score": 0.20877542754167683,
+              "control": 0.20877542754167683,
+              "higher": false,
+              "failed": [],
+              "folds": "9275de3352b6a70c92e1b2985a1e14f9f3f5a4d5bca0ebe440fb82215da7de3b",
+              "rows": {
+                "dev": "6a48523dfc5bb0349930e873281f2143a1bd2c1b3c748f8f0bdde782eed195c6",
+                "confirm": "086bf6a7aa3a0b24e44b39ad5f5b3d6134bb48527fc160209a99e911b850b2d8",
+                "audit": "da1957ddb80c1000c60e9ba395387e740455e684a739906bf7d855d27e7c56a8"
+              },
+              "fits": 16,
+              "report": "3f85665455ef3b7168c191487300ff2501bb6de17285375f0cfe24d2444e4962",
+              "seconds": 3.225
+            }
+          ]
+        },
+        {
+          "family": "uci-545",
+          "eligible": true,
+          "higher": false,
+          "old": 0.19368466237135684,
+          "new": 0.19368466237135684,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.19368466237135684,
+              "control": 0.19368466237135684,
+              "higher": false,
+              "failed": [],
+              "folds": "c51aa2bcb3bd4393dfdc96cbad9a89965818ae2c0920010adc089a51c1190ed0",
+              "rows": {
+                "dev": "7522403276f1482c6c857b35036ad456e26cddc0f916dfbd0bb2d1e8d6c4cb7f",
+                "confirm": "0b8dedc27d63c2919e7cd9db1af6f7272378c471b86a5797b519f18b1e68db2b",
+                "audit": "5da21b48da79796508472fa38210092a628a4c7a4c4f4cf97bfa5be4cc6737d9"
+              },
+              "fits": 16,
+              "report": "86de9f7049f2fa2d1523f8f61ede8231644ceabec5266ebe01d6b741f803c503",
+              "seconds": 3.688
+            },
+            {
+              "score": 0.19368466237135684,
+              "control": 0.19368466237135684,
+              "higher": false,
+              "failed": [],
+              "folds": "c51aa2bcb3bd4393dfdc96cbad9a89965818ae2c0920010adc089a51c1190ed0",
+              "rows": {
+                "dev": "7522403276f1482c6c857b35036ad456e26cddc0f916dfbd0bb2d1e8d6c4cb7f",
+                "confirm": "0b8dedc27d63c2919e7cd9db1af6f7272378c471b86a5797b519f18b1e68db2b",
+                "audit": "5da21b48da79796508472fa38210092a628a4c7a4c4f4cf97bfa5be4cc6737d9"
+              },
+              "fits": 16,
+              "report": "e192e266e97f705ee7530b71bea56174d06589c10f9adeebdd47f7513110e170",
+              "seconds": 3.912
+            }
+          ]
+        },
+        {
+          "family": "uci-545",
+          "eligible": true,
+          "higher": false,
+          "old": 0.18057958806612942,
+          "new": 0.1790110604783986,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.18057958806612942,
+              "control": 0.1790110604783986,
+              "higher": false,
+              "failed": [],
+              "folds": "f06d03f2f741eb84b6c20aef1d6e83d71cc9375b78d09749254d6b36ff41d6fc",
+              "rows": {
+                "dev": "111401c4562c7714b9a996f8d1e36e6f05c8c035a2cb424edab94d7cc30a07b7",
+                "confirm": "a32cc633b95a459649a90f978545c09de3f34f1196461f36ccd1c9b37214cb1b",
+                "audit": "f2990ac302f1c9ca1c97853ce4f546f780027766002358364db921e033a1e8fe"
+              },
+              "fits": 16,
+              "report": "40ec7f29a1e8e9adcfca21ec4f7f3142a660ab781611ba67799a1586e5e29681",
+              "seconds": 3.789
+            },
+            {
+              "score": 0.1790110604783986,
+              "control": 0.1790110604783986,
+              "higher": false,
+              "failed": [],
+              "folds": "f06d03f2f741eb84b6c20aef1d6e83d71cc9375b78d09749254d6b36ff41d6fc",
+              "rows": {
+                "dev": "111401c4562c7714b9a996f8d1e36e6f05c8c035a2cb424edab94d7cc30a07b7",
+                "confirm": "a32cc633b95a459649a90f978545c09de3f34f1196461f36ccd1c9b37214cb1b",
+                "audit": "f2990ac302f1c9ca1c97853ce4f546f780027766002358364db921e033a1e8fe"
+              },
+              "fits": 16,
+              "report": "30455f23222b2f60558bd021dfab6725e2f5660cd83a586f031342927147a79a",
+              "seconds": 3.902
+            }
+          ]
+        },
+        {
+          "family": "uci-243",
+          "eligible": false,
+          "higher": false,
+          "old": 0.9503149675480529,
+          "new": 0.9503149675480529,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.9503149675480529,
+              "control": 8.581033340939706,
+              "higher": false,
+              "failed": [],
+              "folds": "b4638235670c0c3f68914b1f83ceb902173663a6741b6e6667e130e401ba9783",
+              "rows": {
+                "dev": "3b5de0c218fccdf96004d15676f60f662df25c5ce04a8c02856b059beba8a919",
+                "confirm": "3781b147b81bcfd4b3a00679a23862229f976a2dd261b21d0ea79dba52c049e1",
+                "audit": "b0682a0266c57c9ecd688261a1bc5f08d87e3256f713b0cd54d4fd3690b08401"
+              },
+              "fits": 16,
+              "report": "3b970ed0f4b81c686f7ed3838793054943feee57d32d71ee912a55aec04eb348",
+              "seconds": 3.009
+            },
+            {
+              "score": 0.9503149675480529,
+              "control": 8.581033340939706,
+              "higher": false,
+              "failed": [],
+              "folds": "b4638235670c0c3f68914b1f83ceb902173663a6741b6e6667e130e401ba9783",
+              "rows": {
+                "dev": "3b5de0c218fccdf96004d15676f60f662df25c5ce04a8c02856b059beba8a919",
+                "confirm": "3781b147b81bcfd4b3a00679a23862229f976a2dd261b21d0ea79dba52c049e1",
+                "audit": "b0682a0266c57c9ecd688261a1bc5f08d87e3256f713b0cd54d4fd3690b08401"
+              },
+              "fits": 16,
+              "report": "21563066c186f2e0b4894632f880177cfe790e5745c8ec123902c0f945e61ebc",
+              "seconds": 3.056
+            }
+          ]
+        },
+        {
+          "family": "uci-243",
+          "eligible": false,
+          "higher": false,
+          "old": 0.9826514489687768,
+          "new": 0.9826514489687768,
+          "error": null,
+          "measurements": [
+            {
+              "score": 0.9826514489687768,
+              "control": 8.867180683965,
+              "higher": false,
+              "failed": [],
+              "folds": "f8b7a65132936ef36f0ef8a28cd3bd0a487e274fee07f1924992b046ae507337",
+              "rows": {
+                "dev": "1a7dca6e14839acdbbc6ff6cddb3cdb6dd460f188d7492b5e3efb0cee5f99c89",
+                "confirm": "b8aea71755cbad7e56edfdf850739f40bee7617f65f7328488864d5432a229da",
+                "audit": "4be2032ab21ab4dcf8bc2a2c66cf8f4ee335280a8be96848e9fa1327403c4f08"
+              },
+              "fits": 16,
+              "report": "0d5dc10d964a297631526fe9986881204dc2b5ea1921371265db2bac6fe27af7",
+              "seconds": 2.985
+            },
+            {
+              "score": 0.9826514489687768,
+              "control": 8.867180683965,
+              "higher": false,
+              "failed": [],
+              "folds": "f8b7a65132936ef36f0ef8a28cd3bd0a487e274fee07f1924992b046ae507337",
+              "rows": {
+                "dev": "1a7dca6e14839acdbbc6ff6cddb3cdb6dd460f188d7492b5e3efb0cee5f99c89",
+                "confirm": "b8aea71755cbad7e56edfdf850739f40bee7617f65f7328488864d5432a229da",
+                "audit": "4be2032ab21ab4dcf8bc2a2c66cf8f4ee335280a8be96848e9fa1327403c4f08"
+              },
+              "fits": 16,
+              "report": "00217b1b44cb861c1bdd6d0d10093d2dc3351a029792f5a4f2b6ad09789d93f1",
+              "seconds": 2.9130000000000003
+            }
+          ]
+        }
+      ],
+      "replay": true,
+      "previous": "68292a7920e3b5dfe7c43dd4f84ab386417f9959e9708be228e55b81024cf2b3",
+      "active": {
+        "general": {
+          "depth": 5,
+          "queries": [],
+          "skill": {},
+          "lessons": [],
+          "instability": 0.5,
+          "components": 3,
+          "extend": [],
+          "priorities": [
+            "knowledge",
+            "skill",
+            "coordination"
+          ]
+        },
+        "specialists": {}
+      },
+      "version": "480951a917e15616662f6b6a06d1c3099871fae1bc9437e148d21283bfebf386"
+    }
+  ],
+  "proposal": {
+    "previous": "480951a917e15616662f6b6a06d1c3099871fae1bc9437e148d21283bfebf386",
+    "parent": {
+      "depth": 5,
+      "queries": [],
+      "skill": {},
+      "lessons": [],
+      "instability": 0.5,
+      "components": 3,
+      "extend": [],
+      "priorities": [
+        "knowledge",
+        "skill",
+        "coordination"
+      ]
+    },
+    "challenger": {
+      "depth": 5,
+      "queries": [],
+      "skill": {},
+      "lessons": [],
+      "instability": 0.75,
+      "components": 2,
+      "extend": [
+        "hist_ordinal",
+        "lab_local"
+      ],
+      "priorities": [
+        "knowledge",
+        "skill",
+        "coordination"
+      ]
+    },
+    "replacement": {
+      "depth": 5,
+      "queries": [],
+      "skill": {},
+      "lessons": [],
+      "instability": 0.75,
+      "components": 2,
+      "extend": [
+        "hist_ordinal",
+        "lab_local"
+      ],
+      "priorities": [
+        "knowledge",
+        "skill",
+        "coordination"
+      ]
+    },
+    "level": "coordination",
+    "scope": "iid",
+    "evidence": [
+      {
+        "recipe": "extra_trees_ordinal",
+        "family": "uci-850",
+        "gain": -0.09440331604143833,
+        "source": "6cf15069d850e7014cfda0d1d550e542d22ec3390a06b40235ff6cd2c2a85f21",
+        "scope": "iid",
+        "evidence": "e0fa0f51cd3b4517d56d7fc11a118e009fffd398a764905a454b083c603ae93a"
+      },
+      {
+        "recipe": "hist_ordinal",
+        "family": "uci-850",
+        "gain": -0.08662530636283752,
+        "source": "6cf15069d850e7014cfda0d1d550e542d22ec3390a06b40235ff6cd2c2a85f21",
+        "scope": "iid",
+        "evidence": "4ffe3978b2d9f46adf14b194261c08491bde58328fa371d57e091a9d176aadb4"
+      },
+      {
+        "recipe": "lab_shape",
+        "family": "uci-850",
+        "gain": 0.0014656284435163455,
+        "source": "6cf15069d850e7014cfda0d1d550e542d22ec3390a06b40235ff6cd2c2a85f21",
+        "scope": "iid",
+        "evidence": "8191f1e4582b8be3610adb2546ebf99053fed9ee23d7860b98c7e1550ab3459e"
+      },
+      {
+        "recipe": "extra_trees_ordinal",
+        "family": "uci-422",
+        "gain": 0.004975124378109451,
+        "source": "bfc4b1d73067d628a8a283a5a00c4ab63e1ff518b8f510962e0e23f6e5111bef",
+        "scope": "iid",
+        "evidence": "e0071cfc5a5745e184e8fb85ce6ec78d91105df63dc51940b47ad0f030e1e455"
+      },
+      {
+        "recipe": "hist_ordinal",
+        "family": "uci-422",
+        "gain": 0.0018148820326678657,
+        "source": "bfc4b1d73067d628a8a283a5a00c4ab63e1ff518b8f510962e0e23f6e5111bef",
+        "scope": "iid",
+        "evidence": "216f46ff8a017c2c654ca072f15f72af59b17ef21c7a2a9fc1208948f8401ea3"
+      },
+      {
+        "recipe": "lab_local",
+        "family": "uci-422",
+        "gain": 0.00271985494106985,
+        "source": "bfc4b1d73067d628a8a283a5a00c4ab63e1ff518b8f510962e0e23f6e5111bef",
+        "scope": "iid",
+        "evidence": "4e65a5aea1af56b14220e7b4d471345c084def3dae8c34e74f9d73808c7a997e"
+      },
+      {
+        "recipe": "lab_local",
+        "family": "uci-607",
+        "gain": 0.054936049078578145,
+        "source": "9d71afbefc3b4240d2a91d1800c99b1e8d6d23e29cfda3814aa299961924f337",
+        "scope": "iid",
+        "evidence": "19a5cd1f3a1db9a81042d5d289b35d80f32732d3be3d9a4a6bf68dce011480ec"
+      },
+      {
+        "recipe": "hist_ordinal",
+        "family": "uci-607",
+        "gain": 0.36716195414042135,
+        "source": "9d71afbefc3b4240d2a91d1800c99b1e8d6d23e29cfda3814aa299961924f337",
+        "scope": "iid",
+        "evidence": "f0f7f33207ce3c48bedbbdafeceb1f0fa95d6e1ecde355c9f7b3720fb534086a"
+      },
+      {
+        "recipe": "extra_trees_ordinal",
+        "family": "uci-607",
+        "gain": 0.14747480799943657,
+        "source": "9d71afbefc3b4240d2a91d1800c99b1e8d6d23e29cfda3814aa299961924f337",
+        "scope": "iid",
+        "evidence": "634e5abb87c4f48915ab12ce26c3026ff09586d0782a626a64366cb2066c90f4"
+      }
+    ]
+  },
+  "seeds": [
+    301,
+    797
+  ],
+  "minimum": 0.002,
+  "severe": 0.05,
+  "supervisor": "35413ea170f00f6b026f32ee1c3cce3946cd4b1c22b91921e38748f9773f5264",
+  "reserved": 432,
+  "interrupted": 400,
+  "completed": 432,
+  "reused": 368
+}

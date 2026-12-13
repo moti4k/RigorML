@@ -10,6 +10,10 @@ description: Research ML techniques and compare approaches using primary sources
 3. For each candidate, describe its mechanism, what was compared, scope of the evidence, and prerequisites for transfer. Separate author reports from your interpretation. Flag claims that could not be verified and avoid assigning a joint gain to one component.
 4. Choose the simplest check that could disprove the transfer hypothesis. Record matched controls, metric and split, key costs, and stop conditions. Use `ml-competition` for competition solutions and `ml-experiment` for registration.
 
+## Retrieve a mechanism from an observation
+
+In the research branch, describe the observation, paraphrase it in terms of its cause and try a different domain with the same constraint. Use [semantic retrieval](../../benchmarks/system/SEMANTIC.md) with all held-out origins excluded. Check what each source actually measured and which assumption may fail here. Inspect linked code sites when allowed. Treat an unverified edge as a lead. If the results disagree, derive a discriminating experiment. Keep these notes out of the independent branch until both proposals are sealed.
+
 ## Investigate mechanisms
 
 For each serious task, derive the observation process and the simplest counterexample to the proposed mechanism. Use [study](../../benchmarks/campaign/STUDY.md) to find mathematical checks, code chains, documented failures and task analogies. Compare at least two approaches when evidence exists. Inspect the relevant cell and its callers. A rank can identify an author, a post or a final team result. Keep those claims separate.

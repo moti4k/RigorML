@@ -18,6 +18,8 @@
 
 The agent should keep each customer in one split, check which columns existed before cancellation and freeze the metric before training. You get a prediction file, a paired comparison and a record of what ran. If the improvement disappears on new customers, keep the baseline.
 
+[**Try SuperML Lab**](benchmarks/system/LAB.md) · [Compare 12 tasks against Codex](benchmarks/system/LAB-RESULTS.md) · [Search by meaning in English or Russian](benchmarks/system/SEMANTIC.md)
+
 ## Quickstart
 
 ### Add SuperML to your agent
@@ -59,6 +61,20 @@ Open `.superml-runs/demo/run/result.json`. Our run tied the control at **53.2042
 
 [Bring your own CSV](GUIDE.md#your-first-dataset) · [Task adapters](GUIDE.md#choose-an-adapter) · [Data boundaries](GUIDE.md#data-boundaries)
 
+## Test independent ideas
+
+[SuperML Lab](benchmarks/system/LAB.md) starts from a working solution. One branch investigates the development data. Another looks for analogous problems, reads source evidence and checks prior failures. Both register an experiment before seeing the other's proposal. The runner tests each distinct idea and allocates the remaining budget from measured results.
+
+```bash
+python -m superml brief "Generalize to machines never seen in training" --semantic --with-code
+python -m superml lab run work/run train.csv config.json --family machines --control initial.py
+python -m superml lab verify work/run
+```
+
+[Copy a self-contained example](benchmarks/system/LAB.md#run-the-complete-local-example) · [Review agent-written code](benchmarks/system/LAB.md#review-generated-code) · [Test an update and roll back](benchmarks/system/LAB.md#learn-across-tasks)
+
+The default engine runs offline. Optional Codex sessions can propose fresh implementations. Keep one branch as a comparator. In a limited budget, reserving slots for more agents can crowd out better experiments.
+
 ## Keep the first solution
 
 Ask the agent to save a working model before consulting external recipes. [Challenge](benchmarks/system/CHALLENGE.md) accepts standalone Python scripts. It records every attempt, scores pooled out-of-fold predictions, sends one finalist to confirmation and preserves the original for serving.
@@ -96,6 +112,8 @@ The [source guide](benchmarks/campaign/SOLUTIONS.md) distinguishes 36 organizer 
 For blind evaluation, freeze the initial plan before opening solutions. Use `--exclude SLUG` consistently and check the [competition protocol](skills/ml-competition/SKILL.md).
 
 ## What changes with SuperML?
+
+In a [12-dataset pilot](benchmarks/system/LAB-RESULTS.md) with extra training, Lab improved **two** first Codex programs and kept **ten** under the default confirmation policy. Contest mode won five, tied four and lost three. After Codex had a separate chance to revise its program, the default improved one task and retained eleven on a single seed. These comparisons do not establish superiority at equal cost.
 
 In a [retrospective comparison](benchmarks/system/METRIC-POLICY.md), an ordinary Codex session chose among prediction rules from a score table. SuperML used individual out-of-fold predictions from the same fits. We replayed 90 archived choices across 45 splits, counting each task once.
 

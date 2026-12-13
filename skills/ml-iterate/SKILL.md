@@ -11,6 +11,10 @@ Rank up to three mechanisms. For each, provide the hypothesis, a matched control
 
 Use paired comparisons at the independent unit where appropriate, inspect adverse regimes and sources, and include runtime if it could reverse the shipping choice. Register the comparison before launch. Scale or combine changes only after measuring the individual effects, and record failed as well as successful results.
 
+## Learn across tasks
+
+Use a [versioned comparison](../../benchmarks/system/LAB.md#learn-across-tasks) for a change to retrieval, a specialist or the allocation rule. Run both versions with the same budget on fresh source families. Include a different task type as a regression check for a specialist. Preserve the prior version, family exclusions, failures and rollback digest. A replay diagnoses behavior. Only a fresh transfer study can support a release.
+
 ## Break a plateau
 
 Inspect out-of-fold errors conditioned on information available at prediction. Compare failure frequency and contribution to the actual metric. Ask whether unexpected skill survives a source holdout, clock perturbation and a negative control. Translate a mechanism from a different domain with an explicit failure condition. A reversal after a seasonal change or a new class of events warrants checking support before a wider sweep. Preserve the first model and log the loss even if the next run changes the guard.
