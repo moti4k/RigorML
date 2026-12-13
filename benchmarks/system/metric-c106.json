@@ -1,0 +1,598 @@
+{
+  "scope": "retrospective option selection",
+  "tasks": [
+    {
+      "study": "c95",
+      "task": "ionosphere",
+      "family": "classification",
+      "metric": "log_loss",
+      "higher": false,
+      "source": "52",
+      "splits": 2,
+      "scores": {
+        "routed": 0.12429124448382756,
+        "codex": 0.1284417221721909,
+        "transfer": 0.1230434975792363
+      },
+      "strategy": "calibrated"
+    },
+    {
+      "study": "c95",
+      "task": "spambase",
+      "family": "classification",
+      "metric": "average_precision",
+      "higher": true,
+      "source": "94",
+      "splits": 2,
+      "scores": {
+        "routed": 0.9801972616537,
+        "codex": 0.9802182314066474,
+        "transfer": 0.9800653378726267
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c95",
+      "task": "wine",
+      "family": "classification",
+      "metric": "accuracy",
+      "higher": true,
+      "source": "109",
+      "splits": 2,
+      "scores": {
+        "routed": 1.0,
+        "codex": 1.0,
+        "transfer": 1.0
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c95",
+      "task": "german",
+      "family": "classification",
+      "metric": "log_loss",
+      "higher": false,
+      "source": "144",
+      "splits": 2,
+      "scores": {
+        "routed": 0.4988301973496818,
+        "codex": 0.5000695728121289,
+        "transfer": 0.5000695728121289
+      },
+      "strategy": "calibrated"
+    },
+    {
+      "study": "c95",
+      "task": "bank",
+      "family": "classification",
+      "metric": "f1",
+      "higher": true,
+      "source": "222",
+      "splits": 2,
+      "scores": {
+        "routed": 0.44244951815461464,
+        "codex": 0.44127876506741626,
+        "transfer": 0.44127876506741626
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c95",
+      "task": "magic",
+      "family": "classification",
+      "metric": "auc",
+      "higher": true,
+      "source": "159",
+      "splits": 2,
+      "scores": {
+        "routed": 0.9224603738602195,
+        "codex": 0.9222925011707177,
+        "transfer": 0.9222925011707177
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c95",
+      "task": "concrete",
+      "family": "regression",
+      "metric": "rmse",
+      "higher": false,
+      "source": "165",
+      "splits": 2,
+      "scores": {
+        "routed": 6.521974954468611,
+        "codex": 6.523024721637804,
+        "transfer": 6.602579940993831
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c95",
+      "task": "fires",
+      "family": "regression",
+      "metric": "rmsle",
+      "higher": false,
+      "source": "162",
+      "splits": 2,
+      "scores": {
+        "routed": 1.3928436621907845,
+        "codex": 1.3946074763956189,
+        "transfer": 1.3946074763956189
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c95",
+      "task": "efficiency",
+      "family": "regression",
+      "metric": "rmse",
+      "higher": false,
+      "source": "242",
+      "splits": 2,
+      "scores": {
+        "routed": 5.334313456795055,
+        "codex": 4.758789703961375,
+        "transfer": 4.758789703961375
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c95",
+      "task": "mpg",
+      "family": "time",
+      "metric": "rmse",
+      "higher": false,
+      "source": "9",
+      "splits": 1,
+      "scores": {
+        "routed": 7.151280576462053,
+        "codex": 7.149578876115355,
+        "transfer": 7.101401901072909
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c95",
+      "task": "estate",
+      "family": "time",
+      "metric": "log_rmse",
+      "higher": false,
+      "source": "477",
+      "splits": 1,
+      "scores": {
+        "routed": 0.1978630956302749,
+        "codex": 0.1978361557436887,
+        "transfer": 0.1980033081043014
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c95",
+      "task": "appliances",
+      "family": "time",
+      "metric": "rmsle",
+      "higher": false,
+      "source": "374",
+      "splits": 1,
+      "scores": {
+        "routed": 0.46151320014927294,
+        "codex": 0.46335427778732563,
+        "transfer": 0.4622627224889521
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c95",
+      "task": "imdb",
+      "family": "text",
+      "metric": "log_loss",
+      "higher": false,
+      "source": "331",
+      "splits": 2,
+      "scores": {
+        "routed": 0.46779780462980153,
+        "codex": 0.46802320286499133,
+        "transfer": 0.46802320286499133
+      },
+      "strategy": "calibrated"
+    },
+    {
+      "study": "c95",
+      "task": "amazon_cells",
+      "family": "text",
+      "metric": "accuracy",
+      "higher": true,
+      "source": "331",
+      "splits": 2,
+      "scores": {
+        "routed": 0.8568548387096775,
+        "codex": 0.8568548387096775,
+        "transfer": 0.8568548387096775
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c95",
+      "task": "yelp",
+      "family": "text",
+      "metric": "auc",
+      "higher": true,
+      "source": "331",
+      "splits": 2,
+      "scores": {
+        "routed": 0.9082141811775492,
+        "codex": 0.9084708878995376,
+        "transfer": 0.9078609752133535
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c95",
+      "task": "sms",
+      "family": "text",
+      "metric": "f1",
+      "higher": true,
+      "source": "228",
+      "splits": 2,
+      "scores": {
+        "routed": 0.953628914252268,
+        "codex": 0.9581337642102834,
+        "transfer": 0.9581337642102834
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c96",
+      "task": "car",
+      "family": "classification",
+      "metric": "log_loss",
+      "higher": false,
+      "source": "19",
+      "splits": 1,
+      "scores": {
+        "routed": 0.015642841113876097,
+        "codex": 0.014100255065120372,
+        "transfer": 0.013413982970019996
+      },
+      "strategy": "calibrated"
+    },
+    {
+      "study": "c96",
+      "task": "glass",
+      "family": "classification",
+      "metric": "log_loss",
+      "higher": false,
+      "source": "42",
+      "splits": 1,
+      "scores": {
+        "routed": 0.8261022339795062,
+        "codex": 0.9031975451035881,
+        "transfer": 1.3085460917718603
+      },
+      "strategy": "calibrated"
+    },
+    {
+      "study": "c96",
+      "task": "tictactoe",
+      "family": "classification",
+      "metric": "accuracy",
+      "higher": true,
+      "source": "101",
+      "splits": 1,
+      "scores": {
+        "routed": 1.0,
+        "codex": 1.0,
+        "transfer": 1.0
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c96",
+      "task": "default",
+      "family": "classification",
+      "metric": "log_loss",
+      "higher": false,
+      "source": "350",
+      "splits": 1,
+      "scores": {
+        "routed": 0.44164793467411184,
+        "codex": 0.4432044744914313,
+        "transfer": 0.44064036854025507
+      },
+      "strategy": "calibrated"
+    },
+    {
+      "study": "c96",
+      "task": "pulsar",
+      "family": "classification",
+      "metric": "f1",
+      "higher": true,
+      "source": "372",
+      "splits": 1,
+      "scores": {
+        "routed": 0.8494623655913979,
+        "codex": 0.8526315789473684,
+        "transfer": 0.7954545454545454
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c96",
+      "task": "shop",
+      "family": "classification",
+      "metric": "f1",
+      "higher": true,
+      "source": "468",
+      "splits": 1,
+      "scores": {
+        "routed": 0.4266666666666667,
+        "codex": 0.4329004329004329,
+        "transfer": 0.4329004329004329
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c96",
+      "task": "grid",
+      "family": "classification",
+      "metric": "auc",
+      "higher": true,
+      "source": "471",
+      "splits": 1,
+      "scores": {
+        "routed": 0.9846861841047458,
+        "codex": 0.9846644562161317,
+        "transfer": 0.9846644562161317
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c96",
+      "task": "banknote",
+      "family": "classification",
+      "metric": "accuracy",
+      "higher": true,
+      "source": "267",
+      "splits": 1,
+      "scores": {
+        "routed": 1.0,
+        "codex": 1.0,
+        "transfer": 1.0
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c96",
+      "task": "airfoil",
+      "family": "regression",
+      "metric": "rmse",
+      "higher": false,
+      "source": "291",
+      "splits": 1,
+      "scores": {
+        "routed": 2.435261050059681,
+        "codex": 2.4379924569729363,
+        "transfer": 2.4379924569729363
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c96",
+      "task": "power",
+      "family": "regression",
+      "metric": "rmse",
+      "higher": false,
+      "source": "294",
+      "splits": 1,
+      "scores": {
+        "routed": 3.5558334567103183,
+        "codex": 3.5559390075669666,
+        "transfer": 3.5559390075669666
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c96",
+      "task": "student",
+      "family": "regression",
+      "metric": "rmse",
+      "higher": false,
+      "source": "320",
+      "splits": 1,
+      "scores": {
+        "routed": 3.0495176434444917,
+        "codex": 3.0377869485151403,
+        "transfer": 3.0377869485151403
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c96",
+      "task": "absence",
+      "family": "regression",
+      "metric": "rmsle",
+      "higher": false,
+      "source": "445",
+      "splits": 1,
+      "scores": {
+        "routed": 0.713172606278203,
+        "codex": 0.7111297692750035,
+        "transfer": 0.715897082072406
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c96",
+      "task": "seoul",
+      "family": "time",
+      "metric": "rmsle",
+      "higher": false,
+      "source": "560",
+      "splits": 1,
+      "scores": {
+        "routed": 0.8080972640768974,
+        "codex": 0.8159255242327967,
+        "transfer": 0.8235443882128501
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c96",
+      "task": "garment",
+      "family": "time",
+      "metric": "rmse",
+      "higher": false,
+      "source": "597",
+      "splits": 1,
+      "scores": {
+        "routed": 0.14158906987964093,
+        "codex": 0.13991127926386548,
+        "transfer": 0.13991127926386548
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c96",
+      "task": "bikes",
+      "family": "time",
+      "metric": "rmse",
+      "higher": false,
+      "source": "275",
+      "splits": 1,
+      "scores": {
+        "routed": 95.48888299621606,
+        "codex": 95.56154953344233,
+        "transfer": 95.56154953344233
+      },
+      "strategy": "resampled"
+    },
+    {
+      "study": "c96",
+      "task": "youtube",
+      "family": "text",
+      "metric": "log_loss",
+      "higher": false,
+      "source": "380",
+      "splits": 1,
+      "scores": {
+        "routed": 0.1273650271596273,
+        "codex": 0.13891892840497347,
+        "transfer": 0.13891892840497347
+      },
+      "strategy": "calibrated"
+    }
+  ],
+  "splits": 45,
+  "overall": {
+    "codex": {
+      "wtl": [
+        16,
+        4,
+        12
+      ],
+      "sources": 30,
+      "interval": [
+        -0.1875,
+        0.4375
+      ],
+      "by_family": {
+        "classification": [
+          7,
+          3,
+          4
+        ],
+        "regression": [
+          4,
+          0,
+          3
+        ],
+        "time": [
+          3,
+          0,
+          3
+        ],
+        "text": [
+          2,
+          1,
+          2
+        ]
+      }
+    },
+    "transfer": {
+      "wtl": [
+        19,
+        4,
+        9
+      ],
+      "sources": 30,
+      "interval": [
+        0.0,
+        0.6001315789473665
+      ],
+      "by_family": {
+        "classification": [
+          7,
+          3,
+          4
+        ],
+        "regression": [
+          5,
+          0,
+          2
+        ],
+        "time": [
+          4,
+          0,
+          2
+        ],
+        "text": [
+          3,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "by_metric": {
+    "accuracy": [
+      0,
+      4,
+      0
+    ],
+    "auc": [
+      2,
+      0,
+      1
+    ],
+    "average_precision": [
+      0,
+      0,
+      1
+    ],
+    "f1": [
+      1,
+      0,
+      3
+    ],
+    "log_loss": [
+      6,
+      0,
+      1
+    ],
+    "log_rmse": [
+      0,
+      0,
+      1
+    ],
+    "rmse": [
+      4,
+      0,
+      4
+    ],
+    "rmsle": [
+      3,
+      0,
+      1
+    ]
+  }
+}

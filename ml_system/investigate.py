@@ -10,6 +10,7 @@ import pandas as pd
 from .campaign import briefing, effects, ideas, literature, measured
 from .campaign.notebooks import scope
 from .exploration import describe
+from .metric_policy import challenger
 
 
 def research(text, task, metric, group=None, time=None, exclude=(), available=(), unavailable=()):
@@ -258,6 +259,9 @@ def plan(text, frame, target, *, task, metric, ids=(), group=None, time=None, re
                   identifiers=list(ids), requested=k, status="review_required" if eda["blockers"] else "planned",
                   available=sorted(available), unavailable=sorted(unavailable), research=prior, development=eda,
                   audits=audits, hypotheses=proposals)
+    if not eda["blockers"] and not exclude:
+        if policy := challenger(task, metric):
+            result["challenger"] = policy
     result["data_sha256"] = frame_digest(frame)
     result["contrast_sha256"] = frame_digest(reference) if reference is not None else None
     result["plan_sha256"] = plan_digest(result)
@@ -285,6 +289,9 @@ def html(plan, outcomes=None):
     out.append(f'<p>Target <b>{e(plan["target"])}</b> · {e(plan["objective"])} · {e(plan["metric"])}</p>')
     if outcomes is not None:
         out.append('<p><a href="#outcomes">Jump to the paired results ↓</a></p>')
+    if policy := plan.get("challenger"):
+        out.append(f'<p>Optional comparison against {e(policy["control"])} · {e(policy["rationale"])}</p>'
+                   f'<pre>{e(policy["command"])}</pre>')
     for p in plan["research"]["papers"]:
         out.append(f'<details><summary>{e(p["title"])}</summary>{e(p["reported_finding"])} '
                    f'{e(p["limitations"])} <a href="{url(p["url"])}">Source</a></details>')

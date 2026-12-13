@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from . import decision, feature_search, library, resampled, sealed, stability, synthesis, workflow
+from . import decision, feature_search, fold_temperature, library, resampled, sealed, stability, synthesis, workflow
 from .campaign.blind import digest
 from .campaign.ideas import load_catalog
 from .campaign.research_index import materialize, profile_index
@@ -25,16 +25,16 @@ from .stability import freeze
 from .task import feature_frame, score
 
 
-STRATEGIES = ("transfer", "resampled", "pooled", "features", "stack", "feature-stack", "calibrated")
+STRATEGIES = ("transfer", "resampled", "pooled", "features", "stack", "feature-stack", "calibrated", "consensus")
 FEATURES = ("features", "feature-stack")
-STACK = ("stack", "feature-stack", "calibrated")
+STACK = ("stack", "feature-stack", "calibrated", "consensus")
 
 
 def normalize(contract, strategy="transfer"):
     if strategy not in STRATEGIES:
         raise ValueError("Invalid prediction strategy")
     task = task_from(contract)
-    if strategy == "calibrated" and task.metric != "log_loss":
+    if strategy in ("calibrated", "consensus") and task.metric != "log_loss":
         raise ValueError("Calibrated stacking requires log_loss")
     names = ["linear_onehot", "extra_trees_ordinal", "hist_ordinal"]
     if task.text:
@@ -76,7 +76,7 @@ def sources():
     return dict(stability.sources(), decision=sha(Path(decision.__file__)), solve=sha(Path(__file__)),
                 resampled=sha(Path(resampled.__file__)), synthesis=sha(Path(synthesis.__file__)),
                 library=sha(Path(library.__file__)),
-                feature_search=sha(Path(feature_search.__file__)))
+                fold_temperature=sha(Path(fold_temperature.__file__)), feature_search=sha(Path(feature_search.__file__)))
 
 
 def output_frame(task, labels, values, rule, index):
@@ -98,7 +98,7 @@ def apply(bundle, data):
 
 
 def rule_for(table, index, averaged):
-    if index in ("stack", "raw_stack", "calibration"):
+    if index in ("stack", "raw_stack", "calibration", "consensus"):
         return averaged[index]["rule"]
     if index == "original":
         return averaged["original_rule"]
@@ -143,7 +143,8 @@ def worker(location, fit):
         if inputs["strategy"] != "pooled":
             with threadpool_limits(limits=1):
                 averaged = resampled.fit(location, task, train, table, contract["search"]["seed"],
-                                         stack=stacking, calibrate=inputs["strategy"] == "calibrated")
+                                         stack=stacking, calibrate=inputs["strategy"] in ("calibrated", "consensus"),
+                                         consensus=inputs["strategy"] == "consensus")
             choices["selected"] = "resampled"
         else:
             choices["selected"] = table["pooled"]
@@ -164,9 +165,12 @@ def worker(location, fit):
         if stacking:
             choices["replacement" if enhanced else "original"] = "resampled"
             choices["selected"] = "stack"
-            if inputs["strategy"] == "calibrated":
+            if inputs["strategy"] in ("calibrated", "consensus"):
                 choices["unscaled"] = "stack"
                 choices["selected"] = "calibration"
+                if inputs["strategy"] == "consensus":
+                    choices["calibrated"] = "calibration"
+                    choices["selected"] = "consensus"
         native = {n: predictions(m, x, task, labels) for n, m in models.items()}
     replaced = averaged["feature_search"]["models"] if enhanced else table["recipes"]
     names = averaged["stack"]["models"] if stacking else replaced
@@ -197,7 +201,7 @@ def worker(location, fit):
             if role == "incumbent":
                 old = pd.read_parquet(location / "sealed/predictions.parquet")
                 pd.testing.assert_frame_equal(old, frame[list(old.columns)], rtol=1e-13, atol=1e-14)
-            if role == "selected" and inputs["strategy"] == "calibrated":
+            if role == "selected" and inputs["strategy"] in ("calibrated", "consensus"):
                 before = decision.combine(task, [native[name] for name in order], averaged["stack"]["rule"])
                 if not np.array_equal(values.argmax(1), before.argmax(1)):
                     raise ValueError("Calibration changed held decisions")
@@ -284,6 +288,8 @@ def grade(location):
         summary["resampling_comparator"] = "replacement" if search else "original"
     if (receipt["averaged"] or {}).get("calibration"):
         summary["calibration"] = receipt["averaged"]["calibration"]
+    if (receipt["averaged"] or {}).get("consensus"):
+        summary["consensus"] = receipt["averaged"]["consensus"]
     if receipt["averaged"]:
         summary["resampling"] = {k: receipt["averaged"][k] for k in ("seed", "draws", "units", "effective_options")}
     if search:

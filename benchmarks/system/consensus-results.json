@@ -1,0 +1,1454 @@
+{
+  "spec": "2bd94a0a17828eed93d791eb7767e15356d94dbce3e0d11035cb302f433c3e60",
+  "sources": {
+    "pipeline": "b149d50d08b26daae254ad53ec4eb27dfd920fa741f9d0ea6ac7c783d9f7b072",
+    "stability.py": "52c684d8a176ba22c1a79b973602739646316016da8c94317a6feda2fad668bd",
+    "workflow.py": "2a2124d71afbb9adf46efbbffc6e19eb02b30ee5dcd5431e1ba77cdbfadbf434",
+    "selection_audit.py": "9463dbb80b6a23f0c4867d7da1354dd2b261bbb60efe721c603c019e214ac7e2",
+    "ensemble_audit.py": "979818262f13b63c020f17b8480dee03aa348830bb2975eab7be818fa75be93a",
+    "subsets.py": "b4fb12f39b4682d6a6a215738e05c02fa3a399a95a3b102c76d5e0b6b6818d8a",
+    "decision": "7fa381eeb6da08e6b075b846a7dba8c3f58c732f94ab5586f46902dfddd09581",
+    "solve": "2b5e9c4a6f87e11e3567cb0bc6a89e9489346d429bfcee4c2893216ec97ffdd6",
+    "resampled": "4d9da81d163c36dffd9c19db2fb3f6f7ed7d7b90f3b4907afb01af56a808454f",
+    "synthesis": "3ac0c15df36e80c613825531fb6b172f3450343982d6867111af0b6171959345",
+    "library": "fa0c7ddb04544e16b45f87f11da0923bb21546646f0134b30f968a3761da13e7",
+    "fold_temperature": "caa58ac6f99d59c09c93db6e8f271b080226d6e79d5a29aeebb9250feac0de5c",
+    "feature_search": "4b6037e6eab73d0186017a79d39c483a3297a3a57ce10443d7ca9eb9fea30517"
+  },
+  "script": "8039ca328bf0eb5c0a68d8ab05fcee067132ede1d59aa04d4ceba3d170941952",
+  "panels": {
+    "balance_scale-1051": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.3337650854228674,
+        "pooled": 0.34240507362057493,
+        "selected": 0.3050310782279524,
+        "transfer": 0.3337650854228674,
+        "original": 0.2992097476035263,
+        "unscaled": 0.3103487506527303,
+        "calibrated": 0.305958405204257
+      },
+      "rows": 157,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            30,
+            0,
+            2
+          ],
+          "temperature": 0.7847239730778027
+        },
+        "temperatures": [
+          0.7847239730778027,
+          0.6610122891257031,
+          0.7639843725983203
+        ],
+        "sizes": [
+          156,
+          156,
+          156
+        ],
+        "candidate_gains": [
+          0.008206566893202955,
+          0.01611823704017698,
+          0.0108367647118085
+        ],
+        "outcome": "apply",
+        "development_before": 0.2694831465343742,
+        "development_after": 0.25776262365264474
+      },
+      "outputs": {
+        "incumbent": "3b1d35a841dbef1c6040e23dd1a6d3e5eed725a705438b68a0ac20a886bc05ac",
+        "pooled": "d6685d91f833aa1bb9e921a585f8404c15412e8e90e109d16dedfe14fc46ba12",
+        "selected": "f79daf1abc0a9d108a5e84bb59c999415790a4bd87fc6d9f10829ed41e01a08a",
+        "transfer": "3b1d35a841dbef1c6040e23dd1a6d3e5eed725a705438b68a0ac20a886bc05ac",
+        "original": "67fb5abc9b141ed5cf6c1da9a6a898d42ad89f89c82625a13d6f1a3d4347d4af",
+        "unscaled": "ee7eedaad58435fe17777adfdba88a2d8b83520e15af63004f2ac89560c15357",
+        "calibrated": "1dca6f7b473ecb518c7fa7c9cb55f73f9910bd3a175301ad09efe198230f187c"
+      },
+      "lock": "e77631dcf89cc06d1b3e7bbc1f311b1e216b951dd83dde5a65071c61e1ceedb2",
+      "changed_decisions": 0
+    },
+    "balance_scale-1052": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.23084607819803252,
+        "pooled": 0.22162442283532374,
+        "selected": 0.23074031222612568,
+        "transfer": 0.22162442283532374,
+        "original": 0.22310032911615305,
+        "unscaled": 0.23964100699080162,
+        "calibrated": 0.23100175407645626
+      },
+      "rows": 157,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            21,
+            0,
+            11
+          ],
+          "temperature": 0.7579437668442
+        },
+        "temperatures": [
+          0.7579437668442,
+          0.7410713638690284,
+          0.6939094333812302
+        ],
+        "sizes": [
+          156,
+          156,
+          156
+        ],
+        "candidate_gains": [
+          0.009588745351760908,
+          0.010235003717369462,
+          0.01613070783019066
+        ],
+        "outcome": "apply",
+        "development_before": 0.2896192917404487,
+        "development_after": 0.2776344727740084
+      },
+      "outputs": {
+        "incumbent": "214fe85562ae0ce4fd76f1cc00d2b3b469f0c0bd183edf102e26645f67780b5b",
+        "pooled": "fed17c4b1b7a6726a79b3bfd5a0e25cb7ef2a7ead0b99bc530b8f0c1efc1e0b3",
+        "selected": "e8d11afd0d9426e573d140b12b9fb2389e4a7a1771020bacf45dc53d5029317c",
+        "transfer": "fed17c4b1b7a6726a79b3bfd5a0e25cb7ef2a7ead0b99bc530b8f0c1efc1e0b3",
+        "original": "e9ba236c4d286c5c92d626df5ea8bb67aef59f30176e6273a8b30a48ddec4fe2",
+        "unscaled": "1015321833946b25e3ee5d6e8870ca984a634762cd09a943fe0cabec13295abb",
+        "calibrated": "d0df457ad17a1198c29445b7068dc9cd2de7d19cfd61e26dcfd3badcfe700eaf"
+      },
+      "lock": "f122597ead6fdca8e7bebbe53e61cc407298446e8414767d7c7d52e05273cf4b",
+      "changed_decisions": 0
+    },
+    "dermatology-1051": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.05766863752724772,
+        "pooled": 0.05553644705458489,
+        "selected": 0.04514797340831284,
+        "transfer": 0.05553644705458489,
+        "original": 0.04770853242275552,
+        "unscaled": 0.05785546191825526,
+        "calibrated": 0.042407319957765185
+      },
+      "rows": 92,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            11,
+            11,
+            10
+          ],
+          "temperature": 0.7795794900719247
+        },
+        "temperatures": [
+          0.6783866866837834,
+          0.6161253660423239,
+          0.7795794900719247
+        ],
+        "sizes": [
+          92,
+          91,
+          91
+        ],
+        "candidate_gains": [
+          0.012834595595803147,
+          0.01896456154869683,
+          0.007504556515412139
+        ],
+        "outcome": "apply",
+        "development_before": 0.10893073839499778,
+        "development_after": 0.09583047365540726
+      },
+      "outputs": {
+        "incumbent": "4f0daf62e9dfb47f323523910869cc84127d372e2423695a714e0553f69ed214",
+        "pooled": "fbd90f34941193d508e196834077ef1849c53546e6482e94e012f78f5fe0d30c",
+        "selected": "4d720e683a53a09e0b2e0fc377e2756f26a0b5f51fcbe2cc64e1ae636c58fd0d",
+        "transfer": "fbd90f34941193d508e196834077ef1849c53546e6482e94e012f78f5fe0d30c",
+        "original": "0248dcdf13146393e456b09d49b288b0af0505b2bd889f69cb3393167d7c575d",
+        "unscaled": "c4dd08157d759ba206e35254447fbd6d0c1c726fe6d2467cb8e2c605b58a73b3",
+        "calibrated": "c4750ec8688a3ed85f3b1b92ba2e11103663db770b237dcffbd04b3f4d4a7a6b"
+      },
+      "lock": "af2307ed885fa66dbc63136634f8dbb85b0bb26447302b51770c86e4782dad22",
+      "changed_decisions": 0
+    },
+    "dermatology-1052": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.0475954683424767,
+        "pooled": 0.027242987905847834,
+        "selected": 0.03198898772821407,
+        "transfer": 0.027242987905847834,
+        "original": 0.02575949483891663,
+        "unscaled": 0.03834213871890553,
+        "calibrated": 0.02977351332410341
+      },
+      "rows": 92,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            14,
+            0,
+            18
+          ],
+          "temperature": 0.8319738941169684
+        },
+        "temperatures": [
+          0.8319738941169684,
+          0.7999551317089875,
+          0.42705820882905254
+        ],
+        "sizes": [
+          92,
+          91,
+          91
+        ],
+        "candidate_gains": [
+          0.003887834263408954,
+          0.003900827847816403,
+          0.011359015594355655
+        ],
+        "outcome": "apply",
+        "development_before": 0.07575775112630603,
+        "development_after": 0.06938429672677582
+      },
+      "outputs": {
+        "incumbent": "4e079f732ea3bc58cde4f3f418d8ee6c24cce75c84c24ec3c80f08938cbe8573",
+        "pooled": "158e0ce3b426a975bff2e8b6d3ad95dcc5e52019d6fd68c7babf69fe65ace919",
+        "selected": "375794383bca7eca817852a0202eb60b77a32a56e9e63905e3dbd15e3714cfb6",
+        "transfer": "158e0ce3b426a975bff2e8b6d3ad95dcc5e52019d6fd68c7babf69fe65ace919",
+        "original": "8aea521418c109e3a9efe42367ee06f9c673430591cd8879314c9e56ad11294a",
+        "unscaled": "d55e558abca448bd80e909d3ff58ce1b73e77d8afc66d705e42dfd26acf68fdd",
+        "calibrated": "f333985447c31de7eeb91e1b37d8a38bc1a0a91251c3815cc0d2b8f735ee7369"
+      },
+      "lock": "dc74c39db66d878e7bdd653b52a75f1f35fd936e827fe041d289d0a1e6025e1e",
+      "changed_decisions": 0
+    },
+    "saheart-1051": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.5248698726971718,
+        "pooled": 0.5248698726971718,
+        "selected": 0.5248698726971718,
+        "transfer": 0.5248698726971718,
+        "original": 0.5232875546990543,
+        "unscaled": 0.5248698726971718,
+        "calibrated": 0.5241422138527303
+      },
+      "rows": 116,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            32,
+            0,
+            0
+          ]
+        },
+        "temperatures": [
+          0.8217994823775756,
+          1.4318756182175612,
+          0.9734439358399376
+        ],
+        "sizes": [
+          116,
+          115,
+          115
+        ],
+        "candidate_gains": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": "keep_unscaled",
+        "development_before": 0.5255907877837594,
+        "development_after": 0.5255907877837594
+      },
+      "outputs": {
+        "incumbent": "1d2be47fee3bdbf753d93e0321389fbfa1b7648e4bcd81017b87ec181390a069",
+        "pooled": "1d2be47fee3bdbf753d93e0321389fbfa1b7648e4bcd81017b87ec181390a069",
+        "selected": "1d2be47fee3bdbf753d93e0321389fbfa1b7648e4bcd81017b87ec181390a069",
+        "transfer": "1d2be47fee3bdbf753d93e0321389fbfa1b7648e4bcd81017b87ec181390a069",
+        "original": "862257fbbb5b269f5cd884ea6d08d9ba4b9f7ed13b68edd0aeb909093891d930",
+        "unscaled": "1d2be47fee3bdbf753d93e0321389fbfa1b7648e4bcd81017b87ec181390a069",
+        "calibrated": "6ad305afa3e48bdbe7b1f62e0421b444edd13aa49c386a7b5fda2e506cacedf4"
+      },
+      "lock": "06affa42e21b8987730d42c43ceada4fb0272f7981d93103c9334d7c0b0abd62",
+      "changed_decisions": 0
+    },
+    "saheart-1052": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.552078494112938,
+        "pooled": 0.552078494112938,
+        "selected": 0.5503673955785431,
+        "transfer": 0.552078494112938,
+        "original": 0.5486724223335642,
+        "unscaled": 0.5503673955785431,
+        "calibrated": 0.548752278826168
+      },
+      "rows": 116,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            30,
+            2,
+            0
+          ]
+        },
+        "temperatures": [
+          1.0812216836488089,
+          0.9318712644468614,
+          1.3304599272216697
+        ],
+        "sizes": [
+          116,
+          115,
+          115
+        ],
+        "candidate_gains": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": "keep_unscaled",
+        "development_before": 0.5275819937006387,
+        "development_after": 0.5275819937006387
+      },
+      "outputs": {
+        "incumbent": "d83ec4ede029523f8c0595a9ce383736b5823d43410794064b01c5ef44aebeeb",
+        "pooled": "d83ec4ede029523f8c0595a9ce383736b5823d43410794064b01c5ef44aebeeb",
+        "selected": "4a81f8a7817ead86c36d3e7572937480eb07c4367c0ef3fd8c38a91def5e4f2b",
+        "transfer": "d83ec4ede029523f8c0595a9ce383736b5823d43410794064b01c5ef44aebeeb",
+        "original": "b887c99a09af0d6eba1ac1ad5ab34adc44e621a2ee054864e5b35b0869812611",
+        "unscaled": "4a81f8a7817ead86c36d3e7572937480eb07c4367c0ef3fd8c38a91def5e4f2b",
+        "calibrated": "9c4170dbb5472e225c169f5ad4b1525cf93a7b72e74fbea358187afc6ecda0e0"
+      },
+      "lock": "b3770cfbdf8c74a78386465956f1598d8f1bdef48b22f3d778a9afbd18ebaa13",
+      "changed_decisions": 0
+    },
+    "texture-1051": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.059587143376340385,
+        "pooled": 0.03616655499862424,
+        "selected": 0.03683127281236189,
+        "transfer": 0.03616655499862424,
+        "original": 0.03613328563685684,
+        "unscaled": 0.051616432450155667,
+        "calibrated": 0.037109880894527374
+      },
+      "rows": 626,
+      "split": "group",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            19,
+            0,
+            13
+          ],
+          "temperature": 0.5585209343077544
+        },
+        "temperatures": [
+          0.5585209343077544,
+          0.5440490676812987,
+          0.4827611230878606
+        ],
+        "sizes": [
+          625,
+          623,
+          626
+        ],
+        "candidate_gains": [
+          0.02199366185171675,
+          0.022806515347505933,
+          0.027250017350691706
+        ],
+        "outcome": "apply",
+        "development_before": 0.06881950821383856,
+        "development_after": 0.04479975977181499
+      },
+      "outputs": {
+        "incumbent": "a456270652a88a360351f1506d00b63703c99ecc09418b6eb21cba382011f2f7",
+        "pooled": "bca3012eaa25dea8a252e4a4491c7c7f9d338127c15f07c702aacf3f5fc40a2e",
+        "selected": "bcd4c3a291d0848481a5c0ba67a30ebf00e808a1615ec086ad19c7459da5affa",
+        "transfer": "bca3012eaa25dea8a252e4a4491c7c7f9d338127c15f07c702aacf3f5fc40a2e",
+        "original": "2e49be27daff501c254591d24363dd2e497d0a2e6bcafbc8ba21df0dee8269b8",
+        "unscaled": "4a50ce7b452203a943c9888d0ab3367a03169116e06d41d18e3cb4bbf01ada1c",
+        "calibrated": "34a72de9a3c97dc541ed19240c2cc05961510481e406896a94cb88a92d0831bd"
+      },
+      "lock": "23683000cad2c46d802deca3f4341f3713be2a7796a5ad08fcf427a933dddda5",
+      "changed_decisions": 0
+    },
+    "texture-1052": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.07179176064600756,
+        "pooled": 0.04514772695785733,
+        "selected": 0.04756377955095117,
+        "transfer": 0.04514772695785733,
+        "original": 0.04572419433419889,
+        "unscaled": 0.06315296542405091,
+        "calibrated": 0.04742500964633229
+      },
+      "rows": 625,
+      "split": "group",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            18,
+            0,
+            14
+          ],
+          "temperature": 0.6496335005881494
+        },
+        "temperatures": [
+          0.25594147232988684,
+          0.6496335005881494,
+          0.5469071989673691
+        ],
+        "sizes": [
+          625,
+          626,
+          624
+        ],
+        "candidate_gains": [
+          0.02429675361488005,
+          0.015186620816369206,
+          0.021761652698134397
+        ],
+        "outcome": "apply",
+        "development_before": 0.06604601448537106,
+        "development_after": 0.04563451212591344
+      },
+      "outputs": {
+        "incumbent": "b1ff151fd221e7fa725db5074b22a6ea0aff255d97af0bf0c431f142d38e3c19",
+        "pooled": "69c08da0f37d96ed9316bb83cb67e97379d2adc6fad568dc0640620f7a93ce5d",
+        "selected": "7853b4cd90133d74e27c2e9bd5048c5378c3ffbe4bccf4a1b39cd249269ffead",
+        "transfer": "69c08da0f37d96ed9316bb83cb67e97379d2adc6fad568dc0640620f7a93ce5d",
+        "original": "7fceec4bfccb6faeac9724e93033ca0d4481597e61dbeafd723e38ccb37e708c",
+        "unscaled": "32d9a4a8905cac109e60b1078e68db3a7fb013b5307bd6bd297aec230fd9eb67",
+        "calibrated": "6e75cf67e8b196c9e8597cfae9a1b834577f396c2b84431216413cae2a8a1e22"
+      },
+      "lock": "973a2314131f5b5faf1abdbd29c439878c44e2005b36d9ec9445c85ed6420d30",
+      "changed_decisions": 0
+    },
+    "twonorm-1051": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.08962374391361634,
+        "pooled": 0.08962374391361634,
+        "selected": 0.08835056308716423,
+        "transfer": 0.08962374391361634,
+        "original": 0.08860508646667761,
+        "unscaled": 0.08835056308716423,
+        "calibrated": 0.08879213651901177
+      },
+      "rows": 625,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            31,
+            0,
+            1
+          ]
+        },
+        "temperatures": [
+          0.9967361185174852,
+          0.8969100626660247,
+          1.0370088882860626
+        ],
+        "sizes": [
+          625,
+          625,
+          625
+        ],
+        "candidate_gains": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": "keep_unscaled",
+        "development_before": 0.06674341290776248,
+        "development_after": 0.06674341290776248
+      },
+      "outputs": {
+        "incumbent": "3ac1d215cf708cb4f6576217adcca997341b0ecc52c9dbff00dc27657ad7fb2d",
+        "pooled": "3ac1d215cf708cb4f6576217adcca997341b0ecc52c9dbff00dc27657ad7fb2d",
+        "selected": "c71842c981ab8a6dda6f8571e90ab5a2516ee05ad84b8a3504bbac94d7e5b365",
+        "transfer": "3ac1d215cf708cb4f6576217adcca997341b0ecc52c9dbff00dc27657ad7fb2d",
+        "original": "81f174ce7ad08ce7d79a60ce51a4f21e71f899ddc31172d62bfe46408dd5b45d",
+        "unscaled": "c71842c981ab8a6dda6f8571e90ab5a2516ee05ad84b8a3504bbac94d7e5b365",
+        "calibrated": "56f088a2f5de02e3099e6b57dcf12b639a07679ced8e5c6826b365a63c2f601a"
+      },
+      "lock": "4c7b252c4863db0bbcf684bdc87785bb4bfd2d63db454452c238df39bed06ef9",
+      "changed_decisions": 0
+    },
+    "twonorm-1052": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.06651832415244428,
+        "pooled": 0.06668543045913802,
+        "selected": 0.06594051965064059,
+        "transfer": 0.06651832415244428,
+        "original": 0.06489595416979518,
+        "unscaled": 0.06594051965064059,
+        "calibrated": 0.06433432241817942
+      },
+      "rows": 625,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            27,
+            0,
+            5
+          ]
+        },
+        "temperatures": [
+          0.7169476072769078,
+          0.941392226358444,
+          1.0185984240436337
+        ],
+        "sizes": [
+          625,
+          625,
+          625
+        ],
+        "candidate_gains": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": "keep_unscaled",
+        "development_before": 0.07218149439231267,
+        "development_after": 0.07218149439231267
+      },
+      "outputs": {
+        "incumbent": "1b2954733762bd01d72645d22cd6c3aa93b0db920f7a706aa22120919f13d857",
+        "pooled": "59d8ca7ba5dc4f97bfaf5079d561fc81b1acc4d50ff7000ee48f2b98c31ba994",
+        "selected": "47e5b23488689b0c6824adf2360846aa7be4c20831187868893d0de39aeb41e9",
+        "transfer": "1b2954733762bd01d72645d22cd6c3aa93b0db920f7a706aa22120919f13d857",
+        "original": "08ee2821646961f6e540591938e1f0c324d89c1dad5f50859ca584443117b068",
+        "unscaled": "47e5b23488689b0c6824adf2360846aa7be4c20831187868893d0de39aeb41e9",
+        "calibrated": "bafce4b52175ea5b3d023f9495027b90255c23122c4bbbdfa5cf85c24083cee8"
+      },
+      "lock": "4dae5ba3e4240d5ca91927d5bce0aca5fb22ed59773464d886a3c37a595cad87",
+      "changed_decisions": 0
+    },
+    "led24-1051": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.9112128270121854,
+        "pooled": 0.9112128270121854,
+        "selected": 0.8976485318050459,
+        "transfer": 0.9112128270121854,
+        "original": 0.9045865233202038,
+        "unscaled": 0.9065359973818556,
+        "calibrated": 0.8972606003587673
+      },
+      "rows": 626,
+      "split": "group",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            30,
+            2,
+            0
+          ],
+          "temperature": 1.1073347017087263
+        },
+        "temperatures": [
+          1.1236931396049086,
+          1.1073347017087263,
+          1.1419491681827731
+        ],
+        "sizes": [
+          626,
+          625,
+          623
+        ],
+        "candidate_gains": [
+          0.00684374625068751,
+          0.005239245520689995,
+          0.008691118715334678
+        ],
+        "outcome": "apply",
+        "development_before": 0.8837713037178059,
+        "development_after": 0.8768485286041372
+      },
+      "outputs": {
+        "incumbent": "4ff037248118224b1ec1645c8d446012db8ca12a68aa04172e3c4d1b550707f8",
+        "pooled": "4ff037248118224b1ec1645c8d446012db8ca12a68aa04172e3c4d1b550707f8",
+        "selected": "332d279f1c3734cdb66bb89642f1a5c8603240dafb968e6dd27a31686984fdfe",
+        "transfer": "4ff037248118224b1ec1645c8d446012db8ca12a68aa04172e3c4d1b550707f8",
+        "original": "3e494f7de52a77bf00079ffab21ba665554c5910e73c58cdc0d379806a12bc6e",
+        "unscaled": "685badff287d3ff5af7d62e428657aef150ae9125c47582396e82dc164e272af",
+        "calibrated": "00ed77f543c72d9e27ad6b8bdbfea084feed037c2ba64752ba3d99974a95420b"
+      },
+      "lock": "018d0d2eafba8bbe37d3dea3d5cd83ede999315ff835695fc8d1804b87fce863",
+      "changed_decisions": 0
+    },
+    "led24-1052": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.9265892189476924,
+        "pooled": 0.9268393774457796,
+        "selected": 0.9121183085057127,
+        "transfer": 0.9265892189476924,
+        "original": 0.9144455352420282,
+        "unscaled": 0.920248386740949,
+        "calibrated": 0.9100528863890927
+      },
+      "rows": 625,
+      "split": "group",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            29,
+            3,
+            0
+          ],
+          "temperature": 1.076832112052008
+        },
+        "temperatures": [
+          1.0805114872499795,
+          1.076832112052008,
+          1.2271338348409724
+        ],
+        "sizes": [
+          624,
+          626,
+          625
+        ],
+        "candidate_gains": [
+          0.0030338055447826084,
+          0.0027218855029224054,
+          0.013686596537305862
+        ],
+        "outcome": "apply",
+        "development_before": 0.8954742046678427,
+        "development_after": 0.8889936084968614
+      },
+      "outputs": {
+        "incumbent": "eeb5e427485451c658f4f291f0b43deed118c84bd832849c003838f63c449929",
+        "pooled": "ff5bdaa0660a932bf370b41c2c96bea5b2821599ba67220717c9c5b4ba81127e",
+        "selected": "c08ed5596b36c9bf2fc8935ca5fb00b9b408deb022c27fd486bc009681cc6daf",
+        "transfer": "eeb5e427485451c658f4f291f0b43deed118c84bd832849c003838f63c449929",
+        "original": "018f56dd2e8e8e29f323c11fc9363b06a4cbbcb20a57e7bc717636f0cfb94ae8",
+        "unscaled": "1cafbe2ba52f1d293ac1fc743e77f4d7d578717c0c7dbb2da0fc1dd229451000",
+        "calibrated": "f460d4e7e3877b28ec8433fccaea6014d3b218e0260a517a3ac24ce87e9d5fc6"
+      },
+      "lock": "466b2ffe70093f0978af383b8e3ffd34e6877b9a8f156d2e324e027d42c85a87",
+      "changed_decisions": 0
+    },
+    "tic_tac_toe-1051": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.028489075440991708,
+        "pooled": 0.012570426897323643,
+        "selected": 0.005898582710679798,
+        "transfer": 0.012570426897323643,
+        "original": 0.012570426897323643,
+        "unscaled": 0.028489075440991708,
+        "calibrated": 0.004702995216270405
+      },
+      "rows": 240,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            0,
+            0,
+            32
+          ],
+          "temperature": 0.4757049618312251
+        },
+        "temperatures": [
+          0.4757049618312251,
+          0.30565325908236785,
+          0.3690469854320068
+        ],
+        "sizes": [
+          240,
+          239,
+          239
+        ],
+        "candidate_gains": [
+          0.03531283062842927,
+          0.03438691159373171,
+          0.03214442035426976
+        ],
+        "outcome": "apply",
+        "development_before": 0.07746379969744832,
+        "development_after": 0.043513844702468676
+      },
+      "outputs": {
+        "incumbent": "e71c8248d5b8b555311d1688b67d62c851c207406dc425c15d4c88a3d04cf705",
+        "pooled": "542a7fab94b80a5ee914c5296305a65e870c3850f0bda7582f9a25e0351098dd",
+        "selected": "30f322f978bbf9bcd75f6c6b819e2861d4606426d0f1d8c6ca2e6cee2e3c2535",
+        "transfer": "542a7fab94b80a5ee914c5296305a65e870c3850f0bda7582f9a25e0351098dd",
+        "original": "542a7fab94b80a5ee914c5296305a65e870c3850f0bda7582f9a25e0351098dd",
+        "unscaled": "e71c8248d5b8b555311d1688b67d62c851c207406dc425c15d4c88a3d04cf705",
+        "calibrated": "5974ceed0c4760437db05d6d8e2a09232a9336b0c80906f281f2158b2e77c97c"
+      },
+      "lock": "accf4354fb926c9121cf67d4a01a0538bb41a54cb0b474f62498bdd78dda9985",
+      "changed_decisions": 0
+    },
+    "tic_tac_toe-1052": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.02570980024453475,
+        "pooled": 0.011820838333881391,
+        "selected": 0.006887650307681902,
+        "transfer": 0.011820838333881391,
+        "original": 0.011820838333881391,
+        "unscaled": 0.02570980024453475,
+        "calibrated": 0.005724858878814431
+      },
+      "rows": 240,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            0,
+            0,
+            32
+          ],
+          "temperature": 0.51772519376215
+        },
+        "temperatures": [
+          0.3920240286006795,
+          0.4417975807070314,
+          0.51772519376215
+        ],
+        "sizes": [
+          240,
+          239,
+          239
+        ],
+        "candidate_gains": [
+          0.035470520001937705,
+          0.03329330504566344,
+          0.02642259176542225
+        ],
+        "outcome": "apply",
+        "development_before": 0.0778237102990331,
+        "development_after": 0.04608969339330255
+      },
+      "outputs": {
+        "incumbent": "81027ddaef5b0ebe3ed6fcbdacadd14d3e831136b34c746fa77f43fab5fe5d7e",
+        "pooled": "ff758a40bca8d9f2039f192de0741812001c51eb4fd9f6e6e3f145d494e0ce1d",
+        "selected": "b988be6d23ece9a4e8b3e619ba7d40b044bd744d861e8ebab99d34b601bc7354",
+        "transfer": "ff758a40bca8d9f2039f192de0741812001c51eb4fd9f6e6e3f145d494e0ce1d",
+        "original": "ff758a40bca8d9f2039f192de0741812001c51eb4fd9f6e6e3f145d494e0ce1d",
+        "unscaled": "81027ddaef5b0ebe3ed6fcbdacadd14d3e831136b34c746fa77f43fab5fe5d7e",
+        "calibrated": "14be0cdbfc5e8fb44dcad30cdc63377507414302420f5187e6a8f7109aa7cadf"
+      },
+      "lock": "8526e296f91add5810eecdd4719267e966c39429563a192c8e525c68d3ae2663",
+      "changed_decisions": 0
+    },
+    "xd6-1051": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.003941190036246314,
+        "pooled": 0.0016452328762653768,
+        "selected": 6.987067707643221e-05,
+        "transfer": 0.0016452328762653768,
+        "original": 0.0016452328762653768,
+        "unscaled": 0.003941190036246314,
+        "calibrated": 6.987058440078512e-05
+      },
+      "rows": 248,
+      "split": "group",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            0,
+            0,
+            32
+          ],
+          "temperature": 0.2500004195243973
+        },
+        "temperatures": [
+          0.2500004195243973,
+          0.25000038110404105,
+          0.2500003558188668
+        ],
+        "sizes": [
+          244,
+          242,
+          239
+        ],
+        "candidate_gains": [
+          0.013773611178237631,
+          0.017401764716943706,
+          0.00896527997278956
+        ],
+        "outcome": "apply",
+        "development_before": 0.014933294978577843,
+        "development_after": 0.0015337224234232706
+      },
+      "outputs": {
+        "incumbent": "9fd75af6d1d43b52467f2b408c4a574210ec06d87d7c4339297e58d0c3b15e70",
+        "pooled": "48c1ae3f6fdd30ab6e8c36b02d301a1b1e1c538787273325006837e1cd8c015d",
+        "selected": "b93934737d47336242b9c7ac078a212bafde43cf70fc0e9dbe86b3a7bf90ad5b",
+        "transfer": "48c1ae3f6fdd30ab6e8c36b02d301a1b1e1c538787273325006837e1cd8c015d",
+        "original": "48c1ae3f6fdd30ab6e8c36b02d301a1b1e1c538787273325006837e1cd8c015d",
+        "unscaled": "9fd75af6d1d43b52467f2b408c4a574210ec06d87d7c4339297e58d0c3b15e70",
+        "calibrated": "6bba7ae783ad290a25996cc63d35a435a1f53cf10bb43c0840b979dd1f7a53ac"
+      },
+      "lock": "583690beb2b271685f2127c4eac79c5600e02b48624520c4b9ee177a3a1e6bb9",
+      "changed_decisions": 0
+    },
+    "xd6-1052": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.006998576064526126,
+        "pooled": 0.005894412007700776,
+        "selected": 0.005848627029816895,
+        "transfer": 0.005894412007700776,
+        "original": 0.0059005858850718134,
+        "unscaled": 0.006998576064526126,
+        "calibrated": 0.005754152385550635
+      },
+      "rows": 243,
+      "split": "group",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            0,
+            0,
+            32
+          ],
+          "temperature": 0.6665982742924981
+        },
+        "temperatures": [
+          0.2673229382890204,
+          0.6665982742924981,
+          0.2500003762982315
+        ],
+        "sizes": [
+          242,
+          245,
+          243
+        ],
+        "candidate_gains": [
+          0.00491204814377396,
+          0.004222464087579751,
+          0.005725200867661408
+        ],
+        "outcome": "apply",
+        "development_before": 0.018087593180960683,
+        "development_after": 0.013136301176724978
+      },
+      "outputs": {
+        "incumbent": "a29dcbfd2203a26aa33c99b788363ac20e1921ce0024cd8db7512842faab2f4e",
+        "pooled": "9a128deeb5781a03020282d101a288477114ec1f32de8ae55e6e9e0c5bfa0369",
+        "selected": "48b887bc4dde400359e5e7da994ac4b5196162b96bc9efba48fb1dd91b9f8b56",
+        "transfer": "9a128deeb5781a03020282d101a288477114ec1f32de8ae55e6e9e0c5bfa0369",
+        "original": "280d9d1efed59f4eb28b1f2991444b4c1a5586b7b5ee951003a6b2f74410013c",
+        "unscaled": "a29dcbfd2203a26aa33c99b788363ac20e1921ce0024cd8db7512842faab2f4e",
+        "calibrated": "d902ef8efa61963560f565009992c96563f933a80d45a50ea2dff49a572749be"
+      },
+      "lock": "419e5986c7f778ddfbff1ccf045c8122392a230cb0a5a8fbfe8aa53d2983b656",
+      "changed_decisions": 0
+    },
+    "ring-1051": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.11492521386917456,
+        "pooled": 0.10833103892333472,
+        "selected": 0.10955679788421657,
+        "transfer": 0.10833103892333472,
+        "original": 0.10829622454739124,
+        "unscaled": 0.10955679788421657,
+        "calibrated": 0.10917060466744596
+      },
+      "rows": 625,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            0,
+            1,
+            31
+          ]
+        },
+        "temperatures": [
+          0.9178157980278805,
+          1.093348916949099,
+          1.1157588425266536
+        ],
+        "sizes": [
+          625,
+          625,
+          625
+        ],
+        "candidate_gains": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": "keep_unscaled",
+        "development_before": 0.10987627303986024,
+        "development_after": 0.10987627303986024
+      },
+      "outputs": {
+        "incumbent": "ddf7381d45103b0345f3929906d798740431cb2bb25193c2c78216eced98436a",
+        "pooled": "beb0223f1845c37ae83664e0e33231463755674b6e2f819ed4eed865b6c96ef9",
+        "selected": "f0e48f8b3a78cd21ba00e339ef0108b30123921c152089b72800a13bdb5c81a5",
+        "transfer": "beb0223f1845c37ae83664e0e33231463755674b6e2f819ed4eed865b6c96ef9",
+        "original": "0dec89ce3ce7d4416d9e98ef71b2aaf043c71d5bdf0d165063fe40b5bf8ee73d",
+        "unscaled": "f0e48f8b3a78cd21ba00e339ef0108b30123921c152089b72800a13bdb5c81a5",
+        "calibrated": "4e5eeb684a9db62c9c5e5a9c5d7ff129e78849451c5e8727857a72dde8f2e18a"
+      },
+      "lock": "373ed3095748b4ab4bc885c740df84887ee88b0ef3783617b26aea1a6dd7a363",
+      "changed_decisions": 0
+    },
+    "ring-1052": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.1239008073532844,
+        "pooled": 0.12475382223757944,
+        "selected": 0.12312432612303251,
+        "transfer": 0.12475382223757944,
+        "original": 0.12428710303700777,
+        "unscaled": 0.12312432612303251,
+        "calibrated": 0.12366431792454768
+      },
+      "rows": 625,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            0,
+            1,
+            31
+          ]
+        },
+        "temperatures": [
+          1.007391404987826,
+          0.9448035460503632,
+          0.9520372430837061
+        ],
+        "sizes": [
+          625,
+          625,
+          625
+        ],
+        "candidate_gains": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": "keep_unscaled",
+        "development_before": 0.10019320958416501,
+        "development_after": 0.10019320958416501
+      },
+      "outputs": {
+        "incumbent": "133b1114538b792641ec4ad6dcb60c6a7d84f6ba9437e3dd3be9b5b966c45761",
+        "pooled": "4dea6b20966f077add3d8c362f6ef4be36fb17cc15477a15190671426148cdb6",
+        "selected": "67350d83f06a026f431faa4a2a647bd113a9078694c8d778ff6a7b18b07bdf3d",
+        "transfer": "4dea6b20966f077add3d8c362f6ef4be36fb17cc15477a15190671426148cdb6",
+        "original": "805c32224f207df6c9005b0b4b25245255336e7846c84b5d9ac02b06e3023a01",
+        "unscaled": "67350d83f06a026f431faa4a2a647bd113a9078694c8d778ff6a7b18b07bdf3d",
+        "calibrated": "8329592fe6341135529cbead9a12c88690af6429c47921d5affaea0b660d7e34"
+      },
+      "lock": "e815adf41e3247fd0fb513524bc36106f61bb0ac8f45d2b1fff9ac584966d52a",
+      "changed_decisions": 0
+    },
+    "pendigits-1051": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.1191269977489296,
+        "pooled": 0.09501386813556108,
+        "selected": 0.07770334525216278,
+        "transfer": 0.09501386813556108,
+        "original": 0.07846017934464784,
+        "unscaled": 0.07991976876271052,
+        "calibrated": 0.07734643454810361
+      },
+      "rows": 625,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            1,
+            5,
+            26
+          ],
+          "temperature": 0.9241123183947607
+        },
+        "temperatures": [
+          0.8968439647537134,
+          0.9241123183947607,
+          0.8721212628022517
+        ],
+        "sizes": [
+          625,
+          625,
+          625
+        ],
+        "candidate_gains": [
+          0.001779194710569379,
+          0.0011309965440239322,
+          0.00243837592563291
+        ],
+        "outcome": "apply",
+        "development_before": 0.10552738982311421,
+        "development_after": 0.10374453409637215
+      },
+      "outputs": {
+        "incumbent": "11c3773c22bd51a376f16c7e6b68ed37e512b91006800731c5f29b98e53fda4e",
+        "pooled": "3da7cf5a9fc12ea3994fe7992037ea7a56b5eb34a00155e002b1acff19573faa",
+        "selected": "0e663cb622b8d91f52fbf66b859a18fe27e3659c54249f542d1af43078953d7e",
+        "transfer": "3da7cf5a9fc12ea3994fe7992037ea7a56b5eb34a00155e002b1acff19573faa",
+        "original": "3f2c906fef3a27538e2fe183dccbab5e1da4df7b0330df0402e8e3e039ace0f9",
+        "unscaled": "5932957e7441345c326108549379f3816889b0e7e3e37698ad458a585b600ca2",
+        "calibrated": "fd55ae852db58392f3a6568b30436ab4c5c7f8a24c21f5a1bc0a4a6ab2723eb3"
+      },
+      "lock": "77b8756f1bae1c23b0b16611d899c14e0de02f987e8d77d5ebc58bcb3dad66fd",
+      "changed_decisions": 0
+    },
+    "pendigits-1052": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.10222134836357381,
+        "pooled": 0.06236470198996974,
+        "selected": 0.05552017555527091,
+        "transfer": 0.06236470198996974,
+        "original": 0.055174460820782346,
+        "unscaled": 0.05552017555527091,
+        "calibrated": 0.05332094167302097
+      },
+      "rows": 625,
+      "split": "iid",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            1,
+            4,
+            27
+          ]
+        },
+        "temperatures": [
+          1.074111757363217,
+          0.7989601459554885,
+          0.9251836102128466
+        ],
+        "sizes": [
+          625,
+          625,
+          625
+        ],
+        "candidate_gains": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": "keep_unscaled",
+        "development_before": 0.11438201864589301,
+        "development_after": 0.11438201864589301
+      },
+      "outputs": {
+        "incumbent": "a73e63f00fd5e335963b19427187d885c511673ba4056472283630b5ac19f919",
+        "pooled": "d8418ec06b2a42b9522739184756528e45cfd102bf4ae0b2ca15c78a3254bdaa",
+        "selected": "65f571ddeea5bbf05700c35221d24ffa8f4450b626d87177a39b75db76a6e815",
+        "transfer": "d8418ec06b2a42b9522739184756528e45cfd102bf4ae0b2ca15c78a3254bdaa",
+        "original": "82e3569cf29b0407679e62b676119417186b80b88f2724238026437aaa119aa2",
+        "unscaled": "65f571ddeea5bbf05700c35221d24ffa8f4450b626d87177a39b75db76a6e815",
+        "calibrated": "18857daebaf74c23275aff9a3e1ce1ced5fb6bfe3093050c1dde078abee31d0e"
+      },
+      "lock": "62f3cae2f9a9bc5353667b015a586b0ccebe8f9fc1e056ecdf358dba8c2a2c03",
+      "changed_decisions": 0
+    },
+    "bupa-1051": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.62724523500531,
+        "pooled": 0.6482085026120608,
+        "selected": 0.6417395689399307,
+        "transfer": 0.6482085026120608,
+        "original": 0.6403868729692366,
+        "unscaled": 0.6417395689399307,
+        "calibrated": 0.6426397049218944
+      },
+      "rows": 87,
+      "split": "group",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            19,
+            13,
+            0
+          ]
+        },
+        "temperatures": [
+          1.2975963300535438,
+          0.9358074423223581,
+          1.2215236930013442
+        ],
+        "sizes": [
+          87,
+          86,
+          85
+        ],
+        "candidate_gains": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": "keep_unscaled",
+        "development_before": 0.6509811705874852,
+        "development_after": 0.6509811705874852
+      },
+      "outputs": {
+        "incumbent": "418936b921375767a7236f5a4ba2e603bbb6d2718cea19a0c2ce39da81661173",
+        "pooled": "c5db375e567a9ab496f42e57ff12f65f93aca13acf4149d112be2a163d271d5d",
+        "selected": "c0aa35de754c2072360d85298dae41d46bf8811b7018571bb52aaa4239aba42e",
+        "transfer": "c5db375e567a9ab496f42e57ff12f65f93aca13acf4149d112be2a163d271d5d",
+        "original": "06d286254b54c94af7e719342e437be15d2f002a8a07279bf58c97c7cb887006",
+        "unscaled": "c0aa35de754c2072360d85298dae41d46bf8811b7018571bb52aaa4239aba42e",
+        "calibrated": "ede69d7192b99fc75c52ca7e65d7205519a64add1427f7347337b2175596204b"
+      },
+      "lock": "7333aa1499a533ae251f8d052c2e4964fc7132c68356d74f4ca443cc97c5b2d0",
+      "changed_decisions": 0
+    },
+    "bupa-1052": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.6360770244971731,
+        "pooled": 0.6604596301695576,
+        "selected": 0.6527267318698075,
+        "transfer": 0.6604596301695576,
+        "original": 0.6561126174800855,
+        "unscaled": 0.6527267318698075,
+        "calibrated": 0.6564000180441864
+      },
+      "rows": 85,
+      "split": "group",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            19,
+            13,
+            0
+          ]
+        },
+        "temperatures": [
+          0.7477506039032001,
+          1.387732864712487,
+          2.878999091866698
+        ],
+        "sizes": [
+          88,
+          87,
+          85
+        ],
+        "candidate_gains": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome": "keep_unscaled",
+        "development_before": 0.6675524143034449,
+        "development_after": 0.6675524143034449
+      },
+      "outputs": {
+        "incumbent": "656319eb699cad41d9cfd2c6c4e5f06b70cd24b9f27498896e2152fb1c5c2703",
+        "pooled": "1ea6c7173397fddb6a4adedf63edb7a96c27522d99a8f359d84387c17bfc5e09",
+        "selected": "580c5945f987a8d8d3d3cdfc3e43370bbe6e505436e7988e91ab85e4d9814292",
+        "transfer": "1ea6c7173397fddb6a4adedf63edb7a96c27522d99a8f359d84387c17bfc5e09",
+        "original": "5d7142976ca082fd6dd37956c7af12af641b959fdf6176399c56dbf1e0de959e",
+        "unscaled": "580c5945f987a8d8d3d3cdfc3e43370bbe6e505436e7988e91ab85e4d9814292",
+        "calibrated": "96fecd9bf19b33b56b354a8d498b5c209688eb0e069c2b641ba4c1b58cf190be"
+      },
+      "lock": "c1ad3216a5a71dd2ac62bc01249aa7a46beda5396d888a8581ab8a47b61dd907",
+      "changed_decisions": 0
+    },
+    "mofn_3_7_10-1051": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.024008564182663113,
+        "pooled": 0.00719912072363221,
+        "selected": 6.893357994656725e-06,
+        "transfer": 0.00719912072363221,
+        "original": 0.00719912072363221,
+        "unscaled": 0.024008564182663113,
+        "calibrated": 6.893337991987657e-06
+      },
+      "rows": 326,
+      "split": "group",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            32,
+            0,
+            0
+          ],
+          "temperature": 0.25000040020162295
+        },
+        "temperatures": [
+          0.25000033594049054,
+          0.2500002632662298,
+          0.25000040020162295
+        ],
+        "sizes": [
+          332,
+          337,
+          329
+        ],
+        "candidate_gains": [
+          0.030724841204952832,
+          0.03288681240194739,
+          0.02550467306338456
+        ],
+        "outcome": "apply",
+        "development_before": 0.02975973986395634,
+        "development_after": 2.5731349573440878e-05
+      },
+      "outputs": {
+        "incumbent": "244217b9be991994ee9a63dd015ca7259fae08391edcfbbe559c2926b50ca508",
+        "pooled": "3c04f5bcb5276ca38d9aaf13125513c711aae5d685c91ff22da1b7c003a5d606",
+        "selected": "a4843bb02c7f2bec420445e491c689ec60396173c355ff2055b8fc20177a2ff6",
+        "transfer": "3c04f5bcb5276ca38d9aaf13125513c711aae5d685c91ff22da1b7c003a5d606",
+        "original": "3c04f5bcb5276ca38d9aaf13125513c711aae5d685c91ff22da1b7c003a5d606",
+        "unscaled": "244217b9be991994ee9a63dd015ca7259fae08391edcfbbe559c2926b50ca508",
+        "calibrated": "622ca01919ac4f6c86394185ecf3b3f2b9930d7aa630c1fceadad98fd0b4815b"
+      },
+      "lock": "1283a8246bfc4e0192b470e96f46e2c4efb2ea82d87b3a00a71857f67eca98de",
+      "changed_decisions": 0
+    },
+    "mofn_3_7_10-1052": {
+      "fits": 12,
+      "scores": {
+        "incumbent": 0.02027762312934809,
+        "pooled": 0.005741865369366649,
+        "selected": 3.608138831063321e-06,
+        "transfer": 0.005741865369366649,
+        "original": 0.005741865369366649,
+        "unscaled": 0.02027762312934809,
+        "calibrated": 3.60813338129255e-06
+      },
+      "rows": 326,
+      "split": "group",
+      "isolation": "macos",
+      "consensus": {
+        "rule": {
+          "parts": [
+            32,
+            0,
+            0
+          ],
+          "temperature": 0.25000040888426345
+        },
+        "temperatures": [
+          0.2500003243206275,
+          0.2500003908114362,
+          0.25000040888426345
+        ],
+        "sizes": [
+          336,
+          328,
+          334
+        ],
+        "candidate_gains": [
+          0.02992721700888556,
+          0.031219213410212995,
+          0.03100517031454072
+        ],
+        "outcome": "apply",
+        "development_before": 0.03073387315036216,
+        "development_after": 2.1274153776978276e-05
+      },
+      "outputs": {
+        "incumbent": "69d5fbd3743b72317112774dc6633a60c7bda6cc6f0023962769af8844ed9121",
+        "pooled": "dc3c259a9c4e3d8758eec714532bcd311e033e966b834dedb7509c844e386d66",
+        "selected": "713c34c13079a6e88ff4d4aeafdfb6cbda82281a3d404e325cc8da5605777e28",
+        "transfer": "dc3c259a9c4e3d8758eec714532bcd311e033e966b834dedb7509c844e386d66",
+        "original": "dc3c259a9c4e3d8758eec714532bcd311e033e966b834dedb7509c844e386d66",
+        "unscaled": "69d5fbd3743b72317112774dc6633a60c7bda6cc6f0023962769af8844ed9121",
+        "calibrated": "bacfd221bd5454f62b5dc28d715dea7a9d5302194b70ef3d155e44da3ddb53c5"
+      },
+      "lock": "b58b57f44abd0f10a4145b6a9f8cddb133a1a9f0c29c25da05f0c7ef181988cf",
+      "changed_decisions": 0
+    }
+  },
+  "summary": {
+    "calibrated": {
+      "wins": 4,
+      "losses": 8,
+      "ties": 0,
+      "mean_gain": -0.00041125213923744116,
+      "interval": [
+        -0.0010297518495693517,
+        0.00024098645069518118
+      ],
+      "gains": {
+        "balance_scale": 0.0005943844133175918,
+        "dermatology": -0.0024780639273291587,
+        "saheart": -0.0011713877984083076,
+        "texture": 6.991908877330283e-05,
+        "twonorm": -0.0005823119003068103,
+        "led24": -0.0012266767814493318,
+        "tic_tac_toe": -0.001179189461638432,
+        "xd6": -4.72373684709535e-05,
+        "ring": 7.689929237228443e-05,
+        "pendigits": -0.0012780722931545578,
+        "bupa": 0.0022867110781712996,
+        "mofn_3_7_10": -1.2726219919187692e-11
+      }
+    },
+    "unscaled": {
+      "wins": 8,
+      "losses": 0,
+      "ties": 4,
+      "mean_gain": 0.007233204849991849,
+      "interval": [
+        0.003094802239904331,
+        0.011831246264573218
+      ],
+      "gains": {
+        "balance_scale": 0.007109183594726939,
+        "dermatology": 0.00953031975031694,
+        "saheart": 0.0,
+        "texture": 0.01518717275544676,
+        "twonorm": 0.0,
+        "led24": 0.008508771906023005,
+        "tic_tac_toe": 0.020706321333582377,
+        "xd6": 0.002510634196939556,
+        "ring": 0.0,
+        "pendigits": 0.001108211755273869,
+        "bupa": 0.0,
+        "mofn_3_7_10": 0.022137842907592742
+      }
+    },
+    "transfer": {
+      "wins": 11,
+      "losses": 1,
+      "ties": 0,
+      "mean_gain": 0.004945599715112043,
+      "interval": [
+        0.0023154847627240263,
+        0.007752807835437954
+      ],
+      "gains": {
+        "balance_scale": 0.00980905890205655,
+        "dermatology": 0.002821236911952905,
+        "saheart": 0.0008555492671974418,
+        "texture": -0.0015403852034157443,
+        "twonorm": 0.0009254926641279054,
+        "led24": 0.014017602824559605,
+        "tic_tac_toe": 0.005802516106421667,
+        "xd6": 0.0008105735885364127,
+        "ring": 0.00020186857683254095,
+        "pendigits": 0.012077524659048561,
+        "bupa": 0.007100915985940093,
+        "mofn_3_7_10": 0.00646524229808657
+      }
+    },
+    "original": {
+      "wins": 6,
+      "losses": 6,
+      "ties": 0,
+      "mean_gain": 0.0005849756393218732,
+      "interval": [
+        -0.0013551517984357996,
+        0.00251308681747617
+      ],
+      "gains": {
+        "balance_scale": -0.0067306568671993555,
+        "dermatology": -0.0018344669374273787,
+        "saheart": -0.001638645621548196,
+        "texture": -0.0012687861961286663,
+        "twonorm": -0.00039502105066600846,
+        "led24": 0.004632609125736709,
+        "tic_tac_toe": 0.005802516106421667,
+        "xd6": 0.0008136605272219316,
+        "ring": -4.889821142503581e-05,
+        "pendigits": 0.0002055596789982475,
+        "bupa": 0.0010165948197919938,
+        "mofn_3_7_10": 0.00646524229808657
+      }
+    },
+    "incumbent": {
+      "wins": 11,
+      "losses": 1,
+      "ties": 0,
+      "mean_gain": 0.012057639048336588,
+      "interval": [
+        0.004166254909345177,
+        0.020586657701058695
+      ],
+      "gains": {
+        "balance_scale": 0.014419886583410937,
+        "dermatology": 0.014063572366598755,
+        "saheart": 0.0008555492671974418,
+        "texture": 0.023491925829517445,
+        "twonorm": 0.0009254926641279054,
+        "led24": 0.014017602824559605,
+        "tic_tac_toe": 0.020706321333582377,
+        "xd6": 0.002510634196939556,
+        "ring": 0.003072448607604944,
+        "pendigits": 0.044062412652534855,
+        "bupa": -0.015572020653627505,
+        "mofn_3_7_10": 0.022137842907592742
+      }
+    },
+    "pooled": {
+      "wins": 11,
+      "losses": 1,
+      "ties": 0,
+      "mean_gain": 0.0053229852568823935,
+      "interval": [
+        0.0024236192730830615,
+        0.008448818448748568
+      ],
+      "gains": {
+        "balance_scale": 0.014129053000910302,
+        "dermatology": 0.002821236911952905,
+        "saheart": 0.0008555492671974418,
+        "texture": -0.0015403852034157443,
+        "twonorm": 0.0010090458174747755,
+        "led24": 0.014142682073603197,
+        "tic_tac_toe": 0.005802516106421667,
+        "xd6": 0.0008105735885364127,
+        "ring": 0.00020186857683254095,
+        "pendigits": 0.012077524659048561,
+        "bupa": 0.007100915985940093,
+        "mofn_3_7_10": 0.00646524229808657
+      }
+    }
+  }
+}

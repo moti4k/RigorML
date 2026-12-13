@@ -1,0 +1,58 @@
+{
+  "repository": "https://github.com/EpistasisLab/pmlb",
+  "commit": "7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68",
+  "sampling_seed": 105,
+  "maximum_rows": 2500,
+  "seed": 1051,
+  "repeat": 1052,
+  "cases": {
+    "balance_scale": {
+      "metric": "log_loss",
+      "sha256": "8c87be0e86f362154b34bd608caf8c5804e357e437b7db91b14974b6afaffe32"
+    },
+    "dermatology": {
+      "metric": "log_loss",
+      "sha256": "c8852ba546e92249debecd9a897cda3f94fd10872fa13c62eb14ab40e279166e"
+    },
+    "saheart": {
+      "metric": "log_loss",
+      "sha256": "bd0e747cb0a16d9f68843ccd6fa0b0d382bb21f2c83ccbc222712426ee42274b"
+    },
+    "texture": {
+      "metric": "log_loss",
+      "sha256": "94abf897fcd6d93b0f78ea309b10ef5b83a8b95e46aa29974a43dbefb3741c0c"
+    },
+    "twonorm": {
+      "metric": "log_loss",
+      "sha256": "00e254e3cc6879b3c08cfc5a96ad882a6b1b0a232afcff4934bc1555e05f7168"
+    },
+    "led24": {
+      "metric": "log_loss",
+      "sha256": "cc1015b08f7b19dbf2c32637d62d9da821ff6bd48a0778f7bf7e71e043a5c26c"
+    },
+    "tic_tac_toe": {
+      "metric": "log_loss",
+      "sha256": "d00d1522a06b5b67a0aea355c268ffe575e4a28651fa4fbf0e204705be3ce47b"
+    },
+    "xd6": {
+      "metric": "log_loss",
+      "sha256": "104e99890ea7e473e56d29c38452e79f173cbd5078cc30e1702eb45b42600585"
+    },
+    "ring": {
+      "metric": "log_loss",
+      "sha256": "a5fff4a8241312d53818c146ca0b132dc760a6848e7b89ec2e3271fc6454e7da"
+    },
+    "pendigits": {
+      "metric": "log_loss",
+      "sha256": "73294fc30c2c50bf737c954d04cca3a1be69508535d3d52e2512ec88fefaad3f"
+    },
+    "bupa": {
+      "metric": "log_loss",
+      "sha256": "169f66e07a933521e65fbcc4bdfeb1a2ad942441ae0aa48480fcb0a8e78e37a7"
+    },
+    "mofn_3_7_10": {
+      "metric": "log_loss",
+      "sha256": "86e18c1aa7247f824f7097219d75d29f8dcba3034bc89e1ee92c7778aa31bd9c"
+    }
+  }
+}
