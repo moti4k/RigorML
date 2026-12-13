@@ -1,0 +1,994 @@
+{
+  "lock": "a032ea6aa83aaee0d5cfaf82126b73e20a32fc6aa298eb980c02ddcf9b4f508c",
+  "summary": {
+    "all": {
+      "changed": 42,
+      "final": 0.8872539786641206,
+      "fixed": {
+        "half": 0.8812721929830547
+      },
+      "linear": 0.8380811441552117,
+      "mean_delta": 0.04917283450890898,
+      "median_delta": 0.008164556962025317,
+      "tasks": 64,
+      "wtl": [
+        36,
+        25,
+        3
+      ]
+    },
+    "series": {
+      "changed": 28,
+      "final": 0.8929628312616119,
+      "fixed": {
+        "half": 0.8845695985739624,
+        "levels": 0.8967092534582172,
+        "levels_changes": 0.9017691950610829
+      },
+      "linear": 0.8281858950567205,
+      "mean_delta": 0.06477693620489147,
+      "median_delta": 0.032233676975945015,
+      "tasks": 40,
+      "wtl": [
+        24,
+        14,
+        2
+      ]
+    },
+    "table": {
+      "changed": 14,
+      "final": 0.8777392243349684,
+      "fixed": {
+        "forest": 0.8665440418591452,
+        "half": 0.8757765169982085
+      },
+      "linear": 0.8545732259860301,
+      "mean_delta": 0.023165998348938177,
+      "median_delta": 0.002,
+      "tasks": 24,
+      "wtl": [
+        12,
+        11,
+        1
+      ]
+    }
+  },
+  "tasks": {
+    "ArrowHead": {
+      "broken": 21,
+      "corrected": 28,
+      "final": 135,
+      "fixed_correct": {
+        "half": 130,
+        "levels": 135,
+        "levels_changes": 128,
+        "linear": 128
+      },
+      "kind": "series",
+      "linear": 128,
+      "selected": "levels",
+      "test": 175
+    },
+    "BME": {
+      "broken": 1,
+      "corrected": 11,
+      "final": 146,
+      "fixed_correct": {
+        "half": 144,
+        "levels": 146,
+        "levels_changes": 148,
+        "linear": 136
+      },
+      "kind": "series",
+      "linear": 136,
+      "selected": "levels",
+      "test": 150
+    },
+    "Beef": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 27,
+      "fixed_correct": {
+        "half": 27,
+        "levels": 21,
+        "levels_changes": 24,
+        "linear": 27
+      },
+      "kind": "series",
+      "linear": 27,
+      "selected": "half",
+      "test": 30
+    },
+    "BeetleFly": {
+      "broken": 3,
+      "corrected": 3,
+      "final": 17,
+      "fixed_correct": {
+        "half": 18,
+        "levels": 19,
+        "levels_changes": 17,
+        "linear": 17
+      },
+      "kind": "series",
+      "linear": 17,
+      "selected": "levels_changes",
+      "test": 20
+    },
+    "BirdChicken": {
+      "broken": 0,
+      "corrected": 4,
+      "final": 18,
+      "fixed_correct": {
+        "half": 15,
+        "levels": 18,
+        "levels_changes": 18,
+        "linear": 14
+      },
+      "kind": "series",
+      "linear": 14,
+      "selected": "levels_changes",
+      "test": 20
+    },
+    "CBF": {
+      "broken": 0,
+      "corrected": 132,
+      "final": 896,
+      "fixed_correct": {
+        "half": 859,
+        "levels": 896,
+        "levels_changes": 893,
+        "linear": 764
+      },
+      "kind": "series",
+      "linear": 764,
+      "selected": "levels",
+      "test": 900
+    },
+    "Chinatown": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 337,
+      "fixed_correct": {
+        "half": 336,
+        "levels": 332,
+        "levels_changes": 334,
+        "linear": 337
+      },
+      "kind": "series",
+      "linear": 337,
+      "selected": "linear",
+      "test": 343
+    },
+    "Coffee": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 28,
+      "fixed_correct": {
+        "half": 28,
+        "levels": 28,
+        "levels_changes": 28,
+        "linear": 28
+      },
+      "kind": "series",
+      "linear": 28,
+      "selected": "linear",
+      "test": 28
+    },
+    "DiatomSizeReduction": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 290,
+      "fixed_correct": {
+        "half": 290,
+        "levels": 282,
+        "levels_changes": 274,
+        "linear": 290
+      },
+      "kind": "series",
+      "linear": 290,
+      "selected": "linear",
+      "test": 306
+    },
+    "DistalPhalanxOutlineCorrect": {
+      "broken": 14,
+      "corrected": 49,
+      "final": 215,
+      "fixed_correct": {
+        "half": 210,
+        "levels": 205,
+        "levels_changes": 215,
+        "linear": 180
+      },
+      "kind": "series",
+      "linear": 180,
+      "selected": "levels_changes",
+      "test": 276
+    },
+    "ECG200": {
+      "broken": 7,
+      "corrected": 8,
+      "final": 85,
+      "fixed_correct": {
+        "half": 85,
+        "levels": 85,
+        "levels_changes": 87,
+        "linear": 84
+      },
+      "kind": "series",
+      "linear": 84,
+      "selected": "levels",
+      "test": 100
+    },
+    "ECGFiveDays": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 839,
+      "fixed_correct": {
+        "half": 856,
+        "levels": 854,
+        "levels_changes": 860,
+        "linear": 839
+      },
+      "kind": "series",
+      "linear": 839,
+      "selected": "linear",
+      "test": 861
+    },
+    "FaceFour": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 76,
+      "fixed_correct": {
+        "half": 82,
+        "levels": 77,
+        "levels_changes": 77,
+        "linear": 76
+      },
+      "kind": "series",
+      "linear": 76,
+      "selected": "linear",
+      "test": 88
+    },
+    "Fish": {
+      "broken": 2,
+      "corrected": 20,
+      "final": 166,
+      "fixed_correct": {
+        "half": 162,
+        "levels": 165,
+        "levels_changes": 166,
+        "linear": 148
+      },
+      "kind": "series",
+      "linear": 148,
+      "selected": "levels_changes",
+      "test": 175
+    },
+    "GunPoint": {
+      "broken": 0,
+      "corrected": 21,
+      "final": 149,
+      "fixed_correct": {
+        "half": 144,
+        "levels": 149,
+        "levels_changes": 149,
+        "linear": 128
+      },
+      "kind": "series",
+      "linear": 128,
+      "selected": "levels",
+      "test": 150
+    },
+    "GunPointAgeSpan": {
+      "broken": 3,
+      "corrected": 21,
+      "final": 299,
+      "fixed_correct": {
+        "half": 292,
+        "levels": 299,
+        "levels_changes": 300,
+        "linear": 281
+      },
+      "kind": "series",
+      "linear": 281,
+      "selected": "levels",
+      "test": 316
+    },
+    "GunPointMaleVersusFemale": {
+      "broken": 0,
+      "corrected": 2,
+      "final": 316,
+      "fixed_correct": {
+        "half": 316,
+        "levels": 316,
+        "levels_changes": 316,
+        "linear": 314
+      },
+      "kind": "series",
+      "linear": 314,
+      "selected": "levels",
+      "test": 316
+    },
+    "GunPointOldVersusYoung": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 315,
+      "fixed_correct": {
+        "half": 315,
+        "levels": 315,
+        "levels_changes": 315,
+        "linear": 315
+      },
+      "kind": "series",
+      "linear": 315,
+      "selected": "linear",
+      "test": 315
+    },
+    "Ham": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 68,
+      "fixed_correct": {
+        "half": 71,
+        "levels": 79,
+        "levels_changes": 77,
+        "linear": 68
+      },
+      "kind": "series",
+      "linear": 68,
+      "selected": "linear",
+      "test": 105
+    },
+    "Herring": {
+      "broken": 4,
+      "corrected": 10,
+      "final": 46,
+      "fixed_correct": {
+        "half": 42,
+        "levels": 46,
+        "levels_changes": 46,
+        "linear": 40
+      },
+      "kind": "series",
+      "linear": 40,
+      "selected": "levels",
+      "test": 64
+    },
+    "ItalyPowerDemand": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 991,
+      "fixed_correct": {
+        "half": 993,
+        "levels": 983,
+        "levels_changes": 989,
+        "linear": 991
+      },
+      "kind": "series",
+      "linear": 991,
+      "selected": "linear",
+      "test": 1029
+    },
+    "Lightning2": {
+      "broken": 6,
+      "corrected": 5,
+      "final": 43,
+      "fixed_correct": {
+        "half": 45,
+        "levels": 44,
+        "levels_changes": 43,
+        "linear": 44
+      },
+      "kind": "series",
+      "linear": 44,
+      "selected": "levels_changes",
+      "test": 61
+    },
+    "MedicalImages": {
+      "broken": 49,
+      "corrected": 147,
+      "final": 574,
+      "fixed_correct": {
+        "half": 550,
+        "levels": 580,
+        "levels_changes": 574,
+        "linear": 476
+      },
+      "kind": "series",
+      "linear": 476,
+      "selected": "levels_changes",
+      "test": 760
+    },
+    "MiddlePhalanxOutlineCorrect": {
+      "broken": 22,
+      "corrected": 85,
+      "final": 236,
+      "fixed_correct": {
+        "half": 220,
+        "levels": 241,
+        "levels_changes": 236,
+        "linear": 173
+      },
+      "kind": "series",
+      "linear": 173,
+      "selected": "levels_changes",
+      "test": 291
+    },
+    "MoteStrain": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 1079,
+      "fixed_correct": {
+        "half": 1118,
+        "levels": 1160,
+        "levels_changes": 1141,
+        "linear": 1079
+      },
+      "kind": "series",
+      "linear": 1079,
+      "selected": "linear",
+      "test": 1252
+    },
+    "OSULeaf": {
+      "broken": 2,
+      "corrected": 109,
+      "final": 218,
+      "fixed_correct": {
+        "half": 177,
+        "levels": 215,
+        "levels_changes": 218,
+        "linear": 111
+      },
+      "kind": "series",
+      "linear": 111,
+      "selected": "levels_changes",
+      "test": 242
+    },
+    "OliveOil": {
+      "broken": 4,
+      "corrected": 1,
+      "final": 24,
+      "fixed_correct": {
+        "half": 27,
+        "levels": 24,
+        "levels_changes": 25,
+        "linear": 27
+      },
+      "kind": "series",
+      "linear": 27,
+      "selected": "levels",
+      "test": 30
+    },
+    "Plane": {
+      "broken": 0,
+      "corrected": 2,
+      "final": 105,
+      "fixed_correct": {
+        "half": 105,
+        "levels": 105,
+        "levels_changes": 105,
+        "linear": 103
+      },
+      "kind": "series",
+      "linear": 103,
+      "selected": "levels",
+      "test": 105
+    },
+    "PowerCons": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 178,
+      "fixed_correct": {
+        "half": 180,
+        "levels": 177,
+        "levels_changes": 178,
+        "linear": 178
+      },
+      "kind": "series",
+      "linear": 178,
+      "selected": "linear",
+      "test": 180
+    },
+    "ProximalPhalanxOutlineCorrect": {
+      "broken": 8,
+      "corrected": 19,
+      "final": 259,
+      "fixed_correct": {
+        "half": 259,
+        "levels": 251,
+        "levels_changes": 258,
+        "linear": 248
+      },
+      "kind": "series",
+      "linear": 248,
+      "selected": "half",
+      "test": 291
+    },
+    "SmoothSubspace": {
+      "broken": 9,
+      "corrected": 13,
+      "final": 133,
+      "fixed_correct": {
+        "half": 135,
+        "levels": 131,
+        "levels_changes": 133,
+        "linear": 129
+      },
+      "kind": "series",
+      "linear": 129,
+      "selected": "levels_changes",
+      "test": 150
+    },
+    "SonyAIBORobotSurface1": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 406,
+      "fixed_correct": {
+        "half": 465,
+        "levels": 481,
+        "levels_changes": 527,
+        "linear": 406
+      },
+      "kind": "series",
+      "linear": 406,
+      "selected": "linear",
+      "test": 601
+    },
+    "SonyAIBORobotSurface2": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 772,
+      "fixed_correct": {
+        "half": 811,
+        "levels": 814,
+        "levels_changes": 851,
+        "linear": 772
+      },
+      "kind": "series",
+      "linear": 772,
+      "selected": "linear",
+      "test": 953
+    },
+    "SwedishLeaf": {
+      "broken": 16,
+      "corrected": 80,
+      "final": 586,
+      "fixed_correct": {
+        "half": 574,
+        "levels": 580,
+        "levels_changes": 586,
+        "linear": 522
+      },
+      "kind": "series",
+      "linear": 522,
+      "selected": "levels_changes",
+      "test": 625
+    },
+    "Symbols": {
+      "broken": 17,
+      "corrected": 152,
+      "final": 948,
+      "fixed_correct": {
+        "half": 868,
+        "levels": 948,
+        "levels_changes": 950,
+        "linear": 813
+      },
+      "kind": "series",
+      "linear": 813,
+      "selected": "levels",
+      "test": 995
+    },
+    "SyntheticControl": {
+      "broken": 2,
+      "corrected": 22,
+      "final": 295,
+      "fixed_correct": {
+        "half": 293,
+        "levels": 295,
+        "levels_changes": 293,
+        "linear": 275
+      },
+      "kind": "series",
+      "linear": 275,
+      "selected": "levels",
+      "test": 300
+    },
+    "Trace": {
+      "broken": 0,
+      "corrected": 24,
+      "final": 100,
+      "fixed_correct": {
+        "half": 95,
+        "levels": 100,
+        "levels_changes": 100,
+        "linear": 76
+      },
+      "kind": "series",
+      "linear": 76,
+      "selected": "levels",
+      "test": 100
+    },
+    "TwoLeadECG": {
+      "broken": 3,
+      "corrected": 57,
+      "final": 1132,
+      "fixed_correct": {
+        "half": 1112,
+        "levels": 1123,
+        "levels_changes": 1132,
+        "linear": 1078
+      },
+      "kind": "series",
+      "linear": 1078,
+      "selected": "levels_changes",
+      "test": 1139
+    },
+    "UMD": {
+      "broken": 1,
+      "corrected": 22,
+      "final": 142,
+      "fixed_correct": {
+        "half": 141,
+        "levels": 142,
+        "levels_changes": 143,
+        "linear": 121
+      },
+      "kind": "series",
+      "linear": 121,
+      "selected": "levels",
+      "test": 144
+    },
+    "Yoga": {
+      "broken": 113,
+      "corrected": 438,
+      "final": 2324,
+      "fixed_correct": {
+        "half": 2324,
+        "levels": 2348,
+        "levels_changes": 2428,
+        "linear": 1999
+      },
+      "kind": "series",
+      "linear": 1999,
+      "selected": "half",
+      "test": 3000
+    },
+    "openml-1049": {
+      "broken": 2,
+      "corrected": 4,
+      "final": 339,
+      "fixed_correct": {
+        "forest": 331,
+        "half": 339,
+        "linear": 337
+      },
+      "kind": "table",
+      "linear": 337,
+      "selected": "half",
+      "test": 365
+    },
+    "openml-1063": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 113,
+      "fixed_correct": {
+        "forest": 113,
+        "half": 115,
+        "linear": 113
+      },
+      "kind": "table",
+      "linear": 113,
+      "selected": "linear",
+      "test": 131
+    },
+    "openml-1068": {
+      "broken": 1,
+      "corrected": 8,
+      "final": 265,
+      "fixed_correct": {
+        "forest": 265,
+        "half": 264,
+        "linear": 258
+      },
+      "kind": "table",
+      "linear": 258,
+      "selected": "forest",
+      "test": 278
+    },
+    "openml-11": {
+      "broken": 0,
+      "corrected": 7,
+      "final": 143,
+      "fixed_correct": {
+        "forest": 130,
+        "half": 143,
+        "linear": 136
+      },
+      "kind": "table",
+      "linear": 136,
+      "selected": "half",
+      "test": 157
+    },
+    "openml-12": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 484,
+      "fixed_correct": {
+        "forest": 483,
+        "half": 484,
+        "linear": 484
+      },
+      "kind": "table",
+      "linear": 484,
+      "selected": "linear",
+      "test": 500
+    },
+    "openml-14": {
+      "broken": 37,
+      "corrected": 40,
+      "final": 420,
+      "fixed_correct": {
+        "forest": 420,
+        "half": 422,
+        "linear": 417
+      },
+      "kind": "table",
+      "linear": 417,
+      "selected": "forest",
+      "test": 500
+    },
+    "openml-1462": {
+      "broken": 0,
+      "corrected": 6,
+      "final": 343,
+      "fixed_correct": {
+        "forest": 343,
+        "half": 343,
+        "linear": 337
+      },
+      "kind": "table",
+      "linear": 337,
+      "selected": "half",
+      "test": 343
+    },
+    "openml-1464": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 146,
+      "fixed_correct": {
+        "forest": 139,
+        "half": 145,
+        "linear": 146
+      },
+      "kind": "table",
+      "linear": 146,
+      "selected": "linear",
+      "test": 187
+    },
+    "openml-15": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 172,
+      "fixed_correct": {
+        "forest": 171,
+        "half": 173,
+        "linear": 172
+      },
+      "kind": "table",
+      "linear": 172,
+      "selected": "linear",
+      "test": 175
+    },
+    "openml-151": {
+      "broken": 365,
+      "corrected": 1867,
+      "final": 10090,
+      "fixed_correct": {
+        "forest": 10090,
+        "half": 9675,
+        "linear": 8588
+      },
+      "kind": "table",
+      "linear": 8588,
+      "selected": "forest",
+      "test": 11328
+    },
+    "openml-1510": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 139,
+      "fixed_correct": {
+        "forest": 137,
+        "half": 140,
+        "linear": 139
+      },
+      "kind": "table",
+      "linear": 139,
+      "selected": "linear",
+      "test": 143
+    },
+    "openml-16": {
+      "broken": 11,
+      "corrected": 9,
+      "final": 475,
+      "fixed_correct": {
+        "forest": 475,
+        "half": 478,
+        "linear": 477
+      },
+      "kind": "table",
+      "linear": 477,
+      "selected": "forest",
+      "test": 500
+    },
+    "openml-18": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 378,
+      "fixed_correct": {
+        "forest": 366,
+        "half": 365,
+        "linear": 378
+      },
+      "kind": "table",
+      "linear": 378,
+      "selected": "linear",
+      "test": 500
+    },
+    "openml-188": {
+      "broken": 8,
+      "corrected": 10,
+      "final": 121,
+      "fixed_correct": {
+        "forest": 106,
+        "half": 121,
+        "linear": 119
+      },
+      "kind": "table",
+      "linear": 119,
+      "selected": "half",
+      "test": 184
+    },
+    "openml-22": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 413,
+      "fixed_correct": {
+        "forest": 397,
+        "half": 411,
+        "linear": 413
+      },
+      "kind": "table",
+      "linear": 413,
+      "selected": "linear",
+      "test": 500
+    },
+    "openml-23": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 181,
+      "fixed_correct": {
+        "forest": 173,
+        "half": 191,
+        "linear": 181
+      },
+      "kind": "table",
+      "linear": 181,
+      "selected": "linear",
+      "test": 369
+    },
+    "openml-28": {
+      "broken": 7,
+      "corrected": 24,
+      "final": 1390,
+      "fixed_correct": {
+        "forest": 1390,
+        "half": 1381,
+        "linear": 1373
+      },
+      "kind": "table",
+      "linear": 1373,
+      "selected": "forest",
+      "test": 1405
+    },
+    "openml-29": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 151,
+      "fixed_correct": {
+        "forest": 155,
+        "half": 151,
+        "linear": 151
+      },
+      "kind": "table",
+      "linear": 151,
+      "selected": "linear",
+      "test": 173
+    },
+    "openml-3": {
+      "broken": 2,
+      "corrected": 19,
+      "final": 791,
+      "fixed_correct": {
+        "forest": 791,
+        "half": 788,
+        "linear": 774
+      },
+      "kind": "table",
+      "linear": 774,
+      "selected": "forest",
+      "test": 799
+    },
+    "openml-307": {
+      "broken": 3,
+      "corrected": 65,
+      "final": 244,
+      "fixed_correct": {
+        "forest": 244,
+        "half": 234,
+        "linear": 182
+      },
+      "kind": "table",
+      "linear": 182,
+      "selected": "forest",
+      "test": 248
+    },
+    "openml-31": {
+      "broken": 4,
+      "corrected": 5,
+      "final": 196,
+      "fixed_correct": {
+        "forest": 196,
+        "half": 196,
+        "linear": 195
+      },
+      "kind": "table",
+      "linear": 195,
+      "selected": "half",
+      "test": 250
+    },
+    "openml-37": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 141,
+      "fixed_correct": {
+        "forest": 147,
+        "half": 145,
+        "linear": 141
+      },
+      "kind": "table",
+      "linear": 141,
+      "selected": "linear",
+      "test": 192
+    },
+    "openml-44": {
+      "broken": 14,
+      "corrected": 49,
+      "final": 1098,
+      "fixed_correct": {
+        "forest": 1098,
+        "half": 1090,
+        "linear": 1063
+      },
+      "kind": "table",
+      "linear": 1063,
+      "selected": "forest",
+      "test": 1151
+    },
+    "openml-50": {
+      "broken": 0,
+      "corrected": 0,
+      "final": 237,
+      "fixed_correct": {
+        "forest": 237,
+        "half": 237,
+        "linear": 237
+      },
+      "kind": "table",
+      "linear": 237,
+      "selected": "half",
+      "test": 240
+    }
+  }
+}

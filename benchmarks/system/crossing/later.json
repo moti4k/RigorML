@@ -1,0 +1,1748 @@
+{
+  "best_active_early": "agreement",
+  "by_file": {
+    "12": {
+      "0": {
+        "agreement": {
+          "decisions": 6141,
+          "fee_multiplier": 12246.006548978912,
+          "gross_bps": 2048.4910776292772,
+          "insufficient_size": 0,
+          "measured": 6123,
+          "midpoint_bps": 2138.588813483839,
+          "opportunities": 17112,
+          "unknown_clock": 18
+        },
+        "depth": {
+          "decisions": 11157,
+          "fee_multiplier": 22234.01526303992,
+          "gross_bps": 2720.3794887234976,
+          "insufficient_size": 0,
+          "measured": 11117,
+          "midpoint_bps": 2883.0516049978246,
+          "opportunities": 17112,
+          "unknown_clock": 40
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 17112,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 17102,
+          "fee_multiplier": 34096.01711845308,
+          "gross_bps": 1807.3759880641928,
+          "insufficient_size": 0,
+          "measured": 17048,
+          "midpoint_bps": 2056.7574000358,
+          "opportunities": 17112,
+          "unknown_clock": 54
+        },
+        "momentum": {
+          "decisions": 6962,
+          "fee_multiplier": 13908.009082990675,
+          "gross_bps": 1003.3287289184128,
+          "insufficient_size": 0,
+          "measured": 6954,
+          "midpoint_bps": 1107.3546705398564,
+          "opportunities": 17112,
+          "unknown_clock": 8
+        },
+        "queue": {
+          "decisions": 7959,
+          "fee_multiplier": 15874.012284907261,
+          "gross_bps": 2407.7440939047547,
+          "insufficient_size": 0,
+          "measured": 7937,
+          "midpoint_bps": 2525.510432693591,
+          "opportunities": 17112,
+          "unknown_clock": 22
+        },
+        "reversal": {
+          "decisions": 6962,
+          "fee_multiplier": 13908.009376622453,
+          "gross_bps": -1211.380612161356,
+          "insufficient_size": 0,
+          "measured": 6954,
+          "midpoint_bps": -1107.3546705398564,
+          "opportunities": 17112,
+          "unknown_clock": 8
+        }
+      },
+      "250": {
+        "agreement": {
+          "decisions": 6141,
+          "fee_multiplier": 12244.01212833196,
+          "gross_bps": 1378.9199927615982,
+          "insufficient_size": 0,
+          "measured": 6122,
+          "midpoint_bps": 1471.2875387465278,
+          "opportunities": 17112,
+          "unknown_clock": 19
+        },
+        "depth": {
+          "decisions": 11157,
+          "fee_multiplier": 22222.026655733775,
+          "gross_bps": 1843.7983591781808,
+          "insufficient_size": 0,
+          "measured": 11111,
+          "midpoint_bps": 2010.4569908790804,
+          "opportunities": 17112,
+          "unknown_clock": 46
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 17112,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 17102,
+          "fee_multiplier": 34066.025444687184,
+          "gross_bps": 1265.6321847207346,
+          "insufficient_size": 0,
+          "measured": 17033,
+          "midpoint_bps": 1518.5951931736552,
+          "opportunities": 17112,
+          "unknown_clock": 69
+        },
+        "momentum": {
+          "decisions": 6962,
+          "fee_multiplier": 13910.012020881224,
+          "gross_bps": 720.581975133073,
+          "insufficient_size": 0,
+          "measured": 6955,
+          "midpoint_bps": 826.958766542919,
+          "opportunities": 17112,
+          "unknown_clock": 7
+        },
+        "queue": {
+          "decisions": 7959,
+          "fee_multiplier": 15856.025645089723,
+          "gross_bps": 1618.3280347340105,
+          "insufficient_size": 0,
+          "measured": 7928,
+          "midpoint_bps": 1737.4064372235048,
+          "opportunities": 17112,
+          "unknown_clock": 31
+        },
+        "reversal": {
+          "decisions": 6962,
+          "fee_multiplier": 13910.012155753884,
+          "gross_bps": -933.3355579526628,
+          "insufficient_size": 0,
+          "measured": 6955,
+          "midpoint_bps": -826.958766542919,
+          "opportunities": 17112,
+          "unknown_clock": 7
+        }
+      },
+      "750": {
+        "agreement": {
+          "decisions": 6141,
+          "fee_multiplier": 12234.016912427782,
+          "gross_bps": 700.3433869853396,
+          "insufficient_size": 0,
+          "measured": 6117,
+          "midpoint_bps": 789.8976684077097,
+          "opportunities": 17112,
+          "unknown_clock": 24
+        },
+        "depth": {
+          "decisions": 11157,
+          "fee_multiplier": 22198.038531132046,
+          "gross_bps": 1014.4753529575912,
+          "insufficient_size": 0,
+          "measured": 11099,
+          "midpoint_bps": 1179.3414406374427,
+          "opportunities": 17112,
+          "unknown_clock": 58
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 17112,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 17102,
+          "fee_multiplier": 34036.03745909104,
+          "gross_bps": 614.9069333828381,
+          "insufficient_size": 0,
+          "measured": 17018,
+          "midpoint_bps": 867.5970302697424,
+          "opportunities": 17112,
+          "unknown_clock": 84
+        },
+        "momentum": {
+          "decisions": 6962,
+          "fee_multiplier": 13906.02412138783,
+          "gross_bps": 373.2009332800468,
+          "insufficient_size": 0,
+          "measured": 6953,
+          "midpoint_bps": 477.2681824054573,
+          "opportunities": 17112,
+          "unknown_clock": 9
+        },
+        "queue": {
+          "decisions": 7959,
+          "fee_multiplier": 15844.033476110795,
+          "gross_bps": 873.6257110409132,
+          "insufficient_size": 0,
+          "measured": 7922,
+          "midpoint_bps": 989.6832247798012,
+          "opportunities": 17112,
+          "unknown_clock": 37
+        },
+        "reversal": {
+          "decisions": 6962,
+          "fee_multiplier": 13906.023918421379,
+          "gross_bps": -581.3354315309242,
+          "insufficient_size": 0,
+          "measured": 6953,
+          "midpoint_bps": -477.2681824054573,
+          "opportunities": 17112,
+          "unknown_clock": 9
+        }
+      }
+    },
+    "13": {
+      "0": {
+        "agreement": {
+          "decisions": 784,
+          "fee_multiplier": 1564.0023049838214,
+          "gross_bps": 303.44266048219464,
+          "insufficient_size": 0,
+          "measured": 782,
+          "midpoint_bps": 314.86193699186924,
+          "opportunities": 2106,
+          "unknown_clock": 2
+        },
+        "depth": {
+          "decisions": 1367,
+          "fee_multiplier": 2728.0038675380224,
+          "gross_bps": 447.3641796230059,
+          "insufficient_size": 0,
+          "measured": 1364,
+          "midpoint_bps": 467.22900944389477,
+          "opportunities": 2106,
+          "unknown_clock": 3
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 2106,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 2105,
+          "fee_multiplier": 4202.002534536582,
+          "gross_bps": 249.3982588226821,
+          "insufficient_size": 0,
+          "measured": 2101,
+          "midpoint_bps": 279.7258773820423,
+          "opportunities": 2106,
+          "unknown_clock": 4
+        },
+        "momentum": {
+          "decisions": 1061,
+          "fee_multiplier": 2122.001242910893,
+          "gross_bps": 143.98875870919298,
+          "insufficient_size": 0,
+          "measured": 1061,
+          "midpoint_bps": 159.62599703329397,
+          "opportunities": 2106,
+          "unknown_clock": 0
+        },
+        "queue": {
+          "decisions": 993,
+          "fee_multiplier": 1982.000707273188,
+          "gross_bps": 403.36108156473045,
+          "insufficient_size": 0,
+          "measured": 991,
+          "midpoint_bps": 417.88961328872,
+          "opportunities": 2106,
+          "unknown_clock": 2
+        },
+        "reversal": {
+          "decisions": 1061,
+          "fee_multiplier": 2122.0012958349885,
+          "gross_bps": -175.2632353573908,
+          "insufficient_size": 0,
+          "measured": 1061,
+          "midpoint_bps": -159.62599703329397,
+          "opportunities": 2106,
+          "unknown_clock": 0
+        }
+      },
+      "250": {
+        "agreement": {
+          "decisions": 784,
+          "fee_multiplier": 1564.0028369288032,
+          "gross_bps": 172.8842653403614,
+          "insufficient_size": 0,
+          "measured": 782,
+          "midpoint_bps": 184.25486150392666,
+          "opportunities": 2106,
+          "unknown_clock": 2
+        },
+        "depth": {
+          "decisions": 1367,
+          "fee_multiplier": 2724.0045781521358,
+          "gross_bps": 293.67115258983546,
+          "insufficient_size": 0,
+          "measured": 1362,
+          "midpoint_bps": 313.36011983413806,
+          "opportunities": 2106,
+          "unknown_clock": 5
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 2106,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 2105,
+          "fee_multiplier": 4188.003022252462,
+          "gross_bps": 153.98909945874982,
+          "insufficient_size": 0,
+          "measured": 2094,
+          "midpoint_bps": 184.10580258920402,
+          "opportunities": 2106,
+          "unknown_clock": 11
+        },
+        "momentum": {
+          "decisions": 1061,
+          "fee_multiplier": 2120.0010942441922,
+          "gross_bps": 124.00417091170466,
+          "insufficient_size": 0,
+          "measured": 1060,
+          "midpoint_bps": 139.38247942246446,
+          "opportunities": 2106,
+          "unknown_clock": 1
+        },
+        "queue": {
+          "decisions": 993,
+          "fee_multiplier": 1982.0014715035386,
+          "gross_bps": 260.81425308040247,
+          "insufficient_size": 0,
+          "measured": 991,
+          "midpoint_bps": 275.16812774427234,
+          "opportunities": 2106,
+          "unknown_clock": 2
+        },
+        "reversal": {
+          "decisions": 1061,
+          "fee_multiplier": 2120.001129280355,
+          "gross_bps": -154.7607879332649,
+          "insufficient_size": 0,
+          "measured": 1060,
+          "midpoint_bps": -139.38247942246446,
+          "opportunities": 2106,
+          "unknown_clock": 1
+        }
+      },
+      "750": {
+        "agreement": {
+          "decisions": 784,
+          "fee_multiplier": 1562.0012193923856,
+          "gross_bps": 71.6773613835826,
+          "insufficient_size": 0,
+          "measured": 781,
+          "midpoint_bps": 83.16063441234452,
+          "opportunities": 2106,
+          "unknown_clock": 3
+        },
+        "depth": {
+          "decisions": 1367,
+          "fee_multiplier": 2728.0073666024196,
+          "gross_bps": 123.1490546511422,
+          "insufficient_size": 0,
+          "measured": 1364,
+          "midpoint_bps": 142.93771755902156,
+          "opportunities": 2106,
+          "unknown_clock": 3
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 2106,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 2105,
+          "fee_multiplier": 4194.005127222272,
+          "gross_bps": 73.22141207999339,
+          "insufficient_size": 0,
+          "measured": 2097,
+          "midpoint_bps": 103.40284568788694,
+          "opportunities": 2106,
+          "unknown_clock": 8
+        },
+        "momentum": {
+          "decisions": 1061,
+          "fee_multiplier": 2120.0023601553075,
+          "gross_bps": 100.67426932529156,
+          "insufficient_size": 0,
+          "measured": 1060,
+          "midpoint_bps": 116.20049425680249,
+          "opportunities": 2106,
+          "unknown_clock": 1
+        },
+        "queue": {
+          "decisions": 993,
+          "fee_multiplier": 1977.9973525043192,
+          "gross_bps": 85.37340676708357,
+          "insufficient_size": 0,
+          "measured": 989,
+          "midpoint_bps": 99.8120003417768,
+          "opportunities": 2106,
+          "unknown_clock": 4
+        },
+        "reversal": {
+          "decisions": 1061,
+          "fee_multiplier": 2120.002284611235,
+          "gross_bps": -131.7267191883907,
+          "insufficient_size": 0,
+          "measured": 1060,
+          "midpoint_bps": -116.20049425680249,
+          "opportunities": 2106,
+          "unknown_clock": 1
+        }
+      }
+    },
+    "14": {
+      "0": {
+        "agreement": {
+          "decisions": 4745,
+          "fee_multiplier": 9394.001659182924,
+          "gross_bps": 531.7682136332531,
+          "insufficient_size": 0,
+          "measured": 4697,
+          "midpoint_bps": 599.3810440035271,
+          "opportunities": 16335,
+          "unknown_clock": 48
+        },
+        "depth": {
+          "decisions": 10400,
+          "fee_multiplier": 20576.001361673494,
+          "gross_bps": 692.3400817459021,
+          "insufficient_size": 0,
+          "measured": 10288,
+          "midpoint_bps": 839.9157902383903,
+          "opportunities": 16335,
+          "unknown_clock": 112
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 16335,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 16274,
+          "fee_multiplier": 32198.001750455453,
+          "gross_bps": 403.8963591446673,
+          "insufficient_size": 0,
+          "measured": 16099,
+          "midpoint_bps": 633.8259841138391,
+          "opportunities": 16335,
+          "unknown_clock": 175
+        },
+        "momentum": {
+          "decisions": 2476,
+          "fee_multiplier": 4937.9954323092625,
+          "gross_bps": 194.31049725486062,
+          "insufficient_size": 0,
+          "measured": 2469,
+          "midpoint_bps": 230.86366443148188,
+          "opportunities": 16335,
+          "unknown_clock": 7
+        },
+        "queue": {
+          "decisions": 7267,
+          "fee_multiplier": 14372.001633678663,
+          "gross_bps": 642.4734977840324,
+          "insufficient_size": 0,
+          "measured": 7186,
+          "midpoint_bps": 745.6767815696066,
+          "opportunities": 16335,
+          "unknown_clock": 81
+        },
+        "reversal": {
+          "decisions": 2476,
+          "fee_multiplier": 4937.99554554594,
+          "gross_bps": -267.41683160815256,
+          "insufficient_size": 0,
+          "measured": 2469,
+          "midpoint_bps": -230.86366443148188,
+          "opportunities": 16335,
+          "unknown_clock": 7
+        }
+      },
+      "250": {
+        "agreement": {
+          "decisions": 4745,
+          "fee_multiplier": 9316.004199641206,
+          "gross_bps": 428.48997875167066,
+          "insufficient_size": 0,
+          "measured": 4658,
+          "midpoint_bps": 495.9841656156562,
+          "opportunities": 16335,
+          "unknown_clock": 87
+        },
+        "depth": {
+          "decisions": 10400,
+          "fee_multiplier": 20406.000271991274,
+          "gross_bps": 578.8225399290014,
+          "insufficient_size": 0,
+          "measured": 10203,
+          "midpoint_bps": 725.291209708989,
+          "opportunities": 16335,
+          "unknown_clock": 197
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 16335,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 16274,
+          "fee_multiplier": 31958.000181261155,
+          "gross_bps": 277.378669123135,
+          "insufficient_size": 0,
+          "measured": 15979,
+          "midpoint_bps": 508.0837757724696,
+          "opportunities": 16335,
+          "unknown_clock": 295
+        },
+        "momentum": {
+          "decisions": 2476,
+          "fee_multiplier": 4925.993611210728,
+          "gross_bps": 163.12164178040865,
+          "insufficient_size": 0,
+          "measured": 2463,
+          "midpoint_bps": 198.98361863289165,
+          "opportunities": 16335,
+          "unknown_clock": 13
+        },
+        "queue": {
+          "decisions": 7267,
+          "fee_multiplier": 14264.00284795086,
+          "gross_bps": 545.2862875555397,
+          "insufficient_size": 0,
+          "measured": 7132,
+          "midpoint_bps": 647.9539611735637,
+          "opportunities": 16335,
+          "unknown_clock": 135
+        },
+        "reversal": {
+          "decisions": 2476,
+          "fee_multiplier": 4925.99361388187,
+          "gross_bps": -234.84559548546932,
+          "insufficient_size": 0,
+          "measured": 2463,
+          "midpoint_bps": -198.98361863289165,
+          "opportunities": 16335,
+          "unknown_clock": 13
+        }
+      },
+      "750": {
+        "agreement": {
+          "decisions": 4745,
+          "fee_multiplier": 9366.005844058593,
+          "gross_bps": 306.9531030877173,
+          "insufficient_size": 0,
+          "measured": 4683,
+          "midpoint_bps": 373.59313664887816,
+          "opportunities": 16335,
+          "unknown_clock": 62
+        },
+        "depth": {
+          "decisions": 10400,
+          "fee_multiplier": 20476.001800834136,
+          "gross_bps": 435.3612083146636,
+          "insufficient_size": 0,
+          "measured": 10238,
+          "midpoint_bps": 581.5203523279391,
+          "opportunities": 16335,
+          "unknown_clock": 162
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 16335,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 16274,
+          "fee_multiplier": 32083.99912444997,
+          "gross_bps": 90.6984295751273,
+          "insufficient_size": 0,
+          "measured": 16042,
+          "midpoint_bps": 319.7931353816698,
+          "opportunities": 16335,
+          "unknown_clock": 232
+        },
+        "momentum": {
+          "decisions": 2476,
+          "fee_multiplier": 4933.988981002991,
+          "gross_bps": 80.99447312791105,
+          "insufficient_size": 0,
+          "measured": 2467,
+          "midpoint_bps": 116.0858402377155,
+          "opportunities": 16335,
+          "unknown_clock": 9
+        },
+        "queue": {
+          "decisions": 7267,
+          "fee_multiplier": 14318.006631878365,
+          "gross_bps": 426.21444536803295,
+          "insufficient_size": 0,
+          "measured": 7159,
+          "midpoint_bps": 528.5878778021125,
+          "opportunities": 16335,
+          "unknown_clock": 108
+        },
+        "reversal": {
+          "decisions": 2476,
+          "fee_multiplier": 4933.988976843461,
+          "gross_bps": -151.17720734751168,
+          "insufficient_size": 0,
+          "measured": 2467,
+          "midpoint_bps": -116.0858402377155,
+          "opportunities": 16335,
+          "unknown_clock": 9
+        }
+      }
+    },
+    "15": {
+      "0": {
+        "agreement": {
+          "decisions": 306,
+          "fee_multiplier": 609.9999418834234,
+          "gross_bps": 116.47346453236018,
+          "insufficient_size": 0,
+          "measured": 305,
+          "midpoint_bps": 120.74433081975826,
+          "opportunities": 834,
+          "unknown_clock": 1
+        },
+        "depth": {
+          "decisions": 539,
+          "fee_multiplier": 1075.9966453126585,
+          "gross_bps": 177.886318159498,
+          "insufficient_size": 0,
+          "measured": 538,
+          "midpoint_bps": 189.35829096638304,
+          "opportunities": 834,
+          "unknown_clock": 1
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 834,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 834,
+          "fee_multiplier": 1666.0002511751431,
+          "gross_bps": 91.99523897370017,
+          "insufficient_size": 0,
+          "measured": 833,
+          "midpoint_bps": 107.70358865699897,
+          "opportunities": 834,
+          "unknown_clock": 1
+        },
+        "momentum": {
+          "decisions": 493,
+          "fee_multiplier": 986.0001823452326,
+          "gross_bps": -4.570182464833632,
+          "insufficient_size": 0,
+          "measured": 493,
+          "midpoint_bps": 6.383883459871084,
+          "opportunities": 834,
+          "unknown_clock": 0
+        },
+        "queue": {
+          "decisions": 375,
+          "fee_multiplier": 747.9986275871946,
+          "gross_bps": 139.3062780412152,
+          "insufficient_size": 0,
+          "measured": 374,
+          "midpoint_bps": 144.55334407877288,
+          "opportunities": 834,
+          "unknown_clock": 1
+        },
+        "reversal": {
+          "decisions": 493,
+          "fee_multiplier": 985.9993691231133,
+          "gross_bps": -17.337949384517795,
+          "insufficient_size": 0,
+          "measured": 493,
+          "midpoint_bps": -6.383883459871084,
+          "opportunities": 834,
+          "unknown_clock": 0
+        }
+      },
+      "250": {
+        "agreement": {
+          "decisions": 306,
+          "fee_multiplier": 606.0000733647207,
+          "gross_bps": 62.91936535274117,
+          "insufficient_size": 0,
+          "measured": 303,
+          "midpoint_bps": 67.21799987404368,
+          "opportunities": 834,
+          "unknown_clock": 3
+        },
+        "depth": {
+          "decisions": 539,
+          "fee_multiplier": 1071.995786842318,
+          "gross_bps": 111.36450625489354,
+          "insufficient_size": 0,
+          "measured": 536,
+          "midpoint_bps": 119.14178897364181,
+          "opportunities": 834,
+          "unknown_clock": 3
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 834,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 834,
+          "fee_multiplier": 1661.998389901917,
+          "gross_bps": 39.52081003129649,
+          "insufficient_size": 0,
+          "measured": 831,
+          "midpoint_bps": 52.34616052396109,
+          "opportunities": 834,
+          "unknown_clock": 3
+        },
+        "momentum": {
+          "decisions": 493,
+          "fee_multiplier": 983.9988902466566,
+          "gross_bps": -49.15856980286475,
+          "insufficient_size": 0,
+          "measured": 492,
+          "midpoint_bps": -41.54275516363429,
+          "opportunities": 834,
+          "unknown_clock": 1
+        },
+        "queue": {
+          "decisions": 375,
+          "fee_multiplier": 743.9983394471653,
+          "gross_bps": 73.01776136841696,
+          "insufficient_size": 0,
+          "measured": 372,
+          "midpoint_bps": 78.31344855446505,
+          "opportunities": 834,
+          "unknown_clock": 3
+        },
+        "reversal": {
+          "decisions": 493,
+          "fee_multiplier": 983.9989011092453,
+          "gross_bps": 33.926940524453876,
+          "insufficient_size": 0,
+          "measured": 492,
+          "midpoint_bps": 41.54275516363429,
+          "opportunities": 834,
+          "unknown_clock": 1
+        }
+      },
+      "750": {
+        "agreement": {
+          "decisions": 306,
+          "fee_multiplier": 610.0024649860891,
+          "gross_bps": 23.959761496921036,
+          "insufficient_size": 0,
+          "measured": 305,
+          "midpoint_bps": 28.237302884140686,
+          "opportunities": 834,
+          "unknown_clock": 1
+        },
+        "depth": {
+          "decisions": 539,
+          "fee_multiplier": 1075.996799684318,
+          "gross_bps": 22.983391237706396,
+          "insufficient_size": 0,
+          "measured": 538,
+          "midpoint_bps": 30.464732241395442,
+          "opportunities": 834,
+          "unknown_clock": 1
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 834,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 834,
+          "fee_multiplier": 1666.0023907164145,
+          "gross_bps": 69.79481703850654,
+          "insufficient_size": 0,
+          "measured": 833,
+          "midpoint_bps": 82.5991242417307,
+          "opportunities": 834,
+          "unknown_clock": 1
+        },
+        "momentum": {
+          "decisions": 493,
+          "fee_multiplier": 986.0035230848843,
+          "gross_bps": 24.91010698995756,
+          "insufficient_size": 0,
+          "measured": 493,
+          "midpoint_bps": 33.036046901570906,
+          "opportunities": 834,
+          "unknown_clock": 0
+        },
+        "queue": {
+          "decisions": 375,
+          "fee_multiplier": 748.0001409373003,
+          "gross_bps": 15.562688149583487,
+          "insufficient_size": 0,
+          "measured": 374,
+          "midpoint_bps": 20.789053271213348,
+          "opportunities": 834,
+          "unknown_clock": 1
+        },
+        "reversal": {
+          "decisions": 493,
+          "fee_multiplier": 986.0033250136505,
+          "gross_bps": -41.16198681315422,
+          "insufficient_size": 0,
+          "measured": 493,
+          "midpoint_bps": -33.036046901570906,
+          "opportunities": 834,
+          "unknown_clock": 0
+        }
+      }
+    },
+    "16": {
+      "0": {
+        "agreement": {
+          "decisions": 6148,
+          "fee_multiplier": 12287.985268856388,
+          "gross_bps": 1872.0484713624196,
+          "insufficient_size": 0,
+          "measured": 6144,
+          "midpoint_bps": 1958.3516227492314,
+          "opportunities": 16851,
+          "unknown_clock": 4
+        },
+        "depth": {
+          "decisions": 11275,
+          "fee_multiplier": 22527.99545100628,
+          "gross_bps": 2625.7237408580477,
+          "insufficient_size": 0,
+          "measured": 11264,
+          "midpoint_bps": 2788.101150858933,
+          "opportunities": 16851,
+          "unknown_clock": 11
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 16851,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 16841,
+          "fee_multiplier": 33652.00328783769,
+          "gross_bps": 1787.001643070903,
+          "insufficient_size": 0,
+          "measured": 16826,
+          "midpoint_bps": 2025.8077368254278,
+          "opportunities": 16851,
+          "unknown_clock": 15
+        },
+        "momentum": {
+          "decisions": 7175,
+          "fee_multiplier": 14349.997520162386,
+          "gross_bps": 799.1167939951914,
+          "insufficient_size": 0,
+          "measured": 7175,
+          "midpoint_bps": 905.8482513350547,
+          "opportunities": 16851,
+          "unknown_clock": 0
+        },
+        "queue": {
+          "decisions": 8098,
+          "fee_multiplier": 16183.990692610098,
+          "gross_bps": 2240.9435058048675,
+          "insufficient_size": 0,
+          "measured": 8092,
+          "midpoint_bps": 2355.626401724384,
+          "opportunities": 16851,
+          "unknown_clock": 6
+        },
+        "reversal": {
+          "decisions": 7175,
+          "fee_multiplier": 14349.99808002609,
+          "gross_bps": -1012.5797086750232,
+          "insufficient_size": 0,
+          "measured": 7175,
+          "midpoint_bps": -905.8482513350547,
+          "opportunities": 16851,
+          "unknown_clock": 0
+        }
+      },
+      "250": {
+        "agreement": {
+          "decisions": 6148,
+          "fee_multiplier": 12287.981014688534,
+          "gross_bps": 1228.65454625892,
+          "insufficient_size": 0,
+          "measured": 6144,
+          "midpoint_bps": 1320.3292179682373,
+          "opportunities": 16851,
+          "unknown_clock": 4
+        },
+        "depth": {
+          "decisions": 11275,
+          "fee_multiplier": 22527.99210075216,
+          "gross_bps": 1746.201364036641,
+          "insufficient_size": 0,
+          "measured": 11264,
+          "midpoint_bps": 1912.9218870356917,
+          "opportunities": 16851,
+          "unknown_clock": 11
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 16851,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 16841,
+          "fee_multiplier": 33656.00615829319,
+          "gross_bps": 1084.7767715930308,
+          "insufficient_size": 0,
+          "measured": 16828,
+          "midpoint_bps": 1331.5691071454892,
+          "opportunities": 16851,
+          "unknown_clock": 13
+        },
+        "momentum": {
+          "decisions": 7175,
+          "fee_multiplier": 14349.988569059911,
+          "gross_bps": 488.8320323932011,
+          "insufficient_size": 0,
+          "measured": 7175,
+          "midpoint_bps": 596.4108571335003,
+          "opportunities": 16851,
+          "unknown_clock": 0
+        },
+        "queue": {
+          "decisions": 8098,
+          "fee_multiplier": 16185.985511248238,
+          "gross_bps": 1495.5641272254265,
+          "insufficient_size": 0,
+          "measured": 8093,
+          "midpoint_bps": 1615.2459835596685,
+          "opportunities": 16851,
+          "unknown_clock": 5
+        },
+        "reversal": {
+          "decisions": 7175,
+          "fee_multiplier": 14349.987722346685,
+          "gross_bps": -703.9896818739884,
+          "insufficient_size": 0,
+          "measured": 7175,
+          "midpoint_bps": -596.4108571335003,
+          "opportunities": 16851,
+          "unknown_clock": 0
+        }
+      },
+      "750": {
+        "agreement": {
+          "decisions": 6148,
+          "fee_multiplier": 12289.974996152425,
+          "gross_bps": 681.8416197205745,
+          "insufficient_size": 0,
+          "measured": 6145,
+          "midpoint_bps": 768.1749798742408,
+          "opportunities": 16851,
+          "unknown_clock": 3
+        },
+        "depth": {
+          "decisions": 11275,
+          "fee_multiplier": 22521.991842981,
+          "gross_bps": 990.2988456469616,
+          "insufficient_size": 0,
+          "measured": 11261,
+          "midpoint_bps": 1148.5672340684155,
+          "opportunities": 16851,
+          "unknown_clock": 14
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 16851,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 16841,
+          "fee_multiplier": 33642.011398606955,
+          "gross_bps": 441.33914664823305,
+          "insufficient_size": 0,
+          "measured": 16821,
+          "midpoint_bps": 676.3019233708395,
+          "opportunities": 16851,
+          "unknown_clock": 20
+        },
+        "momentum": {
+          "decisions": 7175,
+          "fee_multiplier": 14343.989632264824,
+          "gross_bps": 285.66052258882615,
+          "insufficient_size": 0,
+          "measured": 7172,
+          "midpoint_bps": 386.9536660193437,
+          "opportunities": 16851,
+          "unknown_clock": 3
+        },
+        "queue": {
+          "decisions": 8098,
+          "fee_multiplier": 16185.985586576011,
+          "gross_bps": 884.6089022372844,
+          "insufficient_size": 0,
+          "measured": 8093,
+          "midpoint_bps": 998.9787807491654,
+          "opportunities": 16851,
+          "unknown_clock": 5
+        },
+        "reversal": {
+          "decisions": 7175,
+          "fee_multiplier": 14343.990095713958,
+          "gross_bps": -488.2468094500266,
+          "insufficient_size": 0,
+          "measured": 7172,
+          "midpoint_bps": -386.9536660193437,
+          "opportunities": 16851,
+          "unknown_clock": 3
+        }
+      }
+    },
+    "17": {
+      "0": {
+        "agreement": {
+          "decisions": 5818,
+          "fee_multiplier": 11627.991191852332,
+          "gross_bps": 1768.7678480812779,
+          "insufficient_size": 0,
+          "measured": 5814,
+          "midpoint_bps": 1851.2150672856558,
+          "opportunities": 17197,
+          "unknown_clock": 4
+        },
+        "depth": {
+          "decisions": 10886,
+          "fee_multiplier": 21745.98547778608,
+          "gross_bps": 2500.7754999154595,
+          "insufficient_size": 0,
+          "measured": 10873,
+          "midpoint_bps": 2656.075504102786,
+          "opportunities": 17197,
+          "unknown_clock": 13
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 17197,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 17190,
+          "fee_multiplier": 34337.98980851442,
+          "gross_bps": 1675.3379921711337,
+          "insufficient_size": 0,
+          "measured": 17169,
+          "midpoint_bps": 1916.2736826003593,
+          "opportunities": 17197,
+          "unknown_clock": 21
+        },
+        "momentum": {
+          "decisions": 6562,
+          "fee_multiplier": 13115.999707494553,
+          "gross_bps": 884.5936964262187,
+          "insufficient_size": 0,
+          "measured": 6558,
+          "midpoint_bps": 979.7852339123702,
+          "opportunities": 17197,
+          "unknown_clock": 4
+        },
+        "queue": {
+          "decisions": 7665,
+          "fee_multiplier": 15319.990440388387,
+          "gross_bps": 2092.984181450798,
+          "insufficient_size": 0,
+          "measured": 7660,
+          "midpoint_bps": 2202.3556636422272,
+          "opportunities": 17197,
+          "unknown_clock": 5
+        },
+        "reversal": {
+          "decisions": 6562,
+          "fee_multiplier": 13115.999258918506,
+          "gross_bps": -1074.9767713984766,
+          "insufficient_size": 0,
+          "measured": 6558,
+          "midpoint_bps": -979.7852339123702,
+          "opportunities": 17197,
+          "unknown_clock": 4
+        }
+      },
+      "250": {
+        "agreement": {
+          "decisions": 5818,
+          "fee_multiplier": 11617.993282877884,
+          "gross_bps": 1301.898479276643,
+          "insufficient_size": 0,
+          "measured": 5809,
+          "midpoint_bps": 1381.6236550071956,
+          "opportunities": 17197,
+          "unknown_clock": 9
+        },
+        "depth": {
+          "decisions": 10886,
+          "fee_multiplier": 21723.98483520036,
+          "gross_bps": 1844.5740688200297,
+          "insufficient_size": 0,
+          "measured": 10862,
+          "midpoint_bps": 1995.2991205146827,
+          "opportunities": 17197,
+          "unknown_clock": 24
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 17197,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 17190,
+          "fee_multiplier": 34313.991595975385,
+          "gross_bps": 1296.1067407182943,
+          "insufficient_size": 0,
+          "measured": 17157,
+          "midpoint_bps": 1534.0999179022774,
+          "opportunities": 17197,
+          "unknown_clock": 33
+        },
+        "momentum": {
+          "decisions": 6562,
+          "fee_multiplier": 13124.00575328459,
+          "gross_bps": 595.8751023534685,
+          "insufficient_size": 0,
+          "measured": 6562,
+          "midpoint_bps": 687.7081291027934,
+          "opportunities": 17197,
+          "unknown_clock": 0
+        },
+        "queue": {
+          "decisions": 7665,
+          "fee_multiplier": 15295.988659883456,
+          "gross_bps": 1566.5280125987726,
+          "insufficient_size": 0,
+          "measured": 7648,
+          "midpoint_bps": 1673.6836853790983,
+          "opportunities": 17197,
+          "unknown_clock": 17
+        },
+        "reversal": {
+          "decisions": 6562,
+          "fee_multiplier": 13124.005499648743,
+          "gross_bps": -779.5411558520588,
+          "insufficient_size": 0,
+          "measured": 6562,
+          "midpoint_bps": -687.7081291027934,
+          "opportunities": 17197,
+          "unknown_clock": 0
+        }
+      },
+      "750": {
+        "agreement": {
+          "decisions": 5818,
+          "fee_multiplier": 11623.988621178176,
+          "gross_bps": 697.2133687084306,
+          "insufficient_size": 0,
+          "measured": 5812,
+          "midpoint_bps": 778.1322849626551,
+          "opportunities": 17197,
+          "unknown_clock": 6
+        },
+        "depth": {
+          "decisions": 10886,
+          "fee_multiplier": 21737.975500008797,
+          "gross_bps": 1068.9005192876925,
+          "insufficient_size": 0,
+          "measured": 10869,
+          "midpoint_bps": 1220.2926617420103,
+          "opportunities": 17197,
+          "unknown_clock": 17
+        },
+        "flat": {
+          "decisions": 0,
+          "fee_multiplier": 0.0,
+          "gross_bps": 0.0,
+          "insufficient_size": 0,
+          "measured": 0,
+          "midpoint_bps": 0.0,
+          "opportunities": 17197,
+          "unknown_clock": 0
+        },
+        "flow": {
+          "decisions": 17190,
+          "fee_multiplier": 34321.98925062501,
+          "gross_bps": 593.4841981182284,
+          "insufficient_size": 0,
+          "measured": 17161,
+          "midpoint_bps": 833.4150260479463,
+          "opportunities": 17197,
+          "unknown_clock": 29
+        },
+        "momentum": {
+          "decisions": 6562,
+          "fee_multiplier": 13124.01233942019,
+          "gross_bps": 327.67456165009173,
+          "insufficient_size": 0,
+          "measured": 6562,
+          "midpoint_bps": 419.47535598997456,
+          "opportunities": 17197,
+          "unknown_clock": 0
+        },
+        "queue": {
+          "decisions": 7665,
+          "fee_multiplier": 15309.985013009958,
+          "gross_bps": 904.9969650858209,
+          "insufficient_size": 0,
+          "measured": 7655,
+          "midpoint_bps": 1011.5301791917125,
+          "opportunities": 17197,
+          "unknown_clock": 10
+        },
+        "reversal": {
+          "decisions": 6562,
+          "fee_multiplier": 13124.012137382835,
+          "gross_bps": -511.2761503299207,
+          "insufficient_size": 0,
+          "measured": 6562,
+          "midpoint_bps": -419.47535598997456,
+          "opportunities": 17197,
+          "unknown_clock": 0
+        }
+      }
+    }
+  },
+  "code": "227e0ed76c93111b760afadfeca93589bd2af8fc0411de108ad837741ac74862",
+  "decision": "flat",
+  "pooled": {
+    "0": {
+      "agreement": {
+        "break_even_side_bps": 0.1391366762250479,
+        "decisions": 23942,
+        "files": 6,
+        "gross_per_trip": 0.27827327616680425,
+        "insufficient_size": 0,
+        "measured": 23865,
+        "midpoint_per_trip": 0.29261021643971846,
+        "net_per_trip": {
+          "0.0": 0.27827327616680425,
+          "0.5": -0.7217264497024143,
+          "2.0": -3.7217256273100694
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 6,
+        "unknown_clock": 77
+      },
+      "depth": {
+        "break_even_side_bps": 0.10083255769738178,
+        "decisions": 45624,
+        "files": 6,
+        "gross_per_trip": 0.20166511110433524,
+        "insufficient_size": 0,
+        "measured": 45444,
+        "midpoint_per_trip": 0.2161722416734489,
+        "net_per_trip": {
+          "0.0": 0.20166511110433524,
+          "0.5": -0.79833486762065,
+          "2.0": -3.7983348037956057
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 6,
+        "unknown_clock": 180
+      },
+      "flat": {
+        "break_even_side_bps": null,
+        "decisions": 0,
+        "files": 6,
+        "gross_per_trip": null,
+        "insufficient_size": 0,
+        "measured": 0,
+        "midpoint_per_trip": null,
+        "net_per_trip": {
+          "0.0": null,
+          "0.5": null,
+          "2.0": null
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 0,
+        "unknown_clock": 0
+      },
+      "flow": {
+        "break_even_side_bps": 0.04291772395091843,
+        "decisions": 70346,
+        "files": 6,
+        "gross_per_trip": 0.08583545693600204,
+        "insufficient_size": 0,
+        "measured": 70076,
+        "midpoint_per_trip": 0.10017829598742034,
+        "net_per_trip": {
+          "0.0": 0.08583545693600204,
+          "0.5": -0.914164648313815,
+          "2.0": -3.9141649640632665
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 6,
+        "unknown_clock": 270
+      },
+      "momentum": {
+        "break_even_side_bps": 0.06112440508263674,
+        "decisions": 24729,
+        "files": 6,
+        "gross_per_trip": 0.12224881800238943,
+        "insufficient_size": 0,
+        "measured": 24710,
+        "midpoint_per_trip": 0.13718582358202866,
+        "net_per_trip": {
+          "0.0": 0.12224881800238943,
+          "0.5": -0.8777512461055225,
+          "2.0": -3.877751438429258
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 5,
+        "unknown_clock": 19
+      },
+      "queue": {
+        "break_even_side_bps": 0.12293444988600684,
+        "decisions": 32357,
+        "files": 6,
+        "gross_per_trip": 0.24586887836694785,
+        "insufficient_size": 0,
+        "measured": 32240,
+        "midpoint_per_trip": 0.2602857393609585,
+        "net_per_trip": {
+          "0.0": 0.24586887836694785,
+          "0.5": -0.7541310345741933,
+          "2.0": -3.754130773397617
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 6,
+        "unknown_clock": 117
+      },
+      "reversal": {
+        "break_even_side_bps": -0.076061410077374,
+        "decisions": 24729,
+        "files": 6,
+        "gross_per_trip": -0.15212282916167208,
+        "insufficient_size": 0,
+        "measured": 24710,
+        "midpoint_per_trip": -0.13718582358202866,
+        "net_per_trip": {
+          "0.0": -0.15212282916167208,
+          "0.5": -1.1521228883699095,
+          "2.0": -4.152123065994622
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 0,
+        "unknown_clock": 19
+      }
+    },
+    "250": {
+      "agreement": {
+        "break_even_side_bps": 0.09601493090096717,
+        "decisions": 23942,
+        "files": 6,
+        "gross_per_trip": 0.19202983574363652,
+        "insufficient_size": 0,
+        "measured": 23818,
+        "midpoint_per_trip": 0.20659574434106923,
+        "net_per_trip": {
+          "0.0": 0.19202983574363652,
+          "0.5": -0.8079700285571676,
+          "2.0": -3.80796962145958
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 6,
+        "unknown_clock": 124
+      },
+      "depth": {
+        "break_even_side_bps": 0.07078423939614947,
+        "decisions": 45624,
+        "files": 6,
+        "gross_per_trip": 0.1415684853943399,
+        "insufficient_size": 0,
+        "measured": 45338,
+        "midpoint_per_trip": 0.15608256025731668,
+        "net_per_trip": {
+          "0.0": 0.1415684853943399,
+          "0.5": -0.8584315612406243,
+          "2.0": -3.858431701145517
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 6,
+        "unknown_clock": 286
+      },
+      "flat": {
+        "break_even_side_bps": null,
+        "decisions": 0,
+        "files": 6,
+        "gross_per_trip": null,
+        "insufficient_size": 0,
+        "measured": 0,
+        "midpoint_per_trip": null,
+        "net_per_trip": {
+          "0.0": null,
+          "0.5": null,
+          "2.0": null
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 0,
+        "unknown_clock": 0
+      },
+      "flow": {
+        "break_even_side_bps": 0.029442833054600784,
+        "decisions": 70346,
+        "files": 6,
+        "gross_per_trip": 0.058885676548800676,
+        "insufficient_size": 0,
+        "measured": 69922,
+        "midpoint_per_trip": 0.07335030401171386,
+        "net_per_trip": {
+          "0.0": 0.058885676548800676,
+          "0.5": -0.9411145007371129,
+          "2.0": -3.941115032594853
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 6,
+        "unknown_clock": 424
+      },
+      "momentum": {
+        "break_even_side_bps": 0.04134974613053652,
+        "decisions": 24729,
+        "files": 6,
+        "gross_per_trip": 0.08269949215886149,
+        "insufficient_size": 0,
+        "measured": 24707,
+        "midpoint_per_trip": 0.0974582545704025,
+        "net_per_trip": {
+          "0.0": 0.08269949215886149,
+          "0.5": -0.9173005066051994,
+          "2.0": -3.917300502897382
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 5,
+        "unknown_clock": 22
+      },
+      "queue": {
+        "break_even_side_bps": 0.08642485795688373,
+        "decisions": 32357,
+        "files": 6,
+        "gross_per_trip": 0.17284972256443754,
+        "insufficient_size": 0,
+        "measured": 32164,
+        "midpoint_per_trip": 0.1874074009337947,
+        "net_per_trip": {
+          "0.0": 0.17284972256443754,
+          "0.5": -0.8271503159121665,
+          "2.0": -3.8271504313419786
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 6,
+        "unknown_clock": 193
+      },
+      "reversal": {
+        "break_even_side_bps": -0.0561085096014479,
+        "decisions": 24729,
+        "files": 6,
+        "gross_per_trip": -0.11221701698194804,
+        "insufficient_size": 0,
+        "measured": 24707,
+        "midpoint_per_trip": -0.0974582545704025,
+        "net_per_trip": {
+          "0.0": -0.11221701698194804,
+          "0.5": -1.1122169971904068,
+          "2.0": -4.112216937815783
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 1,
+        "unknown_clock": 22
+      }
+    },
+    "750": {
+      "agreement": {
+        "break_even_side_bps": 0.05204859117643514,
+        "decisions": 23942,
+        "files": 6,
+        "gross_per_trip": 0.10409716065019359,
+        "insufficient_size": 0,
+        "measured": 23843,
+        "midpoint_per_trip": 0.11832386894224592,
+        "net_per_trip": {
+          "0.0": 0.10409716065019359,
+          "0.5": -0.8959026308650404,
+          "2.0": -3.895902005410743
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 6,
+        "unknown_clock": 99
+      },
+      "depth": {
+        "break_even_side_bps": 0.04028265880996956,
+        "decisions": 45624,
+        "files": 6,
+        "gross_per_trip": 0.0805653281336542,
+        "insufficient_size": 0,
+        "measured": 45369,
+        "midpoint_per_trip": 0.09484723354220335,
+        "net_per_trip": {
+          "0.0": 0.0805653281336542,
+          "0.5": -0.919434802365615,
+          "2.0": -3.9194351938634227
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 6,
+        "unknown_clock": 255
+      },
+      "flat": {
+        "break_even_side_bps": null,
+        "decisions": 0,
+        "files": 6,
+        "gross_per_trip": null,
+        "insufficient_size": 0,
+        "measured": 0,
+        "midpoint_per_trip": null,
+        "net_per_trip": {
+          "0.0": null,
+          "0.5": null,
+          "2.0": null
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 0,
+        "unknown_clock": 0
+      },
+      "flow": {
+        "break_even_side_bps": 0.013458557241202996,
+        "decisions": 70346,
+        "files": 6,
+        "gross_per_trip": 0.02691712308984918,
+        "insufficient_size": 0,
+        "measured": 69972,
+        "midpoint_per_trip": 0.041203754144512314,
+        "net_per_trip": {
+          "0.0": 0.02691712308984918,
+          "0.5": -0.9730831966860016,
+          "2.0": -3.973084156013554
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 6,
+        "unknown_clock": 374
+      },
+      "momentum": {
+        "break_even_side_bps": 0.024145269780670973,
+        "decisions": 24729,
+        "files": 6,
+        "gross_per_trip": 0.04829056004217933,
+        "insufficient_size": 0,
+        "measured": 24707,
+        "midpoint_per_trip": 0.06269557557821122,
+        "net_per_trip": {
+          "0.0": 0.04829056004217933,
+          "0.5": -0.9517098640747921,
+          "2.0": -3.9517111364257067
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 6,
+        "unknown_clock": 22
+      },
+      "queue": {
+        "break_even_side_bps": 0.04955239985506736,
+        "decisions": 32357,
+        "files": 6,
+        "gross_per_trip": 0.09910481233376983,
+        "insufficient_size": 0,
+        "measured": 32192,
+        "midpoint_per_trip": 0.11336298198731926,
+        "net_per_trip": {
+          "0.0": 0.09910481233376983,
+          "0.5": -0.9008953150428571,
+          "2.0": -3.9008956971727384
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 6,
+        "unknown_clock": 165
+      },
+      "reversal": {
+        "break_even_side_bps": -0.038550279378410046,
+        "decisions": 24729,
+        "files": 6,
+        "gross_per_trip": -0.07710059111425621,
+        "insufficient_size": 0,
+        "measured": 24707,
+        "midpoint_per_trip": -0.06269557557821122,
+        "net_per_trip": {
+          "0.0": -0.07710059111425621,
+          "0.5": -1.077101010792617,
+          "2.0": -4.0771022698277
+        },
+        "opportunities": 70435,
+        "positive_gross_files": 0,
+        "unknown_clock": 22
+      }
+    }
+  },
+  "sources": [
+    {
+      "crossed": 0,
+      "part": "12",
+      "quotes_sha256": "421e0a4fa878dacd0dafbe18381b827d1dc030b71de05ccd53fdc750a75ae4cd",
+      "rows": 805547,
+      "segments": 32,
+      "sha256": "91a4db0efa3533aace31a3743fb71eff7ffccb61c06db2fb3d3a5c976d7feedc",
+      "start": 1773273794939,
+      "stop": 1773360000013,
+      "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-12_BTCUSDT_depth20.parquet"
+    },
+    {
+      "crossed": 0,
+      "part": "13",
+      "quotes_sha256": "b0e4aa97e5c66e40b454f22ca81faa5c32e871de702e4446a6e24a3061b4c07c",
+      "rows": 99778,
+      "segments": 17,
+      "sha256": "75434b7f2abab26982539dac292f9ad0c7527643423a38d08ebc829947348cc4",
+      "start": 1773360188201,
+      "stop": 1773446400053,
+      "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-13_BTCUSDT_depth20.parquet"
+    },
+    {
+      "crossed": 0,
+      "part": "14",
+      "quotes_sha256": "845ceb1f888da72e09c309e603b7efb05e7d75cb75aea9ab31f5a82ad19d95d3",
+      "rows": 734000,
+      "segments": 152,
+      "sha256": "b8e08f465f09694647f2059e61ddc1dcac9f6f4759280c400fed8b81375955f8",
+      "start": 1773446431195,
+      "stop": 1773615028967,
+      "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-14_BTCUSDT_depth20.parquet"
+    },
+    {
+      "crossed": 0,
+      "part": "15",
+      "quotes_sha256": "3871cdf9cd051806e78c86ca9dfaf788f9215989833290ecca9cc4befc4b033d",
+      "rows": 40360,
+      "segments": 1,
+      "sha256": "35ada3e1c875cd932e2d2e32b3736e7f8a57938d9861ee033f1bcc0f6c0032a7",
+      "start": 1773615029069,
+      "stop": 1773619200003,
+      "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-15_BTCUSDT_depth20.parquet"
+    },
+    {
+      "crossed": 0,
+      "part": "16",
+      "quotes_sha256": "832e8f089d2f04ba4501713e7d6582e4ab870f2b69c91f72549550c20e7e6bb4",
+      "rows": 804591,
+      "segments": 9,
+      "sha256": "c32197e7e2f96e8714a2aceea6ba9f731b6d69383359513f7075eded08a63e0f",
+      "start": 1773619298632,
+      "stop": 1773705600035,
+      "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-16_BTCUSDT_depth20.parquet"
+    },
+    {
+      "crossed": 0,
+      "part": "17",
+      "quotes_sha256": "4ee2f6fcf0dcd5efe1095fe5bdb253469ec44d56dac21b0f8c01d5be7d0ef61b",
+      "rows": 818185,
+      "segments": 9,
+      "sha256": "574057b407e2e5f7649f104d5f3c2547214df23769e7001a46c88dc0d5b44b8e",
+      "start": 1773705693935,
+      "stop": 1773792000071,
+      "url": "https://huggingface.co/datasets/predict-quant/binance-future-orderbook/resolve/b8590b83452d7a32fbb274ff7741b6db000b3984/BTCUSDT/2026-03-17_BTCUSDT_depth20.parquet"
+    }
+  ]
+}
