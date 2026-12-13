@@ -1,0 +1,50 @@
+{
+  "days": {
+    "2025-11-03": {
+      "rows": 795959,
+      "buckets": 426591,
+      "mixed": 46911,
+      "sha256": "5d00b1decf12c06694aa2172e1c0af11c01520ed0b3d8ec9585182c2ba21a5f4"
+    },
+    "2025-11-04": {
+      "rows": 939279,
+      "buckets": 502000,
+      "mixed": 52766,
+      "sha256": "762f6ae0425331523d48656eb4cde7964210e2062e6d012b78149528d012cfd4"
+    },
+    "2025-11-05": {
+      "rows": 851226,
+      "buckets": 470892,
+      "mixed": 48975,
+      "sha256": "1075644ade9af9d5a5318c188401f58f3b36ddba2ca7830b80a9d74db0de242c"
+    },
+    "2025-11-06": {
+      "rows": 849317,
+      "buckets": 465640,
+      "mixed": 48879,
+      "sha256": "aef6d82e51cd88523b241e1d0a71c7dc25fd2f37984e87cfcc78f7e83154ea36"
+    },
+    "2025-11-07": {
+      "rows": 826216,
+      "buckets": 437812,
+      "mixed": 42235,
+      "sha256": "754fc0b9461f5cb9aae2169b3d02edd93fb72003c7c6bb329ed800c8caa73c53"
+    },
+    "2025-11-08": {
+      "rows": 830898,
+      "buckets": 442438,
+      "mixed": 42668,
+      "sha256": "1ef54ab15f74e244be834e9adbb3e04e8bbe77d5b65f7834599904018a719d3c"
+    },
+    "2025-11-09": {
+      "rows": 868163,
+      "buckets": 476845,
+      "mixed": 46416,
+      "sha256": "2c41dcb5dbfdfe41037b33b11b965996198659019608413457f24ef2741cb933"
+    }
+  },
+  "rows": 9482,
+  "instants": 384,
+  "family": "polymarket-2025",
+  "csv": "850a61b21d06f9549b022200b9473cff801e81eaa894042657508e33dbbc78df"
+}

@@ -1,0 +1,507 @@
+[
+  {
+    "family": "alpha-connectome",
+    "id": "entry-1",
+    "team": "baselinemax",
+    "rank": 1,
+    "rank_evidence": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv#L2",
+    "nodes": [
+      {
+        "id": "n0",
+        "stage": "model",
+        "method": "large-ensemble-teacher",
+        "label": "Secondhand account of large LSTM teachers",
+        "requires": [],
+        "evidence_kind": "secondary",
+        "evidence": "https://github.com/kbudhapu/wunder-connectome-writeup/blob/19dc068be4d346ae5c705ee8480d05aae8f6d7b0/technical.md#L327-L330"
+      },
+      {
+        "id": "n1",
+        "stage": "training",
+        "method": "distillation",
+        "label": "Compress teacher forecasts into one student",
+        "requires": [
+          "n0"
+        ],
+        "evidence_kind": "secondary",
+        "evidence": "https://github.com/kbudhapu/wunder-connectome-writeup/blob/19dc068be4d346ae5c705ee8480d05aae8f6d7b0/technical.md#L327-L330"
+      }
+    ]
+  },
+  {
+    "family": "alpha-connectome",
+    "id": "entry-10",
+    "team": "musya",
+    "rank": 10,
+    "rank_evidence": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv#L11",
+    "nodes": [
+      {
+        "id": "n0",
+        "stage": "training",
+        "method": "score-emphasis",
+        "label": "Secondhand report of training with a score mask",
+        "requires": [],
+        "evidence_kind": "secondary",
+        "evidence": "https://github.com/kbudhapu/wunder-connectome-writeup/blob/19dc068be4d346ae5c705ee8480d05aae8f6d7b0/technical.md#L332-L334"
+      }
+    ]
+  },
+  {
+    "family": "alpha-connectome",
+    "id": "entry-49",
+    "team": "SunghyunJun",
+    "rank": 49,
+    "rank_evidence": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv#L50",
+    "nodes": [
+      {
+        "id": "n0",
+        "stage": "features",
+        "method": "train-only-lookahead",
+        "label": "Fit-time teacher receives a later frame and short future average",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/sunghyunjun/alpha-connectome-solution/blob/37dfebec7be735d48b49fc8dad63295b2ea12aa5/scripts/train.py#L158-L184"
+      },
+      {
+        "id": "n1",
+        "stage": "training",
+        "method": "distillation",
+        "label": "Mix clipped truth and soft labels with separate magnitude weighting",
+        "requires": [
+          "n0"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/sunghyunjun/alpha-connectome-solution/blob/37dfebec7be735d48b49fc8dad63295b2ea12aa5/scripts/train.py#L82-L101"
+      },
+      {
+        "id": "n2",
+        "stage": "model",
+        "method": "gru",
+        "label": "Deploy two past-only residual recurrent students",
+        "requires": [
+          "n1"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/sunghyunjun/alpha-connectome-solution/blob/37dfebec7be735d48b49fc8dad63295b2ea12aa5/README.md#L5-L8"
+      }
+    ]
+  },
+  {
+    "family": "alpha-connectome",
+    "id": "entry-57",
+    "team": "Tick_Talk",
+    "rank": 57,
+    "rank_evidence": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv#L58",
+    "nodes": [
+      {
+        "id": "n0",
+        "stage": "features",
+        "method": "train-only-lookahead",
+        "label": "Bidirectional teacher has a wider future window",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/SagnikKK1/alpha-connectome-gru/blob/26a580abd729f27a6eb41fb28210050a522fc445/README.md#L15-L17"
+      },
+      {
+        "id": "n1",
+        "stage": "training",
+        "method": "distillation",
+        "label": "Combine teacher supervision with weighted error and correlation",
+        "requires": [
+          "n0"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/SagnikKK1/alpha-connectome-gru/blob/26a580abd729f27a6eb41fb28210050a522fc445/README.md#L14-L18"
+      },
+      {
+        "id": "n2",
+        "stage": "model",
+        "method": "gru",
+        "label": "Projection, GRU and bypass to the output",
+        "requires": [
+          "n1"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/SagnikKK1/alpha-connectome-gru/blob/26a580abd729f27a6eb41fb28210050a522fc445/README.md#L12-L15"
+      },
+      {
+        "id": "n3",
+        "stage": "ensemble",
+        "method": "seed-average",
+        "label": "Aggregate eight moving-average members",
+        "requires": [
+          "n2"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/SagnikKK1/alpha-connectome-gru/blob/26a580abd729f27a6eb41fb28210050a522fc445/README.md#L17-L18"
+      },
+      {
+        "id": "n4",
+        "stage": "inference",
+        "method": "quantized-kernel",
+        "label": "Quantized matrix multiplication path",
+        "requires": [
+          "n3"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/SagnikKK1/alpha-connectome-gru/blob/26a580abd729f27a6eb41fb28210050a522fc445/native/wnnfast.c#L8-L28"
+      }
+    ]
+  },
+  {
+    "family": "alpha-connectome",
+    "id": "entry-58",
+    "team": "AngelSign",
+    "rank": 58,
+    "rank_evidence": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv#L59",
+    "nodes": [
+      {
+        "id": "n0",
+        "stage": "features",
+        "method": "train-only-lookahead",
+        "label": "Use a future-informed fit teacher",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/ayushcoder894/wunder-alfa-connectome-writeup/blob/9d9ae4ba1b4231a3ee07fc0a39abaeb3f27c5f18/README.md#L493-L498"
+      },
+      {
+        "id": "n1",
+        "stage": "training",
+        "method": "cross-fit-teacher",
+        "label": "Adapt teacher on other folds before creating each label",
+        "requires": [
+          "n0"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/ayushcoder894/wunder-alfa-connectome-writeup/blob/9d9ae4ba1b4231a3ee07fc0a39abaeb3f27c5f18/README.md#L512-L518"
+      },
+      {
+        "id": "n2",
+        "stage": "training",
+        "method": "distillation",
+        "label": "Mix cross-fitted outputs with the true target",
+        "requires": [
+          "n1"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/ayushcoder894/wunder-alfa-connectome-writeup/blob/9d9ae4ba1b4231a3ee07fc0a39abaeb3f27c5f18/README.md#L507-L511"
+      },
+      {
+        "id": "n3",
+        "stage": "training",
+        "method": "score-emphasis",
+        "label": "Give fit-period scored rows more weight",
+        "requires": [
+          "n2"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/ayushcoder894/wunder-alfa-connectome-writeup/blob/9d9ae4ba1b4231a3ee07fc0a39abaeb3f27c5f18/README.md#L507-L511"
+      },
+      {
+        "id": "n4",
+        "stage": "training",
+        "method": "period-adaptation",
+        "label": "Fine-tune for a later period inside fit",
+        "requires": [
+          "n3"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/ayushcoder894/wunder-alfa-connectome-writeup/blob/9d9ae4ba1b4231a3ee07fc0a39abaeb3f27c5f18/README.md#L482-L498"
+      }
+    ]
+  },
+  {
+    "family": "alpha-connectome",
+    "id": "entry-67",
+    "team": "omkarvb13",
+    "rank": 67,
+    "rank_evidence": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv#L68",
+    "nodes": [
+      {
+        "id": "n0",
+        "stage": "features",
+        "method": "train-only-lookahead",
+        "label": "Compare three teacher horizons",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/omkaranu04/wundernn_hackathon_2026/blob/bd7986de3f5ce3c49cdbbdb81f2ff9da860fa545/README.md#L45-L50"
+      },
+      {
+        "id": "n1",
+        "stage": "training",
+        "method": "distillation",
+        "label": "Distil diverse windows into recurrent members",
+        "requires": [
+          "n0"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/omkaranu04/wundernn_hackathon_2026/blob/bd7986de3f5ce3c49cdbbdb81f2ff9da860fa545/README.md#L44-L52"
+      },
+      {
+        "id": "n2",
+        "stage": "ensemble",
+        "method": "horizon-diversity",
+        "label": "Combine student architectures, windows and seeds",
+        "requires": [
+          "n1"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/omkaranu04/wundernn_hackathon_2026/blob/bd7986de3f5ce3c49cdbbdb81f2ff9da860fa545/README.md#L20-L24"
+      }
+    ]
+  },
+  {
+    "family": "alpha-connectome",
+    "id": "entry-94",
+    "team": "kbudhapu",
+    "rank": 94,
+    "rank_evidence": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv#L95",
+    "nodes": [
+      {
+        "id": "n0",
+        "stage": "training",
+        "method": "auxiliary-targets",
+        "label": "Predict auxiliary events only during fitting",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/kbudhapu/wunder-connectome-writeup/blob/19dc068be4d346ae5c705ee8480d05aae8f6d7b0/technical.md#L118-L120"
+      },
+      {
+        "id": "n1",
+        "stage": "training",
+        "method": "distillation",
+        "label": "Distillation from an ensemble with augmentation",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/kbudhapu/wunder-connectome-writeup/blob/19dc068be4d346ae5c705ee8480d05aae8f6d7b0/technical.md#L120"
+      },
+      {
+        "id": "n2",
+        "stage": "ensemble",
+        "method": "residual-diversity",
+        "label": "Check extra information from a less correlated control",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/kbudhapu/wunder-connectome-writeup/blob/19dc068be4d346ae5c705ee8480d05aae8f6d7b0/technical.md#L130-L136"
+      }
+    ]
+  },
+  {
+    "family": "alpha-connectome",
+    "id": "entry-128",
+    "team": "Raghu",
+    "rank": 128,
+    "rank_evidence": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv#L129",
+    "nodes": [
+      {
+        "id": "n0",
+        "stage": "features",
+        "method": "train-only-lookahead",
+        "label": "Privileged sixteen-row teacher",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/raghunandan-shaji/Predicting-Short-Term-Price-Moves-from-Order-Book-Data/blob/897ee20d3c4ac9860901c46873b1dd007c6e5888/README.md#L28-L29"
+      },
+      {
+        "id": "n1",
+        "stage": "training",
+        "method": "distillation",
+        "label": "Transfer to fast students",
+        "requires": [
+          "n0"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/raghunandan-shaji/Predicting-Short-Term-Price-Moves-from-Order-Book-Data/blob/897ee20d3c4ac9860901c46873b1dd007c6e5888/README.md#L28-L29"
+      },
+      {
+        "id": "n2",
+        "stage": "ensemble",
+        "method": "teacher-diversity",
+        "label": "Pair LSTM students trained from different teachers",
+        "requires": [
+          "n1"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/raghunandan-shaji/Predicting-Short-Term-Price-Moves-from-Order-Book-Data/blob/897ee20d3c4ac9860901c46873b1dd007c6e5888/README.md#L28-L29"
+      }
+    ]
+  },
+  {
+    "family": "alpha-connectome",
+    "id": "entry-132",
+    "team": "databrodyaga",
+    "rank": 132,
+    "rank_evidence": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv#L133",
+    "nodes": [
+      {
+        "id": "n0",
+        "stage": "training",
+        "method": "mask-propensity",
+        "label": "Provide estimated scoring probability on fit rows",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/databrodyaga/competitions/blob/704be9ee1bc28a6e0e0ad89d77af4178d69902ad/wunderfund_competition/code/train.py#L46"
+      },
+      {
+        "id": "n1",
+        "stage": "training",
+        "method": "weighted-objective",
+        "label": "Combine a weighted objective and correlation with row weights",
+        "requires": [
+          "n0"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/databrodyaga/competitions/blob/704be9ee1bc28a6e0e0ad89d77af4178d69902ad/wunderfund_competition/code/train.py#L3-L10"
+      }
+    ]
+  },
+  {
+    "family": "alpha-connectome",
+    "id": "entry-137",
+    "team": "dhdzmota",
+    "rank": 137,
+    "rank_evidence": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv#L138",
+    "nodes": [
+      {
+        "id": "n0",
+        "stage": "data",
+        "method": "prefix-regime",
+        "label": "Infer one of four regimes during warm-up",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/dhdzmota/wunder-alpha-connectome/blob/95337d1e97e8816727d5200d4d2246232f515e6f/README.md#L30-L34"
+      },
+      {
+        "id": "n1",
+        "stage": "model",
+        "method": "regime-specialist",
+        "label": "Dispatch to a small regime-specific recurrent model",
+        "requires": [
+          "n0"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/dhdzmota/wunder-alpha-connectome/blob/95337d1e97e8816727d5200d4d2246232f515e6f/README.md#L30-L34"
+      },
+      {
+        "id": "n2",
+        "stage": "ensemble",
+        "method": "architecture-diversity",
+        "label": "Blend minimal recurrence with a state-space model and temporal convolutions",
+        "requires": [
+          "n1"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/dhdzmota/wunder-alpha-connectome/blob/95337d1e97e8816727d5200d4d2246232f515e6f/README.md#L21-L25"
+      }
+    ]
+  },
+  {
+    "family": "alpha-connectome",
+    "id": "entry-148",
+    "team": "alikestocodes",
+    "rank": 148,
+    "rank_evidence": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv#L149",
+    "nodes": [
+      {
+        "id": "n0",
+        "stage": "features",
+        "method": "train-only-lookahead",
+        "label": "Include teachers with access to future inputs",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/ALikesToCode/wnn-connectome/blob/a6e51527ae038d44dc7979dc730cc9cbbd4238bd/TECHNICAL_REPORT.md#L21-L23"
+      },
+      {
+        "id": "n1",
+        "stage": "training",
+        "method": "distillation",
+        "label": "Train a compact GRU from a teacher mixture",
+        "requires": [
+          "n0"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/ALikesToCode/wnn-connectome/blob/a6e51527ae038d44dc7979dc730cc9cbbd4238bd/TECHNICAL_REPORT.md#L21-L32"
+      },
+      {
+        "id": "n2",
+        "stage": "training",
+        "method": "period-adaptation",
+        "label": "Fine-tune on labelled validation sequences after pretraining",
+        "requires": [
+          "n1"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/ALikesToCode/wnn-connectome/blob/a6e51527ae038d44dc7979dc730cc9cbbd4238bd/TECHNICAL_REPORT.md#L28-L33"
+      }
+    ]
+  },
+  {
+    "family": "alpha-connectome",
+    "id": "entry-170",
+    "team": "Dipangsu",
+    "rank": 170,
+    "rank_evidence": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv#L171",
+    "nodes": [
+      {
+        "id": "n0",
+        "stage": "features",
+        "method": "input-views",
+        "label": "Build raw, rank-transformed, whitened and change-only views",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/dip-era/MVRE-LOB/blob/fb54c94181d77f129a0e4fd03c228934588f27ec/README.md#L14-L19"
+      },
+      {
+        "id": "n1",
+        "stage": "ensemble",
+        "method": "architecture-diversity",
+        "label": "Combine recurrent predictors across input views",
+        "requires": [
+          "n0"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/dip-era/MVRE-LOB/blob/fb54c94181d77f129a0e4fd03c228934588f27ec/README.md#L7-L18"
+      },
+      {
+        "id": "n2",
+        "stage": "inference",
+        "method": "quantized-kernel",
+        "label": "Fused quantized path for the complete model",
+        "requires": [
+          "n1"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/dip-era/MVRE-LOB/blob/fb54c94181d77f129a0e4fd03c228934588f27ec/README.md#L7-L10"
+      }
+    ]
+  },
+  {
+    "family": "alpha-connectome",
+    "id": "entry-188",
+    "team": "sebollin",
+    "rank": 188,
+    "rank_evidence": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv#L189",
+    "nodes": [
+      {
+        "id": "n0",
+        "stage": "model",
+        "method": "gru",
+        "label": "Stack two recurrent layers",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/sebollin/alpha-connectome/blob/a59d2bb19f62690293af2e59f2be402fcb48d2ca/README.md#L152-L158"
+      },
+      {
+        "id": "n1",
+        "stage": "postprocessing",
+        "method": "tree-correction",
+        "label": "Load a separate tree correction path",
+        "requires": [
+          "n0"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/sebollin/alpha-connectome/blob/a59d2bb19f62690293af2e59f2be402fcb48d2ca/submission/solution.py#L1186-L1203"
+      }
+    ]
+  }
+]

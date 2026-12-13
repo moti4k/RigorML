@@ -50,3 +50,14 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(obj["fit"],10)
         self.assertEqual(obj["test"],12)
         self.assertEqual(obj["retained"],2)
+
+    def test_scheduled_features_are_blind_to_the_latest_minute(self):
+        from benchmarks.system.flow_grid import grid
+        ticks = np.array([3,5,50,59,80,100,159,165])
+        y = np.arange(len(ticks)) % 2
+        past = grid(ticks,y,np.array([100,160]))
+        y[2:] = 1-y[2:]
+        after = grid(ticks,y,np.array([100,160]))
+        self.assertNotEqual(past.buy.iloc[0],after.buy.iloc[0])
+        pd.testing.assert_series_equal(past.drop(columns="buy").iloc[0],after.drop(columns="buy").iloc[0])
+        self.assertEqual(list(past.total),[2,6])

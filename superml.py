@@ -11,6 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 RESEARCH = ROOT / "benchmarks/campaign"
 COMMANDS = {
+    "reflect": ("ml_system.reflect", "Seal an answer before opening references, then measure each gap"),
     "readall": ("ml_system.readall", "Give a reader the entire eligible method catalogue"),
     "lab": ("ml_system.lab", "Compare independent data and research proposals with a protected control"),
     "evolve": ("ml_system.evolution", "Test versioned research policies on disjoint source families"),

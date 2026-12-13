@@ -23,7 +23,7 @@ BASE = {"depth": 5, "queries": [], "skill": {}, "lessons": [], "instability": .5
 IMPLEMENTATION = ("challenge.py", "challenge_policy.py", "challenge_worker.py", "diagnose.py", "resampled.py",
                   "lab_models.py", "lab_transfer.py", "lab_agents.py", "lab_policy.py", "lab.py", "task.py", "recipes.py",
                   "runner.py", "workflow.py", "discovery.py", "specialists.py", "semantic.py", "semantic_catalog.py", "semantic_terms.py",
-                  "code_analogies.py", "semantic_dense.py", "readall.py", "campaign/notebooks.py", "campaign/expanded.py")
+                  "code_analogies.py", "semantic_dense.py", "readall.py", "reflect.py", "campaign/notebooks.py", "campaign/expanded.py")
 
 
 def snapshot(retrieval=True, exclude=()):
@@ -57,7 +57,7 @@ def checkpoints(neural):
 
 def begin(root, csv, cfg, *, family, purpose="production", mode="strict", route="auto",
           engine="offline", models=None, control=None, rules=None, image=False, hide=(), history=(), neural=None,
-          branches="both", retrieval=True, transfer=False, full_reader=False):
+          branches="both", retrieval=True, transfer=False, full_reader=False, analogy=False, studies=()):
     if (models or {}).get("rescue") and engine not in ("codex", "author"):
         raise ValueError("A hosted rescue model requires an explicit hosted engine")
     if branches not in ("both", "a", "b"):
@@ -65,6 +65,18 @@ def begin(root, csv, cfg, *, family, purpose="production", mode="strict", route=
     retrieval = retrieval and branches != "a"
     if full_reader and (not retrieval or neural or engine not in ("codex","author")):
         raise ValueError("Full review requires a hosted research branch without an encoder")
+    if analogy and (branches=="b" or engine not in ("codex","author")):
+        raise ValueError("An analogy requires a hosted independent branch")
+    past = []
+    if studies:
+        if not retrieval or engine not in ("codex","author") or cfg.get("exclude"):
+            raise ValueError("Use reviewed studies only on open development tasks with a hosted research branch")
+        from .reflect import lessons, replay
+        for path in studies:
+            state = replay(path)
+            cards = lessons(state,family)
+            if cards:
+                past.append(dict(head=state["head"],lessons=cards))
     if transfer and not retrieval:
         raise ValueError("Mechanism transfer requires branch B and retrieval")
     if not retrieval and (neural or history or (rules and rules != BASE)):
@@ -84,7 +96,7 @@ def begin(root, csv, cfg, *, family, purpose="production", mode="strict", route=
         # Keep local paths out of both proposer contexts and hash the actual model bytes.
         neural = {k: str(Path(v).resolve()) if k in {"encoder", "reranker"} and v else v
                   for k, v in neural.items()}
-    settings = dict(full_reader=full_reader, neural=neural, checkpoints=checkpoints(neural), family=family.strip().casefold(), purpose=purpose, route=route, engine=engine,
+    settings = dict(analogy=analogy, studies=past, full_reader=full_reader, neural=neural, checkpoints=checkpoints(neural), family=family.strip().casefold(), purpose=purpose, route=route, engine=engine,
                     models=models or {}, image=image, rules=policy_version, history=list(history),
                     branches=branches, retrieval=retrieval, transfer=transfer, version=agents.digest(policy_version),
                     snapshot=snapshot(retrieval, cfg.get("exclude", [])))
@@ -123,6 +135,10 @@ def prepare(run):
                                  with_code=meta["engine"] in ("codex", "author"), neural=meta["neural"],
                                  branches=meta["branches"], retrieval=meta["retrieval"], transfer=transfer,
                                  full_reader=meta["full_reader"], reader_model=meta["models"].get("b"))
+        if meta["analogy"]:
+            packets["a"]["analogy"] = True
+        if meta["studies"]:
+            packets["b"]["prior_studies"] = meta["studies"]
         if meta["engine"] == "author":
             for packet in packets.values():
                 packet["inputs"] = {str(c): str(x[c].dtype) for c in x}
@@ -403,6 +419,8 @@ def main():
     start.add_argument("--engine", choices=["offline", "codex", "author"], default="offline")
     for k in ("a", "b"):
         start.add_argument("--model-" + k)
+    start.add_argument("--analogy",action="store_true",help="Require a mechanistic analogy and refutation test from A")
+    start.add_argument("--study",action="append",default=[],type=Path,help="Reviewed reflection ledger for B on an open development task")
     start.add_argument("--read-all", action="store_true", help="Ask branch B to review every eligible method in a fresh Codex session")
     start.add_argument("--transfer", action="store_true", help="Test source-backed experimental pipelines in B")
     start.add_argument("--rescue-model", help="One fresh hosted proposer if the first round stalls")
@@ -442,6 +460,7 @@ def main():
         begin(args.root, args.csv, cfg, family=args.family, purpose=args.purpose, mode=args.isolation,
               route=args.route, engine=args.engine, control=args.control, hide=args.hide, image=args.image,
               branches=args.branches, retrieval=not args.no_retrieval, transfer=args.transfer, full_reader=args.read_all,
+              analogy=args.analogy, studies=args.study,
               rules=rules, neural=neural, history=read(args.history) if args.history else (), models={"a": args.model_a, "b": args.model_b, "rescue": args.rescue_model})
     result = (predict(args.root, args.csv, args.output, args.backup) if args.action == "predict"
               else resume(args.root, "verify" if args.action == "verify" else args.stop,

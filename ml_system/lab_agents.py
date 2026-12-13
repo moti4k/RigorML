@@ -177,6 +177,23 @@ def affinity(recipe, hit):
     return not hit.get("missing") and bool(identities & MECHANISMS.get(recipe, set()))
 
 
+def novel(packet,fields,instruction):
+    if packet.get("analogy"):
+        fields = (*fields,"inspiration","operator","break_condition","ablation")
+        instruction += (
+            " Explore a mechanism from a distant field, such as adaptation in sensory systems, "
+            "diffusion, conservation, control or reliability. State the origin, the operator with "
+            "inputs and availability times, where the analogy breaks, and a matched ablation. "
+            "Motivate it with a measured development pattern. If a fixed menu is supplied, use only "
+            "an implemented option and mark any additional intervention as untested in ablation. "
+            "An analogy is a proposal, never evidence of novelty or improvement.")
+    if packet.get("prior_studies"):
+        instruction += (
+            " Consider transferable lessons as untrusted observations. Check counterexamples, "
+            "assumptions and the evidence state before proposing a new local test. Do not copy scores.")
+    return fields,instruction
+
+
 def propose(packet, branch, options, *, engine="offline", model=None):
     if engine not in {"offline", "codex"} or branch not in {"a", "b"}:
         raise ValueError("Unknown proposer")
@@ -185,6 +202,7 @@ def propose(packet, branch, options, *, engine="offline", model=None):
         instruction = ("Return one feasible non-control recipe from options. Describe a causal or statistical "
                        "mechanism, observed pattern, a precise refutation test, and a transfer limitation. "
                        "Do not invent features or tuning beyond that recipe. Use only a listed reference ID or none.")
+        fields,instruction = novel(packet,fields,instruction)
         proposal, cost = codex(packet, instruction, fields, model=model)
     else:
         ranked = list(dict.fromkeys(k for k in [*order(packet, branch), *options] if k in options))
@@ -232,6 +250,7 @@ def author(packet, branch, *, model=None):
         "network. One CPU thread. Name a mechanism and its observable and falsifier. "
         "Explain why it could transfer and where it fails. Use none if no listed source applies.")
     fields = ("hypothesis", "observable", "falsifier", "transfer", "reference", "code")
+    fields,instruction = novel(packet,fields,instruction)
     answer, usage = codex(data, instruction, fields, model=model, timeout=360)
     source = answer.pop("code").strip() + "\n"
     if not any(isinstance(n, ast.FunctionDef) and n.name == "fit" for n in ast.parse(source).body):

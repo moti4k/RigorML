@@ -1,0 +1,110 @@
+{
+  "control": "4eda20b83d0446e8e9b18a60e55912ba590750e40808eab1be59f25531580891",
+  "drafts": {
+    "a": "cf385343f908722a10f99ae2c81efe77bba1de482d6c4de42deed55802c27187",
+    "b": "58351ce33e5acf1a20c57fb986a1baa539640230bb6adfdfac60445d7e2850ec"
+  },
+  "reviewed": "3cd764688a8b9db37f6ddc5095496f2066eb5f6e251dc40908d79cdecf7aa47c",
+  "confirmation": {
+    "reason": "confirmed",
+    "evidence": {
+      "selected": 0.30398149052969076,
+      "comparisons": {
+        "control": {
+          "reference": 0.3060755790255174,
+          "gain": 0.0020940884958266515,
+          "interval": [
+            0.00013318348415444775,
+            0.0041625029884716416
+          ],
+          "status": "positive"
+        }
+      },
+      "seed": 115,
+      "draws": 1000,
+      "valid": 1000,
+      "units": 11
+    },
+    "predictions": "74a3667fc92400c9a71a4d3c567272ae55c6548134649051ac80544a2837658c",
+    "rows": 1788,
+    "fallback_rows": 0
+  },
+  "audit_uncertainty": {
+    "selected": 0.3241575114041576,
+    "comparisons": {
+      "control": {
+        "reference": 0.3253413282052925,
+        "gain": 0.0011838168011348849,
+        "interval": [
+          -0.0007630804143695186,
+          0.002804308544017103
+        ],
+        "status": "unresolved"
+      }
+    },
+    "seed": 115,
+    "draws": 1000,
+    "valid": 1000,
+    "units": 14
+  },
+  "time_block": 7,
+  "reader_count": 485,
+  "prior_studies": 1,
+  "development": {
+    "control": {
+      "folds": [
+        0.41027059015615475,
+        0.2682009661393858,
+        0.32986924460673167
+      ],
+      "pooled": 0.33686043513076286,
+      "rows": 3883
+    },
+    "research": {
+      "folds": [
+        0.408300078190137,
+        0.2693070260406127,
+        0.32685468597422485
+      ],
+      "pooled": 0.3355285449482873,
+      "rows": 3883
+    },
+    "adaptive": {
+      "folds": [
+        0.4092849528418701,
+        0.27208389585443227,
+        0.3287170529150104
+      ],
+      "pooled": 0.33739271414003186,
+      "rows": 3883
+    },
+    "static": {
+      "folds": [
+        0.4090273510269517,
+        0.2729011926602313,
+        0.32860855058862354
+      ],
+      "pooled": 0.3375337161338731,
+      "rows": 3883
+    }
+  },
+  "audit": {
+    "selected": "control+trial2",
+    "backup": "control",
+    "reason": "confirmed",
+    "uncertain": false,
+    "control": 0.3253413282052925,
+    "score": 0.3241575114041576,
+    "gain": 0.0011838168011348849,
+    "predictions": "524efd160d150f5d8986040cd6b9c2cd9fe570a825feeb8a0277e407e7da06a2",
+    "rows": 2446,
+    "fallback_rows": 0,
+    "decision": "1d9532cd45c767024e29823dd3eeb448504ebae44142b9f14fcb34a6492aef6e",
+    "run": "292844fe1ef2fb9f331d583811bbf80ade8486179f82b86ff8aa9c03601c6b47",
+    "metric": "log_loss",
+    "family": "polymarket-2025",
+    "isolation": "macos",
+    "fits_charged": 16,
+    "failed": []
+  }
+}
