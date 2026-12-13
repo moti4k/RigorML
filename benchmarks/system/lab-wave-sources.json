@@ -1,0 +1,37 @@
+{
+  "236": {
+    "rows": 210,
+    "csv": "6456803afcf152161caa19ace8d38881fbf62656c73caf4acd1a77a94015debd",
+    "url": "https://archive.ics.uci.edu/static/public/236/seeds.zip",
+    "family": "236",
+    "source_sha256": "5033bd71b24592fa70d9b3cc5be02332dc6d03d0b27e6655e6d553f39afab323"
+  },
+  "182": {
+    "rows": 103,
+    "csv": "88ea5d927fa2086fb63b63e6977858e147d0ccda143c907db2c4ca4fcf21a877",
+    "url": "https://archive.ics.uci.edu/static/public/182/concrete+slump+test.zip",
+    "family": "182",
+    "source_sha256": "68d6a6813261bf8ecf79d8d7cc82b665bd5e9e6800c7705a16e671688c78e491"
+  },
+  "149": {
+    "rows": 846,
+    "csv": "5095d0615f4988c2a013fb85e81845b76857d5d51f6a112ceab5a9cafbb79479",
+    "url": "https://archive.ics.uci.edu/static/public/149/data.csv",
+    "family": "149",
+    "source_sha256": "49e7a61b5b39575fa5570b029b5a33be6732d6824e11e94247f2d333b51a4d53"
+  },
+  "252": {
+    "rows": 540,
+    "csv": "9b3f5f2ddd2ca13dd6e854ebb3a8016cc796882a6685ae78ef9adf08ada40623",
+    "url": "https://archive.ics.uci.edu/static/public/252/climate+model+simulation+crashes.zip",
+    "family": "252",
+    "source_sha256": "fe8c0c2b79d1beedf31fbca2db8a97cec3c1b773ee29ed3357a2ff1dc8dd12d0"
+  },
+  "545": {
+    "rows": 3810,
+    "csv": "acc02a9d34be45ff400e724c1b52bd090678f708aa2982760f70e0ddf5a9ac7a",
+    "url": "https://archive.ics.uci.edu/static/public/545/data.csv",
+    "family": "545",
+    "source_sha256": "a0d9b19693f0bde9a59a6a6e886df0456008fab1c3a406178a76e7c4440e95b3"
+  }
+}
