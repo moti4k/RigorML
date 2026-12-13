@@ -1,0 +1,278 @@
+{
+  "811-c83-1": {
+    "votes": {
+      "T01": "BC",
+      "T02": "CE",
+      "T03": "CE",
+      "T04": "BC",
+      "T05": "EF",
+      "T06": "AC",
+      "T07": "CD",
+      "T08": "DE",
+      "T09": "EF",
+      "T10": "EF"
+    },
+    "hash": "eabdb50c1efbd9d934904aa47ad894d45769f2d6fc648bcbcb37966f365d50eb",
+    "model": "gpt-6.3-astra",
+    "usage": {
+      "input_tokens": 16584,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 61,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "811-c83-0": {
+    "votes": {
+      "T01": "BC",
+      "T02": "CE",
+      "T03": "BC",
+      "T04": "BC",
+      "T05": "EF",
+      "T06": "AC",
+      "T07": "CD",
+      "T08": "DE",
+      "T09": "EF",
+      "T10": "EF"
+    },
+    "hash": "e5d80fc9c9c0ca3b4bfca978ba5bf2772d0c5b244a7ceca95e0b5e45bff77ceb",
+    "model": "gpt-6.3-astra",
+    "usage": {
+      "input_tokens": 16588,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 114,
+      "reasoning_output_tokens": 51
+    }
+  },
+  "811-plain-0": {
+    "votes": {
+      "T01": "BC",
+      "T02": "CD",
+      "T03": "CE",
+      "T04": "BC",
+      "T05": "EF",
+      "T06": "AC",
+      "T07": "CD",
+      "T08": "DE",
+      "T09": "EF",
+      "T10": "EF"
+    },
+    "hash": "c0cb663fdae86fde7616f22f5391dbbd05437f80245921def9003a7a25f3502b",
+    "model": "gpt-6.3-astra",
+    "usage": {
+      "input_tokens": 13421,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 120,
+      "reasoning_output_tokens": 57
+    }
+  },
+  "271-c85-1": {
+    "votes": {
+      "T01": "BC",
+      "T02": "CE",
+      "T03": "CE",
+      "T04": "BC",
+      "T05": "EF",
+      "T06": "AC",
+      "T07": "CD",
+      "T08": "DE",
+      "T09": "EF",
+      "T10": "EF"
+    },
+    "hash": "0b0e82907dcbab16c3da49dd58dcb3be42d412bc90f5218d59eaf0399d10ed97",
+    "model": "gpt-6.3-astra",
+    "usage": {
+      "input_tokens": 18118,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 61,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "271-c85-0": {
+    "votes": {
+      "T01": "BC",
+      "T02": "CE",
+      "T03": "CE",
+      "T04": "BF",
+      "T05": "EF",
+      "T06": "AC",
+      "T07": "CD",
+      "T08": "DE",
+      "T09": "EF",
+      "T10": "EF"
+    },
+    "hash": "63eb255d8a432a367462318e4c6956478725247cd32f905bb5e87523072653d0",
+    "model": "gpt-6.3-astra",
+    "usage": {
+      "input_tokens": 18120,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 83,
+      "reasoning_output_tokens": 20
+    }
+  },
+  "271-plain-0": {
+    "votes": {
+      "T01": "BC",
+      "T02": "CE",
+      "T03": "CE",
+      "T04": "BC",
+      "T05": "EF",
+      "T06": "CE",
+      "T07": "CD",
+      "T08": "DE",
+      "T09": "EF",
+      "T10": "EF"
+    },
+    "hash": "9abbfb2e4a39d4c7fc30994b521b0d6af207cefc845ee9c6a860982c77debd15",
+    "model": "gpt-6.3-astra",
+    "usage": {
+      "input_tokens": 13419,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 98,
+      "reasoning_output_tokens": 35
+    }
+  },
+  "811-c85-1": {
+    "votes": {
+      "T01": "BC",
+      "T02": "CE",
+      "T03": "CE",
+      "T04": "BC",
+      "T05": "EF",
+      "T06": "AC",
+      "T07": "CD",
+      "T08": "DE",
+      "T09": "EF",
+      "T10": "EF"
+    },
+    "hash": "d98c5f01632341a709a146598975047c111a24ad0c8d90f7861a0cb9a08c84f1",
+    "model": "gpt-6.3-astra",
+    "usage": {
+      "input_tokens": 18092,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 91,
+      "reasoning_output_tokens": 28
+    }
+  },
+  "271-c83-1": {
+    "votes": {
+      "T01": "BC",
+      "T02": "CE",
+      "T03": "CE",
+      "T04": "BC",
+      "T05": "EF",
+      "T06": "AC",
+      "T07": "CD",
+      "T08": "DE",
+      "T09": "EF",
+      "T10": "EF"
+    },
+    "hash": "57ae2234f01c514d115d6f592a5f22a6b95a49cdd93c78e677ebfba0d6b9db82",
+    "model": "gpt-6.3-astra",
+    "usage": {
+      "input_tokens": 16586,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 85,
+      "reasoning_output_tokens": 22
+    }
+  },
+  "811-plain-1": {
+    "votes": {
+      "T01": "BC",
+      "T02": "CE",
+      "T03": "CE",
+      "T04": "BC",
+      "T05": "EF",
+      "T06": "AE",
+      "T07": "CD",
+      "T08": "DE",
+      "T09": "EF",
+      "T10": "EF"
+    },
+    "hash": "c0ae6815f1186a3e5757b7d9c264d86a9c8186c2a691fac820f788fa3c8cca8d",
+    "model": "gpt-6.3-astra",
+    "usage": {
+      "input_tokens": 13419,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 130,
+      "reasoning_output_tokens": 67
+    }
+  },
+  "271-plain-1": {
+    "votes": {
+      "T01": "BC",
+      "T02": "CD",
+      "T03": "CE",
+      "T04": "BC",
+      "T05": "EF",
+      "T06": "AC",
+      "T07": "CD",
+      "T08": "DE",
+      "T09": "EF",
+      "T10": "EF"
+    },
+    "hash": "6ca9e9563626d40d78650ccf76073952a5af37054a7d899971cb8b94e23968a8",
+    "model": "gpt-6.3-astra",
+    "usage": {
+      "input_tokens": 13421,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 96,
+      "reasoning_output_tokens": 33
+    }
+  },
+  "811-c85-0": {
+    "votes": {
+      "T01": "BC",
+      "T02": "CE",
+      "T03": "CE",
+      "T04": "BC",
+      "T05": "EF",
+      "T06": "AC",
+      "T07": "CD",
+      "T08": "DE",
+      "T09": "EF",
+      "T10": "EF"
+    },
+    "hash": "9edbcf436d0f95c6328f321ae6e9ec11e1562874df21e672c108e5b9daa6bbcd",
+    "model": "gpt-6.3-astra",
+    "usage": {
+      "input_tokens": 18094,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 96,
+      "reasoning_output_tokens": 33
+    }
+  },
+  "271-c83-0": {
+    "votes": {
+      "T01": "BC",
+      "T02": "CE",
+      "T03": "BC",
+      "T04": "BF",
+      "T05": "EF",
+      "T06": "AC",
+      "T07": "CD",
+      "T08": "DE",
+      "T09": "EF",
+      "T10": "EF"
+    },
+    "hash": "8f84461dced6d9b54a73844a44269fa3dfde904ce8cdaa898da54dff1315f1cd",
+    "model": "gpt-6.3-astra",
+    "usage": {
+      "input_tokens": 16590,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 108,
+      "reasoning_output_tokens": 45
+    }
+  }
+}

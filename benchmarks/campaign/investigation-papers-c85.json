@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "papers": [
+    {
+      "id": "nist-eda",
+      "title": "Exploratory Data Analysis",
+      "authors": "NIST and SEMATECH",
+      "year": 2003,
+      "venue": "e-Handbook of Statistical Methods",
+      "version": "online handbook",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm",
+      "locator": "Sections 1.1.1 and 1.3.3.32",
+      "comparison": "Inspect raw distributions, runs, lags and anomalies before relying on summary statistics.",
+      "reported_finding": "The handbook explains how exploratory plots reveal departures from assumptions that aggregate statistics can hide.",
+      "limitations": "A diagnostic guide. Choosing a transformation on an observed outlier still needs a held test."
+    },
+    {
+      "id": "voyager-coverage",
+      "title": "Voyager: Exploratory Analysis via Faceted Browsing of Visualization Recommendations",
+      "authors": "Wongsuphasawat et al.",
+      "year": 2016,
+      "venue": "IEEE TVCG",
+      "version": "22(1)",
+      "url": "https://idl.uw.edu/papers/voyager",
+      "locator": "System design and comparison with manual exploration",
+      "comparison": "Faceted suggestions for charts versus manual specification in exploratory work.",
+      "reported_finding": "The authors describe broader coverage of variables through suggestions, with focused exploration still valuable.",
+      "limitations": "Exploration coverage and downstream generalization are different outcomes. Give the analyst access to the underlying statistics."
+    },
+    {
+      "id": "datasheets",
+      "title": "Datasheets for Datasets",
+      "authors": "Gebru et al.",
+      "year": 2021,
+      "venue": "Communications of the ACM",
+      "version": "arXiv 1803.09010",
+      "url": "https://arxiv.org/abs/1803.09010",
+      "locator": "Composition, collection and recommended uses",
+      "comparison": "Documentation questions covering collection, processing and intended use.",
+      "reported_finding": "The proposed datasheet makes provenance and deployment limitations explicit.",
+      "limitations": "Documentation framework. A program cannot infer consent, release time or population coverage from a CSV."
+    },
+    {
+      "id": "roberts-blocks",
+      "title": "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+      "authors": "Roberts et al.",
+      "year": 2017,
+      "venue": "Ecography",
+      "version": "40, 913–929",
+      "url": "https://doi.org/10.1111/ecog.02881",
+      "locator": "Blocking strategies and choice of block size",
+      "comparison": "Random assessment and structured partitions with dependency across observations.",
+      "reported_finding": "Blocking can make assessment closer to the intended prediction problem. Block size changes how much extrapolation the test requires.",
+      "limitations": "Holding out whole entities measures performance on new entities. For known entities, a later window may be the relevant deployment."
+    },
+    {
+      "id": "selection-variance",
+      "title": "On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation",
+      "authors": "Gavin C. Cawley and Nicola L. C. Talbot",
+      "year": 2010,
+      "venue": "JMLR",
+      "version": "11, 2079–2107",
+      "url": "https://www.jmlr.org/papers/v11/cawley10a.html",
+      "locator": "Model selection variance and evaluation experiments",
+      "comparison": "Selection on a noisy estimate of performance with subsequent evaluation on reused or independent observations.",
+      "reported_finding": "A variable selection criterion can itself be overfit. Evaluate the selection procedure on outer data.",
+      "limitations": "A larger search does not have a predictable bias size on a new task. Keep an audit of trials and held accesses."
+    },
+    {
+      "id": "leaderboard-reuse",
+      "title": "A Meta-Analysis of Overfitting in Machine Learning",
+      "authors": "Roelofs et al.",
+      "year": 2019,
+      "venue": "NeurIPS",
+      "version": "32",
+      "url": "https://proceedings.neurips.cc/paper/2019/hash/ee39e503b6bedf0c98c388b7e8589aca-Abstract.html",
+      "locator": "Public versus final rankings across Kaggle competitions",
+      "comparison": "Public and final ranking changes under repeated leaderboard access.",
+      "reported_finding": "The authors found limited evidence for large systematic overfitting in the competitions studied.",
+      "limitations": "A mismatch on one task can have several causes. Audit sampling and distribution shift before attributing it to repeated selection."
+    },
+    {
+      "id": "label-shift",
+      "title": "Detecting and Correcting for Label Shift with Black Box Predictors",
+      "authors": "Zachary Lipton, Yu-Xiang Wang and Alexander Smola",
+      "year": 2018,
+      "venue": "ICML",
+      "version": "PMLR 80",
+      "url": "https://proceedings.mlr.press/v80/lipton18a.html",
+      "locator": "BBSE assumptions and correction experiments",
+      "comparison": "Estimate changing class priors using predictions and an estimated confusion matrix.",
+      "reported_finding": "Estimation is possible under stable class-conditional inputs and an invertible confusion matrix.",
+      "limitations": "Marginal feature drift alone cannot establish label shift. A drift warning must not trigger automatic class reweighting."
+    },
+    {
+      "id": "popper",
+      "title": "Automated Hypothesis Validation with Agentic Sequential Falsifications",
+      "authors": "Huang et al.",
+      "year": 2025,
+      "venue": "ICML",
+      "version": "PMLR 267",
+      "url": "https://proceedings.mlr.press/v267/huang25n.html",
+      "locator": "Falsification design and sequential testing procedure",
+      "comparison": "Derive measurable implications of high-level hypotheses and subject them to adversarial tests.",
+      "reported_finding": "The paper combines falsification experiments with a sequential evidence procedure.",
+      "limitations": "SuperML borrows the explicit disproof criterion. Its ranked suggestions do not implement that paper's sequential statistical guarantees."
+    }
+  ]
+}

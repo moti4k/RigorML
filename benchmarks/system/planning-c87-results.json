@@ -1,0 +1,729 @@
+[
+  {
+    "id": 11,
+    "seed": 271,
+    "split": "37dd10b8f709f986b48b2f12eb5c69072b579bc6ef9b979b8e517c6999978f16",
+    "trace": {
+      "first": {
+        "0": 0.8502994011976048,
+        "C": 0.8682634730538922,
+        "E": 0.8323353293413174,
+        "F": 0.8143712574850299
+      },
+      "pooled": {
+        "C": 0.908,
+        "0": 0.884
+      },
+      "mean": 0.906,
+      "selected": [
+        "C"
+      ],
+      "single": "C",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.92,
+      "log_loss": 0.21452188017052862,
+      "prediction_sha256": "8b711cc1bac212604c1fa08ea3d4138c474a5f932887907acd1c06dc17b07e9a",
+      "probabilities_sha256": "92399797da54997c0f92824ae25e07f638267c43d539141553cf732d85ff2b9e"
+    },
+    "single": {
+      "accuracy": 0.92,
+      "log_loss": 0.21452188017052862,
+      "prediction_sha256": "8b711cc1bac212604c1fa08ea3d4138c474a5f932887907acd1c06dc17b07e9a",
+      "probabilities_sha256": "92399797da54997c0f92824ae25e07f638267c43d539141553cf732d85ff2b9e"
+    }
+  },
+  {
+    "id": 14,
+    "seed": 271,
+    "split": "27581e9569793e42c9b276a7bbae3fe057d611d3fd01e41db6a203beffd348c0",
+    "trace": {
+      "first": {
+        "0": 0.8045112781954887,
+        "C": 0.8176691729323309,
+        "E": 0.8120300751879699,
+        "F": 0.8327067669172933
+      },
+      "pooled": {
+        "F": 0.8275,
+        "C": 0.829375
+      },
+      "mean": 0.836875,
+      "selected": [
+        "C",
+        "F"
+      ],
+      "single": "C",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.855,
+      "log_loss": 0.3910881899312478,
+      "prediction_sha256": "5ed3e3598904c7665a2dcee7de63c557a8bae341261352e10cfe6039382ea5b5",
+      "probabilities_sha256": "b08badfd10b06365bdef8d718e2b7688d398bc36146867f92571c6437f6106d1"
+    },
+    "single": {
+      "accuracy": 0.825,
+      "log_loss": 0.40746277826253546,
+      "prediction_sha256": "a2983e49c3e1de41cc362b171cf22c7453df968aff1fa6f7f88ebf2285bfdb2a",
+      "probabilities_sha256": "699675129156196a907fe53018b447afa01254b30a9c8bad18fa0335d4ab3eb9"
+    }
+  },
+  {
+    "id": 28,
+    "seed": 271,
+    "split": "376bc1f0e58c42a0ab6882d3d76bce93c22c5df518b3b1deff0eb2c865e47e74",
+    "trace": {
+      "first": {
+        "0": 0.9706666666666667,
+        "C": 0.9853333333333333,
+        "E": 0.9806666666666667,
+        "F": 0.984
+      },
+      "pooled": {
+        "C": 0.9850978647686833,
+        "F": 0.9784252669039146
+      },
+      "mean": 0.9870996441281139,
+      "selected": [
+        "C",
+        "F"
+      ],
+      "single": "C",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.9875444839857651,
+      "log_loss": 0.04707519514678015,
+      "prediction_sha256": "30a6e95dfb6382b9b7f3d1113174daff8301888cd7dd085856bd7d724e6c0682",
+      "probabilities_sha256": "72b62e046c7b29f739bac2dd6b358edeae2d0785c149c56806f899d7184dd95a"
+    },
+    "single": {
+      "accuracy": 0.9848754448398577,
+      "log_loss": 0.05915646276343562,
+      "prediction_sha256": "da39acc6cd69e6116f005a61f8d9590b8d23ee86ea08f080df7fcb4acce74681",
+      "probabilities_sha256": "592211ec0c58542b3603cf6242f5100cf5953c560d588efdf3356cea1ed632e8"
+    }
+  },
+  {
+    "id": 54,
+    "seed": 271,
+    "split": "36be0717917ed515e7169e77cc677983426b066dad3ff62789fa193dffd6d2db",
+    "trace": {
+      "first": {
+        "0": 0.7256637168141593,
+        "C": 0.7079646017699115,
+        "E": 0.6769911504424779,
+        "F": 0.6991150442477876
+      },
+      "pooled": {
+        "0": 0.7488921713441654,
+        "C": 0.7474150664697193
+      },
+      "mean": 0.7725258493353028,
+      "selected": [
+        "0",
+        "C"
+      ],
+      "single": "0",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.863905325443787,
+      "log_loss": 0.362328262519663,
+      "prediction_sha256": "06ee89fd0ef91a4ad12907151599436319ba9f33def7dded4fa70c8c9a1b5cb9",
+      "probabilities_sha256": "f00dc2388e7cf584ae4f51019120c56cbbc9a78bd029d9751ba4aaaddff0e3c1"
+    },
+    "single": {
+      "accuracy": 0.8520710059171598,
+      "log_loss": 0.395637074589041,
+      "prediction_sha256": "9133124a137236a0acdf515170fa62b8b65342fb5f4e491eb030403358b628b7",
+      "probabilities_sha256": "99bce5e103548d15f24360b5e60db9a22cf24d83ac583e012da85934c96c6be5"
+    }
+  },
+  {
+    "id": 188,
+    "seed": 271,
+    "split": "2537d460c6cde8e04b4cde2fd6e53b62897bedc662d2e9469ba44bcd9e2c396c",
+    "trace": {
+      "first": {
+        "0": 0.5098039215686274,
+        "C": 0.38235294117647056,
+        "E": 0.6176470588235294,
+        "F": 0.5735294117647058
+      },
+      "pooled": {
+        "E": 0.5386064030131826,
+        "F": 0.5536723163841808
+      },
+      "mean": 0.5461393596986818,
+      "selected": [
+        "F"
+      ],
+      "single": "F",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.4585365853658537,
+      "log_loss": 1.3633288463618378,
+      "prediction_sha256": "b0061f8ceac5f0d81699baa7e777303c6ed5c0e5972a33c213e4a3653106b56e",
+      "probabilities_sha256": "5f1746fc040fdc675ed14cd6469084f5c87aa309aee4cbbe48ba57b990871f93"
+    },
+    "single": {
+      "accuracy": 0.4585365853658537,
+      "log_loss": 1.3633288463618378,
+      "prediction_sha256": "b0061f8ceac5f0d81699baa7e777303c6ed5c0e5972a33c213e4a3653106b56e",
+      "probabilities_sha256": "5f1746fc040fdc675ed14cd6469084f5c87aa309aee4cbbe48ba57b990871f93"
+    }
+  },
+  {
+    "id": 458,
+    "seed": 271,
+    "split": "875ab8dc50f3a79649c62d5dbca4d44db2741ce4bab6af78f569e912ccf34ea8",
+    "trace": {
+      "first": {
+        "0": 0.9777777777777777,
+        "C": 0.9944444444444445,
+        "E": 0.9833333333333333,
+        "F": 1.0
+      },
+      "pooled": {
+        "F": 0.9438405797101449,
+        "C": 0.9836956521739131
+      },
+      "mean": 0.9655797101449275,
+      "selected": [
+        "C"
+      ],
+      "single": "C",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.986159169550173,
+      "log_loss": 0.0634738337998001,
+      "prediction_sha256": "1605d8b60d449fde874d0be07e9aaeef73bea15ec30818c6fe7f7b3b38244942",
+      "probabilities_sha256": "7c03bb9d7bb689127184c54b063d67897614bd45eff2711515dc8fce7f54e67b"
+    },
+    "single": {
+      "accuracy": 0.986159169550173,
+      "log_loss": 0.0634738337998001,
+      "prediction_sha256": "1605d8b60d449fde874d0be07e9aaeef73bea15ec30818c6fe7f7b3b38244942",
+      "probabilities_sha256": "7c03bb9d7bb689127184c54b063d67897614bd45eff2711515dc8fce7f54e67b"
+    }
+  },
+  {
+    "id": 1462,
+    "seed": 271,
+    "split": "2eb9eee14e058ab833fe331083ee4fdf452e27cb57ae4fb4afc73a275697e621",
+    "trace": {
+      "first": {
+        "0": 0.9725274725274725,
+        "C": 1.0,
+        "E": 0.9945054945054945,
+        "F": 0.9862637362637363
+      },
+      "pooled": {
+        "C": 0.9963503649635036,
+        "E": 0.9972627737226277
+      },
+      "mean": 1.0,
+      "selected": [
+        "E",
+        "C"
+      ],
+      "single": "E",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 1.0,
+      "log_loss": 0.016463976173845922,
+      "prediction_sha256": "6c7c74cf85be18446e6ed8daa7933fb79137e78fec374c5983bd759197e27e50",
+      "probabilities_sha256": "974f034a42eff4793f09eb21f02fd6e2547ed169e63c3c97cb1ce424f1bdd687"
+    },
+    "single": {
+      "accuracy": 1.0,
+      "log_loss": 0.03127715538351417,
+      "prediction_sha256": "6c7c74cf85be18446e6ed8daa7933fb79137e78fec374c5983bd759197e27e50",
+      "probabilities_sha256": "8b4b031e2b1ba71f5a12dfe9a4c4bd816a38790154113dfe40c3d26d80a34fa2"
+    }
+  },
+  {
+    "id": 1489,
+    "seed": 271,
+    "split": "f34d0ee4d51c372c178205a8ebf09f3f7157d95015a72450c2fe1dc3478cb45d",
+    "trace": {
+      "first": {
+        "0": 0.7583333333333333,
+        "C": 0.8444444444444444,
+        "E": 0.8986111111111111,
+        "F": 0.8694444444444445
+      },
+      "pooled": {
+        "E": 0.8936170212765957,
+        "F": 0.8737280296022202
+      },
+      "mean": 0.8866790009250693,
+      "selected": [
+        "E"
+      ],
+      "single": "E",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.9138888888888889,
+      "log_loss": 0.26312355953760147,
+      "prediction_sha256": "c480e49aa43ca2b9e477c2048016e0845320d5543367c440eb5d82a4cb70ff3c",
+      "probabilities_sha256": "feb6153d94bf6f6fcc26a1b741d6283e1a80c8a4cdb342790c3f4857fc6556f1"
+    },
+    "single": {
+      "accuracy": 0.9138888888888889,
+      "log_loss": 0.26312355953760147,
+      "prediction_sha256": "c480e49aa43ca2b9e477c2048016e0845320d5543367c440eb5d82a4cb70ff3c",
+      "probabilities_sha256": "feb6153d94bf6f6fcc26a1b741d6283e1a80c8a4cdb342790c3f4857fc6556f1"
+    }
+  },
+  {
+    "id": 1475,
+    "seed": 271,
+    "split": "63c0ef63c49912f152fccfaab92fc1918f35704dda91db49a9fff97bd4fac7f3",
+    "trace": {
+      "first": {
+        "0": 0.4609327680193822,
+        "C": 0.5317989097516657,
+        "E": 0.5748031496062992,
+        "F": 0.5693519079345851
+      },
+      "pooled": {
+        "E": 0.5809465772902701,
+        "F": 0.5730245785090392
+      },
+      "mean": 0.5811497054641479,
+      "selected": [
+        "E"
+      ],
+      "single": "E",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.605857740585774,
+      "log_loss": 1.3070928327397089,
+      "prediction_sha256": "5e51fc09f48847951d9cc4c4341e560cfe08924cd566df91c680e88db24d2481",
+      "probabilities_sha256": "b031b55d4fd87e9d356b673f85fe986c57675549913d3efccdf1e934c23724b1"
+    },
+    "single": {
+      "accuracy": 0.605857740585774,
+      "log_loss": 1.3070928327397089,
+      "prediction_sha256": "5e51fc09f48847951d9cc4c4341e560cfe08924cd566df91c680e88db24d2481",
+      "probabilities_sha256": "b031b55d4fd87e9d356b673f85fe986c57675549913d3efccdf1e934c23724b1"
+    }
+  },
+  {
+    "id": 40982,
+    "seed": 271,
+    "split": "a183d2cae10e464e07920a105a78131018aab6d623b5b1f83e6a471c89efff31",
+    "trace": {
+      "first": {
+        "0": 0.7123552123552124,
+        "C": 0.7413127413127413,
+        "E": 0.7355212355212355,
+        "F": 0.750965250965251
+      },
+      "pooled": {
+        "F": 0.7778493238892467,
+        "C": 0.7611075338055376
+      },
+      "mean": 0.7900837089504186,
+      "selected": [
+        "F",
+        "C"
+      ],
+      "single": "F",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.7963917525773195,
+      "log_loss": 0.5631105227184318,
+      "prediction_sha256": "c4535e35902b252a6bf83082a2a6246b62759e846e28086ace1d0b988b1a144c",
+      "probabilities_sha256": "7e633c557004cd592c3aa606251571aec4ab1cd1fc74cb7ad20303454ec0a74b"
+    },
+    "single": {
+      "accuracy": 0.7989690721649485,
+      "log_loss": 0.5841744585936368,
+      "prediction_sha256": "7f5e9a0508579a211815f86af1c00c4627263e565d65f7f93a6cd6f5b2a61ff5",
+      "probabilities_sha256": "be1f82676eef91469145b941f8c7edff38a518b0679717bf283ba93038f9c083"
+    }
+  },
+  {
+    "id": 11,
+    "seed": 811,
+    "split": "9beaf4d83bf4e12f0f38876c0020abe25712b4774b2dd70f038fa6af3809abf1",
+    "trace": {
+      "first": {
+        "0": 0.8862275449101796,
+        "C": 0.9281437125748503,
+        "E": 0.8562874251497006,
+        "F": 0.8562874251497006
+      },
+      "pooled": {
+        "C": 0.922,
+        "0": 0.872
+      },
+      "mean": 0.92,
+      "selected": [
+        "C"
+      ],
+      "single": "C",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.896,
+      "log_loss": 0.20669750007253124,
+      "prediction_sha256": "4956dcd6106211557fcb92d3c5673ca639ac08d1a29ad97bbcd87907aab26824",
+      "probabilities_sha256": "0a46e720df6aff26b45f2b478e49be2800b0bd656ca542647beb9e038090ad5d"
+    },
+    "single": {
+      "accuracy": 0.896,
+      "log_loss": 0.20669750007253124,
+      "prediction_sha256": "4956dcd6106211557fcb92d3c5673ca639ac08d1a29ad97bbcd87907aab26824",
+      "probabilities_sha256": "0a46e720df6aff26b45f2b478e49be2800b0bd656ca542647beb9e038090ad5d"
+    }
+  },
+  {
+    "id": 14,
+    "seed": 811,
+    "split": "c1f275f686c9eff382da28f38bdbeda510c5f88779bca66cf20c937922519cf4",
+    "trace": {
+      "first": {
+        "0": 0.797373358348968,
+        "C": 0.8461538461538461,
+        "E": 0.8292682926829268,
+        "F": 0.8348968105065666
+      },
+      "pooled": {
+        "C": 0.834375,
+        "F": 0.821875
+      },
+      "mean": 0.835625,
+      "selected": [
+        "C",
+        "F"
+      ],
+      "single": "C",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.8425,
+      "log_loss": 0.4113726999668064,
+      "prediction_sha256": "a171a5b52ccf1083fa02e0d15e120b0d24d10bff9cd54f5f5cc821e23f8da72e",
+      "probabilities_sha256": "845b62e42f255333874862e1c5c15509d3112e24153586014e35ecbc4540fad1"
+    },
+    "single": {
+      "accuracy": 0.825,
+      "log_loss": 0.43834493638196625,
+      "prediction_sha256": "8b7fbd46ab14ff65d518506da47f305eccc27ebad246b3dcf8de50e7abf18a9e",
+      "probabilities_sha256": "f82e55de4759956ef5bedb0f316289412b57ff62380acfd0bc2c7a378269ee3e"
+    }
+  },
+  {
+    "id": 28,
+    "seed": 811,
+    "split": "6c098a82abc6d18847616b70daca8dc4986e137bca7f2188dbe9436b0b8ce66d",
+    "trace": {
+      "first": {
+        "0": 0.9753168779186124,
+        "C": 0.9866577718478986,
+        "E": 0.9833222148098733,
+        "F": 0.9773182121414277
+      },
+      "pooled": {
+        "C": 0.9848754448398577,
+        "E": 0.9815391459074733
+      },
+      "mean": 0.988211743772242,
+      "selected": [
+        "C",
+        "E"
+      ],
+      "single": "C",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.9955516014234875,
+      "log_loss": 0.1318770368135259,
+      "prediction_sha256": "d4294cc51e59dd9c1262564246a609b98da57283327c502ff8681f38c64bce09",
+      "probabilities_sha256": "fef1bbefecc22ef3bf1bd65eb216b7070df63d14ca29981c419fd467195da342"
+    },
+    "single": {
+      "accuracy": 0.9911032028469751,
+      "log_loss": 0.052528897334134614,
+      "prediction_sha256": "5058a1d0655caaf3b53e436cb95915b8e144b7436e617b7aa375fafaedf328fa",
+      "probabilities_sha256": "91f4785fffe3dc1f0677d9f3fed5998eb1df340ee9425815786f6c8b9f6cf7cc"
+    }
+  },
+  {
+    "id": 54,
+    "seed": 811,
+    "split": "664136838790f4605dff37c363f312e09240dd2af50ca95d11f7ecc019bd55a2",
+    "trace": {
+      "first": {
+        "0": 0.7610619469026548,
+        "C": 0.8053097345132744,
+        "E": 0.7168141592920354,
+        "F": 0.7433628318584071
+      },
+      "pooled": {
+        "C": 0.8017751479289941,
+        "0": 0.7795857988165681
+      },
+      "mean": 0.8002958579881657,
+      "selected": [
+        "C"
+      ],
+      "single": "C",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.7764705882352941,
+      "log_loss": 0.43502267654323434,
+      "prediction_sha256": "d0c025a7739d51301a870e940222760a118632d73c6f33c17b5695a71164e8d8",
+      "probabilities_sha256": "1f27a1af56aa81210b07140d8d3b136c5d51c9b95bf6b63442b1f4522afb231b"
+    },
+    "single": {
+      "accuracy": 0.7764705882352941,
+      "log_loss": 0.43502267654323434,
+      "prediction_sha256": "d0c025a7739d51301a870e940222760a118632d73c6f33c17b5695a71164e8d8",
+      "probabilities_sha256": "1f27a1af56aa81210b07140d8d3b136c5d51c9b95bf6b63442b1f4522afb231b"
+    }
+  },
+  {
+    "id": 188,
+    "seed": 811,
+    "split": "52531342f4dd8edabbc92cf0232a3006906c48fa66ea85446e5ab30e987a74cd",
+    "trace": {
+      "first": {
+        "0": 0.532258064516129,
+        "C": 0.5161290322580645,
+        "E": 0.46236559139784944,
+        "F": 0.5483870967741935
+      },
+      "pooled": {
+        "F": 0.5119266055045871,
+        "0": 0.46422018348623856
+      },
+      "mean": 0.47889908256880737,
+      "selected": [
+        "F"
+      ],
+      "single": "F",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.32460732984293195,
+      "log_loss": 2.8625141083230745,
+      "prediction_sha256": "5da8b723bf6b96c43817cf8ca570d0da7bbbc5f498d4b09081723b5d7bd82466",
+      "probabilities_sha256": "e76942f0525806af1d66bd0ded2f17cb2ae4167bb7d30aefac202c2d6388f8be"
+    },
+    "single": {
+      "accuracy": 0.32460732984293195,
+      "log_loss": 2.8625141083230745,
+      "prediction_sha256": "5da8b723bf6b96c43817cf8ca570d0da7bbbc5f498d4b09081723b5d7bd82466",
+      "probabilities_sha256": "e76942f0525806af1d66bd0ded2f17cb2ae4167bb7d30aefac202c2d6388f8be"
+    }
+  },
+  {
+    "id": 458,
+    "seed": 811,
+    "split": "6879f9e9b085bd104ffa1a283d85f4f9ff878ff48390157ac6c8b006f6373a5e",
+    "trace": {
+      "first": {
+        "0": 0.996,
+        "C": 0.996,
+        "E": 0.992,
+        "F": 0.984
+      },
+      "pooled": {
+        "0": 0.9808219178082191,
+        "C": 0.9835616438356164
+      },
+      "mean": 0.9835616438356164,
+      "selected": [
+        "C"
+      ],
+      "single": "C",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.9819819819819819,
+      "log_loss": 0.03937427535865601,
+      "prediction_sha256": "6543368f7bd19039c5ce5af22e15a183f19ef15b014507526a62752d21ea83db",
+      "probabilities_sha256": "00b62e1f57d87edbd98acc67e92c3c8fef96ee76b7d603f468e4349d62d134ce"
+    },
+    "single": {
+      "accuracy": 0.9819819819819819,
+      "log_loss": 0.03937427535865601,
+      "prediction_sha256": "6543368f7bd19039c5ce5af22e15a183f19ef15b014507526a62752d21ea83db",
+      "probabilities_sha256": "00b62e1f57d87edbd98acc67e92c3c8fef96ee76b7d603f468e4349d62d134ce"
+    }
+  },
+  {
+    "id": 1462,
+    "seed": 811,
+    "split": "ceb2b142ef1af4f47880c8b22b51ce4bc44b0734c323d46d70da360e6fcaa08b",
+    "trace": {
+      "first": {
+        "0": 0.997229916897507,
+        "C": 0.997229916897507,
+        "E": 0.997229916897507,
+        "F": 0.9889196675900277
+      },
+      "pooled": {
+        "0": 0.9862763037511436,
+        "C": 0.9990850869167429
+      },
+      "mean": 0.9963403476669717,
+      "selected": [
+        "C"
+      ],
+      "single": "C",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 1.0,
+      "log_loss": 0.011889779293408986,
+      "prediction_sha256": "4d84a4b5b9a3c2a1c734ae9e1aacec22cedc854a8a3c247db324f477419e0a8c",
+      "probabilities_sha256": "b85169064eaf1782bfd2aaab00870ed919b2521ed218f46c31d97d5d0c4fe7c9"
+    },
+    "single": {
+      "accuracy": 1.0,
+      "log_loss": 0.011889779293408986,
+      "prediction_sha256": "4d84a4b5b9a3c2a1c734ae9e1aacec22cedc854a8a3c247db324f477419e0a8c",
+      "probabilities_sha256": "b85169064eaf1782bfd2aaab00870ed919b2521ed218f46c31d97d5d0c4fe7c9"
+    }
+  },
+  {
+    "id": 1489,
+    "seed": 811,
+    "split": "71e38002371ae899bd4c7a1a6dcb117cdf85289883ff84e5b214fd7137993b83",
+    "trace": {
+      "first": {
+        "0": 0.7508674531575295,
+        "C": 0.8431644691186676,
+        "E": 0.8861901457321305,
+        "F": 0.8625954198473282
+      },
+      "pooled": {
+        "E": 0.890353920888272,
+        "F": 0.87323617857969
+      },
+      "mean": 0.8857275040481147,
+      "selected": [
+        "E"
+      ],
+      "single": "E",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.9056429232192414,
+      "log_loss": 0.25777567489798237,
+      "prediction_sha256": "fd7713180d835dd75b53dc06dcef15f478fb3361b56ee79edbd5150935acace3",
+      "probabilities_sha256": "2fa13acf222370092d2724af99594cb076a196d327524b85e7d6dde583042288"
+    },
+    "single": {
+      "accuracy": 0.9056429232192414,
+      "log_loss": 0.25777567489798237,
+      "prediction_sha256": "fd7713180d835dd75b53dc06dcef15f478fb3361b56ee79edbd5150935acace3",
+      "probabilities_sha256": "2fa13acf222370092d2724af99594cb076a196d327524b85e7d6dde583042288"
+    }
+  },
+  {
+    "id": 1475,
+    "seed": 811,
+    "split": "0e8d874f6c126654f331b81a82001fd8459b88929e88bbf59fe715af79ba9e8d",
+    "trace": {
+      "first": {
+        "0": 0.47844827586206895,
+        "C": 0.5344827586206896,
+        "E": 0.5726600985221675,
+        "F": 0.5671182266009852
+      },
+      "pooled": {
+        "E": 0.5788934426229508,
+        "F": 0.5622950819672131
+      },
+      "mean": 0.5795081967213115,
+      "selected": [
+        "E"
+      ],
+      "single": "E",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.6025848142164781,
+      "log_loss": 1.1892498501186821,
+      "prediction_sha256": "418de70ddd971efdf321fe1442af27f03f7c0c083d623ab030d3fe48ac70e01a",
+      "probabilities_sha256": "99736990264b22386a0f482dd9e78b501905c9b16510a89047919927a2db817a"
+    },
+    "single": {
+      "accuracy": 0.6025848142164781,
+      "log_loss": 1.1892498501186821,
+      "prediction_sha256": "418de70ddd971efdf321fe1442af27f03f7c0c083d623ab030d3fe48ac70e01a",
+      "probabilities_sha256": "99736990264b22386a0f482dd9e78b501905c9b16510a89047919927a2db817a"
+    }
+  },
+  {
+    "id": 40982,
+    "seed": 811,
+    "split": "284d50593f19229fca6653e77e1a7518c75826adf8d497398da51e35c7f3f783",
+    "trace": {
+      "first": {
+        "0": 0.7176015473887815,
+        "C": 0.7485493230174082,
+        "E": 0.7678916827852998,
+        "F": 0.7775628626692457
+      },
+      "pooled": {
+        "F": 0.7931701030927835,
+        "E": 0.7609536082474226
+      },
+      "mean": 0.7905927835051546,
+      "selected": [
+        "F"
+      ],
+      "single": "F",
+      "fits": 10
+    },
+    "convergence_warnings": 0,
+    "planning": {
+      "accuracy": 0.8174807197943444,
+      "log_loss": 0.4470166248190375,
+      "prediction_sha256": "312f2db225cb0b3e9d132729a60d3cb7f28c9bfd91e8b6e522ae006473263c14",
+      "probabilities_sha256": "ea5ad93b79796476c861ae23206637501c69763d109c02a199c9292e15a9e3ce"
+    },
+    "single": {
+      "accuracy": 0.8174807197943444,
+      "log_loss": 0.4470166248190375,
+      "prediction_sha256": "312f2db225cb0b3e9d132729a60d3cb7f28c9bfd91e8b6e522ae006473263c14",
+      "probabilities_sha256": "ea5ad93b79796476c861ae23206637501c69763d109c02a199c9292e15a9e3ce"
+    }
+  }
+]

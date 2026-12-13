@@ -1,0 +1,1054 @@
+{
+  "receipt": "4bb584bdb842a94459a2808ea46c85df82216b47d0ea68c1fd8a18bdf0c863d8",
+  "splits": {
+    "271.0": "37dd10b8f709f986b48b2f12eb5c69072b579bc6ef9b979b8e517c6999978f16",
+    "271.1": "27581e9569793e42c9b276a7bbae3fe057d611d3fd01e41db6a203beffd348c0",
+    "271.2": "376bc1f0e58c42a0ab6882d3d76bce93c22c5df518b3b1deff0eb2c865e47e74",
+    "271.3": "36be0717917ed515e7169e77cc677983426b066dad3ff62789fa193dffd6d2db",
+    "271.4": "2537d460c6cde8e04b4cde2fd6e53b62897bedc662d2e9469ba44bcd9e2c396c",
+    "271.5": "875ab8dc50f3a79649c62d5dbca4d44db2741ce4bab6af78f569e912ccf34ea8",
+    "271.6": "2eb9eee14e058ab833fe331083ee4fdf452e27cb57ae4fb4afc73a275697e621",
+    "271.7": "f34d0ee4d51c372c178205a8ebf09f3f7157d95015a72450c2fe1dc3478cb45d",
+    "271.8": "63c0ef63c49912f152fccfaab92fc1918f35704dda91db49a9fff97bd4fac7f3",
+    "271.9": "a183d2cae10e464e07920a105a78131018aab6d623b5b1f83e6a471c89efff31",
+    "811.0": "9beaf4d83bf4e12f0f38876c0020abe25712b4774b2dd70f038fa6af3809abf1",
+    "811.1": "c1f275f686c9eff382da28f38bdbeda510c5f88779bca66cf20c937922519cf4",
+    "811.2": "6c098a82abc6d18847616b70daca8dc4986e137bca7f2188dbe9436b0b8ce66d",
+    "811.3": "664136838790f4605dff37c363f312e09240dd2af50ca95d11f7ecc019bd55a2",
+    "811.4": "52531342f4dd8edabbc92cf0232a3006906c48fa66ea85446e5ab30e987a74cd",
+    "811.5": "6879f9e9b085bd104ffa1a283d85f4f9ff878ff48390157ac6c8b006f6373a5e",
+    "811.6": "ceb2b142ef1af4f47880c8b22b51ce4bc44b0734c323d46d70da360e6fcaa08b",
+    "811.7": "71e38002371ae899bd4c7a1a6dcb117cdf85289883ff84e5b214fd7137993b83",
+    "811.8": "0e8d874f6c126654f331b81a82001fd8459b88929e88bbf59fe715af79ba9e8d",
+    "811.9": "284d50593f19229fca6653e77e1a7518c75826adf8d497398da51e35c7f3f783"
+  },
+  "results": [
+    {
+      "id": 11,
+      "seed": 271,
+      "development": 500,
+      "held": 125,
+      "groups": 125,
+      "oof": {
+        "0": 0.884,
+        "B": 0.924,
+        "C": 0.908
+      },
+      "choices": {
+        "c85-1": "BC",
+        "c85-0": "BC",
+        "plain-0": "BC",
+        "c83-1": "BC",
+        "plain-1": "BC",
+        "c83-0": "BC"
+      },
+      "winners": {
+        "c85-1": "B",
+        "c85-0": "B",
+        "plain-0": "B",
+        "c83-1": "B",
+        "plain-1": "B",
+        "c83-0": "B"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.872,
+          "log_loss": 0.27091068556274384,
+          "prediction_sha256": "de104e684a79e176ea62bc04f609324c35d75dd3cabe0ff34ac5f307b5e4f47d"
+        },
+        "A": {
+          "accuracy": 0.872,
+          "log_loss": 0.3513801501241258,
+          "prediction_sha256": "599daf1b752b1c4c96972db3985f5ace92471c68422326a38bd81f3335cee877"
+        },
+        "B": {
+          "accuracy": 0.952,
+          "log_loss": 0.19740893579763646,
+          "prediction_sha256": "b1b43f3d9b3c1d5904382c4bfb0d71f57dda4b3977de8353f88a0fe8eb6ce085"
+        }
+      },
+      "fits": 12,
+      "planning_fits": 10
+    },
+    {
+      "id": 14,
+      "seed": 271,
+      "development": 1600,
+      "held": 400,
+      "groups": 398,
+      "oof": {
+        "0": 0.799375,
+        "C": 0.829375,
+        "D": 0.791875,
+        "E": 0.816875
+      },
+      "choices": {
+        "c85-1": "CE",
+        "c85-0": "CE",
+        "plain-0": "CE",
+        "c83-1": "CE",
+        "plain-1": "CD",
+        "c83-0": "CE"
+      },
+      "winners": {
+        "c85-1": "C",
+        "c85-0": "C",
+        "plain-0": "C",
+        "c83-1": "C",
+        "plain-1": "C",
+        "c83-0": "C"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.8225,
+          "log_loss": 0.6248330185774736,
+          "prediction_sha256": "017d12a8e559a2d18f776f4f6a791bc1a1cca6bcddcd3750f3458a4bcf388068"
+        },
+        "A": {
+          "accuracy": 0.8275,
+          "log_loss": 0.530313679422463,
+          "prediction_sha256": "369f0a5a58b9898cbda40704e5c474c38073f1fc1fe9404929d4b5701503585c"
+        },
+        "B": {
+          "accuracy": 0.8225,
+          "log_loss": 0.822735240455581,
+          "prediction_sha256": "e842ee4039ed4a1b27c43e2b639af9896a0fc73ea6e71654c2ea0377c8e2398f"
+        },
+        "C": {
+          "accuracy": 0.825,
+          "log_loss": 0.40746277826253546,
+          "prediction_sha256": "a2983e49c3e1de41cc362b171cf22c7453df968aff1fa6f7f88ebf2285bfdb2a"
+        }
+      },
+      "fits": 16,
+      "planning_fits": 13
+    },
+    {
+      "id": 28,
+      "seed": 271,
+      "development": 4496,
+      "held": 1124,
+      "groups": 1124,
+      "oof": {
+        "0": 0.9668594306049823,
+        "B": 0.9868772241992882,
+        "C": 0.9850978647686833,
+        "E": 0.978202846975089
+      },
+      "choices": {
+        "c85-1": "CE",
+        "c85-0": "CE",
+        "plain-0": "CE",
+        "c83-1": "CE",
+        "plain-1": "CE",
+        "c83-0": "BC"
+      },
+      "winners": {
+        "c85-1": "C",
+        "c85-0": "C",
+        "plain-0": "C",
+        "c83-1": "C",
+        "plain-1": "C",
+        "c83-0": "B"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.9706405693950177,
+          "log_loss": 0.09327757618998107,
+          "prediction_sha256": "5f583b9dcbd476772adb75afe0383e33c6f71a7b0716402fd57d4e7eb22a6622"
+        },
+        "A": {
+          "accuracy": 0.9733096085409253,
+          "log_loss": 0.11408304641258647,
+          "prediction_sha256": "64cccdb456d6d0b0862a694b372e1b1562504f04913a3381874f7d24ee3016d5"
+        },
+        "B": {
+          "accuracy": 0.9911032028469751,
+          "log_loss": 0.026391666842043252,
+          "prediction_sha256": "bbc84eea84f278adcc460fca692a65da17e87bf1f95b0d03adab7a1baff03374"
+        },
+        "C": {
+          "accuracy": 0.9848754448398577,
+          "log_loss": 0.05915646276343562,
+          "prediction_sha256": "da39acc6cd69e6116f005a61f8d9590b8d23ee86ea08f080df7fcb4acce74681"
+        }
+      },
+      "fits": 16,
+      "planning_fits": 14
+    },
+    {
+      "id": 54,
+      "seed": 271,
+      "development": 677,
+      "held": 169,
+      "groups": 169,
+      "oof": {
+        "0": 0.7488921713441654,
+        "B": 0.794682422451994,
+        "C": 0.7474150664697193,
+        "F": 0.725258493353028
+      },
+      "choices": {
+        "c85-1": "BC",
+        "c85-0": "BF",
+        "plain-0": "BC",
+        "c83-1": "BC",
+        "plain-1": "BC",
+        "c83-0": "BF"
+      },
+      "winners": {
+        "c85-1": "B",
+        "c85-0": "B",
+        "plain-0": "B",
+        "c83-1": "B",
+        "plain-1": "B",
+        "c83-0": "B"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.8520710059171598,
+          "log_loss": 0.395637074589041,
+          "prediction_sha256": "9133124a137236a0acdf515170fa62b8b65342fb5f4e491eb030403358b628b7"
+        },
+        "A": {
+          "accuracy": 0.8047337278106509,
+          "log_loss": 0.6089119241085775,
+          "prediction_sha256": "8682d3073ebb8591a7fe6d908126cbb25bd07dff136204f646d6692c88efc322"
+        },
+        "B": {
+          "accuracy": 0.8757396449704142,
+          "log_loss": 0.4412947221101802,
+          "prediction_sha256": "10797da860aa1f1d9edf238c6de529e103775083129092de44fbb796a9cbedde"
+        }
+      },
+      "fits": 15,
+      "planning_fits": 13
+    },
+    {
+      "id": 188,
+      "seed": 271,
+      "development": 531,
+      "held": 205,
+      "groups": 5,
+      "oof": {
+        "0": 0.5178907721280602,
+        "E": 0.5386064030131826,
+        "F": 0.5536723163841808
+      },
+      "choices": {
+        "c85-1": "EF",
+        "c85-0": "EF",
+        "plain-0": "EF",
+        "c83-1": "EF",
+        "plain-1": "EF",
+        "c83-0": "EF"
+      },
+      "winners": {
+        "c85-1": "F",
+        "c85-0": "F",
+        "plain-0": "F",
+        "c83-1": "F",
+        "plain-1": "F",
+        "c83-0": "F"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.34146341463414637,
+          "log_loss": 2.3481323963068106,
+          "prediction_sha256": "2e42cc37723f126007f26af7015509a431cb2adaed372c2c67ff7210b35571c9"
+        },
+        "A": {
+          "accuracy": 0.375609756097561,
+          "log_loss": 1.7552764795350626,
+          "prediction_sha256": "39bc0b670698eeabaafb38d6217240abc08c07d912fc5aa05c06f72ee8323d9e"
+        },
+        "B": {
+          "accuracy": 0.2975609756097561,
+          "log_loss": 4.584543439213339,
+          "prediction_sha256": "f8823e5d8c94ed9fdfae315b1928358cb71ad79d2c51b86d13948d7511a9dfbb"
+        },
+        "F": {
+          "accuracy": 0.4585365853658537,
+          "log_loss": 1.3633288463618378,
+          "prediction_sha256": "b0061f8ceac5f0d81699baa7e777303c6ed5c0e5972a33c213e4a3653106b56e"
+        }
+      },
+      "fits": 13,
+      "planning_fits": 10
+    },
+    {
+      "id": 458,
+      "seed": 271,
+      "development": 552,
+      "held": 289,
+      "groups": 3,
+      "oof": {
+        "0": 0.980072463768116,
+        "A": 0.9782608695652174,
+        "C": 0.9836956521739131,
+        "E": 0.9492753623188406
+      },
+      "choices": {
+        "c85-1": "AC",
+        "c85-0": "AC",
+        "plain-0": "CE",
+        "c83-1": "AC",
+        "plain-1": "AC",
+        "c83-0": "AC"
+      },
+      "winners": {
+        "c85-1": "C",
+        "c85-0": "C",
+        "plain-0": "C",
+        "c83-1": "C",
+        "plain-1": "C",
+        "c83-0": "C"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.986159169550173,
+          "log_loss": 0.05294506798476924,
+          "prediction_sha256": "8610d1b29f65cf501dd07fbb6f691437f0ef819d8405e5367c5a2cc649c77233"
+        },
+        "A": {
+          "accuracy": 0.986159169550173,
+          "log_loss": 0.07098478873636452,
+          "prediction_sha256": "cb625249a669b5599ef2cdf5332e12fab909e3393b459b3f7410530c356f158f"
+        },
+        "B": {
+          "accuracy": 0.9792387543252595,
+          "log_loss": 0.05771521362914102,
+          "prediction_sha256": "e03d22fd3386e8a550a9cf26472f4016e2996744b7148dbc9a950d0ca88f3927"
+        },
+        "C": {
+          "accuracy": 0.986159169550173,
+          "log_loss": 0.0634738337998001,
+          "prediction_sha256": "1605d8b60d449fde874d0be07e9aaeef73bea15ec30818c6fe7f7b3b38244942"
+        }
+      },
+      "fits": 16,
+      "planning_fits": 13
+    },
+    {
+      "id": 1462,
+      "seed": 271,
+      "development": 1096,
+      "held": 276,
+      "groups": 270,
+      "oof": {
+        "0": 0.9817518248175182,
+        "C": 0.9963503649635036,
+        "D": 0.9963503649635036
+      },
+      "choices": {
+        "c85-1": "CD",
+        "c85-0": "CD",
+        "plain-0": "CD",
+        "c83-1": "CD",
+        "plain-1": "CD",
+        "c83-0": "CD"
+      },
+      "winners": {
+        "c85-1": "C",
+        "c85-0": "C",
+        "plain-0": "C",
+        "c83-1": "C",
+        "plain-1": "C",
+        "c83-0": "C"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.9746376811594203,
+          "log_loss": 0.05016339428973598,
+          "prediction_sha256": "fe28603cb20ce5f827d6fcc77a1d254c8f0a499f88bb05c9a4d752a16fcbbf39"
+        },
+        "A": {
+          "accuracy": 0.9746376811594203,
+          "log_loss": 0.1148950918036208,
+          "prediction_sha256": "fe28603cb20ce5f827d6fcc77a1d254c8f0a499f88bb05c9a4d752a16fcbbf39"
+        },
+        "B": {
+          "accuracy": 1.0,
+          "log_loss": 0.03217619422951258,
+          "prediction_sha256": "6c7c74cf85be18446e6ed8daa7933fb79137e78fec374c5983bd759197e27e50"
+        },
+        "C": {
+          "accuracy": 1.0,
+          "log_loss": 0.0028513391886074877,
+          "prediction_sha256": "6c7c74cf85be18446e6ed8daa7933fb79137e78fec374c5983bd759197e27e50"
+        }
+      },
+      "fits": 13,
+      "planning_fits": 10
+    },
+    {
+      "id": 1489,
+      "seed": 271,
+      "development": 4324,
+      "held": 1080,
+      "groups": 1079,
+      "oof": {
+        "0": 0.7458371877890841,
+        "D": 0.8790471785383904,
+        "E": 0.8936170212765957
+      },
+      "choices": {
+        "c85-1": "DE",
+        "c85-0": "DE",
+        "plain-0": "DE",
+        "c83-1": "DE",
+        "plain-1": "DE",
+        "c83-0": "DE"
+      },
+      "winners": {
+        "c85-1": "E",
+        "c85-0": "E",
+        "plain-0": "E",
+        "c83-1": "E",
+        "plain-1": "E",
+        "c83-0": "E"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.75,
+          "log_loss": 0.4668370645412508,
+          "prediction_sha256": "dc4c5c83721479fcef4c562e3c5143414e4c2c2adc761c995f1fdbd377b7e0b7"
+        },
+        "A": {
+          "accuracy": 0.7490740740740741,
+          "log_loss": 0.46690680949961455,
+          "prediction_sha256": "aab9791c4e7d1977c8a01874f8ea79528a5726f0b9c335bc4c6f32e7db964e72"
+        },
+        "B": {
+          "accuracy": 0.787962962962963,
+          "log_loss": 0.4138598903336933,
+          "prediction_sha256": "a471982a89c5dc202fe1c66481cf5549c1322430cfb165a895728111cd421c4a"
+        },
+        "E": {
+          "accuracy": 0.9138888888888889,
+          "log_loss": 0.26312355953760147,
+          "prediction_sha256": "c480e49aa43ca2b9e477c2048016e0845320d5543367c440eb5d82a4cb70ff3c"
+        }
+      },
+      "fits": 13,
+      "planning_fits": 10
+    },
+    {
+      "id": 1475,
+      "seed": 271,
+      "development": 4923,
+      "held": 1195,
+      "groups": 1095,
+      "oof": {
+        "0": 0.4738980296567134,
+        "E": 0.5809465772902701,
+        "F": 0.5730245785090392
+      },
+      "choices": {
+        "c85-1": "EF",
+        "c85-0": "EF",
+        "plain-0": "EF",
+        "c83-1": "EF",
+        "plain-1": "EF",
+        "c83-0": "EF"
+      },
+      "winners": {
+        "c85-1": "E",
+        "c85-0": "E",
+        "plain-0": "E",
+        "c83-1": "E",
+        "plain-1": "E",
+        "c83-0": "E"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.4619246861924686,
+          "log_loss": 1.4472494355205634,
+          "prediction_sha256": "c2a47333de076ee6f280dd3dc7e2ce6a3100ebd1bd8ae56050b9976b3b67972e"
+        },
+        "A": {
+          "accuracy": 0.46443514644351463,
+          "log_loss": 1.4403403553506477,
+          "prediction_sha256": "35527c4ce8247e143a508c89455162508e870bef33e3d07ef2ff5c1a48bd94ab"
+        },
+        "B": {
+          "accuracy": 0.5305439330543933,
+          "log_loss": 2.0193609338209835,
+          "prediction_sha256": "684dc7f8178fa20a4e6a8688d9688e07dc06d82635db346e960e14a641652036"
+        },
+        "E": {
+          "accuracy": 0.605857740585774,
+          "log_loss": 1.3070928327397089,
+          "prediction_sha256": "5e51fc09f48847951d9cc4c4341e560cfe08924cd566df91c680e88db24d2481"
+        }
+      },
+      "fits": 13,
+      "planning_fits": 10
+    },
+    {
+      "id": 40982,
+      "seed": 271,
+      "development": 1553,
+      "held": 388,
+      "groups": 388,
+      "oof": {
+        "0": 0.7108821635544108,
+        "E": 0.7553122987765615,
+        "F": 0.7778493238892467
+      },
+      "choices": {
+        "c85-1": "EF",
+        "c85-0": "EF",
+        "plain-0": "EF",
+        "c83-1": "EF",
+        "plain-1": "EF",
+        "c83-0": "EF"
+      },
+      "winners": {
+        "c85-1": "F",
+        "c85-0": "F",
+        "plain-0": "F",
+        "c83-1": "F",
+        "plain-1": "F",
+        "c83-0": "F"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.7242268041237113,
+          "log_loss": 0.816786431218556,
+          "prediction_sha256": "0e9e584154e4f1c1114e3d28c2b52ce9745cc4222ff72dd1ef8da537a5be9d48"
+        },
+        "A": {
+          "accuracy": 0.7087628865979382,
+          "log_loss": 0.8082422921983525,
+          "prediction_sha256": "09e909f1d62f0d30a0ec4aa7dafda1cabda14618f133004444a84897f51aad4c"
+        },
+        "B": {
+          "accuracy": 0.7448453608247423,
+          "log_loss": 0.9812688548353337,
+          "prediction_sha256": "5f10dc092f80a0e42d8cc1fc9a6d82bdeb7dc78ec38b5ed73b814f04f3feec96"
+        },
+        "F": {
+          "accuracy": 0.7989690721649485,
+          "log_loss": 0.5841744585936368,
+          "prediction_sha256": "7f5e9a0508579a211815f86af1c00c4627263e565d65f7f93a6cd6f5b2a61ff5"
+        }
+      },
+      "fits": 13,
+      "planning_fits": 10
+    },
+    {
+      "id": 11,
+      "seed": 811,
+      "development": 500,
+      "held": 125,
+      "groups": 125,
+      "oof": {
+        "0": 0.872,
+        "B": 0.93,
+        "C": 0.922
+      },
+      "choices": {
+        "c83-1": "BC",
+        "c83-0": "BC",
+        "plain-0": "BC",
+        "c85-1": "BC",
+        "plain-1": "BC",
+        "c85-0": "BC"
+      },
+      "winners": {
+        "c83-1": "B",
+        "c83-0": "B",
+        "plain-0": "B",
+        "c85-1": "B",
+        "plain-1": "B",
+        "c85-0": "B"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.856,
+          "log_loss": 0.2856172354513281,
+          "prediction_sha256": "df09193ec4f13adbaae3079b8e80815cdbb3dcbb3b50fe52a7b813762f850185"
+        },
+        "A": {
+          "accuracy": 0.856,
+          "log_loss": 0.3893295913038767,
+          "prediction_sha256": "38976ce3afb72ad2585d78dccc987c3ce826c6b894cdd98c9f55e59748bc03e4"
+        },
+        "B": {
+          "accuracy": 0.912,
+          "log_loss": 0.22865315537245778,
+          "prediction_sha256": "eb06901e761fa75b79340dfc446fae25d427c0442c9acb7648d3cff4bdeb3f11"
+        }
+      },
+      "fits": 12,
+      "planning_fits": 10
+    },
+    {
+      "id": 14,
+      "seed": 811,
+      "development": 1600,
+      "held": 400,
+      "groups": 399,
+      "oof": {
+        "0": 0.810625,
+        "C": 0.834375,
+        "D": 0.795,
+        "E": 0.826875
+      },
+      "choices": {
+        "c83-1": "CE",
+        "c83-0": "CE",
+        "plain-0": "CD",
+        "c85-1": "CE",
+        "plain-1": "CE",
+        "c85-0": "CE"
+      },
+      "winners": {
+        "c83-1": "C",
+        "c83-0": "C",
+        "plain-0": "C",
+        "c85-1": "C",
+        "plain-1": "C",
+        "c85-0": "C"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.8,
+          "log_loss": 0.6459499573064066,
+          "prediction_sha256": "483cd3a9a0b11f8e55955964d218b415f89eff7e6926c4f2357f65962f91b48c"
+        },
+        "A": {
+          "accuracy": 0.795,
+          "log_loss": 0.5579934357843465,
+          "prediction_sha256": "f2a025858f7d697d208a854dbacadce5f099a25cc1d2f681c3df23dc7534c331"
+        },
+        "B": {
+          "accuracy": 0.8125,
+          "log_loss": 0.9148076213640828,
+          "prediction_sha256": "542cdd1b928d650075fff3af3c55b9e85f86e923b1288d5e26ff7a6bfec9cfcc"
+        },
+        "C": {
+          "accuracy": 0.825,
+          "log_loss": 0.43834493638196625,
+          "prediction_sha256": "8b7fbd46ab14ff65d518506da47f305eccc27ebad246b3dcf8de50e7abf18a9e"
+        }
+      },
+      "fits": 16,
+      "planning_fits": 13
+    },
+    {
+      "id": 28,
+      "seed": 811,
+      "development": 4496,
+      "held": 1124,
+      "groups": 1124,
+      "oof": {
+        "0": 0.9686387900355872,
+        "B": 0.9868772241992882,
+        "C": 0.9848754448398577,
+        "E": 0.9815391459074733
+      },
+      "choices": {
+        "c83-1": "CE",
+        "c83-0": "BC",
+        "plain-0": "CE",
+        "c85-1": "CE",
+        "plain-1": "CE",
+        "c85-0": "CE"
+      },
+      "winners": {
+        "c83-1": "C",
+        "c83-0": "B",
+        "plain-0": "C",
+        "c85-1": "C",
+        "plain-1": "C",
+        "c85-0": "C"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.9750889679715302,
+          "log_loss": 0.0851946162160896,
+          "prediction_sha256": "c59dc8dd69dd4227c2c93111ccd724ff83219a89127f062d326296232d5713b1"
+        },
+        "A": {
+          "accuracy": 0.9724199288256228,
+          "log_loss": 0.1062723187692519,
+          "prediction_sha256": "43c60abe949249da19882eefd1f5da2c99137b5d41718b4ccae168d7ae731416"
+        },
+        "B": {
+          "accuracy": 0.9928825622775801,
+          "log_loss": 0.054540558489900776,
+          "prediction_sha256": "373ae4417bc341c19d855eede7ab8593985edc61744a13361af24788468a7716"
+        },
+        "C": {
+          "accuracy": 0.9911032028469751,
+          "log_loss": 0.052528897334134614,
+          "prediction_sha256": "5058a1d0655caaf3b53e436cb95915b8e144b7436e617b7aa375fafaedf328fa"
+        }
+      },
+      "fits": 16,
+      "planning_fits": 14
+    },
+    {
+      "id": 54,
+      "seed": 811,
+      "development": 676,
+      "held": 170,
+      "groups": 170,
+      "oof": {
+        "0": 0.7795857988165681,
+        "B": 0.8505917159763313,
+        "C": 0.8017751479289941
+      },
+      "choices": {
+        "c83-1": "BC",
+        "c83-0": "BC",
+        "plain-0": "BC",
+        "c85-1": "BC",
+        "plain-1": "BC",
+        "c85-0": "BC"
+      },
+      "winners": {
+        "c83-1": "B",
+        "c83-0": "B",
+        "plain-0": "B",
+        "c85-1": "B",
+        "plain-1": "B",
+        "c85-0": "B"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.7647058823529411,
+          "log_loss": 0.5217137148588924,
+          "prediction_sha256": "e2ba35d3fc3750105a2c333442fe75117258115d435cff95b6c20caa1d1bc382"
+        },
+        "A": {
+          "accuracy": 0.7470588235294118,
+          "log_loss": 0.7020923376566907,
+          "prediction_sha256": "a45bf80eb48581266424ad4e530c22cc039da52cd0deea039f9e63055d54091c"
+        },
+        "B": {
+          "accuracy": 0.8117647058823529,
+          "log_loss": 0.4082008977261873,
+          "prediction_sha256": "fac8577d30a0aec67695e38910db77016632d67f986061954fb70feabfff0e8c"
+        }
+      },
+      "fits": 12,
+      "planning_fits": 10
+    },
+    {
+      "id": 188,
+      "seed": 811,
+      "development": 545,
+      "held": 191,
+      "groups": 5,
+      "oof": {
+        "0": 0.46422018348623856,
+        "E": 0.45871559633027525,
+        "F": 0.5119266055045871
+      },
+      "choices": {
+        "c83-1": "EF",
+        "c83-0": "EF",
+        "plain-0": "EF",
+        "c85-1": "EF",
+        "plain-1": "EF",
+        "c85-0": "EF"
+      },
+      "winners": {
+        "c83-1": "F",
+        "c83-0": "F",
+        "plain-0": "F",
+        "c85-1": "F",
+        "plain-1": "F",
+        "c85-0": "F"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.39267015706806285,
+          "log_loss": 1.4876285044830737,
+          "prediction_sha256": "aa387fbf21f090cb4081a345ae8997d9c2c0fbdd9f4da471fe77dbfa7ad7ade1"
+        },
+        "A": {
+          "accuracy": 0.38219895287958117,
+          "log_loss": 1.6112429007684181,
+          "prediction_sha256": "d3ac9bdeac1105105108bdd3d8058dc25f06ad9ad7980dad79763442dca5ad33"
+        },
+        "B": {
+          "accuracy": 0.32460732984293195,
+          "log_loss": 3.8252769454491355,
+          "prediction_sha256": "2ba9bac9542b273d99657c9bbe7cfc0c974fa4633d2aa4a023190c23f365690c"
+        },
+        "F": {
+          "accuracy": 0.32460732984293195,
+          "log_loss": 2.8625141083230745,
+          "prediction_sha256": "5da8b723bf6b96c43817cf8ca570d0da7bbbc5f498d4b09081723b5d7bd82466"
+        }
+      },
+      "fits": 13,
+      "planning_fits": 10
+    },
+    {
+      "id": 458,
+      "seed": 811,
+      "development": 730,
+      "held": 111,
+      "groups": 3,
+      "oof": {
+        "0": 0.9808219178082191,
+        "A": 0.9808219178082191,
+        "C": 0.9835616438356164,
+        "E": 0.9219178082191781
+      },
+      "choices": {
+        "c83-1": "AC",
+        "c83-0": "AC",
+        "plain-0": "AC",
+        "c85-1": "AC",
+        "plain-1": "AE",
+        "c85-0": "AC"
+      },
+      "winners": {
+        "c83-1": "C",
+        "c83-0": "C",
+        "plain-0": "C",
+        "c85-1": "C",
+        "plain-1": "0",
+        "c85-0": "C"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.990990990990991,
+          "log_loss": 0.024802780311578756,
+          "prediction_sha256": "17f432f57f775f5d2806e686018dbb2cfaaa8ea64b29acde5626bfea5d934e41"
+        },
+        "A": {
+          "accuracy": 0.990990990990991,
+          "log_loss": 0.050247784367751853,
+          "prediction_sha256": "17f432f57f775f5d2806e686018dbb2cfaaa8ea64b29acde5626bfea5d934e41"
+        },
+        "B": {
+          "accuracy": 0.9819819819819819,
+          "log_loss": 0.05649332723887175,
+          "prediction_sha256": "da7fe11ac475208fd6f3e1afee1924e19df573ed5a7ca46866384188bc5c7c63"
+        },
+        "C": {
+          "accuracy": 0.9819819819819819,
+          "log_loss": 0.03937427535865601,
+          "prediction_sha256": "6543368f7bd19039c5ce5af22e15a183f19ef15b014507526a62752d21ea83db"
+        }
+      },
+      "fits": 16,
+      "planning_fits": 14
+    },
+    {
+      "id": 1462,
+      "seed": 811,
+      "development": 1093,
+      "held": 279,
+      "groups": 269,
+      "oof": {
+        "0": 0.9862763037511436,
+        "C": 0.9990850869167429,
+        "D": 0.9981701738334858
+      },
+      "choices": {
+        "c83-1": "CD",
+        "c83-0": "CD",
+        "plain-0": "CD",
+        "c85-1": "CD",
+        "plain-1": "CD",
+        "c85-0": "CD"
+      },
+      "winners": {
+        "c83-1": "C",
+        "c83-0": "C",
+        "plain-0": "C",
+        "c85-1": "C",
+        "plain-1": "C",
+        "c85-0": "C"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.9498207885304659,
+          "log_loss": 0.07582752578447094,
+          "prediction_sha256": "ba18d65732570318a298df49cc3cb172c020ce9e8188d01b4b0c060a209dbec2"
+        },
+        "A": {
+          "accuracy": 0.946236559139785,
+          "log_loss": 0.13095267870780292,
+          "prediction_sha256": "13f74851e66b8530073d0927eb301e51285713d5e6cc114e31d16e66d85a7a80"
+        },
+        "B": {
+          "accuracy": 0.967741935483871,
+          "log_loss": 0.053170381255165114,
+          "prediction_sha256": "e31fbb04095d9a763e95d246566a4fff0278a46214f98771cdea2d684cb9bd8e"
+        },
+        "C": {
+          "accuracy": 1.0,
+          "log_loss": 0.011889779293408986,
+          "prediction_sha256": "4d84a4b5b9a3c2a1c734ae9e1aacec22cedc854a8a3c247db324f477419e0a8c"
+        }
+      },
+      "fits": 13,
+      "planning_fits": 10
+    },
+    {
+      "id": 1489,
+      "seed": 811,
+      "development": 4323,
+      "held": 1081,
+      "groups": 1079,
+      "oof": {
+        "0": 0.7571131158917418,
+        "D": 0.871616932685635,
+        "E": 0.890353920888272
+      },
+      "choices": {
+        "c83-1": "DE",
+        "c83-0": "DE",
+        "plain-0": "DE",
+        "c85-1": "DE",
+        "plain-1": "DE",
+        "c85-0": "DE"
+      },
+      "winners": {
+        "c83-1": "E",
+        "c83-0": "E",
+        "plain-0": "E",
+        "c85-1": "E",
+        "plain-1": "E",
+        "c85-0": "E"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.7437557816836263,
+          "log_loss": 0.4687763540066395,
+          "prediction_sha256": "167a62f5113729f3b8db132652872f62eb49147940030bdb9156171a0a531f7c"
+        },
+        "A": {
+          "accuracy": 0.7437557816836263,
+          "log_loss": 0.46877126618814624,
+          "prediction_sha256": "167a62f5113729f3b8db132652872f62eb49147940030bdb9156171a0a531f7c"
+        },
+        "B": {
+          "accuracy": 0.7585568917668826,
+          "log_loss": 0.4196208295708102,
+          "prediction_sha256": "223179ab173b383cf6a1140f5a02bfa8a76b8ab6c7933dcb29cef06cdbb310b8"
+        },
+        "E": {
+          "accuracy": 0.9056429232192414,
+          "log_loss": 0.25777567489798237,
+          "prediction_sha256": "fd7713180d835dd75b53dc06dcef15f478fb3361b56ee79edbd5150935acace3"
+        }
+      },
+      "fits": 13,
+      "planning_fits": 10
+    },
+    {
+      "id": 1475,
+      "seed": 811,
+      "development": 4880,
+      "held": 1238,
+      "groups": 1096,
+      "oof": {
+        "0": 0.47520491803278686,
+        "E": 0.5788934426229508,
+        "F": 0.5622950819672131
+      },
+      "choices": {
+        "c83-1": "EF",
+        "c83-0": "EF",
+        "plain-0": "EF",
+        "c85-1": "EF",
+        "plain-1": "EF",
+        "c85-0": "EF"
+      },
+      "winners": {
+        "c83-1": "E",
+        "c83-0": "E",
+        "plain-0": "E",
+        "c85-1": "E",
+        "plain-1": "E",
+        "c85-0": "E"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.47495961227786754,
+          "log_loss": 1.4163980419580695,
+          "prediction_sha256": "71c13db13c701ab0df292daf865145f515d4b012369673ea1bf32c6218b7f5f5"
+        },
+        "A": {
+          "accuracy": 0.47334410339256866,
+          "log_loss": 1.417162734121919,
+          "prediction_sha256": "7f0118665e82b53b7ff1a40996150bbff18529c139ff750f66121c7c63466566"
+        },
+        "B": {
+          "accuracy": 0.5306946688206785,
+          "log_loss": 2.004208965143332,
+          "prediction_sha256": "6e84b406a8a506589adaa882960f8460417fc8bc2771fcbdb715e7710c45ac61"
+        },
+        "E": {
+          "accuracy": 0.6025848142164781,
+          "log_loss": 1.1892498501186821,
+          "prediction_sha256": "418de70ddd971efdf321fe1442af27f03f7c0c083d623ab030d3fe48ac70e01a"
+        }
+      },
+      "fits": 13,
+      "planning_fits": 10
+    },
+    {
+      "id": 40982,
+      "seed": 811,
+      "development": 1552,
+      "held": 389,
+      "groups": 389,
+      "oof": {
+        "0": 0.7190721649484536,
+        "E": 0.7609536082474226,
+        "F": 0.7931701030927835
+      },
+      "choices": {
+        "c83-1": "EF",
+        "c83-0": "EF",
+        "plain-0": "EF",
+        "c85-1": "EF",
+        "plain-1": "EF",
+        "c85-0": "EF"
+      },
+      "winners": {
+        "c83-1": "F",
+        "c83-0": "F",
+        "plain-0": "F",
+        "c85-1": "F",
+        "plain-1": "F",
+        "c85-0": "F"
+      },
+      "scores": {
+        "0": {
+          "accuracy": 0.7069408740359897,
+          "log_loss": 0.719885947055808,
+          "prediction_sha256": "582ef84e28466fc7bb5f18aac06580db3afa226ae7b5a894ecbfb452dda13383"
+        },
+        "A": {
+          "accuracy": 0.7043701799485861,
+          "log_loss": 0.7502132765326669,
+          "prediction_sha256": "e541d5dfb58401eda07f6c29009b528746ea9100f4f55cc0c810416b5a714048"
+        },
+        "B": {
+          "accuracy": 0.7377892030848329,
+          "log_loss": 0.8551357595913177,
+          "prediction_sha256": "d4586bd6a4158523c06740ee8e3bf22fba7a5c73af410fa3cfbbdda3a6b327ed"
+        },
+        "F": {
+          "accuracy": 0.8174807197943444,
+          "log_loss": 0.4470166248190375,
+          "prediction_sha256": "312f2db225cb0b3e9d132729a60d3cb7f28c9bfd91e8b6e522ae006473263c14"
+        }
+      },
+      "fits": 13,
+      "planning_fits": 10
+    }
+  ]
+}
