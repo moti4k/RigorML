@@ -7,7 +7,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from benchmarks.system import repair_report, repair_first, btc_horizon
+from benchmarks.system import repair_report, repair_first, btc_horizon, repair_overlap
 from ml_system import repair, papers, crossing
 
 
@@ -19,6 +19,15 @@ class RepairTest(unittest.TestCase):
         self.assertEqual(r["precommitted_transfer"]["wtl"], [9,18,9])
         self.assertLess(r["precommitted_transfer"]["delta"], 0)
         self.assertEqual(r["vs_fixed_recipes"]["wtl"], [27,49,24])
+
+    def test_exact_input_audit(self):
+        x = pd.DataFrame(dict(a=[0,0,1], b=[np.nan,np.nan,1.]))
+        t = pd.DataFrame(dict(a=[1,0,0,1], b=[1.,np.nan,1.,1.001]))
+        np.testing.assert_array_equal(repair_overlap.novel_mask(x,t), [False,False,True,True])
+        doc = json.loads((repair_report.ROOT/"overlap.json").read_text())
+        self.assertTrue(repair_report.same(repair_overlap.summarize(doc["tasks"]),doc["summary"]))
+        self.assertEqual(doc["summary"]["retained"],79349)
+        self.assertEqual(doc["summary"]["adaptive_vs_fixed"], [25,49,26])
 
     def test_train_only_thresholds_and_batch_invariance(self):
         x = np.random.default_rng(42).normal(size=(12, 32))

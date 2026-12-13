@@ -1,0 +1,818 @@
+{
+  "summary": {
+    "adaptive_vs_fixed": [
+      25,
+      49,
+      26
+    ],
+    "affected": 28,
+    "excluded": 3833,
+    "final": 0.849426389593051,
+    "fixed": 0.8493637611790301,
+    "linear": 0.7698324977605033,
+    "retained": 79349,
+    "tasks": 100
+  },
+  "tasks": {
+    "ACSF1": {
+      "final": 76,
+      "fixed": 79,
+      "kind": "series",
+      "linear": 62,
+      "novel": 100,
+      "test": 100
+    },
+    "Adiac": {
+      "final": 307,
+      "fixed": 307,
+      "kind": "series",
+      "linear": 283,
+      "novel": 391,
+      "test": 391
+    },
+    "ArrowHead": {
+      "final": 135,
+      "fixed": 128,
+      "kind": "series",
+      "linear": 128,
+      "novel": 175,
+      "test": 175
+    },
+    "BME": {
+      "final": 146,
+      "fixed": 148,
+      "kind": "series",
+      "linear": 136,
+      "novel": 150,
+      "test": 150
+    },
+    "Beef": {
+      "final": 27,
+      "fixed": 24,
+      "kind": "series",
+      "linear": 27,
+      "novel": 30,
+      "test": 30
+    },
+    "BeetleFly": {
+      "final": 17,
+      "fixed": 17,
+      "kind": "series",
+      "linear": 17,
+      "novel": 20,
+      "test": 20
+    },
+    "BirdChicken": {
+      "final": 18,
+      "fixed": 18,
+      "kind": "series",
+      "linear": 14,
+      "novel": 20,
+      "test": 20
+    },
+    "CBF": {
+      "final": 896,
+      "fixed": 893,
+      "kind": "series",
+      "linear": 764,
+      "novel": 900,
+      "test": 900
+    },
+    "Car": {
+      "final": 52,
+      "fixed": 52,
+      "kind": "series",
+      "linear": 50,
+      "novel": 60,
+      "test": 60
+    },
+    "Chinatown": {
+      "final": 337,
+      "fixed": 334,
+      "kind": "series",
+      "linear": 337,
+      "novel": 343,
+      "test": 343
+    },
+    "ChlorineConcentration": {
+      "final": 3000,
+      "fixed": 2616,
+      "kind": "series",
+      "linear": 3000,
+      "novel": 3840,
+      "test": 3840
+    },
+    "CinCECGTorso": {
+      "final": 1276,
+      "fixed": 1276,
+      "kind": "series",
+      "linear": 622,
+      "novel": 1380,
+      "test": 1380
+    },
+    "Coffee": {
+      "final": 28,
+      "fixed": 28,
+      "kind": "series",
+      "linear": 28,
+      "novel": 28,
+      "test": 28
+    },
+    "Computers": {
+      "final": 181,
+      "fixed": 181,
+      "kind": "series",
+      "linear": 121,
+      "novel": 250,
+      "test": 250
+    },
+    "CricketX": {
+      "final": 262,
+      "fixed": 262,
+      "kind": "series",
+      "linear": 107,
+      "novel": 390,
+      "test": 390
+    },
+    "Crop": {
+      "final": 9640,
+      "fixed": 9359,
+      "kind": "series",
+      "linear": 9118,
+      "novel": 14047,
+      "test": 16800
+    },
+    "DiatomSizeReduction": {
+      "final": 290,
+      "fixed": 274,
+      "kind": "series",
+      "linear": 290,
+      "novel": 306,
+      "test": 306
+    },
+    "DistalPhalanxOutlineCorrect": {
+      "final": 215,
+      "fixed": 215,
+      "kind": "series",
+      "linear": 180,
+      "novel": 276,
+      "test": 276
+    },
+    "ECG200": {
+      "final": 85,
+      "fixed": 87,
+      "kind": "series",
+      "linear": 84,
+      "novel": 100,
+      "test": 100
+    },
+    "ECG5000": {
+      "final": 4250,
+      "fixed": 4246,
+      "kind": "series",
+      "linear": 4209,
+      "novel": 4500,
+      "test": 4500
+    },
+    "ECGFiveDays": {
+      "final": 839,
+      "fixed": 860,
+      "kind": "series",
+      "linear": 839,
+      "novel": 861,
+      "test": 861
+    },
+    "EOGHorizontalSignal": {
+      "final": 209,
+      "fixed": 201,
+      "kind": "series",
+      "linear": 143,
+      "novel": 362,
+      "test": 362
+    },
+    "Earthquakes": {
+      "final": 101,
+      "fixed": 101,
+      "kind": "series",
+      "linear": 94,
+      "novel": 139,
+      "test": 139
+    },
+    "FaceFour": {
+      "final": 76,
+      "fixed": 77,
+      "kind": "series",
+      "linear": 76,
+      "novel": 88,
+      "test": 88
+    },
+    "Fish": {
+      "final": 166,
+      "fixed": 166,
+      "kind": "series",
+      "linear": 148,
+      "novel": 175,
+      "test": 175
+    },
+    "FordA": {
+      "final": 1235,
+      "fixed": 1235,
+      "kind": "series",
+      "linear": 649,
+      "novel": 1320,
+      "test": 1320
+    },
+    "FreezerRegularTrain": {
+      "final": 2838,
+      "fixed": 2840,
+      "kind": "series",
+      "linear": 2797,
+      "novel": 2849,
+      "test": 2850
+    },
+    "GunPoint": {
+      "final": 149,
+      "fixed": 149,
+      "kind": "series",
+      "linear": 128,
+      "novel": 150,
+      "test": 150
+    },
+    "GunPointAgeSpan": {
+      "final": 299,
+      "fixed": 300,
+      "kind": "series",
+      "linear": 281,
+      "novel": 316,
+      "test": 316
+    },
+    "GunPointMaleVersusFemale": {
+      "final": 316,
+      "fixed": 316,
+      "kind": "series",
+      "linear": 314,
+      "novel": 316,
+      "test": 316
+    },
+    "GunPointOldVersusYoung": {
+      "final": 315,
+      "fixed": 315,
+      "kind": "series",
+      "linear": 315,
+      "novel": 315,
+      "test": 315
+    },
+    "Ham": {
+      "final": 68,
+      "fixed": 77,
+      "kind": "series",
+      "linear": 68,
+      "novel": 105,
+      "test": 105
+    },
+    "Herring": {
+      "final": 46,
+      "fixed": 46,
+      "kind": "series",
+      "linear": 40,
+      "novel": 64,
+      "test": 64
+    },
+    "InsectWingbeatSound": {
+      "final": 1267,
+      "fixed": 1313,
+      "kind": "series",
+      "linear": 1154,
+      "novel": 1980,
+      "test": 1980
+    },
+    "ItalyPowerDemand": {
+      "final": 991,
+      "fixed": 989,
+      "kind": "series",
+      "linear": 991,
+      "novel": 1029,
+      "test": 1029
+    },
+    "LargeKitchenAppliances": {
+      "final": 314,
+      "fixed": 314,
+      "kind": "series",
+      "linear": 147,
+      "novel": 375,
+      "test": 375
+    },
+    "Lightning2": {
+      "final": 43,
+      "fixed": 43,
+      "kind": "series",
+      "linear": 44,
+      "novel": 61,
+      "test": 61
+    },
+    "Meat": {
+      "final": 56,
+      "fixed": 54,
+      "kind": "series",
+      "linear": 56,
+      "novel": 60,
+      "test": 60
+    },
+    "MedicalImages": {
+      "final": 573,
+      "fixed": 573,
+      "kind": "series",
+      "linear": 475,
+      "novel": 759,
+      "test": 760
+    },
+    "MiddlePhalanxOutlineCorrect": {
+      "final": 236,
+      "fixed": 236,
+      "kind": "series",
+      "linear": 173,
+      "novel": 291,
+      "test": 291
+    },
+    "MoteStrain": {
+      "final": 1079,
+      "fixed": 1141,
+      "kind": "series",
+      "linear": 1079,
+      "novel": 1252,
+      "test": 1252
+    },
+    "OSULeaf": {
+      "final": 218,
+      "fixed": 218,
+      "kind": "series",
+      "linear": 111,
+      "novel": 242,
+      "test": 242
+    },
+    "OliveOil": {
+      "final": 24,
+      "fixed": 25,
+      "kind": "series",
+      "linear": 27,
+      "novel": 30,
+      "test": 30
+    },
+    "Plane": {
+      "final": 105,
+      "fixed": 105,
+      "kind": "series",
+      "linear": 103,
+      "novel": 105,
+      "test": 105
+    },
+    "PowerCons": {
+      "final": 111,
+      "fixed": 111,
+      "kind": "series",
+      "linear": 111,
+      "novel": 113,
+      "test": 180
+    },
+    "ProximalPhalanxOutlineCorrect": {
+      "final": 259,
+      "fixed": 258,
+      "kind": "series",
+      "linear": 248,
+      "novel": 291,
+      "test": 291
+    },
+    "RefrigerationDevices": {
+      "final": 178,
+      "fixed": 189,
+      "kind": "series",
+      "linear": 139,
+      "novel": 375,
+      "test": 375
+    },
+    "ScreenType": {
+      "final": 176,
+      "fixed": 176,
+      "kind": "series",
+      "linear": 146,
+      "novel": 375,
+      "test": 375
+    },
+    "SmallKitchenAppliances": {
+      "final": 300,
+      "fixed": 300,
+      "kind": "series",
+      "linear": 154,
+      "novel": 375,
+      "test": 375
+    },
+    "SmoothSubspace": {
+      "final": 133,
+      "fixed": 133,
+      "kind": "series",
+      "linear": 129,
+      "novel": 150,
+      "test": 150
+    },
+    "SonyAIBORobotSurface1": {
+      "final": 406,
+      "fixed": 527,
+      "kind": "series",
+      "linear": 406,
+      "novel": 601,
+      "test": 601
+    },
+    "SonyAIBORobotSurface2": {
+      "final": 772,
+      "fixed": 851,
+      "kind": "series",
+      "linear": 772,
+      "novel": 953,
+      "test": 953
+    },
+    "Strawberry": {
+      "final": 353,
+      "fixed": 356,
+      "kind": "series",
+      "linear": 353,
+      "novel": 369,
+      "test": 370
+    },
+    "SwedishLeaf": {
+      "final": 584,
+      "fixed": 584,
+      "kind": "series",
+      "linear": 520,
+      "novel": 623,
+      "test": 625
+    },
+    "Symbols": {
+      "final": 948,
+      "fixed": 950,
+      "kind": "series",
+      "linear": 813,
+      "novel": 995,
+      "test": 995
+    },
+    "SyntheticControl": {
+      "final": 295,
+      "fixed": 293,
+      "kind": "series",
+      "linear": 275,
+      "novel": 300,
+      "test": 300
+    },
+    "ToeSegmentation1": {
+      "final": 210,
+      "fixed": 211,
+      "kind": "series",
+      "linear": 128,
+      "novel": 224,
+      "test": 228
+    },
+    "Trace": {
+      "final": 100,
+      "fixed": 100,
+      "kind": "series",
+      "linear": 76,
+      "novel": 100,
+      "test": 100
+    },
+    "TwoLeadECG": {
+      "final": 1132,
+      "fixed": 1132,
+      "kind": "series",
+      "linear": 1078,
+      "novel": 1139,
+      "test": 1139
+    },
+    "UMD": {
+      "final": 142,
+      "fixed": 143,
+      "kind": "series",
+      "linear": 121,
+      "novel": 144,
+      "test": 144
+    },
+    "Wine": {
+      "final": 48,
+      "fixed": 41,
+      "kind": "series",
+      "linear": 48,
+      "novel": 54,
+      "test": 54
+    },
+    "WordSynonyms": {
+      "final": 405,
+      "fixed": 410,
+      "kind": "series",
+      "linear": 289,
+      "novel": 638,
+      "test": 638
+    },
+    "Worms": {
+      "final": 47,
+      "fixed": 46,
+      "kind": "series",
+      "linear": 18,
+      "novel": 67,
+      "test": 77
+    },
+    "Yoga": {
+      "final": 2324,
+      "fixed": 2428,
+      "kind": "series",
+      "linear": 1999,
+      "novel": 3000,
+      "test": 3000
+    },
+    "openml-1049": {
+      "final": 307,
+      "fixed": 299,
+      "kind": "table",
+      "linear": 305,
+      "novel": 333,
+      "test": 365
+    },
+    "openml-1063": {
+      "final": 71,
+      "fixed": 71,
+      "kind": "table",
+      "linear": 71,
+      "novel": 89,
+      "test": 131
+    },
+    "openml-1068": {
+      "final": 208,
+      "fixed": 208,
+      "kind": "table",
+      "linear": 206,
+      "novel": 221,
+      "test": 278
+    },
+    "openml-11": {
+      "final": 143,
+      "fixed": 130,
+      "kind": "table",
+      "linear": 136,
+      "novel": 157,
+      "test": 157
+    },
+    "openml-12": {
+      "final": 481,
+      "fixed": 480,
+      "kind": "table",
+      "linear": 481,
+      "novel": 497,
+      "test": 500
+    },
+    "openml-14": {
+      "final": 417,
+      "fixed": 417,
+      "kind": "table",
+      "linear": 414,
+      "novel": 497,
+      "test": 500
+    },
+    "openml-1462": {
+      "final": 336,
+      "fixed": 336,
+      "kind": "table",
+      "linear": 333,
+      "novel": 336,
+      "test": 343
+    },
+    "openml-1464": {
+      "final": 82,
+      "fixed": 80,
+      "kind": "table",
+      "linear": 82,
+      "novel": 113,
+      "test": 187
+    },
+    "openml-1475": {
+      "final": 772,
+      "fixed": 772,
+      "kind": "table",
+      "linear": 626,
+      "novel": 1309,
+      "test": 1530
+    },
+    "openml-1480": {
+      "final": 104,
+      "fixed": 105,
+      "kind": "table",
+      "linear": 104,
+      "novel": 141,
+      "test": 146
+    },
+    "openml-1485": {
+      "final": 434,
+      "fixed": 434,
+      "kind": "table",
+      "linear": 361,
+      "novel": 650,
+      "test": 650
+    },
+    "openml-1489": {
+      "final": 1230,
+      "fixed": 1230,
+      "kind": "table",
+      "linear": 1004,
+      "novel": 1347,
+      "test": 1351
+    },
+    "openml-1494": {
+      "final": 218,
+      "fixed": 227,
+      "kind": "table",
+      "linear": 218,
+      "novel": 261,
+      "test": 264
+    },
+    "openml-1497": {
+      "final": 1328,
+      "fixed": 1328,
+      "kind": "table",
+      "linear": 944,
+      "novel": 1364,
+      "test": 1364
+    },
+    "openml-15": {
+      "final": 99,
+      "fixed": 98,
+      "kind": "table",
+      "linear": 99,
+      "novel": 102,
+      "test": 175
+    },
+    "openml-1501": {
+      "final": 362,
+      "fixed": 362,
+      "kind": "table",
+      "linear": 362,
+      "novel": 399,
+      "test": 399
+    },
+    "openml-151": {
+      "final": 10090,
+      "fixed": 10090,
+      "kind": "table",
+      "linear": 8588,
+      "novel": 11328,
+      "test": 11328
+    },
+    "openml-1510": {
+      "final": 139,
+      "fixed": 137,
+      "kind": "table",
+      "linear": 139,
+      "novel": 143,
+      "test": 143
+    },
+    "openml-16": {
+      "final": 472,
+      "fixed": 472,
+      "kind": "table",
+      "linear": 474,
+      "novel": 497,
+      "test": 500
+    },
+    "openml-18": {
+      "final": 358,
+      "fixed": 364,
+      "kind": "table",
+      "linear": 358,
+      "novel": 465,
+      "test": 500
+    },
+    "openml-188": {
+      "final": 121,
+      "fixed": 106,
+      "kind": "table",
+      "linear": 119,
+      "novel": 184,
+      "test": 184
+    },
+    "openml-22": {
+      "final": 411,
+      "fixed": 394,
+      "kind": "table",
+      "linear": 411,
+      "novel": 497,
+      "test": 500
+    },
+    "openml-23": {
+      "final": 163,
+      "fixed": 156,
+      "kind": "table",
+      "linear": 163,
+      "novel": 329,
+      "test": 369
+    },
+    "openml-28": {
+      "final": 1390,
+      "fixed": 1390,
+      "kind": "table",
+      "linear": 1373,
+      "novel": 1405,
+      "test": 1405
+    },
+    "openml-29": {
+      "final": 151,
+      "fixed": 155,
+      "kind": "table",
+      "linear": 151,
+      "novel": 173,
+      "test": 173
+    },
+    "openml-3": {
+      "final": 791,
+      "fixed": 791,
+      "kind": "table",
+      "linear": 774,
+      "novel": 799,
+      "test": 799
+    },
+    "openml-307": {
+      "final": 244,
+      "fixed": 244,
+      "kind": "table",
+      "linear": 182,
+      "novel": 248,
+      "test": 248
+    },
+    "openml-31": {
+      "final": 196,
+      "fixed": 196,
+      "kind": "table",
+      "linear": 195,
+      "novel": 250,
+      "test": 250
+    },
+    "openml-37": {
+      "final": 141,
+      "fixed": 147,
+      "kind": "table",
+      "linear": 141,
+      "novel": 192,
+      "test": 192
+    },
+    "openml-38": {
+      "final": 885,
+      "fixed": 885,
+      "kind": "table",
+      "linear": 886,
+      "novel": 917,
+      "test": 943
+    },
+    "openml-40975": {
+      "final": 417,
+      "fixed": 417,
+      "kind": "table",
+      "linear": 398,
+      "novel": 432,
+      "test": 432
+    },
+    "openml-44": {
+      "final": 971,
+      "fixed": 971,
+      "kind": "table",
+      "linear": 944,
+      "novel": 1023,
+      "test": 1151
+    },
+    "openml-46": {
+      "final": 704,
+      "fixed": 704,
+      "kind": "table",
+      "linear": 688,
+      "novel": 731,
+      "test": 798
+    },
+    "openml-469": {
+      "final": 11,
+      "fixed": 14,
+      "kind": "table",
+      "linear": 11,
+      "novel": 32,
+      "test": 200
+    },
+    "openml-50": {
+      "final": 237,
+      "fixed": 237,
+      "kind": "table",
+      "linear": 237,
+      "novel": 240,
+      "test": 240
+    },
+    "openml-54": {
+      "final": 167,
+      "fixed": 155,
+      "kind": "table",
+      "linear": 175,
+      "novel": 212,
+      "test": 212
+    }
+  }
+}

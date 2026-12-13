@@ -20,6 +20,12 @@ Classification accuracy averaged over tasks, one vote per task. The first attemp
 
 Five losses against the original are Lightning2, OliveOil, OpenML 16, 38 and 54. See the [64 grades](repair/grades.json) and [36 grades](repair/transfer/grades.json) for each corrected and broken count. The 83,182 evaluation rows are heterogeneous. Pooling them gives much more influence to larger archives.
 
+### What if some test inputs are repeated?
+
+After grading we [checked exact input overlap](repair_overlap.py) using every feature and excluding the target. Missing values match missing values. We found 3,833 test rows in 28 tasks with a vector already present in training. Equal input values can come from independent events or coarse measurement. They are a warning for memorization, not proof of leakage.
+
+The [sensitivity check](repair/overlap.json) kept the same model choices. It refit the affected tasks, required the original full-test counts to match, then scored only the 79,349 rows with unseen vectors. The task averages were **76.98% linear, 84.94% fixed and 84.94% adaptive**. The adaptive advantage fell to **0.006 percentage points** with 25 wins, 49 ties and 26 losses. This post-hoc check does not address near duplicates, shared people or temporal drift. The portable report lets you switch populations.
+
 ## Why the second wave matters
 
 1. **First attempt.** Preserve initial out-of-fold probabilities before researching the correction. In the first 40 series tasks 268 of 1,152 errors had model confidence of at least 0.9. Small training sets and fixed coordinate features suggested testing sensitivity to motif location. Confidence alone cannot diagnose its cause. [Initial receipt](repair/first.json) · [commit](https://github.com/moti4k/superml/commit/d03b7ab)
@@ -60,5 +66,7 @@ python -m benchmarks.system.repair_transfer work2 first
 python -m benchmarks.system.repair_transfer work2 lock --workers 2
 python -m benchmarks.system.repair_transfer work2 grade --workers 2 --grade-lock "$POLICY_SHA"
 ```
+
+To audit exact overlap against the published wave inputs, run `python -m benchmarks.system.repair_overlap work/data work2/data new-overlap.json --workers 2`. This check requires the published input digests.
 
 Set `CHOICES_SHA` and `POLICY_SHA` to the respective digests from your run. The two original runs used Python 3.11.15, NumPy 2.2.6, pandas 2.3.3, SciPy 1.16.3 and scikit-learn 1.7.2. Serialized files and floating-point ties can vary across environments. Compare input fingerprints against the first receipts before interpreting changes. Check individual source terms before reuse. Only aggregated results and source metadata are distributed here.

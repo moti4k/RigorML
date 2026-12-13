@@ -24,7 +24,7 @@ The agent should keep each customer in one split, check which columns existed be
 
 [Open the offline report](https://github.com/moti4k/superml/releases/download/v1.2.0/SuperML-1.2-report.html) · [**100 classification tasks**](benchmarks/system/REPAIR.md) · [**22 papers with page references**](benchmarks/system/PAPERS.md) · [**Six trading rules after costs**](benchmarks/system/CROSSING.md)
 
-SuperML preserved each first attempt, tested corrections on training folds and committed the selections before grading. Mean accuracy rose from 77.13% to 85.09% against a linear model. Strong fixed recipes reached 84.95%. The extra selection step has a much smaller, uncertain advantage. See the [five regressions and two-wave evaluation](benchmarks/system/REPAIR.md#results).
+SuperML preserved each first attempt, tested corrections on training folds and committed the selections before grading. Mean accuracy rose from 77.13% to 85.09% against a linear model. Strong fixed recipes reached 84.95%. The extra selection step has a much smaller, uncertain advantage. Excluding test vectors seen in training leaves both approaches at 84.94% after rounding. See the [five regressions and two-wave evaluation](benchmarks/system/REPAIR.md#results).
 
 ### What did the original solution miss?
 

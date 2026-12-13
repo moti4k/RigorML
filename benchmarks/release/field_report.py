@@ -16,13 +16,14 @@ def load(path):
 
 def payload():
     checked = repair_report.report()
+    sensitivity = load(SOURCE/"repair"/"overlap.json")["tasks"]
     tasks = []
     for wave, folder in enumerate([SOURCE/"repair", SOURCE/"repair"/"transfer"],1):
         inputs = load(folder/"first.json")["tasks"]
         grades = load(folder/"grades.json")["tasks"]
         for key,row in grades.items():
             src = inputs[key]["input"]
-            tasks.append(dict(id=key, name=src.get("dataset",key), wave=wave, **row))
+            tasks.append(dict(id=key, name=src.get("dataset",key), wave=wave, sensitivity=sensitivity[key], **row))
     return dict(tasks=tasks, papers=list(papers.load().values()),
                 books={p:load(SOURCE/"crossing"/(p+".json"))["pooled"] for p in ["early","later"]},
                 horizon=load(SOURCE/"crossing"/"horizon.json"), summary=checked)
