@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from . import decision, resampled, sealed
+from . import decision, feature_search, resampled, sealed, solve, synthesis
 from .campaign.blind import digest
 from .fit_budget import sha
 from .sealed import read
@@ -48,17 +48,18 @@ def paired(task, y, labels, units, forecasts, contrasts, draws, seed):
     direction = 1 if task.higher else -1
     results = {}
     for name, references in contrasts.items():
+        candidate, references = references if isinstance(references, tuple) else ("selected", references)
         control = float(np.mean([point[k] for k in references]))
         lower, upper = None, None
         status = "insufficient_units"
         if valid >= 2:
-            gains = direction * (np.concatenate(samples["selected"]) -
+            gains = direction * (np.concatenate(samples[candidate]) -
                                  np.mean([np.concatenate(samples[k]) for k in references], axis=0))
             lower, upper = np.quantile(gains, [.025, .975]).tolist()
             if not np.isfinite([lower, upper]).all():
                 raise ValueError("Non-finite bootstrap score")
             status = "positive" if lower > 1e-12 else "negative" if upper < -1e-12 else "unresolved"
-        results[name] = dict(reference=control, gain=direction * (point["selected"]-control),
+        results[name] = dict(reference=control, gain=direction * (point[candidate]-control),
                              interval=[lower, upper], status=status)
     return dict(selected=point["selected"], comparisons=results, seed=seed, draws=draws, valid=valid, units=total)
 
@@ -90,7 +91,7 @@ def inspect(location, *, draws=2000, seed=97):
     alternatives = []
     neutral = None
     for role, index in receipt["choices"].items():
-        if role not in {"incumbent", "pooled", "transfer", "selected"}:
+        if role not in {"incumbent", "pooled", "transfer", "selected", "original", *feature_search.SINGLES}:
             if not role.startswith("alternative") or not role[len("alternative"):].isdigit():
                 raise ValueError("Unrecognized forecast role")
             alternatives.append(role)
@@ -100,7 +101,7 @@ def inspect(location, *, draws=2000, seed=97):
         df = pd.read_parquet(path)
         if not df.index.equals(truth.index):
             raise ValueError("Mismatched holdout")
-        rule = receipt["averaged"]["rule"] if index == "resampled" else table["options"][index]["rule"]
+        rule = solve.rule_for(table, index, receipt["averaged"])
         if task.classification:
             if list(df.columns) != [*(f"probability_{x}" for x in labels), "decision"]:
                 raise ValueError("Class order changed")
@@ -117,6 +118,11 @@ def inspect(location, *, draws=2000, seed=97):
         if score(task, y, value, labels) != result["scores"][role]:
             raise ValueError("Inconsistent grade")
         forecasts[role] = value
+    if "original" in forecasts:
+        contrasts["original"] = ["original"]
+        for name, control in synthesis.CONTROLS.items():
+            ref = next(k for k, v in feature_search.SINGLES.items() if v == control)
+            contrasts[f"{name}_vs_{ref}"] = (name, [ref])
     if alternatives:
         contrasts["mean_alternative_score"] = alternatives
     if "transfer" in forecasts:

@@ -51,6 +51,8 @@ Two [held CSV studies](benchmarks/system/DECISION.md) compared one numerical pol
 
 The policies used different source panels. Neither passed its promotion gate. Across 45 evaluated splits, 540 pipeline fits and 90 Codex ballots, the [paired follow-up](benchmarks/system/decision-c97.json) isolated an F1 gain from the decision threshold on five of six panels with a positive lower bound. Four datasets supplied those six panels. The follow-up is descriptive and uses no new fits. Both tools are opt-in. The original `run` path remains unchanged.
 
+[C98 and C99](benchmarks/system/FEATURES.md) isolate numeric feature engineering on 24 historical UCI and 16 distinct PMLB tasks. Ramps improved the linear control on 18 and 12 tasks respectively. In C99 the full feature policy won eight and lost eight against a two-seed ensemble with the same fit count. Recheck both tables with `python -m benchmarks.system.feature_report`.
+
 ## Model search
 
 Each comparison uses the same held population and metric for both arms. A win is any positive difference in the correct direction at stored precision. Win counts do not measure statistical significance. Two seeds on each dataset share a task definition.

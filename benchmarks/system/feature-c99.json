@@ -1,0 +1,95 @@
+{
+  "repository": "https://github.com/EpistasisLab/pmlb",
+  "commit": "7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68",
+  "sampling_seed": 99,
+  "maximum_rows": 2500,
+  "seed": 431,
+  "seed_increment": 1000,
+  "cases": {
+    "1027_ESL": {
+      "metric": "rmse",
+      "sha256": "cb678bbf79f2daf10d64ecbafab7019ead486dad2e925ba4bdab445a4886fc79"
+    },
+    "1028_SWD": {
+      "metric": "rmse",
+      "sha256": "b0526495039ad62169c52a9cf34a957f16b1d02cab995746d3098bbdbfa951cc"
+    },
+    "522_pm10": {
+      "metric": "rmse",
+      "sha256": "ecbabaa5a989a8c11f5a57e874c135f386da5379d6689ae6d5d4264a652fa5e0"
+    },
+    "529_pollen": {
+      "metric": "rmse",
+      "sha256": "2e9414f0216e75296ba4211c567dd8a60d269273b38f8e00bd8fea3a37d2e654"
+    },
+    "solar_flare": {
+      "metric": "rmse",
+      "sha256": "cf266818a2ab4d185db9c21d28019871604dee7b8755ff27b7c6ebc41c908004"
+    },
+    "593_fri_c1_1000_10": {
+      "metric": "rmse",
+      "sha256": "e25c8392e2234206a80a2f9b9488906b9875b47f0bedbd055c36cf26e0a93bfd"
+    },
+    "230_machine_cpu": {
+      "metric": "log_rmse",
+      "sha256": "937b0a23076f948343b8b7ac005bc70ea7080c391218fb4896462699b8cb59c4"
+    },
+    "auto_insurance_price": {
+      "metric": "log_rmse",
+      "sha256": "244c05ca33384bcdd519ff88fad036ae7140a5438b76a8248401cdc065582ac7",
+      "categorical": [
+        "make",
+        "fuel_type",
+        "aspiration",
+        "body_style",
+        "drive_wheels",
+        "engine_location",
+        "engine_type",
+        "fuel_system"
+      ]
+    },
+    "credit_approval_australia": {
+      "metric": "log_loss",
+      "sha256": "1f69f25b0168c39018c214ae39f2bb8fe6da97e1df389c2cb88cf9bde2f08ace"
+    },
+    "penguins": {
+      "metric": "log_loss",
+      "sha256": "416c13c9349eba384c5af4711f77a7761ffebcef23cb7e780f65172827b29087",
+      "categorical": [
+        "island",
+        "sex"
+      ]
+    },
+    "churn": {
+      "metric": "auc",
+      "sha256": "7a8bf22bd4c0845187d4d6eb39b215181ba149834b851430a68052a7a3a86bcc",
+      "drop": [
+        "phone number"
+      ],
+      "categorical": [
+        "state",
+        "area code"
+      ]
+    },
+    "waveform_21": {
+      "metric": "accuracy",
+      "sha256": "7c2cc6b218c3c4868ccc2edcf6a637c796f4e6bf4ad9f0994e95a260bfe3aabc"
+    },
+    "segmentation": {
+      "metric": "accuracy",
+      "sha256": "980ba4342d2fe489793cc3431678318f8d1467fe6bf6a687eb18bfc2267a049f"
+    },
+    "monk2": {
+      "metric": "accuracy",
+      "sha256": "34fd665457403f66db49a4d012c59d7c387f99a35597c8f0f0e31d40ada255f8"
+    },
+    "page_blocks": {
+      "metric": "accuracy",
+      "sha256": "ebd2c0505b95df7c3fbcd132fe97d35cf85dc6be9b939f26cb0962f8134a5198"
+    },
+    "satimage": {
+      "metric": "accuracy",
+      "sha256": "1ee8cf9693351db7afe68f6fc32942845caae3e1030c688efa6c5d0b24229f46"
+    }
+  }
+}

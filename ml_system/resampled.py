@@ -103,17 +103,24 @@ def active(rule):
     return [bool(w) for w in rule["parts"]]
 
 
+def sampling_units(task, train, rows, folds):
+    """Preserve group boundaries and resample whole windows for short timelines."""
+    if task.split == "time":
+        times = train[task.time].to_numpy()[rows]
+        units = np.searchsorted(np.unique(times), times) // 7
+        if len(np.unique(units)) < 2:
+            return np.repeat(np.arange(len(folds)), [len(val) for _, val in folds])
+        return units
+    if task.split == "group":
+        return train[task.group].to_numpy()[rows]
+    return rows
+
+
 def fit(location, task, train, table, seed):
     """Rebind the forecasts to the exact OOF rows verified by decision.audit."""
     splits = read(location / "public/development-splits.json")
     folds, rows = checked_splits(task, train, splits)
-    if task.split == "time":
-        times = train[task.time].to_numpy()[rows]
-        units = np.searchsorted(np.unique(times), times) // 7
-    elif task.split == "group":
-        units = train[task.group].to_numpy()[rows]
-    else:
-        units = rows
+    units = sampling_units(task, train, rows, folds)
     directory = location / "search/attempts"
     ledger = FitBudget(directory, read(location / "search/plan.json")["max_fits"])
     data = [r for r in ledger.records() if r["phase"] == "development"]

@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from . import decision, resampled, sealed, stability, workflow
+from . import decision, feature_search, resampled, sealed, stability, synthesis, workflow
 from .campaign.blind import digest
 from .campaign.ideas import load_catalog
 from .campaign.research_index import materialize, profile_index
@@ -25,7 +25,7 @@ from .stability import freeze
 from .task import feature_frame, score
 
 
-def normalize(contract):
+def normalize(contract, strategy="transfer"):
     task = task_from(contract)
     names = ["linear_onehot", "extra_trees_ordinal", "hist_ordinal"]
     if task.text:
@@ -40,7 +40,14 @@ def normalize(contract):
     if type(options["folds"]) is not int or options.keys() - {
             "seed", "folds", "policy", "slots", "finalists", "candidates", "minimum_gain", "max_fits"}:
         raise ValueError("Expected integer folds and registered search settings")
-    options.setdefault("max_fits", 3 * (options["folds"] + 1))
+    expanded = strategy == "features"
+    minimum = (6 if expanded else 3) * (options["folds"] + 1)
+    options.setdefault("max_fits", minimum)
+    if expanded and (task.text or task.multi_target or task.calendar or task.spaceship or task.titanic
+                     or options["candidates"] != synthesis.BASE):
+        raise ValueError("Feature search requires the standard three single-target tabular recipes")
+    if expanded and (type(options["max_fits"]) is not int or options["max_fits"] < minimum):
+        raise ValueError(f"Feature search requires at least {minimum} pipeline fits")
     result = dict(contract, search=options)
     if (task.split == "time") != bool(task.time) or (task.split == "group") != bool(task.group):
         raise ValueError("Declare only the split key used by this split. Put unused identifiers in drop.")
@@ -58,7 +65,8 @@ def normalize(contract):
 
 def sources():
     return dict(stability.sources(), decision=sha(Path(decision.__file__)), solve=sha(Path(__file__)),
-                resampled=sha(Path(resampled.__file__)))
+                resampled=sha(Path(resampled.__file__)), synthesis=sha(Path(synthesis.__file__)),
+                feature_search=sha(Path(feature_search.__file__)))
 
 
 def output_frame(task, labels, values, rule, index):
@@ -80,6 +88,8 @@ def apply(bundle, data):
 
 
 def rule_for(table, index, averaged):
+    if index == "original":
+        return averaged["original_rule"]
     return averaged["rule"] if index == "resampled" else table["options"][index]["rule"]
 
 
@@ -89,6 +99,11 @@ def worker(location, fit):
     contract = registration["contract"]
     stability.validate(contract)
     task = task_from(contract)
+    enhanced = read(location / "solve-inputs.json")["strategy"] == "features"
+    if enhanced:
+        frame = feature_frame(pd.read_parquet(public / "train.parquet"), task)
+        if sum(frame[c].nunique() > 1 for c in synthesis.numeric_columns(frame)) < 2:
+            raise ValueError("Feature search needs at least two varying numeric inputs in development")
     if fit:
         sealed.fit(location)
     prior = sealed.check_sealed(location, registration)
@@ -112,7 +127,7 @@ def worker(location, fit):
     averaged = None
     if inputs["strategy"] != "transfer":
         choices["transfer"] = table["selected"]
-        if inputs["strategy"] == "resampled":
+        if inputs["strategy"] in ("resampled", "features"):
             with threadpool_limits(limits=1):
                 averaged = resampled.fit(location, task, train, table, contract["search"]["seed"])
             choices["selected"] = "resampled"
@@ -121,9 +136,17 @@ def worker(location, fit):
     with threadpool_limits(limits=1):
         models, ledger = stability.models(location, task, contract["search"], train, fit)
         x = feature_frame(held, task)
-        native = [predictions(models[name], x, task, labels) for name in table["recipes"]]
+        if enhanced:
+            previous = averaged["rule"]
+            averaged = feature_search.train_variants(location, task, train, table, models, ledger, fit)
+            averaged["original_rule"] = previous
+            choices["original"] = "original"
+            for role, name in feature_search.SINGLES.items():
+                choices[role] = synthesis.BASE.index(synthesis.CONTROLS.get(name, name))
+        native = {n: predictions(m, x, task, labels) for n, m in models.items()}
+    names = averaged["feature_search"]["models"] if enhanced else table["recipes"]
     selected = rule_for(table, choices["selected"], averaged)
-    members = zip(table["recipes"], resampled.active(selected), strict=True)
+    members = zip(names, resampled.active(selected), strict=True)
     bundle = dict(task=task, rule=selected, labels=labels, features=list(x.columns),
                   models=[models[name] if active else None for name, active in members])
 
@@ -137,7 +160,11 @@ def worker(location, fit):
         outputs = {}
         for role, index in choices.items():
             rule = rule_for(table, index, averaged)
-            frame = output_frame(task, labels, resampled.combine(task, native, rule), rule, x.index)
+            order = list(names if role == "selected" else table["recipes"])
+            if role in feature_search.SINGLES:
+                order[index] = feature_search.SINGLES[role]
+            values = resampled.combine(task, [native[name] for name in order], rule)
+            frame = output_frame(task, labels, values, rule, x.index)
             if role == "selected" and not replay.equals(frame):
                 raise ValueError("The saved predictor differs from the native decision")
             if role == "incumbent":
@@ -207,17 +234,23 @@ def grade(location):
             raise ValueError("Wrong decision or column order")
         scores[role] = score(task, y, decision.for_metric(output, rule), labels)
     selected = rule_for(table, receipt["choices"]["selected"], receipt["averaged"])
-    active = [name for name, on in zip(table["recipes"], resampled.active(selected), strict=True) if on]
+    search = (receipt["averaged"] or {}).get("feature_search")
+    names = search["models"] if search else table["recipes"]
+    active = [name for name, on in zip(names, resampled.active(selected), strict=True) if on]
     summary = dict(task=task.name, metric=task.metric, higher=task.higher, split=task.split,
                    held_rows=len(y), units=int(truth.unit.nunique()), scores=scores,
-                   strategy=inputs["strategy"], recipes=table["recipes"],
+                   strategy=inputs["strategy"], recipes=names,
                    selected=selected, active_models=active,
                    fits=receipt["budget"]["attempts"], isolation=inputs["isolation"],
                    development=dict(transfer_vetoes=table["reasons"], pooled_gain=table["pooled_gain"],
                                     transfer_gain=table["transfer_gain"]),
                    freeze=sha(location / "solve-lock.json"))
     if receipt["averaged"]:
-        summary["resampling"] = {k: v for k, v in receipt["averaged"].items() if k != "rule"}
+        summary["resampling"] = {k: receipt["averaged"][k] for k in ("seed", "draws", "units", "effective_options")}
+    if search:
+        summary["feature_search"] = dict(controls=synthesis.CONTROLS, comparisons=search["comparisons"],
+                                         widths={k: len(v) for k, v in search["fields"].items()},
+                                         details="solution/receipt.json")
     freeze(location / "result.json", summary)
     return summary
 
@@ -228,7 +261,7 @@ def run(contract, csv, location, *, hide=(), isolation="strict", comparators=(),
     hide = sorted(set(Path(p).resolve(strict=True) for p in hide))
     if csv.is_relative_to(location) or any(location.is_relative_to(p) or p.is_relative_to(location) for p in hide):
         raise ValueError("Keep the CSV and masked copies separate from the run")
-    if strategy not in ("transfer", "resampled", "pooled"):
+    if strategy not in ("transfer", "resampled", "pooled", "features"):
         raise ValueError("Invalid prediction strategy")
     if isolation not in ("strict", "phases", "macos", "linux"):
         raise ValueError("Explicitly select strict isolation or non-isolated phases")
@@ -237,7 +270,7 @@ def run(contract, csv, location, *, hide=(), isolation="strict", comparators=(),
     mode = workflow.isolation_mode(isolation)
     if mode == "phases" and hide:
         raise ValueError("File masks require strict isolation")
-    payload = normalize(read(contract))
+    payload = normalize(read(contract), strategy)
     location.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(location.parent / ("." + location.name + ".lock"), timeout=0)) as lock:
         lock.execute("begin immediate")
@@ -301,7 +334,7 @@ def main():
     cli.add_argument("--csv", type=Path)
     cli.add_argument("--contract", type=Path)
     cli.add_argument("--hide", action="append", type=Path, default=[])
-    cli.add_argument("--strategy", choices=("transfer", "pooled", "resampled"), default="transfer",
+    cli.add_argument("--strategy", choices=("transfer", "pooled", "resampled", "features"), default="transfer",
                      help="Freeze this rule before seeing any test results")
     cli.add_argument("--isolation", choices=("strict", "phases"), default="strict")
     cli.add_argument("--predict", type=Path, help="Apply a trusted run to an unlabeled CSV")
