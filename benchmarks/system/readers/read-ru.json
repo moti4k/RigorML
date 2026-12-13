@@ -1,0 +1,343 @@
+{
+  "form": "ru",
+  "queries": [
+    "Как учитывать заранее объявленные праздники при оценке будущего спроса?",
+    "В будни пассажиры ездят утром, а в выходные ближе к обеду. Как разделить эти режимы?",
+    "Для каждого счётчика есть история показаний. Как получить признаки из недавнего прошлого без утечки?",
+    "Как оценивать каждый срок сразу, чтобы промах в начале не накапливался?",
+    "Хочу каждый раз подставлять предыдущее предсказание вместо неизвестного наблюдения.",
+    "Число пациентов по отделениям должно сходиться с итогом больницы.",
+    "В нескольких филиалах оценки постоянно завышены в одинаковое число раз.",
+    "Как переставить найденные статьи с учётом всех альтернатив сразу?",
+    "В выдаче наверху правдоподобные ложные совпадения. Хочу учиться на них.",
+    "На записи матча нужно выделить силуэты двух интересующих игроков среди остальных.",
+    "Как объединить выходы анализа ролика и трекера по прогнозам вне обучающих блоков?",
+    "Как не допустить попадания записей одного клиента в разные части проверки?",
+    "Как отсеять правила, которые не воспроизводят показанные пары входа и выхода?",
+    "В коротких отзывах искажены окончания и много опечаток. Чем дополнить обычный словарь?",
+    "Как объединить редкие значения категориального признака, чтобы сократить число столбцов?",
+    "На неподвижной камере смена освещения принимается за движение.",
+    "Заключения экспертов есть лишь при обучении. Как передать подсказку модели, видящей только снимок?",
+    "Дефект занимает маленький участок снимка. Как не потерять его при усреднении?",
+    "Один участник ансамбля иногда падает. Требуется полный файл ответов.",
+    "При одинаковых частотах отбор символов на разных машинах даёт разный результат.",
+    "Как совместить ранги поиска по словам и векторного поиска без настройки шкал?",
+    "Можно ли добавить изменения показаний за несколько интервалов к исходному сигналу?",
+    "Датчики на одной площадке видны одновременно. Что дают показания соседей в тот же момент?",
+    "Как вычислить долю положительных исходов по продавцу, исключив собственный ответ строки?",
+    "С чем сопоставить нейросеть на обычной таблице при равном времени настройки?",
+    "Для небольшой таблицы можно ли применить готовую модель, передав ей примеры без дообучения?",
+    "Нужны границы прогноза разной ширины с заданной долей покрытых ответов.",
+    "Как убрать сдвиг масштаба во временном окне и вернуть ответ в исходные единицы?",
+    "Стоит ли разрезать длинный временной ряд на фрагменты перед вниманием вместо линейной модели?",
+    "Как в поиске сравнить каждое слово вопроса с самым близким фрагментом документа?",
+    "Можно ли оставить веса готового анализатора снимков и обучить только последний слой?",
+    "Система переезжает в неизвестный филиал. Как проверить перенос между площадками?",
+    "Можно ли перевзвесить слова по отношению частот в двух классах до обучения классификатора?",
+    "После сброса контекста агент дублирует неудачные попытки. Как проверить и сохранить историю?",
+    "Как пересчитать одни и те же биржевые сделки с задержкой исполнения и комиссиями?",
+    "Как отделить эффект очередей заявок от потока состоявшихся сделок?",
+    "Как сверить порядок объектов перед обучением второго уровня по внешним прогнозам?",
+    "У каждого образца известна лишь часть целевых величин. Как обучать общую сеть по заполненным ячейкам?",
+    "Одну структуру можно записать разными строками. Как снизить зависимость ответа от записи?",
+    "Как остановить вычисления на простых объектах раньше и оставить больше времени трудным?",
+    "Как удалить почти одинаковые объекты по обе стороны разбиения, даже если номера разные?",
+    "Как запретить ансамблю инвертировать вклад полезной модели?",
+    "Как учитывать близость атомов по разные стороны границ периодической ячейки?",
+    "Нужны ли общие разбиения деревьев для нескольких полностью измеренных выходов?",
+    "У квадратных снимков нет направления вверх. Помогут ли повороты и зеркальные копии?",
+    "Как выбрать расшифровку одной записи из вариантов распознавания речи с наименьшим числом правок?",
+    "Как проверить способы начальной укладки фигур и исправления пересечений?",
+    "Как проверить, не отдаёт ли сортировщик предпочтение первому варианту из-за порядка показа?",
+    "На одно событие приходится много пиков. Баллы зависят от допуска по времени.",
+    "Как увеличить ширину готовой сети, сохранив её начальные ответы?",
+    "Составь краткий пересказ пьесы.",
+    "Какие острова связаны паромом?",
+    "Сделай пустой бланк для выставления счёта.",
+    "Когда эта комета вернётся к Солнцу?",
+    "Придумай десерт без молока.",
+    "Как назвать ребёнка?",
+    "Как настроить скрипку?",
+    "Что означают эти геральдические символы?",
+    "Нужна причинная оценка эффекта вмешательства с влиянием соседей.",
+    "Как вычислить персистентные гомологии фильтрации комплексов?"
+  ],
+  "seed": 113,
+  "inventory": "9b664fc0b1f3157ce99b16ceb30c5868432c7e6b0441babf324fd32aa41962e4",
+  "count": 488,
+  "packet": "a6900e888ad72c97cf1bc0677af11333a07297152ecfe5a400b0a74994bb1a05",
+  "choices": [
+    [
+      "idea:calendar-release-join",
+      "features:calendar-and-store-covariates"
+    ],
+    [
+      "idea:hour-by-workingday-profile",
+      "idea:calendar-release-join"
+    ],
+    [
+      "idea:lag-features",
+      "features:rolling-window",
+      "preprocessing:entity-prefix-window",
+      "features:horizon-shifted-target-features",
+      "features:multilag-input-differences"
+    ],
+    [
+      "idea:direct-horizon",
+      "idea:patch-versus-direct-forecast",
+      "trial:C78-season"
+    ],
+    [
+      "idea:recursive-rollout",
+      "model:recursive-store-lightgbm"
+    ],
+    [
+      "idea:aggregate-alignment",
+      "model:aggregate-nbeats",
+      "ensemble:aggregate-guided-mixture",
+      "postprocessing:known-cross-section-mean-constraint"
+    ],
+    [
+      "idea:group-bias-calibration",
+      "inference:apply-group-calibration"
+    ],
+    [
+      "idea:listwise-reranker",
+      "architecture:cross-candidate-gating",
+      "training:listmle-ranking"
+    ],
+    [
+      "idea:retrieved-hard-negatives",
+      "ranking:pointwise-target-construction",
+      "ranking:oof-shortlist-cascade"
+    ],
+    [
+      "idea:target-pair-mask",
+      "model:short-clip-crop-model"
+    ],
+    [
+      "idea:learned-multimodal-stacking",
+      "features:oof-prediction-features",
+      "ensemble:stacking",
+      "ensemble:nested-oof-stack",
+      "inference:aligned-oof-test-pairs"
+    ],
+    [
+      "idea:group-by-query",
+      "validation:grouped-cv",
+      "validation:stratified-grouped-cv"
+    ],
+    [
+      "idea:demo-fit",
+      "model:llm-program-synthesis",
+      "model:independent-program-generators"
+    ],
+    [
+      "features:token-boundary-character-ngrams",
+      "idea:mixed-word-character-features",
+      "trial:C73-mixed"
+    ],
+    [
+      "idea:pool-infrequent-categories",
+      "idea:ordered-categorical-statistics"
+    ],
+    [
+      "idea:brightness-normalized-foreground-shape"
+    ],
+    [
+      "idea:train-only-privileged-targets",
+      "training:training-only-privileged-targets",
+      "training:report-and-lesion-auxiliary-heads",
+      "training:fold-excluded-label-distillation"
+    ],
+    [
+      "idea:finding-specific-spatial-pooling",
+      "model:spatially-constrained-pooling"
+    ],
+    [
+      "idea:validated-inference-fallback",
+      "inference:pinned-independent-members",
+      "postprocessing:submission-universe-join",
+      "inference:validated-submission-tool"
+    ],
+    [
+      "idea:deterministic-capped-text-vocabulary"
+    ],
+    [
+      "idea:fixed-depth-sparse-dense-fusion",
+      "ensemble:rank-reciprocal-vote"
+    ],
+    [
+      "idea:matched-temporal-difference-branch",
+      "features:multilag-input-differences",
+      "model:residual-multistream-temporal-cnn"
+    ],
+    [
+      "idea:aligned-cross-entity-context",
+      "model:aligned-cross-entity-attention"
+    ],
+    [
+      "idea:ordered-categorical-statistics",
+      "model:catboost"
+    ],
+    [
+      "idea:boosted-tree-tuning-control",
+      "model:lightgbm",
+      "model:xgboost",
+      "model:catboost",
+      "model:extra-trees"
+    ],
+    [
+      "idea:small-data-in-context-tabular"
+    ],
+    [
+      "idea:conformalized-quantile-intervals",
+      "training:per-target-quantile-loss"
+    ],
+    [
+      "idea:reversible-past-window-normalization",
+      "training:local-target-rescaling",
+      "idea:past-window-target-scaling"
+    ],
+    [
+      "idea:patch-versus-direct-forecast",
+      "features:sequence-patch-projection"
+    ],
+    [
+      "idea:token-late-interaction"
+    ],
+    [
+      "idea:frozen-visual-linear-probe",
+      "features:pretrained-image-embedding",
+      "training:fold-finetuning-from-shared-encoder"
+    ],
+    [
+      "idea:domain-holdout-probe",
+      "validation:grouped-cv",
+      "idea:group-by-query"
+    ],
+    [
+      "idea:nb-log-ratios-for-text",
+      "features:naive-bayes-logcount-ratios",
+      "model:nbsvm",
+      "features:smoothed-class-count-weights"
+    ],
+    [
+      "idea:verified-mle-experiment-memory"
+    ],
+    [
+      "idea:lagged-cost-market-replay",
+      "trial:C79-cost"
+    ],
+    [
+      "idea:separate-prints-and-book-imbalance",
+      "features:market-depth-window-aggregation",
+      "trial:C76-flow"
+    ],
+    [
+      "inference:aligned-oof-test-pairs",
+      "idea:aligned-oof-logit-stacking",
+      "features:oof-prediction-features",
+      "ensemble:stacking"
+    ],
+    [
+      "idea:partial-output-supervision",
+      "training:observed-target-masked-loss",
+      "training:external-partial-label-mask",
+      "idea:partial-supervision-validity-mask"
+    ],
+    [
+      "idea:encoding-invariance-test-time-averaging",
+      "inference:invariant-view-averaging"
+    ],
+    [
+      "idea:confidence-adaptive-inference",
+      "preprocessing:easy-negative-gate",
+      "inference:budget-aware-scheduling",
+      "inference:spare-capacity-repeat"
+    ],
+    [
+      "idea:purge-near-neighbors-across-folds",
+      "validation:similarity-purged-group-cv",
+      "data:canonical-similarity-dedup"
+    ],
+    [
+      "idea:nonnegative-logit-stacking"
+    ],
+    [
+      "preprocessing:periodic-bond-multigraph",
+      "idea:periodic-radial-contact-kernels",
+      "features:soap-local-smooth-density",
+      "features:crystal-bond-ngrams",
+      "idea:periodic-rich-descriptor-ablation"
+    ],
+    [
+      "idea:shared-vs-independent-forest-partitions"
+    ],
+    [
+      "idea:dihedral-augmentation-for-square-images",
+      "idea:group-convolution-versus-augmentation",
+      "inference:test-time-augmentation",
+      "idea:encoding-invariance-test-time-averaging",
+      "inference:invariant-view-averaging"
+    ],
+    [
+      "inference:minimum-bayes-risk-transcript",
+      "idea:compare-mbr-and-voted-transcripts"
+    ],
+    [
+      "idea:compare-packing-seeds-and-repair",
+      "inference:batched-geometry-relaxation",
+      "data:space-filling-packing-seeds",
+      "data:periodic-geometry-seeds",
+      "model:geometric-destroy-repair"
+    ],
+    [
+      "idea:measure-position-bias-with-top-window-permutations",
+      "inference:top-window-order-averaging",
+      "ensemble:aligned-candidate-resampling"
+    ],
+    [
+      "idea:matched-event-decoding-with-tolerance-cost",
+      "postprocessing:tolerance-mass-event-decoding",
+      "postprocessing:temporal-peak-candidates",
+      "postprocessing:conditional-event-proximity-scoring",
+      "ensemble:aligned-temporal-candidate-fusion"
+    ],
+    [
+      "idea:matched-function-preserving-growth",
+      "training:function-preserving-network-growth"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "audit": {
+    "engine": "codex",
+    "requested_model": "gpt-6.3-astra",
+    "effort": "high",
+    "prompt": "41bfa8051a4b41b1e57b4f47ff64f75e1c64a3448f9ba7c83d512e6a2c91660e",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "usage": [
+      {
+        "input_tokens": 43497,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1400,
+        "reasoning_output_tokens": 905
+      }
+    ],
+    "seconds": 34.134
+  }
+}

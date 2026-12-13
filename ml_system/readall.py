@@ -1,0 +1,97 @@
+"""Offer every permitted method to a reader. No similarity gate or automatic execution."""
+import argparse
+import json
+from pathlib import Path
+import random
+import re
+
+from .lab_agents import codex, digest
+from .semantic import _index
+from .semantic_catalog import exclusion_keys
+
+INSTRUCTION = (
+    "Review ALL numbered method cards. Columns are number, title, mechanism, experiment, requirements, "
+    "conflicts. For each query independently select up to five directly relevant methods. Compare the "
+    "mechanism and assumptions, including analogies across domains. Do not select generic methods just "
+    "because a word matches. Abstain when none apply. Output only comma-separated card numbers, best "
+    "first, or '-' for abstention. Queries can have different languages. Do not give explanations."
+)
+
+
+def inventory(exclude=(), seed=113):
+    index = _index(exclusion_keys(exclude))
+    rows = list(index[0]) if index else []
+    random.Random(seed).shuffle(rows)
+    return rows
+
+
+def packet(queries, rows, seed):
+    if not queries or not all(isinstance(q, str) and q.strip() for q in queries):
+        raise ValueError("Provide nonempty queries")
+    positions = list(range(len(queries)))
+    random.Random(seed+1).shuffle(positions)
+    cards = [[i, r["title"], r["mechanism"], r["experiment"], r["requires"], r["conflicts"]]
+             for i, r in enumerate(rows, 1)]
+    return dict(cards=cards, queries={f"item{j}": queries[pos] for j, pos in enumerate(positions)}), positions
+
+
+def decode(answer, rows, positions):
+    if set(answer) != {f"item{j}" for j in range(len(positions))}:
+        raise ValueError("Incomplete ballot")
+    choices = [None] * len(positions)
+    for j, pos in enumerate(positions):
+        value = answer[f"item{j}"].strip()
+        if value == "-":
+            choices[pos] = []
+            continue
+        if not re.fullmatch(r"[1-9][0-9]*(?:\s*,\s*[1-9][0-9]*){0,4}", value):
+            raise ValueError("Invalid card numbers")
+        ids = list(map(int, value.split(",")))
+        if len(set(ids)) != len(ids) or max(ids) > len(rows):
+            raise ValueError("Unknown or repeated card")
+        choices[pos] = [rows[i-1]["id"] for i in ids]
+    return choices
+
+
+def review(queries, *, exclude=(), seed=113, model=None, reader=codex, rows=None):
+    if rows is None:
+        rows = inventory(exclude, seed)
+    elif exclude:
+        raise ValueError("Filter the entire inventory before constructing a subset")
+    request, order = packet(queries, rows, seed)
+    if not rows:
+        raise ValueError("No permitted cards")
+    answer, audit = reader(request, INSTRUCTION, list(request["queries"]), model=model, timeout=900)
+    return dict(seed=seed, inventory=digest([r["id"] for r in rows]), count=len(rows),
+                packet=digest(request), choices=decode(answer, rows, order), audit=audit)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("query")
+    parser.add_argument("--exclude", action="append", default=[])
+    parser.add_argument("--seed", type=int, default=113)
+    parser.add_argument("--codex", action="store_true", help="Send query and all permitted cards to the configured Codex CLI")
+    parser.add_argument("--model")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.output and args.output.exists():
+        parser.error("Use a new output file")
+    rows = inventory(args.exclude, args.seed)
+    if args.codex:
+        result = review([args.query], rows=rows, seed=args.seed, model=args.model)
+        lookup = {r["id"]: r for r in rows}
+        result["cards"] = [lookup[k] for k in result["choices"][0]]
+    else:
+        request, _ = packet([args.query], rows, args.seed)
+        result = dict(instruction=INSTRUCTION, request=request, key=[r["id"] for r in rows])
+    content = json.dumps(result, indent=2, allow_nan=False, ensure_ascii=False)
+    if args.output:
+        with args.output.open("x", encoding="utf-8") as f:
+            print(content, file=f)
+    else:
+        print(content)
+
+
+if __name__ == "__main__":
+    main()

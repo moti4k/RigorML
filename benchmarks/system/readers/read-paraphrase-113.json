@@ -1,0 +1,343 @@
+{
+  "form": "paraphrase",
+  "queries": [
+    "Tomorrow's planned road closures have public release times. Can the traffic predictor use them?",
+    "A gym fills up before work on business days but later every Sunday. Can one linear model represent both patterns?",
+    "Each pump's next reading depends on its own recent levels. No measurements after issuance are known.",
+    "Can each lead time have a separate predictor so a bad first day never contaminates day seven?",
+    "Only tomorrow's estimator fits. Repeatedly supply its own estimates to continue through the rest of the month.",
+    "Schools predict enrolments independently. Their counts should sum to district estimates.",
+    "Some districts systematically overstate consumption by the same percentage each month.",
+    "Several plausible passages compete for one position. Score the alternatives as a set.",
+    "The search engine puts very convincing but irrelevant results first. Can they teach it to reject impostors?",
+    "A crowd fills the frame but only two marked players may collide. How can we suppress bystanders?",
+    "Can I combine independent motion-camera scores and wearable trajectories without fitting the combiner on memorized examples?",
+    "A patient's repeated visits must never straddle both sides of evaluation.",
+    "Several transformations could solve the puzzle. Reject rules that fail even one worked example.",
+    "Chat messages contain typos, slang and broken spellings. What complements a token dictionary?",
+    "There are thousands of postal codes and most occur only once. Can I share a bucket among them?",
+    "In a fixed webcam feed turning on the lights makes an empty room look occupied.",
+    "Scans have companion physician reports during fitting but deployment supplies pictures alone.",
+    "A tiny anomaly occupies one known area of a large scan. Global averaging hides it.",
+    "If an expensive stage times out, we still owe a valid prediction for every record.",
+    "Two computers retain different symbols at the dictionary cutoff when counts are equal.",
+    "An exact keyword engine and a meaning-based search service both return ranked lists with incompatible score scales.",
+    "Rapid jumps in pressure may carry information that absolute readings miss.",
+    "At each tick the entire fleet reports at once. Can nearby vehicles improve a van's estimate?",
+    "A merchant's risk rate should never include the outcome of the transaction being encoded.",
+    "My dense network on medium-sized records needs a fair non-neural challenger.",
+    "Only a few hundred labeled rows exist. Is there a frozen predictor conditioned on these examples?",
+    "Error dispersion changes with demand. Need ranges covering nine of ten future outcomes on average.",
+    "Devices drift in level and variance. Standardize each available window and later restore its original units.",
+    "A long history may be cheaper to process in consecutive chunks than sample by sample. Is a simple projection enough?",
+    "Document compression into one vector discards rare query words. Can each term score its best match separately?",
+    "We have few labeled photos and a reusable vision backbone. Train only a readout.",
+    "The product is going to a hospital unseen in development. Random patient splits seem optimistic.",
+    "Terms distinctive of one sentiment should carry more weight before fitting a linear separator.",
+    "A restarted researcher repeats failed trials. How can a successor trust the old measurements?",
+    "My strategy looks good at quoted prices. Can we replay identical decisions allowing for fees and slow fills?",
+    "Does queue pressure add anything beyond recently executed volume at the exchange?",
+    "Different learners exported shuffled predictions. How can the second stage avoid mismatched records and in-sample fits?",
+    "Each product has measurements for only some properties. Train one predictor without treating blanks as zeros.",
+    "One molecule can be written as several equivalent strings. Predictions should not depend on spelling.",
+    "Let obvious examples finish quickly and spend the remaining layers on uncertain ones.",
+    "Different identifiers hide almost identical objects on opposite sides of the split.",
+    "An ensemble reverses a good member's ranking after a distribution shift. Prevent negative slopes.",
+    "The nearest neighbor of an atom may sit across a repeating cell boundary.",
+    "Several complete numeric responses may benefit from identical branch decisions in a forest.",
+    "An aerial photo has no preferred north. Should the learner see flipped and quarter-turned copies?",
+    "Several speech engines heard the same sentence differently. Which wording minimizes expected corrections?",
+    "Arrange irregular shapes in a tight box. How much does fixing overlaps depend on starting placement?",
+    "The judge prefers whichever answer is shown first. Swap the presentation order while keeping choices intact.",
+    "The detector fires many times around one transition, yet credit depends on proximity to its true onset.",
+    "Can we widen the trained network while retaining its exact outputs before more learning?",
+    "Describe a stage play in three sentences.",
+    "Which beaches are reachable by ferry?",
+    "Design a blank bill for freelance work.",
+    "How long until a distant comet returns?",
+    "Suggest a dairy-free dessert.",
+    "Suggest a name for a newborn.",
+    "Which string should I adjust first on my fiddle?",
+    "Explain heraldic symbolism.",
+    "Infer heterogeneous treatment effects under spillovers among neighbors.",
+    "Find topological holes by a filtration of simplicial complexes."
+  ],
+  "seed": 113,
+  "inventory": "9b664fc0b1f3157ce99b16ceb30c5868432c7e6b0441babf324fd32aa41962e4",
+  "count": 488,
+  "packet": "40f16cf9d40a5fed08e69d708f8e62950d1df44376f39681704ee5143eb37bc5",
+  "choices": [
+    [
+      "idea:calendar-release-join",
+      "features:calendar-and-store-covariates"
+    ],
+    [
+      "idea:hour-by-workingday-profile"
+    ],
+    [
+      "idea:lag-features",
+      "features:rolling-window",
+      "preprocessing:entity-prefix-window",
+      "model:grouped-temporal-memory",
+      "architecture:temporal-convolution"
+    ],
+    [
+      "idea:direct-horizon",
+      "idea:patch-versus-direct-forecast"
+    ],
+    [
+      "idea:recursive-rollout",
+      "model:recursive-store-lightgbm"
+    ],
+    [
+      "idea:aggregate-alignment",
+      "model:aggregate-nbeats",
+      "ensemble:aggregate-guided-mixture"
+    ],
+    [
+      "idea:group-bias-calibration",
+      "inference:apply-group-calibration"
+    ],
+    [
+      "idea:listwise-reranker",
+      "architecture:cross-candidate-gating",
+      "training:listmle-ranking",
+      "data:within-entity-candidate-slates"
+    ],
+    [
+      "idea:retrieved-hard-negatives",
+      "ranking:pointwise-target-construction",
+      "ranking:oof-shortlist-cascade"
+    ],
+    [
+      "idea:target-pair-mask",
+      "model:short-clip-crop-model",
+      "idea:finding-specific-spatial-pooling",
+      "model:spatially-constrained-pooling"
+    ],
+    [
+      "idea:learned-multimodal-stacking",
+      "features:oof-prediction-features",
+      "ensemble:nested-oof-stack",
+      "ensemble:stacking",
+      "inference:aligned-oof-test-pairs"
+    ],
+    [
+      "idea:group-by-query",
+      "validation:grouped-cv",
+      "validation:stratified-grouped-cv"
+    ],
+    [
+      "idea:demo-fit",
+      "model:llm-program-synthesis",
+      "model:independent-program-generators"
+    ],
+    [
+      "idea:mixed-word-character-features",
+      "features:token-boundary-character-ngrams",
+      "trial:C73-mixed"
+    ],
+    [
+      "idea:pool-infrequent-categories",
+      "idea:ordered-categorical-statistics"
+    ],
+    [
+      "idea:brightness-normalized-foreground-shape"
+    ],
+    [
+      "idea:train-only-privileged-targets",
+      "training:report-and-lesion-auxiliary-heads",
+      "training:training-only-privileged-targets",
+      "model:image-only-study-prediction"
+    ],
+    [
+      "idea:finding-specific-spatial-pooling",
+      "model:spatially-constrained-pooling"
+    ],
+    [
+      "idea:validated-inference-fallback",
+      "inference:pinned-independent-members",
+      "postprocessing:submission-universe-join"
+    ],
+    [
+      "idea:deterministic-capped-text-vocabulary"
+    ],
+    [
+      "idea:fixed-depth-sparse-dense-fusion",
+      "ensemble:rank-reciprocal-vote",
+      "ensemble:score-and-position-fusion",
+      "ensemble:within-entity-normalized-blending"
+    ],
+    [
+      "idea:matched-temporal-difference-branch",
+      "features:multilag-input-differences",
+      "model:residual-multistream-temporal-cnn"
+    ],
+    [
+      "idea:aligned-cross-entity-context",
+      "model:aligned-cross-entity-attention",
+      "features:spatial-neighbor-prediction-aggregation"
+    ],
+    [
+      "idea:ordered-categorical-statistics",
+      "model:catboost"
+    ],
+    [
+      "idea:boosted-tree-tuning-control",
+      "model:lightgbm",
+      "model:xgboost",
+      "model:extra-trees",
+      "model:raw-tree-control"
+    ],
+    [
+      "idea:small-data-in-context-tabular"
+    ],
+    [
+      "idea:conformalized-quantile-intervals",
+      "training:per-target-quantile-loss"
+    ],
+    [
+      "idea:reversible-past-window-normalization",
+      "training:local-target-rescaling",
+      "idea:past-window-target-scaling"
+    ],
+    [
+      "idea:patch-versus-direct-forecast",
+      "features:sequence-patch-projection"
+    ],
+    [
+      "idea:token-late-interaction"
+    ],
+    [
+      "idea:frozen-visual-linear-probe",
+      "features:pretrained-image-embedding"
+    ],
+    [
+      "idea:domain-holdout-probe",
+      "validation:grouped-cv"
+    ],
+    [
+      "idea:nb-log-ratios-for-text",
+      "features:naive-bayes-logcount-ratios",
+      "model:nbsvm",
+      "features:smoothed-class-count-weights"
+    ],
+    [
+      "idea:verified-mle-experiment-memory"
+    ],
+    [
+      "idea:lagged-cost-market-replay",
+      "trial:C79-cost"
+    ],
+    [
+      "idea:separate-prints-and-book-imbalance",
+      "trial:C79-queue",
+      "trial:C76-queue",
+      "trial:C76-flow",
+      "features:market-depth-window-aggregation"
+    ],
+    [
+      "inference:aligned-oof-test-pairs",
+      "idea:aligned-oof-logit-stacking",
+      "features:oof-prediction-features",
+      "ensemble:nested-oof-stack",
+      "ensemble:stacking"
+    ],
+    [
+      "idea:partial-output-supervision",
+      "training:observed-target-masked-loss",
+      "training:external-partial-label-mask",
+      "idea:partial-supervision-validity-mask"
+    ],
+    [
+      "idea:encoding-invariance-test-time-averaging",
+      "inference:invariant-view-averaging",
+      "inference:test-time-augmentation"
+    ],
+    [
+      "idea:confidence-adaptive-inference",
+      "preprocessing:easy-negative-gate"
+    ],
+    [
+      "idea:purge-near-neighbors-across-folds",
+      "validation:similarity-purged-group-cv",
+      "data:canonical-similarity-dedup"
+    ],
+    [
+      "idea:nonnegative-logit-stacking"
+    ],
+    [
+      "preprocessing:periodic-bond-multigraph",
+      "idea:periodic-radial-contact-kernels",
+      "features:soap-local-smooth-density",
+      "features:periodic-graph-fingerprint"
+    ],
+    [
+      "idea:shared-vs-independent-forest-partitions"
+    ],
+    [
+      "idea:dihedral-augmentation-for-square-images",
+      "idea:group-convolution-versus-augmentation"
+    ],
+    [
+      "inference:minimum-bayes-risk-transcript",
+      "idea:compare-mbr-and-voted-transcripts",
+      "ensemble:asr-aligned-voting",
+      "ensemble:asr-confusion-network"
+    ],
+    [
+      "idea:compare-packing-seeds-and-repair",
+      "data:periodic-geometry-seeds",
+      "data:space-filling-packing-seeds",
+      "inference:batched-geometry-relaxation",
+      "features:anchor-local-layout-motifs"
+    ],
+    [
+      "idea:measure-position-bias-with-top-window-permutations",
+      "inference:top-window-order-averaging",
+      "ensemble:aligned-candidate-resampling"
+    ],
+    [
+      "idea:matched-event-decoding-with-tolerance-cost",
+      "postprocessing:tolerance-mass-event-decoding",
+      "postprocessing:temporal-peak-candidates",
+      "postprocessing:conditional-event-proximity-scoring",
+      "training:multi-tolerance-event-targets"
+    ],
+    [
+      "idea:matched-function-preserving-growth",
+      "training:function-preserving-network-growth"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "audit": {
+    "engine": "codex",
+    "requested_model": "gpt-6.3-astra",
+    "effort": "high",
+    "prompt": "8554124a20fab7a715e12ab395e23b1d59bb307e665073282cbb941778179652",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "usage": [
+      {
+        "input_tokens": 43333,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1471,
+        "reasoning_output_tokens": 976
+      }
+    ],
+    "seconds": 40.65
+  }
+}

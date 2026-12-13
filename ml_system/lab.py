@@ -23,7 +23,7 @@ BASE = {"depth": 5, "queries": [], "skill": {}, "lessons": [], "instability": .5
 IMPLEMENTATION = ("challenge.py", "challenge_policy.py", "challenge_worker.py", "diagnose.py", "resampled.py",
                   "lab_models.py", "lab_transfer.py", "lab_agents.py", "lab_policy.py", "lab.py", "task.py", "recipes.py",
                   "runner.py", "workflow.py", "discovery.py", "specialists.py", "semantic.py", "semantic_catalog.py", "semantic_terms.py",
-                  "code_analogies.py", "semantic_dense.py", "campaign/notebooks.py", "campaign/expanded.py")
+                  "code_analogies.py", "semantic_dense.py", "readall.py", "campaign/notebooks.py", "campaign/expanded.py")
 
 
 def snapshot(retrieval=True, exclude=()):
@@ -57,12 +57,14 @@ def checkpoints(neural):
 
 def begin(root, csv, cfg, *, family, purpose="production", mode="strict", route="auto",
           engine="offline", models=None, control=None, rules=None, image=False, hide=(), history=(), neural=None,
-          branches="both", retrieval=True, transfer=False):
+          branches="both", retrieval=True, transfer=False, full_reader=False):
     if (models or {}).get("rescue") and engine not in ("codex", "author"):
         raise ValueError("A hosted rescue model requires an explicit hosted engine")
     if branches not in ("both", "a", "b"):
         raise ValueError("Invalid proposal branches")
     retrieval = retrieval and branches != "a"
+    if full_reader and (not retrieval or neural or engine not in ("codex","author")):
+        raise ValueError("Full review requires a hosted research branch without an encoder")
     if transfer and not retrieval:
         raise ValueError("Mechanism transfer requires branch B and retrieval")
     if not retrieval and (neural or history or (rules and rules != BASE)):
@@ -82,7 +84,7 @@ def begin(root, csv, cfg, *, family, purpose="production", mode="strict", route=
         # Keep local paths out of both proposer contexts and hash the actual model bytes.
         neural = {k: str(Path(v).resolve()) if k in {"encoder", "reranker"} and v else v
                   for k, v in neural.items()}
-    settings = dict(neural=neural, checkpoints=checkpoints(neural), family=family.strip().casefold(), purpose=purpose, route=route, engine=engine,
+    settings = dict(full_reader=full_reader, neural=neural, checkpoints=checkpoints(neural), family=family.strip().casefold(), purpose=purpose, route=route, engine=engine,
                     models=models or {}, image=image, rules=policy_version, history=list(history),
                     branches=branches, retrieval=retrieval, transfer=transfer, version=agents.digest(policy_version),
                     snapshot=snapshot(retrieval, cfg.get("exclude", [])))
@@ -119,7 +121,8 @@ def prepare(run):
         packets = agents.packets(run.cfg["brief"], profile, options, meta["rules"], run.cfg["exclude"],
                                  route_mode=meta["route"], history=meta["history"],
                                  with_code=meta["engine"] in ("codex", "author"), neural=meta["neural"],
-                                 branches=meta["branches"], retrieval=meta["retrieval"], transfer=transfer)
+                                 branches=meta["branches"], retrieval=meta["retrieval"], transfer=transfer,
+                                 full_reader=meta["full_reader"], reader_model=meta["models"].get("b"))
         if meta["engine"] == "author":
             for packet in packets.values():
                 packet["inputs"] = {str(c): str(x[c].dtype) for c in x}
@@ -400,6 +403,7 @@ def main():
     start.add_argument("--engine", choices=["offline", "codex", "author"], default="offline")
     for k in ("a", "b"):
         start.add_argument("--model-" + k)
+    start.add_argument("--read-all", action="store_true", help="Ask branch B to review every eligible method in a fresh Codex session")
     start.add_argument("--transfer", action="store_true", help="Test source-backed experimental pipelines in B")
     start.add_argument("--rescue-model", help="One fresh hosted proposer if the first round stalls")
     start.add_argument("--encoder", type=Path)
@@ -437,7 +441,7 @@ def main():
             rules = current(args.registry, cfg, args.family)
         begin(args.root, args.csv, cfg, family=args.family, purpose=args.purpose, mode=args.isolation,
               route=args.route, engine=args.engine, control=args.control, hide=args.hide, image=args.image,
-              branches=args.branches, retrieval=not args.no_retrieval, transfer=args.transfer,
+              branches=args.branches, retrieval=not args.no_retrieval, transfer=args.transfer, full_reader=args.read_all,
               rules=rules, neural=neural, history=read(args.history) if args.history else (), models={"a": args.model_a, "b": args.model_b, "rescue": args.rescue_model})
     result = (predict(args.root, args.csv, args.output, args.backup) if args.action == "predict"
               else resume(args.root, "verify" if args.action == "verify" else args.stop,

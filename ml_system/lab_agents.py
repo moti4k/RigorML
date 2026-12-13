@@ -53,7 +53,7 @@ def codex(packet, instruction, fields, *, model=None, timeout=240, effort="high"
 
 
 def packets(brief, profile, options, rules, exclude, *, route_mode="auto", history=(), with_code=False, neural=None,
-            branches="both", retrieval=True, transfer=None):
+            branches="both", retrieval=True, transfer=None, full_reader=False, reader_model=None):
     neutral = {k: profile[k] for k in ("task", "metric", "rows", "split", "traits")}
     neutral.update(brief=brief, observations=profile["observations"][:12], options={key: spec.hypothesis for key, spec in options.items()})
     # No bibliography, previous policy, branch suggestions, lineage, scores or file handles in A.
@@ -67,7 +67,24 @@ def packets(brief, profile, options, rules, exclude, *, route_mode="auto", histo
         topics.append(transfer.query)
     context = {**profile, "specialist": routing["specialist"]}
     depth = rules.get("depth", 5)
-    if not retrieval:
+    reading = None
+    if full_reader:
+        if neural or not retrieval:
+            raise ValueError("Full review is a separate retrieval policy")
+        from .readall import inventory, review
+        from .semantic import _context
+        _, available, unavailable = _context(context)
+        rows = [r for r in inventory(exclude) if not (unavailable.intersection(r["requires"]) or
+                                                      available.intersection(r["conflicts"]))]
+        lookup = {r["id"]:r for r in rows}
+        # Only the research branch receives a catalogue. No raw examples, labels or ranks.
+        if rows:
+            reading = review(topics, rows=rows, model=reader_model, reader=codex)
+            lists = [[dict(lookup[k], missing=sorted(set(lookup[k]["requires"])-available))
+                      for k in group] for group in reading["choices"]]
+        else:
+            lists = [[] for _ in topics]
+    elif not retrieval:
         lists = []
     elif neural:
         from .semantic_dense import batch
@@ -95,7 +112,7 @@ def packets(brief, profile, options, rules, exclude, *, route_mode="auto", histo
             seen.add(supported[0]["source"])
     for key in sorted(unique, key=lambda k: (-score[k], k)):
         row = unique[key]
-        if row["source"] not in seen:
+        if (row["source"] not in seen or reading) and row not in hits:
             hits.append(row)
             seen.add(row["source"])
         if len(hits) == depth:
@@ -104,6 +121,8 @@ def packets(brief, profile, options, rules, exclude, *, route_mode="auto", histo
                 for row in hits]
     b = dict(neutral, route=routing, evidence=evidence, queries=topics,
              skill=rules.get("skill", {}), lessons=rules.get("lessons", []))
+    if reading:
+        b["reader_audit"] = reading
     if transfer:
         from .lab_transfer import attach
         attach(b, transfer)

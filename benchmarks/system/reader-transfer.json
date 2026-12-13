@@ -1,0 +1,236 @@
+[
+  {
+    "name": "hulls",
+    "full": false,
+    "csv": "83c03d2a6875c3cbf33975ea112e617282721d2c7c9325f1c930e3c632db158e",
+    "control": "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+    "recipe": "lab_shape",
+    "reference": "none",
+    "reader": null,
+    "proposal": "f9a722de07a543e0806f76afecd87e939a5ee4bfcabc95dc4977737b531fc0a0",
+    "report": {
+      "selected": "control",
+      "backup": "control",
+      "reason": "no_development_winner",
+      "uncertain": false,
+      "control": 1.2256591519428668,
+      "score": 1.2256591519428668,
+      "gain": -0.0,
+      "predictions": "27e105812710d75c7d9289d70c1916433f806b837216dbfd849f4ce16700fca2",
+      "rows": 70,
+      "fallback_rows": 0,
+      "decision": "dc6d3f38a45ceda4d7c6a4268f1d1bdff6a586e49e450a87fd27d61f4d5e4d6e",
+      "run": "b7260f83f2ff92ecfd7b9df3f13dc6281864a8df95967c0ebcc3b7f4093182a9",
+      "metric": "rmse",
+      "family": "uci-243",
+      "isolation": "macos",
+      "fits_charged": 16,
+      "failed": []
+    }
+  },
+  {
+    "name": "hulls",
+    "full": true,
+    "csv": "83c03d2a6875c3cbf33975ea112e617282721d2c7c9325f1c930e3c632db158e",
+    "control": "c35c98fa649dda7ff52277878b1abccc31e3010598fefe5d706de2be52030f71",
+    "recipe": "lab_shape",
+    "reference": "validation:grouped-cv",
+    "reader": {
+      "engine": "codex",
+      "requested_model": "gpt-6.3-astra",
+      "effort": "high",
+      "prompt": "e2cc56ae18c806144adb0e791ec7d5ae74aa6ff39f6e12f7125d2546ea109521",
+      "events": {
+        "events": 4,
+        "turn_completed": true,
+        "unexpected_item_types": []
+      },
+      "usage": [
+        {
+          "input_tokens": 41668,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 369,
+          "reasoning_output_tokens": 334
+        }
+      ],
+      "seconds": 18.321
+    },
+    "proposal": "2a86486756259d57c5f452e9818c2628babd76379171a22cc2160980cdb7cdd6",
+    "report": {
+      "selected": "control",
+      "backup": "control",
+      "reason": "no_development_winner",
+      "uncertain": false,
+      "control": 1.2256591519428668,
+      "score": 1.2256591519428668,
+      "gain": -0.0,
+      "predictions": "57152b50a38ba90a99dae557dfa099d02b1b7144275b3b8eae58c1123ce22c15",
+      "rows": 70,
+      "fallback_rows": 0,
+      "decision": "fd617ac5097f474bdd741a2e8731a2836e98c02e619594d39f0c0f14b5cee040",
+      "run": "1166ca023d194cdf4d119cf10b8d457067c7d7b5e0d55284e419d3412a60b82a",
+      "metric": "rmse",
+      "family": "uci-243",
+      "isolation": "macos",
+      "fits_charged": 16,
+      "failed": []
+    }
+  },
+  {
+    "name": "effluent",
+    "full": true,
+    "csv": "d746ca0189d7ee696e4262b226ef5cc00560d2e7689c130da736c80d9eded419",
+    "control": "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+    "recipe": "hist_ordinal",
+    "reference": "validation:rolling-origin-evaluation",
+    "reader": {
+      "engine": "codex",
+      "requested_model": "gpt-6.3-astra",
+      "effort": "high",
+      "prompt": "0b6fdb08d5410d201ccd125a0d22540e2f752a910825c3c58106bd1ba45308dd",
+      "events": {
+        "events": 4,
+        "turn_completed": true,
+        "unexpected_item_types": []
+      },
+      "usage": [
+        {
+          "input_tokens": 41510,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 158,
+          "reasoning_output_tokens": 131
+        }
+      ],
+      "seconds": 10.383
+    },
+    "proposal": "762f7dd71b6bcb71b13ab8a26e07c84ac108f3ccfe3d1a2761a0fab0d39338e7",
+    "report": {
+      "selected": "trial3",
+      "backup": "control",
+      "reason": "confirmed",
+      "uncertain": false,
+      "control": 12.833150992030513,
+      "score": 12.031821968585135,
+      "gain": 0.801329023445378,
+      "predictions": "e45359666c9a190f6a2e9a8bd369b44ee481f106207a38472dcba6d2d0fc59e6",
+      "rows": 130,
+      "fallback_rows": 0,
+      "decision": "526aed4816f7dba08b83a2b2d019d41153dacad49cf65474de0800f928081aa1",
+      "run": "3c19092e0d45750282d5616b8059de28c86401a7b0a97d91799adbd71e11fb56",
+      "metric": "rmse",
+      "family": "uci-106",
+      "isolation": "macos",
+      "fits_charged": 16,
+      "failed": []
+    }
+  },
+  {
+    "name": "effluent",
+    "full": false,
+    "csv": "d746ca0189d7ee696e4262b226ef5cc00560d2e7689c130da736c80d9eded419",
+    "control": "284a532b46001b67b60db7ef5b29e668ee8b6d114b6dc81e5465740b2ce8a2d0",
+    "recipe": "hist_ordinal",
+    "reference": "none",
+    "reader": null,
+    "proposal": "8a2815ad4d70322c0a9d9bbfe7d6d290ab9f41ee18c15829ee9452fe93a469ee",
+    "report": {
+      "selected": "trial3",
+      "backup": "control",
+      "reason": "confirmed",
+      "uncertain": false,
+      "control": 12.833150992030513,
+      "score": 12.031821968585135,
+      "gain": 0.801329023445378,
+      "predictions": "c0d6ac0fa1ee500afde21843395e6ce229146a9d213fe70e2617473a29dacc58",
+      "rows": 130,
+      "fallback_rows": 0,
+      "decision": "bb17ea889dbe19ed94e472f17b888af263acecdf2c4e0a6e87f06b45ebe5d349",
+      "run": "8936d55e2a5dba809cdcd4fe6d4a096145303eed59ffa6720f74dd81dd6dc81a",
+      "metric": "rmse",
+      "family": "uci-106",
+      "isolation": "macos",
+      "fits_charged": 16,
+      "failed": []
+    }
+  },
+  {
+    "name": "requests",
+    "full": false,
+    "csv": "fc5736e08a672526fc203238d4edbd1fbb871af50456f44750a8a50a136bfceb",
+    "control": "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+    "recipe": "text_word_char",
+    "reference": "idea:mixed-word-character-features",
+    "reader": null,
+    "proposal": "6736d9f048c0db3e262dc1b0626f170c1639cd65c69d9e822a32dc21960c1007",
+    "report": {
+      "selected": "control",
+      "backup": "control",
+      "reason": "no_development_winner",
+      "uncertain": false,
+      "control": 0.988,
+      "score": 0.988,
+      "gain": 0.0,
+      "predictions": "d526e05d910c8526a563336abf2c758aa79198a7e3dbc890ef01b8a07259d494",
+      "rows": 250,
+      "fallback_rows": 0,
+      "decision": "e2444d961cb8333b666a03d4fabb253687b6f5f46abfecef359724ec621c6fa3",
+      "run": "95cb6e750ce4059036479b35c4ef99c86a3f64d901c9c325eaa9fe1967207982",
+      "metric": "accuracy",
+      "family": "uci-570",
+      "isolation": "macos",
+      "fits_charged": 16,
+      "failed": []
+    }
+  },
+  {
+    "name": "requests",
+    "full": true,
+    "csv": "fc5736e08a672526fc203238d4edbd1fbb871af50456f44750a8a50a136bfceb",
+    "control": "f7447add9d27d8d8859e8804dc9c37b0102616f6cca69307e22419ad5b942b62",
+    "recipe": "text_word_char",
+    "reference": "idea:mixed-word-character-features",
+    "reader": {
+      "engine": "codex",
+      "requested_model": "gpt-6.3-astra",
+      "effort": "high",
+      "prompt": "4f68f0f85a445b4e6ade7434ec850311cb93a83ee8d04fc704b0ba6d9d0f4769",
+      "events": {
+        "events": 4,
+        "turn_completed": true,
+        "unexpected_item_types": []
+      },
+      "usage": [
+        {
+          "input_tokens": 41659,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 155,
+          "reasoning_output_tokens": 116
+        }
+      ],
+      "seconds": 15.75
+    },
+    "proposal": "2ef399e1cedea241dfcb80efe1f7da94ca3533c42cfeb866f07de741ec5385ba",
+    "report": {
+      "selected": "control",
+      "backup": "control",
+      "reason": "no_development_winner",
+      "uncertain": false,
+      "control": 0.988,
+      "score": 0.988,
+      "gain": 0.0,
+      "predictions": "dbb51816755574ef60f25599c174d1fb8446326f4dd05fe913d1b0a073e2f824",
+      "rows": 250,
+      "fallback_rows": 0,
+      "decision": "5f419017ea0cf3ebd668881cd2c42fc54f4776ed6d5a473bcd3c67a9e0b00ef2",
+      "run": "596cb53fd272f3e85a07a4fdbce927d79d971b5c673a664edb8b2027b35d0f87",
+      "metric": "accuracy",
+      "family": "uci-570",
+      "isolation": "macos",
+      "fits_charged": 16,
+      "failed": []
+    }
+  }
+]

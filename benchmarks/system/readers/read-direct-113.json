@@ -1,0 +1,355 @@
+{
+  "form": "direct",
+  "queries": [
+    "Known calendar covariates announced before a demand forecast.",
+    "Hourly forecast for stations with different rush hours on weekends.",
+    "Build lagged and rolling measurements within every series.",
+    "Direct multi-horizon forecasts for the coming week.",
+    "Recursive forecasting with simulated history.",
+    "Reconcile product forecasts to a known hierarchy of totals.",
+    "Correct group bias from historical forecast residuals.",
+    "Listwise reranking of retrieved documents.",
+    "Train retrieval using hard negatives.",
+    "Target-pair masks in synchronized tracked video.",
+    "Stack tracking and video signals on out-of-fold predictions.",
+    "Keep repeated users in the same validation fold.",
+    "Validate programs against labeled demonstration grids.",
+    "Combine word and character features in noisy short text.",
+    "Pool infrequent high-cardinality categories.",
+    "Correct changes in illumination before foreground extraction.",
+    "Training-only privileged teacher modality.",
+    "Pool localized visual evidence using an inference-time ROI.",
+    "Inference fallback for a partially failed ensemble.",
+    "Reproducible capped character vocabulary under tied frequencies.",
+    "Fuse sparse BM25 and dense passage retrieval at fixed depth.",
+    "Temporal differences for multiscale numeric sensor sequences.",
+    "Pool cross-sectional contemporaneous peer measurements.",
+    "Ordered categorical target statistics without label reuse.",
+    "Compare tuned boosted trees with neural networks on structured tables.",
+    "Small-sample tabular in-context learning with a pretrained prior.",
+    "Conformal prediction intervals around conditional quantiles.",
+    "Reversible normalization of observed history for shifted series.",
+    "Compare patch transformers and direct linear forecasting.",
+    "Token late interaction in semantic retrieval.",
+    "Linear probe over a frozen visual encoder.",
+    "Evaluate on a held-out domain to diagnose shift.",
+    "Class-conditional NB log ratios for sparse text classification.",
+    "Reuse verified experiment receipts across agent sessions.",
+    "Lagged trading replay with transaction costs.",
+    "Separate order book imbalance and trade print flow.",
+    "Check row identity in out-of-fold logit stacking.",
+    "Mask missing labels in a multi-output loss.",
+    "Average invariant encodings during test-time inference.",
+    "Early exit based on confidence to reduce inference latency.",
+    "Purge near duplicates across validation groups.",
+    "Constrain logit stacking coefficients to nonnegative weights.",
+    "Periodic radial kernels and atom contacts for crystal regression.",
+    "Compare shared and separate trees for multiple regression targets.",
+    "Test rotations and reflections on square image tiles.",
+    "Compare transcript voting and minimum edit risk for ASR.",
+    "Compare packing seeds with geometric collision repair.",
+    "Measure position bias by permuting a reranker's inputs.",
+    "Event decoding with timestamp tolerance costs.",
+    "Function-preserving expansion of a neural checkpoint.",
+    "Summarize a theatre script.",
+    "Plan a vacation route through coastal towns.",
+    "Generate a printable invoice template.",
+    "Derive the orbital period of a comet.",
+    "Design a cake recipe without milk.",
+    "What is a good baby name?",
+    "How to tune a violin?",
+    "What does a medieval coat of arms signify?",
+    "Estimate uplift in a randomized causal trial with interference.",
+    "Compute a persistent homology barcode."
+  ],
+  "seed": 113,
+  "inventory": "9b664fc0b1f3157ce99b16ceb30c5868432c7e6b0441babf324fd32aa41962e4",
+  "count": 488,
+  "packet": "c22995ac736330556bf94af3ccd2724b31aea1d565dad90ee7aeffcf5256c3cf",
+  "choices": [
+    [
+      "idea:calendar-release-join",
+      "features:calendar-and-store-covariates",
+      "idea:hour-by-workingday-profile"
+    ],
+    [
+      "idea:hour-by-workingday-profile",
+      "idea:calendar-release-join",
+      "features:calendar-and-store-covariates",
+      "trial:C78-week"
+    ],
+    [
+      "idea:lag-features",
+      "features:rolling-window",
+      "features:horizon-shifted-target-features",
+      "features:multilag-input-differences"
+    ],
+    [
+      "idea:direct-horizon",
+      "idea:patch-versus-direct-forecast",
+      "idea:direct-recursive-ensemble",
+      "trial:C77-recursive"
+    ],
+    [
+      "idea:recursive-rollout",
+      "model:recursive-store-lightgbm",
+      "trial:C77-recursive",
+      "idea:direct-recursive-ensemble",
+      "idea:direct-horizon"
+    ],
+    [
+      "idea:aggregate-alignment",
+      "model:aggregate-nbeats",
+      "ensemble:aggregate-guided-mixture"
+    ],
+    [
+      "idea:group-bias-calibration",
+      "inference:apply-group-calibration",
+      "validation:calibration-window"
+    ],
+    [
+      "idea:listwise-reranker",
+      "training:listmle-ranking",
+      "ranking:rerank-earlier-shortlist",
+      "idea:measure-position-bias-with-top-window-permutations",
+      "inference:top-window-order-averaging"
+    ],
+    [
+      "idea:retrieved-hard-negatives",
+      "ranking:pointwise-target-construction",
+      "model:trainable-dual-encoder"
+    ],
+    [
+      "idea:target-pair-mask"
+    ],
+    [
+      "idea:learned-multimodal-stacking",
+      "features:oof-prediction-features",
+      "ensemble:stacking"
+    ],
+    [
+      "idea:group-by-query",
+      "validation:grouped-cv",
+      "validation:stratified-grouped-cv"
+    ],
+    [
+      "idea:demo-fit",
+      "model:llm-program-synthesis",
+      "model:independent-program-generators"
+    ],
+    [
+      "idea:mixed-word-character-features",
+      "trial:C73-mixed",
+      "features:token-boundary-character-ngrams",
+      "idea:bounded-lexical-branches-and-ranking"
+    ],
+    [
+      "idea:pool-infrequent-categories"
+    ],
+    [
+      "idea:brightness-normalized-foreground-shape"
+    ],
+    [
+      "idea:train-only-privileged-targets",
+      "training:training-only-privileged-targets",
+      "training:report-and-lesion-auxiliary-heads",
+      "training:fold-excluded-label-distillation"
+    ],
+    [
+      "idea:finding-specific-spatial-pooling",
+      "model:spatially-constrained-pooling"
+    ],
+    [
+      "idea:validated-inference-fallback",
+      "inference:pinned-independent-members"
+    ],
+    [
+      "idea:deterministic-capped-text-vocabulary"
+    ],
+    [
+      "idea:fixed-depth-sparse-dense-fusion",
+      "ensemble:rank-reciprocal-vote",
+      "idea:complementary-retrieval-fixed-budget"
+    ],
+    [
+      "idea:matched-temporal-difference-branch",
+      "features:multilag-input-differences",
+      "model:residual-multistream-temporal-cnn"
+    ],
+    [
+      "idea:aligned-cross-entity-context",
+      "model:aligned-cross-entity-attention",
+      "features:auction-phase-relative-features",
+      "trial:C79-risk",
+      "trial:C79-move"
+    ],
+    [
+      "idea:ordered-categorical-statistics",
+      "model:catboost"
+    ],
+    [
+      "idea:boosted-tree-tuning-control",
+      "model:tabular-neural-ensemble",
+      "model:categorical-neural-interactions",
+      "idea:entity-embeddings-for-time-shifted-categories",
+      "idea:small-data-in-context-tabular"
+    ],
+    [
+      "idea:small-data-in-context-tabular"
+    ],
+    [
+      "idea:conformalized-quantile-intervals"
+    ],
+    [
+      "idea:reversible-past-window-normalization",
+      "training:local-target-rescaling",
+      "idea:past-window-target-scaling"
+    ],
+    [
+      "idea:patch-versus-direct-forecast",
+      "features:sequence-patch-projection"
+    ],
+    [
+      "idea:token-late-interaction"
+    ],
+    [
+      "idea:frozen-visual-linear-probe",
+      "features:pretrained-image-embedding"
+    ],
+    [
+      "idea:domain-holdout-probe",
+      "validation:grouped-cv",
+      "data:multidomain-training-pool"
+    ],
+    [
+      "idea:nb-log-ratios-for-text",
+      "features:naive-bayes-logcount-ratios",
+      "model:nbsvm",
+      "features:smoothed-class-count-weights",
+      "idea:escaped-text-and-nb-count-ablation"
+    ],
+    [
+      "idea:verified-mle-experiment-memory"
+    ],
+    [
+      "idea:lagged-cost-market-replay",
+      "trial:C79-cost"
+    ],
+    [
+      "idea:separate-prints-and-book-imbalance",
+      "trial:C76-flow",
+      "trial:C79-queue",
+      "trial:C76-queue",
+      "features:market-depth-window-aggregation"
+    ],
+    [
+      "idea:aligned-oof-logit-stacking",
+      "inference:aligned-oof-test-pairs",
+      "ensemble:logit-oof-stack",
+      "features:oof-prediction-features",
+      "idea:nonnegative-logit-stacking"
+    ],
+    [
+      "idea:partial-output-supervision",
+      "training:observed-target-masked-loss",
+      "idea:partial-supervision-validity-mask",
+      "training:external-partial-label-mask"
+    ],
+    [
+      "idea:encoding-invariance-test-time-averaging",
+      "inference:invariant-view-averaging",
+      "inference:test-time-augmentation",
+      "transfer:ntire17-bicubic-views"
+    ],
+    [
+      "idea:confidence-adaptive-inference",
+      "preprocessing:easy-negative-gate",
+      "retrieval:cheap-correspondence-gating"
+    ],
+    [
+      "idea:purge-near-neighbors-across-folds",
+      "validation:similarity-purged-group-cv",
+      "data:canonical-similarity-dedup"
+    ],
+    [
+      "idea:nonnegative-logit-stacking"
+    ],
+    [
+      "idea:periodic-radial-contact-kernels",
+      "idea:periodic-rich-descriptor-ablation",
+      "features:soap-local-smooth-density",
+      "features:crystal-bond-ngrams",
+      "preprocessing:periodic-bond-multigraph"
+    ],
+    [
+      "idea:shared-vs-independent-forest-partitions"
+    ],
+    [
+      "idea:dihedral-augmentation-for-square-images",
+      "idea:group-convolution-versus-augmentation",
+      "preprocessing:synchronized-raster-d4",
+      "inference:test-time-augmentation"
+    ],
+    [
+      "idea:compare-mbr-and-voted-transcripts",
+      "inference:minimum-bayes-risk-transcript",
+      "ensemble:asr-aligned-voting",
+      "ensemble:asr-whole-transcript-vote",
+      "ensemble:asr-confusion-network"
+    ],
+    [
+      "idea:compare-packing-seeds-and-repair",
+      "data:periodic-geometry-seeds",
+      "data:space-filling-packing-seeds",
+      "inference:batched-geometry-relaxation",
+      "features:anchor-local-layout-motifs"
+    ],
+    [
+      "idea:measure-position-bias-with-top-window-permutations",
+      "inference:top-window-order-averaging",
+      "ensemble:aligned-candidate-resampling"
+    ],
+    [
+      "idea:matched-event-decoding-with-tolerance-cost",
+      "postprocessing:tolerance-mass-event-decoding",
+      "postprocessing:temporal-peak-candidates",
+      "postprocessing:conditional-event-proximity-scoring",
+      "ensemble:aligned-temporal-candidate-fusion"
+    ],
+    [
+      "idea:matched-function-preserving-growth",
+      "training:function-preserving-network-growth"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "audit": {
+    "engine": "codex",
+    "requested_model": "gpt-6.3-astra",
+    "effort": "high",
+    "prompt": "e3ca09d71287272e09465360cec3c5d24b50f760f0b3ae14d4f728ded8f68bf2",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "usage": [
+      {
+        "input_tokens": 42939,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1440,
+        "reasoning_output_tokens": 921
+      }
+    ],
+    "seconds": 35.441
+  }
+}
