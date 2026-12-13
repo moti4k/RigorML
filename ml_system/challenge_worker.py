@@ -39,6 +39,8 @@ def run(folder):
         y = task.target_values(data)
         if fit is None:
             options = {r.name: r for r in compatible(task, x, include_paired=True)}
+            from .lab_models import extras
+            options.update({r.name: r for r in extras(task, x)})
             if job["recipe"] not in options:
                 raise ValueError(f"Choose a compatible recipe from {sorted(options)}")
             recipe = options[job["recipe"]]
@@ -47,6 +49,9 @@ def run(folder):
             xx = x.iloc[rows].reset_index(drop=True)
             yy = y[rows].copy()
             if fit is None:
+                if recipe.name.startswith("lab_"):
+                    from .lab_models import construct
+                    return construct(task, recipe, xx, seed).fit(xx, yy)
                 return build(task, recipe, seed).fit(xx, yy)
             return fit(xx, yy, metric=task.metric, seed=seed)
 

@@ -52,9 +52,10 @@ def isolation(mode):
     return workflow.isolation_mode(mode)
 
 
-def start(root, csv, cfg, script, idea, *, mode="strict", hide=()):
-    root, csv, script = map(lambda p: Path(p).resolve(), (root, csv, script))
-    if not idea.strip() or not script.is_file():
+def start(root, csv, cfg, script, idea, *, mode="strict", hide=(), control_recipe=None, lab=None):
+    root, csv = Path(root).resolve(), Path(csv).resolve()
+    script = Path(script).resolve() if script else None
+    if not idea.strip() or bool(script) == bool(control_recipe) or (script and not script.is_file()):
         raise ValueError("Supply the original solution and rationale")
     mode = isolation(mode)
     hidden = [str(Path(p).resolve(strict=True)) for p in hide]
@@ -80,12 +81,12 @@ def start(root, csv, cfg, script, idea, *, mode="strict", hide=()):
         # Keep the mapping back to original rows separate from development inputs.
         write(root / "held/rows.json", {k: v.tolist() for k, v in parts.items()})
         write(root / "folds.json", folds)
-        seal(root / "run.json", dict(config=cfg, source=str(csv), source_sha256=source_hash, isolation=mode,
+        seal(root / "run.json", dict(lab=lab, config=cfg, source=str(csv), source_sha256=source_hash, isolation=mode,
                                       hidden=hidden, files=files, labels=labels, folds=sha(root / "folds.json"),
                                       excluded_rows=len(frame)-sum(map(len, parts.values())),
                                       rows={k: len(v) for k, v in parts.items()}))
         run = Run(root)
-        return run.fit(CONTROL, "original", idea, script=script)
+        return run.fit(CONTROL, "original", idea, script=script, recipe=control_recipe)
 
 
 class Run:
@@ -152,8 +153,10 @@ class Run:
                 mask.touch(mode=0)
                 prefix = workflow.linux_command(csv, self.root, work, mask, blocked)
                 probe = ["-c", workflow.LINUX_PROBE, os.readlink("/proc/self/ns/net"), *probe]
-        env = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
-               "MKL_NUM_THREADS": "1", "PYTHONDONTWRITEBYTECODE": "1"}
+        env = {k: os.environ[k] for k in ("PATH", "LANG", "LC_ALL", "SYSTEMROOT", "DYLD_LIBRARY_PATH",
+                                         "LD_LIBRARY_PATH") if k in os.environ}
+        env.update({"HOME": str(work), "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
+               "MKL_NUM_THREADS": "1", "PYTHONDONTWRITEBYTECODE": "1"})
         for args in filter(bool, (probe, ["-m", "ml_system.challenge_worker", work])):
             try:
                 subprocess.run([*prefix, sys.executable, *args], check=True, env=env,
@@ -200,7 +203,7 @@ class Run:
             raise ValueError("Provide exactly one script or recipe")
         entries = self.entries()
         if name == CONTROL:
-            if entries or origin != "original" or recipe:
+            if entries or origin != "original":
                 raise ValueError("Use start to freeze the original script")
         else:
             self.result(CONTROL)
@@ -296,6 +299,8 @@ class Run:
         return summary
 
     def nominate(self):
+        if self.run.get("lab"):
+            raise ValueError("This run belongs to Lab. Use lab resume.")
         if self.shortlist.exists():
             frozen = read(self.shortlist)
             if frozen["run"] != self.id or frozen["receipts"] != self.receipts():
