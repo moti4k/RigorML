@@ -79,10 +79,11 @@ def main():
     parser.add_argument("--purpose", choices=("production", "contest"), default="contest")
     parser.add_argument("--route", choices=("static", "general", "auto"), default="static")
     parser.add_argument("--only", nargs="+")
+    parser.add_argument("--seeds", nargs="+", type=int, default=SEEDS)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     rows = read(args.data / "manifest.json")
-    jobs = [(args, r, seed) for seed in SEEDS for r in rows if not args.only or r["name"] in args.only]
+    jobs = [(args, r, seed) for seed in args.seeds for r in rows if not args.only or r["name"] in args.only]
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
         results = list(pool.map(evaluate, jobs, chunksize=1))
     if args.stage != "development":

@@ -34,6 +34,8 @@ def snapshot():
 
 def begin(root, csv, cfg, *, family, purpose="production", mode="strict", route="auto",
           engine="offline", models=None, control=None, rules=None, image=False, hide=(), history=()):
+    if engine == "author" and mode == "phases":
+        raise ValueError("Authored scripts require OS isolation and review")
     if purpose not in ("contest", "production") or not isinstance(family, str) or not family.strip():
         raise ValueError("Set a nonempty source family and purpose")
     budget = cfg.get("max_fits", policy.DEFAULTS["max_fits"]) // (cfg.get("folds", 3)+1)
@@ -72,6 +74,9 @@ def prepare(run):
             profile["traits"].append("text-input" if task.text else "image-input")
         packets = agents.packets(run.cfg["brief"], profile, options, meta["rules"], run.cfg["exclude"],
                                  route_mode=meta["route"], history=meta["history"])
+        if meta["engine"] == "author":
+            for packet in packets.values():
+                packet["inputs"] = {str(c): str(x[c].dtype) for c in x}
         seal(path, dict(run=run.id, profile=profile, packets=packets))
     blob = read(path)
     if blob["run"] != run.id:
@@ -85,10 +90,23 @@ def freeze(run, options, blob):
     def work(k):
         packet = blob["packets"][k]
         if not paths[k].exists():
-            proposal = agents.propose(packet, k, options, engine=meta["engine"], model=meta["models"].get(k))
+            if meta["engine"] == "author":
+                proposal = agents.author(packet, k, model=meta["models"].get(k))
+            else:
+                proposal = agents.propose(packet, k, options, engine=meta["engine"], model=meta["models"].get(k))
             seal(paths[k], proposal)
         result = read(paths[k])
-        if result["packet"] != agents.digest(packet) or result["branch"] != k or result["recipe"] not in options:
+        if meta["engine"] == "author":
+            entry = run.root / f"draft-{k}.py"
+            if not entry.exists() and not (run.root / "frozen.json").exists():
+                with entry.open("x", encoding="utf-8") as handle:
+                    handle.write(result["code"])
+            verify(entry, result["script"])
+            if result["recipe"] != "custom-" + result["script"]:
+                raise ValueError("Draft fingerprint mismatch")
+        elif result["recipe"] not in options:
+            raise ValueError("Recipe unavailable")
+        if result["packet"] != agents.digest(packet) or result["branch"] != k:
             raise ValueError("Wrong or stale proposal")
         return result
 
@@ -132,13 +150,20 @@ def develop(run, options, frozen):
             seal(path, dict(step=step, frozen=sha(run.root / "frozen.json")))
         recipe = step["recipe"]
         if name in run.entries():
-            if run.attempt(name)["recipe"] != recipe:
+            trial = run.attempt(name)
+            actual = trial["recipe"] or "custom-" + trial["script"]
+            if actual != recipe:
                 raise ValueError("Changed trial")
             continue
-        proposal = next((p for p in frozen["proposals"].values() if p["recipe"] == recipe and p["source"]), None)
+        proposal = next((p for p in frozen["proposals"].values() if p["recipe"] == recipe), {})
+        source = proposal.get("source")
+        script = None
+        if proposal.get("script"):
+            script = verify(run.root / f"draft-{proposal['branch']}.py", proposal["script"])
+        idea = proposal["hypothesis"] if script else options[recipe].hypothesis
         try:
-            run.fit(name, "prior" if proposal else "independent", options[recipe].hypothesis,
-                    recipe=recipe, source=proposal["source"] if proposal else None)
+            run.fit(name, "prior" if source else "independent", idea, script=script,
+                    recipe=None if script else recipe, source=source)
         except Exception:
             if not (run.arms / name / "result.json").exists():
                 raise
@@ -221,7 +246,7 @@ def finish(run, slate, *, verify_only=False):
     return report
 
 
-def resume(root, stop="audit"):
+def resume(root, stop="audit", *, reviewed=None):
     run = Run(root)
     with lock(run.root):
         if not run.run.get("lab") or run.run["lab"]["snapshot"] != snapshot():
@@ -244,6 +269,14 @@ def resume(root, stop="audit"):
         if stop == "packets":
             return {"run": run.id, "packets": str(run.root / "packets.json")}
         frozen = freeze(run, options, blob)
+        if run.run["lab"]["engine"] == "author":
+            approval = run.root / "review.json"
+            expected = sha(run.root / "frozen.json")
+            if not approval.exists() and reviewed != expected:
+                if run.shortlist.exists():
+                    raise ValueError("Missing original code review")
+                return dict(status="review_required", drafts=["draft-a.py", "draft-b.py"], sha256=expected)
+            bind(approval, dict(approved=expected))
         slate = develop(run, options, frozen)
         if stop == "development":
             return slate
@@ -276,7 +309,7 @@ def main():
     start.add_argument("--family", required=True)
     start.add_argument("--purpose", choices=["contest", "production"], default="production")
     start.add_argument("--route", choices=["general", "static", "auto", "learned"], default="auto")
-    start.add_argument("--engine", choices=["offline", "codex"], default="offline")
+    start.add_argument("--engine", choices=["offline", "codex", "author"], default="offline")
     for k in ("a", "b"):
         start.add_argument("--model-" + k)
     start.add_argument("--control", type=Path)
@@ -286,6 +319,7 @@ def main():
     start.add_argument("--isolation", choices=["strict", "phases"], default="strict")
     again = sub.add_parser("resume")
     again.add_argument("root", type=Path)
+    again.add_argument("--reviewed", help="SHA256 of frozen.json after reviewing both authored drafts")
     for cmd in (start, again):
         cmd.add_argument("--stop", choices=["packets", "development", "audit"], default="audit")
     check = sub.add_parser("verify")
@@ -306,7 +340,8 @@ def main():
               route=args.route, engine=args.engine, control=args.control, hide=args.hide, image=args.image,
               rules=rules, models={"a": args.model_a, "b": args.model_b})
     result = (predict(args.root, args.csv, args.output, args.backup) if args.action == "predict"
-              else resume(args.root, "verify" if args.action == "verify" else args.stop))
+              else resume(args.root, "verify" if args.action == "verify" else args.stop,
+                          reviewed=getattr(args, "reviewed", None)))
     print(json.dumps(result, indent=2, allow_nan=False))
 
 

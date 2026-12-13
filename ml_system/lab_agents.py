@@ -24,6 +24,7 @@ def codex(packet, instruction, fields, *, model=None, timeout=240, effort="high"
               "properties": {k: {"type": "string"} for k in fields}}
     if "recipe" in fields:
         schema["properties"]["recipe"]["enum"] = list(packet["options"])
+    if "reference" in fields:
         schema["properties"]["reference"]["enum"] = ["none", *(h["id"] for h in packet.get("evidence", []))]
     started = monotonic()
     with tempfile.TemporaryDirectory(prefix="ml-proposal-") as tmp:
@@ -148,3 +149,28 @@ def propose(packet, branch, options, *, engine="offline", model=None):
     # Preserve the agent's rationale without attributing unimplemented extensions to the measured arm.
     actual = options[proposal["recipe"]].hypothesis
     return dict(**proposal, tested_hypothesis=actual, source=sources.get(ref), agent=cost, packet=digest(packet), branch=branch)
+
+
+def author(packet, branch, *, model=None):
+    """Draft an unrestricted model implementation for independent review, without executing it."""
+    import ast
+    data = {k: v for k, v in packet.items() if k != "options"}
+    instruction = (
+        "Invent an original model for the supplied task. Write plain Python in code. "
+        "Define fit(x, y, *, metric, seed) with pandas feature frame and numpy 1-D target. "
+        "Return a fitted, joblib-serializable sklearn estimator. For classification expose classes_ "
+        "and predict_proba(x). Regression uses predict(x). All preprocessing must fit inside fit. "
+        "Use sklearn, pandas, numpy and scipy only. No external actions, files, subprocesses or "
+        "network. One CPU thread. Name a mechanism and its observable and falsifier. "
+        "Explain why it could transfer and where it fails. Use none if no listed source applies.")
+    fields = ("hypothesis", "observable", "falsifier", "transfer", "reference", "code")
+    answer, usage = codex(data, instruction, fields, model=model, timeout=360)
+    source = answer.pop("code").strip() + "\n"
+    if not any(isinstance(n, ast.FunctionDef) and n.name == "fit" for n in ast.parse(source).body):
+        raise ValueError("Missing fit function")
+    checksum = sha256(source.encode()).hexdigest()
+    sources = {r["id"]: r["source"] for r in data.get("evidence", [])}
+    if answer["reference"] != "none" and answer["reference"] not in sources:
+        raise ValueError("Unknown draft reference")
+    return dict(**answer, code=source, recipe="custom-" + checksum, branch=branch, packet=digest(packet),
+                source=sources.get(answer["reference"]), agent=usage, script=checksum)
