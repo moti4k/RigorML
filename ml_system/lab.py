@@ -26,8 +26,10 @@ IMPLEMENTATION = ("challenge.py", "challenge_policy.py", "challenge_worker.py", 
 
 
 def snapshot():
-    return dict(files={p: sha(Path(__file__).parent / p) for p in IMPLEMENTATION},
-                packages={p: version(p) for p in ("scikit-learn", "numpy", "pandas", "joblib", "pyarrow", "scipy")})
+    from .semantic_catalog import allowed_rows
+    return dict(catalog=agents.digest(allowed_rows()),
+                files={p: sha(Path(__file__).parent / p) for p in IMPLEMENTATION},
+                packages={p: version(p) for p in ("scikit-learn", "numpy", "pandas", "joblib", "pyarrow", "scipy", "nltk")})
 
 
 def begin(root, csv, cfg, *, family, purpose="production", mode="strict", route="auto",
@@ -64,7 +66,8 @@ def prepare(run):
         profile = analyze(dev.loc[:, cols], target=task.target, metric=task.metric,
                           task="classification" if task.classification else "regression",
                           group=task.group, time=task.time, seed=run.cfg["seed"])
-        profile.update(family=meta["family"], time=task.time, group=task.group)
+        profile.update(family=meta["family"], time=task.time, group=task.group,
+                       budget=run.cfg["max_fits"], version=meta["version"])
         if task.text or meta["image"]:
             profile["traits"].append("text-input" if task.text else "image-input")
         packets = agents.packets(run.cfg["brief"], profile, options, meta["rules"], run.cfg["exclude"],
@@ -228,6 +231,15 @@ def resume(root, stop="audit"):
                          "shortlist.json", "decision.json", "audit.json"):
                 if not (run.root / name).is_file():
                     raise ValueError("Incomplete run")
+        if run.shortlist.exists():
+            existing = read(run.shortlist)
+            if existing["run"] != run.id or existing["receipts"] != run.receipts():
+                raise ValueError("Untrusted selection artifacts")
+            for filename, expected in existing["ledger"].items():
+                verify(run.root / filename, expected)
+            for k in ("packets.json", "proposal-a.json", "proposal-b.json"):
+                if not (run.root / k).is_file():
+                    raise ValueError("Cannot regenerate sealed proposals")
         options, blob = prepare(run)
         if stop == "packets":
             return {"run": run.id, "packets": str(run.root / "packets.json")}

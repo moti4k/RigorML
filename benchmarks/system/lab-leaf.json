@@ -1,0 +1,80 @@
+{
+  "scope": "One previously exposed task. No Lite or full-suite estimate.",
+  "registration": {
+    "revision": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+    "task": "leaf-classification",
+    "seeds": [
+      41,
+      42,
+      43
+    ],
+    "release": "lab-prototype-1",
+    "budget": "3 folds x 4 mechanisms + OOF calibration and refit",
+    "scope": "retrospective",
+    "created_ns": 1797198203830780000,
+    "embargo": "all_runs_frozen_before_grading"
+  },
+  "audit": {
+    "task": "leaf-classification",
+    "revision": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+    "public_md5": {
+      "sample_submission.csv": "e9fbff4eafce74b4905feffdaa9e5859",
+      "test.csv": "52a1b1a2b6fb392986b9579dd52036c7",
+      "train.csv": "02920a969976f89192a3d1c03a30cd2c"
+    },
+    "board_sha256": "d5f3dc57f971ea476f1e43ea68ec5f184f0ecb41f56528335d0a1add5eeb19a9",
+    "grader_sha256": "d251a4ec05f978c2b809784f87b66d613cb1073791d003e7a58f9808c53ea3ce",
+    "helpers_sha256": "7d55512a893699b2e17041f3cd3bd0c2aba955c73f50872b3c69238546b87005",
+    "scope": "Only files listed in the public checksum manifest were verified"
+  },
+  "model_sha256": "93fc3f2e75fd60f1f417048b6171d3170ae712dc4eec7587bf1825c2d3b2b7aa",
+  "adapter_sha256": "f38daa6f3fe20ef69b08d549443cac7c6d806e6b09f1e5c42103740d8bdcf067",
+  "inputs_sha256": {
+    "train.csv": "14a1f3f49692d0843d556f802b798b089e0d090752526d8a4b4fc476fa7429c3",
+    "test.csv": "0b5165de0f0fcae712900e2a4fae491ec8cd1d1a38b691cbaa59ee6d0b030f39",
+    "sample_submission.csv": "eda4dbc07a075c2bc5441e151e20927a7a06a16bdc03abe0d95a031e4f19079c"
+  },
+  "frozen_sha256": "4bcbb019314b042f897d8bedbd5abfd099da8671b139e4a03158d37c876e45ef",
+  "grade_sha256": "1b0569efc6f1adcf450b79f41568b2b22a1f2dd2f0228b95c5a462e8b37dcda5",
+  "metric": "multi-class-log-loss",
+  "lower_is_better": true,
+  "runs": [
+    {
+      "seed": 41,
+      "score": 0.04362,
+      "tier": null,
+      "any_medal": false,
+      "submission_sha256": "f34c0d03b81c445b223d1179efb957f92d7a367ae2438f036ce2b858c49e8571",
+      "entry_sha256": "4a0a7948bc229c71f1605662b1d16ee6ce30d84863ca7dc54417112efe17c8a8"
+    },
+    {
+      "seed": 42,
+      "score": 0.04797,
+      "tier": null,
+      "any_medal": false,
+      "submission_sha256": "d1665ff5eecae6da02bab374c27fa3a0b30b0a558a6a6824c4d9da9f7e8f4bf1",
+      "entry_sha256": "c8d1affeb956378b62897c108d83e302d20c0d751c099194d9e6fb9cf8fd94f2"
+    },
+    {
+      "seed": 43,
+      "score": 0.04711,
+      "tier": null,
+      "any_medal": false,
+      "submission_sha256": "2c8594bb8fb674a2b76528674a493ee323c0bc4c8a6d92074768e7d3cdd6fce9",
+      "entry_sha256": "cc18548f3519dac16703965f2b43b0e181799c47366107a04ab765a2c70bd3fc"
+    }
+  ],
+  "summary": {
+    "tasks": 1,
+    "seeds": 3,
+    "expected_runs": 3,
+    "unknown": [],
+    "per_seed_percent": {
+      "41": 0.0,
+      "42": 0.0,
+      "43": 0.0
+    },
+    "any_medal_percent": 0.0,
+    "sem_percentage_points": 0.0
+  }
+}

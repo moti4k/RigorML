@@ -111,6 +111,8 @@ def _panels(records):
     for row in records:
         if not isinstance(row, Mapping) or "traits" not in row:
             raise ValueError("Expected paired records with task traits")
+        if row.get("scope", "development") not in ("development", "development_only"):
+            raise ValueError("Only paired development records may train the router")
         family = _identifier(row.get("family"))
         task = _identifier(row.get("task_id", family))
         if owners.setdefault(task, family) != family:
@@ -120,7 +122,7 @@ def _panels(records):
             raise ValueError("Use a nonnegative integer seed")
         traits = _traits(row)
         name = row.get("specialist")
-        if name not in _eligible(traits):
+        if not isinstance(name, str) or (name != "general" and name not in _eligible(traits)):
             raise ValueError("Compare an eligible specialist with the implicit general baseline")
         key = (family, task, seed)
         context = _context(row)
@@ -132,6 +134,8 @@ def _panels(records):
         if type(valid) is not bool:
             raise ValueError("Specify a boolean validity flag")
         gain = _gain(row.get("gain")) if valid else -1.
+        if name == "general" and (gain != 0. or row.get("probe_gain") is not None):
+            raise ValueError("An explicit general baseline must be valid and have zero gain")
         panel["outcomes"][name] = (gain, valid)
         if row.get("probe_gain") is not None:
             panel["probe_gains"][name] = _gain(row["probe_gain"])
@@ -271,6 +275,8 @@ def evaluate_routes(records):
     gain is absent. Normalize paired gains to [-1, 1] with positive meaning better.
     Optional probe_gain must come from separate development trials. Use the same
     total budget including analysis and any probes, and the same release throughout.
+    A scope label, if supplied, must be development or development_only. Include
+    a general record with gain=0 for tasks without a measured specialist.
     Never pass confirmation or test scores into live routing.
 
     Policies include general, static, learned, and probe when available. Counts

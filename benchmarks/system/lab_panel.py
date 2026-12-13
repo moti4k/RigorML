@@ -2,7 +2,6 @@
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-import json
 import time
 
 from ml_system import lab

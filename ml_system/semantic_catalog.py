@@ -3,6 +3,7 @@
 import csv
 from collections import defaultdict
 from functools import lru_cache
+from hashlib import sha256
 import json
 import re
 from urllib.parse import unquote, urlsplit
@@ -17,6 +18,9 @@ _PANELS = {
     "held-repository-agent-evaluation": "gemma-4-developer-agent-competition",
     "brightness-normalized-foreground-shape": "cdnet",
     "symmetric-position-pooling": "deepchrome e047",
+    "retrieved-hard-negatives": "beir scifact fiqa",
+    "train-only-privileged-targets": "kneemri",
+    "group-convolution-versus-augmentation": "cifar-10",
     "deterministic-capped-text-vocabulary": "nlp-getting-started spam sentiment",
     "fixed-depth-sparse-dense-fusion": "beir scifact fiqa arguana",
     "label-conditional-row-likelihood": "bank-marketing magic credit-g",
@@ -31,7 +35,13 @@ _FAMILIES = (
     "m4 m4-forecasting",
     "airline-s6e10 playground-series-s6e10",
     "pizza random-acts-of-pizza",
-    "nomad2018 nomad2018-predict-transparent-conductors",
+    "nomad nomad2018 nomad2018-predict-transparent-conductors",
+    "eedi eedi-mining-misconceptions-in-mathematics",
+    "optiver optiver-trading-at-the-close optiver-realized-volatility-prediction",
+    "rsna rsna-knee-abnormality-detection",
+    "nfl nfl-player-contact-detection",
+    "arc-agi-2 arc-prize-2026-arc-agi-2",
+    "cifar10 cifar-10",
     "insults detecting-insults-in-social-commentary",
     "cactus aerial-cactus-identification",
     "otto otto-recommender-system",
@@ -49,6 +59,7 @@ def _key(value):
     if "://" in path:
         parts = urlsplit(path)
         path = (parts.hostname or "").removeprefix("www.") + parts.path
+        path = path.removeprefix("dx.doi.org/").removeprefix("doi.org/")
         path = path.replace("raw.githubusercontent.com/", "github.com/").replace("/blob/", "/")
         paper = re.match(r"(?:export\.)?arxiv.org/(?:abs|pdf|html)/(\d+\.\d+)", path)
         if paper:
@@ -62,7 +73,10 @@ def exclusion_keys(exclude):
     for value in values:
         match = re.search(r"kaggle\.com/(?:c|competitions)/([^/?#]+)", value, re.I)
         if match:
+            keys.discard(_key(value))
             keys.add(_key(match[1]))
+        if value.lower().startswith(("kaggle:", "mle-bench:", "sha256:", "doi:")):
+            keys.add(_key(value.split(":", 1)[1]))
     for family in _FAMILIES:
         names = set(family.split())
         if keys & names:
@@ -77,6 +91,10 @@ def _reference(entry):
     for name in ("source_sha256", "snapshot_sha256", "normalized_text_sha256", "sha256", "snapshot_url"):
         if node.get(name):
             identities.append(node[name])
+    if node.get("doi"):
+        identities.append(node["doi"])
+    if node.get("id") and "evidence" not in node:
+        identities.append("paper:" + node["id"])
     return tuple(identities)
 
 
@@ -104,6 +122,7 @@ def _catalog():
             nodes = {node["id"]: node for node in graph["nodes"]}
             for node in nodes.values():
                 primary[slug].update(_reference(node))
+                primary[slug].add(graph["rank_evidence"])
                 before = [nodes[step]["method"] for step in node["requires"]]
                 predecessors[slug, graph["rank"], node["id"]] = before
                 key = node["stage"] + ":" + node["method"]
@@ -114,8 +133,8 @@ def _catalog():
         key = card["id"]
         refs = [_reference(entry) for entry in card["evidence"]]
         if "transfer_report" in card:
-            path = (directory / card["transfer_report"]).resolve().relative_to(directory.parents[1])
-            refs.append((str(path),))
+            path = (directory / card["transfer_report"]).resolve()
+            refs.append((str(path.relative_to(directory.parents[1])), sha256(path.read_bytes()).hexdigest()))
         steps = [step for entry in card["evidence"] if "node" in entry
                  for step in predecessors[entry["competition"], entry["rank"], entry["node"]["id"]]]
         sources = card["competitions"] + _PANELS.get(key, "").split()
@@ -140,6 +159,10 @@ def _catalog():
         for trial in json.loads(path.read_bytes())["trials"]:
             # The task files and source manifests describe inputs. Cite the measured results.
             evidence = [e for e in trial["evidence"] if "results" in e["path"] or "/reports/" in e["path"]]
+            for artifact in evidence:
+                path = directory.parents[1] / artifact["path"]
+                if sha256(path.read_bytes()).hexdigest() != artifact["sha256"]:
+                    raise ValueError(f"Trial evidence has changed for {trial['id']}")
             refs = [_reference(e) for e in evidence + trial.get("references", [])]
             for source in trial["sources"]:
                 primary[source].update(refs[0])
@@ -150,6 +173,17 @@ def _catalog():
                                 experiment, trial["terms"], trial["scope"], trial["sources"], refs,
                                 trial["requires"], trial.get("conflicts", []), parent=parent,
                                 decision=trial["decision"]))
+    for card in json.loads((directory.parent / "system/lab-transfers.json").read_bytes()):
+        refs = [(card["source"], card["source_sha256"]), (card["paper"],), (card["evidence"],)]
+        for ref in refs:
+            primary[card["contest"]].update(ref)
+        record = _record("transfer:"+card["id"], card["method"], card["title"], card["mechanism"],
+                         card["experiment"], " ".join(card["terms"]), card["scope"]+" "+card["failure"],
+                         [card["contest"]], refs, requires=card["requires"], steps=card["stages"][:-1])
+        record.update(stages=card["stages"], evidence_type="reviewed_code", rank=card["rank"])
+        rows.append(record)
+    for row in rows:
+        row["sources"] = list(dict.fromkeys(ref[0] for ref in row["references"]))
     return rows, aliases, primary
 
 
@@ -180,5 +214,13 @@ def allowed_rows(keys=()):
         if blocked.intersection(map(_key, names)):
             removed.add(row["id"])
             copies.add(_key(row["mechanism"]))
-    return [row for row in rows if row["id"] not in removed and row["parent"] not in removed
-            and _key(row["mechanism"]) not in copies]
+    # The same abstract can be attached to a second study. A withheld derivative
+    # can itself have both copies and children.
+    previous = -1
+    while previous != len(removed):
+        previous = len(removed)
+        for row in rows:
+            if row["parent"] in removed or _key(row["mechanism"]) in copies:
+                removed.add(row["id"])
+                copies.add(_key(row["mechanism"]))
+    return [row for row in rows if row["id"] not in removed]

@@ -22,6 +22,9 @@ def codex(packet, instruction, fields, *, model=None, timeout=240, effort="high"
               + instruction + "\n" + json.dumps(packet, ensure_ascii=False, allow_nan=False))
     schema = {"type": "object", "additionalProperties": False, "required": list(fields),
               "properties": {k: {"type": "string"} for k in fields}}
+    if "recipe" in fields:
+        schema["properties"]["recipe"]["enum"] = list(packet["options"])
+        schema["properties"]["reference"]["enum"] = ["none", *(h["id"] for h in packet.get("evidence", []))]
     started = monotonic()
     with tempfile.TemporaryDirectory(prefix="ml-proposal-") as tmp:
         schema_file, output = Path(tmp) / "schema.json", Path(tmp) / "answer.json"
@@ -53,7 +56,7 @@ def packets(brief, profile, options, rules, exclude, *, route_mode="auto", histo
     from .specialists import route
     routing = route(profile, history=history, mode=route_mode)
     neutral = {k: profile[k] for k in ("task", "metric", "rows", "split", "traits")}
-    neutral.update(brief=brief, observations=profile["observations"][:12], options=list(options))
+    neutral.update(brief=brief, observations=profile["observations"][:12], options={key: spec.hypothesis for key, spec in options.items()})
     # No bibliography, previous policy, branch suggestions, lineage, scores or file handles in A.
     a = json.loads(json.dumps(neutral))
     topics = [brief, *routing.get("queries", [])[:2], *rules.get("queries", [])[:2]]
@@ -92,21 +95,23 @@ def order(packet, branch):
     return rank
 
 
-# A source motivates a test, never a claim that its authors ran our local implementation.
-MATCHES = {
-    "hist_": ("boost", "partition", "categor", "tree"),
-    "lab_local": ("kernel", "similarity", "neighbor", "distance"),
-    "extra_trees": ("tree", "interact", "forest"),
-    "text_": ("tf-idf", "ngram", "n-gram", "token", "character", "subword"),
-    "lab_boundary": ("ngram", "n-gram", "character", "subword"),
-    "lab_shape": ("spline", "additive", "extrapolat"),
-    "linear_": ("rare", "categor", "linear"),
+# Require a compatible mechanism. A source on splitting neighbors cannot justify a kernel.
+MECHANISMS = {
+    "hist_ordinal": {"gradient-boosting", "histogram-gradient-boosting", "tabular-trees"},
+    "hist_frequency": {"frequency-encoding", "category-frequency", "count-encoding"},
+    "extra_trees_ordinal": {"random-forest", "extra-trees", "tree-ensemble"},
+    "text_word_char": {"mixed-word-character-features", "C73-mixed", "word-and-character-features"},
+    "lab_boundary": {"character-ngrams", "char-ngram", "subword-features"},
+    "lab_local": {"rbf-kernel", "kernel-approximation", "kernel-svm"},
+    "lab_shape": {"spline-features", "additive-splines"},
+    "linear_rare": {"rare-category-pooling", "rare-category-grouping"},
 }
 
 
 def affinity(recipe, hit):
-    words = " ".join(str(hit.get(k)) for k in ("mechanism", "title", "method")).lower()
-    return any(recipe.startswith(prefix) and any(t in words for t in tags) for prefix, tags in MATCHES.items())
+    """Distinguish a citation for a specific implementation from a distant analogy."""
+    identities = {hit.get("id", "").split(":")[-1], hit.get("method")}
+    return not hit.get("missing") and bool(identities & MECHANISMS.get(recipe, set()))
 
 
 def propose(packet, branch, options, *, engine="offline", model=None):
@@ -116,12 +121,15 @@ def propose(packet, branch, options, *, engine="offline", model=None):
     if engine == "codex":
         instruction = ("Return one feasible non-control recipe from options. Describe a causal or statistical "
                        "mechanism, observed pattern, a precise refutation test, and a transfer limitation. "
-                       "Use only an attached evidence ID as reference or 'none' for an independent idea.")
+                       "Do not invent features or tuning beyond that recipe. Use only a listed reference ID or none.")
         proposal, cost = codex(packet, instruction, fields, model=model)
     else:
         ranked = list(dict.fromkeys(k for k in [*order(packet, branch), *options] if k in options))
+        avoid = set(packet.get("skill", {}).get("deprioritize", []))
+        avoid.update(r["recipe"] for r in packet.get("lessons", []) if r["gain"] < 0)
+        ranked.sort(key=lambda r: r in avoid)
         hits = packet.get("evidence", [])
-        matched = [(key, h) for h in hits for key in ranked if affinity(key, h)]
+        matched = [(key, h) for h in hits for key in ranked if key not in avoid and affinity(key, h)]
         key, hint = (matched[0] if matched and not packet.get("skill", {}).get("prefer")
                      and not packet.get("lessons") else (ranked[0], None))
         hint = hint or next((h for h in hits if affinity(key, h)), None)
@@ -137,4 +145,6 @@ def propose(packet, branch, options, *, engine="offline", model=None):
     ref = proposal["reference"]
     if proposal["recipe"] not in options or (ref != "none" and ref not in sources):
         raise ValueError("Agent selected an unavailable recipe or reference")
-    return dict(**proposal, source=sources.get(ref), agent=cost, packet=digest(packet), branch=branch)
+    # Preserve the agent's rationale without attributing unimplemented extensions to the measured arm.
+    actual = options[proposal["recipe"]].hypothesis
+    return dict(**proposal, tested_hypothesis=actual, source=sources.get(ref), agent=cost, packet=digest(packet), branch=branch)

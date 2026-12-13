@@ -11,6 +11,8 @@ import sys
 ROOT = Path(__file__).resolve().parent
 RESEARCH = ROOT / "benchmarks/campaign"
 COMMANDS = {
+    "lab": ("ml_system.lab", "Compare independent data and research proposals with a protected control"),
+    "evolve": ("ml_system.evolution", "Test versioned research policies on disjoint source families"),
     "demo": ("benchmarks.system.workflow_demo", "Train and verify an offline example"),
     "run": ("ml_system.workflow", "Evaluate a CSV, retrieval or image contract"),
     "challenge": ("ml_system.challenge", "Keep a fitted original and test improvements on separate data"),
@@ -25,7 +27,7 @@ COMMANDS = {
     "forecast": ("ml_system.forecast", "Forecast a daily series or backtest a horizon"),
     "submission": ("ml_system.submission", "Refit and replay a local competition CSV"),
     "solutions": ("ml_system.campaign.solutions", "Explore ranked approaches and compare teams offline"),
-    "index": ("ml_system.campaign.research_index", "Search methods and ranked pipelines"),
+    "index": ("ml_system.campaign.scoped_index", "Search methods and ranked pipelines"),
     "evidence": ("ml_system.campaign.trial_lookup", "Find transfer tests, outcomes and papers"),
     "effects": ("ml_system.campaign.effects", "Compare reported gains and failures in ranked team writeups"),
     "atlas": ("ml_system.campaign.atlas", "Explore code paths and team reports in an offline HTML file"),
@@ -109,6 +111,25 @@ def brief(args):
     from ml_system.campaign import briefing
     if not args.text.strip() or args.limit < 1:
         raise ValueError("Provide a nonempty brief and a positive limit")
+    if getattr(args, "semantic", False):
+        from ml_system.semantic import retrieve
+        if args.source != "all" or args.with_trials:
+            raise ValueError("Semantic retrieval already includes all source types and local trials")
+        if set(args.available) & set(args.unavailable):
+            raise ValueError("Contradictory capabilities")
+        items = retrieve(args.text, profile={"available": args.available, "unavailable": args.unavailable},
+                         limit=args.limit, exclude=args.exclude)
+        if args.json:
+            print(json.dumps({"matches": items}, indent=2, ensure_ascii=False))
+        elif not items:
+            print("No supported analogy. Keep the data-only hypothesis.")
+        else:
+            for item in items:
+                print(f"## {item['title']} ({item['id']})")
+                print(item["mechanism"], item["experiment"], item["scope"], item["source"], sep="\n")
+                if item["missing"]:
+                    print("Check prerequisites · " + ", ".join(item["missing"]))
+        return
     cards, checksum = briefing.catalog()
     result = briefing.search(cards, args.text, args.available, args.unavailable,
                              source=args.source, limit=args.limit, exclude=args.exclude)
@@ -197,6 +218,7 @@ def main():
     plan.add_argument("--source", choices=("all", "paper", "competition"), default="all")
     plan.add_argument("--limit", type=int, default=2, help="Results per category")
     plan.add_argument("--exclude", action="append", default=[], help="Exclude a source slug from ideas and trials")
+    plan.add_argument("--semantic", action="store_true", help="Hybrid multilingual retrieval with lineage filtering")
     plan.add_argument("--with-trials", action="store_true", help="Include local experiments and failed transfers")
     plan.add_argument("--json", action="store_true", help="Return all evidence fields")
     for command, (_, description) in COMMANDS.items():

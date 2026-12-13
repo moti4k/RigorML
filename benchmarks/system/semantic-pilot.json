@@ -1,0 +1,422 @@
+[
+  {
+    "case": "Q01",
+    "expected": "idea:calendar-release-join",
+    "direct": "Known calendar covariates announced before a demand forecast.",
+    "paraphrase": "Tomorrow's planned road closures have public release times. Can the traffic predictor use them?",
+    "ru": "Как учитывать заранее объявленные праздники при оценке будущего спроса?"
+  },
+  {
+    "case": "Q02",
+    "expected": "idea:hour-by-workingday-profile",
+    "direct": "Hourly forecast for stations with different rush hours on weekends.",
+    "paraphrase": "A gym fills up before work on business days but later every Sunday. Can one linear model represent both patterns?",
+    "ru": "В будни пассажиры ездят утром, а в выходные ближе к обеду. Как разделить эти режимы?"
+  },
+  {
+    "case": "Q03",
+    "expected": "idea:lag-features",
+    "direct": "Build lagged and rolling measurements within every series.",
+    "paraphrase": "Each pump's next reading depends on its own recent levels. No measurements after issuance are known.",
+    "ru": "Для каждого счётчика есть история показаний. Как получить признаки из недавнего прошлого без утечки?"
+  },
+  {
+    "case": "Q04",
+    "expected": "idea:direct-horizon",
+    "direct": "Direct multi-horizon forecasts for the coming week.",
+    "paraphrase": "Can each lead time have a separate predictor so a bad first day never contaminates day seven?",
+    "ru": "Как оценивать каждый срок сразу, чтобы промах в начале не накапливался?"
+  },
+  {
+    "case": "Q05",
+    "expected": "idea:recursive-rollout",
+    "direct": "Recursive forecasting with simulated history.",
+    "paraphrase": "Only tomorrow's estimator fits. Repeatedly supply its own estimates to continue through the rest of the month.",
+    "ru": "Хочу каждый раз подставлять предыдущее предсказание вместо неизвестного наблюдения."
+  },
+  {
+    "case": "Q06",
+    "expected": "idea:aggregate-alignment",
+    "direct": "Reconcile product forecasts to a known hierarchy of totals.",
+    "paraphrase": "Schools predict enrolments independently. Their counts should sum to district estimates.",
+    "ru": "Число пациентов по отделениям должно сходиться с итогом больницы."
+  },
+  {
+    "case": "Q07",
+    "expected": "idea:group-bias-calibration",
+    "direct": "Correct group bias from historical forecast residuals.",
+    "paraphrase": "Some districts systematically overstate consumption by the same percentage each month.",
+    "ru": "В нескольких филиалах оценки постоянно завышены в одинаковое число раз."
+  },
+  {
+    "case": "Q08",
+    "expected": "idea:listwise-reranker",
+    "direct": "Listwise reranking of retrieved documents.",
+    "paraphrase": "Several plausible passages compete for one position. Score the alternatives as a set.",
+    "ru": "Как переставить найденные статьи с учётом всех альтернатив сразу?"
+  },
+  {
+    "case": "Q09",
+    "expected": "idea:retrieved-hard-negatives",
+    "direct": "Train retrieval using hard negatives.",
+    "paraphrase": "The search engine puts very convincing but irrelevant results first. Can they teach it to reject impostors?",
+    "ru": "В выдаче наверху правдоподобные ложные совпадения. Хочу учиться на них."
+  },
+  {
+    "case": "Q10",
+    "expected": "idea:target-pair-mask",
+    "direct": "Target-pair masks in synchronized tracked video.",
+    "paraphrase": "A crowd fills the frame but only two marked players may collide. How can we suppress bystanders?",
+    "ru": "На записи матча нужно выделить силуэты двух интересующих игроков среди остальных."
+  },
+  {
+    "case": "Q11",
+    "expected": "idea:learned-multimodal-stacking",
+    "direct": "Stack tracking and video signals on out-of-fold predictions.",
+    "paraphrase": "Can I combine independent motion-camera scores and wearable trajectories without fitting the combiner on memorized examples?",
+    "ru": "Как объединить выходы анализа ролика и трекера по прогнозам вне обучающих блоков?"
+  },
+  {
+    "case": "Q12",
+    "expected": "idea:group-by-query",
+    "direct": "Keep repeated users in the same validation fold.",
+    "paraphrase": "A patient's repeated visits must never straddle both sides of evaluation.",
+    "ru": "Как не допустить попадания записей одного клиента в разные части проверки?"
+  },
+  {
+    "case": "Q13",
+    "expected": "idea:demo-fit",
+    "direct": "Validate programs against labeled demonstration grids.",
+    "paraphrase": "Several transformations could solve the puzzle. Reject rules that fail even one worked example.",
+    "ru": "Как отсеять правила, которые не воспроизводят показанные пары входа и выхода?"
+  },
+  {
+    "case": "Q14",
+    "expected": "idea:mixed-word-character-features",
+    "direct": "Combine word and character features in noisy short text.",
+    "paraphrase": "Chat messages contain typos, slang and broken spellings. What complements a token dictionary?",
+    "ru": "В коротких отзывах искажены окончания и много опечаток. Чем дополнить обычный словарь?"
+  },
+  {
+    "case": "Q15",
+    "expected": "idea:pool-infrequent-categories",
+    "direct": "Pool infrequent high-cardinality categories.",
+    "paraphrase": "There are thousands of postal codes and most occur only once. Can I share a bucket among them?",
+    "ru": "Как объединить редкие значения категориального признака, чтобы сократить число столбцов?"
+  },
+  {
+    "case": "Q16",
+    "expected": "idea:brightness-normalized-foreground-shape",
+    "direct": "Correct changes in illumination before foreground extraction.",
+    "paraphrase": "In a fixed webcam feed turning on the lights makes an empty room look occupied.",
+    "ru": "На неподвижной камере смена освещения принимается за движение."
+  },
+  {
+    "case": "Q17",
+    "expected": "idea:train-only-privileged-targets",
+    "direct": "Training-only privileged teacher modality.",
+    "paraphrase": "Scans have companion physician reports during fitting but deployment supplies pictures alone.",
+    "ru": "Заключения экспертов есть лишь при обучении. Как передать подсказку модели, видящей только снимок?"
+  },
+  {
+    "case": "Q18",
+    "expected": "idea:finding-specific-spatial-pooling",
+    "direct": "Pool localized visual evidence using an inference-time ROI.",
+    "paraphrase": "A tiny anomaly occupies one known area of a large scan. Global averaging hides it.",
+    "ru": "Дефект занимает маленький участок снимка. Как не потерять его при усреднении?"
+  },
+  {
+    "case": "Q19",
+    "expected": "idea:validated-inference-fallback",
+    "direct": "Inference fallback for a partially failed ensemble.",
+    "paraphrase": "If an expensive stage times out, we still owe a valid prediction for every record.",
+    "ru": "Один участник ансамбля иногда падает. Требуется полный файл ответов."
+  },
+  {
+    "case": "Q20",
+    "expected": "idea:deterministic-capped-text-vocabulary",
+    "direct": "Reproducible capped character vocabulary under tied frequencies.",
+    "paraphrase": "Two computers retain different symbols at the dictionary cutoff when counts are equal.",
+    "ru": "При одинаковых частотах отбор символов на разных машинах даёт разный результат."
+  },
+  {
+    "case": "Q21",
+    "expected": "idea:fixed-depth-sparse-dense-fusion",
+    "direct": "Fuse sparse BM25 and dense passage retrieval at fixed depth.",
+    "paraphrase": "An exact keyword engine and a meaning-based search service both return ranked lists with incompatible score scales.",
+    "ru": "Как совместить ранги поиска по словам и векторного поиска без настройки шкал?"
+  },
+  {
+    "case": "Q22",
+    "expected": "idea:matched-temporal-difference-branch",
+    "direct": "Temporal differences for multiscale numeric sensor sequences.",
+    "paraphrase": "Rapid jumps in pressure may carry information that absolute readings miss.",
+    "ru": "Можно ли добавить изменения показаний за несколько интервалов к исходному сигналу?"
+  },
+  {
+    "case": "Q23",
+    "expected": "idea:aligned-cross-entity-context",
+    "direct": "Pool cross-sectional contemporaneous peer measurements.",
+    "paraphrase": "At each tick the entire fleet reports at once. Can nearby vehicles improve a van's estimate?",
+    "ru": "Датчики на одной площадке видны одновременно. Что дают показания соседей в тот же момент?"
+  },
+  {
+    "case": "Q24",
+    "expected": "idea:ordered-categorical-statistics",
+    "direct": "Ordered categorical target statistics without label reuse.",
+    "paraphrase": "A merchant's risk rate should never include the outcome of the transaction being encoded.",
+    "ru": "Как вычислить долю положительных исходов по продавцу, исключив собственный ответ строки?"
+  },
+  {
+    "case": "Q25",
+    "expected": "idea:boosted-tree-tuning-control",
+    "direct": "Compare tuned boosted trees with neural networks on structured tables.",
+    "paraphrase": "My dense network on medium-sized records needs a fair non-neural challenger.",
+    "ru": "С чем сопоставить нейросеть на обычной таблице при равном времени настройки?"
+  },
+  {
+    "case": "Q26",
+    "expected": "idea:small-data-in-context-tabular",
+    "direct": "Small-sample tabular in-context learning with a pretrained prior.",
+    "paraphrase": "Only a few hundred labeled rows exist. Is there a frozen predictor conditioned on these examples?",
+    "ru": "Для небольшой таблицы можно ли применить готовую модель, передав ей примеры без дообучения?"
+  },
+  {
+    "case": "Q27",
+    "expected": "idea:conformalized-quantile-intervals",
+    "direct": "Conformal prediction intervals around conditional quantiles.",
+    "paraphrase": "Error dispersion changes with demand. Need ranges covering nine of ten future outcomes on average.",
+    "ru": "Нужны границы прогноза разной ширины с заданной долей покрытых ответов."
+  },
+  {
+    "case": "Q28",
+    "expected": "idea:reversible-past-window-normalization",
+    "direct": "Reversible normalization of observed history for shifted series.",
+    "paraphrase": "Devices drift in level and variance. Standardize each available window and later restore its original units.",
+    "ru": "Как убрать сдвиг масштаба во временном окне и вернуть ответ в исходные единицы?"
+  },
+  {
+    "case": "Q29",
+    "expected": "idea:patch-versus-direct-forecast",
+    "direct": "Compare patch transformers and direct linear forecasting.",
+    "paraphrase": "A long history may be cheaper to process in consecutive chunks than sample by sample. Is a simple projection enough?",
+    "ru": "Стоит ли разрезать длинный временной ряд на фрагменты перед вниманием вместо линейной модели?"
+  },
+  {
+    "case": "Q30",
+    "expected": "idea:token-late-interaction",
+    "direct": "Token late interaction in semantic retrieval.",
+    "paraphrase": "Document compression into one vector discards rare query words. Can each term score its best match separately?",
+    "ru": "Как в поиске сравнить каждое слово вопроса с самым близким фрагментом документа?"
+  },
+  {
+    "case": "Q31",
+    "expected": "idea:frozen-visual-linear-probe",
+    "direct": "Linear probe over a frozen visual encoder.",
+    "paraphrase": "We have few labeled photos and a reusable vision backbone. Train only a readout.",
+    "ru": "Можно ли оставить веса готового анализатора снимков и обучить только последний слой?"
+  },
+  {
+    "case": "Q32",
+    "expected": "idea:domain-holdout-probe",
+    "direct": "Evaluate on a held-out domain to diagnose shift.",
+    "paraphrase": "The product is going to a hospital unseen in development. Random patient splits seem optimistic.",
+    "ru": "Система переезжает в неизвестный филиал. Как проверить перенос между площадками?"
+  },
+  {
+    "case": "Q33",
+    "expected": "idea:nb-log-ratios-for-text",
+    "direct": "Class-conditional NB log ratios for sparse text classification.",
+    "paraphrase": "Terms distinctive of one sentiment should carry more weight before fitting a linear separator.",
+    "ru": "Можно ли перевзвесить слова по отношению частот в двух классах до обучения классификатора?"
+  },
+  {
+    "case": "Q34",
+    "expected": "idea:verified-mle-experiment-memory",
+    "direct": "Reuse verified experiment receipts across agent sessions.",
+    "paraphrase": "A restarted researcher repeats failed trials. How can a successor trust the old measurements?",
+    "ru": "После сброса контекста агент дублирует неудачные попытки. Как проверить и сохранить историю?"
+  },
+  {
+    "case": "Q35",
+    "expected": "idea:lagged-cost-market-replay",
+    "direct": "Lagged trading replay with transaction costs.",
+    "paraphrase": "My strategy looks good at quoted prices. Can we replay identical decisions allowing for fees and slow fills?",
+    "ru": "Как пересчитать одни и те же биржевые сделки с задержкой исполнения и комиссиями?"
+  },
+  {
+    "case": "Q36",
+    "expected": "idea:separate-prints-and-book-imbalance",
+    "direct": "Separate order book imbalance and trade print flow.",
+    "paraphrase": "Does queue pressure add anything beyond recently executed volume at the exchange?",
+    "ru": "Как отделить эффект очередей заявок от потока состоявшихся сделок?"
+  },
+  {
+    "case": "Q37",
+    "expected": "idea:aligned-oof-logit-stacking",
+    "direct": "Check row identity in out-of-fold logit stacking.",
+    "paraphrase": "Different learners exported shuffled predictions. How can the second stage avoid mismatched records and in-sample fits?",
+    "ru": "Как сверить порядок объектов перед обучением второго уровня по внешним прогнозам?"
+  },
+  {
+    "case": "Q38",
+    "expected": "idea:partial-output-supervision",
+    "direct": "Mask missing labels in a multi-output loss.",
+    "paraphrase": "Each product has measurements for only some properties. Train one predictor without treating blanks as zeros.",
+    "ru": "У каждого образца известна лишь часть целевых величин. Как обучать общую сеть по заполненным ячейкам?"
+  },
+  {
+    "case": "Q39",
+    "expected": "idea:encoding-invariance-test-time-averaging",
+    "direct": "Average invariant encodings during test-time inference.",
+    "paraphrase": "One molecule can be written as several equivalent strings. Predictions should not depend on spelling.",
+    "ru": "Одну структуру можно записать разными строками. Как снизить зависимость ответа от записи?"
+  },
+  {
+    "case": "Q40",
+    "expected": "idea:confidence-adaptive-inference",
+    "direct": "Early exit based on confidence to reduce inference latency.",
+    "paraphrase": "Let obvious examples finish quickly and spend the remaining layers on uncertain ones.",
+    "ru": "Как остановить вычисления на простых объектах раньше и оставить больше времени трудным?"
+  },
+  {
+    "case": "Q41",
+    "expected": "idea:purge-near-neighbors-across-folds",
+    "direct": "Purge near duplicates across validation groups.",
+    "paraphrase": "Different identifiers hide almost identical objects on opposite sides of the split.",
+    "ru": "Как удалить почти одинаковые объекты по обе стороны разбиения, даже если номера разные?"
+  },
+  {
+    "case": "Q42",
+    "expected": "idea:nonnegative-logit-stacking",
+    "direct": "Constrain logit stacking coefficients to nonnegative weights.",
+    "paraphrase": "An ensemble reverses a good member's ranking after a distribution shift. Prevent negative slopes.",
+    "ru": "Как запретить ансамблю инвертировать вклад полезной модели?"
+  },
+  {
+    "case": "Q43",
+    "expected": "idea:periodic-radial-contact-kernels",
+    "direct": "Periodic radial kernels and atom contacts for crystal regression.",
+    "paraphrase": "The nearest neighbor of an atom may sit across a repeating cell boundary.",
+    "ru": "Как учитывать близость атомов по разные стороны границ периодической ячейки?"
+  },
+  {
+    "case": "Q44",
+    "expected": "idea:shared-vs-independent-forest-partitions",
+    "direct": "Compare shared and separate trees for multiple regression targets.",
+    "paraphrase": "Several complete numeric responses may benefit from identical branch decisions in a forest.",
+    "ru": "Нужны ли общие разбиения деревьев для нескольких полностью измеренных выходов?"
+  },
+  {
+    "case": "Q45",
+    "expected": "idea:dihedral-augmentation-for-square-images",
+    "direct": "Test rotations and reflections on square image tiles.",
+    "paraphrase": "An aerial photo has no preferred north. Should the learner see flipped and quarter-turned copies?",
+    "ru": "У квадратных снимков нет направления вверх. Помогут ли повороты и зеркальные копии?"
+  },
+  {
+    "case": "Q46",
+    "expected": "idea:compare-mbr-and-voted-transcripts",
+    "direct": "Compare transcript voting and minimum edit risk for ASR.",
+    "paraphrase": "Several speech engines heard the same sentence differently. Which wording minimizes expected corrections?",
+    "ru": "Как выбрать расшифровку одной записи из вариантов распознавания речи с наименьшим числом правок?"
+  },
+  {
+    "case": "Q47",
+    "expected": "idea:compare-packing-seeds-and-repair",
+    "direct": "Compare packing seeds with geometric collision repair.",
+    "paraphrase": "Arrange irregular shapes in a tight box. How much does fixing overlaps depend on starting placement?",
+    "ru": "Как проверить способы начальной укладки фигур и исправления пересечений?"
+  },
+  {
+    "case": "Q48",
+    "expected": "idea:measure-position-bias-with-top-window-permutations",
+    "direct": "Measure position bias by permuting a reranker's inputs.",
+    "paraphrase": "The judge prefers whichever answer is shown first. Swap the presentation order while keeping choices intact.",
+    "ru": "Как проверить, не отдаёт ли сортировщик предпочтение первому варианту из-за порядка показа?"
+  },
+  {
+    "case": "Q49",
+    "expected": "idea:matched-event-decoding-with-tolerance-cost",
+    "direct": "Event decoding with timestamp tolerance costs.",
+    "paraphrase": "The detector fires many times around one transition, yet credit depends on proximity to its true onset.",
+    "ru": "На одно событие приходится много пиков. Баллы зависят от допуска по времени."
+  },
+  {
+    "case": "Q50",
+    "expected": "idea:matched-function-preserving-growth",
+    "direct": "Function-preserving expansion of a neural checkpoint.",
+    "paraphrase": "Can we widen the trained network while retaining its exact outputs before more learning?",
+    "ru": "Как увеличить ширину готовой сети, сохранив её начальные ответы?"
+  },
+  {
+    "case": "Q51",
+    "expected": null,
+    "direct": "Summarize a theatre script.",
+    "paraphrase": "Describe a stage play in three sentences.",
+    "ru": "Составь краткий пересказ пьесы."
+  },
+  {
+    "case": "Q52",
+    "expected": null,
+    "direct": "Plan a vacation route through coastal towns.",
+    "paraphrase": "Which beaches are reachable by ferry?",
+    "ru": "Какие острова связаны паромом?"
+  },
+  {
+    "case": "Q53",
+    "expected": null,
+    "direct": "Generate a printable invoice template.",
+    "paraphrase": "Design a blank bill for freelance work.",
+    "ru": "Сделай пустой бланк для выставления счёта."
+  },
+  {
+    "case": "Q54",
+    "expected": null,
+    "direct": "Derive the orbital period of a comet.",
+    "paraphrase": "How long until a distant comet returns?",
+    "ru": "Когда эта комета вернётся к Солнцу?"
+  },
+  {
+    "case": "Q55",
+    "expected": null,
+    "direct": "Design a cake recipe without milk.",
+    "paraphrase": "Suggest a dairy-free dessert.",
+    "ru": "Придумай десерт без молока."
+  },
+  {
+    "case": "Q56",
+    "expected": null,
+    "direct": "What is a good baby name?",
+    "paraphrase": "Suggest a name for a newborn.",
+    "ru": "Как назвать ребёнка?"
+  },
+  {
+    "case": "Q57",
+    "expected": null,
+    "direct": "How to tune a violin?",
+    "paraphrase": "Which string should I adjust first on my fiddle?",
+    "ru": "Как настроить скрипку?"
+  },
+  {
+    "case": "Q58",
+    "expected": null,
+    "direct": "What does a medieval coat of arms signify?",
+    "paraphrase": "Explain heraldic symbolism.",
+    "ru": "Что означают эти геральдические символы?"
+  },
+  {
+    "case": "Q59",
+    "expected": null,
+    "direct": "Estimate uplift in a randomized causal trial with interference.",
+    "paraphrase": "Infer heterogeneous treatment effects under spillovers among neighbors.",
+    "ru": "Нужна причинная оценка эффекта вмешательства с влиянием соседей."
+  },
+  {
+    "case": "Q60",
+    "expected": null,
+    "direct": "Compute a persistent homology barcode.",
+    "paraphrase": "Find topological holes by a filtration of simplicial complexes.",
+    "ru": "Как вычислить персистентные гомологии фильтрации комплексов?"
+  }
+]

@@ -3,7 +3,6 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import ast
-import json
 
 import pandas as pd
 

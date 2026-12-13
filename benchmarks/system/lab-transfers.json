@@ -1,0 +1,122 @@
+[
+  {
+    "id": "mag240m-neighbor-labels",
+    "title": "Use observed neighbor labels on a graph with several relation types",
+    "method": "masked-relational-graph-attention",
+    "mechanism": "R-UniMP adds labels to the features of eligible neighboring nodes while hiding the labels of the whole prediction batch. Separate attention layers process each relation. A learned weight combines their outputs with the node's own representation.",
+    "experiment": "On identical graph snapshots, compare relation-aware models with and without neighbor label embeddings. Hold the sampled edges, model width, initialization and optimizer budget fixed. Report node accuracy by the number of observable labeled neighbors and repeat with shuffled neighbor labels.",
+    "terms": ["node classification", "graph neural network", "heterogeneous graph", "citation network", "label propagation", "typed edges", "message passing", "partially labeled neighbors"],
+    "scope": "BD-PGL placed first on the final MAG240M-LSC test leaderboard at KDD Cup 2021. Its submission combined 30 models. The proposed comparison isolates one component of that system.",
+    "source": "https://github.com/PaddlePaddle/PGL/blob/6dbb47c4559352ea1b1e327ee0039c47095583af/examples/kddcup2021/MAG240M/r_unimp/models/r_unimp.py#L141-L179",
+    "source_sha256": "8ae35be60b5eaabf9d30b5be8bdf7c210f044d6d60cc6b96040bc159662b42d5",
+    "paper": "https://ogb.stanford.edu/paper/kddcup2021/mag240m_BD-PGL.pdf",
+    "contest": "kdd-cup-2021-mag240m-lsc",
+    "rank": 1,
+    "requires": ["typed-graph-edges", "observable-neighbor-labels", "supervised-classification"],
+    "stages": [
+      "Sample a neighborhood around the batch of target nodes.",
+      "Remove all batch nodes from the set of neighbors eligible to contribute training labels.",
+      "Combine each eligible neighbor's label embedding with its node features.",
+      "Apply graph attention separately to each edge type.",
+      "Weight the relation outputs and the residual path, then classify the target nodes."
+    ],
+    "evidence": "https://ogb.stanford.edu/kddcup2021/results/",
+    "failure": "Future edges or unavailable neighbor labels leak outcomes. Rebuild the graph and label mask at each cutoff. An isolated node may receive no usable label signal."
+  },
+  {
+    "id": "dcase23-recording-devices",
+    "title": "Simulate microphone changes during acoustic scene training",
+    "method": "device-impulse-response-augmentation",
+    "mechanism": "A random microphone response filters recordings from a reference device. The filtered waveform keeps the original scene label. A small student learns from both the labels and a teacher ensemble while hearing several versions of the recording channel.",
+    "experiment": "Use identical student initializations, teacher logits and training budgets. Toggle only the waveform filter. Keep all recordings of a scene together, reserve unseen devices, and compare macro accuracy by device alongside model size and multiply-accumulate count.",
+    "terms": ["audio classification", "microphone mismatch", "acoustic scene", "cross-device generalization", "waveform convolution", "impulse response", "distillation", "mobile inference"],
+    "scope": "Schmid_CPJKU_task1_2, the CP-Mobile entry with base width 16, placed first in DCASE 2023 Task 1 on the combined accuracy and complexity ranking. Other systems achieved higher raw accuracy.",
+    "source": "https://github.com/fschmid56/cpjku_dcase23/blob/2e20abaa64264f227c50696e5a43d4c706543ff4/datasets/dcase23.py#L96-L119",
+    "source_sha256": "846fbb247f8a868386768834829040135fe9476d2c168127be94b6552572bdcd",
+    "paper": "https://dcase.community/documents/challenge2023/technical_reports/DCASE2023_Schmid_28_t1.pdf",
+    "contest": "dcase-2023-task-1",
+    "rank": 1,
+    "requires": ["audio-waveforms", "source-identifier", "device-impulse-responses", "teacher-logits", "domain-group-labels"],
+    "stages": [
+      "Attach the teacher predictions to each training clip.",
+      "Select a random device response for a subset of clips recorded on the reference microphone.",
+      "Convolve the waveform and truncate the result to the original clip length.",
+      "Compute mel features and train the student with label and distillation losses.",
+      "Fine-tune with quantization-aware training and evaluate the integer model."
+    ],
+    "evidence": "https://dcase.community/challenge2023/task-low-complexity-acoustic-scene-classification-results",
+    "failure": "This augmentation can erase the target when the task is to recognize the device itself. Distortion also becomes misleading if the available filters poorly represent deployment microphones."
+  },
+  {
+    "id": "ntire17-bicubic-views",
+    "title": "Align eight super-resolved views before averaging pixels",
+    "method": "inverse-transform-self-ensemble",
+    "mechanism": "The same image restoration network processes eight orientations. Reversing the spatial transforms on the high-resolution outputs puts corresponding pixels at common coordinates before averaging.",
+    "experiment": "Freeze one checkpoint and evaluate one, four and eight views on the same held images. Match tile overlap and boundary cropping. Report paired peak signal-to-noise ratio changes, latency and peak memory separately for each degradation process.",
+    "terms": ["image restoration", "single image super resolution", "bicubic downsampling", "test time augmentation", "dihedral symmetry", "flip", "transpose", "pixel alignment"],
+    "scope": "SNU_CVLab's limbee entry ranked first for bicubic 2× enlargement by PSNR in NTIRE 2017 Track 1. The rank applies to that scale and submission.",
+    "source": "https://github.com/limbee/NTIRE2017/blob/db34606c2844e89317aac8728a2de562ef1f8aba/code/utils.lua#L341-L385",
+    "source_sha256": "ef431177d243dfd8f9d56b1e8735fc1c3b87686b99b5454480b3fa930f0bc964",
+    "paper": "https://openaccess.thecvf.com/content_cvpr_2017_workshops/w12/papers/Lim_Enhanced_Deep_Residual_CVPR_2017_paper.pdf",
+    "contest": "ntire-2017-super-resolution-track-1-x2",
+    "rank": 1,
+    "requires": ["image-input", "runnable-base-model", "symmetric-downsampling", "aligned-reference-images", "inference-budget"],
+    "stages": [
+      "Construct the original view, the horizontal and vertical flips, and the double flip.",
+      "Transpose each of those four views.",
+      "Apply the same upscaler to all eight inputs.",
+      "Undo each transpose and flip on the corresponding high-resolution output.",
+      "Average the aligned pixel values."
+    ],
+    "evidence": "https://openaccess.thecvf.com/content_cvpr_2017_workshops/w12/papers/Timofte_NTIRE_2017_Challenge_CVPR_2017_paper.pdf#page=3",
+    "failure": "Directional blur, asymmetric sampling or a displaced crop can break the assumed symmetry. Averaging misregistered outputs can blur detail. The additional passes may also exceed the latency limit."
+  },
+  {
+    "id": "recsys21-later-window",
+    "title": "Train a second engagement model on a later labeled period",
+    "method": "temporal-stacking",
+    "mechanism": "First-stage trees and neural networks predict several actions for each user and item pair. Their separate predictions and features from the later labeled window become inputs to boosted trees that learn how to combine the signals.",
+    "experiment": "At each rolling cutoff, train the base models on the earliest block and the stacker on the next labeled block. On a third untouched block, compare the stacker with an equal-weight blend of the same base outputs. Measure relative cross entropy, precision-recall area by action and inference cost.",
+    "terms": ["recommendation", "engagement prediction", "multi-target classification", "user item pairs", "delayed labels", "temporal drift", "stacking", "second stage boosting"],
+    "scope": "Deotte, Liu, Schifferer and Titericz won the general RecSys Challenge 2021 leaderboard. The organizers released validation labels for further training. The authors describe the accelerated GPU inference implementation as later work.",
+    "source": "https://github.com/NVIDIA-Merlin/competitions/blob/0fdc5dc553899bd76bc1112631d825803c5ceb8e/RecSys2021_Challenge/01_training/stage2/benny/100-te-train/03-add-pred-alt.py#L34-L86",
+    "source_sha256": "c086db530492856c71ca35c89df9ee1d2895527093a914c7deb9575d8f2d249e",
+    "paper": "https://github.com/NVIDIA-Merlin/competitions/blob/0fdc5dc553899bd76bc1112631d825803c5ceb8e/RecSys2021_Challenge/GPU-Accelerated-Boosted-Trees-and-Deep-Neural-Networks-for-Better-Recommender-Systems.pdf",
+    "contest": "recsys-challenge-2021-general",
+    "rank": 1,
+    "requires": ["time-order", "candidate-identity", "multiple-targets", "intermediate-predictions", "independent-outer-holdout"],
+    "stages": [
+      "Fit three boosted tree systems and three neural networks on the original training period.",
+      "Produce action probabilities for pairs in the released validation period.",
+      "Join the six prediction tables by user and tweet identifiers.",
+      "Train two additional boosted tree systems on the released labels, features and base predictions.",
+      "Combine their predictions for each engagement type."
+    ],
+    "evidence": "https://recsys.acm.org/challenges/",
+    "failure": "The stacker needs a separate labeled window with outcomes known before scoring. Reusing the final evaluation period, joining on colliding keys or constructing target statistics from the row being scored contaminates the comparison."
+  },
+  {
+    "id": "mushroom25-english-spans",
+    "title": "Locate unsupported answer spans by checking individual claims",
+    "method": "retrieval-grounded-claim-verification",
+    "mechanism": "HalluSearch decomposes an answer into factual statements tied to the original wording. Its notebook retrieves context for the input question and asks a verifier to localize contradictions. It maps the returned substrings back to character offsets.",
+    "experiment": "Use a fixed retrieval snapshot, the same verifier and equal token budgets. Compare direct span labeling with explicit claim splitting on held questions. Measure character intersection over union and report retrieval misses separately. Abstain when independent evidence is unavailable.",
+    "terms": ["language model hallucinations", "fact checking", "retrieval augmented generation", "unsupported claims", "answer verification", "contradiction", "character spans", "text grounding"],
+    "scope": "HalluSearch ranked fourth by English span IoU in SemEval 2025 Task 3, Mu-SHROOM. The published system also allows generated fallback context. The proposed test requires independent evidence instead.",
+    "source": "https://github.com/m-abdallah98/HalluSearch/blob/11e3a3beff10c76ea576f76b1a5db6630c3b0278/HalluSearch_pipeline_experiments.ipynb?plain=1#L925-L967",
+    "source_sha256": "16baa56ccdeb42281f7dfe12dd641704929b67a2f2f74bfcdbb02fa9c2558963",
+    "paper": "https://aclanthology.org/2025.semeval-1.189/",
+    "contest": "semeval-2025-task-3-mu-shroom-english",
+    "rank": 4,
+    "requires": ["text-input", "retrieval", "labeled-document-spans", "multi-stage-inference"],
+    "stages": [
+      "Split the generated answer into statements while retaining their original substrings.",
+      "Search with the original question and retry with keywords if needed.",
+      "Use the retrieved text or the notebook's generated fallback as verification context.",
+      "Ask a verifier to identify minimal contradictory substrings.",
+      "Find matching character offsets in the original answer and produce hard and soft spans."
+    ],
+    "evidence": "https://aclanthology.org/2025.semeval-1.322.pdf#page=21",
+    "failure": "A generated fallback can repeat the original error. A search miss supplies no evidence of falsehood. The notebook's first substring match can attach the label to the wrong occurrence when a phrase repeats."
+  }
+]

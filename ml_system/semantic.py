@@ -50,7 +50,10 @@ def _fit(documents):
 
 @lru_cache(maxsize=3)
 def _index(keys):
-    rows = allowed_rows(keys)
+    records = allowed_rows(keys)
+    # Prefer the synthesis if a terse graph node has exactly the same method.
+    curated = {row["method"] for row in records if row["id"].startswith("idea:")}
+    rows = [r for r in records if r["id"].startswith("idea:") or r["method"] not in curated]
     if not rows:
         return None
     documents = list(map(_terms, rows))
@@ -70,6 +73,19 @@ def _project(space, tokens):
     # matches in otherwise unrelated queries.
     coverage = query.nnz / max(1, len(set(tokens)))
     return query, (docs @ query.T).toarray().ravel(), np.sqrt(coverage)
+
+
+def _coherent(space, tokens, hybrid):
+    """Two distinct clues must meet in some document for a multiword request."""
+    unique = sorted(set(tokens))
+    if not unique:
+        return False
+    if len(unique) == 1:
+        return True
+    encoder, docs = space
+    clues = [list(concepts([t])) if hybrid else [t] for t in unique]
+    matches = docs @ encoder.transform(clues).T
+    return matches.getnnz(axis=1).max() >= 2
 
 
 def _semantic_scores(index, tokens):
@@ -104,13 +120,15 @@ def _rank(text, profile, exclude, limit, hybrid):
     index = _index(exclusion_keys(exclude))
     if index is None:
         return []
-    rows, literal, *_ = index
+    rows, literal, semantic, *_ = index
+    if not _coherent(semantic if hybrid else literal, tokens + context, hybrid):
+        return []
     _, exact, coverage = _project(literal, tokens)
     score = exact * coverage
     channels = {"lexical": score}
     if hybrid:
         expanded, latent = _semantic_scores(index, tokens)
-        positions = {t: i for i, t in enumerate(concepts(tokens))}
+        positions = {t: i for i, token in enumerate(tokens) for t in concepts([token])}
         order = np.array([_ordered_pair(row, positions) for row in rows])
         score = 0.32 * score + 0.43 * expanded + 0.20 * latent + 0.05 * order
         channels.update(expanded=expanded, latent=latent, sequence=order)
@@ -129,10 +147,6 @@ def _rank(text, profile, exclude, limit, hybrid):
         if unavailable.intersection(row["requires"]) or available.intersection(row["conflicts"]):
             continue
         overlap = available.intersection(row["requires"])
-        # Projected topics alone are often broad. Require support for the topic from
-        # either the expanded query or the structural profile, never a literal match.
-        if hybrid and max(expanded[i], channels["lexical"][i], channels.get("context", expanded)[i]) < 0.035:
-            continue
         weight = 1.15 if row["id"].startswith(("idea:", "trial:")) else 1.0
         value = float(score[i]) * weight * (1 + 0.08 * min(3, len(overlap)))
         if value >= 0.085:
