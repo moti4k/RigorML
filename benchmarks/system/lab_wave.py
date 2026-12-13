@@ -12,7 +12,7 @@ SOURCES = {
           "accuracy", "Classify a wheat kernel by its measured geometry."),
     182: ("concrete+slump+test.zip", "68d6a6813261bf8ecf79d8d7cc82b665bd5e9e6800c7705a16e671688c78e491",
           "rmse", "Predict fresh concrete slump from the mixture without later test results."),
-    149: ("data.csv", "49e7a61b5b39575fa5570b029b5a33be6732d6824e11e94247f2d333b51a4d53",
+    149: ("statlog+vehicle+silhouettes.zip", "66ca807d5be5e3403cf035a579e85113880c3019d6cde825670deff05a4a71e0",
           "accuracy", "Classify a vehicle silhouette from shape descriptors."),
     252: ("climate+model+simulation+crashes.zip", "fe8c0c2b79d1beedf31fbca2db8a97cec3c1b773ee29ed3357a2ff1dc8dd12d0",
           "log_loss", "Predict the simulation outcome probability from physics settings."),
@@ -30,6 +30,12 @@ def prepare(k, cache):
         df = read(member(raw, "seeds_dataset.txt"), header=None, sep=r"\s+")
     elif k == 182:
         df = read(member(raw, "slump_test.data")).iloc[:, 1:9]
+    elif k == 149:
+        # The CSV mirror contains one shifted line with a numeric target. Preserve all official rows.
+        parts = [member(raw, f"xa{i}.dat").strip() for i in "abcdefghi"]
+        df = read(b"\n".join(parts), sep=r"\s+", header=None)
+        if df.shape != (846, 19) or set(df[18]) != {"bus", "saab", "van", "opel"}:
+            raise ValueError("Unexpected silhouette schema")
     elif k == 252:
         df = read(member(raw, "pop_failures.dat"), sep=r"\s+").drop(columns=["Study", "Run"])
     else:
@@ -37,6 +43,10 @@ def prepare(k, cache):
     df.columns = [f"field{i}" for i in range(len(df.columns)-1)] + ["target"]
     # Remove all exact repeated input signatures independently of output, then shuffle the source order.
     df = df.loc[~df.iloc[:, :-1].astype(float).duplicated(keep=False)]
+    if df.isna().any().any():
+        raise ValueError("Incomplete fields in wave input")
+    if k != 182 and df.target.value_counts().min() < 12:
+        raise ValueError("Insufficient class support")
     data = shuffled(df, f"source-{k}").to_csv(index=False, lineterminator="\n").encode()
     return data, dict(rows=len(df), csv=sha256(data).hexdigest(), **spec)
 
