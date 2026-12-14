@@ -1,0 +1,14 @@
+{
+  "digest": "9a29a6db806107bfeb7c8c1784d851b912401126300bd06dee920fef2329d5a2",
+  "previous": "8643675d91a0f870f43ade4092a04e1a2ea803e9f18d8d9dd21e141da133601a",
+  "record": {
+    "channel": "docs",
+    "finding": "Market events and user-order events have distinct meanings.",
+    "limit": "Historical snapshots carry no private queue position.",
+    "locator": "Market channel and event descriptions",
+    "origin": "Polymarket",
+    "status": "primary",
+    "test": "Count displayed depletion and negative markouts separately.",
+    "url": "https://docs.polymarket.com/market-data/realtime-data"
+  }
+}

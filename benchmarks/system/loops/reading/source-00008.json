@@ -1,0 +1,14 @@
+{
+  "digest": "87c0a1e46f4db3cc00a2d24a155a6cd724823471d2c68638478cf774b1b1f61a",
+  "previous": "c5ee64284fe7d786626b98ba292abb4f39d20dcfbc92f1706284424efc4bbe6a",
+  "record": {
+    "channel": "papers",
+    "finding": "Time-to-fill requires an observation window.",
+    "limit": "Snapshot data cannot establish queue position.",
+    "locator": "Abstract, fill probability over time",
+    "origin": "Survival analysis of limit orders",
+    "status": "primary",
+    "test": "Separate touch, queue proxy and censored cases.",
+    "url": "https://arxiv.org/abs/2306.05479"
+  }
+}

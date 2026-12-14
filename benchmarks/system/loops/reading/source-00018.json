@@ -1,0 +1,14 @@
+{
+  "digest": "a00ff70935c301f44e42641997d3547c1dc95bdc3dd1c43bff9344e2b6de7c16",
+  "previous": "9a29a6db806107bfeb7c8c1784d851b912401126300bd06dee920fef2329d5a2",
+  "record": {
+    "channel": "forums",
+    "finding": "Repeated acceptance on held results raises a selection risk.",
+    "limit": "Community commentary is a lead.",
+    "locator": "Question on retaining rules",
+    "origin": "Cross Validated",
+    "status": "lead",
+    "test": "Check against the original model selection experiments.",
+    "url": "https://stats.stackexchange.com/questions/343946/is-it-ok-to-keep-discard-rules-based-on-the-holdout-set"
+  }
+}

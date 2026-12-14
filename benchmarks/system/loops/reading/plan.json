@@ -1,0 +1,88 @@
+{
+  "digest": "33852006d5477ffe5d8b1921ee6f49afbd9d8b4094812a72505c1c8747b5aa79",
+  "plan": {
+    "acquisition": [
+      "Check missing outcomes, duplicate and related rows, selection effects, availability and license.",
+      "Prioritize gaps with high error contribution. Compare incremental data with a fixed model at matched compute.",
+      "Collect a representative reference sample. Check repeated entities, decisions and feedback effects.",
+      "If free options leave a gap, compare a licensed sample against the same control. Ask for price, coverage, historical availability, revision policy, retention and training rights. Get approval before payment, agreeing to terms or sharing private data."
+    ],
+    "channels": {
+      "analogy": {
+        "queries": [
+          "iterative search, model selection, independent evaluation and market clocks dynamics feedback adaptation control invariant",
+          "iterative search, model selection, independent evaluation and market clocks general failure modes dynamics feedback adaptation control invariant"
+        ],
+        "scope": "Another discipline with the same constraint"
+      },
+      "benchmarks": {
+        "queries": [
+          "iterative search, model selection, independent evaluation and market clocks benchmark evaluation protocol duplicates",
+          "iterative search, model selection, independent evaluation and market clocks general failure modes benchmark evaluation protocol duplicates"
+        ],
+        "scope": "Official dataset card, split, license, grader and scoring population"
+      },
+      "code": {
+        "queries": [
+          "iterative search, model selection, independent evaluation and market clocks implementation benchmark issue reproduction",
+          "iterative search, model selection, independent evaluation and market clocks general failure modes implementation benchmark issue reproduction"
+        ],
+        "scope": "Versioned GitHub or GitLab implementations, issues and tests"
+      },
+      "contests": {
+        "queries": [
+          "iterative search, model selection, independent evaluation and market clocks top solutions negative results public private split",
+          "iterative search, model selection, independent evaluation and market clocks general failure modes top solutions negative results public private split"
+        ],
+        "scope": "Kaggle and other contests, organizer metric and distinct top teams"
+      },
+      "docs": {
+        "queries": [
+          "iterative search, model selection, independent evaluation and market clocks documentation schema release notes",
+          "iterative search, model selection, independent evaluation and market clocks general failure modes documentation schema release notes"
+        ],
+        "scope": "Official versioned interfaces and data definitions"
+      },
+      "forums": {
+        "queries": [
+          "iterative search, model selection, independent evaluation and market clocks failure leakage alternative explanation",
+          "iterative search, model selection, independent evaluation and market clocks general failure modes failure leakage alternative explanation"
+        ],
+        "scope": "Cross Validated, specialist forums and reproductions"
+      },
+      "labs": {
+        "queries": [
+          "iterative search, model selection, independent evaluation and market clocks experiments negative results evaluation budget",
+          "iterative search, model selection, independent evaluation and market clocks general failure modes experiments negative results evaluation budget"
+        ],
+        "scope": "Lab posts and technical reports, including unsuccessful runs"
+      },
+      "papers": {
+        "queries": [
+          "iterative search, model selection, independent evaluation and market clocks ablation limitations replication",
+          "iterative search, model selection, independent evaluation and market clocks general failure modes ablation limitations replication"
+        ],
+        "scope": "Original paper, methods, table, appendix and correction"
+      },
+      "social": {
+        "queries": [
+          "iterative search, model selection, independent evaluation and market clocks replication failed baseline",
+          "iterative search, model selection, independent evaluation and market clocks general failure modes replication failed baseline"
+        ],
+        "scope": "X and public practitioner posts with original timestamps"
+      },
+      "web": {
+        "queries": [
+          "iterative search, model selection, independent evaluation and market clocks counterexample deployment distribution shift",
+          "iterative search, model selection, independent evaluation and market clocks general failure modes counterexample deployment distribution shift"
+        ],
+        "scope": "General search including Google and domain-specific sources"
+      }
+    },
+    "data": "ready",
+    "domain": "general",
+    "mode": "open",
+    "schema": 1,
+    "topic": "iterative search, model selection, independent evaluation and market clocks"
+  }
+}

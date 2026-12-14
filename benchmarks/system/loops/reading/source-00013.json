@@ -1,0 +1,14 @@
+{
+  "digest": "c6bc77b44f20b6d28ab2426385b31ca8d381a87ad933ac8ad4c2a4bd873334ff",
+  "previous": "000a4fe22de5dce05931808efe9c79f2ad9664c37f8fc1bc9220ba0819ef0b91",
+  "record": {
+    "channel": "benchmarks",
+    "finding": "Reported agent scores depend on task coverage and protocol.",
+    "limit": "The local validation panels cannot be placed on this leaderboard.",
+    "locator": "Main table, Any Medal, all 75",
+    "origin": "OpenAI MLE-bench",
+    "status": "primary",
+    "test": "Report external agents separately.",
+    "url": "https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/README.md#leaderboard"
+  }
+}

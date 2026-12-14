@@ -1,0 +1,14 @@
+{
+  "digest": "c6bef10d01e571da6e766e4b356b0d5e5ef7b5e83d1b523d3aae3a0e9b2e1cc3",
+  "previous": "5e7a280bfb26205ece70da7b52b26ca8114c15ac5c0e197b6e5436544e98587e",
+  "record": {
+    "channel": "papers",
+    "finding": "A population of prior versions supports evaluating descendants.",
+    "limit": "Here the proposal is a bounded configuration change.",
+    "locator": "Abstract, agent archive",
+    "origin": "Darwin Goedel Machine",
+    "status": "primary",
+    "test": "Compare versions across distinct task families and retain a rollback point.",
+    "url": "https://arxiv.org/abs/2505.22954"
+  }
+}

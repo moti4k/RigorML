@@ -1,0 +1,14 @@
+{
+  "digest": "238cab61867114f9040302c163ce6d6ef1c8e5549bb6ef81324169eecf03a20d",
+  "previous": "87c0a1e46f4db3cc00a2d24a155a6cd724823471d2c68638478cf774b1b1f61a",
+  "record": {
+    "channel": "contests",
+    "finding": "The original competition compares feature selection on several domains.",
+    "limit": "Only four public validation panels here.",
+    "locator": "Dataset and performance tables",
+    "origin": "NIPS 2003 challenge",
+    "status": "primary",
+    "test": "Evaluate balanced accuracy per task with selection inside folds.",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2004/file/5e751896e527c862bf67251a474b3819-Paper.pdf"
+  }
+}

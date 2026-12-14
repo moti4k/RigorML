@@ -1,0 +1,14 @@
+{
+  "digest": "f6edc7b801070bd6088cee6508917e245bbe3223ad8f546d39740ff80a869250",
+  "previous": "d3be25679a8f1321e785f7046d621fe17ed1d4877b0603b08e9030eabc7764d1",
+  "record": {
+    "channel": "papers",
+    "finding": "Explicit feedback can support iterative edits.",
+    "limit": "Generation benchmarks have a different evaluator.",
+    "locator": "Abstract, feedback and refinement",
+    "origin": "Self Refine",
+    "status": "primary",
+    "test": "Track what changed at each iteration.",
+    "url": "https://arxiv.org/abs/2303.17651"
+  }
+}

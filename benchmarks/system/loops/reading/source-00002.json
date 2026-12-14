@@ -1,0 +1,14 @@
+{
+  "digest": "d3be25679a8f1321e785f7046d621fe17ed1d4877b0603b08e9030eabc7764d1",
+  "previous": "c1ba35b91bf3d960c0b96b0e9db971a59fcd88515d83f2dc1abc7f1e866993b6",
+  "record": {
+    "channel": "papers",
+    "finding": "Repeated leaderboard feedback motivates limiting releases.",
+    "limit": "This experiment does not implement the Ladder algorithm.",
+    "locator": "Leaderboard feedback problem",
+    "origin": "Blum and Hardt",
+    "status": "primary",
+    "test": "Keep held labels behind a separate grading command.",
+    "url": "https://proceedings.mlr.press/v37/blum15.html"
+  }
+}

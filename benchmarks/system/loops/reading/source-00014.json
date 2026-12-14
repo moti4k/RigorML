@@ -1,0 +1,14 @@
+{
+  "digest": "ed70248903cd354e64c2f6eb92beda72012e6e02cec45c0d45e368056a164975",
+  "previous": "c6bc77b44f20b6d28ab2426385b31ca8d381a87ad933ac8ad4c2a4bd873334ff",
+  "record": {
+    "channel": "benchmarks",
+    "finding": "Separate provided train and test splits support a waveform check.",
+    "limit": "Related examples can cross partitions.",
+    "locator": "Wafer split",
+    "origin": "UCR archive",
+    "status": "primary",
+    "test": "Check byte-identical input vectors across splits.",
+    "url": "https://www.timeseriesclassification.com/description.php?Dataset=Wafer"
+  }
+}

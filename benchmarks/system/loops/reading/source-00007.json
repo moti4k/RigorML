@@ -1,0 +1,14 @@
+{
+  "digest": "c5ee64284fe7d786626b98ba292abb4f39d20dcfbc92f1706284424efc4bbe6a",
+  "previous": "3c3137cef8ba7c747236ca8078bd867d48169515d2f562d2c0871283675879db",
+  "record": {
+    "channel": "papers",
+    "finding": "Multiple venues motivate testing incremental information.",
+    "limit": "Historical matching clocks differ from local receive times.",
+    "locator": "Cross-market price formation",
+    "origin": "Albers et al.",
+    "status": "primary",
+    "test": "Lag the added feed while keeping labels fixed.",
+    "url": "https://arxiv.org/abs/2108.09750"
+  }
+}

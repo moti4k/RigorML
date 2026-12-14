@@ -1,0 +1,14 @@
+{
+  "digest": "c1ba35b91bf3d960c0b96b0e9db971a59fcd88515d83f2dc1abc7f1e866993b6",
+  "previous": "33852006d5477ffe5d8b1921ee6f49afbd9d8b4094812a72505c1c8747b5aa79",
+  "record": {
+    "channel": "papers",
+    "finding": "High variance can let the search overfit a validation criterion.",
+    "limit": "Effect sizes depend on sampling and noise.",
+    "locator": "Abstract and model selection experiments",
+    "origin": "Cawley and Talbot",
+    "status": "counter",
+    "test": "Seal a budget ladder and grade together.",
+    "url": "https://jmlr.org/papers/v11/cawley10a.html"
+  }
+}

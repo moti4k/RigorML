@@ -1,0 +1,14 @@
+{
+  "digest": "68b2e234e3c661d38d924d75860c6bd0305a8736a52aae229675a758df42edb3",
+  "previous": "a00ff70935c301f44e42641997d3547c1dc95bdc3dd1c43bff9344e2b6de7c16",
+  "record": {
+    "channel": "web",
+    "finding": "Label acquisition policies matter in sequential data.",
+    "limit": "A survey does not show improvement on this population.",
+    "locator": "Review of active learning for streams",
+    "origin": "Active learning survey",
+    "status": "lead",
+    "test": "Compare targeted labels against a random sample with the same annotation budget.",
+    "url": "https://link.springer.com/article/10.1007/s10994-023-06454-2"
+  }
+}

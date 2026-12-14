@@ -1,0 +1,14 @@
+{
+  "digest": "000a4fe22de5dce05931808efe9c79f2ad9664c37f8fc1bc9220ba0819ef0b91",
+  "previous": "3b302fc7466d955d1d618579455739f76ddb9050430d17455dec5eea9d442419",
+  "record": {
+    "channel": "code",
+    "finding": "A separate search implementation supplies a useful external control.",
+    "limit": "Maximum trials do not equal compute time.",
+    "locator": "README, automated ML",
+    "origin": "FLAML",
+    "status": "primary",
+    "test": "Use the same labels, folds and balanced accuracy.",
+    "url": "https://github.com/microsoft/FLAML"
+  }
+}

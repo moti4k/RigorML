@@ -1,0 +1,14 @@
+{
+  "digest": "2e4d28d2ee7b50128c08010c0500d7be83e1d0ffcbaad21e6d0e56e374a8f7f7",
+  "previous": "ed70248903cd354e64c2f6eb92beda72012e6e02cec45c0d45e368056a164975",
+  "record": {
+    "channel": "labs",
+    "finding": "Persisting progress helps later sessions resume work.",
+    "limit": "Continuity does not guarantee quality.",
+    "locator": "Long-running agent setup",
+    "origin": "Anthropic",
+    "status": "primary",
+    "test": "Interrupt search, resume and compare the decision trace.",
+    "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+  }
+}

@@ -11,6 +11,11 @@ import sys
 ROOT = Path(__file__).resolve().parent
 RESEARCH = ROOT / "benchmarks/campaign"
 COMMANDS = {
+    "research": ("ml_system.fieldwork", "Plan a source review, identify data gaps and audit evidence"),
+    "endurance": ("ml_system.endurance", "Extend a numeric binary classification search from 1 to 16 trials"),
+    "waveform": ("ml_system.specialist", "Preserve a waveform control while searching on complete series"),
+    "advisor": ("ml_system.advisor", "Prioritize classification trials from prior development records"),
+    "lineage": ("ml_system.lineage", "Trace a recursive policy change from proposals to audit predictions"),
     "papers": ("ml_system.papers", "Read paired research claims and register a transfer test"),
     "repair": ("ml_system.repair", "Compare classification repairs against a preserved linear attempt"),
     "crossing": ("ml_system.crossing", "Stress-test six short-horizon rules on recorded quotes"),

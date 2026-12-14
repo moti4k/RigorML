@@ -1,0 +1,14 @@
+{
+  "digest": "3b302fc7466d955d1d618579455739f76ddb9050430d17455dec5eea9d442419",
+  "previous": "519ce9b8c91446865433555301ddca76dbedf7c8903e2c37bc7e8f4c0566a522",
+  "record": {
+    "channel": "code",
+    "finding": "A bounded experiment and fixed evaluator let successive runs be compared.",
+    "limit": "The project trains a language model under a time budget.",
+    "locator": "README, experiment loop",
+    "origin": "Karpathy autoresearch",
+    "status": "primary",
+    "test": "Use fixed candidate budgets and freeze the scoring driver.",
+    "url": "https://github.com/karpathy/autoresearch"
+  }
+}

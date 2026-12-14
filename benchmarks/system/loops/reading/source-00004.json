@@ -1,0 +1,14 @@
+{
+  "digest": "5e7a280bfb26205ece70da7b52b26ca8114c15ac5c0e197b6e5436544e98587e",
+  "previous": "f6edc7b801070bd6088cee6508917e245bbe3223ad8f546d39740ff80a869250",
+  "record": {
+    "channel": "papers",
+    "finding": "Unaided self-correction can degrade reasoning.",
+    "limit": "Language reasoning is a different domain.",
+    "locator": "Abstract, intrinsic self-correction",
+    "origin": "Huang et al.",
+    "status": "counter",
+    "test": "Require an external metric and compare to the unedited choice.",
+    "url": "https://arxiv.org/abs/2310.01798"
+  }
+}

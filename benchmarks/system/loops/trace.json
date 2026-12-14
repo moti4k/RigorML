@@ -1,0 +1,54 @@
+[
+  {
+    "action": "keep",
+    "changes": {
+      "final": 0,
+      "menu": 0,
+      "order": 1,
+      "pairs": 5,
+      "predictions": 0,
+      "score": 0
+    },
+    "level": "knowledge",
+    "replay": true
+  },
+  {
+    "action": "keep",
+    "changes": {
+      "final": 0,
+      "menu": 1,
+      "order": 1,
+      "pairs": 5,
+      "predictions": 0,
+      "score": 0
+    },
+    "level": "skill",
+    "replay": true
+  },
+  {
+    "action": "keep",
+    "changes": {
+      "final": 3,
+      "menu": 3,
+      "order": 3,
+      "pairs": 5,
+      "predictions": 3,
+      "score": 3
+    },
+    "level": "coordination",
+    "replay": true
+  },
+  {
+    "action": "keep",
+    "changes": {
+      "final": 0,
+      "menu": 0,
+      "order": 0,
+      "pairs": 5,
+      "predictions": 0,
+      "score": 0
+    },
+    "level": "proposer",
+    "replay": true
+  }
+]
