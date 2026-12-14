@@ -174,6 +174,9 @@ class Fold:
 
     def predict(self, r):
         d, fit, rows = self.d, self.fit, self.rows
+        if r == Recipe("specialist"):
+            from .specialist import specialist
+            return specialist(self)
         if r == Recipe("linear"):
             return predict(d, self.enc, fit, rows)
         x = self.features(r)

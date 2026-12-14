@@ -82,7 +82,7 @@ def propose(d, domain, primary, picks):
     return proposals
 
 
-def start(d, domain, *, period=12, family, control=None, history=(), deadline=None):
+def start(d, domain, *, period=12, family, control=None, history=(), deadline=None, specialist=False):
     if not family or not isinstance(family, str) or len(family) > 160 or any(c.isspace() for c in family):
         raise ValueError("Supply one stable family ID")
     validate(d, domain, period)
@@ -116,6 +116,15 @@ def start(d, domain, *, period=12, family, control=None, history=(), deadline=No
         picks, regions = screen(s, blocks, profile, oof[parent], errors[parent])
         costs["diagnosis"] = monotonic()-before
     proposals = propose(s, domain, parent, picks)
+    if specialist:
+        from .specialist import applicable
+        if not applicable(d, domain):
+            raise ValueError("Specialist exceeds the registered task or size envelope")
+        proposals["transfer-specialist"] = ("linear" if domain == "table" else "local", Recipe("specialist"), {
+            "table": "Test a small Gaussian process with learned length scales against linear shrinkage.",
+            "waveform": "Combine shape, frequency and dilated filters in a kernel classifier.",
+            "forecast": "Choose ridge shrinkage on past origins for causal lag and periodic features.",
+        }[domain])
     profile_loss = error_profile(s, s.val, oof[parent], errors[parent])
     g = profile["geometry"]
     traits = dict(concentration=round(min(1., profile_loss["top_decile_loss_share"] or 0.), 4),

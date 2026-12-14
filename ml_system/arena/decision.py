@@ -171,14 +171,23 @@ def run(bank, *, policy="adaptive", trials=5, random=0, guard=True, nominations=
     spent += overhead
     # Borrow unused starter time for discovery. Hold back the requested confirmation and export shares.
     cutoff = budget*(SHARES["start"]+SHARES["search"])
-    limit = min(trials, sum(map(len, groups.values()))) if policy != "strong" else 0
+    transfer = int("transfer-specialist" in s["menu"])
+    if transfer:
+        sources["transfer-specialist"] = ["benchmarks/system/arena16/extra/",
+                                           "Cross-family follow-up. Count every fit and retain failed transfers."]
+    limit = min(trials, sum(map(len, groups.values()))+transfer) if policy != "strong" else 0
     tests = max(1, 4*limit+len(launch))
-    while len(tested) < limit and any(groups.values()):
+    while len(tested) < limit and (any(groups.values()) or transfer):
         if elapsed() >= cutoff:
             timed_out.extend(k for ids in groups.values() for k in ids)
+            if transfer:
+                timed_out.append("transfer-specialist")
             break
-        branch = choose(groups, tested, policy)
-        key = groups[branch].pop(0)
+        if transfer and (len(tested) == limit-1 or not any(groups.values())):
+            branch, key, transfer = "transfer", "transfer-specialist", 0
+        else:
+            branch = choose(groups, tested, policy)
+            key = groups[branch].pop(0)
         base, recipe, why = s["menu"][key]
         if base not in launch:
             timed_out.append(key)

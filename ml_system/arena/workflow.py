@@ -40,6 +40,8 @@ def freeze(root, csv, cfg, *, policy="adaptive", gate="guarded", memory=None, li
         raise ValueError("Check time in seconds, number of proposals and gate")
     if policy in ("panel", "direct") and cap == 0:
         raise ValueError("Hosted runs need at least one proposal")
+    if type(cfg.get("specialist", False)) is not bool or (cfg.get("specialist") and (cap < 1 or policy == "strong")):
+        raise ValueError("Reserve a final trial for the requested specialist")
     if transfer and not memory:
         raise ValueError("Experimental transfer needs a development ledger")
     history, head = ledger(memory) if memory else ([], None)
@@ -48,7 +50,7 @@ def freeze(root, csv, cfg, *, policy="adaptive", gate="guarded", memory=None, li
     d = Design(data, spec)
     control = supplied(d, cfg.get("control"))
     state = start(d, cfg["domain"], period=cfg.get("period", 12), family=cfg["family"],
-                  control=control, history=history, deadline=before+budget*SHARES["start"])
+                  control=control, history=history, specialist=cfg.get("specialist", False), deadline=before+budget*SHARES["start"])
     research = search_library(state, cfg.get("exclude", [])) if library else None
     if research:
         state["packet"]["library"] = research

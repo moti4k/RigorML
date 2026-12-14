@@ -42,6 +42,7 @@ def studies(packet):
 def request(packet, role, previous):
     menu = {k: v for k, v in packet["menu"].items()
             if role not in BRANCHES or k.startswith(BRANCHES[role]+"-")}
+    menu.pop("transfer-specialist", None)
     if role in ("skeptic", "engineer"):
         props = [previous[r] for r in BRANCHES]
         menu = {row["id"]: menu[row["id"]] for row in props}

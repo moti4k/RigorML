@@ -1,0 +1,134 @@
+{
+  "SyntheticControl": {
+    "domain": "waveform",
+    "wave": "transfer",
+    "files": {
+      "SyntheticControl.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/SyntheticControl.zip",
+        "sha256": "cebfae7548078e1de26292fd3b12222a3f63812e03a88cdf48ff5e7cca3511e5",
+        "size": 552537
+      }
+    }
+  },
+  "SwedishLeaf": {
+    "domain": "waveform",
+    "wave": "transfer",
+    "files": {
+      "SwedishLeaf.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/SwedishLeaf.zip",
+        "sha256": "4b088db4c24c909dfc24ddb9bdaca45a16be1ae7883b1f25bb254567db3d0287",
+        "size": 2076950
+      }
+    }
+  },
+  "Trace": {
+    "domain": "waveform",
+    "wave": "transfer",
+    "files": {
+      "Trace.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/Trace.zip",
+        "sha256": "46fdce1d24e8a1b823c8461b2b9f2b2333c01d4eb55af33e6a8bfd04e41c6a0f",
+        "size": 795844
+      }
+    }
+  },
+  "ScreenType": {
+    "domain": "waveform",
+    "wave": "transfer",
+    "files": {
+      "ScreenType.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/ScreenType.zip",
+        "sha256": "9b1acf8a4577b81df5af19233c7a347e41eee037ff68782cd5ac87efef1de682",
+        "size": 379543
+      }
+    }
+  },
+  "Worms": {
+    "domain": "waveform",
+    "wave": "transfer",
+    "files": {
+      "Worms.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/Worms.zip",
+        "sha256": "5d027c8f26730fe257af506bd806ab41ca92ead3019d5536c23b52c78f2ee5c9",
+        "size": 2583019
+      }
+    }
+  },
+  "Plane": {
+    "domain": "waveform",
+    "wave": "transfer",
+    "files": {
+      "Plane.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/Plane.zip",
+        "sha256": "7689cc0f02e99c9bf50af573bb67db2b516150906bc4ac430223f73763c58101",
+        "size": 464763
+      }
+    }
+  },
+  "auto_insurance_price": {
+    "domain": "regression",
+    "wave": "transfer",
+    "files": {
+      "auto_insurance_price.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/auto_insurance_price/auto_insurance_price.tsv.gz",
+        "sha256": "244c05ca33384bcdd519ff88fad036ae7140a5438b76a8248401cdc065582ac7",
+        "size": 3835
+      }
+    }
+  },
+  "712_chscase_geyser1": {
+    "domain": "regression",
+    "wave": "transfer",
+    "files": {
+      "712_chscase_geyser1.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/712_chscase_geyser1/712_chscase_geyser1.tsv.gz",
+        "sha256": "9231e5c6bb08d6a7fab8509e4a8330063a5e3da77b75ff3b9dc412557ed3e334",
+        "size": 1031
+      }
+    }
+  },
+  "strogatz_glider1": {
+    "domain": "regression",
+    "wave": "transfer",
+    "files": {
+      "strogatz_glider1.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/strogatz_glider1/strogatz_glider1.tsv.gz",
+        "sha256": "7c4569a2a96861c3cd072b0914286c14a22057f81d1c2ff158a29e5dbc06e749",
+        "size": 10829
+      }
+    }
+  },
+  "first_principles_supernovae_zg": {
+    "domain": "regression",
+    "wave": "transfer",
+    "files": {
+      "first_principles_supernovae_zg.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/first_principles_supernovae_zg/first_principles_supernovae_zg.tsv.gz",
+        "sha256": "9f946159fb4fa4d6351952d89148572682de6c062f14b6c0f401b9479ad277de",
+        "size": 4054
+      }
+    }
+  },
+  "lynx": {
+    "domain": "forecast",
+    "wave": "transfer",
+    "files": {
+      "lynx.csv": {
+        "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/datasets/lynx.csv",
+        "sha256": "0766d4043eb8a20ac83afefff1c78063beff3891571c59e8e38d72503ca86cf1",
+        "size": 1438
+      }
+    }
+  },
+  "USAccDeaths": {
+    "domain": "forecast",
+    "wave": "transfer",
+    "files": {
+      "USAccDeaths.csv": {
+        "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/datasets/USAccDeaths.csv",
+        "sha256": "7eb8927b29341a5abe4420a278e4e21100af1a14212d700a0f296f7462377b29",
+        "size": 1580
+      }
+    }
+  }
+}
