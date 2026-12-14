@@ -1,0 +1,995 @@
+{
+  "driver": "460d9ef67a2a99957629b3b6209e731727ac9ca8471c398f98fdf8a16cc9076e",
+  "trials": {
+    "HouseTwenty-173": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.5,
+              -0.0714285714285714,
+              -0.011904761904761862
+            ],
+            "margin": 0.1255290308372307,
+            "passes": false,
+            "pooled": -0.20000000000000007
+          },
+          "selected": 0
+        },
+        {
+          "budget": 4,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.5,
+              -0.0714285714285714,
+              -0.011904761904761862
+            ],
+            "margin": 0.1255290308372307,
+            "passes": false,
+            "pooled": -0.20000000000000007
+          },
+          "selected": 0
+        },
+        {
+          "budget": 8,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.5,
+              -0.0714285714285714,
+              -0.011904761904761862
+            ],
+            "margin": 0.1255290308372307,
+            "passes": false,
+            "pooled": -0.20000000000000007
+          },
+          "selected": 0
+        },
+        {
+          "budget": 16,
+          "candidate": 14,
+          "comparison": {
+            "gains": [
+              -0.2142857142857143,
+              0.0,
+              -0.011904761904761862
+            ],
+            "margin": 0.05677053897850513,
+            "passes": false,
+            "pooled": -0.07500000000000007
+          },
+          "selected": 0
+        }
+      ],
+      "development_control": 0.925,
+      "receipt": "7c84687efcffa1ad45fc77fe1f54f63af2d5f86514776fceaf96a7455db19dda"
+    },
+    "HouseTwenty-421": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.2857142857142858,
+              -0.23809523809523814,
+              -0.08333333333333337
+            ],
+            "margin": 0.049880178928478326,
+            "passes": false,
+            "pooled": -0.19999999999999996
+          },
+          "selected": 0
+        },
+        {
+          "budget": 4,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.2142857142857144,
+              -0.15476190476190477,
+              -0.08333333333333337
+            ],
+            "margin": 0.030908257792454843,
+            "passes": false,
+            "pooled": -0.1499999999999999
+          },
+          "selected": 0
+        },
+        {
+          "budget": 8,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.2142857142857144,
+              -0.15476190476190477,
+              -0.08333333333333337
+            ],
+            "margin": 0.030908257792454843,
+            "passes": false,
+            "pooled": -0.1499999999999999
+          },
+          "selected": 0
+        },
+        {
+          "budget": 16,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.2142857142857144,
+              -0.15476190476190477,
+              -0.08333333333333337
+            ],
+            "margin": 0.030908257792454843,
+            "passes": false,
+            "pooled": -0.1499999999999999
+          },
+          "selected": 0
+        }
+      ],
+      "development_control": 0.95,
+      "receipt": "a97d97d2671a9543e0b9ac8b8a4237c350a89e42a5b7283ff2f1e41da8324e36"
+    },
+    "HouseTwenty-877": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.1428571428571429,
+              -0.059523809523809534,
+              -0.23809523809523814
+            ],
+            "margin": 0.04212085536531921,
+            "passes": false,
+            "pooled": -0.15000000000000002
+          },
+          "selected": 0
+        },
+        {
+          "budget": 4,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.0714285714285714,
+              0.011904761904761862,
+              -0.16666666666666674
+            ],
+            "margin": 0.04212085536531921,
+            "passes": false,
+            "pooled": -0.07500000000000007
+          },
+          "selected": 0
+        },
+        {
+          "budget": 8,
+          "candidate": 8,
+          "comparison": {
+            "gains": [
+              0.0,
+              0.08333333333333337,
+              -0.08333333333333326
+            ],
+            "margin": 0.039283710065919304,
+            "passes": false,
+            "pooled": -1.1102230246251565e-16
+          },
+          "selected": 0
+        },
+        {
+          "budget": 16,
+          "candidate": 8,
+          "comparison": {
+            "gains": [
+              0.0,
+              0.08333333333333337,
+              -0.08333333333333326
+            ],
+            "margin": 0.039283710065919304,
+            "passes": false,
+            "pooled": -1.1102230246251565e-16
+          },
+          "selected": 0
+        }
+      ],
+      "development_control": 0.9,
+      "receipt": "238ea270ae2ec5d7ac7f58e0070c078b095cc6b2d2e3e94739bce002ba6fd5e9"
+    },
+    "SemgHandGenderCh2-173": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              0.039999999999999813,
+              0.0,
+              0.06999999999999995
+            ],
+            "margin": 0.016555182695279252,
+            "passes": true,
+            "pooled": 0.036666666666666625
+          },
+          "selected": 1
+        },
+        {
+          "budget": 4,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              0.039999999999999813,
+              0.0,
+              0.06999999999999995
+            ],
+            "margin": 0.016555182695279252,
+            "passes": true,
+            "pooled": 0.036666666666666625
+          },
+          "selected": 1
+        },
+        {
+          "budget": 8,
+          "candidate": 5,
+          "comparison": {
+            "gains": [
+              0.039999999999999813,
+              0.009999999999999898,
+              0.09999999999999998
+            ],
+            "margin": 0.02160246899469289,
+            "passes": true,
+            "pooled": 0.04999999999999993
+          },
+          "selected": 5
+        },
+        {
+          "budget": 16,
+          "candidate": 5,
+          "comparison": {
+            "gains": [
+              0.039999999999999813,
+              0.009999999999999898,
+              0.09999999999999998
+            ],
+            "margin": 0.02160246899469289,
+            "passes": true,
+            "pooled": 0.04999999999999993
+          },
+          "selected": 5
+        }
+      ],
+      "development_control": 0.8400000000000001,
+      "receipt": "d75e33b2734f06635e33d468589847ae54fca6c36d0c3076eba4eab432182c5b"
+    },
+    "SemgHandGenderCh2-421": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              0.050000000000000044,
+              -0.05999999999999994,
+              0.019999999999999907
+            ],
+            "margin": 0.026805195737366255,
+            "passes": false,
+            "pooled": 0.0033333333333331883
+          },
+          "selected": 0
+        },
+        {
+          "budget": 4,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              0.050000000000000044,
+              -0.05999999999999994,
+              0.019999999999999907
+            ],
+            "margin": 0.026805195737366255,
+            "passes": false,
+            "pooled": 0.0033333333333331883
+          },
+          "selected": 0
+        },
+        {
+          "budget": 8,
+          "candidate": 7,
+          "comparison": {
+            "gains": [
+              0.07999999999999996,
+              0.07000000000000006,
+              0.0
+            ],
+            "margin": 0.020548046676563254,
+            "passes": true,
+            "pooled": 0.04999999999999993
+          },
+          "selected": 7
+        },
+        {
+          "budget": 16,
+          "candidate": 7,
+          "comparison": {
+            "gains": [
+              0.07999999999999996,
+              0.07000000000000006,
+              0.0
+            ],
+            "margin": 0.020548046676563254,
+            "passes": true,
+            "pooled": 0.04999999999999993
+          },
+          "selected": 7
+        }
+      ],
+      "development_control": 0.8500000000000001,
+      "receipt": "201b28f176cc9ebea51a5242d64868fa3b90e440bff16c7ed29fef2d0b48a027"
+    },
+    "SemgHandGenderCh2-877": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              0.06999999999999995,
+              0.07999999999999996,
+              0.009999999999999898
+            ],
+            "margin": 0.017847087115787804,
+            "passes": true,
+            "pooled": 0.05333333333333323
+          },
+          "selected": 1
+        },
+        {
+          "budget": 4,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              0.06999999999999995,
+              0.07999999999999996,
+              0.009999999999999898
+            ],
+            "margin": 0.017847087115787804,
+            "passes": true,
+            "pooled": 0.05333333333333323
+          },
+          "selected": 1
+        },
+        {
+          "budget": 8,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              0.06999999999999995,
+              0.07999999999999996,
+              0.009999999999999898
+            ],
+            "margin": 0.017847087115787804,
+            "passes": true,
+            "pooled": 0.05333333333333323
+          },
+          "selected": 1
+        },
+        {
+          "budget": 16,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              0.06999999999999995,
+              0.07999999999999996,
+              0.009999999999999898
+            ],
+            "margin": 0.017847087115787804,
+            "passes": true,
+            "pooled": 0.05333333333333323
+          },
+          "selected": 1
+        }
+      ],
+      "development_control": 0.8,
+      "receipt": "fa8f35576ce6d87947b36d13fbce342baf3d36c8f78130e8dd04641616647973"
+    },
+    "ShapeletSim-173": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.5416666666666667,
+              -0.375,
+              -0.33333333333333326
+            ],
+            "margin": 0.051967463705193666,
+            "passes": false,
+            "pooled": -0.45000000000000007
+          },
+          "selected": 0
+        },
+        {
+          "budget": 4,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.375,
+              -0.4166666666666667,
+              0.0
+            ],
+            "margin": 0.10817890227359188,
+            "passes": false,
+            "pooled": -0.30000000000000004
+          },
+          "selected": 0
+        },
+        {
+          "budget": 8,
+          "candidate": 7,
+          "comparison": {
+            "gains": [
+              -0.16666666666666674,
+              -0.16666666666666674,
+              -0.16666666666666663
+            ],
+            "margin": 0.05,
+            "passes": false,
+            "pooled": -0.15000000000000013
+          },
+          "selected": 0
+        },
+        {
+          "budget": 16,
+          "candidate": 7,
+          "comparison": {
+            "gains": [
+              -0.16666666666666674,
+              -0.16666666666666674,
+              -0.16666666666666663
+            ],
+            "margin": 0.05,
+            "passes": false,
+            "pooled": -0.15000000000000013
+          },
+          "selected": 0
+        }
+      ],
+      "development_control": 0.8500000000000001,
+      "receipt": "48154fdc741991ed34af1604c6ce49201ad60868ca0c26bd88ab8eda3ab743a5"
+    },
+    "ShapeletSim-421": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.20833333333333337,
+              -0.5416666666666667,
+              -0.33333333333333337
+            ],
+            "margin": 0.07938161203464005,
+            "passes": false,
+            "pooled": -0.3500000000000001
+          },
+          "selected": 0
+        },
+        {
+          "budget": 4,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.20833333333333337,
+              -0.5416666666666667,
+              -0.33333333333333337
+            ],
+            "margin": 0.07938161203464005,
+            "passes": false,
+            "pooled": -0.3500000000000001
+          },
+          "selected": 0
+        },
+        {
+          "budget": 8,
+          "candidate": 7,
+          "comparison": {
+            "gains": [
+              -0.08333333333333337,
+              -0.25,
+              -0.16666666666666674
+            ],
+            "margin": 0.05,
+            "passes": false,
+            "pooled": -0.15000000000000013
+          },
+          "selected": 0
+        },
+        {
+          "budget": 16,
+          "candidate": 7,
+          "comparison": {
+            "gains": [
+              -0.08333333333333337,
+              -0.25,
+              -0.16666666666666674
+            ],
+            "margin": 0.05,
+            "passes": false,
+            "pooled": -0.15000000000000013
+          },
+          "selected": 0
+        }
+      ],
+      "development_control": 0.8500000000000001,
+      "receipt": "72c3e93bb6134849841d16862eebad2efc710d984ee1aec3497be5a90df0998e"
+    },
+    "ShapeletSim-877": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.45833333333333337,
+              -0.625,
+              -0.6666666666666667
+            ],
+            "margin": 0.05196746370519364,
+            "passes": false,
+            "pooled": -0.55
+          },
+          "selected": 0
+        },
+        {
+          "budget": 4,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.45833333333333337,
+              -0.4166666666666667,
+              -0.5
+            ],
+            "margin": 0.05,
+            "passes": false,
+            "pooled": -0.45000000000000007
+          },
+          "selected": 0
+        },
+        {
+          "budget": 8,
+          "candidate": 6,
+          "comparison": {
+            "gains": [
+              -0.29166666666666674,
+              -0.29166666666666674,
+              -0.5
+            ],
+            "margin": 0.05670115145331429,
+            "passes": false,
+            "pooled": -0.35
+          },
+          "selected": 0
+        },
+        {
+          "budget": 16,
+          "candidate": 6,
+          "comparison": {
+            "gains": [
+              -0.29166666666666674,
+              -0.29166666666666674,
+              -0.5
+            ],
+            "margin": 0.05670115145331429,
+            "passes": false,
+            "pooled": -0.35
+          },
+          "selected": 0
+        }
+      ],
+      "development_control": 0.9,
+      "receipt": "52bfe5a1d9bbc4f2213bb78cb75f2ff33ca9b746ecde4b0c41966b6a7a424c68"
+    },
+    "Wafer-173": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.12539011376220677,
+              -0.1651785714285714,
+              -0.18547549833887045
+            ],
+            "margin": 0.014408510917478582,
+            "passes": false,
+            "pooled": -0.15829251863775962
+          },
+          "selected": 0
+        },
+        {
+          "budget": 4,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              0.0,
+              0.013963870431893621,
+              0.0
+            ],
+            "margin": 0.0038004841547196366,
+            "passes": false,
+            "pooled": 0.00460092931922218
+          },
+          "selected": 0
+        },
+        {
+          "budget": 8,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              0.0,
+              0.013963870431893621,
+              0.0
+            ],
+            "margin": 0.0038004841547196366,
+            "passes": false,
+            "pooled": 0.00460092931922218
+          },
+          "selected": 0
+        },
+        {
+          "budget": 16,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              0.0,
+              0.013963870431893621,
+              0.0
+            ],
+            "margin": 0.0038004841547196366,
+            "passes": false,
+            "pooled": 0.00460092931922218
+          },
+          "selected": 0
+        }
+      ],
+      "development_control": 0.9845360824742269,
+      "receipt": "01dc5844da2812875de0fa3e0ffe41a1e487f4557899afd6e4091562e0731813"
+    },
+    "Wafer-421": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.1523708849290244,
+              -0.13958679401993357,
+              -0.15521179401993357
+            ],
+            "margin": 0.00392354889351516,
+            "passes": false,
+            "pooled": -0.14909065999931503
+          },
+          "selected": 0
+        },
+        {
+          "budget": 4,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.0033222591362126463,
+              0.03125,
+              -0.018947259136212646
+            ],
+            "margin": 0.012109296324127918,
+            "passes": false,
+            "pooled": 0.0029397997511160234
+          },
+          "selected": 0
+        },
+        {
+          "budget": 8,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.0033222591362126463,
+              0.03125,
+              -0.018947259136212646
+            ],
+            "margin": 0.012109296324127918,
+            "passes": false,
+            "pooled": 0.0029397997511160234
+          },
+          "selected": 0
+        },
+        {
+          "budget": 16,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.0033222591362126463,
+              0.03125,
+              -0.018947259136212646
+            ],
+            "margin": 0.012109296324127918,
+            "passes": false,
+            "pooled": 0.0029397997511160234
+          },
+          "selected": 0
+        }
+      ],
+      "development_control": 0.9896907216494846,
+      "receipt": "e1cfa2a16cc18bcd0c2acb229fc9987bb725d8b33ae98060f52464f9d584af6f"
+    },
+    "Wafer-877": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.17935165609584214,
+              -0.13989825581395343,
+              -0.11799210963455153
+            ],
+            "margin": 0.014658386521502316,
+            "passes": false,
+            "pooled": -0.14615086024819912
+          },
+          "selected": 0
+        },
+        {
+          "budget": 4,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.033625289439243033,
+              -0.0016611295681063787,
+              0.013963870431893621
+            ],
+            "margin": 0.011435125027265425,
+            "passes": false,
+            "pooled": -0.007369478599399515
+          },
+          "selected": 0
+        },
+        {
+          "budget": 8,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.033625289439243033,
+              -0.0016611295681063787,
+              0.013963870431893621
+            ],
+            "margin": 0.011435125027265425,
+            "passes": false,
+            "pooled": -0.007369478599399515
+          },
+          "selected": 0
+        },
+        {
+          "budget": 16,
+          "candidate": 11,
+          "comparison": {
+            "gains": [
+              0.011829256015302492,
+              -0.0016611295681063787,
+              0.02958887043189362
+            ],
+            "margin": 0.007388572025156642,
+            "passes": true,
+            "pooled": 0.01324907810163145
+          },
+          "selected": 11
+        }
+      ],
+      "development_control": 0.9845360824742269,
+      "receipt": "1421bd1d58ec1ebf740dedd352633247014c45c398ed16a5200527f73c78b0e5"
+    },
+    "WormsTwoClass-173": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.21483516483516485,
+              -0.32285714285714284,
+              -0.32000000000000006
+            ],
+            "margin": 0.02901886586620005,
+            "passes": false,
+            "pooled": -0.28552631578947374
+          },
+          "selected": 0
+        },
+        {
+          "budget": 4,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.10054945054945053,
+              -0.18571428571428572,
+              -0.27428571428571435
+            ],
+            "margin": 0.04095265398394421,
+            "passes": false,
+            "pooled": -0.18621553884711783
+          },
+          "selected": 0
+        },
+        {
+          "budget": 8,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.10054945054945053,
+              -0.18571428571428572,
+              -0.27428571428571435
+            ],
+            "margin": 0.04095265398394421,
+            "passes": false,
+            "pooled": -0.18621553884711783
+          },
+          "selected": 0
+        },
+        {
+          "budget": 16,
+          "candidate": 10,
+          "comparison": {
+            "gains": [
+              -0.0714285714285714,
+              -0.17999999999999994,
+              -0.17428571428571438
+            ],
+            "margin": 0.028803291992923835,
+            "passes": false,
+            "pooled": -0.14129072681704258
+          },
+          "selected": 0
+        }
+      ],
+      "development_control": 0.7473057644110276,
+      "receipt": "988d8f89785ac5d39001de7fd4a65317f8de25ea51eed8bd0ffa1c77ff606488"
+    },
+    "WormsTwoClass-421": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.1335164835164836,
+              -0.20000000000000007,
+              -0.14
+            ],
+            "margin": 0.017279932645194136,
+            "passes": false,
+            "pooled": -0.1573934837092732
+          },
+          "selected": 0
+        },
+        {
+          "budget": 4,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.04725274725274731,
+              -0.23428571428571432,
+              -0.05714285714285716
+            ],
+            "margin": 0.04961284812220859,
+            "passes": false,
+            "pooled": -0.11203007518796992
+          },
+          "selected": 0
+        },
+        {
+          "budget": 8,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.04725274725274731,
+              -0.23428571428571432,
+              -0.05714285714285716
+            ],
+            "margin": 0.04961284812220859,
+            "passes": false,
+            "pooled": -0.11203007518796992
+          },
+          "selected": 0
+        },
+        {
+          "budget": 16,
+          "candidate": 2,
+          "comparison": {
+            "gains": [
+              -0.04725274725274731,
+              -0.23428571428571432,
+              -0.05714285714285716
+            ],
+            "margin": 0.04961284812220859,
+            "passes": false,
+            "pooled": -0.11203007518796992
+          },
+          "selected": 0
+        }
+      ],
+      "development_control": 0.6960526315789474,
+      "receipt": "f8dbb0f7257103010799e02c9c480f214cd91f8752dd5ce06ff7c92797dea2e4"
+    },
+    "WormsTwoClass-877": {
+      "choices": [
+        {
+          "budget": 1,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.24835164835164836,
+              -0.1885714285714286,
+              -0.042857142857142816
+            ],
+            "margin": 0.049827227246358685,
+            "passes": false,
+            "pooled": -0.16033834586466167
+          },
+          "selected": 0
+        },
+        {
+          "budget": 4,
+          "candidate": 1,
+          "comparison": {
+            "gains": [
+              -0.24835164835164836,
+              -0.1885714285714286,
+              -0.042857142857142816
+            ],
+            "margin": 0.049827227246358685,
+            "passes": false,
+            "pooled": -0.16033834586466167
+          },
+          "selected": 0
+        },
+        {
+          "budget": 8,
+          "candidate": 5,
+          "comparison": {
+            "gains": [
+              -0.21978021978021967,
+              -0.14857142857142858,
+              -0.05142857142857138
+            ],
+            "margin": 0.03983749589687799,
+            "passes": false,
+            "pooled": -0.1406015037593984
+          },
+          "selected": 0
+        },
+        {
+          "budget": 16,
+          "candidate": 14,
+          "comparison": {
+            "gains": [
+              -0.13901098901098896,
+              -0.17142857142857149,
+              0.0
+            ],
+            "margin": 0.04293091341422648,
+            "passes": false,
+            "pooled": -0.10388471177944858
+          },
+          "selected": 0
+        }
+      ],
+      "development_control": 0.7300751879699248,
+      "receipt": "d4c1cfe5c39390fc8f48b4dd8564eaaefcf3591e98ccfba544fe6370030859ed"
+    }
+  }
+}

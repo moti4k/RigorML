@@ -1,0 +1,310 @@
+[
+  {
+    "action": "keep",
+    "level": "knowledge",
+    "pairs": [
+      {
+        "error": null,
+        "family": "uci-236",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": true,
+        "new": 0.9615384615384616,
+        "old": 0.9615384615384616
+      },
+      {
+        "error": null,
+        "family": "uci-243",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": false,
+        "new": 0.9503149675480529,
+        "old": 0.9503149675480529
+      },
+      {
+        "error": null,
+        "family": "uci-32",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": false,
+        "new": 0.4738279869702315,
+        "old": 0.4738279869702315
+      },
+      {
+        "error": null,
+        "family": "openml-11",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": true,
+        "new": 0.9145299145299145,
+        "old": 0.9145299145299145
+      },
+      {
+        "error": null,
+        "family": "openml-15",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": true,
+        "new": 0.9493670886075949,
+        "old": 0.9493670886075949
+      }
+    ],
+    "result": {
+      "accept": false,
+      "families": {
+        "openml-11": 0.0,
+        "openml-15": 0.0,
+        "uci-236": 0.0,
+        "uci-243": 0.0,
+        "uci-32": 0.0
+      },
+      "lower": 0.0,
+      "mean": 0.0,
+      "reason": "unconfirmed",
+      "unaffected": 0,
+      "upper": 0.0
+    },
+    "version": "480951a917e15616662f6b6a06d1c3099871fae1bc9437e148d21283bfebf386"
+  },
+  {
+    "action": "keep",
+    "level": "skill",
+    "pairs": [
+      {
+        "error": null,
+        "family": "uci-182",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": false,
+        "new": 9.036837498169545,
+        "old": 9.036837498169545
+      },
+      {
+        "error": null,
+        "family": "uci-406",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": true,
+        "new": 0.8787878787878788,
+        "old": 0.8787878787878788
+      },
+      {
+        "error": null,
+        "family": "uci-570",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": true,
+        "new": 0.076,
+        "old": 0.076
+      },
+      {
+        "error": null,
+        "family": "openml-37",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": true,
+        "new": 0.8125,
+        "old": 0.8125
+      },
+      {
+        "error": null,
+        "family": "openml-1462",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": true,
+        "new": 1.0,
+        "old": 1.0
+      }
+    ],
+    "result": {
+      "accept": false,
+      "families": {
+        "openml-1462": 0.0,
+        "openml-37": 0.0,
+        "uci-182": 0.0,
+        "uci-406": 0.0,
+        "uci-570": 0.0
+      },
+      "lower": 0.0,
+      "mean": 0.0,
+      "reason": "unconfirmed",
+      "unaffected": 0,
+      "upper": 0.0
+    },
+    "version": "480951a917e15616662f6b6a06d1c3099871fae1bc9437e148d21283bfebf386"
+  },
+  {
+    "action": "keep",
+    "level": "coordination",
+    "pairs": [
+      {
+        "error": null,
+        "family": "uci-252",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": false,
+        "new": 0.09885126480391052,
+        "old": 0.10260484674973519
+      },
+      {
+        "error": null,
+        "family": "uci-106",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": false,
+        "new": 22.695504783050563,
+        "old": 22.695504783050563
+      },
+      {
+        "error": null,
+        "family": "uci-178",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": true,
+        "new": 0.9422110552763819,
+        "old": 0.9422110552763819
+      },
+      {
+        "error": null,
+        "family": "openml-1464",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": true,
+        "new": 0.7647058823529411,
+        "old": 0.7294117647058823
+      },
+      {
+        "error": null,
+        "family": "openml-1049",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": true,
+        "new": 0.91,
+        "old": 0.905
+      }
+    ],
+    "result": {
+      "accept": false,
+      "families": {
+        "openml-1049": 0.002754820936639121,
+        "openml-1464": 0.023622047244094477,
+        "uci-106": 0.0,
+        "uci-178": 0.0,
+        "uci-252": 0.018632256509255287
+      },
+      "lower": 0.0005509641873278242,
+      "mean": 0.009001824937997777,
+      "reason": "unconfirmed",
+      "unaffected": 0,
+      "upper": 0.018450643835635567
+    },
+    "version": "480951a917e15616662f6b6a06d1c3099871fae1bc9437e148d21283bfebf386"
+  },
+  {
+    "action": "keep",
+    "level": "proposer",
+    "pairs": [
+      {
+        "error": null,
+        "family": "uci-545",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": false,
+        "new": 0.19368466237135684,
+        "old": 0.19368466237135684
+      },
+      {
+        "error": null,
+        "family": "uci-368",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": false,
+        "new": 15199.636095470003,
+        "old": 15199.636095470003
+      },
+      {
+        "error": null,
+        "family": "uci-149",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": true,
+        "new": 0.8388625592417062,
+        "old": 0.8388625592417062
+      },
+      {
+        "error": null,
+        "family": "openml-307",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": true,
+        "new": 0.7837837837837838,
+        "old": 0.7837837837837838
+      },
+      {
+        "error": null,
+        "family": "openml-44",
+        "fits": [
+          16,
+          16
+        ],
+        "higher": true,
+        "new": 0.95,
+        "old": 0.95
+      }
+    ],
+    "result": {
+      "accept": false,
+      "families": {
+        "openml-307": 0.0,
+        "openml-44": 0.0,
+        "uci-149": 0.0,
+        "uci-368": 0.0,
+        "uci-545": 0.0
+      },
+      "lower": 0.0,
+      "mean": 0.0,
+      "reason": "unconfirmed",
+      "unaffected": 0,
+      "upper": 0.0
+    },
+    "version": "480951a917e15616662f6b6a06d1c3099871fae1bc9437e148d21283bfebf386"
+  }
+]
