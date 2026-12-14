@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 104" preserveAspectRatio="xMidYMid slice">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">
   <title>RigorML</title>
-  <rect y="2" width="100" height="100" rx="21" fill="#081827"/>
-  <g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M26 78V25H56a15 15 0 0 1 0 30H27" stroke="#61ecd4"/>
-    <path d="M49 55l24 23" stroke="#61ecd4"/>
-    <circle cx="26" cy="78" r="7" stroke="none" fill="#ffb57d"/>
-    <circle cx="73" cy="78" r="7" stroke="none" fill="#f3f9ff"/>
-  </g>
+  <rect width="100" height="100" rx="22" fill="#09192b"/>
+  <path fill="#f3faff" d="M32 14H68V23H64V37L70 48H58L54 40V23H46V40L42 48H30L36 37V23H32Z"/>
+  <path fill="#5cf1cd" d="M30.6 47H69.4L83 70C87 77 82 85 74 85H26C18 85 13 77 17 70Z"/>
+  <path stroke="#09192b" stroke-width="8" fill="none" d="M36 62L46 72L64 54"/>
 </svg>

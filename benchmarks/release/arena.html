@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>RigorML 1.6 · Lab Arena</title>
+<title>Model comparison · RigorML</title>
 <style>__STYLE__
 .wrap{max-width:1220px}.brand{white-space:nowrap}header select,#pair{max-width:100%}select{font:inherit;background:white;border:1px solid #c9d6d3;border-radius:7px;padding:8px 10px;color:#14364a}
 .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
@@ -14,29 +14,41 @@
 .grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
 #tasks button{max-width:190px;text-overflow:ellipsis;overflow:hidden;padding:0;display:block;text-align:left}
 #tasks tr.selected{background:#e2f5ee}#tasks tr.selected button{color:#096656}#tasks td{padding:9px 5px}
-#tasks td:last-child{width:24%}#tasks th:last-child{text-align:center}.axis{height:13px;position:relative;background:linear-gradient(90deg,transparent 49%,#bbcacd 49%,#bbcacd 51%,transparent 51%)}
+#tasks td:last-child{width:24%}#task-list th:last-child{text-align:center}.axis{height:13px;position:relative;background:linear-gradient(90deg,transparent 49%,#bbcacd 49%,#bbcacd 51%,transparent 51%)}
 .axis i{position:absolute;height:9px;top:2px;border-radius:2px}.detail{font-size:18px;margin-top:8px}
 .scroll{max-height:437px}#split td:first-child{width:21%}#split td,#split th{padding:9px 4px;white-space:normal}
 #split td:nth-child(2){overflow-wrap:anywhere;white-space:normal}#split .scroll{max-height:none}
 #detail{overflow-wrap:anywhere} #split h3{margin-top:16px;font-size:13px}#detail p{margin:7px 0}
-header .row{min-height:64px}.small{font-size:12px}.intro{margin:24px 0 16px}.intro h1{font-size:38px}
+header>.row{min-height:68px}.small{font-size:12px}.intro{margin:24px 0 16px}.intro h1{font-size:38px}
 .hint{margin-top:10px}.mono{font-size:10px}footer{line-height:1.6}
-@media(max-width:840px){.grid,.hero{grid-template-columns:1fr}.wrap{padding:0 12px}.brand small{display:none}.hero{padding:20px}.intro h1{font-size:30px}
+@media(max-width:840px){.grid,.hero{grid-template-columns:1fr}.wrap{padding:0 16px}.hero{padding:20px}.intro h1{font-size:30px}
 #tasks button{max-width:125px}#tasks td{font-size:12px}article{padding:15px}#bar{margin-bottom:8px}.controls label{max-width:100%}.controls select{width:100%}}
-@media(max-width:540px){#tasks td:last-child,#tasks th:last-child{display:none}#tasks button{max-width:107px}.controls label{min-width:0}#split td,#split th{font-size:11px}}
+@media(max-width:540px){#task-list td:last-child,#task-list th:last-child{display:none}#tasks button{max-width:107px}.controls label{min-width:0}#split td,#split th{font-size:12px}
+#task-list{table-layout:fixed}#task-list th,#task-list td{padding:8px 3px;letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+#task-list th:first-child{width:42%}#task-list th:nth-child(2){width:34%}
+#tasks button{max-width:100%;min-height:32px;white-space:normal;overflow-wrap:anywhere;font-size:13px}
+.controls{display:grid;grid-template-columns:2fr 3fr;gap:10px}
+.controls label:first-child{grid-column:1/-1}.controls input,.controls select{min-width:0;width:100%;font-size:14px;min-height:42px}
+.hero .big{font-size:39px}.hero{gap:14px}
+#stats span{display:block}#stats b{font-size:22px}
+#split .scroll{overflow:auto}#split th{letter-spacing:0;overflow-wrap:normal}
+#scope{font-size:13px}
+#detail{scroll-margin:16px}
+}
+@media(max-width:470px){header select{width:100%;min-height:40px;font-size:14px}}
 </style></head>
-<body><header><div class="wrap row"><div class="brand"><svg class="rigor-mark" aria-hidden="true" width="30" height="30" viewBox="0 2 100 100"><rect y="2" width="100" height="100" rx="21" fill="#081827"/><g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M26 78V25H56a15 15 0 0 1 0 30H27" stroke="#61ecd4"/><path d="M49 55l24 23" stroke="#61ecd4"/><circle cx="26" cy="78" r="7" stroke="none" fill="#ffb57d"/><circle cx="73" cy="78" r="7" stroke="none" fill="#f3f9ff"/></g></svg>RigorML <small>Lab Arena · 1.6</small></div>
+<body><header><div class="wrap row"><div class="brand"><svg class="rigor-mark" aria-hidden="true" width="30" height="30" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09192b"/><path fill="#f3faff" d="M32 14H68V23H64V37L70 48H58L54 40V23H46V40L42 48H30L36 37V23H32Z"/><path fill="#5cf1cd" d="M30.6 47H69.4L83 70C87 77 82 85 74 85H26C18 85 13 77 17 70Z"/><path stroke="#09192b" stroke-width="8" fill="none" d="M36 62L46 72L64 54"/></svg>RigorML <small>Lab Arena</small></div>
 <select id="wave" aria-label="Study panel"><option value="confirm">30 confirmation tasks</option><option value="pilot">12 pilot tasks</option><option value="extra">6 authored models</option><option value="transfer">12 transfer tasks</option></select></div></header>
-<main class="wrap"><div class="intro"><h1>Which changes earned their place?</h1>
-<p>Explore frozen predictions, decisions and rejected ideas. Each task counts once.</p></div>
-<div class="controls"><label><span>Comparison · candidate vs reference</span><select id="pair"></select></label>
+<main class="wrap"><div class="intro"><h1>Model comparison</h1>
+<p>Compare two approaches on held-out data. Select a task to see what the model tried and which changes it kept.</p></div>
+<div class="controls"><label><span>Models to compare</span><select id="pair"></select></label>
 <label><span>Order tasks by</span><select id="order"><option>Largest gain</option><option>Largest loss</option><option>Task name</option></select></label>
 <label><span>Find a task</span><input id="query" type="search" placeholder="Name or domain"></label></div>
 <div class="hero" aria-live="polite"><div><div class="cap">Mean symmetric loss reduction</div><div class="big" id="gain"></div><p id="ci"></p></div>
 <div><div id="stats"></div><div id="bar"></div><p id="scope"></p></div></div>
-<div class="grid"><article><div class="row"><h2>Task results</h2><span id="shown" class="tag"></span></div>
-<p>Choose a task to inspect its held scores. The filter only changes this list.</p>
-<div class="scroll"><table><thead><tr><th>Dataset</th><th>Domain</th><th>Change</th><th>Loss ↔ Gain</th></tr></thead><tbody id="tasks"></tbody></table></div></article>
+<div class="grid"><article><div class="row"><h2>Task results</h2><span id="shown" class="tag" role="status"></span></div>
+<p>The filter affects this list only. The summary above counts each task once.</p>
+<div class="scroll"><table id="task-list"><thead><tr><th>Dataset</th><th>Domain</th><th>Change</th><th>Loss ↔ Gain</th></tr></thead><tbody id="tasks"></tbody></table></div></article>
 <article id="detail"><div class="cap">Decision record</div><h2 id="dataset" class="detail"></h2><p id="about"></p><div id="split"></div></article></div>
 <footer>Positive change favors the first method. Each change is 200 × (reference loss − candidate loss) / (reference loss + candidate loss), averaged over splits per task. The tie band is ±0.5 points. Intervals use 10,000 paired task resamples. For ranking, loss is 1 − NDCG@10. Random uses the mean loss of three orderings. Pilot and confirmation compare bounded Codex nominations. The extra panel includes actual code written independently, with unequal compute. Transfer tests a new specialist on different data. No live leaderboard or trading results are measured here.</footer></main>
 <script type="application/json" id="data">__REPORT__</script>
@@ -51,7 +63,7 @@ function details(n){
  document.querySelectorAll('#tasks tr').forEach(t=>t.classList.toggle('selected',t.dataset.name===n));
  const [a,b]=$('pair').value.split('/'), rows=current.rows.filter(r=>r.name===n&&a in r.scores&&b in r.scores);
  $('dataset').textContent=n; $('split').replaceChildren(); $('about').textContent='';
- if(!rows.length)return;
+ if(!rows.length){$('dataset').textContent='No matching tasks';$('about').textContent='Clear the search or try another task name.';return}
  $('about').textContent=rows[0].metric+' · '+names[a]+' vs '+names[b]+' · '+rows.length+' split'+(rows.length>1?'s':'');
  function table(headers,items){
  const wrap=node('div','',$('split'),'scroll'),t=node('table','',wrap),r=node('tr','',node('thead','',t));

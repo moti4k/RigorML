@@ -3,13 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>RigorML 1.2 · Field report</title>
+<title>Retesting results · RigorML</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#14203b;font:16px/1.5 system-ui,sans-serif}
-header{background:#121c3b;color:white;padding:28px 0 42px}main,.wrap{width:min(1140px,93%);margin:auto}
+header{background:#10273d;color:white;padding:28px 0 42px}main,.wrap{width:min(1140px,93%);margin:auto}
 nav,form,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between}
 nav a{color:#c8cdfc;text-decoration:none;margin-left:14px}nav a:hover,a:hover{text-decoration:underline}
-.brand{font-weight:770;letter-spacing:-.4px}.brand i{background:#71e4d1;color:#14203b;font-size:12px;padding:4px 8px;border-radius:4px;font-style:normal;margin-left:6px}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.55px}.brand i{background:#71e4d1;color:#14203b;font-size:12px;padding:4px 8px;border-radius:4px;font-style:normal;margin-left:6px}
 h1,h2{line-height:1.13;letter-spacing:-.04em;margin:.55em 0 .28em}h1{font-size:clamp(34px,5vw,58px)}h2{font-size:clamp(25px,3vw,34px)}
 h3{margin:0;font-size:19px}p{margin:.6em 0;max-width:83ch}header p{color:#cbd5ef}
 section{padding:32px 0;border-bottom:1px solid #d5dced}small,.muted,label{color:#4b5977;font-size:14px}small{display:block}
@@ -25,9 +25,9 @@ td:first-child,th:first-child,td:nth-child(2){text-align:left}th{position:sticky
 details{margin:9px 0;padding:13px 18px}summary{cursor:pointer;font-weight:650}summary span{margin-right:10px}details p{max-width:93ch}footer{padding:30px 0;color:#52617d}
 @media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.box{padding:12px}nav a{margin:0 12px 0 0}form{gap:9px}td,th{padding:9px}label{max-width:100%}}
 </style>
-<header><div class="wrap"><nav><span class="brand"><svg class="rigor-mark" style="vertical-align:middle;margin:-3px 4px 0 0" aria-hidden="true" width="30" height="30" viewBox="0 2 100 100"><rect y="2" width="100" height="100" rx="21" fill="#081827"/><g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M26 78V25H56a15 15 0 0 1 0 30H27" stroke="#61ecd4"/><path d="M49 55l24 23" stroke="#61ecd4"/><circle cx="26" cy="78" r="7" stroke="none" fill="#ffb57d"/><circle cx="73" cy="78" r="7" stroke="none" fill="#f3f9ff"/></g></svg> RigorML <i>v1.2</i></span>
+<header><div class="wrap"><nav><span class="brand"><svg class="rigor-mark" style="vertical-align:middle;margin:-3px 4px 0 0" aria-hidden="true" width="30" height="30" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09192b"/><path fill="#f3faff" d="M32 14H68V23H64V37L70 48H58L54 40V23H46V40L42 48H30L36 37V23H32Z"/><path fill="#5cf1cd" d="M30.6 47H69.4L83 70C87 77 82 85 74 85H26C18 85 13 77 17 70Z"/><path stroke="#09192b" stroke-width="8" fill="none" d="M36 62L46 72L64 54"/></svg> RigorML</span>
 <div><a href="#tasks">Models</a><a href="#costs">Trading</a><a href="#papers">Papers</a></div></nav>
-<h1>What survived a second test?</h1>
+<h1>Which results held up on new data?</h1>
 <p>100 classification tasks, six short-horizon rules and 22 papers. Inspect every regression, switch the reference model or vary the cost of a round trip.</p></div></header>
 <main>
 <section id="tasks">

@@ -1,6 +1,6 @@
 # Which idea should the agent try next?
 
-[Home](../../README.md) · [Examples](../../examples/ideas) · [Study](#what-happened-on-held-out-data) · [Replay](#reproduce) · [Offline viewer](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.4-report.html)
+[Home](../../README.md) · [Examples](../../examples/ideas) · [Study](#what-happened-on-held-out-data) · [Replay](#reproduce) · [Offline viewer](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-experiment-selection.html)
 
 Keep your first solution. Ask a second reader to design an alternative from observations. Use a ranked list to decide which experiment earns compute. Keep the final test closed until you have a decision.
 

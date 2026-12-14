@@ -14,6 +14,25 @@ const scratch = mkdtempSync(join(tmpdir(), 'rigorml-render-'));
 const env = { ...process.env, OPENBLAS_NUM_THREADS: '1', MKL_NUM_THREADS: '1', OMP_NUM_THREADS: '1' };
 const run = (...args) => execFileSync(python, ['-m', ...args], {env, timeout: 120000});
 const hash = path => createHash('sha256').update(readFileSync(path)).digest('hex');
+// The reports must work from disk without fetching fonts, icons or a stylesheet.
+// Keep their standalone SVGs in sync with the plugin, including its viewBox.
+const icon = readFileSync('assets/icon.svg', 'utf8');
+const viewBox = icon.match(/viewBox="[^"]+"/)[0];
+const drawing = icon.slice(icon.indexOf('<rect'), icon.indexOf('</svg>')).trim().replace(/>\s+</g, '><');
+const templates = [
+  'benchmarks/campaign/solutions/explorer.html', 'ml_system/campaign/atlas.html',
+  'ml_system/arena/report.html', 'ml_system/deep_eda/view.html',
+  ...['arena', 'deep_eda', 'field_report', 'ideas', 'iteration'].map(name => 'benchmarks/release/' + name + '.html'),
+];
+function syncIcon(file) {
+  const before = readFileSync(file, 'utf8');
+  const pattern = /<svg class="rigor-mark"[^>]*>[\s\S]*?<\/svg>/g;
+  const matches = before.match(pattern);
+  if (matches?.length !== 1) throw Error('Expected one report icon in ' + file);
+  const opening = matches[0].split('>', 1)[0].replace(/viewBox="[^"]+"/, viewBox);
+  const after = before.replace(pattern, () => opening + '>' + drawing + '</svg>');
+  if (after !== before) writeFileSync(file, after);
+}
 const shared = 'ml_system/deep_eda/report.css';
 const pages = [
   ['lab-arena', 1280, 920, 'benchmarks/release/arena.html', shared],
@@ -25,6 +44,7 @@ const pages = [
 ];
 
 try {
+  templates.forEach(syncIcon);
   const page = name => join(scratch, name + '.html');
   run('benchmarks.release.arena', page('lab-arena'));
   run('benchmarks.release.deep_eda', page('deep-eda-study'));

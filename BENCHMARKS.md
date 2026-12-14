@@ -1,8 +1,8 @@
 # RigorML benchmarks
 
-RigorML 1.6.1 refreshes the reports. Earlier scores, data splits and frozen experiments keep their original values. The [source history](SOURCE_SNAPSHOT.json) records the imported plugin.
+Each comparison below links to the predictions or decisions behind it. The offline reports in 1.6.2 use the original scores and data splits. The [source history](SOURCE_SNAPSHOT.json) records the imported plugin.
 
-[Home](README.md) · [Lab Arena](#lab-arena) · [Deep EDA](#deep-eda) · [Choosing methods](#choosing-methods) · [Longer search](#longer-search) · [Agent reviews](#agent-reviews) · [Model search](#model-search) · [MLE-bench](#mle-bench) · [Reproduce](#reproduce)
+[Home](README.md) · [Lab Arena](#lab-arena) · [Feature selection](#deep-eda) · [Choosing methods](#choosing-methods) · [Longer search](#longer-search) · [Agent reviews](#agent-reviews) · [Model search](#model-search) · [MLE-bench](#mle-bench) · [Reproduce](#reproduce)
 
 **Which question are you trying to answer?** Reviews measure what an agent recommends. Model comparisons measure predictions on the same held rows. MLE-bench pilots compare task scores against frozen reference boards. Each has a different denominator.
 
@@ -10,7 +10,14 @@ The [original comparison](benchmarks/release/comparisons.json) and [seventh refe
 
 ## Lab Arena
 
-[Offline explorer](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.6-Arena.html) · [All results and reproduction](benchmarks/system/arena16/README.md) · [Try your own task](benchmarks/system/ARENA.md)
+[Compare models](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-model-comparison.html) · [All results and reproduction](benchmarks/system/arena16/README.md) · [Try your own task](benchmarks/system/ARENA.md)
+
+<details>
+<summary>Preview the report</summary>
+
+[![Model comparison by task](assets/lab-arena.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-model-comparison.html)
+
+</details>
 
 Four studies cover 60 public-data tasks and 108 split-level evaluations. They answer different questions. Twelve pilot tasks informed the design. These are small local comparisons, with no official competition ranking.
 
@@ -31,7 +38,14 @@ Run `python -m benchmarks.system.arena16.summary` and `python -m benchmarks.syst
 
 ## Deep EDA
 
-[Offline explorer](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.5-study.html) · [Study design, controls and replay](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets) · [Frozen choices](benchmarks/system/deep15/freeze.json)
+[Compare feature selection on 62 datasets](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-feature-selection.html) · [Study design, controls and replay](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets) · [Frozen choices](benchmarks/system/deep15/freeze.json)
+
+<details>
+<summary>Preview the report</summary>
+
+[![Feature selection across 62 datasets](assets/deep-eda-study.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-feature-selection.html)
+
+</details>
 
 The study compares feature selection with a fixed logistic or ridge model. Each task contributes the mean of two relative reductions in audit log loss or RMSE. The data were previously used in development.
 
@@ -45,7 +59,14 @@ Against a random representative with the same check budget, screening out-of-fol
 
 ## Choosing methods
 
-[Interactive report](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.4-report.html) · [Methods and reproducible commands](benchmarks/system/IDEAS.md)
+[Compare experiment choices](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-experiment-selection.html) · [Methods and reproducible commands](benchmarks/system/IDEAS.md)
+
+<details>
+<summary>Preview the report</summary>
+
+[![Comparing sources for the next experiment](assets/idea-report.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-experiment-selection.html)
+
+</details>
 
 | Study | Finding | Limit |
 |---|---|---|
@@ -57,7 +78,7 @@ Against a random representative with the same check budget, screening out-of-fol
 
 ## Longer search
 
-[Open the interactive 1.3 report](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.3-report.html) · [Full study, controls and limits](benchmarks/system/LOOPS.md) · [Receipts](benchmarks/system/loops)
+[Compare trial budgets](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-trial-budget.html) · [Full study, controls and limits](benchmarks/system/LOOPS.md) · [Receipts](benchmarks/system/loops)
 
 | Question | Observation | Decision |
 |---|---|---|
@@ -74,7 +95,7 @@ These measurements use different populations. The first two rows use mean balanc
 
 [Six short-horizon market rules](benchmarks/system/CROSSING.md) were measured against delayed crossing and abstention on recorded BTCUSDT quotes. Every active rule lost at an assumed 0.5 basis points per side on the later files at 250 ms.
 
-Download the [portable HTML report](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.2-report.html) or rebuild it with `python -m benchmarks.release.field_report report.html`. It includes per-task results, adjustable cost assumptions, a second trading study with paired exits and all 22 reading notes.
+Download the [portable HTML report](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-retesting.html) or rebuild it with `python -m benchmarks.release.field_report report.html`. It includes per-task results, adjustable cost assumptions, a second trading study with paired exits and all 22 reading notes.
 
 ## Does better retrieval improve predictions?
 

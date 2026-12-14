@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Solution explorer · RigorML</title>
+<title>Competition solutions · RigorML</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#17213b;--muted:#54617c;--rule:#d8dfeb;--blue:#3847ce;--soft:#eef0ff;--green:#006552}
@@ -12,7 +12,7 @@ body{margin:0;background:#f5f7fb;color:var(--ink);font:15px/1.53 -apple-system,B
 button,select,input{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid var(--rule);border-radius:8px;padding:10px 13px;min-width:0}
 button:hover,a:hover{color:var(--blue);background:var(--soft)}
 :focus-visible{outline:3px solid #ec8b30;outline-offset:2px}
-header{background:#141c39;color:white}
+header{background:#10273d;color:white}
 .wrap{max-width:1320px;margin:auto;padding:0 4%}
 header .wrap,.line{display:flex;align-items:center;gap:14px;justify-content:space-between}
 header .wrap{height:66px}
@@ -70,9 +70,9 @@ a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="logo"><svg class="rigor-mark" aria-hidden="true" width="30" height="30" viewBox="0 2 100 100"><rect y="2" width="100" height="100" rx="21" fill="#081827"/><g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M26 78V25H56a15 15 0 0 1 0 30H27" stroke="#61ecd4"/><path d="M49 55l24 23" stroke="#61ecd4"/><circle cx="26" cy="78" r="7" stroke="none" fill="#ffb57d"/><circle cx="73" cy="78" r="7" stroke="none" fill="#f3f9ff"/></g></svg>RigorML</div><span class="totals" id="totals"></span></div></header>
+<header><div class="wrap"><div class="logo"><svg class="rigor-mark" aria-hidden="true" width="30" height="30" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09192b"/><path fill="#f3faff" d="M32 14H68V23H64V37L70 48H58L54 40V23H46V40L42 48H30L36 37V23H32Z"/><path fill="#5cf1cd" d="M30.6 47H69.4L83 70C87 77 82 85 74 85H26C18 85 13 77 17 70Z"/><path stroke="#09192b" stroke-width="8" fill="none" d="M36 62L46 72L64 54"/></svg>RigorML</div><span class="totals" id="totals"></span></div></header>
 <div class="wrap">
-<div class="intro"><h1>Solution explorer</h1><p>Compare teams on the same task. Choose one difference to test on your own data.</p></div>
+<div class="intro"><h1>Competition solutions</h1><p>Find a competition, compare teams and pick a technique to test on your own data.</p></div>
 <form id="filters">
 <label>Find a task<input type="search" id="query" placeholder="Search contests, teams or methods" autocomplete="off"></label>
 <label>Evidence<select id="kind"><option value="">All sources</option><option value="organizer">Organizer summaries</option><option value="primary">Ranked writeups</option><option value="directory">Community links</option></select></label>

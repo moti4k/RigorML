@@ -3,15 +3,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>RigorML · Deep EDA</title>
+<title>Prediction errors · RigorML</title>
 <style>__STYLE__</style>
-<header><div class="wrap row"><div class="brand"><svg class="rigor-mark" aria-hidden="true" width="30" height="30" viewBox="0 2 100 100"><rect y="2" width="100" height="100" rx="21" fill="#081827"/><g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M26 78V25H56a15 15 0 0 1 0 30H27" stroke="#61ecd4"/><path d="M49 55l24 23" stroke="#61ecd4"/><circle cx="26" cy="78" r="7" stroke="none" fill="#ffb57d"/><circle cx="73" cy="78" r="7" stroke="none" fill="#f3f9ff"/></g></svg>RigorML <small>Deep EDA</small></div><div class="row"><span id="kind" class="tag"></span><span class="mono">1.5</span></div></div></header>
+<header><div class="wrap row"><div class="brand"><svg class="rigor-mark" aria-hidden="true" width="30" height="30" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09192b"/><path fill="#f3faff" d="M32 14H68V23H64V37L70 48H58L54 40V23H46V40L42 48H30L36 37V23H32Z"/><path fill="#5cf1cd" d="M30.6 47H69.4L83 70C87 77 82 85 74 85H26C18 85 13 77 17 70Z"/><path stroke="#09192b" stroke-width="8" fill="none" d="M36 62L46 72L64 54"/></svg>RigorML <small>Model diagnostics</small></div><div class="row"><span id="kind" class="tag"></span></div></div></header>
 <main class="wrap">
 <noscript>Open report.json to read the full results without JavaScript.</noscript>
 <div class="intro row"><div><h1 id="headline"></h1><p id="subtitle"></p></div><div class="cap" id="meta"></div></div>
 <div class="hero"><div id="call"></div><div class="score" id="score"></div></div>
 <nav aria-label="Report sections"></nav><div id="pages"></div>
-<footer>Development evidence only. Keep the final test separate. Treat field names and aggregates as private.<br><code id="receipt"></code></footer>
+<footer>Deep EDA · Development data only. Keep the final test separate. Treat field names and aggregates as private.<br><code id="receipt"></code></footer>
 </main>
 <script type="application/json" id="analysis">__REPORT__</script>
 <script>
@@ -73,20 +73,20 @@ function meter(box,name,value,scale=1,suffix=null,cls="line"){
 const pretty=s=>s.replaceAll("_"," ");
 const sections=["search","check","audit"], names=["Discovery","Check","Audit"];
 const pairs=cov.screened.interaction||0;
-use("kind",r.synthetic_demo?"Synthetic demo":"Development only");
-use("headline","Target · "+C.target);
+use("kind",r.synthetic_demo?"Simulated data":"Development data");
+use("headline",r.synthetic_demo&&C.target==="demand"?"Demand prediction errors":"Prediction errors for "+C.target);
 use("subtitle",fmt(r.rows)+" rows   ·   "+cov.total_features+" features   ·   "+C.task+"   ·   "+({iid:"Independent units",time:"Time split",group:"Group split"})[C.split]);
 use("meta",r.reference+"  /  "+r.policy+"  /  "+met);
 use("receipt","Selection SHA-256   "+r.selection_sha256);
-el(by("call"),"div",external?"External model · audit":D.accept?"Audit · relative loss reduction":"Audit · reference retained","cap");
-el(by("call"),"h2",external?fmt(A.control,5):D.accept?pct(A.relative_gain,true):"Keep reference");
+el(by("call"),"div",external?"External model on held-out rows":D.accept?"Loss reduction on held-out rows":"Original model on held-out rows","cap");
+el(by("call"),"h2",external?fmt(A.control,5):D.accept?pct(A.relative_gain,true):"Keep original model");
 el(by("call"),"p",external?"Diagnostics only. Supplied predictions were aligned by token.":D.accept?picked.title:"No change met the check criteria. The original prediction stays in use.");
 const scale=acc?1:Math.max(A.control,A.policy);
-meter(by("score"),"Reference",A.control,scale,null,"bar");
-if(!external)meter(by("score"),D.accept?"Selected change":"Retained",A.policy,scale,null,"bar");
-el(by("score"),"small",met+" · "+(acc?"higher is better. Gain uses the error rate.":"lower is better")+" · "+fmt(L.audit.rows)+" audit rows");
+meter(by("score"),"Original model",A.control,scale,null,"bar");
+if(!external)meter(by("score"),D.accept?"With selected change":"Retained",A.policy,scale,null,"bar");
+el(by("score"),"small",met+" · "+(acc?"higher is better. Gain uses the error rate.":"lower is better")+" · "+fmt(L.audit.rows)+" held-out rows");
 const main=page("Overview"),grid=el(main,"div",null,"grid");
-const a=card(grid,"Where the errors are","Share of reference loss in the worst 10% of rows in each partition.");
+const a=card(grid,"Where errors concentrate","How much of the original model’s loss comes from the worst 10% of rows in each split?");
 sections.forEach((s,i)=>meter(a,names[i],E[s].top_decile_loss_share));
 el(a,"p",E.slices.filter(x=>x.repeated_on_audit).length+" of "+E.slices.length+" groups had excess loss in all three partitions.","note");
 const b=card(grid,"Data split","Each evaluated unit belongs to one partition.");

@@ -1,32 +1,33 @@
-<p align="center">
-  <img src="assets/research.svg" width="100%" alt="RigorML · ML research and experimentation for Codex and Claude Code">
-</p>
+<h1 align="center">
+  <img src="assets/research.svg" width="100%" alt="RigorML">
+</h1>
 
 <p align="center">
-  <a href="#quickstart"><strong>Quickstart</strong></a> &nbsp; · &nbsp;
-  <a href="GUIDE.md">Field guide</a> &nbsp; · &nbsp;
-  <a href="#solution-explorer">Solution explorer</a> &nbsp; · &nbsp;
-  <a href="BENCHMARKS.md">Benchmarks</a> &nbsp; · &nbsp;
+  <a href="#quickstart"><strong>Quickstart</strong></a> ·
+  <a href="GUIDE.md">Guide</a> ·
+  <a href="BENCHMARKS.md">Results</a> ·
+  <a href="https://github.com/moti4k/RigorML/releases/tag/v1.6.2">v1.6.2</a> ·
   <a href="README.ru.md">По-русски</a>
 </p>
 
-# RigorML
+**Run machine learning experiments with Codex or Claude Code.** Train a baseline, compare changes on the same data and verify the exported predictions. RigorML records which changes helped, which failed and how to repeat each test.
 
-**Give your coding agent a way to test its ML ideas.** RigorML is an experiment harness for Codex and Claude Code. It combines nine agent skills, a searchable library of solutions and local Python tools for training, comparison and verification.
+## Explore the reports
 
-> “Predict cancellations next month. We have several rows per customer and a budget of 12 fits. Find where the current model fails, try one original idea and one from a related problem, then check the exported predictions.”
+Open a downloaded HTML file in your browser. No installation or account required.
 
-The first step is to reconstruct what was known at each prediction date. The agent can then reserve future customers or periods, save the original model and compare alternatives on the same examples. The result includes a decision, the evidence behind it and a way to rerun it.
-
-**[Release 1.6.1](https://github.com/moti4k/RigorML/releases/tag/v1.6.1)** &nbsp;·&nbsp; [Lab Arena](benchmarks/system/ARENA.md) &nbsp;·&nbsp; [Interactive results](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.6-Arena.html) &nbsp;·&nbsp; [Agent workflow](examples/arena/workflow.json)
+| Download | What you can check |
+| --- | --- |
+| [Prediction errors](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-model-diagnostics.html) | Why a model misses demand in a simulated store |
+| [Feature selection](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-feature-selection.html) | Which of three rules helped on 62 public datasets |
+| [Model comparison](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-model-comparison.html) | Which changes beat the starting model in four studies |
+| [Competition solutions](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-competition-solutions.html) | How teams approached 626 competitions |
 
 ## Quickstart
 
-Already installed? [Update linked skills and plugins](GUIDE.md#upgrading-an-existing-installation) in your current checkout.
-
 ### Add RigorML to your agent
 
-**Codex** · Link the skills to an existing project. Keep the checkout in place.
+**Codex** · Link the nine skills to an existing project. Keep the checkout in place.
 
 ```bash
 git clone https://github.com/moti4k/RigorML.git rigorml
@@ -34,7 +35,7 @@ cd rigorml
 python3.12 -m rigorml codex --project /path/to/your-project
 ```
 
-Open the target project and select `$rigorml:using-rigorml` or `$using-rigorml` from the skills menu. Try the prompt above. [Install for all projects or remove the links](.codex/INSTALL.md)
+Open the target project and choose `$rigorml:using-rigorml` or `$using-rigorml` from the skills menu. [Global install and removal](.codex/INSTALL.md)
 
 **Claude Code** · Run these commands in a Claude Code session.
 
@@ -44,11 +45,15 @@ Open the target project and select `$rigorml:using-rigorml` or `$using-rigorml` 
 /reload-plugins
 ```
 
-Start with `/rigorml:ml-plan`. For the Python tools, run commands from a checkout. [Other editors and setup](GUIDE.md#agent-integrations)
+Start with `/rigorml:ml-plan`. [Other editors](GUIDE.md#agent-integrations) · [Upgrade an installation](GUIDE.md#upgrading-an-existing-installation)
+
+**Try this prompt with your own data**
+
+> Predict cancellations next month. We have several rows per customer and a budget of 12 fits. Show which features are available at prediction time. Hold out the last observed month, compare two changes to the baseline and check that the exported predictions match.
 
 ### Run a real experiment
 
-This CPU example uses an included scikit-learn dataset. After dependency installation the demo runs locally without an API key.
+From the repository root, set up Python 3.12 and run the CPU demo. It uses data bundled with scikit-learn and needs no API key.
 
 ```bash
 python3.12 -m venv .venv
@@ -59,43 +64,47 @@ python -m rigorml demo .rigorml-runs/demo
 python -m rigorml audit .rigorml-runs/demo/run
 ```
 
-Open `.rigorml-runs/demo/run/result.json`. Our two exports reproduced the predictions on 111 held examples. Both models scored 53.2042 RMSE. Run the same command again to verify the result without repeating its eight fits.
+Open `.rigorml-runs/demo/run/result.json`. In our run both models scored 53.2042 RMSE on the same 111 held-out rows. Both exports reproduced their predictions exactly.
 
-[Bring your own CSV](GUIDE.md#your-first-dataset) · [Choose an adapter](GUIDE.md#choose-an-adapter) · [Data boundaries](GUIDE.md#data-boundaries)
+[Use your CSV](GUIDE.md#your-first-dataset) · [Choose an adapter](GUIDE.md#choose-an-adapter) · [Protect the test set](GUIDE.md#data-boundaries)
 
-## Compare models before spending another fit
+## Find out why a model fails
 
-[Lab Arena](benchmarks/system/ARENA.md) trains a strong portfolio, tests changes from model errors, source material and an independent analogy, then verifies a frozen output and its backup. It supports tables, short text, complete waveforms, small raster images, one-step forecasts and ranked slates. The default runs offline.
-
-```bash
-python examples/arena/make.py .rigorml-runs/batches
-python -m rigorml lab arena run .rigorml-runs/batches/run .rigorml-runs/batches/train.csv examples/arena/card.json
-```
-
-Open `.rigorml-runs/batches/run/report.html`. The [example card](examples/arena/card.json) specifies the prediction unit, observed features, metric and budget. [Serve new rows or restore the original](benchmarks/system/ARENA.md#run-one-job).
-
-**What changed on new data?** In a 30-task comparison, guarded search improved on the best starting choice on six tasks. Twenty-four stayed within the practical tie band. When Codex could write its own code on six additional tasks, Arena won two and lost four. Reading those entries led to a new optional specialist. On twelve further tasks, reserving one trial for the specialist helped six and tied six. The [study](benchmarks/system/arena16/README.md) includes every split, failure and cost.
-
-[![Explore 60 tasks across four separate studies](assets/lab-arena.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.6-Arena.html)
-
-## Find a change worth testing
+In the simulated demand example, the effect of a discount depends on traffic. The simulator makes this interaction deliberately strong. On 480 held-out rows the baseline scored 9.33 RMSE. Adding both features separately gave 9.32. Modeling their interaction brought RMSE down to **3.52**.
 
 ```bash
 python -m rigorml eda demo .rigorml-runs/eda
 python -m rigorml eda verify .rigorml-runs/eda
 ```
 
-Open `.rigorml-runs/eda/report.html`. The example uses simulated demand. RigorML finds where the reference model makes large errors, tests whether discounts interact with traffic, and checks the simpler explanation that either variable alone could help.
+Open `.rigorml-runs/eda/report.html`. Use **Error groups** to find repeated failures and **Comparisons** to check simpler explanations. [Use your own predictions](benchmarks/system/DEEP-EDA.md#bring-your-model)
 
-On your data, choose independent rows, whole groups or a time split. Bring your own out-of-fold predictions or use the included reference. The report includes proposed follow-up tests that feed into `ideas rank`. [Use a CSV](benchmarks/system/DEEP-EDA.md#choose-the-split) · [Connect an existing model](benchmarks/system/DEEP-EDA.md#bring-your-model)
+[![Demand prediction errors on simulated data](assets/deep-eda.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-model-diagnostics.html)
 
-**How often did this help?** On 62 public development datasets the default policy improved on a fixed linear model in 25, tied in 35 and lost in two. Its median gain was zero. The exploratory policy improved in 48 and lost in 11. [Compare both policies and a random choice](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets).
+**Does this transfer?** On 62 public datasets, the default feature selection rule improved on a fixed linear model in 25 cases, tied in 35 and lost in two. The median gain was zero. [Inspect every result](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-feature-selection.html) · [Study design](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets)
 
-[![Explore 62 development datasets, including ties, losses and selected features](assets/deep-eda-study.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.5-study.html)
+## Compare models
 
-## Which idea is worth a fit?
+[Lab Arena](benchmarks/system/ARENA.md) trains several starting models, tries changes and locks its choice before scoring. The [task card](examples/arena/card.json) sets the target, available features, metric and budget.
 
-Save an independent solution. Read source observations without ready-made hypotheses. Then rank a mix of original proposals and related experiments.
+```bash
+python examples/arena/make.py .rigorml-runs/batches
+python -m rigorml lab arena run .rigorml-runs/batches/run .rigorml-runs/batches/train.csv examples/arena/card.json
+```
+
+Open `.rigorml-runs/batches/run/report.html`. The [selection report](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-model-selection.html) shows the chosen model, its backup and predictions. [Agent workflow](examples/arena/workflow.json) · [Predict on new rows](benchmarks/system/ARENA.md#run-one-job)
+
+| Local comparison | Wins | Ties | Losses |
+| --- | ---: | ---: | ---: |
+| Guarded search vs best starting model | 6 | 24 | 0 |
+| Arena vs independently written Codex programs | 2 | 0 | 4 |
+| One specialist trial vs original schedule | 6 | 6 | 0 |
+
+Each row covers different tasks. A tie means the loss change stayed within ±0.5 points. The independently written programs had different compute budgets. [Methods, individual splits and limitations](benchmarks/system/arena16/README.md)
+
+## Choose what to test next
+
+Save an independent idea before reading other solutions. Review the evidence, then rank your own proposals alongside methods from similar tasks.
 
 ```bash
 python -m rigorml ideas fresh "Forecast weekly store demand" --json
@@ -103,25 +112,9 @@ python -m rigorml ideas evidence "Forecast weekly store demand" --limit 4
 python -m rigorml ideas rank "Forecast weekly store demand" --limit 4
 ```
 
-The local queue covers **7,216 records across 763 method labels**. A high placement can earn a method a closer look. A paired development gain can raise it in the queue, a loss lowers it, and an uncertain result leaves its score unchanged.
+The local index covers **7,216 records across 763 method labels**. A clear gain moves a method up, a loss moves it down and uncertain comparisons leave its score unchanged. More search can still make a particular prediction worse.
 
-On 16 matched classification tasks, the agent reached **89.17%** mean balanced accuracy with past results alone, **89.15%** with an added priority list and **88.89%** with just the task profiles. Keep the order advisory. [See the other panel and its failures](benchmarks/system/IDEAS.md#what-happened-on-held-out-data) · [Run the feedback example](benchmarks/system/IDEAS.md#learn-from-a-comparison)
-
-On another eight regression tasks, independent design had the lowest mean relative RMSE. [Explore the actual source packets](benchmarks/system/reader116) and [what changed when we checked the target](benchmarks/system/IDEAS.md#regression--reading-the-actual-catalogue).
-
-[![Explore paired gains, losses and the exact recipes behind each result](assets/idea-report.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.4-report.html)
-
-## Does longer search help?
-
-Across four feature-selection tasks, a longer search helped on average. Across five waveform tasks, a strong specialist made the biggest difference. **The final trial budget did not always give the best result.**
-
-| Mean balanced accuracy | 1 trial | 4 trials | 8 trials | 16 trials |
-|---|---:|---:|---:|---:|
-| Feature selection · 4 tasks | 84.84% | 86.15% | 87.43% | **87.81%** |
-| Waveforms · 5 tasks | 69.04% | 74.04% | 75.59% | **76.17%** |
-| Same waveforms with an extra specialist | 88.56% | 88.56% | **89.26%** | 89.14% |
-
-Each task contributes once after averaging three seeds. The specialist alone scored 88.10%. The first study uses public validation data and the second uses archive tests. Both froze the choices before grading. [Inspect individual tasks, extra compute and duplicate sensitivity](benchmarks/system/LOOPS.md)
+[Record feedback](benchmarks/system/IDEAS.md#learn-from-a-comparison) · [Compare idea sources](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-experiment-selection.html) · [Compare trial budgets](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-trial-budget.html)
 
 ## Choose a workflow
 
@@ -169,7 +162,7 @@ python3.12 -m rigorml solutions --html solutions.html
 python3.12 -m rigorml solutions --contest kelp-wanted
 ```
 
-[![Solution explorer comparing teams in satellite image segmentation](assets/explorer.png)](benchmarks/campaign/SOLUTIONS.md)
+[![Solution explorer comparing teams in satellite image segmentation](assets/explorer.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-competition-solutions.html)
 
 The [catalog](benchmarks/campaign/SOLUTIONS.md) includes 36 organizer summaries, 2,478 ranked Kaggle writeups and 804 community links. The [code index](benchmarks/campaign/NOTEBOOKS.md) covers 85,295 programs and 39,614 code graphs. These collections overlap. Mentioning a technique can mean that it failed. Read the original passage and compare a matched control before transferring a claim.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>RigorML · Choosing the next experiment</title>
+<title>Choosing an experiment · RigorML</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#11293e;--muted:#496176;--sea:#006c5f;--line:#d5e0e5;--paper:#f3f6f7;--loss:#a23a26}
@@ -58,13 +58,14 @@ a{color:var(--sea)}hr{border:none;border-top:1px solid var(--line);margin:38px 0
 </head>
 <body>
 <header><div>
-<nav><strong><svg class="rigor-mark" style="vertical-align:middle;margin:-3px 4px 0 0" aria-hidden="true" width="30" height="30" viewBox="0 2 100 100"><rect y="2" width="100" height="100" rx="21" fill="#081827"/><g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M26 78V25H56a15 15 0 0 1 0 30H27" stroke="#61ecd4"/><path d="M49 55l24 23" stroke="#61ecd4"/><circle cx="26" cy="78" r="7" stroke="none" fill="#ffb57d"/><circle cx="73" cy="78" r="7" stroke="none" fill="#f3f9ff"/></g></svg> RigorML <span style="display:inline;color:#9ebaca;font-size:14px">1.4</span></strong>
+<nav><strong><svg class="rigor-mark" style="vertical-align:middle;margin:-3px 4px 0 0" aria-hidden="true" width="30" height="30" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09192b"/><path fill="#f3faff" d="M32 14H68V23H64V37L70 48H58L54 40V23H46V40L42 48H30L36 37V23H32Z"/><path fill="#5cf1cd" d="M30.6 47H69.4L83 70C87 77 82 85 74 85H26C18 85 13 77 17 70Z"/><path stroke="#09192b" stroke-width="8" fill="none" d="M36 62L46 72L64 54"/></svg> RigorML </strong>
 <span><a href="#compare">Experiments</a><a href="#memory">Feedback</a><a href="#search">Search</a></span></nav>
-<h1>What should the agent try next?</h1>
-<p>34 isolated Codex sessions · 40 evaluation datasets · 22 tasks providing prior results</p>
+<h1>Which experiment should run next?</h1>
+<p>Compare ideas from past experiments, published methods and independent proposals.</p>
 </div></header>
 <main>
 <section id="compare">
+<p class="small">34 isolated Codex sessions · 40 evaluation datasets · 22 tasks providing prior results</p>
 <div class="heading"><h2>Classification</h2><div class="group" role="group" aria-label="Study">
 <button id="challenge" aria-pressed="true">Matched study</button><button id="priority" aria-pressed="false">First study</button></div></div>
 <p id="setup"></p>

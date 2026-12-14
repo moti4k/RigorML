@@ -33,4 +33,4 @@ Use [full reference verification](BENCHMARKS.md#reproduce) for changes to MLE-be
 
 With the core Python environment active, run `python scripts/generate_chart.py` and `node scripts/render-previews.mjs` from the repository root. Rendering uses Node.js, a local Chromium browser and a temporary profile. Set `CHROME` to your browser executable and `PYTHON` to the environment's interpreter if needed. No account or network is required.
 
-Inspect all five screenshots and the plugin icon. Commit the PNGs and `assets/previews.json` together. The offline checks compare their hashes and dimensions, verify the input templates, read split SVG wordmarks and compare every historical chart score to the table.
+Edit `assets/icon.svg` once. The renderer copies the mark and its viewBox to all nine offline templates before taking screenshots. Inspect the plugin icon and all five previews. Commit the changed templates, PNGs and `assets/previews.json` together. The offline checks verify their hashes and dimensions, read split SVG wordmarks and compare every historical chart score to the table.

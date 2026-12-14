@@ -43,7 +43,10 @@ class BrandTests(unittest.TestCase):
             self.assertNotRegex(path.read_text(), r"(?i)superml")
 
     def test_portable_report_marks(self):
-        mark = (ASSETS / "icon.svg").read_text().split("<rect", 1)[1].split("</svg>", 1)[0].rstrip()
+        icon = (ASSETS / "icon.svg").read_text()
+        view_box = ElementTree.fromstring(icon).attrib["viewBox"]
+        drawing = icon[icon.index("<rect"):icon.index("</svg>")].strip()
+        mark = re.sub(r">\s+<", "><", drawing)
         paths = [*ROOT.glob("benchmarks/release/*.html"), *ROOT.glob("ml_system/*/*.html"),
                  ROOT / "benchmarks/campaign/solutions/explorer.html"]
         for path in paths:
@@ -51,4 +54,21 @@ class BrandTests(unittest.TestCase):
                 html = path.read_text()
                 self.assertNotRegex(html, "(?i)superml")
                 self.assertIn("RigorML", html)
-                self.assertTrue("<rect" + re.sub(r">\s+<", "><", mark) in html, "Refresh the inline icon")
+                icons = re.findall(r'<svg class="rigor-mark"[^>]*>.*?</svg>', html, re.S)
+                self.assertEqual(len(icons), 1)
+                self.assertEqual(ElementTree.fromstring(icons[0]).attrib["viewBox"], view_box)
+                self.assertTrue(icons[0].endswith(">" + mark + "</svg>"), RENDER)
+
+    def test_examples_are_distinct(self):
+        examples = {"model-diagnostics": "ml_system/deep_eda/view.html",
+                    "feature-selection": "benchmarks/release/deep_eda.html",
+                    "model-comparison": "benchmarks/release/arena.html",
+                    "competition-solutions": "benchmarks/campaign/solutions/explorer.html"}
+        titles = set()
+        for slug, path in examples.items():
+            html = (ROOT / path).read_text()
+            titles.add(re.search(r"<title>(.*?)</title>", html).group(1).split(" · ")[0])
+            for name in ("README.md", "README.ru.md"):
+                page = (ROOT / name).read_text().split("## ", 2)[1]
+                self.assertEqual(page.count(f"/RigorML-{slug}.html"), 1, (name, slug))
+        self.assertEqual(len(titles), len(examples))

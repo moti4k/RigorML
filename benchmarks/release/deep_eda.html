@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>RigorML · Deep EDA study</title>
+<title>Feature selection on 62 datasets · RigorML</title>
 <style>__STYLE__
 section{margin-top:20px}.hero .score strong{font-size:24px;letter-spacing:-.7px}.hero .track{height:14px;display:flex;margin:14px 0 9px}
 select{appearance:auto;background:white;font-size:14px;color:inherit;padding:9px;border-radius:8px;border:1px solid #cdd9d7;max-width:100%}
@@ -12,17 +12,29 @@ summary span{text-align:right}summary strong{overflow-wrap:anywhere}summary stro
 #key{display:grid;grid-template-columns:1.75fr repeat(3,1fr);gap:10px;text-align:right;margin:24px 0 10px}#key :first-child{text-align:left}
 #filters{margin-top:15px;justify-content:flex-start;gap:8px}.compare{cursor:pointer;padding:7px 12px;border:1px solid #b4c7c3;border-radius:20px}
 .compare[aria-pressed=true]{background:#e2f5ee;border-color:#138275}
-@media(max-width:560px){summary{font-size:12px}#key,summary{gap:4px}#key{font-size:9px;letter-spacing:0}#filters>*{font-size:12px}}
+@media(max-width:560px){summary{font-size:12px}#key,summary{gap:4px}#key{font-size:9px;letter-spacing:0}#filters>*{font-size:13px;min-height:40px}#filters input{width:100%}#buttons{gap:6px;flex-wrap:wrap}
+.compare{min-height:40px;padding:8px 11px}summary{min-height:44px}
+#key{font-size:10px}#key,summary{grid-template-columns:1.6fr repeat(3,minmax(0,1fr));gap:5px}
+.hero .score strong{font-size:20px;letter-spacing:-.4px}}
+#description{margin-top:10px}
+#arms td:first-child{white-space:nowrap}#compact{display:none}
+@media(max-width:660px){
+  #arms{display:none}#compact{display:block}
+  #compact table{font-size:13px}#compact :is(td,th){padding:9px 3px;letter-spacing:0}
+  #compact th[scope="row"]{position:static;background:white;text-transform:none;font:500 13px/1.3 system-ui,sans-serif}
+  #compact th[scope="col"]{font-size:11px;text-transform:none}
+}
+@media(max-width:360px){.compare{font-size:12px;padding:6px 9px}#buttons{gap:4px}#compact table{font-size:12px}}
 </style>
-<header><div class="wrap row"><div class="brand"><svg class="rigor-mark" aria-hidden="true" width="30" height="30" viewBox="0 2 100 100"><rect y="2" width="100" height="100" rx="21" fill="#081827"/><g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M26 78V25H56a15 15 0 0 1 0 30H27" stroke="#61ecd4"/><path d="M49 55l24 23" stroke="#61ecd4"/><circle cx="26" cy="78" r="7" stroke="none" fill="#ffb57d"/><circle cx="73" cy="78" r="7" stroke="none" fill="#f3f9ff"/></g></svg>RigorML <small>Deep EDA study</small></div><div class="row"><span class="tag">Public data · development</span><span class="mono">1.5</span></div></div></header>
+<header><div class="wrap row"><div class="brand"><svg class="rigor-mark" aria-hidden="true" width="30" height="30" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09192b"/><path fill="#f3faff" d="M32 14H68V23H64V37L70 48H58L54 40V23H46V40L42 48H30L36 37V23H32Z"/><path fill="#5cf1cd" d="M30.6 47H69.4L83 70C87 77 82 85 74 85H26C18 85 13 77 17 70Z"/><path stroke="#09192b" stroke-width="8" fill="none" d="M36 62L46 72L64 54"/></svg>RigorML <small>Benchmark</small></div><div class="row"><span class="tag">Public development data</span></div></div></header>
 <main class="wrap">
-<div class="intro row"><div><h1>When does a change help?</h1><p>62 PMLB datasets · 2 splits per dataset · 4 policies · 1 frozen decision per split and policy</p></div></div>
-<div class="hero"><div><div class="cap" id="heading"></div><h2 id="avg"></h2><p id="median"></p></div><div class="score"><strong id="tally"></strong><div class="track" id="track"></div><small id="worst"></small></div></div>
+<div class="intro row"><div><h1>Feature selection on 62 datasets</h1><p>Compare three ways to add features to a baseline model. Each PMLB dataset was tested on two splits.</p></div></div>
+<div class="hero" aria-live="polite"><div><div class="cap" id="heading"></div><h2 id="avg"></h2><p id="median"></p></div><div class="score"><strong id="tally"></strong><div class="track" id="track"></div><small id="worst"></small></div></div>
 <section>
-<article><div class="row"><h2>Choose a policy</h2><div class="row" id="buttons"></div></div>
-<p id="description"></p><div id="arms"></div>
+<article><div class="row"><h2>Compare selection rules</h2><div class="row" id="buttons" role="group" aria-label="Feature selection rule"></div></div>
+<p id="description"></p><div id="arms"></div><div id="compact"></div>
 <p class="note">Each value compares with a fixed logistic or ridge model. Each dataset counts once. Positive percentages indicate lower log loss or RMSE. The intervals below resample datasets.</p></article>
-<article><h2>Inspect the decisions</h2><p>Expand a dataset to see both seeds, selected features and raw audit losses. Filters apply to this list only.</p>
+<article><h2>Results by dataset</h2><p>Expand a dataset to see both seeds, selected features and raw audit losses. Filters apply to this list only.</p>
 <div class="row" id="filters"><input type="search" aria-label="Dataset" id="filter" placeholder="Find a dataset"><select id="task" aria-label="Task"><option value="">All tasks</option><option>classification</option><option>regression</option></select>
 <select id="result" aria-label="Result"><option value="">All outcomes</option><option>Improved</option><option>Unchanged</option><option>Worse</option></select>
 <select id="order" aria-label="Order"><option>Largest gains</option><option>Largest losses</option><option>Dataset name</option></select><span class="cap" id="count"></span></div>
@@ -31,7 +43,7 @@ summary span{text-align:right}summary strong{overflow-wrap:anywhere}summary stro
 <article><h2>Paired comparisons</h2><p>Mean difference in loss reduction, in percentage points on a shared denominator. A negative value favors the second policy.</p><div id="pairs"></div></article>
 <article><h2>Controls with known structure</h2><p>Separate synthetic runs. Each count covers 20 seeds. The adjusted association and error tests are distinct from the decision to change a model.</p><div id="controls"></div></article>
 </section>
-<footer>These public datasets were used in earlier development. The replay compares feature selection rules. It does not measure agents, private contest scores or trading returns.</footer>
+<footer>Each policy was fixed before scoring its held-out split. These public datasets were used in earlier development. The replay compares feature selection rules. It does not measure agents, private contest scores or trading returns.</footer>
 </main>
 <script type="application/json" id="study">__REPORT__</script>
 <script>
@@ -56,6 +68,7 @@ function draw(){
  if(order!==2)rows.sort((a,b)=>(order===1?1:-1)*(a.gain[chosen]-b.gain[chosen]));
  $("count").textContent=rows.length+" datasets";
  $("list").replaceChildren();
+ if(!rows.length)el($("list"),"p","No datasets match. Try a shorter name or clear the filters.","note");
  for(const t of rows){
   const d=el($("list"),"details"),s=el(d,"summary");
   el(s,"strong",t.name);
@@ -79,7 +92,16 @@ function select(a){
  draw()
 }
 for(const a of data.arms)el($("buttons"),"button",names[a.name],"compare").onclick=()=>select(a);
-table($("arms"),["Policy","Mean","Median","Improved","Tied","Worse","Changes"],data.arms.map(a=>[names[a.name],pct(a.mean),pct(a.median),a.higher,a.equal,a.lower,a.switches]));
+const labels=["Policy","Mean","Median","Improved","Tied","Worse","Changes"];
+const values=data.arms.map(a=>[names[a.name],pct(a.mean),pct(a.median),a.higher,a.equal,a.lower,a.switches]);
+table($("arms"),labels,values);
+// On phones each method gets one column. Both views use exactly the same formatted values.
+table($("compact"),["Metric",...values.map(row=>row[0])],
+ labels.slice(1).map((label,i)=>[label,...values.map(row=>row[i+1])]));
+for(const h of $("compact").querySelectorAll("thead th"))h.scope="col";
+for(const first of $("compact").querySelectorAll("tbody td:first-child")){
+ const th=document.createElement("th");th.textContent=first.textContent;th.scope="row";first.replaceWith(th)
+}
 table($("pairs"),["Comparison","Mean","95% interval","Higher","Equal","Lower"],Object.entries(data.pairs).filter(([k])=>k.startsWith("all vs")).map(([k,x])=>["Guarded vs "+names[k.split(" ").pop()],fmt(x.mean),x.ci.map(fmt).join(" to "),x.higher,x.equal,x.lower]));
 table($("controls"),["Case","Adjusted hits","Guarded changes","Explore changes"],data.controls.map(c=>[c.case.replaceAll("_"," "),c.hits,c.guarded,c.explore]));
 for(const name of ["task","result","order","filter"])$(name).oninput=draw;

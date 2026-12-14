@@ -9,14 +9,8 @@
   <g clip-path="url(#frame)">
     <rect width="1280" height="320" fill="url(#bg)"/>
     <rect x="588" width="692" height="320" fill="url(#grid)"/>
-    <g transform="translate(40 73) scale(1.13)"><g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M26 78V25H56a15 15 0 0 1 0 30H27" stroke="#61ecd4"/>
-    <path d="M49 55l24 23" stroke="#61ecd4"/>
-    <circle cx="26" cy="78" r="7" stroke="none" fill="#ffb57d"/>
-    <circle cx="73" cy="78" r="7" stroke="none" fill="#f3f9ff"/>
-  </g></g>
     <g font-family="Arial, Helvetica, sans-serif">
-      <text x="160" y="165" font-size="97" font-weight="700" fill="#f2f8ff" letter-spacing="-5">Rigor<tspan fill="#61ecd4">ML</tspan></text>
+      <text x="56" y="164" font-size="116" font-weight="700" fill="#f2f8ff" letter-spacing="-5">Rigor<tspan fill="#67f0cc">ML</tspan></text>
       <text x="60" y="237" font-size="29" fill="#d2e3f2" letter-spacing="-.55">ML engineering for Codex and Claude Code</text>
     </g>
     <g transform="translate(145.5 0) scale(.889 1)">
@@ -53,7 +47,7 @@
     <g stroke="#0e2239" stroke-width="4">
       <circle cx="620" cy="211" r="8" fill="#ffb57d"/>
       <circle cx="925" cy="95" r="8" fill="#fff"/>
-      <circle cx="1226" cy="145" r="8" fill="#61ecd4"/>
+      <circle cx="1226" cy="145" r="8" fill="#67f0cc"/>
     </g>
     </g>
   </g>

@@ -1,6 +1,6 @@
 # What earned another trial?
 
-[Run Arena](../ARENA.md) · [Interactive results](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.6-Arena.html) · [Main protocol](PROTOCOL.md) · [Six authored solutions](extra/PROTOCOL.md) · [Transfer experiment](transfer/PROTOCOL.md)
+[Run Arena](../ARENA.md) · [Interactive results](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-model-comparison.html) · [Main protocol](PROTOCOL.md) · [Six authored solutions](extra/PROTOCOL.md) · [Transfer experiment](transfer/PROTOCOL.md)
 
 We evaluated 60 **small public-data tasks** in four separate stages. These are development studies. There is no common win rate across the stages, official competition ranking or evidence of trading returns.
 
