@@ -11,7 +11,7 @@ python -m rigorml papers 1011.6402 --json
 python -m rigorml papers --pdf-dir private-pdfs --audit
 ```
 
-The default audit checks structure and linked readings. Add `--pdf-dir` to match each local `ID.pdf` against its SHA-256 digest and check two brief locators on the specified PDF pages with Poppler's `pdftotext -layout`. The release checked 22 PDFs and 44 locators. A digest verifies the file. A locator verifies that the passage is present. Neither verifies the interpretation. The readings are human-readable summaries, not scores for SuperML. Papers are linked and not redistributed.
+The default audit checks structure and linked readings. Add `--pdf-dir` to match each local `ID.pdf` against its SHA-256 digest and check two brief locators on the specified PDF pages with Poppler's `pdftotext -layout`. The release checked 22 PDFs and 44 locators. A digest verifies the file. A locator verifies that the passage is present. Neither verifies the interpretation. The readings are human-readable summaries, not scores for RigorML. Papers are linked and not redistributed.
 
 ## Four passes
 

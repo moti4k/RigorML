@@ -1,6 +1,6 @@
 # Daily forecasts and validation windows
 
-SuperML can forecast one daily series from historical observations alone. The C70 experiment tested whether the choice of validation dates improves the prediction. The follow-up C71 tested how much weight to give the value from 52 weeks earlier. Both are optional. The existing general search defaults stay unchanged.
+RigorML can forecast one daily series from historical observations alone. The C70 experiment tested whether the choice of validation dates improves the prediction. The follow-up C71 tested how much weight to give the value from 52 weeks earlier. Both are optional. The existing general search defaults stay unchanged.
 
 ## Forecast from a CSV
 
@@ -75,8 +75,8 @@ The first three commands use [C70 sums and receipts](origins-c70-results.json), 
 python -m benchmarks.system.origins_audit
 python -m benchmarks.system.anchor_trial
 python -m benchmarks.system.anchor_transfer
-python -m benchmarks.system.origins_trial /tmp/superml-c70
-python -m benchmarks.system.anchor_trial /tmp/superml-c70 /tmp/superml-c71
-python -m benchmarks.system.anchor_transfer /tmp/superml-c72
+python -m benchmarks.system.origins_trial /tmp/rigorml-c70
+python -m benchmarks.system.anchor_trial /tmp/rigorml-c70 /tmp/rigorml-c71
+python -m benchmarks.system.anchor_transfer /tmp/rigorml-c72
 python -m unittest benchmarks.system.tests.test_origins
 ```

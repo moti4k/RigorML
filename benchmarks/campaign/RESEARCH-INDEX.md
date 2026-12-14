@@ -1,4 +1,4 @@
-# SuperML research index
+# RigorML research index
 
 [Explore solution paths](SOLUTIONS.md) across Kaggle and DrivenData. Compare teams before choosing a change to reproduce. The explorer and this SQLite snapshot share primary posts. Their coverage counts overlap.
 

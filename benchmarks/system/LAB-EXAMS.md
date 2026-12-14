@@ -27,7 +27,7 @@ The audit found no verified new untouched panel in the surveyed locations. Missi
 
 ## Reproduce the local protocol
 
-Use the [pinned v1 checkout](https://github.com/openai/mle-bench/tree/3f3a50b15ed3a7362562dd3153bae373dde8f4d5) and an already authorized prepared dataset. Run from the SuperML repository root with its Python dependencies. The grader additionally needs the upstream dependencies, including PyYAML, py7zr and tqdm. Use empty output paths. The first step checks the upstream revision, Lite split, public file digests and Git LFS leaderboard object without reading answers.
+Use the [pinned v1 checkout](https://github.com/openai/mle-bench/tree/3f3a50b15ed3a7362562dd3153bae373dde8f4d5) and an already authorized prepared dataset. Run from the RigorML repository root with its Python dependencies. The grader additionally needs the upstream dependencies, including PyYAML, py7zr and tqdm. Use empty output paths. The first step checks the upstream revision, Lite split, public file digests and Git LFS leaderboard object without reading answers.
 
 ```bash
 reference=/path/to/mle-bench

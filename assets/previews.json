@@ -1,0 +1,53 @@
+{
+  "assets/lab-arena.png": {
+    "width": 1280,
+    "height": 920,
+    "sha256": "b0f11ac5b9884b2b468b92cf9650c9f2a24d0f0b81b5322b287d396fd4a03cc5",
+    "sources": {
+      "benchmarks/release/arena.html": "a1ec889f33856398583a5c8199133324894451fc13cbe7e3b9cb99a199141d03",
+      "ml_system/deep_eda/report.css": "e33f5d33f4c417cd898862810578d40c6f7074998639b2225378588ec5dacd29"
+    }
+  },
+  "assets/deep-eda-study.png": {
+    "width": 1280,
+    "height": 992,
+    "sha256": "6d7fede3ea069ec8fa043cc28aefdaf2ae625f4cdc85e5dbbbe19755ceb3647f",
+    "sources": {
+      "benchmarks/release/deep_eda.html": "f17f1471cad96d7b09a252bd39ea5601fc144b0bf1d8dad782b9422ef845eebe",
+      "ml_system/deep_eda/report.css": "e33f5d33f4c417cd898862810578d40c6f7074998639b2225378588ec5dacd29"
+    }
+  },
+  "assets/deep-eda.png": {
+    "width": 1280,
+    "height": 1210,
+    "sha256": "0766e5163739886b3e1905f247329123a7cdf7e68e474be26bdeb79a50bcf000",
+    "sources": {
+      "ml_system/deep_eda/view.html": "7254c28c37b8aae0659468360d316e2db121001199072826eb211478c3a4a620",
+      "ml_system/deep_eda/report.css": "e33f5d33f4c417cd898862810578d40c6f7074998639b2225378588ec5dacd29"
+    }
+  },
+  "assets/idea-report.png": {
+    "width": 1280,
+    "height": 750,
+    "sha256": "6dd5d496ae560801a98fa43db2e5abee24bf5ef86c1a5e185ccd88cb7c98680f",
+    "sources": {
+      "benchmarks/release/ideas.html": "e172387c433dcb162436a8beb96562f0ffc1e5896717cbfad9a941cd6fc24f29"
+    }
+  },
+  "assets/explorer.png": {
+    "width": 1230,
+    "height": 910,
+    "sha256": "d0ef3946c0844118f51da51a9c055071e90e3d7426b3ad681b7e22a8eb7b939f",
+    "sources": {
+      "benchmarks/campaign/solutions/explorer.html": "685e1155d718e86f57860d12a71af22e7f3c1b44291c3554dfcaad01f2a2130c"
+    }
+  },
+  ".claude-plugin/icon.png": {
+    "width": 1024,
+    "height": 1024,
+    "sha256": "17e4d21e9043b09fe3c61f34601dd14d307dc2c0802b28560e653a235c6c5321",
+    "sources": {
+      "assets/icon.svg": "678dbaa3e6ac5ce5b8eaeb785e2f428a3b9eb08e7ba103ece469ebd4d349add4"
+    }
+  }
+}

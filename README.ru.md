@@ -18,11 +18,11 @@
 
 Сначала агент выясняет, что было известно к моменту прогноза. Затем он выбирает разбиение по клиентам или времени, сохраняет исходную модель и сравнивает варианты на одинаковых примерах. В итоге можно увидеть, какая модель выбрана, чем обоснован выбор и как повторить эксперимент.
 
-**[Релиз 1.6](https://github.com/moti4k/RigorML/releases/tag/v1.6.0)** &nbsp;·&nbsp; [Lab Arena](benchmarks/system/ARENA.md) &nbsp;·&nbsp; [Интерактивный отчёт](https://github.com/moti4k/RigorML/releases/download/v1.6.0/SuperML-1.6-Arena.html) &nbsp;·&nbsp; [Инструкция для агента](examples/arena/workflow.json)
+**[Релиз 1.6.1](https://github.com/moti4k/RigorML/releases/tag/v1.6.1)** &nbsp;·&nbsp; [Lab Arena](benchmarks/system/ARENA.md) &nbsp;·&nbsp; [Интерактивный отчёт](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.6-Arena.html) &nbsp;·&nbsp; [Инструкция для агента](examples/arena/workflow.json)
 
 ## Как начать
 
-При обновлении с SuperML сохраните папку проекта. Команда `python -m superml` продолжает работать. [Как обновить навыки и плагины](GUIDE.md#upgrading-from-superml).
+Уже установили RigorML? [Обновите навыки и плагины](GUIDE.md#upgrading-an-existing-installation) в текущей папке проекта.
 
 **Codex** · Подключите навыки к существующему проекту. Оставьте каталог RigorML на месте.
 
@@ -72,7 +72,7 @@ python -m rigorml lab arena run .rigorml-runs/batches/run .rigorml-runs/batches/
 
 **Что получилось на новых данных?** На 30 задачах строгий отбор дал шесть улучшений относительно сильного старта. Ещё 24 результата остались в пределах допуска. Когда на шести дополнительных задачах Codex сам написал код, Arena выиграла дважды и уступила четыре раза. Мы разобрали эти решения и добавили отдельную проверку специализированной модели. При одинаковом числе попыток на 12 других задачах она дала шесть улучшений и шесть ничьих. В [исследовании](benchmarks/system/arena16/README.md) есть каждое разбиение, затраты и неудачные попытки.
 
-[![Сравнение моделей на 60 задачах в четырёх отдельных исследованиях](assets/lab-arena.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.0/SuperML-1.6-Arena.html)
+[![Сравнение моделей на 60 задачах в четырёх отдельных исследованиях](assets/lab-arena.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.6-Arena.html)
 
 ## Найти полезное изменение модели
 
@@ -87,7 +87,7 @@ python -m rigorml eda verify .rigorml-runs/eda
 
 **Как часто это помогало?** На 62 открытых наборах данных осторожный режим улучшил результат базовой линейной модели в 25 задачах, сохранил его в 35 и ухудшил в двух. Медианный выигрыш был нулевым. Исследовательский режим улучшил результат в 48 задачах и ухудшил в 11. [Сравнение со случайным выбором и ограничения](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets).
 
-[![Результаты по каждому набору, включая ухудшения и выбранные признаки](assets/deep-eda-study.png)](https://github.com/moti4k/RigorML/releases/download/v1.5.0/SuperML-1.5-study.html)
+[![Результаты по каждому набору, включая ухудшения и выбранные признаки](assets/deep-eda-study.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.5-study.html)
 
 ## Какую идею проверить первой?
 
@@ -105,7 +105,7 @@ python -m rigorml ideas rank "Прогноз недельного спроса �
 
 На восьми задачах регрессии минимальную среднюю относительную ошибку дало самостоятельное решение. [Какие источники получил агент](benchmarks/system/reader116) · [Что изменилось после проверки типа цели](benchmarks/system/IDEAS.md#regression--reading-the-actual-catalogue)
 
-[![Сравнение методов и результатов по каждой задаче](assets/idea-report.png)](https://github.com/moti4k/RigorML/releases/download/v1.4.0/SuperML-1.4-report.html)
+[![Сравнение методов и результатов по каждой задаче](assets/idea-report.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.4-report.html)
 
 ## Когда помогает долгий поиск
 

@@ -1,11 +1,11 @@
-# Historical tested tasks
+# RigorML archive · 38 prompt evaluations
 
-These scores were imported with the original snapshot and describe that configuration. Current competition review results are recorded in [the Kaggle benchmark](benchmarks/kaggle/README.md).
+These scores describe the configuration in the [original snapshot](SOURCE_SNAPSHOT.json). The chart summarizes 34 ML and agent prompts, with four non-ML controls shown separately. Current competition review results are recorded in [the Kaggle benchmark](benchmarks/kaggle/README.md).
 
-The archived evaluation compares Claude Code with and without the skills on 34 ML and agent prompts and four non-ML controls. Three model judges scored each response on correctness, specificity, mistake prevention, actionability and grounding (15 points maximum). [Recomputed totals and limitations](BENCHMARKS.md#agent-reviews)
+The archived evaluation compares Claude Code with and without the skills on 34 ML and agent prompts and four non-ML controls. Three model judges scored each response on correctness, specificity, mistake prevention, actionability and grounding (15 points maximum). [Recomputed totals and limitations](https://github.com/moti4k/RigorML/blob/v1.2.0/BENCHMARKS.md#agent-reviews)
 
 <p align="center">
-  <img src="assets/results-chart.svg" alt="SuperML vs Baseline — 38 prompts" width="1150">
+  <img src="assets/results-chart.svg" alt="RigorML archive · Claude Code with and without the original skills on 38 prompts" width="1150">
 </p>
 
 ---
@@ -89,7 +89,7 @@ The archived evaluation compares Claude Code with and without the skills on 34 M
 
 ## Methodology
 
-- Each task is run through Claude Code twice: once with SuperML installed, once without
+- Each task ran twice in Claude Code, with and without the original skills.
 - 3 independent LLM judges score each response (median scores used)
 - Judge positions are randomized to avoid position bias
 - Tasks that require GPU hardware are scored on config/code quality, not execution

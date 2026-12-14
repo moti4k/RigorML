@@ -33,7 +33,7 @@ All seven reference systems in the [same three-run panel](../../BENCHMARKS.md#se
 | Thesis | 0.01083 |
 | R&D-Agent | 0.01135 |
 | Famou-Agent 2.0 | 0.01717 |
-| SuperML local pilot | 0.02497 |
+| RigorML local pilot | 0.02497 |
 
 ## C83 · Unseen templates within the collection
 

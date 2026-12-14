@@ -1,6 +1,6 @@
 # Lab Arena
 
-[Quickstart](../../README.md) · [Study protocol](arena16/PROTOCOL.md) · [Scores](../../BENCHMARKS.md#lab-arena) · [Interactive results](https://github.com/moti4k/RigorML/releases/download/v1.6.0/SuperML-1.6-Arena.html) · [Machine-readable example](../../examples/arena/workflow.json)
+[Quickstart](../../README.md) · [Study protocol](arena16/PROTOCOL.md) · [Scores](../../BENCHMARKS.md#lab-arena) · [Interactive results](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.6-Arena.html) · [Machine-readable example](../../examples/arena/workflow.json)
 
 Lab Arena takes a labeled CSV and a small JSON card. It trains strong starting models, finds errors on held-out training folds, tests concrete changes, locks the decision and reproduces the forecasts. Use it when your scoring and serving conditions match the supported tasks below. The default path is local and requires no API key.
 

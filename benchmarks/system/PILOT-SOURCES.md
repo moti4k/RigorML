@@ -52,7 +52,7 @@ Run the commands below from a checkout containing the legacy commit on Linux wit
 
 ```bash
 revision=9b49efdfa95c30c31667510c1735af84414a0149
-archive=$(mktemp -d /tmp/superml-legacy-XXXXXXXX)
+archive=$(mktemp -d /tmp/rigorml-legacy-XXXXXXXX)
 git archive "$revision" | tar -xf - -C "$archive"
 cp benchmarks/system/lab_legacy.py "$archive/benchmarks/system/"
 (

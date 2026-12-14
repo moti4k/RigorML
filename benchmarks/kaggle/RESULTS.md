@@ -1,12 +1,12 @@
 # Kaggle review pilot
 
-On December 8, 2026, six ephemeral Codex sessions ran with the same model, `gpt-6.2-sol`. Each pair received the same source packet. The SuperML arm also received five local skill files as prompt instructions. The rubric was written before execution and used to review the A/B files before reading the arm assignment. Scores come from one manual reviewer and one response per arm.
+On December 8, 2026, six ephemeral Codex sessions ran with the same model, `gpt-6.2-sol`. Each pair received the same source packet. The RigorML arm also received five local skill files as prompt instructions. The rubric was written before execution and used to review the A/B files before reading the arm assignment. Scores come from one manual reviewer and one response per arm.
 
-| Author solution | Baseline | SuperML | Observable difference |
+| Author solution | Baseline | RigorML | Observable difference |
 | --- | ---: | ---: | --- |
-| Optiver Trading at the Close, 1st | 7/8 | 8/8 | SuperML explicitly excluded supervised online updates, checked prefix equivalence, and distinguished constant centering from a causal, time-varying adjustment under Pearson. |
+| Optiver Trading at the Close, 1st | 7/8 | 8/8 | RigorML explicitly excluded supervised online updates, checked prefix equivalence, and distinguished constant centering from a causal, time-varying adjustment under Pearson. |
 | Jane Street Real-Time Market Data Forecasting, 8th | 8/8 | 8/8 | Both respected label horizons and unavailable identifiers. The baseline proposed a shallow/deep blend against a two-seed shallow ensemble at the same inference budget. |
-| M5 Forecasting Accuracy, 1st | 6/8 | 7/8 | SuperML required future covariates to be known at the forecast origin. Both reviews omitted an explicit seasonal baseline. |
+| M5 Forecasting Accuracy, 1st | 6/8 | 7/8 | RigorML required future covariates to be known at the forecast origin. Both reviews omitted an explicit seasonal baseline. |
 | **Total** | **21/24** | **23/24** | Most rubric items were already covered by the baseline. |
 
 The grading records and all six responses are available in [the pilot run](runs/2026-12-08/). In Optiver, the baseline instead proposed label-free normalization and explained how to test it, but left the status of supervised updates implicit. In M5, the baseline simulated recursive lags correctly and used an intermittent-demand baseline. Its availability check was generic and it did not itemize future covariates. Both M5 answers received partial credit for experiment design because the rubric called for a seasonal baseline. These scores assess write-up analysis. The pilot neither trains competition models nor measures an effect on leaderboard scores.

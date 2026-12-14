@@ -28,3 +28,9 @@ The offline check verifies the generated files, published summaries and historic
 If skill metadata changes, use `bash scripts/publish.sh` to regenerate the README table, Gemini context and Cursor manifest. Review the diff before committing. `bash scripts/publish.sh --check` verifies them without modifying your checkout.
 
 Use [full reference verification](BENCHMARKS.md#reproduce) for changes to MLE-bench summaries. Keep the raw external downloads outside the repository. When a comparison fails, preserve the observation and explain whether the change was rejected or remains experimental.
+
+## Refresh visual previews
+
+With the core Python environment active, run `python scripts/generate_chart.py` and `node scripts/render-previews.mjs` from the repository root. Rendering uses Node.js, a local Chromium browser and a temporary profile. Set `CHROME` to your browser executable and `PYTHON` to the environment's interpreter if needed. No account or network is required.
+
+Inspect all five screenshots and the plugin icon. Commit the PNGs and `assets/previews.json` together. The offline checks compare their hashes and dimensions, verify the input templates, read split SVG wordmarks and compare every historical chart score to the table.

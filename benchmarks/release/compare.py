@@ -1,4 +1,4 @@
-"""Verify SuperML comparisons from local results and optionally pinned MLE-bench files.
+"""Verify RigorML comparisons from local results and optionally pinned MLE-bench files.
 
 The default mode never uses the network. Supply --upstream with a Git checkout
 containing LFS pointers and --cache with a separate directory for the raw files.
@@ -187,16 +187,16 @@ def build(root=None, cache=None, download=False):
     require(list(refs["agents"]) == list(GROUPS), "Wrong comparator panel")
     for board, task in zip(refs["boards"], tasks, strict=True):
         require((board["sha256"], board["task"]) == (task["board"], task["task"]), "Board mismatch")
-    shared = {"SuperML pilots": {t["task"]: [s["score"] for s in t["seeds"]] for t in tasks}}
+    shared = {"RigorML pilots": {t["task"]: [s["score"] for s in t["seeds"]] for t in tasks}}
     shared.update({k: v["scores"] for k, v in refs["agents"].items()})
     medians = {}
     for name, values in shared.items():
-        require(set(values) == set(shared["SuperML pilots"]), "Mismatched overlap")
+        require(set(values) == set(shared["RigorML pilots"]), "Mismatched overlap")
         medians[name] = [median(v) if None not in v else None for v in
                          (values[t["task"]] for t in tasks)]
     return dict(revision=REVISION, pilot_sha256=hashlib.sha256(LEDGER.read_bytes()).hexdigest(),
                 reviews=reviews(), numerical=numerical(), shared_task_medians=medians,
-                shared_task_order=list(shared["SuperML pilots"]), reference=refs)
+                shared_task_order=list(shared["RigorML pilots"]), reference=refs)
 
 
 DOCUMENTS = HERE / "documents-c82.json"

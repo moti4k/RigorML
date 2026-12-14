@@ -1,8 +1,8 @@
 # Learn from a solution after solving the task
 
-[SuperML Lab](LAB.md) · [Reading experiment](READERS.md) · [Temporal study](CONNECTOME.md) · [Action study](FLOW.md)
+[RigorML Lab](LAB.md) · [Reading experiment](READERS.md) · [Temporal study](CONNECTOME.md) · [Action study](FLOW.md)
 
-A teacher may have access to observations that a serving model will never see. A list of model names misses that difference. SuperML records which step produced each input and asks whether changing just that connection helps.
+A teacher may have access to observations that a serving model will never see. A list of model names misses that difference. RigorML records which step produced each input and asks whether changing just that connection helps.
 
 ```mermaid
 flowchart LR

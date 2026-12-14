@@ -54,8 +54,8 @@ python -m benchmarks.system.stack_report
 The offline check verifies the vote counts, exact historical comparator hashes, original scores and source units, then rebuilds the summary. To train on macOS with [pinned packages](../../ml_system/requirements.txt) use a fresh directory. Pass repeated `--hide` options to mask any extra copies of the tables. The freeze stage fits and replays all 61 exports before the separate grading step.
 
 ```bash
-python -m benchmarks.system.stack_study freeze /tmp/superml-stack
-python -m benchmarks.system.stack_study grade /tmp/superml-stack
+python -m benchmarks.system.stack_study freeze /tmp/rigorml-stack
+python -m benchmarks.system.stack_study grade /tmp/rigorml-stack
 ```
 
 Keep the source datasets and trained models local. The published record includes scores, decisions, timings and hashes. The study drivers protect registered paths and block the network for model workers. Only execute trusted code.

@@ -2,7 +2,7 @@
 
 ## rsna-knee-abnormality-detection
 
-### План SuperML
+### План RigorML
 
 ```mermaid
 flowchart LR

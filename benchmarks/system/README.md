@@ -4,7 +4,7 @@
 
 [C80–C81](PROBABILITIES.md) add class probabilities, compute reuse and paired evaluation for external models. [C82–C83](../campaign/DOCUMENTS.md) test local document regression under overlapping and disjoint templates.
 
-[C76–C79](TEMPORAL.md) add panel, hourly, L1 quote and cross-market contracts. Run `python -m benchmarks.system.temporal_suite /tmp/superml-time --download` for the public inputs, chronological fits, independent comparison, inference checks and cost diagnostics. See [market scope](MARKET-REPLAY.md) for additional venue constraints.
+[C76–C79](TEMPORAL.md) add panel, hourly, L1 quote and cross-market contracts. Run `python -m benchmarks.system.temporal_suite /tmp/rigorml-time --download` for the public inputs, chronological fits, independent comparison, inference checks and cost diagnostics. See [market scope](MARKET-REPLAY.md) for additional venue constraints.
 
 [C70–C72](ORIGINS.md) cover direct daily forecasting, calendar-aligned validation and a transfer test of an annual correction. Use the [history-only contract](forecast-example.json) with `python -m ml_system.forecast run RUN --csv daily.csv --contract forecast.json`.
 
@@ -156,7 +156,7 @@ The C23 results record the original execution commit and catalog hash. Later cat
 The workflow command calls preparation, fitting, export verification and grading in separate processes. Preparation saves the held labels separately and pins the development folds. Fit locks its recipe and budget before using the held inputs for prediction. Verification reloads the locally produced models and requires exact agreement with both prediction files. The grader sees the labels after predictions and export checks are complete. It computes the held score and a paired comparison against the same control and population. [Example contract](workflow-demo.json)
 
 ```bash
-python -m ml_system.workflow /tmp/superml-evaluation --contract task.json --csv input.csv
+python -m ml_system.workflow /tmp/rigorml-evaluation --contract task.json --csv input.csv
 ```
 
 The default `--isolation auto` uses the macOS sandbox when available. `--isolation macos` requires that backend. On Linux, `--isolation linux` requires Bubblewrap and support for user and network namespaces. It masks the raw source and private held labels and runs fit and export verification in a separate network namespace. Both backends probe their restrictions before fitting and stop on failure. Automatic mode on Linux and explicit `--isolation phases` use separate processes with the caller's permissions. The report records the selected protection.
@@ -168,9 +168,9 @@ The directory can be resumed with the original contract, source data, evidence f
 The offline demonstration writes its CSV from the unscaled dataset included in scikit-learn. The fitted preprocessing handles scaling within training. The score demonstrates the workflow on a small benchmark dataset. [Dataset documentation](https://scikit-learn.org/1.7/modules/generated/sklearn.datasets.load_diabetes.html)
 
 ```bash
-python -m benchmarks.system.workflow_demo /tmp/superml-demo
+python -m benchmarks.system.workflow_demo /tmp/rigorml-demo
 # Linux with Bubblewrap
-python -m benchmarks.system.workflow_demo /tmp/superml-demo-linux --isolation linux
+python -m benchmarks.system.workflow_demo /tmp/rigorml-demo-linux --isolation linux
 ```
 
 To confirm the C27 replay, reuse the exact registered C22 CSVs and contracts. Compare `evaluation.population_sha256`, `evaluation.targets_sha256`, and the selected and baseline prediction digests with the `registered` entry for the same case in the C22 result. Read the resulting `evaluation.sealed.fit_budget` and rerun the same command. [Frozen C27 checks](workflow-c27-protocol.json) · [C22 reference results](sealed-v2-results.json)
@@ -180,7 +180,7 @@ To confirm the C27 replay, reuse the exact registered C22 CSVs and contracts. Co
 The retrieval adapter accepts a pinned corpus and query table in Parquet and separate training and held qrels in TSV. Each entry in `data` gives a path relative to the data directory and its SHA256. The qrels have `query-id`, `corpus-id` and nonnegative integer `score` columns. Prepare the four files at the paths and release revisions in the example contracts. [SciFact contract](retrieval-scifact-c35.json) · [FiQA contract](retrieval-fiqa-c35.json)
 
 ```bash
-python -m ml_system.workflow /tmp/superml-scifact \
+python -m ml_system.workflow /tmp/rigorml-scifact \
   --contract benchmarks/system/retrieval-scifact-c35.json \
   --retrieval-data /path/to/beir-source --isolation linux
 ```
@@ -195,9 +195,9 @@ C28 keeps the model configuration fixed within each matched pair and exports an 
 
 ```bash
 protocol=benchmarks/system/calendar-factorial-c28.json
-python -m benchmarks.system.calendar_factorial prepare "$protocol" /tmp/superml-c28 --cache /path/to/benchmark-cache
-python -m benchmarks.system.calendar_factorial fit "$protocol" /tmp/superml-c28
-python -m benchmarks.system.calendar_factorial grade "$protocol" /tmp/superml-c28
+python -m benchmarks.system.calendar_factorial prepare "$protocol" /tmp/rigorml-c28 --cache /path/to/benchmark-cache
+python -m benchmarks.system.calendar_factorial fit "$protocol" /tmp/rigorml-c28
+python -m benchmarks.system.calendar_factorial grade "$protocol" /tmp/rigorml-c28
 ```
 
 Independent grading writes `report.json` after checking row order, source identity, fit count and prediction hashes. The committed summary appends the measured fit-and-serialization times and replay results. [C28 results](RESULTS.md#c28--isolate-calendar-representation-from-learner-choice)
@@ -208,7 +208,7 @@ The experimental `search.policy = "paired_evidence"` requires at least three scr
 
 ```bash
 python -m benchmarks.system.paired_evidence benchmarks/system/paired-evidence-c29.json \
-  /path/to/benchmark-cache /path/to/uci-cache /tmp/superml-c29 --macos-sandbox --workers 3
+  /path/to/benchmark-cache /path/to/uci-cache /tmp/rigorml-c29 --macos-sandbox --workers 3
 ```
 
 The comparison records first-fold scores for the candidate and matched parent, chosen models and blend, paired effects on held rows, actual fit counts and elapsed fit time. Two UCI confirmation archives are fetched and hash-checked in preparation. The Adult benchmark uses the historical `adult.data` file with exact-feature duplicate groups. The sentiment benchmark keeps normalized duplicate sentences together. On other hosts omit `--macos-sandbox` to reproduce the scores with separate phases. Use the recorded execution commit for the original catalog hash. [Frozen C29 protocol](paired-evidence-c29.json) · [Results and execution commit](paired-evidence-c29-results.json)

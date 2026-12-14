@@ -19,13 +19,16 @@
     <path fill="url(#navy)" d="M0 0h1280v336H0z"/>
     <ellipse cx="977" cy="163" rx="355" ry="260" fill="url(#glow)"/>
     <path fill="url(#dots)" d="M636 0h644v336H636z"/>
-    <g transform="translate(66 81) scale(2.04)">
-      <path fill="url(#indigo)" d="M1 12 20 2l19 10-19 10z"/>
-      <path fill="#66d9c2" d="m1 20 5-3 14 8 14-8 5 3-19 11z"/>
-      <path fill="#fff" d="m1 28 5-3 14 8 14-8 5 3-19 11z"/>
+    <g transform="translate(52 61) scale(1.11)">
+      <g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 78V25H56a15 15 0 0 1 0 30H27" stroke="#61ecd4"/>
+    <path d="M49 55l24 23" stroke="#61ecd4"/>
+    <circle cx="26" cy="78" r="7" stroke="none" fill="#ffb57d"/>
+    <circle cx="73" cy="78" r="7" stroke="none" fill="#f3f9ff"/>
+  </g>
     </g>
     <g font-family="Arial, Helvetica, sans-serif">
-      <text x="164" y="156" font-size="102" font-weight="700" fill="#fff" letter-spacing="-5.5">Super<tspan fill="#abb5ff">ML</tspan></text>
+      <text x="164" y="156" font-size="102" font-weight="700" fill="#fff" letter-spacing="-5.5">Rigor<tspan fill="#abb5ff">ML</tspan></text>
       <text x="68" y="231" font-size="28" fill="#d2dcfa" letter-spacing="-.6">ML engineering for Codex and Claude Code</text>
     </g>
     <g stroke-width="2.5" fill="none">

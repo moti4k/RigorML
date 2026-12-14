@@ -1,6 +1,6 @@
 # Which idea should the agent try next?
 
-[Home](../../README.md) · [Examples](../../examples/ideas) · [Study](#what-happened-on-held-out-data) · [Replay](#reproduce) · [Offline viewer](https://github.com/moti4k/RigorML/releases/download/v1.4.0/SuperML-1.4-report.html)
+[Home](../../README.md) · [Examples](../../examples/ideas) · [Study](#what-happened-on-held-out-data) · [Replay](#reproduce) · [Offline viewer](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.4-report.html)
 
 Keep your first solution. Ask a second reader to design an alternative from observations. Use a ranked list to decide which experiment earns compute. Keep the final test closed until you have a decision.
 
@@ -161,7 +161,7 @@ python benchmarks/system/priority_report.py
 python benchmarks/system/challenge_report.py
 python benchmarks/system/reader_trial.py report
 python -m benchmarks.system.idea_recall > /tmp/ideas-recall.json
-python -m benchmarks.release.ideas /tmp/superml.html
+python -m benchmarks.release.ideas /tmp/rigorml.html
 ```
 
 To refit the fixed recipes with public downloads, work in a disposable copy. The trial writers refuse to overwrite existing files. The second study validates its saved decisions on replay. Keep the original grades for comparison.

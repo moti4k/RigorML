@@ -18,11 +18,11 @@
 
 The first step is to reconstruct what was known at each prediction date. The agent can then reserve future customers or periods, save the original model and compare alternatives on the same examples. The result includes a decision, the evidence behind it and a way to rerun it.
 
-**[Release 1.6](https://github.com/moti4k/RigorML/releases/tag/v1.6.0)** &nbsp;·&nbsp; [Lab Arena](benchmarks/system/ARENA.md) &nbsp;·&nbsp; [Interactive results](https://github.com/moti4k/RigorML/releases/download/v1.6.0/SuperML-1.6-Arena.html) &nbsp;·&nbsp; [Agent workflow](examples/arena/workflow.json)
+**[Release 1.6.1](https://github.com/moti4k/RigorML/releases/tag/v1.6.1)** &nbsp;·&nbsp; [Lab Arena](benchmarks/system/ARENA.md) &nbsp;·&nbsp; [Interactive results](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.6-Arena.html) &nbsp;·&nbsp; [Agent workflow](examples/arena/workflow.json)
 
 ## Quickstart
 
-Upgrading from SuperML? Keep the existing checkout. `python -m superml` still works. [Update linked skills and plugins](GUIDE.md#upgrading-from-superml).
+Already installed? [Update linked skills and plugins](GUIDE.md#upgrading-an-existing-installation) in your current checkout.
 
 ### Add RigorML to your agent
 
@@ -76,7 +76,7 @@ Open `.rigorml-runs/batches/run/report.html`. The [example card](examples/arena/
 
 **What changed on new data?** In a 30-task comparison, guarded search improved on the best starting choice on six tasks. Twenty-four stayed within the practical tie band. When Codex could write its own code on six additional tasks, Arena won two and lost four. Reading those entries led to a new optional specialist. On twelve further tasks, reserving one trial for the specialist helped six and tied six. The [study](benchmarks/system/arena16/README.md) includes every split, failure and cost.
 
-[![Explore 60 tasks across four separate studies](assets/lab-arena.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.0/SuperML-1.6-Arena.html)
+[![Explore 60 tasks across four separate studies](assets/lab-arena.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.6-Arena.html)
 
 ## Find a change worth testing
 
@@ -91,7 +91,7 @@ On your data, choose independent rows, whole groups or a time split. Bring your 
 
 **How often did this help?** On 62 public development datasets the default policy improved on a fixed linear model in 25, tied in 35 and lost in two. Its median gain was zero. The exploratory policy improved in 48 and lost in 11. [Compare both policies and a random choice](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets).
 
-[![Explore 62 development datasets, including ties, losses and selected features](assets/deep-eda-study.png)](https://github.com/moti4k/RigorML/releases/download/v1.5.0/SuperML-1.5-study.html)
+[![Explore 62 development datasets, including ties, losses and selected features](assets/deep-eda-study.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.5-study.html)
 
 ## Which idea is worth a fit?
 
@@ -109,7 +109,7 @@ On 16 matched classification tasks, the agent reached **89.17%** mean balanced a
 
 On another eight regression tasks, independent design had the lowest mean relative RMSE. [Explore the actual source packets](benchmarks/system/reader116) and [what changed when we checked the target](benchmarks/system/IDEAS.md#regression--reading-the-actual-catalogue).
 
-[![Explore paired gains, losses and the exact recipes behind each result](assets/idea-report.png)](https://github.com/moti4k/RigorML/releases/download/v1.4.0/SuperML-1.4-report.html)
+[![Explore paired gains, losses and the exact recipes behind each result](assets/idea-report.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.4-report.html)
 
 ## Does longer search help?
 

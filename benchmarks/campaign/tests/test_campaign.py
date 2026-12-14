@@ -232,7 +232,7 @@ class MethodGraphTests(unittest.TestCase):
     def test_published_graphs_preserve_plan_and_verified_rank(self):
         directory = Path(__file__).resolve().parents[1]
         plans, refs, boards = (json.loads((directory / f"fast-audit-{name}-20261210.json").read_text())
-                               for name in ("superml", "references", "scoreboards"))
+                               for name in ("rigorml", "references", "scoreboards"))
         for graph in plans + refs:
             verify_graph(graph)
         for plan in plans:

@@ -22,7 +22,7 @@ Use [groups or forward splits](DECISION.md#run-on-your-data) if subjects repeat 
 
 - `result.json` records the chosen library, development fold improvements and vetoes, evaluated rows, predictions' scores and fits. Positive gains always mean better. Look in `solution/receipt.json` for full-development knots and pairs. Keep data-derived receipts local when inputs are private.
 - `diagnose` measures each isolated change on matched held rows (`ramps_vs_raw_linear`, `products_vs_raw_linear`, `oblique_vs_raw_hist`). The `original` contrast measures the entire changed prediction against resampling the three unchanged models. `incumbent` and `pooled` answer different selection questions.
-- Choose the strategy before opening grades. Once a test has influenced a choice, use new data for confirmation. For inference keep the matching SuperML revision and only open trusted local model files.
+- Choose the strategy before opening grades. Once a test has influenced a choice, use new data for confirmation. For inference keep the matching RigorML revision and only open trusted local model files.
 
 ## What was implemented
 

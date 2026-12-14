@@ -1,4 +1,4 @@
-# SuperML Lab
+# RigorML Lab
 
 For a single local portfolio with domain starters and paired changes use [Lab Arena](ARENA.md). This page describes the two-branch workflow with isolated user scripts.
 

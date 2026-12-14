@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Run a scan](#choose-the-split) · [Your predictions](#bring-your-model) · [Results](#what-changed-on-62-datasets) · [Reproduce](#reproduce) · [Agent contract](../../examples/eda/workflow.json)
 
-A weak relationship between one column and the target can hide a strong interaction. A model can also perform well on average while failing on a small, repeatable group. SuperML 1.5 uses predictions made outside the training folds to look for both. It fits one change at a time and records the result of keeping the original.
+A weak relationship between one column and the target can hide a strong interaction. A model can also perform well on average while failing on a small, repeatable group. RigorML 1.5 uses predictions made outside the training folds to look for both. It fits one change at a time and records the result of keeping the original.
 
 **Use labeled development rows only.** Keep final evaluation data outside every command below. After choosing a policy, reserve new independent units to evaluate any follow-up changes. Running many policies and taking the highest audit score turns that partition into tuning data.
 
@@ -19,7 +19,7 @@ python -m rigorml ideas rank "Model demand with promotions" \
 
 Open `.rigorml-runs/eda/report.html`. In this **synthetic** demand example the discount effect changes with traffic. A reference fitted on discovery rows gets about 9.33 RMSE on audit. Adding both marginal bins gets about 9.32. Adding the joint bins and product gets about 3.52. Check *Comparisons* to see whether the product alone could explain the improvement. The simulator makes this interaction deliberately strong.
 
-[![Deep EDA report with the simulated example](../../assets/deep-eda.png)](https://github.com/moti4k/RigorML/releases/download/v1.5.0/SuperML-1.5-EDA.html)
+[![Deep EDA report with the simulated example](../../assets/deep-eda.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.5-EDA.html)
 
 ## Choose the split
 
@@ -131,9 +131,9 @@ Column names, aggregate diagnostics and tokens can be sensitive. Review generate
 
 ## What changed on 62 datasets
 
-[Download the interactive study](https://github.com/moti4k/RigorML/releases/download/v1.5.0/SuperML-1.5-study.html) · [Frozen protocol](deep15/protocol.json) · [Decisions](deep15/freeze.json) · [Raw scores](deep15/grade.json) · [Per-task changes](deep15/summary.json)
+[Download the interactive study](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.5-study.html) · [Frozen protocol](deep15/protocol.json) · [Decisions](deep15/freeze.json) · [Raw scores](deep15/grade.json) · [Per-task changes](deep15/summary.json)
 
-We reused 54 classification and eight regression datasets from earlier SuperML studies. The [pinned PMLB snapshot](https://github.com/EpistasisLab/pmlb/tree/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68) was verified by archive digest. Each table contributed up to 2,400 rows and two splits. The script masked audit targets after validating class support, froze decisions for all 124 splits, and graded them in a separate invocation. All 62 datasets were eligible.
+We reused 54 classification and eight regression datasets from earlier RigorML studies. The [pinned PMLB snapshot](https://github.com/EpistasisLab/pmlb/tree/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68) was verified by archive digest. Each table contributed up to 2,400 rows and two splits. The script masked audit targets after validating class support, froze decisions for all 124 splits, and graded them in a separate invocation. All 62 datasets were eligible.
 
 For each split we computed `100 × (1 − policy loss / fixed loss)`, using log loss or RMSE. We averaged the two seeds within each dataset, then averaged across datasets. Each tie is an equal measured result. The random comparison gets the same number of check candidates per feature family and the same guard, including the additive comparison. It reuses the fitted clustering.
 

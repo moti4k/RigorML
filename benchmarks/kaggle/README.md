@@ -1,9 +1,9 @@
 # Kaggle solution review benchmark
 
-Each case gives the reviewer a short, source-linked evidence packet prepared from an author write-up or organizer report. Both arms receive the same packet and task. One arm also receives local SuperML skills. The case rubric and arm assignment are held back from the reviewer.
+Each case gives the reviewer a short, source-linked evidence packet prepared from an author write-up or organizer report. Both arms receive the same packet and task. One arm also receives local RigorML skills. The case rubric and arm assignment are held back from the reviewer.
 
 ```bash
-python3 benchmarks/kaggle/run.py --model gpt-6.2-sol --output /tmp/superml-kaggle-review
+python3 benchmarks/kaggle/run.py --model gpt-6.2-sol --output /tmp/rigorml-kaggle-review
 ```
 
 The runner uses the installed, authenticated Codex CLI. It starts an ephemeral read-only session per arm, disables web search, and writes the two reviews under randomized A/B labels. `--case` selects specific cases. Read the A/B files before opening `unblind.json`.
@@ -17,7 +17,7 @@ This suite measures the quality of source interpretation and experiment design w
 ## Refine the competition skill
 
 ```bash
-python3 benchmarks/kaggle/refine.py --model gpt-6.2-sol --output /tmp/superml-refine
+python3 benchmarks/kaggle/refine.py --model gpt-6.2-sol --output /tmp/rigorml-refine
 ```
 
 The runner first checks the incumbent on development cases. It asks for one generalizable edit based on that feedback and evaluates the proposal against the incumbent. A drop on any case, a critical error, or an insufficient total improvement stops that proposal. Up to `--rounds` proposals can use development feedback.

@@ -1,6 +1,6 @@
 # RigorML benchmarks
 
-RigorML was called SuperML through release 1.6.0. Historical score tables and downloads keep their original identifiers.
+RigorML 1.6.1 refreshes the reports. Earlier scores, data splits and frozen experiments keep their original values. The [source history](SOURCE_SNAPSHOT.json) records the imported plugin.
 
 [Home](README.md) · [Lab Arena](#lab-arena) · [Deep EDA](#deep-eda) · [Choosing methods](#choosing-methods) · [Longer search](#longer-search) · [Agent reviews](#agent-reviews) · [Model search](#model-search) · [MLE-bench](#mle-bench) · [Reproduce](#reproduce)
 
@@ -10,7 +10,7 @@ The [original comparison](benchmarks/release/comparisons.json) and [seventh refe
 
 ## Lab Arena
 
-[Offline explorer](https://github.com/moti4k/RigorML/releases/download/v1.6.0/SuperML-1.6-Arena.html) · [All results and reproduction](benchmarks/system/arena16/README.md) · [Try your own task](benchmarks/system/ARENA.md)
+[Offline explorer](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.6-Arena.html) · [All results and reproduction](benchmarks/system/arena16/README.md) · [Try your own task](benchmarks/system/ARENA.md)
 
 Four studies cover 60 public-data tasks and 108 split-level evaluations. They answer different questions. Twelve pilot tasks informed the design. These are small local comparisons, with no official competition ranking.
 
@@ -31,7 +31,7 @@ Run `python -m benchmarks.system.arena16.summary` and `python -m benchmarks.syst
 
 ## Deep EDA
 
-[Offline explorer](https://github.com/moti4k/RigorML/releases/download/v1.5.0/SuperML-1.5-study.html) · [Study design, controls and replay](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets) · [Frozen choices](benchmarks/system/deep15/freeze.json)
+[Offline explorer](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.5-study.html) · [Study design, controls and replay](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets) · [Frozen choices](benchmarks/system/deep15/freeze.json)
 
 The study compares feature selection with a fixed logistic or ridge model. Each task contributes the mean of two relative reductions in audit log loss or RMSE. The data were previously used in development.
 
@@ -45,7 +45,7 @@ Against a random representative with the same check budget, screening out-of-fol
 
 ## Choosing methods
 
-[Interactive report](https://github.com/moti4k/RigorML/releases/download/v1.4.0/SuperML-1.4-report.html) · [Methods and reproducible commands](benchmarks/system/IDEAS.md)
+[Interactive report](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.4-report.html) · [Methods and reproducible commands](benchmarks/system/IDEAS.md)
 
 | Study | Finding | Limit |
 |---|---|---|
@@ -57,7 +57,7 @@ Against a random representative with the same check budget, screening out-of-fol
 
 ## Longer search
 
-[Open the interactive 1.3 report](https://github.com/moti4k/RigorML/releases/download/v1.3.0/SuperML-1.3-report.html) · [Full study, controls and limits](benchmarks/system/LOOPS.md) · [Receipts](benchmarks/system/loops)
+[Open the interactive 1.3 report](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.3-report.html) · [Full study, controls and limits](benchmarks/system/LOOPS.md) · [Receipts](benchmarks/system/loops)
 
 | Question | Observation | Decision |
 |---|---|---|
@@ -74,7 +74,7 @@ These measurements use different populations. The first two rows use mean balanc
 
 [Six short-horizon market rules](benchmarks/system/CROSSING.md) were measured against delayed crossing and abstention on recorded BTCUSDT quotes. Every active rule lost at an assumed 0.5 basis points per side on the later files at 250 ms.
 
-Download the [portable HTML report](https://github.com/moti4k/RigorML/releases/download/v1.2.0/SuperML-1.2-report.html) or rebuild it with `python -m benchmarks.release.field_report report.html`. It includes per-task results, adjustable cost assumptions, a second trading study with paired exits and all 22 reading notes.
+Download the [portable HTML report](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.2-report.html) or rebuild it with `python -m benchmarks.release.field_report report.html`. It includes per-task results, adjustable cost assumptions, a second trading study with paired exits and all 22 reading notes.
 
 ## Does better retrieval improve predictions?
 
@@ -146,7 +146,7 @@ Each cell is the median task score from three runs. Passes count all 18 task run
 
 | System | Insults ↑ | NOMAD ↓ | Pizza ↑ | Spooky ↓ | Leaf ↓ | Cactus ↑ | Passes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **SuperML pilots** | .89858 | .05747 | .69676 | .40848 | .06297 | .99884 | **9/18** |
+| **RigorML pilots** | .89858 | .05747 | .69676 | .40848 | .06297 | .99884 | **9/18** |
 | Famou-Agent 2.0 | .95789 | .05679 | .70079 | .24801 | .00186 | 1.00000 | 18/18 |
 | AIBuildAI | .93539 | .06255 | .79324 | .22503 | .00375 | 1.00000 | 18/18 |
 | MARS+ | .95484 | .04993 | .70917 | .25858 | .00000 | 1.00000 | 18/18 |

@@ -1,4 +1,4 @@
-# SuperML system experiment journal
+# RigorML system experiment journal
 
 ## 2026-12-08 — S01: evidence-guided search
 
@@ -340,7 +340,7 @@ Fixed shallow boosting improved mean chromosome AUC from 0.90602 to 0.91390 with
 
 ## C31 External KneeMRI and ranked RSNA solution graphs
 
-Ran 24 matched CPU fits per replay on the Manjaro server. The external test covered 909 exams and a single ACL outcome. No registered contrast passed for both seeds. Pooled AUC was 0.51169 to 0.56025. Two thirds of the positive-negative pairs were cross-fold, and decomposing the pairs explained a reversal in the seed-41 attention comparison. A third replay fixed a truncated sealed-plan hash in the metadata and confirmed exact model exports, forecasts and metrics. The frozen cohort now has nine measured cases and zero official SuperML rankings.
+Ran 24 matched CPU fits per replay on the Manjaro server. The external test covered 909 exams and a single ACL outcome. No registered contrast passed for both seeds. Pooled AUC was 0.51169 to 0.56025. Two thirds of the positive-negative pairs were cross-fold, and decomposing the pairs explained a reversal in the seed-41 attention comparison. A third replay fixed a truncated sealed-plan hash in the metadata and confirmed exact model exports, forecasts and metrics. The frozen cohort now has nine measured cases and zero official RigorML rankings.
 
 Compared source graphs for ranks 1, 3, 5 and 10. Added four context-gated ideas for weak supervision, partial targets, restricted pooling and inference fallback. The code review and the controlled external measurement have separate evidence. [Protocol, evidence and reproduction](../benchmarks/campaign/RESULTS.md#c31--slice-aggregation-on-external-kneemri-examinations)
 
@@ -681,7 +681,7 @@ Restart from cash for each window and liquidate. Use C93 execution. Measure pair
 
 ## C95 · 2026-12-13 · Does selection transfer across folds?
 
-**PLANNED.** The C86 prompt changes lost or tied. Test a different intervention on 16 UCI tasks. Train three registered recipes once per split, three folds and three refits (12 attempts). Reuse every forecast across SuperML, the existing single/equal rule, the unguarded pooled maximum and plain Codex. Seeds 271 and 811, only 271 for chronological tasks. Split exact duplicates together for grouped tasks. Use distinct recipes for text. Hold the last quarter of time units out of chronological development. These are retrospective public datasets and some have been used in prior investigations.
+**PLANNED.** The C86 prompt changes lost or tied. Test a different intervention on 16 UCI tasks. Train three registered recipes once per split, three folds and three refits (12 attempts). Reuse every forecast across RigorML, the existing single/equal rule, the unguarded pooled maximum and plain Codex. Seeds 271 and 811, only 271 for chronological tasks. Split exact duplicates together for grouped tasks. Use distinct recipes for text. Hold the last quarter of time units out of chronological development. These are retrospective public datasets and some have been used in prior investigations.
 
 Freeze all choices before any test grading. Offer singles, equal thirds and pair weights 1/4, 1/2 or 3/4. Additionally offer log-domain blends on log errors, temperatures 0.7 and 1.4 on log loss, positive thresholds 0.20, 0.35 and 0.65 alongside 0.50 on F1. Break pooled ties in favor of the incumbent, then simpler rules. To switch, require greater than 0.001 full development gain and positive pooled gain on meta-validation, with strictly positive gain in a majority of meta-folds. Re-select BOTH rules on the other folds for each evaluation, only on earlier folds for chronological tasks. This is a stability diagnostic. Base training sets overlap.
 
@@ -691,9 +691,9 @@ Plain Codex (gpt-6.3-astra, low effort) picks once from the same complete menu p
 
 ## C96 · 2026-12-13 · Average the decision under uncertainty
 
-**PLANNED.** The C95 veto often lost small gains. Test an alternative to picking a single rule. Use 16 other UCI datasets, one split each (seed 367), two Codex presentations of the C95 menu and the same three-by-three base design with 12 fits. No C95 observations enter any C96 fit or evaluation. Some sources have appeared in earlier, unrelated SuperML tests. All metrics and outcome definitions are fixed before training.
+**PLANNED.** The C95 veto often lost small gains. Test an alternative to picking a single rule. Use 16 other UCI datasets, one split each (seed 367), two Codex presentations of the C95 menu and the same three-by-three base design with 12 fits. No C95 observations enter any C96 fit or evaluation. Some sources have appeared in earlier, unrelated RigorML tests. All metrics and outcome definitions are fixed before training.
 
-Adapt [agnostic Bayesian ensembles](https://proceedings.mlr.press/v32/lacoste14.html) to the C95 grid. On each of 128 draws assign one independent Exp(1) weight per out-of-fold row, group or block of seven consecutive observed dates. Preserve the underlying chronological folds. Recompute the task metric with those weights. Split one vote evenly among numerical ties within 1e-12 of the optimum. Average the resulting probabilities or regression predictions using vote shares, in metric space for log errors. Average F1 cutoffs by the same shares. All scores and transforms are local. Only the same anonymous, unweighted grid goes to Codex. Both sides share the learners. SuperML uses an additional calculation on development rows unavailable in the prompt. This compares a numerical procedure to menu selection.
+Adapt [agnostic Bayesian ensembles](https://proceedings.mlr.press/v32/lacoste14.html) to the C95 grid. On each of 128 draws assign one independent Exp(1) weight per out-of-fold row, group or block of seven consecutive observed dates. Preserve the underlying chronological folds. Recompute the task metric with those weights. Split one vote evenly among numerical ties within 1e-12 of the optimum. Average the resulting probabilities or regression predictions using vote shares, in metric space for log errors. Average F1 cutoffs by the same shares. All scores and transforms are local. Only the same anonymous, unweighted grid goes to Codex. Both sides share the learners. RigorML uses an additional calculation on development rows unavailable in the prompt. This compares a numerical procedure to menu selection.
 
 Primary tests against Codex and pooled grid selection. Also report C95 transfer and incumbent. Use C95 net wins, source bootstrap and family veto for the two primary contrasts, one source per task. No default changes on failure. Freeze all proposals and predictions across all 16 before grading. Report data access, prediction reproducibility, overhead, positive and negative outcomes. No adaptive changes to the protocol on this panel.
 

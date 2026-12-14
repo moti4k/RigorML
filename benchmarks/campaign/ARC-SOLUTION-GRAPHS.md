@@ -2,7 +2,7 @@
 
 ## arc-prize-2026-arc-agi-2
 
-### План SuperML
+### План RigorML
 
 ```mermaid
 flowchart LR

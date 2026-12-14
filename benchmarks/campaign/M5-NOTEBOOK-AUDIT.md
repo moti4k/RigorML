@@ -74,7 +74,7 @@ flowchart LR
   B --> C["Low-cost configuration search"]
 ```
 
-The author uses a reduced study panel that preserves store and time variation. A meaningful transfer test is the shortlist's recall of good full-data recipes and the stability of the candidate ordering, measured against spending the same budget uniformly. SuperML C19 found no gain for one staged screening configuration on three confirmation tasks. Ranking stability must be checked before using the smaller panel to allocate major compute. [Author report](https://www.kaggle.com/competitions/m5-forecasting-accuracy/discussion/164826) · [SuperML C19](RESULTS.md#c19--transfer-of-budgeted-search)
+The author uses a reduced study panel that preserves store and time variation. A meaningful transfer test is the shortlist's recall of good full-data recipes and the stability of the candidate ordering, measured against spending the same budget uniformly. RigorML C19 found no gain for one staged screening configuration on three confirmation tasks. Ranking stability must be checked before using the smaller panel to allocate major compute. [Author report](https://www.kaggle.com/competitions/m5-forecasting-accuracy/discussion/164826) · [RigorML C19](RESULTS.md#c19--transfer-of-budgeted-search)
 
 ## Mechanisms to transfer
 

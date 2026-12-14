@@ -1,6 +1,6 @@
 # C39 Market evaluation
 
-The market track uses the same contract, time split, fit budget, sealed predictions and exact export check as the general SuperML workflow. Its graders score forecasts and hypothetical execution separately. All experiments here use public historical data.
+The market track uses the same contract, time split, fit budget, sealed predictions and exact export check as the general RigorML workflow. Its graders score forecasts and hypothetical execution separately. All experiments here use public historical data.
 
 | Task | Forecast control | Economic or operational check |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Read pipeline dependencies from competition source
 
-SuperML extracts partial graphs from pinned Python and notebook source. Each edge stores both method IDs, exact source coordinates and the SHA-256 of the file.
+RigorML extracts partial graphs from pinned Python and notebook source. Each edge stores both method IDs, exact source coordinates and the SHA-256 of the file.
 
 | Relation | Evidence required |
 | --- | --- |

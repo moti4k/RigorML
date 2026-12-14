@@ -103,7 +103,7 @@
       "locator": "Falsification design and sequential testing procedure",
       "comparison": "Derive measurable implications of high-level hypotheses and subject them to adversarial tests.",
       "reported_finding": "The paper combines falsification experiments with a sequential evidence procedure.",
-      "limitations": "SuperML borrows the explicit disproof criterion. Its ranked suggestions do not implement that paper's sequential statistical guarantees."
+      "limitations": "RigorML borrows the explicit disproof criterion. Its ranked suggestions do not implement that paper's sequential statistical guarantees."
     }
   ]
 }

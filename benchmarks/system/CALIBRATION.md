@@ -26,7 +26,7 @@ python -m rigorml solve .rigorml-runs/intent --predict new.csv --out forecasts.c
 
 The [earlier greedy study](STACKING.md) assigned every vote to one member on all nine historical text panels. It also omitted a temperature grid available to the comparator. [Guo et al.](https://proceedings.mlr.press/v70/guo17a.html) studied scalar temperature scaling. [Rahaman and Thiery](https://arxiv.org/abs/2007.08792) investigated the order of calibration and averaging for deep ensembles. These papers motivated a test with our own linear and tree predictors.
 
-Hold the greedy votes fixed. Apply `p'ᵢ = pᵢ^(1/T) / Σⱼ pⱼ^(1/T)` to the combined probabilities. [SuperML](../../ml_system/library.py) minimizes pooled out-of-fold log loss over inverse temperatures in [0.25, 4], falling back to identity unless the improvement exceeds 1e-12. The training score reuses the OOF labels that selected the votes. Only an untouched test can assess this entire procedure. A positive temperature preserves the top class, including the tie rule. It can change decisions at a separate probability threshold.
+Hold the greedy votes fixed. Apply `p'ᵢ = pᵢ^(1/T) / Σⱼ pⱼ^(1/T)` to the combined probabilities. [RigorML](../../ml_system/library.py) minimizes pooled out-of-fold log loss over inverse temperatures in [0.25, 4], falling back to identity unless the improvement exceeds 1e-12. The training score reuses the OOF labels that selected the votes. Only an untouched test can assess this entire procedure. A positive temperature preserves the top class, including the tie rule. It can change decisions at a separate probability threshold.
 
 ## C103 · New text tasks
 
@@ -68,7 +68,7 @@ python -m benchmarks.system.confidence_audit
 For the isolated refit on macOS, use the [pinned packages](../../ml_system/requirements.txt) and a fresh directory. Add `--hide` for existing local copies of the original data. The download stage verifies source hashes. Workers cannot access the network, raw files or held labels. Keep the fitted models and raw examples local.
 
 ```bash
-python -m benchmarks.system.calibration_study freeze /tmp/superml-calibration
-python -m benchmarks.system.calibration_study grade /tmp/superml-calibration
-python -m benchmarks.system.confidence_audit --collect /tmp/superml-calibration --output /tmp/diagnostics.json
+python -m benchmarks.system.calibration_study freeze /tmp/rigorml-calibration
+python -m benchmarks.system.calibration_study grade /tmp/rigorml-calibration
+python -m benchmarks.system.confidence_audit --collect /tmp/rigorml-calibration --output /tmp/diagnostics.json
 ```

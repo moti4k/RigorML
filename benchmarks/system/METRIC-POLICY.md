@@ -25,7 +25,7 @@ All class decisions stayed fixed. The biggest regression from the agreement rule
 
 ## C106 · Ordinary Codex choosing from a menu
 
-We replayed the two [archived Codex choices](DECISION.md) on each of 45 splits. The rule used calibrated stacking for log loss and resampling otherwise. Both sides shared the same 12 pipeline fits. Codex saw score tables. SuperML used individual out-of-fold predictions. We checked forecast hashes, averaged the two Codex **scores** within split, averaged split scores per task and resampled 30 whole sources.
+We replayed the two [archived Codex choices](DECISION.md) on each of 45 splits. The rule used calibrated stacking for log loss and resampling otherwise. Both sides shared the same 12 pipeline fits. Codex saw score tables. RigorML used individual out-of-fold predictions. We checked forecast hashes, averaged the two Codex **scores** within split, averaged split scores per task and resampled 30 whole sources.
 
 | Metric | Wins / ties / losses vs Codex |
 |---|---:|

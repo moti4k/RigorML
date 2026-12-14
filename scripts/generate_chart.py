@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Generate the SVG dumbbell chart for TESTED_TASKS.md."""
+"""Render the imported prompt comparison in TESTED_TASKS.md."""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 TASKS = [
     # (short_name, category, plugin_score, baseline_score)
@@ -25,6 +29,7 @@ TASKS = [
     ("p99 Latency Tuning", "Inference / Serving", 14, 6),
     ("KV Cache / PagedAttn", "Inference / Serving", 14, 6),
     ("Quantization Shootout", "Inference / Serving", 13, 9),
+    ("MoE serving", "Inference / Serving", 7, 14),
     # RAG & Retrieval
     ("Multimodal RAG", "RAG / Retrieval", 15, 7),
     ("RAG Quality Evaluation", "RAG / Retrieval", 13, 6),
@@ -85,6 +90,15 @@ BAR_HEIGHT = 12
 
 
 def generate_svg():
+    # This is an archive. Preserve every negative row and keep the four
+    # non-ML controls outside the ML and agent summary.
+    table = (ROOT / "TESTED_TASKS.md").read_text(encoding="utf-8").replace("*", "")
+    scores = re.findall(r"^\| [^|]+ \| (\d+) \| (\d+) \|", table, re.M)
+    if [(int(a), int(b)) for a, b in scores] != [row[2:] for row in TASKS]:
+        raise ValueError("Check every chart label and score against TESTED_TASKS.md")
+    primary = [row for row in TASKS if row[1] != "Negative Controls"]
+    wins = sum(a > b for _, _, a, b in primary)
+    scale = MAX_SCORE * len(primary)
     # Split tasks into left and right columns by category
     categories = list(dict.fromkeys(t[1] for t in TASKS))
 
@@ -130,6 +144,7 @@ def generate_svg():
         f'width="{TOTAL_WIDTH}" height="{total_height}">'
     )
 
+    lines.append("<title>RigorML archive · Original skills and baseline on 38 prompts</title>")
     # Styles
     lines.append("""<style>
     text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
@@ -151,21 +166,20 @@ def generate_svg():
 
     # Header stats
     stats = [
-        ("88%", "avg score", PLUGIN_COLOR, "with SuperML"),
-        ("55%", "avg score", BASELINE_COLOR, "without SuperML"),
-        ("91%", "win rate", WIN_COLOR, None),
+        (f"{sum(t[2] for t in primary) / scale:.1%}", "mean score with skills", PLUGIN_COLOR),
+        (f"{sum(t[3] for t in primary) / scale:.1%}", "mean baseline score", BASELINE_COLOR),
+        (f"{wins}/{len(primary)}", "ML and agent prompts with a higher score", WIN_COLOR),
     ]
     stat_width = TOTAL_WIDTH / len(stats)
-    for i, (val, label, color, prefix) in enumerate(stats):
+    for i, (val, label, color) in enumerate(stats):
         cx = stat_width * i + stat_width / 2
         lines.append(
             f'<text x="{cx}" y="36" class="stat-value" '
             f'fill="{color}" text-anchor="middle">{val}</text>'
         )
-        display_label = f"{prefix} {label}" if prefix else label
         lines.append(
             f'<text x="{cx}" y="52" class="stat-label" '
-            f'text-anchor="middle">{display_label}</text>'
+            f'text-anchor="middle">{label}</text>'
         )
 
     # Separator
@@ -178,15 +192,16 @@ def generate_svg():
     ly = 76
     lx = 20
 
-    # With SuperML bar
+    # The original plugin was evaluated before the current harness existed.
     lines.append(f'<rect x="{lx}" y="{ly - 4}" width="30" height="8" rx="2" fill="{PLUGIN_COLOR}"/>')
-    lines.append(f'<text x="{lx + 36}" y="{ly + 3}" class="legend-text">Cursor / Claude Code + SuperML</text>')
+    lines.append(f'<text x="{lx + 36}" y="{ly + 3}" class="legend-text">Claude Code + original skills</text>')
 
-    # Without SuperML marker
+    # Baseline marker
     bx = lx + 230
     lines.append(f'<line x1="{bx}" y1="{ly - 3}" x2="{bx}" y2="{ly + 3}" stroke="{BASELINE_COLOR}" stroke-width="2.5" stroke-linecap="round"/>')
     lines.append(f'<circle cx="{bx}" cy="{ly}" r="2.5" fill="{BASELINE_COLOR}"/>')
-    lines.append(f'<text x="{bx + 8}" y="{ly + 3}" class="legend-text">Cursor / Claude Code alone</text>')
+    lines.append(f'<text x="{bx + 8}" y="{ly + 3}" class="legend-text">Claude Code alone</text>')
+    lines.append(f'<text x="{TOTAL_WIDTH - 20}" y="{ly + 3}" class="legend-text" text-anchor="end">RigorML archive · {len(TASKS)} prompts including controls</text>')
 
     # Improvement gap
     gx = lx + 430
@@ -330,7 +345,7 @@ def generate_svg():
                 # Score labels above markers (as percentages)
                 plugin_pct = score_to_pct(plugin)
                 baseline_pct = score_to_pct(baseline)
-                delta_pct = plugin_pct - baseline_pct
+                delta_pct = delta * 100 / MAX_SCORE
 
                 lines.append(
                     f'<text x="{x_plugin}" y="{bar_top - 1}" '
@@ -346,7 +361,7 @@ def generate_svg():
 
                 # Delta label
                 delta_color = WIN_COLOR if delta > 0 else LOSS_COLOR if delta < 0 else NEUTRAL_COLOR
-                delta_str = f"+{delta_pct}%" if delta_pct > 0 else f"{delta_pct}%"
+                delta_str = f"{delta_pct:+.1f} pp"
                 lines.append(
                     f'<text x="{col_x + COL_LABEL_W + COL_CHART_W + 10}" y="{cy + 3.5}" '
                     f'class="delta-label" fill="{delta_color}">{delta_str}</text>'
@@ -369,9 +384,6 @@ def generate_svg():
 
 if __name__ == "__main__":
     svg = generate_svg()
-    out = "assets/results-chart.svg"
-    import os
-    os.makedirs("assets", exist_ok=True)
-    with open(out, "w") as f:
-        f.write(svg)
-    print(f"Written to {out}  ({TOTAL_WIDTH}x?)")
+    out = ROOT / "assets/results-chart.svg"
+    out.write_text(svg, encoding="utf-8")
+    print(f"Written to {out}")

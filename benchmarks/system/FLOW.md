@@ -29,7 +29,7 @@ The two weeks contain 2,823,924 raw rows and 41,274 plus 69,104 held observation
 
 ## November 2025 with a fixed decision clock
 
-A more demanding question asks for the first unambiguous taker side in the next 15 minutes, conditional on one occurring. Choose the top 30 accounts by past activity from 3–5 November. Evaluate scheduled instants over 6–9 November. Of 5,961,058 raw rows that week we retain **9,482 eligible account windows at 384 instants**. Information stops 60 seconds before each decision. Labels expire at the end of the future window. SuperML splits chronologically, includes a gap, and purges late labels. The same accounts can recur. This population differs from the event study above.
+A more demanding question asks for the first unambiguous taker side in the next 15 minutes, conditional on one occurring. Choose the top 30 accounts by past activity from 3–5 November. Evaluate scheduled instants over 6–9 November. Of 5,961,058 raw rows that week we retain **9,482 eligible account windows at 384 instants**. Information stops 60 seconds before each decision. Labels expire at the end of the future window. RigorML splits chronologically, includes a gap, and purges late labels. The same accounts can recur. This population differs from the event study above.
 
 | Development comparison | Pooled log loss on 3,883 predictions |
 | --- | ---: |

@@ -1,8 +1,8 @@
 # Competition campaign
 
-SuperML keeps a competition catalogue, a code evidence index, an anonymous task cohort, and a record of experiments. The benchmark tracks the coverage of each artifact separately. A catalogue row records a competition. A code observation locates a technique in a source file. A completed experiment reports measured predictions from an evaluator.
+RigorML keeps a competition catalogue, a code evidence index, an anonymous task cohort, and a record of experiments. The benchmark tracks the coverage of each artifact separately. A catalogue row records a competition. A code observation locates a technique in a source file. A completed experiment reports measured predictions from an evaluator.
 
-The [SuperML operating and self-improvement protocol](SUPERML-RESEARCH.md) describes the research loop, evidence requirements and validation across tasks.
+The [RigorML operating and self-improvement protocol](RIGORML-RESEARCH.md) describes the research loop, evidence requirements and validation across tasks.
 
 [Notebook graphs and comparisons](NOTEBOOKS.md) cover 84,907 deduplicated programs, including 39,442 with traceable dependencies. The [paired workflow](../system/INVESTIGATION.md) checks transferable interventions on development data and lists failed tests.
 
@@ -276,12 +276,12 @@ Download the public CC0-1.0 Roadmap mirror, preserving its archive and digest. C
 
 ```bash
 protocol=benchmarks/campaign/tasks/tour-expression-c30.json
-python -m ml_system.campaign.expression_windows prepare "$protocol" /tmp/superml-c30 \
+python -m ml_system.campaign.expression_windows prepare "$protocol" /tmp/rigorml-c30 \
   --archive /path/to/deepchrome-e047-counts.zip
 for fold in 0 1 2 3 4; do
-  python -m ml_system.campaign.expression_windows fit "$protocol" /tmp/superml-c30 --fold "$fold"
+  python -m ml_system.campaign.expression_windows fit "$protocol" /tmp/rigorml-c30 --fold "$fold"
 done
-python -m ml_system.campaign.expression_windows grade "$protocol" /tmp/superml-c30
+python -m ml_system.campaign.expression_windows grade "$protocol" /tmp/rigorml-c30
 ```
 
 In the verified macOS execution, `ml_system.workflow.sandbox_command` denied the original ZIP, the current fold's private directory, and the four other fold directories for each fit subprocess. The isolation probe explicitly checked the other folds' training inputs because they can contain the active fold's labels. Both replays followed the same registration. [C30 scores and evidence](RESULTS.md#c30--expression-windows-on-held-chromosomes)
@@ -363,7 +363,7 @@ The report links the ordered predictions, exported models, held population and a
 
 ### Reproduce the OOF logit-stack comparison
 
-Use the [benchmark dependencies](../../ml_system/requirements-benchmark.txt) and save the four source files under the names in the [C42 protocol](tasks/oof-stack-c42.json). The campaign generates one normal SuperML CSV contract per panel and uses the ordinary prepare, fit, export and grade entry point. Choose the macOS sandbox or Linux Bubblewrap at launch. Add `--hide-held-copy` for any existing labeled aliases from prior experiments.
+Use the [benchmark dependencies](../../ml_system/requirements-benchmark.txt) and save the four source files under the names in the [C42 protocol](tasks/oof-stack-c42.json). The campaign generates one normal RigorML CSV contract per panel and uses the ordinary prepare, fit, export and grade entry point. Choose the macOS sandbox or Linux Bubblewrap at launch. Add `--hide-held-copy` for any existing labeled aliases from prior experiments.
 
 ```bash
 protocol=benchmarks/campaign/tasks/oof-stack-c42.json

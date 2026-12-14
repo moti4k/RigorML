@@ -8,11 +8,11 @@ For LLM forecasts, daily limit orders and exposure-matched spot portfolios, use 
 
 ## Reproduce the four studies
 
-Run from the root of SuperML with Python 3.12, [pinned packages](../../ml_system/requirements.txt), curl and bsdtar with RAR support. The tested host used macOS sandbox-exec. On Linux the runner requires Bubblewrap and network namespace support. That backend has not been tested for these trials.
+Run from the root of RigorML with Python 3.12, [pinned packages](../../ml_system/requirements.txt), curl and bsdtar with RAR support. The tested host used macOS sandbox-exec. On Linux the runner requires Bubblewrap and network namespace support. That backend has not been tested for these trials.
 
 ```bash
-python -m benchmarks.system.temporal_suite /tmp/superml-time --download
-python -m benchmarks.system.temporal_suite /tmp/superml-time
+python -m benchmarks.system.temporal_suite /tmp/rigorml-time --download
+python -m benchmarks.system.temporal_suite /tmp/rigorml-time
 python -m ml_system.campaign.trial_lookup --verify
 python -m unittest benchmarks.system.tests.test_panel benchmarks.system.tests.test_hourly \
   benchmarks.system.tests.test_quotes benchmarks.system.tests.test_cross_market \
@@ -51,7 +51,7 @@ The trainer and export checker are denied network, registered source files and p
 
 ```bash
 # From the reproduced suite, or another run you trust
-p=/tmp/superml-time
+p=/tmp/rigorml-time
 python -m ml_system.time_predict "$p/C78" Hourly "$p/raw/Hourly-train.csv" > forecast.csv
 python -m ml_system.time_predict "$p/C79" BTCUSDT-risk "$p/raw/2025-05-01-BTCUSDT.csv.gz" \
   --peer "$p/raw/2025-05-01-ETHUSDT.csv.gz" --cutoff-us 1746059400000000

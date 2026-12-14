@@ -19,7 +19,7 @@ Start with the task and the cost of a wrong answer. Ask your agent to write down
 | Completed experiments | [Trace a policy change](benchmarks/system/LOOPS.md#learning-across-tasks) before spending more compute. |
 | Historical market events | [Audit execution assumptions](benchmarks/system/LOOPS.md#execution) before optimizing a forecast. |
 
-## Upgrading from SuperML
+## Upgrading an existing installation
 
 The repository moved to [moti4k/RigorML](https://github.com/moti4k/RigorML). Keep your checkout and existing run folders. Update an old `origin` with `git remote set-url origin https://github.com/moti4k/RigorML.git` and pull with `git pull --ff-only`.
 

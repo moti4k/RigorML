@@ -12,7 +12,7 @@ The [C61–C64 planning and transfer trials](SKILL-CHOICE.md) compare two instru
 
 ## Earlier seven-dataset benchmark
 
-SuperML completed 14 runs, covering seven data sets and two seeds. Five tasks use public mirrors of Kaggle training data. Two use original UCI archives. The benchmark draws its own held rows from available labeled data. It measures generalization under the specified split and has no Kaggle public/private leaderboard grade.
+RigorML completed 14 runs, covering seven data sets and two seeds. Five tasks use public mirrors of Kaggle training data. Two use original UCI archives. The benchmark draws its own held rows from available labeled data. It measures generalization under the specified split and has no Kaggle public/private leaderboard grade.
 
 The plain control uses one regularized linear model. Neutral and guided each screen up to four candidates, take three to development CV, and use the same ensemble rule. Neutral uses stable registry order. Guided reorders candidates using task and development profile flags. Both use the same held rows and seeds. FLAML uses those rows and development fold memberships with a 30-second/40-iteration search cap, LightGBM, random forests and extremely randomized trees. The CPU allowance is shared in spirit, while the budget units differ.
 

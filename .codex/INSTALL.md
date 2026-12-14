@@ -20,7 +20,7 @@ For image, text or forecasting research, start with `$rigorml:ml-research`. Comp
 
 ## Update or remove
 
-When upgrading SuperML in place, keep the checkout at its existing path. Run `git remote set-url origin https://github.com/moti4k/RigorML.git` if the origin still points at `moti4k/superml`. Review changes before updating. Run `git pull --ff-only` in the checkout to refresh linked files. Rerun the same installation command to add new skills. The installer retires the old `using-superml` link only when it points into this checkout.
+When upgrading an older installation in place, keep the checkout at its existing path. Run `git remote set-url origin https://github.com/moti4k/RigorML.git` if the origin still points at `moti4k/superml`. Review changes before updating. Run `git pull --ff-only` in the checkout to refresh linked files. Rerun the same installation command to add new skills. The installer retires the old `using-superml` link only when it points into this checkout.
 
 ```bash
 python3.12 -m rigorml codex --project /absolute/path/to/your-project --remove

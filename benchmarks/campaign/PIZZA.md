@@ -1,6 +1,6 @@
 # From grouped selection to a scored MLE-bench submission
 
-SuperML selected the same representation on three training partitions of Random Acts of Pizza. The official v1 grader returned **0.69676 AUC** on 1,162 held requests. The benchmark's bronze threshold was 0.69210. The selected CSV was byte-identical across seeds, so there is one held comparison. The original [Kaggle task](https://www.kaggle.com/competitions/random-acts-of-pizza) awarded no medals. This result measures a local replay on the [benchmark split](https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/competitions/random-acts-of-pizza/prepare.py).
+RigorML selected the same representation on three training partitions of Random Acts of Pizza. The official v1 grader returned **0.69676 AUC** on 1,162 held requests. The benchmark's bronze threshold was 0.69210. The selected CSV was byte-identical across seeds, so there is one held comparison. The original [Kaggle task](https://www.kaggle.com/competitions/random-acts-of-pizza) awarded no medals. This result measures a local replay on the [benchmark split](https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/competitions/random-acts-of-pizza/prepare.py).
 
 ## What was measured
 
@@ -37,11 +37,11 @@ Use `export/selected.csv` for the frozen selection. A local `result.json` record
 
 ## Replay C73
 
-Run from the SuperML root on macOS with Git, curl and a clean Python 3.12 environment. The data mirror supplies only the two JSON files. No participant notebook is executed. All four canonical prepared files must match the published checksums. The leaderboard must match its Git LFS digest. Use a fresh directory for a new run.
+Run from the RigorML root on macOS with Git, curl and a clean Python 3.12 environment. The data mirror supplies only the two JSON files. No participant notebook is executed. All four canonical prepared files must match the published checksums. The leaderboard must match its Git LFS digest. Use a fresh directory for a new run.
 
 ```bash
 python -m pip install -r ml_system/requirements.txt py7zr==1.1.0 PyYAML==6.0.3 tqdm
-root=/tmp/superml-pizza
+root=/tmp/rigorml-pizza
 rev=3f3a50b15ed3a7362562dd3153bae373dde8f4d5
 mkdir -p "$root/raw"
 git init -q "$root/upstream"

@@ -1427,7 +1427,7 @@
         "crypto",
         "signal"
       ],
-      "url": "https://github.com/moti4k/superml/blob/main/benchmarks/system/trading-c91-results.json",
+      "url": "https://github.com/moti4k/RigorML/blob/main/benchmarks/system/trading-c91-results.json",
       "mechanism": "The review prompt cut entries to four of 108 and split the Brier comparison 9–9 by date.",
       "control": "Direct forecast, 0.5 and fixed momentum with the same inputs.",
       "reject_if": "An interval spanning zero cannot justify preferring the review prompt on this evidence."
@@ -1441,7 +1441,7 @@
         "ohlc",
         "limit"
       ],
-      "url": "https://github.com/moti4k/superml/blob/main/benchmarks/system/trading-c92-results.json",
+      "url": "https://github.com/moti4k/RigorML/blob/main/benchmarks/system/trading-c92-results.json",
       "mechanism": "On our 108 hypothetical limits the entry-blind rule counted 34 apparent wins without entry.",
       "control": "Resolve finite entry, gaps and expiry before scoring.",
       "reject_if": "Different feasible paths change the sign of mean net return."
@@ -1457,7 +1457,7 @@
         "volatility",
         "reversal"
       ],
-      "url": "https://github.com/moti4k/superml/blob/main/benchmarks/system/trading-c93-results.json",
+      "url": "https://github.com/moti4k/RigorML/blob/main/benchmarks/system/trading-c93-results.json",
       "mechanism": "Six rules failed the combined family and stress screen across 1,461 dates.",
       "control": "Uniform allocation at the same target exposure, including both rebalancing costs.",
       "reject_if": "A positive backtest is explained by cash, costs or a small set of calendar years."
@@ -1471,7 +1471,7 @@
         "risk",
         "timing"
       ],
-      "url": "https://github.com/moti4k/superml/blob/main/benchmarks/system/trading-c94-results.json",
+      "url": "https://github.com/moti4k/RigorML/blob/main/benchmarks/system/trading-c94-results.json",
       "mechanism": "An exposure schedule that looked promising on a second basket lost to static allocation in the later window.",
       "control": "Compare to fixed two-thirds and report the retrospective mean-exposure diagnostic separately.",
       "reject_if": "A later window reverses growth and drawdown advantages."

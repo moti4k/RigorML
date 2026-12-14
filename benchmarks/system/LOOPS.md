@@ -1,6 +1,6 @@
 # When does more search help?
 
-[Home](../../README.md) · [Run instructions](#reproduce) · [Interactive results](https://github.com/moti4k/RigorML/releases/download/v1.3.0/SuperML-1.3-report.html) · [All evidence](loops)
+[Home](../../README.md) · [Run instructions](#reproduce) · [Interactive results](https://github.com/moti4k/RigorML/releases/download/v1.6.1/RigorML-1.3-report.html) · [All evidence](loops)
 
 **Run the strongest available fixed method early.** Keep it eligible while new approaches compete on development data. Longer search improved the average on four high-dimensional datasets. On five complete waveform tasks, a specialized starting point mattered more than the number of trials.
 

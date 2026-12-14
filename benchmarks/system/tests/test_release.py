@@ -132,7 +132,7 @@ class ReleaseTests(unittest.TestCase):
         for name, scores in record["shared_task_medians"].items():
             (row,) = [row for row in tables if len(row) == 8 and row[0].strip("*") == name]
             passes = (sum(t["reference_passes"] for t in ledger["measured"])
-                      if name == "SuperML pilots" else
+                      if name == "RigorML pilots" else
                       record["reference"]["agents"][name]["passes_on_shared_tasks"])
             self.assertEqual(row[-1].strip("*"), f"{passes}/18")
             actual = [None if cell == "—" else float(cell) for cell in row[1:-1]]

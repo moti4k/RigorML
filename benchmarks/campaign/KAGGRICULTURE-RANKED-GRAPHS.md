@@ -1,6 +1,6 @@
 # Kaggriculture ranked methods and controlled local replay
 
-The frozen anonymous plan proposed a liquidity-aware controller, causal prices and shallow planning. C15 tested price estimation, C20 improved worker dispatch and C60 extends the latter with a controlled crop-menu comparison. Published top solutions used longer-horizon strategies obtained through replay imitation, search-generated teachers, self-play or some combination. The reference reports describe those approaches. They do not put SuperML on the final rating table. [Blind plan](receipts/case-104.json) · [Final competition procedure](https://www.kaggle.com/competitions/kaggriculture/overview/frequently-asked-questions) · [Source and placement receipt](reports/kaggriculture-ranked-methods-c60.json)
+The frozen anonymous plan proposed a liquidity-aware controller, causal prices and shallow planning. C15 tested price estimation, C20 improved worker dispatch and C60 extends the latter with a controlled crop-menu comparison. Published top solutions used longer-horizon strategies obtained through replay imitation, search-generated teachers, self-play or some combination. The reference reports describe those approaches. They do not put RigorML on the final rating table. [Blind plan](receipts/case-104.json) · [Final competition procedure](https://www.kaggle.com/competitions/kaggriculture/overview/frequently-asked-questions) · [Source and placement receipt](reports/kaggriculture-ranked-methods-c60.json)
 
 | Place | Useful distinction |
 | --- | --- |

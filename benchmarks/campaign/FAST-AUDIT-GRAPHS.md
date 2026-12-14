@@ -2,7 +2,7 @@
 
 ## eedi-mining-misconceptions-in-mathematics
 
-### План SuperML
+### План RigorML
 
 ```mermaid
 flowchart LR
@@ -133,7 +133,7 @@ flowchart LR
 
 ## nfl-player-contact-detection
 
-### План SuperML
+### План RigorML
 
 ```mermaid
 flowchart LR

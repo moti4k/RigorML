@@ -52,7 +52,7 @@ The policy improved on the existing control, especially on the two F1 tasks. Ban
 - [Data and SHA256](decision-c95.json) · [Preparation](decision_data.py) · [Menu tables](decision-c95-menus.json.gz) · [Codex choices](decision-c95-votes.json) · [Held results](decision-c95-results.json) · [Per-task comparisons](decision-c95-summary.json).
 - Six classification, three tabular regression, three chronological and four text tasks. Group repeated inputs, variants of the same building, concrete mixes or normalized messages where specified. Sample 5,000 rows each on Bank and MAGIC. Drop Bank's call duration and the estate listing ID. Appliances uses current readings to predict the reading one hour later with a one-day split gap. These are local UCI experiments. Some datasets appeared in past research. The public tables and links identify the data versions. No raw examples are distributed.
 - The plain model (`gpt-6.3-astra`, low effort) chooses a row from an anonymous table with the model names, weights, transformation, fold sizes, pooled, fold and subset scores. No tools, solution IDs or held outcomes. Different orders changed 4 of 29 decisions. The two answers are graded separately. Average scores over orders and splits for each task. A win is a strictly better task metric beyond 1e-10. Resample 14 source IDs 10,000 times keeping three sentiment domains together. Use raw metrics only within a task. These intervals describe variation across the selected sources.
-- Total cost was 348 pipeline fits, 41.15 seconds summed training calls and 340.79 seconds summed over 58 CLI calls. These durations exclude verification and run concurrently. Full token counts are in the summary. SuperML has programmatic access to the underlying OOF forecasts. Codex sees numeric summaries of the same grid. This measures the selection step. It cannot rank autonomous coding agents or establish a leaderboard score.
+- Total cost was 348 pipeline fits, 41.15 seconds summed training calls and 340.79 seconds summed over 58 CLI calls. These durations exclude verification and run concurrently. Full token counts are in the summary. RigorML has programmatic access to the underlying OOF forecasts. Codex sees numeric summaries of the same grid. This measures the selection step. It cannot rank autonomous coding agents or establish a leaderboard score.
 
 ### Reproduce C95
 
@@ -63,13 +63,13 @@ python -m benchmarks.system.decision_report
 The offline check regenerates prompts, verifies answers against option permutations, checks prediction and grade consistency and rebuilds all comparisons. Training on the original UCI snapshots and launching fresh ballots are separate operations. The exact study used macOS, a local Codex login and the pinned dependencies. New model calls consume quota and can differ. Use an empty directory outside this checkout for each study.
 
 ```bash
-python -m benchmarks.system.decision_data /tmp/superml-study
-python -m benchmarks.system.decision_ballot prepare /tmp/superml-study
-python -m benchmarks.system.decision_ballot votes /tmp/superml-study
-python -m benchmarks.system.decision_trial freeze /tmp/superml-study
-python -m benchmarks.system.decision_trial grade /tmp/superml-study
-mkdir /tmp/superml-summary
-python -m benchmarks.system.decision_report --collect /tmp/superml-study --directory /tmp/superml-summary
+python -m benchmarks.system.decision_data /tmp/rigorml-study
+python -m benchmarks.system.decision_ballot prepare /tmp/rigorml-study
+python -m benchmarks.system.decision_ballot votes /tmp/rigorml-study
+python -m benchmarks.system.decision_trial freeze /tmp/rigorml-study
+python -m benchmarks.system.decision_trial grade /tmp/rigorml-study
+mkdir /tmp/rigorml-summary
+python -m benchmarks.system.decision_report --collect /tmp/rigorml-study --directory /tmp/rigorml-summary
 ```
 
 ## C96 · Average over uncertain decisions
@@ -136,12 +136,12 @@ python -m benchmarks.system.decision_diagnostics
 ```
 
 ```bash
-python -m benchmarks.system.decision_validation /tmp/superml-second
-python -m benchmarks.system.decision_confirmation /tmp/superml-second
-python -m benchmarks.system.decision_trial freeze /tmp/superml-second
-python -m benchmarks.system.decision_trial grade /tmp/superml-second
-python -m benchmarks.system.decision_report --study c96 --collect /tmp/superml-second --directory /tmp/superml-summary
-python -m benchmarks.system.decision_diagnostics --collect /tmp/superml-study /tmp/superml-second --reports /tmp/superml-summary --output /tmp/diagnostics.json
+python -m benchmarks.system.decision_validation /tmp/rigorml-second
+python -m benchmarks.system.decision_confirmation /tmp/rigorml-second
+python -m benchmarks.system.decision_trial freeze /tmp/rigorml-second
+python -m benchmarks.system.decision_trial grade /tmp/rigorml-second
+python -m benchmarks.system.decision_report --study c96 --collect /tmp/rigorml-second --directory /tmp/rigorml-summary
+python -m benchmarks.system.decision_diagnostics --collect /tmp/rigorml-study /tmp/rigorml-second --reports /tmp/rigorml-summary --output /tmp/diagnostics.json
 ```
 
 Use `--reports` to validate new diagnostics against the two independent result files in your own summary directory. The individual `diagnose` command works on any completed `solve` directory.

@@ -1,4 +1,4 @@
-# Does SuperML improve a strong first answer?
+# Does RigorML improve a strong first answer?
 
 [Run Lab](LAB.md) · [Task sources](PILOT-SOURCES.md) · [First and revised programs](lab-entries.json) · [All scores](lab-results.json) · [External exams](LAB-EXAMS.md)
 

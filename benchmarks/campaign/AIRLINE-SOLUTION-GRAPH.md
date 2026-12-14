@@ -2,7 +2,7 @@
 
 ## playground-series-s6e10
 
-### План SuperML
+### План RigorML
 
 ```mermaid
 flowchart LR
