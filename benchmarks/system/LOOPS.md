@@ -6,15 +6,20 @@
 
 These are two studies of selection rules. Each used three seeds, averaging scores within task before weighting tasks equally. Different seeds share the evaluation examples. Counts of seeds do not establish independent evidence. The workflows used local Python estimators. There was no paired general-agent competition in this release.
 
+Across these nine tasks, comparing the protected paths at 8 and 16 trials gives one improvement, five ties and three declines at the task-mean level. This count describes the two panels above. It cannot establish an expected win rate against another agent.
+
 ## Use it on your own data
 
 Use fresh output directories outside source control. The commands below require independent rows, ordered numeric columns, finite inputs, complete labels 0 and 1 and at least three examples per class. Remove identifiers and information unavailable at inference. For grouped observations or a forecast use the [appropriate split](../../GUIDE.md#choose-an-adapter).
 
 ```bash
 python -m superml endurance fit.csv study --target y --independent-rows --budget 4
+python -m superml progress study
 python -m superml endurance fit.csv study --target y --independent-rows --budget 16 --predict query.csv
 python -m superml waveform waves.csv signal --target y --independent-rows --budget 8
 ```
+
+Inspect `progress` before extending. It compares effective feature caps, held-fold margins and class decisions without loading external grades. Equal decisions can still have different margins. If the next cap repeats a previous recipe, consider a new mechanism on development data. Supply `--expect DIGEST` with the last search receipt to detect tail loss. This audit covers the generic path only.
 
 An extension verifies input, code and previous fold predictions before continuing. Only the requested prefix is used. Use the same environment throughout. Keep folders private because they contain per-example predictions. Each query CSV must match feature order and omit the target. Outputs contain a signed margin and binary decision. Margins are uncalibrated. The printed development score participates in selection. Reserve an independent audit.
 

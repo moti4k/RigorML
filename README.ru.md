@@ -98,10 +98,11 @@ python -m superml brief "Прогноз на ранее не встречавш�
 
 ```bash
 python -m superml endurance fit.csv study --target y --independent-rows --budget 4
+python -m superml progress study
 python -m superml endurance fit.csv study --target y --independent-rows --budget 16 --predict query.csv
 ```
 
-В `query.csv` нужны те же признаки в том же порядке без целевого столбца. Если строки связаны или прогноз зависит от времени, используйте [групповое или временное разбиение](GUIDE.md#choose-an-adapter).
+Команда `progress` показывает повторы прогнозов и предупреждает, если следующая настройка даст тот же набор признаков. В `query.csv` нужны те же признаки в том же порядке без целевого столбца. Если строки связаны или прогноз зависит от времени, используйте [групповое или временное разбиение](GUIDE.md#choose-an-adapter).
 
 ## Поиск решений
 

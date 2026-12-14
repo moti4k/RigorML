@@ -104,10 +104,11 @@ Save the first working predictor before opening external solutions. Give it the 
 
 ```bash
 python -m superml endurance fit.csv study --target y --independent-rows --budget 4
+python -m superml progress study
 python -m superml endurance fit.csv study --target y --independent-rows --budget 16 --predict query.csv
 ```
 
-The query file contains the same ordered features without the target. For repeated entities or forecasting, use the [group or time split guide](GUIDE.md#choose-an-adapter).
+Check `progress` before extending. It flags repeated predictions and shows when different feature limits would retry the same recipe. The query file contains the same ordered features without the target. For repeated entities or forecasting, use the [group or time split guide](GUIDE.md#choose-an-adapter).
 
 ## Solution explorer
 

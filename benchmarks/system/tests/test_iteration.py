@@ -8,7 +8,7 @@ from unittest.mock import patch
 import numpy as np
 from scipy import sparse
 from benchmarks.release import iteration
-from ml_system import advisor, endurance as e, fieldwork as f, lineage, passive, specialist
+from ml_system import advisor, endurance as e, fieldwork as f, lineage, passive, progress, specialist
 
 
 class Private(unittest.TestCase):
@@ -38,6 +38,21 @@ class Repeated(Private):
         path.write_text(json.dumps(r))
         with self.assertRaisesRegex(ValueError, "history"):
             e.train(self.x, self.y, self.root, 3, 8, input_id="same")
+
+    def test_audit_finds_collapsed_feature_budgets(self):
+        study = e.train(self.x, self.y, self.root, 3, 6, input_id="same")
+        audit = progress.inspect(self.root, study["digest"])
+        self.assertIsNotNone(audit["next_trial"]["same_effective_recipe_as"])
+        extended = e.train(self.x, self.y, self.root, 3, 8, input_id="same")
+        audit = progress.inspect(self.root, extended["digest"])
+        self.assertEqual(audit["distinct_effective_recipes"], 6)
+        self.assertLessEqual(audit["distinct_margins"], 6)
+        self.assertEqual(audit["generic_selected"], extended["history"][-1]["selected"])
+        with self.assertRaisesRegex(ValueError, "receipt"):
+            progress.inspect(self.root, study["digest"])
+        (self.root / "round-07.json").unlink()
+        with self.assertRaisesRegex(ValueError,"altered"):
+            progress.inspect(self.root)
 
     def test_matching_weights_only_input_data_in_fit(self):
         a,b = e.columns(self.x[:32], self.y[:32], self.x[32:], 9)
