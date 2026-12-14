@@ -1,0 +1,77 @@
+[
+  {
+    "baseline": "scaled-logistic-balanced-v1",
+    "candidate": 0.757614696,
+    "control": 0.75847135,
+    "direction": "max",
+    "domain": "numeric-iid-classification",
+    "family": "churn",
+    "half_width": 0.011178194,
+    "margin": 0.005,
+    "method": "proposed:shrink",
+    "metric": "balanced_accuracy",
+    "panel": "paired-development",
+    "report": "benchmarks/system/priority/development.json#churn",
+    "split_sha256": "bdcbad79fc362e59082548c8193e5cccab2bcae8f9ba66a6da1876edc07b89c2",
+    "traits": {
+      "balance": 0.2822,
+      "collinearity": 1.0,
+      "dimensions": 0.4336766652213271,
+      "low_cardinality": 0.211,
+      "missing": 0.0,
+      "multiclass": 0.0,
+      "rows": 0.8063919283598677,
+      "signal": 0.082
+    }
+  },
+  {
+    "baseline": "scaled-logistic-balanced-v1",
+    "candidate": 0.580953741,
+    "control": 0.75847135,
+    "direction": "max",
+    "domain": "numeric-iid-classification",
+    "family": "churn",
+    "half_width": 0.052776766,
+    "margin": 0.005,
+    "method": "proposed:near",
+    "metric": "balanced_accuracy",
+    "panel": "paired-development",
+    "report": "benchmarks/system/priority/development.json#churn",
+    "split_sha256": "bdcbad79fc362e59082548c8193e5cccab2bcae8f9ba66a6da1876edc07b89c2",
+    "traits": {
+      "balance": 0.2822,
+      "collinearity": 1.0,
+      "dimensions": 0.4336766652213271,
+      "low_cardinality": 0.211,
+      "missing": 0.0,
+      "multiclass": 0.0,
+      "rows": 0.8063919283598677,
+      "signal": 0.082
+    }
+  },
+  {
+    "baseline": "scaled-logistic-balanced-v1",
+    "candidate": 0.82605178,
+    "control": 0.75847135,
+    "direction": "max",
+    "domain": "numeric-iid-classification",
+    "family": "churn",
+    "half_width": 0.049501805,
+    "margin": 0.005,
+    "method": "proposed:forest",
+    "metric": "balanced_accuracy",
+    "panel": "paired-development",
+    "report": "benchmarks/system/priority/development.json#churn",
+    "split_sha256": "bdcbad79fc362e59082548c8193e5cccab2bcae8f9ba66a6da1876edc07b89c2",
+    "traits": {
+      "balance": 0.2822,
+      "collinearity": 1.0,
+      "dimensions": 0.4336766652213271,
+      "low_cardinality": 0.211,
+      "missing": 0.0,
+      "multiclass": 0.0,
+      "rows": 0.8063919283598677,
+      "signal": 0.082
+    }
+  }
+]

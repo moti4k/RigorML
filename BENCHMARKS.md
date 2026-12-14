@@ -1,10 +1,21 @@
 # SuperML benchmarks
 
-[Home](README.md) · [Longer search](#longer-search) · [Agent reviews](#agent-reviews) · [Model search](#model-search) · [MLE-bench](#mle-bench) · [Reproduce](#reproduce)
+[Home](README.md) · [Choosing methods](#choosing-methods) · [Longer search](#longer-search) · [Agent reviews](#agent-reviews) · [Model search](#model-search) · [MLE-bench](#mle-bench) · [Reproduce](#reproduce)
 
 **Which question are you trying to answer?** Reviews measure what an agent recommends. Model comparisons measure predictions on the same held rows. MLE-bench pilots compare task scores against frozen reference boards. Each has a different denominator.
 
 The [original comparison](benchmarks/release/comparisons.json) and [seventh reference panel](benchmarks/release/documents-c82.json) are separate records. Use `python -m superml benchmarks` to recompute the review totals, model comparisons and task medians from the local files. The [full verification](#reproduce) also checks 28 external files.
+
+## Choosing methods
+
+[Interactive report](https://github.com/moti4k/superml/releases/download/v1.4.0/SuperML-1.4-report.html) · [Methods and reproducible commands](benchmarks/system/IDEAS.md)
+
+| Study | Finding | Limit |
+|---|---|---|
+| 336 competition titles | Placement raised mean recall of mentioned methods in ten suggestions from 39.58% to 41.16%. | Source discovery. Author reputation remains untested. |
+| 16 classification tasks with a restricted menu | Free design averaged 86.77% balanced accuracy. The menu with priority hints averaged 82.17%. | Design freedom differed. |
+| 16 other classification tasks with equal choice | Raw history reached 89.17%, ordered history 89.15% and independent design 88.89%. | Single proposals and one outer split per dataset. |
+| Three-fold challenges on that second panel | Guided and unguided challenges averaged 89.061% and 89.056%. | Their final scores tied on 15 of 16 tasks. |
 
 ## Longer search
 

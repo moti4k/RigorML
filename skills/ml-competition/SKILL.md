@@ -18,6 +18,8 @@ When outside evidence is permitted, run `python -m superml study --contrasts --c
 
 When learning from an archive, preserve a [first attempt and a second-wave check](../../benchmarks/system/REPAIR.md). Separate leaderboard selection from local grading. Never attribute all gains over a simple starting solution to an agent, a search engine or a single operation in a larger recipe.
 
+Keep author rank, solution placement and effect on a controlled comparison in separate fields. Withhold the competition and related slugs from both retrieval and memory. Run the [priority workflow](../../benchmarks/system/IDEAS.md) only after preserving the original attempt. Report what the top entry tried, any negative result and which parts remain unmeasured.
+
 ## Review an archive with several ranks
 
 After any required freeze, run `python -m superml solutions --contest SLUG` from the checkout. Compare steps across teams, identify one difference and hold the other steps fixed. A community listing needs verification. A method mention may describe a failed attempt. Use the [source guide](../../benchmarks/campaign/SOLUTIONS.md) for exclusions, exact source lines and controls.

@@ -37,6 +37,8 @@ Append measured results or the concrete failure. Report the control and challeng
 | A new image representation transfers | Same source-group split and crop policy | Leave out one acquisition site and measure performance on small structures |
 | A larger adapter helps | Same supported tasks, prompt budget and decoding | Hold out source families and compare inference cost and quality |
 
+For [scoped feedback](../../benchmarks/system/IDEAS.md), keep uncertainty for the paired difference, its units, an advance margin, split digest and report reference. Use `ideas record` once per measured change and save the returned head separately. Preserve invalid runs in the experiment journal. Never turn a runtime failure, unverified claim or test result into a development vote.
+
 ## Carry one decision forward
 
 Summarize what changed, applicable populations, conditions where the result reversed, unresolved risks and the next observation that could refute the lesson. Include source IDs and the time boundary. Reuse a lesson as a hypothesis. Opened audit results belong to development for future choices. Return the decision to `ml-iterate` or send an invariant failure to `ml-debug`.

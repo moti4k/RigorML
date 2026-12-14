@@ -1,0 +1,26 @@
+[
+  {
+    "method": "shrink",
+    "risk": "Class boundaries may be nonlinear.",
+    "stage": "classifier",
+    "test": "Use identical folds, median imputation, two seeds and balanced accuracy.",
+    "text": "Numeric tabular classification with limited minority examples. Share a regularized covariance estimate across classes.",
+    "title": "standardized linear discriminant, automatic shrinkage, uniform priors"
+  },
+  {
+    "method": "near",
+    "risk": "High-dimensional distances can concentrate.",
+    "stage": "classifier",
+    "test": "Use identical folds, median imputation, two seeds and balanced accuracy.",
+    "text": "Numeric tabular classification with limited minority examples. Check distance-weighted voting against the fixed control on independent rows.",
+    "title": "standardized distance weighted 7 nearest neighbors"
+  },
+  {
+    "method": "forest",
+    "risk": "Sparse strata may lead to unstable splits.",
+    "stage": "classifier",
+    "test": "Use identical folds, median imputation, two seeds and balanced accuracy.",
+    "text": "Numeric tabular classification with limited minority examples. Test nonlinear interactions with a leaf floor of two and balanced bootstraps.",
+    "title": "192 random forest trees, balanced subsamples, leaf size 2"
+  }
+]

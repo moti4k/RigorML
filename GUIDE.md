@@ -8,6 +8,7 @@ Start with the task and the cost of a wrong answer. Ask your agent to write down
 
 | I have… | What to do next |
 |---|---|
+| A set of possible approaches | [Separate independent design, source reading and ranking](benchmarks/system/IDEAS.md). Try the [feedback example](examples/ideas) and keep your initial solution. |
 | A problem statement | [Plan a source review](skills/ml-research/references/fieldwork.md) and register a separate first attempt. |
 | No usable sample | Run `python -m superml research start "public topic" .superml-runs/needs --data missing`. Compare collection, public data, partners and licensed options. |
 | Too few labels | Start with `--data thin`. Estimate the value of more labels with a held sample and a random acquisition control. |

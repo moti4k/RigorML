@@ -15,6 +15,10 @@ Use paired comparisons at the independent unit where appropriate, inspect advers
 
 For independent classification rows evaluated by accuracy, [test an error-driven correction](../../benchmarks/system/REPAIR.md). Count fixes and newly broken cases on the same rows. Always compare the selection procedure against a strong fixed recipe as well as the first attempt. Test lessons on disjoint sources before specializing. A gain caused by a better candidate alone gives weak evidence for the selector.
 
+## Update priorities from paired results
+
+Use the [idea queue](../../benchmarks/system/IDEAS.md) with the actual domain, oriented metric, baseline version and fit-only descriptors. Call `ideas record` after a paired development comparison. Keep the receipt head, then run `ideas rank --memory … --context …` with the same brief and exclusions. Compare with `--no-prior` if the lead relies on reputation. Preserve mixed and inconclusive results at zero movement. Keep the incumbent until a matched local challenge passes the task-specific replacement rule.
+
 ## Learn across tasks
 
 Use a [versioned comparison](../../benchmarks/system/LAB.md#learn-across-tasks) for a change to retrieval, a specialist or the allocation rule. Run both versions with the same budget on fresh source families. Include a different task type as a regression check for a specialist. Preserve the prior version, family exclusions, failures and rollback digest. A replay diagnoses behavior. Only a fresh transfer study can support a release.

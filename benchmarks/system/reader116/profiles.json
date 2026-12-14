@@ -1,0 +1,66 @@
+{
+  "197_cpu_act": {
+    "columns": 21,
+    "discrete_fraction": 0.0,
+    "distinct_targets": 51,
+    "max_linear_corr": 0.685,
+    "rows": 1750,
+    "skewness": -3.35
+  },
+  "225_puma8NH": {
+    "columns": 8,
+    "discrete_fraction": 0.0,
+    "distinct_targets": 1750,
+    "max_linear_corr": 0.499,
+    "rows": 1750,
+    "skewness": -0.148
+  },
+  "503_wind": {
+    "columns": 14,
+    "discrete_fraction": 0.071,
+    "distinct_targets": 585,
+    "max_linear_corr": 0.811,
+    "rows": 1750,
+    "skewness": 0.516
+  },
+  "522_pm10": {
+    "columns": 7,
+    "discrete_fraction": 0.0,
+    "distinct_targets": 97,
+    "max_linear_corr": 0.317,
+    "rows": 350,
+    "skewness": -0.395
+  },
+  "529_pollen": {
+    "columns": 4,
+    "discrete_fraction": 0.0,
+    "distinct_targets": 1735,
+    "max_linear_corr": 0.559,
+    "rows": 1750,
+    "skewness": 0.153
+  },
+  "579_fri_c0_250_5": {
+    "columns": 5,
+    "discrete_fraction": 0.0,
+    "distinct_targets": 175,
+    "max_linear_corr": 0.575,
+    "rows": 175,
+    "skewness": 0.026
+  },
+  "690_visualizing_galaxy": {
+    "columns": 4,
+    "discrete_fraction": 0.25,
+    "distinct_targets": 167,
+    "max_linear_corr": 0.88,
+    "rows": 226,
+    "skewness": 0.161
+  },
+  "solar_flare": {
+    "columns": 10,
+    "discrete_fraction": 1.0,
+    "distinct_targets": 7,
+    "max_linear_corr": 0.305,
+    "rows": 790,
+    "skewness": 4.048
+  }
+}

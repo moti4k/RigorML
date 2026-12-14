@@ -1,0 +1,146 @@
+{
+  "adult": {
+    "boost/none/balanced/15": {
+      "balanced_accuracy": 0.7979545068748939,
+      "digest": "836b47e6bcf85df3f32781628b69339cf08571c6f1b560623668b2fcc4097c28"
+    }
+  },
+  "breast_cancer_wisconsin_diagnostic": {
+    "logistic/power/balanced/0.1": {
+      "balanced_accuracy": 0.9656834112149533,
+      "digest": "410b87a14e100f407b02aa6b6fec446e014b90e2480f316e2f2486ccc538b385"
+    },
+    "logistic/scale/balanced/0.1": {
+      "balanced_accuracy": 0.9718896028037383,
+      "digest": "72f00ce51fa0577eab3b49463786804c82790986fad9ff500d4219d96edcf58a"
+    }
+  },
+  "car_evaluation": {
+    "boost/none/balanced/15": {
+      "balanced_accuracy": 0.987968618996287,
+      "digest": "b4a7f82642d5157dd91a90ce2e9d82afd066cb28d155d3160c30a72d46519772"
+    },
+    "boost/none/balanced/31": {
+      "balanced_accuracy": 0.9871721164211282,
+      "digest": "a31b0be2263dfdb7e2e268d1d2adc8ef7d3e211f4218285d7301a4016d7d3028"
+    }
+  },
+  "congressional_voting_records": {
+    "forest/none/balanced/2": {
+      "balanced_accuracy": 0.9203781512605043,
+      "digest": "e4aa3280698ec8f3d489b2bb82f7c44fe7a0ae65b29fd9ff470d8486890c98cf"
+    }
+  },
+  "dermatology": {
+    "extra/none/balanced/1": {
+      "balanced_accuracy": 0.9796296296296297,
+      "digest": "f0b6b0f229b188aaeae839eb09a8e042834e1485dc9d78370f3494627271c14c"
+    }
+  },
+  "heart_disease_cleveland": {
+    "logistic/scale/balanced/0.1": {
+      "balanced_accuracy": 0.8639455782312926,
+      "digest": "4e98b5171a325527bfbf2c6935dd086aaef70f8671891b66859f904602710898"
+    },
+    "logistic/scale/plain/0.1": {
+      "balanced_accuracy": 0.8401360544217686,
+      "digest": "057195c243d0d9fbf6ff73c212973519a9d0e9c533b4e1a96de7b0c5e39585c9"
+    }
+  },
+  "led24": {
+    "boost/none/plain/7": {
+      "balanced_accuracy": 0.70297696164004,
+      "digest": "f3efcca7f6cfac7eac921120530c2e6113ea6d41696e9b67b8a981ad6c71fa24"
+    },
+    "extra/none/plain/1": {
+      "balanced_accuracy": 0.7149368614206482,
+      "digest": "478a7f3482063f02d5987ee9c445ee8e1eb8579305f9163a4652236a4cc7504e"
+    },
+    "rbf/scale/plain/3": {
+      "balanced_accuracy": 0.7167256874005462,
+      "digest": "ceecb1dc0452dd7c4bea1bc2088d4f86423774519b7cfe281d74381a84f08938"
+    }
+  },
+  "letter": {
+    "rbf/scale/balanced/10": {
+      "balanced_accuracy": 0.880206096585407,
+      "digest": "eac343a60d7cb016f967f06465a69602904041a434ec17a54ea7faa47bdf802d"
+    },
+    "rbf/scale/plain/10": {
+      "balanced_accuracy": 0.880206096585407,
+      "digest": "eac343a60d7cb016f967f06465a69602904041a434ec17a54ea7faa47bdf802d"
+    }
+  },
+  "magic": {
+    "boost/none/balanced/15": {
+      "balanced_accuracy": 0.8340425531914895,
+      "digest": "051e8fc70506bd6f927179b8dfc01e086f507c340a84869047308454d3779700"
+    },
+    "rbf/scale/balanced/3": {
+      "balanced_accuracy": 0.8315744680851064,
+      "digest": "7dbf40c987c60e5ad6c45a9b28556b1f87b8bfe0c2642ec740fa2a7eafbd9e27"
+    }
+  },
+  "mushroom": {
+    "extra/none/plain/1": {
+      "balanced_accuracy": 1.0,
+      "digest": "6d0263b654794ce5f3dc6a5fc40fdf017999ec103a109184760efc209e8d91be"
+    },
+    "extra/onehot/balanced/1": {
+      "balanced_accuracy": 1.0,
+      "digest": "6d0263b654794ce5f3dc6a5fc40fdf017999ec103a109184760efc209e8d91be"
+    },
+    "extra/onehot/plain/1": {
+      "balanced_accuracy": 1.0,
+      "digest": "6d0263b654794ce5f3dc6a5fc40fdf017999ec103a109184760efc209e8d91be"
+    }
+  },
+  "ring": {
+    "rbf/scale/balanced/3": {
+      "balanced_accuracy": 0.9735306828003457,
+      "digest": "0b121729bb6f817c9e3328dd5e4dc655121116cad6dc731ef6978a81b9aff847"
+    },
+    "rbf/scale/plain/3": {
+      "balanced_accuracy": 0.9735306828003457,
+      "digest": "0b121729bb6f817c9e3328dd5e4dc655121116cad6dc731ef6978a81b9aff847"
+    }
+  },
+  "sonar": {
+    "rbf/scale/balanced/3": {
+      "balanced_accuracy": 0.8843813387423936,
+      "digest": "17ba8d226ef640950bfc890bf64e51adcb1c3272abe6ce6a85dc8a3f2a98fd13"
+    },
+    "rbf/scale/plain/3": {
+      "balanced_accuracy": 0.8843813387423936,
+      "digest": "17ba8d226ef640950bfc890bf64e51adcb1c3272abe6ce6a85dc8a3f2a98fd13"
+    }
+  },
+  "spambase": {
+    "boost/none/balanced/15": {
+      "balanced_accuracy": 0.9409274891165276,
+      "digest": "98d8fa780fc4787ac34f64be16193879c51b335693f2954904b283b35cfadc70"
+    }
+  },
+  "splice": {
+    "boost/onehot/balanced/15": {
+      "balanced_accuracy": 0.9664715313710509,
+      "digest": "a45d71fdec9f78fc68be8e227553419ae5c1f2ec4c12704d9779c80feadca267"
+    },
+    "boost/onehot/balanced/7": {
+      "balanced_accuracy": 0.9664715313710509,
+      "digest": "3182bfd82df5dd8b506c629ecaabb098dae79c2239c5fc9bf8a9dbfa24ad23b9"
+    }
+  },
+  "tae": {
+    "rbf/scale/plain/1": {
+      "balanced_accuracy": 0.5833333333333334,
+      "digest": "0043f99909988ff116117ac17dcbb3d9e07d42014637aa677dd552e3898c115f"
+    }
+  },
+  "wine_recognition": {
+    "shrink/scale/balanced/1": {
+      "balanced_accuracy": 0.9682539682539683,
+      "digest": "3f8d7b4ffce33687b018f7d4fdfa01687602d7bc4997b72a6850f82154279130"
+    }
+  }
+}

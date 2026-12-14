@@ -11,6 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 RESEARCH = ROOT / "benchmarks/campaign"
 COMMANDS = {
+    "ideas": ("ml_system.ideas", "Read evidence, rank original ideas and learn from paired development trials"),
     "research": ("ml_system.fieldwork", "Plan a source review, identify data gaps and audit evidence"),
     "progress": ("ml_system.progress", "Check repeated trials before spending more compute"),
     "endurance": ("ml_system.endurance", "Extend a numeric binary classification search from 1 to 16 trials"),

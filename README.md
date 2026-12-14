@@ -18,7 +18,7 @@
 
 The first step is to reconstruct what was known at each prediction date. The agent can then reserve future customers or periods, save the original model and compare alternatives on the same examples. The result includes a decision, the evidence behind it and a way to rerun it.
 
-**New in [1.3.0](https://github.com/moti4k/superml/releases/tag/v1.3.0)** &nbsp;·&nbsp; [Explore the offline report](https://github.com/moti4k/superml/releases/download/v1.3.0/SuperML-1.3-report.html) &nbsp;·&nbsp; [See the experiments](benchmarks/system/LOOPS.md)
+**[SuperML 1.4](https://github.com/moti4k/superml/releases/tag/v1.4.0)** &nbsp;·&nbsp; [Choose the next experiment](benchmarks/system/IDEAS.md) &nbsp;·&nbsp; [Interactive report](https://github.com/moti4k/superml/releases/download/v1.4.0/SuperML-1.4-report.html) &nbsp;·&nbsp; [Agent workflow](examples/ideas/workflow.json)
 
 ## Quickstart
 
@@ -60,6 +60,22 @@ python -m superml audit .superml-runs/demo/run
 Open `.superml-runs/demo/run/result.json`. Our two exports reproduced the predictions on 111 held examples. Both models scored 53.2042 RMSE. Run the same command again to verify the result without repeating its eight fits.
 
 [Bring your own CSV](GUIDE.md#your-first-dataset) · [Choose an adapter](GUIDE.md#choose-an-adapter) · [Data boundaries](GUIDE.md#data-boundaries)
+
+## Which idea is worth a fit?
+
+Save an independent solution. Read source observations without ready-made hypotheses. Then rank a mix of original proposals and related experiments.
+
+```bash
+python -m superml ideas fresh "Forecast weekly store demand" --json
+python -m superml ideas evidence "Forecast weekly store demand" --limit 4
+python -m superml ideas rank "Forecast weekly store demand" --limit 4
+```
+
+The local queue covers **7,216 records across 763 method labels**. A high placement can earn a method a closer look. A paired development gain can raise it in the queue, a loss lowers it, and an uncertain result leaves its score unchanged.
+
+On 16 matched classification tasks, the agent reached **89.17%** mean balanced accuracy with past results alone, **89.15%** with an added priority list and **88.89%** with just the task profiles. Keep the order advisory. [See the other panel and its failures](benchmarks/system/IDEAS.md#what-happened-on-held-out-data) · [Run the feedback example](benchmarks/system/IDEAS.md#learn-from-a-comparison)
+
+[![Explore paired gains, losses and the exact recipes behind each result](assets/idea-report.png)](https://github.com/moti4k/superml/releases/download/v1.4.0/SuperML-1.4-report.html)
 
 ## Does longer search help?
 

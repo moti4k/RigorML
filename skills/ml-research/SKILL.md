@@ -20,6 +20,8 @@ Use [paired paper reviews](../../benchmarks/system/PAPERS.md) where applicable. 
 
 In the research branch, describe the observation, paraphrase it in terms of its cause and try a different domain with the same constraint. Use [semantic retrieval](../../benchmarks/system/SEMANTIC.md) with all held-out origins excluded. Check what each source actually measured and which assumption may fail here. Inspect linked code sites when allowed. Treat an unverified edge as a lead. If the results disagree, derive a discriminating experiment. Keep these notes out of the independent branch until both proposals are sealed.
 
+For a reader who should form an independent interpretation, use `python -m superml ideas evidence "task" --exclude FAMILY --json`. This packet omits priority scores, proposed tests and author rankings. Check the original passage for failed attempts and scope. Seal the reader's proposed mechanism before revealing the [ranked queue](../../benchmarks/system/IDEAS.md).
+
 ## Investigate mechanisms
 
 For each serious task, derive the observation process and the simplest counterexample to the proposed mechanism. Use [study](../../benchmarks/campaign/STUDY.md) to find mathematical checks, code chains, documented failures and task analogies. Compare at least two approaches when evidence exists. Inspect the relevant cell and its callers. A rank can identify an author, a post or a final team result. Keep those claims separate.

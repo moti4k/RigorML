@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SuperML · Choosing the next experiment</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#11293e;--muted:#496176;--sea:#006c5f;--line:#d5e0e5;--paper:#f3f6f7;--loss:#a23a26}
+body{margin:0;color:var(--ink);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper)}
+main,header>div,footer{max-width:1130px;margin:auto;padding:0 28px}
+header{background:#10273d; color:#f8feff;padding:22px 0 32px;background-image:radial-gradient(ellipse at 99% 0,#174554,transparent 65%)}
+nav,.heading,.metric,.chooser,.result{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav strong{font-size:21px;letter-spacing:-.7px}nav a{color:#d7e9f4;font-size:14px;text-decoration:none}
+nav a:hover{text-decoration:underline}nav>span{display:flex;gap:22px}
+.logo{color:#74ead1;font-family:monospace;font-size:21px}
+h1,h2,h3{line-height:1.13;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(34px,4.2vw,56px);margin-top:24px} h2{font-size:clamp(24px,2.4vw,31px)}
+h3{font-size:20px;letter-spacing:-.025em}
+header p{font-size:17px;margin:12px 0 0;color:#d4e5ef}
+section{margin:28px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+article{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+p{margin:10px 0;color:var(--muted)}
+small,.small{font-size:14px;color:var(--muted)}
+small{display:block;margin-top:12px}
+.sub{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:650;color:var(--sea);margin-bottom:6px}
+.group{display:flex;background:#e4ecee;padding:4px;border-radius:10px}
+button,select{cursor:pointer;min-height:38px;color:var(--ink);font:inherit;font-weight:550;font-size:14px;padding:6px 12px;border:0;border-radius:7px;background:transparent}
+button[aria-pressed=true]{color:white;background:#14384e}
+select{border:1px solid #b9c9d2;max-width:100%;background:#fff}
+:focus-visible{outline:3px solid #fdad4c;outline-offset:3px}
+.metric{font-size:15px;line-height:1.3}
+.metric strong,.numbers,td{font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:6px;background:#edf2f4;margin-top:6px;overflow:hidden}
+.bar{height:100%;border-radius:6px;background:#6691ad}.best .bar{background:#148c79}.best strong,.gain{color:var(--sea)}
+.loss{color:var(--loss)}
+.block{margin:15px 0}
+.summary{font-size:clamp(30px,3vw,42px);font-weight:680;letter-spacing:-.045em;line-height:1.16;margin-top:14px}
+.numbers{margin:20px 0 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.numbers div{border-top:2px solid #dfe9eb;padding-top:8px}
+.numbers b{display:block;font-size:25px;line-height:1.2}
+.numbers span{font-size:13px;font-weight:550}
+#combos{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#single{margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left;margin-top:10px}
+td,th{padding:10px 6px;border-bottom:1px solid #e4ecf1}
+th{font-size:13px;color:var(--muted);font-weight:550}
+td:last-child,th:last-child{text-align:right}
+tr:last-child td{border-bottom:0}
+code{font:13px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.panel{padding:14px 0 0}
+#other strong{font-size:21px}
+footer{padding-bottom:32px;font-size:14px;color:var(--muted)}
+a{color:var(--sea)}hr{border:none;border-top:1px solid var(--line);margin:38px 0 20px}
+@media(max-width:770px){.grid{grid-template-columns:1fr} article{padding:17px}main,header>div,footer{padding-inline:15px}header{padding-top:16px}nav>span{gap:12px}nav a{font-size:13px}td{font-size:13px}#single code{font-size:12px}button{padding-inline:10px}h1{margin-top:17px}section{margin:20px 0}header p{font-size:15px}.group{flex-wrap:wrap}#pairs{width:100%;font-size:13px}.heading label{flex:1 1 200px}td,th{padding-inline:2px}}
+</style>
+</head>
+<body>
+<header><div>
+<nav><strong><span class="logo">⌁</span> SuperML <span style="display:inline;color:#9ebaca;font-size:14px">1.4</span></strong>
+<span><a href="#compare">Experiments</a><a href="#memory">Feedback</a><a href="#search">Search</a></span></nav>
+<h1>What should the agent try next?</h1>
+<p>24 isolated Codex sessions · 32 evaluation datasets · 22 tasks providing prior results</p>
+</div></header>
+<main>
+<section id="compare">
+<div class="heading"><h2>Choosing a model</h2><div class="group" role="group" aria-label="Study">
+<button id="challenge" aria-pressed="true">Matched study</button><button id="priority" aria-pressed="false">First study</button></div></div>
+<p id="setup"></p>
+<div class="grid" aria-live="polite">
+<article><div class="sub">Held-out balanced accuracy</div><h3>One vote per dataset</h3><div id="means"></div><small>Bars span 0–100%. Within a study each method gets the same 16 evaluation splits.</small></article>
+<article><div class="sub">Paired difference</div><select id="pairs" aria-label="Choose pair"></select>
+<div id="delta" class="summary"></div><p id="uncertainty" class="small"></p>
+<div class="numbers" id="counts"></div><div id="combos" class="small"></div></article>
+</div>
+<article id="single"><div class="heading"><h3>Read the actual choices</h3><select aria-label="Dataset" id="task"></select></div>
+<table><thead><tr><th>Policy</th><th>Recipe</th><th>Score</th></tr></thead><tbody id="recipes"></tbody></table>
+<small id="footnote"></small>
+</article>
+</section>
+<div class="grid">
+<article id="memory"><div class="sub">Feedback · churn</div>
+<h2>How an idea moves</h2>
+<p>Each change is measured against the same logistic regression. A move requires clearing both paired uncertainty and a 0.5 point margin.</p>
+<table><thead><tr><th>Method</th><th>Gain ± 95% half width</th><th>Priority</th></tr></thead><tbody id="moves"></tbody></table>
+<small>These development observations illustrate the rule. The effect size is in percentage points.</small></article>
+<article id="search"><div class="sub">Search · 336 contests</div>
+<h2>Does placement help retrieval?</h2>
+<p>Use only the contest title. Hide related solutions before indexing. Count the share of mentioned method labels recovered in ten suggestions.</p>
+<div id="other"></div><div id="retrieval" class="numbers"></div>
+<small>These numbers describe retrieval. They cannot establish a predictive gain from a method or an author.</small>
+</article>
+</div>
+<section><h3>How to read this evidence</h3>
+<p>Each task uses one stratified split of distinct feature rows. Intervals resample datasets or competitions 20,000 or 5,000 times respectively. Several choices coincide. A few tasks can dominate a mean. These public datasets can also be familiar to a model.</p>
+<p>The study measures proposal selection on numerical classification. The full harness, market performance and MLE-bench placement require their own tests.</p>
+</section>
+</main><footer><hr>Built from saved decisions and grades. All calculations run locally. <a href="https://github.com/moti4k/superml/blob/v1.4.0/benchmarks/system/IDEAS.md">Protocol and reproduction guide ↗</a></footer>
+<script>
+"use strict";
+const study=__REPORT__;
+const el=id=>document.getElementById(id);
+const names={solo:"Independent",raw:"Evidence only",guided:"Evidence + order","solo+guided":"Challenge with order","solo+raw":"Challenge with evidence",assisted:"Evidence + order",observations:"Evidence only",independent:"Free design",priority:"Order alone",linear:"Linear control"};
+function node(type,text,cls=""){const v=document.createElement(type);v.textContent=text;v.className=cls;return v;}
+function options(id,values){const e=el(id);e.replaceChildren();for(const [v,t] of values){const o=node("option",t);o.value=v;e.append(o);}}
+const signed=n=>(n>0?"+":"")+n.toFixed(3);
+function numbers(id,obj){el(id).replaceChildren();for(const [label,key,c] of [["Higher","wins","gain"],["Equal","ties",""],["Lower","losses","loss"]]){const n=node("div","",c);n.append(node("b",obj[key]),node("span",label));el(id).append(n);}}
+let active;
+function pair(){
+ const measure=active.pairs[el("pairs").value];
+ el("delta").textContent=signed(measure.mean_pp)+" pp";
+ el("uncertainty").textContent="95% paired bootstrap interval from "+signed(measure.ci95_pp[0])+" to "+signed(measure.ci95_pp[1])+" pp";
+ numbers("counts",measure);
+}
+function row(id,vals){
+ const tr=node("tr","");
+ vals.forEach(v=>{const td=node("td","");td.append(v);tr.append(td);});el(id).append(tr);
+}
+function details(){
+ const k=el("task").value;el("recipes").replaceChildren();
+ for(const [id,n] of Object.entries(active.tasks[k]))row("recipes",[names[id],node("code",active.recipes[k][id]),(100*n).toFixed(2)+"%"]);
+}
+function show(mode){
+ const matched=mode==="challenge"; active=study.panels[mode];
+ for(const m of Object.keys(study.panels))el(m).setAttribute("aria-pressed",m===mode);
+ el("setup").textContent=matched?"All three policies used the same design space. A challenge compares two proposals on three inner folds before the final test.":"Free design could propose new recipes. The two evidence sessions and the automatic order shared a seven-recipe menu.";
+ el("combos").textContent=matched?"A challenge spends more fits than a single proposal. Compare the two challenges to hold that budget fixed.":"The difference between free design and the menu mixes the effects of advice and design freedom.";
+ el("footnote").textContent=matched?"Recipe fields are learner, transform, weight and parameter. Repeated recipe IDs share predictions.":"The own codes refer to manually translated, independently designed recipes. The first study includes a linear control.";
+ el("means").replaceChildren();
+ const order=Object.entries(active.mean_percent).sort((a,b)=>b[1]-a[1]);
+ for(const [id,n] of order){
+  const block=node("div","",n===order[0][1]?"block best":"block");
+  const title=node("div","","metric");title.append(node("span",names[id]),node("strong",n.toFixed(3)+"%"));
+  const track=node("div","","track"),bar=node("div","","bar");bar.style.width=n+"%";track.append(bar);block.append(title,track);el("means").append(block);
+ }
+ const first=matched?"solo+guided vs solo+raw":"assisted-observations";
+ const keys=[first,...Object.keys(active.pairs).filter(k=>k!==first)];
+ options("pairs",keys.map(k=>[k,k.split(matched?" vs ":"-").map(x=>names[x]).join(" vs ")]));
+ options("task",Object.keys(active.tasks).map(k=>[k,k.replaceAll("_"," ")]));
+ el("task").value=matched?"heart_disease_cleveland":"Hill_Valley_with_noise";
+ pair();details();
+}
+for(const rowData of study.lessons){
+ const action=rowData.action;
+ row("moves",[rowData.key,signed(rowData.effect)+" ± "+rowData.width.toFixed(2),node("strong",action===0?"Hold":action>0?"↑ Up":"↓ Down",action===0?"":action>0?"gain":"loss")]);
+}
+const rc=study.recall.macro_recall_at_10;
+el("other").append(node("strong",(100*rc.plain).toFixed(2)+"% → "+(100*rc.reputation).toFixed(2)+"%"));
+numbers("retrieval",study.recall);
+el("pairs").onchange=pair;el("task").onchange=details;
+for(const m of Object.keys(study.panels))el(m).onclick=()=>show(m);
+show("challenge");
+</script>
+</body>
+</html>

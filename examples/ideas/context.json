@@ -1,0 +1,16 @@
+{
+  "baseline": "scaled-logistic-balanced-v1",
+  "direction": "max",
+  "domain": "numeric-iid-classification",
+  "metric": "balanced_accuracy",
+  "traits": {
+    "balance": 0.1226,
+    "collinearity": 1.0,
+    "dimensions": 0.6448328170811892,
+    "low_cardinality": 0.988,
+    "missing": 0.0,
+    "multiclass": 0.0,
+    "rows": 0.8063919283598677,
+    "signal": 0.023
+  }
+}

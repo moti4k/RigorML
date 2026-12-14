@@ -19,6 +19,8 @@ Write a policy comparison into the plan. Besides the original and the selected r
 
 For [Lab](../../benchmarks/system/LAB.md) reserve one control and one full attempt per distinct initial proposal. Charge each for all development folds plus a refit. Assign remaining trials only from development evidence. Choose production for a confirmation requirement or contest when an uncertain development win is acceptable. Set this choice, the unit of resampling, exclusion list, gap and decision-time information before accessing confirmation. Reserve an untouched audit population even when the baseline looks weak.
 
+Write one new mechanism as an [original proposal](../../examples/ideas/proposals.json) with a failure condition and one controlled change. In another context, give the reader the same fit-only observations and a shuffled `ideas evidence` packet. Freeze both proposals before showing the priority order. Compare them under the same recipe freedom, fit budget, seeds and data access. If the attempts converge, spend the next fit on a different error mechanism.
+
 ## Design a comparison that can fail
 
 On an end-to-end job, save the unconstrained first solution before examining outside recipes. Review the development examples it gets wrong. Run [study](../../benchmarks/campaign/STUDY.md) or inspect the report from [challenge](../../benchmarks/system/CHALLENGE.md). Trace every proposed input from observation to release, join, transform and decision. With repeated sessions, include unavailable states, inactive decisions and rejected actions. Reserve an independent check before searching.
