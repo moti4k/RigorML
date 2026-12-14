@@ -16,6 +16,7 @@ The [original comparison](benchmarks/release/comparisons.json) and [seventh refe
 | 16 classification tasks with a restricted menu | Free design averaged 86.77% balanced accuracy. The menu with priority hints averaged 82.17%. | Design freedom differed. |
 | 16 other classification tasks with equal choice | Raw history reached 89.17%, ordered history 89.15% and independent design 88.89%. | Single proposals and one outer split per dataset. |
 | Three-fold challenges on that second panel | Guided and unguided challenges averaged 89.061% and 89.056%. | Their final scores tied on 15 of 16 tasks. |
+| [Eight regression tasks](benchmarks/system/IDEAS.md#regression--reading-the-actual-catalogue) | Independent design reached 0.49098 relative RMSE. Reading sources after checking the target reached 0.49107. Lower is better. | These are interpolation tests. |
 
 ## Longer search
 

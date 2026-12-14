@@ -75,6 +75,8 @@ The local queue covers **7,216 records across 763 method labels**. A high placem
 
 On 16 matched classification tasks, the agent reached **89.17%** mean balanced accuracy with past results alone, **89.15%** with an added priority list and **88.89%** with just the task profiles. Keep the order advisory. [See the other panel and its failures](benchmarks/system/IDEAS.md#what-happened-on-held-out-data) · [Run the feedback example](benchmarks/system/IDEAS.md#learn-from-a-comparison)
 
+On another eight regression tasks, independent design had the lowest mean relative RMSE. [Explore the actual source packets](benchmarks/system/reader116) and [what changed when we checked the target](benchmarks/system/IDEAS.md#regression--reading-the-actual-catalogue).
+
 [![Explore paired gains, losses and the exact recipes behind each result](assets/idea-report.png)](https://github.com/moti4k/superml/releases/download/v1.4.0/SuperML-1.4-report.html)
 
 ## Does longer search help?

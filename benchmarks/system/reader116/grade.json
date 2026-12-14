@@ -1,0 +1,86 @@
+{
+  "197_cpu_act": {
+    "extra/none/1": {
+      "rmse": 2.6736690272632178,
+      "sha256": "49a973f0a36df5dc0e8fdd2c2af15ad096887ba1f3c26cae09552656493ac16c"
+    },
+    "mean": 16.07692043479306
+  },
+  "225_puma8NH": {
+    "mean": 5.641614963294082,
+    "svr/scale/10": {
+      "rmse": 3.6492781170853017,
+      "sha256": "da24ace446f3845218f06e8f9f1b14a21ed90ea3338bc290bdefc2934d105164"
+    }
+  },
+  "503_wind": {
+    "mean": 6.590366592738937,
+    "ridge/quad/100": {
+      "rmse": 3.131236346132762,
+      "sha256": "e1f9ef72f9781747dffcbfe210042c3de55d05321f288e0c96830bf972e05018"
+    }
+  },
+  "522_pm10": {
+    "extra/none/2": {
+      "rmse": 0.7242490293090029,
+      "sha256": "351eb6f9f4a709f9d768e87efaa4484631e174e69f353fe419422d5d87223b26"
+    },
+    "extra/none/5": {
+      "rmse": 0.7438039499362336,
+      "sha256": "1f60e32e1ec1be10c99d2c2ac9b7ea6fd1d28bd1d2a4bc1115b5379c7a907690"
+    },
+    "forest/none/5": {
+      "rmse": 0.7501567047814826,
+      "sha256": "ecb85b8fa808313795ab54da70327e91dd3d2416bd2d3e2ee642e912fc259f3a"
+    },
+    "mean": 0.9174313083524935
+  },
+  "529_pollen": {
+    "mean": 3.1744403687250817,
+    "ridge/quad/1": {
+      "rmse": 1.4270686986533199,
+      "sha256": "3e771fdc31460f846f36a6b59ff7fb7fe5755061c2a9088e606aa96b93c20eec"
+    },
+    "ridge/scale/1": {
+      "rmse": 1.427537339563763,
+      "sha256": "a2e42058ca5da03cf041f058024d295bf3841877e30880db8bedbe554a690c06"
+    },
+    "ridge/scale/10": {
+      "rmse": 1.4286206428793744,
+      "sha256": "bae8116efcae557cce51ad2ae1cb8c9d34d71947f78f2367298c439292848fcf"
+    }
+  },
+  "579_fri_c0_250_5": {
+    "mean": 0.9850625152111623,
+    "ridge/quad/1": {
+      "rmse": 0.33563918040235025,
+      "sha256": "06dce30cba43bfbec0ca36cf5c14635c12f33a245217d87c908bbd2e3c1568d9"
+    },
+    "svr/scale/10": {
+      "rmse": 0.29271962879850755,
+      "sha256": "f23efec77676902fdd2bc84b6f43a270543c58d8797799fb24800b593d9f1e95"
+    }
+  },
+  "690_visualizing_galaxy": {
+    "mean": 101.2395885704029,
+    "svr/scale/10": {
+      "rmse": 14.820371418150934,
+      "sha256": "77c2ccdde635a1f52579760b676730ef365c701eeb03e635dcb5cd61c2d9dc42"
+    },
+    "svr/scale/100": {
+      "rmse": 14.585019353310042,
+      "sha256": "79579457ee6f90b497826b0301101d6f641bf125896392ffdcd327d9c05857dd"
+    }
+  },
+  "solar_flare": {
+    "extra/none/5": {
+      "rmse": 0.9818275755568202,
+      "sha256": "ac632f52a3796e2ff83340a4823f557ce656b92f27c1d6eebb03fa1ba3cba415"
+    },
+    "forest/none/5": {
+      "rmse": 0.9800290691996807,
+      "sha256": "2a395b14fff3a80414bbe46fb3303847e5b360e2e2e90cdfdb3f8e83a37e782c"
+    },
+    "mean": 1.0234479646533585
+  }
+}

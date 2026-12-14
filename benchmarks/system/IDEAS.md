@@ -120,6 +120,26 @@ Ordering versus plain history averaged **−0.023 pp**, with 2 higher, 13 equal 
 
 The primary comparison gave both workflows an independent proposal plus one challenger. Three stratified inner folds decided whether to switch. **89.061%** with order and **89.056%** without. The difference was +0.005 pp across 16 tasks, with one higher and 15 equal. Both workflows spent additional fits relative to a single proposal. Because the estimates are close, the agent keeps an independent plan and uses ordering for exploration.
 
+### Regression · reading the actual catalogue
+
+[Initial decisions](https://github.com/moti4k/superml/commit/a60d1c9) · [Follow-up frozen before grading](https://github.com/moti4k/superml/commit/73ddc39) · [Source packets](reader116) · [Per-task results](reader116/results.json)
+
+Ten more isolated sessions covered eight numerical regression tasks with one decision per context per task. The independent solver saw only the task and training data description. A second solver saw four unranked observations. A third saw the queue with its candidate tests and priority scores. The last two contexts were repeated after separating target-incompatible analogies. Each context allowed exactly the same recipe grammar. The comparison changes the content, selection and presentation of evidence together.
+
+For each dataset divide held RMSE by the RMSE of always predicting its training mean. Average the eight ratios with equal task weights. Lower is better.
+
+| Context | Mean relative RMSE | Higher quality / equal / lower vs independent |
+|---|---:|---:|
+| Independent | 0.49098 | — |
+| Sources alone | 0.49944 | 0 / 4 / 4 |
+| Ranked queue | 0.49918 | 1 / 3 / 4 |
+| Sources with target check | 0.49107 | 1 / 5 / 2 |
+| Ranked queue with target check | 0.49482 | 0 / 5 / 3 |
+
+The initial index surfaced a logistic model in all eight continuous-target packets. The follow-up placed such leads in a separate analogy list. The source-only version improved on four datasets, tied on four and regressed on none relative to its own earlier version. Its difference from independent design is small. The interval for the reduction relative to independent design spans −0.0009 to +0.0006. One proposal per context cannot separate model randomness from a change in retrieval. The automatic shortlist still lost ground to independent design on three tasks. Keep it as a way to find alternatives.
+
+For these eight tasks the loader caps each dataset at 2,500 observations and holds out 30% of distinct input groups using seed 116. Exact duplicate vectors stay together. This is an interpolation study, including the wind and pollution tables. A future-time evaluation would need separate date-aware splits. Each recipe standardizes its target within training and inverts that transform for prediction. The frozen [runner](reader_trial.py) records source checksums and both stages. A first connection attempt ended without a completed response. The successful retry used the same inputs before any grades were available.
+
 ### Placement and retrieval
 
 [Code](idea_recall.py) · [336 contest records](priority/recall.json) · [Source protocol](../campaign/SOLUTIONS.md)
@@ -128,9 +148,9 @@ The test uses the title of each Kaggle contest with at least three distinct reco
 
 ## Reproduce
 
-The [PMLB snapshot](https://github.com/EpistasisLab/pmlb/tree/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68) supplies the raw public tables. [First protocol](priority/protocol.json) and [second protocol](challenge/protocol.json) pin the archives. The run used Python 3.11, scikit-learn 1.7.2, pandas 2.3.3 and NumPy 2.2.6. Floating point libraries can change exact predictions. Every run keeps the first row per exact feature vector, removes the named nonnumeric columns in [the loader](priority_trial.py), caps at 2,400 distinct examples, and holds out 30% by stratification. The target population is distinct feature rows. It can differ from raw row frequency. No claim is made for unseen people, future periods or private leaderboards.
+The [PMLB snapshot](https://github.com/EpistasisLab/pmlb/tree/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68) supplies the raw public tables. [First protocol](priority/protocol.json) and [second protocol](challenge/protocol.json) pin the archives. The run used Python 3.11, scikit-learn 1.7.2, pandas 2.3.3 and NumPy 2.2.6. Floating point libraries can change exact predictions. The classification studies keep the first row per exact feature vector, remove the named nonnumeric columns in [the loader](priority_trial.py), cap at 2,400 distinct examples, and hold out 30% by stratification. The target population is distinct feature rows. It can differ from raw row frequency. No claim is made for unseen people, future periods or private leaderboards.
 
-The fit profile is computed only on training rows. Each recipe averages probabilities from seeds 149 and 619 then takes argmax. Identical recipes share predictions. The paired half width approximates a normal interval using differences in correctness within each class. Overlapping training folds can make it optimistic. Report intervals resample paired task rows 20,000 times or competitions 5,000 times. They omit uncertainty over reruns, model versions and task sampling. A repeated public panel can itself become a tuning set, a concern explored by [Cawley and Talbot](https://jmlr.org/papers/v11/cawley10a.html). Preserve fresh panels for later changes.
+For classification, the fit profile is computed only on training rows. Each recipe averages probabilities from seeds 149 and 619 then takes argmax. Identical recipes share predictions. The paired half width approximates a normal interval using differences in correctness within each class. Overlapping training folds can make it optimistic. Report intervals resample paired task rows 20,000 times or competitions 5,000 times. They omit uncertainty over reruns, model versions and task sampling. A repeated public panel can itself become a tuning set, a concern explored by [Cawley and Talbot](https://jmlr.org/papers/v11/cawley10a.html). Preserve fresh panels for later changes.
 
 Replay the saved decisions locally without credentials or training.
 
@@ -139,6 +159,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.
 python -m unittest benchmarks.system.tests.test_idea_queue
 python benchmarks/system/priority_report.py
 python benchmarks/system/challenge_report.py
+python benchmarks/system/reader_trial.py report
 python -m benchmarks.system.idea_recall > /tmp/ideas-recall.json
 python -m benchmarks.release.ideas /tmp/superml.html
 ```
@@ -158,6 +179,9 @@ cp -R benchmarks ml_system "$work/"
     mv "benchmarks/system/challenge/$stage.json" "$stage.previous.json"
     python benchmarks/system/challenge_trial.py "$stage" raw
   done
+  mv benchmarks/system/reader116/grade.json regression.previous.json
+  python benchmarks/system/reader_trial.py grade raw
+  python benchmarks/system/reader_trial.py report
 )
 ```
 

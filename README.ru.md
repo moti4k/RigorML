@@ -71,6 +71,8 @@ python -m superml ideas rank "Прогноз недельного спроса �
 
 На 16 задачах классификации при одинаковом выборе моделей средняя сбалансированная точность составила **89,17%** с историей опытов, **89,15%** с дополнительным рейтингом и **88,89%** при самостоятельном выборе по данным. Рейтинг служит подсказкой. [Другие проверки и ошибки](benchmarks/system/IDEAS.md#what-happened-on-held-out-data) · [Пример работы с журналом](benchmarks/system/IDEAS.md#learn-from-a-comparison)
 
+На восьми задачах регрессии минимальную среднюю относительную ошибку дало самостоятельное решение. [Какие источники получил агент](benchmarks/system/reader116) · [Что изменилось после проверки типа цели](benchmarks/system/IDEAS.md#regression--reading-the-actual-catalogue)
+
 [![Сравнение методов и результатов по каждой задаче](assets/idea-report.png)](https://github.com/moti4k/superml/releases/download/v1.4.0/SuperML-1.4-report.html)
 
 ## Когда помогает долгий поиск

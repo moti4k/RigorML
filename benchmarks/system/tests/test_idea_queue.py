@@ -174,6 +174,16 @@ class ReceiptsTest(unittest.TestCase):
         with patch.object(sys, "path", [str(BASE), *sys.path]):
             import priority_report as first
             import challenge_report as second
+            import reader_trial as third
+            row = third.summary()
+            for arm, expected in third.read("results")["mean"].items():
+                self.assertAlmostEqual(row["mean"][arm], expected, places=12)
+            for pair, r in third.read("results")["pairs"].items():
+                for label in ("wins", "ties", "losses"):
+                    self.assertEqual(row["pairs"][pair][label], r[label])
+            for mode in ("rank_auto", "evidence_auto"):
+                for r in third.read(mode).values():
+                    self.assertNotIn("logistic", {item["method"] for item in r["reading"]})
             self.assertEqual(first.read("order"), {k: recommend(v) for k, v in first.read("profiles").items()})
             self.assertEqual(first.summarize(first.read("grade")), first.read("results"))
             self.assertEqual(second.report(), second.get("comparison"))

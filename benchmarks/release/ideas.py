@@ -43,7 +43,15 @@ def data():
     changes = summarize(example("context"), rows)
     panel = [dict(key=r["method"].partition(":")[-1], action=verdict(r), effect=100*(r["candidate"]-r["control"]),
                   width=100*r["half_width"], change=changes[r["method"]]["adjustment"]) for r in rows]
-    return dict(panels=panels, recall=recall["summary"], lessons=panel)
+    reg = read("reader116/results")
+    picks = read("reader116/expanded")["picks"]
+    grades = read("reader116/grade")
+    for task, row in reg["ratios"].items():
+        for arm, value in row.items():
+            raw = grades[task]
+            if value != raw[picks[task][arm]]["rmse"]/raw["mean"]:
+                raise ValueError("Invalid regression ratio")
+    return dict(panels=panels, recall=recall["summary"], lessons=panel, regression=reg, choices=picks)
 
 
 def build(out):
