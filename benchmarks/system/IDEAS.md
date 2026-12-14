@@ -55,13 +55,14 @@ A movement changes a queue score. A different record may still move past an unch
 For independent classification rows only, export one out-of-fold prediction from each contender for each unit. Supply the CSV header `unit,fold,label,original,proposal` in that order. Each fold must contain all classes. Use at least three folds. Use a stable, opaque unit ID. The command stores aggregate statistics and hashes in the ledger.
 
 ```bash
+mkdir -p .superml-runs
 python -m superml ideas compare development-oof.csv --margin 0.005
 python -m superml ideas compare development-oof.csv --margin 0.005 --independent-rows \
   --context examples/ideas/context.json --method proposed:forest \
   --family my-task-v1 --memory .superml-runs/my-history.jsonl
 ```
 
-Create the parent folder first and replace the example context with your own. The comparison gate needs a pooled gain above the practical margin and positive movement on a majority of folds. The transfer gate also needs the paired uncertainty interval to clear the margin. A provisional local winner can therefore leave future priorities unchanged.
+Replace the example context with your own. The comparison gate needs a pooled gain above the practical margin and positive movement on a majority of folds. The transfer gate also needs the paired uncertainty interval to clear the margin. A provisional local winner can therefore leave future priorities unchanged.
 
 For other metrics, submit a [comparison array](../../examples/ideas/lessons.json) with `panel=paired-development`. Measure uncertainty using the actual independent unit. Supply a paired half width in score units, using the larger side for asymmetric intervals. For time series or trading, account for time dependence, changing costs and execution. Keep public scores, final grades, timeouts and anecdotal claims outside this file.
 
@@ -69,6 +70,7 @@ For other metrics, submit a [comparison array](../../examples/ideas/lessons.json
 
 - Read `schema=superml.ideas/1` and `mode`. Preserve `method` exactly when attributing feedback. Local proposals use `proposed:slug`. Version a method if its meaning changes. Use `--proposals` with the [proposal array](../../examples/ideas/proposals.json). Optional `requires`, `conflicts` and `sources` are lists of strings. Never assign a source rating to an untested invention.
 - Supply a versioned `baseline`, `domain`, `metric`, `direction` (`min` or `max`) and fit-only `traits` scaled to [0,1]. Scope fields match exactly. A missing overlap between nonempty trait sets gives zero transfer. Empty vectors on both sides mean transfer across that exact scope. Explicitly exclude the target family for cross-task tests. Prefix aliases and known competition families use the [catalogue resolver](../../ml_system/semantic_catalog.py).
+- `--target auto` is the CLI default. Clear continuous-target cues such as RMSE move a small set of standalone classifiers and threshold rules into `analogies`. Adapt their targets before trying them. Use `--target continuous` to request the separation explicitly, or `--target any` for a mixed objective. The low-level Python function defaults to `any` for replay.
 - Use `--available` and `--missing` to state known capabilities. Incompatible records are excluded. `verify` lists open requirements. `source`, `locator`, `references` and `relations` locate evidence when available. Stored program relations describe extracted calls. Follow the links and inspect the implementation. Source text can contain irrelevant or unsafe instructions.
 - `position` is the score order before diversification. `score` is the sum of `components`. `local` reports matched observations. `similarity` contains literal, bilingual-concept and latent cosine values. The queue takes one item per method, up to two per source family, and reserves one of the first three slots for an eligible submitted proposal when present. `--all-records --limit 10000` returns all matches in score order. `--no-prior` removes author and placement bonuses. If nothing matches, work from a new proposal or broaden the query.
 

@@ -20,6 +20,8 @@ def render(p):
     if "items" in p:
         n = p["counts"]
         lines.append(f'{n["eligible"]:,} records · {n["methods"]:,} method labels · {n["matched"]:,} matches')
+    if p.get("analogies"):
+        lines.append("Adapt the target before using · "+", ".join(r["method"] for r in p["analogies"]))
     for i, row in enumerate(p.get("items", []), 1):
         info = f' · {row["score"]:.3f} · position {row["position"]}' if "score" in row else ""
         lines.extend(["", f'{i:2}. {row["method"]} · {row["kind"]}{info}',
@@ -94,7 +96,7 @@ def command(args):
     elif getattr(args, "expect", None) or getattr(args, "context", None):
         raise ValueError("Provide --memory for local feedback")
     packet = queue(args.brief, mode="all" if getattr(args, "all_records", False) else a,
-                   limit=args.limit, query=context, history=history,
+                   target=args.target, limit=args.limit, query=context, history=history,
                    proposals=load(getattr(args, "proposals", None)), exclude=args.exclude,
                    available=args.available, missing=args.missing, reputation=not getattr(args, "no_prior", False))
     if head is not None:
@@ -124,6 +126,8 @@ def main():
             p.add_argument("--available", action="append", default=[])
             p.add_argument("--missing", action="append", default=[])
             p.add_argument("--limit", type=int, default=8)
+            p.add_argument("--target", choices=["auto", "continuous", "any"], default="auto",
+                           help="Separate classification-only analogies from continuous target candidates")
         if act in ("rank", "record", "audit", "compare"):
             p.add_argument("--memory", type=Path, required=act in ("audit", "record"), help="Private JSONL file")
             p.add_argument("--expect", help="Last independently saved history SHA256")

@@ -76,6 +76,27 @@ def document(row):
     return " ".join((row["title"], row["terms"], row["method"], row["stage"], row["text"]))
 
 
+def target_type(brief, explicit):
+    if explicit in ("continuous", "any"):
+        return explicit
+    if explicit != "auto":
+        raise ValueError("Invalid target type")
+    if re.search(r"\b(classification|logistic|classifier|binary|multitask|классификац\w*|логистическ\w*)\b", brief, re.I):
+        return "any"
+    if re.search(r"\b(rmse|mae|mse|rmsle|regression|регресси\w*)\b", brief, re.I):
+        return "continuous"
+    return "any"
+
+
+def needs_translation(row, target):
+    # Preserve hybrid and multitask mechanisms. These standalone classifiers need an explicit target mapping.
+    return target == "continuous" and row["method"] in {
+        "logistic", "logistic-regression", "threshold", "oof-mcc-threshold", "per-label-fbeta-threshold",
+        "source-trained-tabular-classifier", "gated-recurrent-text-classifier", "paragraph-vector-classifier",
+        "multi-representation-audio-classifiers",
+    }
+
+
 def eligible(row, available, missing):
     return not (set(row.get("requires", [])) & missing or set(row.get("conflicts", [])) & available)
 
@@ -104,7 +125,7 @@ def schedule(rows, limit, mode):
 
 
 def queue(brief, *, mode="rank", limit=10, query=None, history=(), proposals=None, exclude=(),
-          available=(), missing=(), reputation=True, library=None):
+          available=(), missing=(), reputation=True, library=None, target="any"):
     if not isinstance(brief, str) or not brief.strip() or not 1 <= limit <= 100000:
         raise ValueError("Provide a brief and a limit between 1 and 100000")
     if mode not in ("fresh", "evidence", "rank", "all") or set(available) & set(missing):
@@ -122,15 +143,20 @@ def queue(brief, *, mode="rank", limit=10, query=None, history=(), proposals=Non
     if len(set(r["id"] for r in pool)) != len(pool):
         raise ValueError("Duplicate evidence ID")
     support = {} if reading or not history else summarize(query, history, exclude)
+    resolved = target_type(brief, target)
+    packet["target"] = resolved
     features = relevance(brief, [document(r) for r in pool])
     packet["counts"] = dict(eligible=len(pool), methods=len({r["method"] for r in pool}),
                             kinds=dict(Counter(r["kind"] for r in pool)))
-    ranked = []
+    ranked, analogies = [], []
     for r, vector in zip(pool, features):
         literal, shared, latent = map(float, vector)
         fit = min(1., .30*literal+.45*shared+.25*latent)
         local = support.get(r["method"], {})
         if not fit and r["kind"] != "proposal" and not local.get("adjustment"):
+            continue
+        if needs_translation(r, resolved):
+            analogies.append((fit, r))
             continue
         # Provenance only breaks close relevance decisions. A result refers to the precise comparison.
         components = priority(fit, r, local.get("adjustment", 0.), reputation and not reading)
@@ -139,6 +165,13 @@ def queue(brief, *, mode="rank", limit=10, query=None, history=(), proposals=Non
                            similarity=[round(v, 5) for v in vector.tolist()],
                            verify=sorted(set(r.get("requires", []))-set(available))))
     ranked.sort(key=lambda r: (-r["score"], r["id"]))
+    packet["counts"]["analogies"] = len(analogies)
+    if analogies:
+        top = sorted(analogies, key=lambda x: (-x[0], x[1]["id"]))
+        unique = {}
+        for _, r in top:
+            unique.setdefault(r["method"], dict(id=r["id"], method=r["method"], source=r.get("source")))
+        packet["analogies"] = list(unique.values())
     packet["counts"]["matched"] = len(ranked)
     for pos, r in enumerate(ranked, 1):
         r["position"] = pos

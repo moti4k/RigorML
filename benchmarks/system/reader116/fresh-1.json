@@ -1,0 +1,29 @@
+{
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "9f261e599e70ad40dcf926bcab73c634bddc2bc60e8128031fd7acf655a760ae",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 8.89,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 11672,
+        "output_tokens": 180,
+        "reasoning_output_tokens": 77
+      }
+    ]
+  },
+  "reply": {
+    "case01": "svr/scale/100 | Low dimensionality and strong correlation favor smooth, precise spatial interpolation.",
+    "case02": "svr/scale/10 | A moderately regularized RBF kernel captures nonlinear interactions with limited samples.",
+    "case03": "ridge/quad/100 | Regularized quadratic terms capture interactions among correlated station readings.",
+    "case04": "extra/none/5 | Larger leaves stabilize estimates for sparse, highly skewed categorical combinations."
+  }
+}

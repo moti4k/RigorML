@@ -1,0 +1,58 @@
+{
+  "hashes": {
+    "evidence-0.json": "279432872185f360c2fd61f65fda4ab727b130a8b358b9a05cc369c2bc129bf6",
+    "evidence-1.json": "f8e73016d7a9b33ffa1e448983cdbdbfec6fc4fb84b18d4297de627f66bd0cb2",
+    "evidence.json": "00614b95be84beb42eef6d26e7d1948437b2f4fcecb5abd3bcf3b027b9c1cdf3",
+    "fresh-0.json": "8b73e0b7b9de2147776c138c9798b8357f46bd3b58a6752426a5a3ab827d6a61",
+    "fresh-1.json": "e63ebc1c137121abe00a944e5c54331bcb5952d9e041f070d1d38af8d4423439",
+    "fresh.json": "3c53d37e1b433595c8c0f76e60b9b4cf6c8920b27290989260fe21c327e21caa",
+    "profiles.json": "7b38762b28e4369c73b58331358516eb14f1c7f514c988e6308593fd0efb0540",
+    "rank-0.json": "408c19a7c29a76ef731871589397054c5640e49b1f7b62f85ca1972ebaacb49c",
+    "rank-1.json": "3cfd76b660cff25838e75b603c511f96e25c4fd99811d2e7647055f6fe3fd101",
+    "rank.json": "5ae4ad949052834af6ba2392452ffdfb241faff67276d2f925be1cd2298ffac0",
+    "reader_trial.py": "5f8167063d864c6b78759c02f4b48b9b94d5e4365aeb324c73ec9ad4a90c9c5d",
+    "sources.json": "e723bb12c76c58c2743f8e041eaa14468a5e8ed45bd4166f026f0d930f0f988b"
+  },
+  "picks": {
+    "197_cpu_act": {
+      "evidence": "extra/none/1",
+      "fresh": "extra/none/1",
+      "rank": "extra/none/1"
+    },
+    "225_puma8NH": {
+      "evidence": "svr/scale/10",
+      "fresh": "svr/scale/10",
+      "rank": "svr/scale/10"
+    },
+    "503_wind": {
+      "evidence": "ridge/quad/100",
+      "fresh": "ridge/quad/100",
+      "rank": "ridge/quad/100"
+    },
+    "522_pm10": {
+      "evidence": "extra/none/5",
+      "fresh": "extra/none/2",
+      "rank": "extra/none/5"
+    },
+    "529_pollen": {
+      "evidence": "ridge/scale/10",
+      "fresh": "ridge/quad/1",
+      "rank": "ridge/scale/1"
+    },
+    "579_fri_c0_250_5": {
+      "evidence": "ridge/quad/1",
+      "fresh": "svr/scale/10",
+      "rank": "ridge/quad/1"
+    },
+    "690_visualizing_galaxy": {
+      "evidence": "svr/scale/10",
+      "fresh": "svr/scale/100",
+      "rank": "svr/scale/10"
+    },
+    "solar_flare": {
+      "evidence": "extra/none/5",
+      "fresh": "extra/none/5",
+      "rank": "forest/none/5"
+    }
+  }
+}

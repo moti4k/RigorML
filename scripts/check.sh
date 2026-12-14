@@ -11,6 +11,11 @@ python -m superml doctor
 python -m superml papers --audit
 python -m benchmarks.release.field_report "$work/report.html"
 python -m benchmarks.release.iteration "$work/iterations.html"
+python -m benchmarks.release.ideas "$work/ideas.html"
+python -m superml ideas record examples/ideas/lessons.json --memory "$work/ideas.jsonl"
+python -m superml ideas audit --memory "$work/ideas.jsonl"
+python -m superml ideas rank "Numeric tabular classification" --context examples/ideas/context.json \
+  --memory "$work/ideas.jsonl" --proposals examples/ideas/proposals.json --json > "$work/queue.json"
 python -m superml benchmarks
 python -m superml evidence --verify
 python -m benchmarks.system.skill_audit

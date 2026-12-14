@@ -1,0 +1,29 @@
+{
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "8d30279554d40b8aa05298126806c0f123a916c15052230c4b2248701ee541d3",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 13.86,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 10992,
+        "output_tokens": 141,
+        "reasoning_output_tokens": 33
+      }
+    ]
+  },
+  "reply": {
+    "case01": "extra/none/1 | Randomized trees capture nonlinear counter interactions and accommodate the strongly skewed response.",
+    "case02": "svr/scale/10 | A Gaussian kernel suits smooth nonlinear relationships among joint angles and velocities.",
+    "case03": "extra/none/2 | Tree averaging captures weather and traffic interactions while limiting variance on the small sample.",
+    "case04": "ridge/quad/1 | Four predictors and ample observations support regularized quadratic terms for smooth interactions."
+  }
+}

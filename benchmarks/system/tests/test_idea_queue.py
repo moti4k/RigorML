@@ -142,6 +142,15 @@ class QueueTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             queue(TEXT, library=[], proposals=[dict(load("proposals")[0], placement=1)])
 
+    def test_numeric_target_keeps_classifier_as_an_analogy(self):
+        item = dict(id="x", method="logistic", family="c", stage="model", kind="mention",
+                    terms="logistic", title="Regression baseline", text="model")
+        held = queue("RMSE regression", target="auto", library=[item])
+        self.assertEqual(held["items"], [])
+        self.assertEqual(held["analogies"][0]["id"], "x")
+        self.assertTrue(queue("logistic regression for classification", target="auto", library=[item])["items"])
+        self.assertTrue(queue("RMSE regression", target="any", library=[item])["items"])
+
     def test_order_and_exploration_slot(self):
         lead = dict(title=TEXT, family="some", terms="", kind="mention", text=TEXT, stage="m")
         refs = [dict(lead, id=str(j), method=f"k{j}", family=f"family{j}", placement=10-j) for j in range(5)]
