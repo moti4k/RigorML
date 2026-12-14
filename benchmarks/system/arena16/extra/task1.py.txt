@@ -1,0 +1,41 @@
+import numpy as np
+from sklearn.compose import make_column_transformer
+from sklearn.gaussian_process import GaussianProcessRegressor
+from sklearn.gaussian_process.kernels import ConstantKernel, Matern, RBF, WhiteKernel
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import FunctionTransformer, StandardScaler
+from sklearn.utils.parallel import _get_threadpool_controller
+
+
+def fit(x, y, *, metric, seed):
+    features = make_column_transformer(
+        ('passthrough', ['log_Re']),
+        (FunctionTransformer(np.arcsinh), ['r_k']),
+    )
+    smooth = ConstantKernel(1.0, (1e-4, 100.0)) * RBF(
+        length_scale=[1.0, 1.5],
+        length_scale_bounds=(0.03, 30.0),
+    )
+    local = ConstantKernel(0.1, (1e-5, 10.0)) * Matern(
+        length_scale=[0.2, 2.0],
+        length_scale_bounds=(0.01, 30.0),
+        nu=2.5,
+    )
+    noise = WhiteKernel(0.002, (1e-7, 0.5))
+    regressor = GaussianProcessRegressor(
+        kernel=smooth + local + noise,
+        alpha=1e-9,
+        normalize_y=True,
+        n_restarts_optimizer=4,
+        random_state=seed,
+    )
+    model = make_pipeline(
+        features,
+        SimpleImputer(strategy='median', keep_empty_features=True),
+        StandardScaler(),
+        regressor,
+    )
+    with _get_threadpool_controller().limit(limits=1):
+        model.fit(x, np.asarray(y, dtype=float).ravel())
+    return model

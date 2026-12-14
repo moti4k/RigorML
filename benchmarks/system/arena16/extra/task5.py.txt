@@ -1,0 +1,72 @@
+import numpy as np
+from scipy.spatial.distance import cdist
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.pipeline import make_pipeline
+from sklearn.svm import SVC
+
+
+class WaveKernel(TransformerMixin, BaseEstimator):
+    def __init__(self, seed=0):
+        self.seed = seed
+
+    def _blocks(self, X, learn):
+        x = X.loc[:, self.columns_].to_numpy(dtype=float)
+        x = np.nan_to_num(x, nan=0.0, posinf=0.0, neginf=0.0)
+        mu = x.mean(axis=1, keepdims=True)
+        sd = x.std(axis=1, keepdims=True)
+        z = (x - mu) / np.maximum(sd, 1e-12)
+        yield 0.16, x
+        yield 0.10, z
+        spectrum = np.abs(np.fft.rfft(z, axis=1))[:, 1:]
+        yield 0.17, np.sqrt(spectrum)
+        halves = z.reshape(len(z), 2, -1)
+        local = np.abs(np.fft.rfft(halves, axis=2))
+        yield 0.08, np.sqrt(local).reshape(len(z), -1)
+        stats = [mu, sd, np.quantile(x, [0, .1, .5, .9, 1], axis=1).T,
+                 (z ** 3).mean(1), (z ** 4).mean(1)]
+        for lag in (1, 2, 4, 8, 16):
+            v = z[:, lag:] - z[:, :-lag]
+            stats.extend([v.std(1), np.abs(v).mean(1), v.max(1), v.min(1),
+                          (z[:, lag:] * z[:, :-lag]).mean(1)])
+        yield 0.13, np.column_stack(stats)
+        for d in (1, 2, 4, 6):
+            windows = np.lib.stride_tricks.sliding_window_view(z, 6*d + 1, axis=1)
+            a = np.einsum('ntj,kj->nkt', windows[:, :, ::d], self.filters_)
+            if learn:
+                self.cuts_[d] = np.quantile(a, [.1, .5, .9], axis=(0, 2))
+            features = [a.min(2), a.max(2), a.std(2)]
+            for cut in self.cuts_[d]:
+                features.append((a > cut[None, :, None]).mean(2))
+            left, right = np.array_split(a, 2, axis=2)
+            features.extend([left.std(2) - right.std(2), left.max(2) - right.max(2)])
+            yield 0.09, np.hstack(features)
+
+    def fit(self, X, y=None):
+        self.columns_ = sorted(X.columns)
+        rng = np.random.default_rng(self.seed)
+        w = rng.standard_normal((32, 7))
+        w -= w.mean(1, keepdims=True)
+        self.filters_ = w / np.sqrt((w*w).sum(1, keepdims=True))
+        self.cuts_ = {}
+        self.refs_ = []
+        for weight, f in self._blocks(X, True):
+            m = f.mean(0)
+            s = np.maximum(f.std(0), 1e-10)
+            ref = np.clip((f - m) / s, -5, 5)
+            self.refs_.append((m, s, ref))
+        return self
+
+    def transform(self, X):
+        K = np.zeros((len(X), len(self.refs_[0][2])))
+        for (weight, f), (m, s, ref) in zip(self._blocks(X, False), self.refs_):
+            u = np.clip((f - m) / s, -5, 5)
+            dist = cdist(u, ref, metric='sqeuclidean') / f.shape[1]
+            k = np.exp(-0.25 * dist)
+            K += weight * (0.7 * k + 0.3 * k**4)
+        return K
+
+
+def fit(x, y, *, metric, seed):
+    model = make_pipeline(WaveKernel(seed),
+                          SVC(kernel='precomputed', C=8, probability=True, random_state=seed))
+    return model.fit(x, y)

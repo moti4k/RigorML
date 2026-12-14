@@ -1,5 +1,6 @@
 """One workflow for a local control, an independent research slate, paired retraining and sealed scoring."""
 import json
+from pathlib import Path
 from subprocess import TimeoutExpired
 from time import monotonic
 
@@ -30,7 +31,7 @@ def search_library(state, excluded):
                                       for row in hits])
 
 
-def freeze(root, csv, cfg, *, policy="adaptive", gate="guarded", memory=None, library=False, model=None):
+def freeze(root, csv, cfg, *, policy="adaptive", gate="guarded", memory=None, library=False, model=None, transfer=False):
     before = monotonic()
     spec = contract(cfg)
     cap, budget = cfg["trials"], cfg["seconds"]
@@ -39,6 +40,8 @@ def freeze(root, csv, cfg, *, policy="adaptive", gate="guarded", memory=None, li
         raise ValueError("Check time in seconds, number of proposals and gate")
     if policy in ("panel", "direct") and cap == 0:
         raise ValueError("Hosted runs need at least one proposal")
+    if transfer and not memory:
+        raise ValueError("Experimental transfer needs a development ledger")
     history, head = ledger(memory) if memory else ([], None)
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     data = pd.read_csv(csv)
@@ -53,7 +56,10 @@ def freeze(root, csv, cfg, *, policy="adaptive", gate="guarded", memory=None, li
                      candidates=state["proposals_sha256"], discovery=state["discovery"],
                      quarantine=state["quarantine"], costs=state["costs"], memory=state["memory"],
                      family=state["family"], history_head=head)
+    proposals["transfer_active"] = bool(transfer and policy in ("adaptive", "uniform"))
     write(root/"proposals.json", proposals)
+    if not proposals["transfer_active"]:
+        state["memory"] = {}
     nominations, costs, reason = {}, [], None
     active = policy
     host = monotonic()
@@ -125,6 +131,16 @@ def audit(root, csv, expect):
             raise ValueError("Audit differs from the original")
     else:
         write(root/"audit.json", result)
+    from ..deep_eda.view import compose
+    markup = compose(Path(__file__).with_name("report.html"),
+                     dict(result=result, decision=row["decision"], config=row["config"]))
+    html = root/"report.html"
+    if html.exists():
+        if html.read_text(encoding="utf-8") != markup:
+            raise ValueError("Audit view changed")
+    else:
+        with html.open("x", encoding="utf-8") as f:
+            f.write(markup)
     return result
 
 

@@ -1,0 +1,77 @@
+import numpy as np
+from scipy.spatial.distance import cdist
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.calibration import CalibratedClassifierCV
+from sklearn.model_selection import StratifiedKFold
+from sklearn.pipeline import make_pipeline
+from sklearn.svm import SVC
+
+
+def _views(x, filters):
+    a = np.nan_to_num(np.asarray(x, dtype=np.float64))
+    n, p = a.shape
+    mu = a.mean(axis=1, keepdims=True)
+    sd = a.std(axis=1, keepdims=True)
+    z = (a - mu) / np.maximum(sd, 1e-12)
+    d = np.diff(z, axis=1)
+    yield a
+    yield z
+    yield d
+    yield np.hstack((mu, sd))
+    yield np.hstack([np.column_stack((u.min(1), u.max(1),
+                     np.abs(u).mean(1), u.std(1))) for u in (z, d, np.diff(d))])
+    spectrum = np.abs(np.fft.rfft(z, n=2*p, axis=1))
+    yield spectrum[:, 1:]
+    yield np.fft.irfft(spectrum**2, n=2*p, axis=1)[:, 1:p//2+1]
+    windows = np.lib.stride_tricks.sliding_window_view(z, 16, axis=1)[:, ::4]
+    local = np.abs(np.fft.rfft(windows * np.hanning(16), axis=-1))
+    yield local.reshape(n, -1)
+    for dilation in (1, 2, 4):
+        w = np.lib.stride_tricks.sliding_window_view(z, 8*dilation+1, axis=1)
+        r = np.einsum('ntk,fk->nft', w[:, :, ::dilation], filters)
+        yield np.hstack((r.max(2), r.min(2), (r > 0).mean(2), np.abs(r).mean(2)))
+
+
+class WaveKernel(TransformerMixin, BaseEstimator):
+    def __init__(self, seed):
+        self.seed = seed
+
+    def fit(self, x, y):
+        self.filters_ = np.random.RandomState(self.seed).normal(size=(32, 9))
+        self.filters_ -= self.filters_.mean(1, keepdims=True)
+        t = np.unique(y, return_inverse=True)[1].astype(float)
+        t = (t - t.mean()) / max(t.std(), 1e-12)
+        n = len(t)
+        self.blocks_ = []
+        for a in _views(x, self.filters_):
+            mu, s = a.mean(0), a.std(0)
+            s = np.maximum(s, 0.2 * np.sqrt(np.mean(s*s)) + 1e-12)
+            b = np.clip((a - mu) / s, -6, 6)
+            dist = cdist(b, b, 'sqeuclidean')
+            width = max(dist.mean(), 1e-12)
+            k = np.exp(-dist / width)
+            np.fill_diagonal(k, 0)
+            v = (k.sum(1) - k.sum() / (2*(n-1))) / (n-2)
+            k -= v[:, None] + v[None, :]
+            np.fill_diagonal(k, 0)
+            score = np.einsum('i,ij,j->', t, k, t) / (np.sqrt((k*k).sum()) + 1e-12)
+            weight = 1 + max(score - 2, 0)**1.35
+            self.blocks_.append((mu, s, b, width, weight))
+        return self
+
+    def transform(self, x):
+        out = np.zeros((len(x), len(self.blocks_[0][2])))
+        for a, (mu, s, b, width, weight) in zip(_views(x, self.filters_), self.blocks_):
+            q = np.clip((a - mu) / s, -6, 6)
+            out += weight * np.exp(-cdist(q, b, 'sqeuclidean') / width)
+        return out / sum(block[-1] for block in self.blocks_)
+
+
+def fit(x, y, *, metric, seed):
+    folds = int(min(5, np.unique(y, return_counts=True)[1].min()))
+    model = make_pipeline(WaveKernel(seed), SVC(C=6, kernel='precomputed',
+                          probability=folds < 2, random_state=seed))
+    if folds >= 2:
+        cv = StratifiedKFold(folds, shuffle=True, random_state=seed)
+        model = CalibratedClassifierCV(model, cv=cv, ensemble=False, n_jobs=1)
+    return model.fit(x, y)

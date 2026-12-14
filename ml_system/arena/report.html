@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>SuperML · Lab Arena decision</title><style>__STYLE__
+.intro h1{max-width:980px;font-size:34px}.hero{grid-template-columns:1.35fr 1fr}.hero h2{font-size:30px}
+#risk{margin:10px 0}.grid,article{margin-top:16px}.grid article{margin-top:0}td{overflow-wrap:anywhere;white-space:normal}
+#choice{color:#8ff2d7}#seal{font-size:12px}.hero b{color:#fff;font-size:22px}#recipe{margin-top:8px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}}
+</style></head>
+<body><header><div class="wrap row"><div class="brand"><span class="logo"><i></i><i></i><i></i></span>SuperML<small>Lab Arena · Decision</small></div><div class="tag" id="policy"></div></div></header>
+<main class="wrap"><div class="intro"><h1 id="goal"></h1><p id="unit"></p></div>
+<div class="hero"><div><div class="cap">Frozen selection</div><h2 id="choice"></h2><p id="recipe"></p></div>
+<div><div class="cap" id="metric"></div><p id="score"></p><p id="risk"></p><p id="context"></p></div></div>
+<div class="grid"><article><h2>Held predictions</h2><p>All three exports reproduced before scoring.</p><div id="held"></div></article>
+<article><h2>Where the result changes</h2><p id="order"></p><div id="slices"></div></article></div>
+<article><h2>What each change added</h2><p>Check gain compares the change alone to its named parent. Audit results came after selection.</p>
+<div id="trials"></div><div id="message" class="note"></div></article>
+<footer>Keep this decision receipt apart from the run directory. Reproduce with <code>lab arena verify</code> and the original CSV.<br><code id="seal"></code></footer></main>
+<script type="application/json" id="data">__REPORT__</script>
+<script>
+const {result:r,decision:d,config:c}=JSON.parse(document.getElementById('data').textContent);
+function out(id,v){document.getElementById(id).textContent=v}
+function fmt(v){return v==null?'—':Number(v.toPrecision(6)).toString()}
+function pct(v){return v==null?'—':(100*v).toFixed(2)+'%'}
+function table(id,head,rows){
+ const wrap=document.createElement('div'), t=document.createElement('table');wrap.className='scroll';document.getElementById(id).appendChild(wrap);wrap.appendChild(t);
+ for(const [i,row] of [head,...rows].entries()){
+ let tr=t.insertRow();for(const value of row){let cell=document.createElement(i?'td':'th');cell.textContent=value;tr.appendChild(cell)}
+ }}
+out('goal',r.task);out('unit',c.unit+' · '+c.known_at);
+out('choice',r.selected);out('policy',r.policy+' · '+c.contract.split+' · '+r.seconds.toFixed(2)+' s');
+out('recipe',d.recipes.map(x=>Math.round(x.weight*100)+'% '+x.model+' / '+x.operator).join(' + '));
+out('metric','Audit · '+r.metric);out('score',fmt(r.scores.strong)+' → '+fmt(r.scores.selected)+' · '+pct(r.paired.strong.gain)+' loss reduction');
+out('risk',r.paired.strong.ci95?'95% interval for absolute gain · '+r.paired.strong.ci95.map(fmt).join(' to '):'Insufficient independent units for a paired interval');
+out('context',r.changed_predictions+' changed predictions · '+r.paired.strong.units+' held units');
+table('held',['Role','Recipe','Score'],[['Backup',d.backup,fmt(r.scores.backup)],['Strong start',r.strong,fmt(r.scores.strong)],['Selected',r.selected,fmt(r.scores.selected)]]);
+out('order',c.contract.split==='time'?'Chronological thirds of the audit period.':'Three groups in randomized audit unit order.');
+table('slices',['Block','Units','Strong','Selected'],r.unit_slices.map(x=>[x.index+1,x.units,fmt(x.strong),fmt(x.selected)]));
+table('trials',['Intervention','Parent','Check gain','Lower bound','Audit score','Fit time'],d.trials.map(t=>[t.id,t.parent,pct(t.paired.gain),pct(t.paired.lower),fmt(r.scores[t.id]),t.seconds.toFixed(3)+' s']));
+out('message',[r.fallback_reason,r.over_budget?'The time target was exceeded.':'',d.allocation.skipped.length+' skipped by the scheduler.','Keep the backup available. Further tuning needs fresh evaluation units.'].filter(Boolean).join(' '));
+out('seal',r.receipt);
+</script></body></html>

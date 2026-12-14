@@ -22,6 +22,8 @@ def main():
             command.add_argument("--policy", choices=POLICIES, default="adaptive")
             command.add_argument("--gate", choices=("guarded", "stable", "open"), default="guarded")
             command.add_argument("--memory", type=Path)
+            command.add_argument("--experimental-transfer", action="store_true",
+                                 help="Use memory to reorder adaptive or uniform trials. Default is read-only")
             command.add_argument("--library", action="store_true", help="Attach family-filtered research to the researcher")
             command.add_argument("--model", help="Optional Codex model, only for direct or panel")
             command.add_argument("--stop", choices=("freeze", "audit"), default="audit")
@@ -36,7 +38,7 @@ def main():
     a = parser.parse_args()
     if a.action == "run":
         receipt = freeze(a.root, a.csv, json.loads(a.card.read_text()), policy=a.policy,
-                         gate=a.gate, memory=a.memory, library=a.library, model=a.model)
+                         gate=a.gate, memory=a.memory, library=a.library, model=a.model, transfer=a.experimental_transfer)
         answer = dict(receipt=receipt)
         if a.stop == "audit":
             answer = audit(a.root, a.csv, receipt)

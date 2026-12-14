@@ -260,3 +260,22 @@ def grade(d, domain, outputs):
         pairs[ref] = dict(gain=relative_gain(d, y[ref], y["selected"]),
                           **interval(d, y[ref], y["selected"]))
     return dict(scores={k: value(d, domain, loss) for k, loss in y.items()}, paired=pairs)
+
+
+def protect(d, domain, incumbent, challenger, *, screens):
+    """Choose one of three weights using check arrays only. External systems keep their own serving code."""
+    if type(screens) is not int or screens < 1:
+        raise ValueError("Supply the number of predictions screened before the contest")
+    original = evaluate(d, domain, d.check, incumbent)
+    evaluate(d, domain, d.check, challenger)
+    trials = []
+    for weight in (.5, 1.):
+        pred = (1-weight)*incumbent+weight*challenger
+        costs = evaluate(d, domain, d.check, pred)
+        lower = lower_gain(d, original, costs, 2*screens)
+        gain = relative_gain(d, original, costs)
+        accepted = lower is not None and lower > 0 and gain is not None and gain > d.spec.margin
+        trials.append(dict(weight=weight, gain=gain, lower=lower, accepted=accepted))
+    selected = max((x for x in trials if x["accepted"]), key=lambda x: x["gain"], default=None)
+    return dict(challenger_weight=selected["weight"] if selected else 0., comparisons=trials,
+                incumbent_sha256=signature(incumbent), challenger_sha256=signature(challenger))

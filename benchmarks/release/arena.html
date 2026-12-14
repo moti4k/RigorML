@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>SuperML 1.6 · Lab Arena</title>
+<style>__STYLE__
+.wrap{max-width:1220px}.brand{white-space:nowrap}header select,#pair{max-width:100%}select{font:inherit;background:white;border:1px solid #c9d6d3;border-radius:7px;padding:8px 10px;color:#14364a}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.controls label{display:grid;gap:5px}label span{font-size:12px;color:#52666e}
+.hero{align-items:center;background:linear-gradient(112deg,#0d2539,#124948);margin-bottom:20px;gap:25px;padding:26px 30px}
+.hero .big{font-size:46px;color:#8ff2d7;font-weight:600;letter-spacing:-2px;line-height:1.15;margin:6px 0}
+#bar{display:flex;height:14px;gap:3px;margin:12px 0 14px}#bar i{border-radius:3px;background:#55e2bf}
+#bar i+i{background:#96aeb7}#bar i+i+i{background:#ff977c}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#stats b{font-size:24px;color:white}#stats span{color:#c6dfdf;font-size:13px}
+.grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+#tasks button{max-width:190px;text-overflow:ellipsis;overflow:hidden;padding:0;display:block;text-align:left}
+#tasks tr.selected{background:#e2f5ee}#tasks tr.selected button{color:#096656}#tasks td{padding:9px 5px}
+#tasks td:last-child{width:24%}#tasks th:last-child{text-align:center}.axis{height:13px;position:relative;background:linear-gradient(90deg,transparent 49%,#bbcacd 49%,#bbcacd 51%,transparent 51%)}
+.axis i{position:absolute;height:9px;top:2px;border-radius:2px}.detail{font-size:18px;margin-top:8px}
+.scroll{max-height:437px}#split td:first-child{width:21%}#split td,#split th{padding:9px 4px;white-space:normal}
+#split td:nth-child(2){overflow-wrap:anywhere;white-space:normal}#split .scroll{max-height:none}
+#detail{overflow-wrap:anywhere} #split h3{margin-top:16px;font-size:13px}#detail p{margin:7px 0}
+header .row{min-height:64px}.small{font-size:12px}.intro{margin:24px 0 16px}.intro h1{font-size:38px}
+.hint{margin-top:10px}.mono{font-size:10px}footer{line-height:1.6}
+@media(max-width:840px){.grid,.hero{grid-template-columns:1fr}.wrap{padding:0 12px}.brand small{display:none}.hero{padding:20px}.intro h1{font-size:30px}
+#tasks button{max-width:125px}#tasks td{font-size:12px}article{padding:15px}#bar{margin-bottom:8px}.controls label{max-width:100%}.controls select{width:100%}}
+</style></head>
+<body><header><div class="wrap row"><div class="brand"><span class="logo"><i></i><i></i><i></i></span>SuperML <small>Lab Arena · 1.6</small></div>
+<select id="wave" aria-label="Study panel"><option value="confirm">30 confirmation tasks</option><option value="pilot">12 pilot tasks</option></select></div></header>
+<main class="wrap"><div class="intro"><h1>Which changes earned their place?</h1>
+<p>Explore frozen predictions, decisions and rejected ideas. Each task counts once.</p></div>
+<div class="controls"><label><span>Comparison · candidate vs reference</span><select id="pair"></select></label>
+<label><span>Order tasks by</span><select id="order"><option>Largest gain</option><option>Largest loss</option><option>Task name</option></select></label>
+<label><span>Find a task</span><input id="query" type="search" placeholder="Name or domain"></label></div>
+<div class="hero" aria-live="polite"><div><div class="cap">Mean symmetric loss reduction</div><div class="big" id="gain"></div><p id="ci"></p></div>
+<div><div id="stats"></div><div id="bar"></div><p id="scope"></p></div></div>
+<div class="grid"><article><div class="row"><h2>Task results</h2><span id="shown" class="tag"></span></div>
+<p>Choose a task to inspect its held scores. The filter only changes this list.</p>
+<div class="scroll"><table><thead><tr><th>Dataset</th><th>Domain</th><th>Change</th><th>Loss ↔ Gain</th></tr></thead><tbody id="tasks"></tbody></table></div></article>
+<article id="detail"><div class="cap">Decision record</div><h2 id="dataset" class="detail"></h2><p id="about"></p><div id="split"></div></article></div>
+<footer>Positive change favors the first method. Each change is 200 × (reference loss − candidate loss) / (reference loss + candidate loss), averaged over splits per task. The tie band is ±0.5 points. Intervals use 10,000 paired task resamples. For ranking, loss is 1 − NDCG@10. Random uses the mean loss of three orderings. Codex comparisons use one bounded nomination per task. The council used five calls per batch versus one direct call. No live leaderboard or trading results are measured here.</footer></main>
+<script type="application/json" id="data">__REPORT__</script>
+<script>
+const $=id=>document.getElementById(id), src=JSON.parse($('data').textContent);
+const names={arena:'Guarded search',strong:'Strong start',eda15:'1.5 EDA',equal:'Round robin',open:'Open gate',stable:'Both halves',no_memory:'No memory',random:'Random order',linear:'Linear',boost:'Boosting',direct:'Direct Codex',first:'First offline',panel:'Council',direct_proposal:'Direct proposal',panel_proposal:'Council proposal',first_proposal:'Offline proposal'};
+const node=(tag,text,root,cl='')=>{let z=document.createElement(tag);z.textContent=text;z.className=cl;root.appendChild(z);return z};
+const points=x=>(x>.0001?'+':'')+x.toFixed(2), pretty=x=>x==null?'—':Number(x.toPrecision(6)).toString();
+let active='', current;
+function details(n){
+ active=n;
+ document.querySelectorAll('#tasks tr').forEach(t=>t.classList.toggle('selected',t.dataset.name===n));
+ const [a,b]=$('pair').value.split('/'), rows=current.rows.filter(r=>r.name===n&&a in r.scores&&b in r.scores);
+ $('dataset').textContent=n; $('split').replaceChildren(); $('about').textContent='';
+ if(!rows.length)return;
+ $('about').textContent=rows[0].metric+' · '+names[a]+' vs '+names[b]+' · '+rows.length+' split'+(rows.length>1?'s':'');
+ function table(headers,items){
+ const wrap=node('div','',$('split'),'scroll'),t=node('table','',wrap),r=node('tr','',node('thead','',t));
+ headers.forEach(c=>node('th',c,r));
+ const all=node('tbody','',t);items.forEach(values=>{const row=node('tr','',all);values.forEach(c=>node('td',c,row))})}
+ table(['Seed','Choice','Candidate','Reference'],rows.map(r=>[r.seed,r.choices[a]||names[a],pretty(r.scores[a]),pretty(r.scores[b])]));
+ for(const r of rows){
+ node('h3','Guarded trials · seed '+r.seed,$('split'));
+ table(['Parent','Change','Check gain','Audit score'],r.trials.map(t=>[t.parent,(t.selected?'✓ ':'')+t.id,t.check==null?'—':points(t.check*100)+'%',pretty(t.test)]));
+ }
+ node('p','✓ contributed to the guarded decision. Check gain compares the single change to its parent. The final choice can include an equal blend.',$('split'),'small')
+}
+function render(){
+ current=src[$('wave').value];let p=current.comparisons[$('pair').value];
+ $('gain').textContent=points(p.mean)+' pts';$('ci').textContent='95% interval '+points(p.interval[0])+' to '+points(p.interval[1])+'  ·  Median '+points(p.median);
+ $('stats').replaceChildren();$('bar').replaceChildren();
+ for(const [text,x] of [['Wins',p.wins],['Ties',p.ties],['Losses',p.losses]]){
+ const z=node('span','',$('stats'));node('b',x,z);node('span','  '+text,z);
+ if(x){const i=node('i','',$('bar'));i.style.flex=x;i.style.background={Wins:'#55e2bf',Ties:'#96aeb7',Losses:'#ff977c'}[text]}
+ }
+ $('scope').textContent=p.n+' tasks  ·  '+p.unchanged+' unchanged  ·  ±0.5 point tie band';
+ const domain=n=>current.rows.find(r=>r.name===n).domain;
+ let items=Object.entries(p.tasks).filter(([n])=>(n+' '+domain(n)).toLowerCase().includes($('query').value.toLowerCase()));
+ items.sort(([,a],[,b])=>$('order').selectedIndex===1?a-b:b-a);
+ if($('order').selectedIndex===2)items.sort(([n],[m])=>n.localeCompare(m));
+ const top=Math.max(.5,...Object.values(p.tasks).map(Math.abs));$('tasks').replaceChildren();$('shown').textContent=items.length+' shown';
+ for(const [n,v] of items){
+ const t=node('tr','',$('tasks'));t.dataset.name=n;const button=node('button',n,node('td','',t));button.title=n;
+ t.onclick=()=>details(n);node('td',domain(n),t);node('td',points(v),t,v>.5?'good':v<-.5?'bad':'');
+ const a=node('div','',node('td','',t),'axis'),i=node('i','',a);
+ i.style.width=(50*Math.abs(v)/top)+'%';i.style.left=(50+Math.min(0,50*v/top))+'%';i.style.background=v<0?'#d5684a':'#148273'
+ }
+ details(items.find(([n])=>n===active)?.[0]||items[0]?.[0]||'')
+}
+for(const key of Object.keys(src.confirm.comparisons))node('option',key.split('/').map(k=>names[k]).join('  vs  '),$('pair')).value=key;
+for(const k of ['wave','pair','order','query'])$(k).addEventListener('input',()=>{active='';render()});render();
+</script></body></html>

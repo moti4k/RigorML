@@ -1,7 +1,6 @@
 """Freeze decisions and numerical predictions before grading. No check or audit labels sent to Codex."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import asdict
 from hashlib import sha256
 import json
 from pathlib import Path

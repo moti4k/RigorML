@@ -1,0 +1,63 @@
+import numpy as np
+from sklearn.base import BaseEstimator, RegressorMixin
+from sklearn.linear_model import RidgeCV
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+
+class SeasonalRidge(RegressorMixin, BaseEstimator):
+    def _features(self, x, training):
+        a = x[['previous', 'prior', 'quarter', 'half', 'year']].to_numpy(dtype=float)
+        if training:
+            self.fill_ = np.nan_to_num(np.nanmedian(a, axis=0))
+        raw = a.copy()
+        a = np.where(np.isfinite(a), a, self.fill_)
+        p, q, r, h, yr = a.T
+        base = np.column_stack([a, (p + q + r) / 3, p - q, p - r, p - yr])
+        history = {} if training else self.history_.copy()
+        older = np.full((len(a), 2), np.nan)
+        for i, (v, w, u, _, annual) in enumerate(raw):
+            if np.isfinite(w) and np.isfinite(u):
+                older[i] = history.get((w, u), (np.nan, np.nan))
+            if np.isfinite(v) and np.isfinite(w) and np.isfinite(annual):
+                key = (v, w)
+                value = (annual, older[i, 0])
+                if key in history and history[key][0] != annual:
+                    value = (np.nan, np.nan)
+                history[key] = value
+        if training:
+            self.history_ = history
+            self.active_ = np.isfinite(older).mean(axis=0) >= 0.55
+            self.impute_ = {}
+            self.positive_ = np.min(a) > 0
+        features = [base]
+        design = np.column_stack([np.ones(len(a)), a])
+        for j in np.flatnonzero(self.active_):
+            old = older[:, j]
+            recent = a[:, j]
+            valid = np.isfinite(old)
+            delta = yr - old
+            growth = recent - old
+            extra = np.column_stack([delta, growth])
+            if self.positive_:
+                ratio = np.clip(growth / np.maximum(old, 1e-12), -0.75, 1.5)
+                extra = np.column_stack([extra, delta * ratio])
+            if training:
+                self.impute_[j] = np.linalg.lstsq(design[valid], extra[valid], rcond=1e-7)[0]
+            extra[~valid] = design[~valid] @ self.impute_[j]
+            features.append(extra)
+        return np.column_stack(features)
+
+    def fit(self, x, y):
+        z = self._features(x, True)
+        self.model_ = make_pipeline(StandardScaler(), RidgeCV(
+            alphas=np.logspace(-3, 3, 37), scoring='neg_mean_squared_error'))
+        self.model_.fit(z, np.asarray(y, dtype=float).ravel())
+        return self
+
+    def predict(self, x):
+        return self.model_.predict(self._features(x, False))
+
+
+def fit(x, y, *, metric, seed):
+    return SeasonalRidge().fit(x, y)

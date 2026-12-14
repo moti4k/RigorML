@@ -1,0 +1,79 @@
+import numpy as np
+from scipy.linalg import solve
+from scipy.optimize import minimize
+from scipy.spatial.distance import cdist
+from scipy.special import log_softmax, softmax
+from sklearn.base import ClassifierMixin, BaseEstimator
+from sklearn.utils.parallel import _threadpool_controller_decorator
+
+def _views(x):
+    a = x.astype(float).interpolate(axis=1, limit_direction='both').fillna(0).to_numpy()
+    sd = a.std(axis=1, keepdims=True)
+    z = (a - a.mean(axis=1, keepdims=True)) / np.where(sd > 0, sd, 1.)
+    yield a
+    yield z
+    yield np.diff(z, axis=1)
+    yield np.abs(np.fft.rfft(z))[:, 1:]
+    yield np.column_stack((a.mean(1), sd, np.percentile(a, [5, 25, 50, 75, 95], axis=1).T))
+    yield np.sort(z, axis=1)
+    windows = np.lib.stride_tricks.sliding_window_view
+    for size in (16, 32):
+        frames = windows(z, size, axis=1)[:, ::4]
+        yield np.abs(np.fft.rfft(frames * np.hanning(size))).reshape(len(a), -1)
+    bits = (np.arange(512)[:, None] >> np.arange(9)) & 1
+    filters = 3. * bits[bits.sum(axis=1) == 3] - 1.
+    for dilation in (1, 2, 4):
+        patches = windows(z, 8 * dilation + 1, axis=1)[:, :, ::dilation]
+        q = np.percentile(patches @ filters.T, [0, 10, 50, 90, 100], axis=1)
+        yield q.transpose(1, 0, 2).reshape(len(a), -1)
+
+class WaveClassifier(ClassifierMixin, BaseEstimator):
+    @_threadpool_controller_decorator(limits=1, user_api='blas')
+    def predict_proba(self, x):
+        kernel = 1.
+        for f, (train, width, weight) in zip(_views(x), self.parts_):
+            kernel = kernel + weight / (1. + cdist(f, train, 'sqeuclidean') / width)
+        return softmax(kernel @ self.coef_, axis=1)
+
+    def predict(self, x):
+        return self.classes_[self.predict_proba(x).argmax(axis=1)]
+
+@_threadpool_controller_decorator(limits=1, user_api='blas')
+def fit(x, y, *, metric, seed):
+    model = WaveClassifier()
+    model.classes_, idx = np.unique(y, return_inverse=True)
+    Y = np.eye(len(model.classes_))[idx]
+    features = list(_views(x))
+    distances = [cdist(f, f, 'sqeuclidean') for f in features]
+    widths = [np.median(d) or d.mean() or 1. for d in distances]
+    K = np.stack([1. / (1. + d / w) for d, w in zip(distances, widths)])
+    eye = np.eye(len(y))
+    prior = np.r_[np.full(len(K), -1.5), np.log(8.)]
+    precision = np.r_[np.full(len(K), .25), 1.]
+
+    def inverse(weights):
+        gram = np.einsum('k,kij->ij', weights, K)
+        return solve(eye + gram + 1., eye, assume_a='pos')
+
+    def objective(t):
+        weights, scale = np.exp(t[:-1]), np.exp(t[-1])
+        P = inverse(weights)
+        diag = np.diag(P)[:, None]
+        # Exact leave-one-out residuals for kernel ridge regression.
+        residual = (P @ Y) / diag
+        logits = scale * (Y - residual)
+        logp = log_softmax(logits, axis=1)
+        G = np.exp(logp) - Y
+        B = (G / diag) @ Y.T
+        B.flat[::len(y) + 1] -= (G * residual).sum(1) / diag[:, 0]
+        dw = scale * weights * np.einsum('kij,ij->k', K, P @ B @ P)
+        penalty = precision * (t - prior)
+        loss = -(Y * logp).sum() + .5 * penalty @ (t - prior)
+        return loss, np.r_[dw, (G * logits).sum()] + penalty
+
+    result = minimize(objective, prior, jac=True, method='L-BFGS-B',
+                      bounds=[(-8., 5.)] * len(prior), options={'maxiter': 65})
+    weights = np.exp(result.x[:-1])
+    model.parts_ = list(zip(features, widths, weights))
+    model.coef_ = np.exp(result.x[-1]) * (inverse(weights) @ Y)
+    return model

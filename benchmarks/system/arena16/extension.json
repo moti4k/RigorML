@@ -1,0 +1,68 @@
+{
+  "nikuradse_1": {
+    "wave": "extension",
+    "domain": "regression",
+    "files": {
+      "nikuradse_1.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/nikuradse_1/nikuradse_1.tsv.gz",
+        "sha256": "be6942e13096c21f10496a24056b01ff791e24d6172f5b7a09013c3307d38f28",
+        "size": 1604
+      }
+    }
+  },
+  "695_chatfield_4": {
+    "wave": "extension",
+    "domain": "regression",
+    "files": {
+      "695_chatfield_4.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/695_chatfield_4/695_chatfield_4.tsv.gz",
+        "sha256": "642076c10a6fdecb53994f6dde89cf74b445e23445035378e914c36b95cdc4f0",
+        "size": 7997
+      }
+    }
+  },
+  "PhalangesOutlinesCorrect": {
+    "wave": "extension",
+    "domain": "waveform",
+    "files": {
+      "PhalangesOutlinesCorrect.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/PhalangesOutlinesCorrect.zip",
+        "sha256": "41938528ef09228cb31786e63e953b23288855d0453cadb65b7f2d7c0b323f89",
+        "size": 2693991
+      }
+    }
+  },
+  "MixedShapesRegularTrain": {
+    "wave": "extension",
+    "domain": "waveform",
+    "files": {
+      "MixedShapesRegularTrain.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/MixedShapesRegularTrain.zip",
+        "sha256": "8e27094692c0f68fac4f6389801626f56a49251540c84a83959de9a799935f79",
+        "size": 44370328
+      }
+    }
+  },
+  "HandOutlines": {
+    "wave": "extension",
+    "domain": "waveform",
+    "files": {
+      "HandOutlines.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/HandOutlines.zip",
+        "sha256": "786d456b927fd85e614f42b189c59f23a60678da4ec6c2a08f2519b9e21c25fb",
+        "size": 42350229
+      }
+    }
+  },
+  "UKDriverDeaths": {
+    "wave": "extension",
+    "domain": "forecast",
+    "files": {
+      "UKDriverDeaths.csv": {
+        "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/datasets/UKDriverDeaths.csv",
+        "sha256": "5ea8754082b2a4649966f6f639dc8a06fef2a1e2f7e3a41a372501986369179f",
+        "size": 4264
+      }
+    }
+  }
+}

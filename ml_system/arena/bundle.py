@@ -24,7 +24,7 @@ def sha(path):
 
 
 def implementation():
-    paths = [*HERE.glob("*.py"), *(HERE.parent/"deep_eda").glob("*.py"),
+    paths = [HERE/"report.html", HERE.parent/"deep_eda"/"report.css", *HERE.glob("*.py"), *(HERE.parent/"deep_eda").glob("*.py"),
              *(HERE.parent/file for file in ("lab_agents.py", "idea_memory.py", "exploration.py", "structure.py"))]
     return dict(files={str(p.relative_to(HERE.parent)): sha(p) for p in paths},
                 versions={key: version(key) for key in ("scikit-learn", "scipy", "numpy", "pandas", "threadpoolctl")})
@@ -111,7 +111,7 @@ def forecast(d, data, config, bundle, query=None, control=None):
         for part in bundle:
             spec = part.copy()
             weight = spec.pop("weight")
-            spec["fields"] = tuple(spec["fields"])
+            spec["fields"] = tuple(spec.get("fields", ()))
             out += weight*fold.predict(Recipe(**spec))
     if not np.isfinite(out).all():
         raise ValueError("Nonfinite replay")

@@ -1,0 +1,34 @@
+import numpy as np
+from sklearn.gaussian_process import GaussianProcessRegressor
+from sklearn.gaussian_process.kernels import ConstantKernel, DotProduct, Matern, WhiteKernel
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.utils.parallel import _get_threadpool_controller
+
+
+def fit(x, y, *, metric, seed):
+    p = x.shape[1]
+    linear = ConstantKernel(0.5 / p, (1e-6, 10.0)) * DotProduct(
+        sigma_0=0.0, sigma_0_bounds='fixed'
+    )
+    smooth = ConstantKernel(0.5, (1e-4, 100.0)) * Matern(
+        length_scale=np.full(p, np.sqrt(p)),
+        length_scale_bounds=(0.25, 100.0),
+        nu=2.5,
+    )
+    noise = WhiteKernel(noise_level=0.1, noise_level_bounds=(1e-6, 2.0))
+    model = make_pipeline(
+        SimpleImputer(strategy='median', keep_empty_features=True),
+        StandardScaler(),
+        GaussianProcessRegressor(
+            kernel=linear + smooth + noise,
+            alpha=1e-8,
+            normalize_y=True,
+            n_restarts_optimizer=2,
+            random_state=seed,
+        ),
+    )
+    with _get_threadpool_controller().limit(limits=1):
+        model.fit(x, np.asarray(y, dtype=float).ravel())
+    return model
