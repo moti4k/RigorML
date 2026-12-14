@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "boost/none/balanced/15 | Moderate individual signals and class imbalance favor weighted boosting to capture interactions and improve minority recall.",
+    "case02": "boost/none/balanced/15 | Six low-cardinality features permit compact interaction rules, while balancing targets recall for the rarest class.",
+    "case03": "logistic/power/balanced/0.1 | Strong individual signals and near-collinearity favor regularized coefficients to limit variance on 398 rows.",
+    "case04": "forest/none/balanced/2 | Strong discrete predictors favor threshold splits, with tree averaging to stabilize predictions on 239 rows."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "15992bfdae0149b1658f714dcf9a402d615ba7a4bbbc310357c0e71f9b634390",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 8.797,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 15604,
+        "output_tokens": 164,
+        "reasoning_output_tokens": 24
+      }
+    ]
+  }
+}

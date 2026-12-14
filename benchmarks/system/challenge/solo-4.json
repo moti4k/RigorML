@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "boost/onehot/balanced/7 | Shallow trees can capture interactions among discrete features while limiting overfitting.",
+    "case02": "rbf/scale/plain/1 | Moderate regularization should stabilize nonlinear boundaries with only 74 training rows.",
+    "case03": "shrink/scale/balanced/1 | Covariance shrinkage should stabilize discrimination among strongly correlated continuous features.",
+    "case04": "boost/none/plain/7 | Shallow boosting can isolate strong discrete predictors and suppress irrelevant features."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "4cae1a862ea88cdd407c443cf5947cc9f575be9311eee6f35e13055e5fa32023",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 10.405,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 11780,
+        "output_tokens": 184,
+        "reasoning_output_tokens": 68
+      }
+    ]
+  }
+}

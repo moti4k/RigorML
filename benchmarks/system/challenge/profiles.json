@@ -1,0 +1,162 @@
+{
+  "adult": {
+    "classes": 2,
+    "low_cardinality": 0.357,
+    "max_abs_corr": 0.584,
+    "max_univariate_eta_squared": 0.115,
+    "missing": 0.0,
+    "n": 1680,
+    "p": 14,
+    "smallest_class": 0.2393
+  },
+  "breast_cancer_wisconsin_diagnostic": {
+    "classes": 2,
+    "low_cardinality": 0.0,
+    "max_abs_corr": 0.998,
+    "max_univariate_eta_squared": 0.642,
+    "missing": 0.0,
+    "n": 398,
+    "p": 30,
+    "smallest_class": 0.3719
+  },
+  "car_evaluation": {
+    "classes": 4,
+    "low_cardinality": 1.0,
+    "max_abs_corr": 0.033,
+    "max_univariate_eta_squared": 0.231,
+    "missing": 0.0,
+    "n": 1209,
+    "p": 6,
+    "smallest_class": 0.0372
+  },
+  "congressional_voting_records": {
+    "classes": 2,
+    "low_cardinality": 1.0,
+    "max_abs_corr": 0.668,
+    "max_univariate_eta_squared": 0.668,
+    "missing": 0.0,
+    "n": 239,
+    "p": 16,
+    "smallest_class": 0.3431
+  },
+  "dermatology": {
+    "classes": 6,
+    "low_cardinality": 0.971,
+    "max_abs_corr": 0.957,
+    "max_univariate_eta_squared": 0.952,
+    "missing": 0.0,
+    "n": 256,
+    "p": 34,
+    "smallest_class": 0.0547
+  },
+  "heart_disease_cleveland": {
+    "classes": 2,
+    "low_cardinality": 0.615,
+    "max_abs_corr": 0.567,
+    "max_univariate_eta_squared": 0.287,
+    "missing": 0.0018,
+    "n": 212,
+    "p": 13,
+    "smallest_class": 0.4575
+  },
+  "led24": {
+    "classes": 10,
+    "low_cardinality": 1.0,
+    "max_abs_corr": 0.401,
+    "max_univariate_eta_squared": 0.643,
+    "missing": 0.0,
+    "n": 1680,
+    "p": 24,
+    "smallest_class": 0.0923
+  },
+  "letter": {
+    "classes": 26,
+    "low_cardinality": 0.062,
+    "max_abs_corr": 0.843,
+    "max_univariate_eta_squared": 0.605,
+    "missing": 0.0,
+    "n": 1680,
+    "p": 16,
+    "smallest_class": 0.028
+  },
+  "magic": {
+    "classes": 2,
+    "low_cardinality": 0.0,
+    "max_abs_corr": 0.974,
+    "max_univariate_eta_squared": 0.203,
+    "missing": 0.0,
+    "n": 1680,
+    "p": 10,
+    "smallest_class": 0.3476
+  },
+  "mushroom": {
+    "classes": 2,
+    "low_cardinality": 1.0,
+    "max_abs_corr": 0.895,
+    "max_univariate_eta_squared": 0.291,
+    "missing": 0.0,
+    "n": 1680,
+    "p": 22,
+    "smallest_class": 0.4821
+  },
+  "ring": {
+    "classes": 2,
+    "low_cardinality": 0.0,
+    "max_abs_corr": 0.091,
+    "max_univariate_eta_squared": 0.036,
+    "missing": 0.0,
+    "n": 1680,
+    "p": 20,
+    "smallest_class": 0.4952
+  },
+  "sonar": {
+    "classes": 2,
+    "low_cardinality": 0.0,
+    "max_abs_corr": 0.916,
+    "max_univariate_eta_squared": 0.202,
+    "missing": 0.0,
+    "n": 145,
+    "p": 60,
+    "smallest_class": 0.469
+  },
+  "spambase": {
+    "classes": 2,
+    "low_cardinality": 0.0,
+    "max_abs_corr": 0.999,
+    "max_univariate_eta_squared": 0.175,
+    "missing": 0.0,
+    "n": 1680,
+    "p": 57,
+    "smallest_class": 0.3994
+  },
+  "splice": {
+    "classes": 3,
+    "low_cardinality": 1.0,
+    "max_abs_corr": 0.147,
+    "max_univariate_eta_squared": 0.291,
+    "missing": 0.0,
+    "n": 1680,
+    "p": 60,
+    "smallest_class": 0.2256
+  },
+  "tae": {
+    "classes": 3,
+    "low_cardinality": 0.4,
+    "max_abs_corr": 0.327,
+    "max_univariate_eta_squared": 0.166,
+    "missing": 0.0,
+    "n": 74,
+    "p": 5,
+    "smallest_class": 0.3243
+  },
+  "wine_recognition": {
+    "classes": 3,
+    "low_cardinality": 0.0,
+    "max_abs_corr": 0.851,
+    "max_univariate_eta_squared": 0.712,
+    "missing": 0.0,
+    "n": 124,
+    "p": 13,
+    "smallest_class": 0.2661
+  }
+}

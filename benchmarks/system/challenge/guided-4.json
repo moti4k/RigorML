@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "boost/onehot/balanced/15 | One-hot splits can capture interactions among discrete features while balancing minority recall.",
+    "case02": "rbf/scale/plain/1 | Strong regularization limits overfitting on 74 nearly balanced observations.",
+    "case03": "shrink/scale/balanced/1 | Covariance shrinkage can stabilize discrimination with correlated features and limited samples.",
+    "case04": "rbf/scale/plain/3 | Nonlinear boundaries can exploit discrete feature combinations across ten nearly balanced classes."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "796aad0624f61ad985c20f3fbe91134ae0d662f36d727e63b068a0d103c95db4",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 7.614,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 15607,
+        "output_tokens": 152,
+        "reasoning_output_tokens": 34
+      }
+    ]
+  }
+}

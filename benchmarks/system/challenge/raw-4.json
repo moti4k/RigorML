@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "boost/onehot/balanced/7 | One-hot encoding captures discrete effects while shallow trees limit spurious interactions across 60 features.",
+    "case02": "rbf/scale/plain/1 | Strong regularization limits overfitting on 74 rows while allowing nonlinear boundaries between nearly equal classes.",
+    "case03": "shrink/scale/balanced/1 | Strong individual signals and correlated features favor stabilized covariance estimates on a small sample.",
+    "case04": "extra/none/plain/1 | Randomized trees can capture discrete feature interactions, and nearly equal class frequencies support plain weighting."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "414a7fbcdc1ef4ff0cf949720a886e7000b154096b177436d84c7ca53e507a17",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 9.439,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 15127,
+        "output_tokens": 174,
+        "reasoning_output_tokens": 42
+      }
+    ]
+  }
+}

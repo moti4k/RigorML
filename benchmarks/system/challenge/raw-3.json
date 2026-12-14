@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "extra/onehot/plain/1 | One-hot encoding and randomized trees can capture interactions among discrete features without imposing ordinal relationships.",
+    "case02": "rbf/scale/plain/3 | Weak marginal signals and low feature correlations make nonlinear joint effects worth modeling.",
+    "case03": "rbf/scale/plain/3 | A moderately regularized radial kernel can capture nonlinear structure while limiting overfitting on 145 rows.",
+    "case04": "boost/none/balanced/15 | Boosted trees can exploit nonlinear thresholds among correlated features while class weighting targets minority recall."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "27e9ca4434aaf0a4e0ce0242a3dc7d8c38eff8b0662b9d6a62886fe20610248b",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 8.673,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 15129,
+        "output_tokens": 159,
+        "reasoning_output_tokens": 32
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "extra/none/plain/1 | Randomized trees can capture interactions among low-cardinality predictors with strong marginal signals.",
+    "case02": "rbf/scale/plain/3 | A nonlinear kernel can combine weak marginal signals across nearly uncorrelated features.",
+    "case03": "rbf/scale/plain/3 | Moderate regularization can limit overfitting while capturing nonlinear structure in the small sample.",
+    "case04": "boost/none/balanced/15 | Shallow boosted trees can exploit nonlinear signals despite redundant predictors, with weighting to support minority recall."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "c929de3ae6b8a70c860afcd38e5b26f7651dd090f70d859cb2088ea07536dbde",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 9.566,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 11780,
+        "output_tokens": 187,
+        "reasoning_output_tokens": 62
+      }
+    ]
+  }
+}

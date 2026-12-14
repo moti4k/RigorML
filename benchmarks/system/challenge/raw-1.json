@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "boost/none/balanced/15 | Moderate individual signals leave room for interactions, while balancing targets minority recall.",
+    "case02": "boost/none/balanced/31 | Six low-cardinality features permit detailed interaction rules, and weighting protects rare classes.",
+    "case03": "logistic/scale/balanced/0.1 | Strong individual signals and near-duplicate features favor a regularized linear boundary.",
+    "case04": "forest/none/balanced/2 | Strong discrete predictors favor threshold splits, while averaging trees limits variance on 239 rows."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "bfa47c788921838f331cc8058514daaaade8a54f045092715e7b7b013aefd638",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 9.433,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 10368,
+        "input_tokens": 15129,
+        "output_tokens": 145,
+        "reasoning_output_tokens": 18
+      }
+    ]
+  }
+}

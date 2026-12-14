@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "extra/none/balanced/1 | Randomized trees can exploit strong discrete signals while balancing rare classes.",
+    "case02": "logistic/scale/plain/0.1 | Strong regularization should limit overfitting on this small, nearly balanced sample.",
+    "case03": "rbf/scale/plain/10 | Standardized nonlinear boundaries should separate the 26 classes across continuous features.",
+    "case04": "rbf/scale/balanced/3 | Moderate regularization should capture nonlinear joint signals while protecting minority recall."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "1c2cc56cdeaf3d8c01fb5bd5c0967b6808703478ef8dbcd53120dfc44f998488",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 8.605,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 11778,
+        "output_tokens": 145,
+        "reasoning_output_tokens": 26
+      }
+    ]
+  }
+}

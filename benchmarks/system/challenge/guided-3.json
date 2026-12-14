@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "extra/onehot/balanced/1 | One-hot encoding lets randomized trees capture interactions among discrete feature levels.",
+    "case02": "rbf/scale/balanced/3 | Weak marginal signals and low correlations favor testing nonlinear joint effects.",
+    "case03": "rbf/scale/balanced/3 | Standardization and moderate regularization support nonlinear classification with only 145 rows.",
+    "case04": "boost/none/balanced/15 | Boosted trees can exploit nonlinear thresholds across highly correlated features while weighting minority errors."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "147f5aceb74563b34064505b9c00f2ae1ed36f858e1b4ae0bc63c3c9f37a7b98",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 9.865,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 15606,
+        "output_tokens": 160,
+        "reasoning_output_tokens": 39
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "arms": [
+    "solo",
+    "raw",
+    "guided"
+  ],
+  "criterion": "replace initial only for >0.5pp pooled inner OOF improvement and majority positive folds",
+  "evaluation": [
+    "adult",
+    "car_evaluation",
+    "breast_cancer_wisconsin_diagnostic",
+    "congressional_voting_records",
+    "dermatology",
+    "heart_disease_cleveland",
+    "letter",
+    "magic",
+    "mushroom",
+    "ring",
+    "sonar",
+    "spambase",
+    "splice",
+    "tae",
+    "wine_recognition",
+    "led24"
+  ],
+  "inner_folds": 3,
+  "inner_seed": 2964,
+  "margin": 0.005,
+  "metric": "balanced_accuracy",
+  "primary": "solo+guided vs solo+raw, one initial and one challenger",
+  "secondary": "single recipes and challenger policies vs solo",
+  "sources": {
+    "adult": "fb8bc76eafa39558b6044907f23416faf99099cefb8afd06a2cf5afbdae1b506",
+    "breast_cancer_wisconsin_diagnostic": "b3845ddf3afff808cd6449daa546caf4d8b18f109b7ebb2344990e4c37fea291",
+    "car_evaluation": "9c18fe91ba5401cab754456a9bfbfe54a6c307b0d4b880259fb4218edef77998",
+    "congressional_voting_records": "fbee2fea90f1e1ce3251869a84b87723e37ab6a512c515a4fb6b9f9d72e5ee0c",
+    "dermatology": "c8852ba546e92249debecd9a897cda3f94fd10872fa13c62eb14ab40e279166e",
+    "heart_disease_cleveland": "f901a05ccbd6bd1701b83ea8baa1c454be72cb8c41b00e2cec1bb09d6154e691",
+    "led24": "cc1015b08f7b19dbf2c32637d62d9da821ff6bd48a0778f7bf7e71e043a5c26c",
+    "letter": "f8ffe4f9920dc63fb85b864cc1afffb66e45c6e302d175905fd7db04ba67b8c6",
+    "magic": "c823ea26d676538f9194d41f290798ff2f3fe59255c340418fd9439d8fc9c07f",
+    "mushroom": "d8daa6822f14604f8567a5a8e5dfa93db6c383cf01aac01812c0ebdce3ab158a",
+    "ring": "a5fff4a8241312d53818c146ca0b132dc760a6848e7b89ec2e3271fc6454e7da",
+    "sonar": "64378cabaecdb50e2e1e644c1d6bc359f0627ebe313870ad09e1e41ed972529b",
+    "spambase": "735e8d43f7ee78ac54ca17404510e95f4c8b364a721e4d9532a1b3221ed70961",
+    "splice": "30f7c126059de9f5962c41bbfbdee2926ea9432e4d620930ce6db79a43885510",
+    "tae": "5eb60cdd947ecb4ea476ba854299dbe18d522df3ed684fb8f60657fdd4132910",
+    "wine_recognition": "56f5ba3f3ba78f6e522a13e5a97e03ff28cf9fa4107021b22b932f6d4064c145"
+  },
+  "split_seed": 116
+}

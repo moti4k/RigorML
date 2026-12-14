@@ -1,0 +1,106 @@
+{
+  "choices": {
+    "adult": {
+      "guided": "boost/none/balanced/15",
+      "raw": "boost/none/balanced/15",
+      "solo": "boost/none/balanced/15"
+    },
+    "breast_cancer_wisconsin_diagnostic": {
+      "guided": "logistic/power/balanced/0.1",
+      "raw": "logistic/scale/balanced/0.1",
+      "solo": "logistic/power/balanced/0.1"
+    },
+    "car_evaluation": {
+      "guided": "boost/none/balanced/15",
+      "raw": "boost/none/balanced/31",
+      "solo": "boost/none/balanced/31"
+    },
+    "congressional_voting_records": {
+      "guided": "forest/none/balanced/2",
+      "raw": "forest/none/balanced/2",
+      "solo": "forest/none/balanced/2"
+    },
+    "dermatology": {
+      "guided": "extra/none/balanced/1",
+      "raw": "extra/none/balanced/1",
+      "solo": "extra/none/balanced/1"
+    },
+    "heart_disease_cleveland": {
+      "guided": "logistic/scale/balanced/0.1",
+      "raw": "logistic/scale/balanced/0.1",
+      "solo": "logistic/scale/plain/0.1"
+    },
+    "led24": {
+      "guided": "rbf/scale/plain/3",
+      "raw": "extra/none/plain/1",
+      "solo": "boost/none/plain/7"
+    },
+    "letter": {
+      "guided": "rbf/scale/balanced/10",
+      "raw": "rbf/scale/balanced/10",
+      "solo": "rbf/scale/plain/10"
+    },
+    "magic": {
+      "guided": "boost/none/balanced/15",
+      "raw": "boost/none/balanced/15",
+      "solo": "rbf/scale/balanced/3"
+    },
+    "mushroom": {
+      "guided": "extra/onehot/balanced/1",
+      "raw": "extra/onehot/plain/1",
+      "solo": "extra/none/plain/1"
+    },
+    "ring": {
+      "guided": "rbf/scale/balanced/3",
+      "raw": "rbf/scale/plain/3",
+      "solo": "rbf/scale/plain/3"
+    },
+    "sonar": {
+      "guided": "rbf/scale/balanced/3",
+      "raw": "rbf/scale/plain/3",
+      "solo": "rbf/scale/plain/3"
+    },
+    "spambase": {
+      "guided": "boost/none/balanced/15",
+      "raw": "boost/none/balanced/15",
+      "solo": "boost/none/balanced/15"
+    },
+    "splice": {
+      "guided": "boost/onehot/balanced/15",
+      "raw": "boost/onehot/balanced/7",
+      "solo": "boost/onehot/balanced/7"
+    },
+    "tae": {
+      "guided": "rbf/scale/plain/1",
+      "raw": "rbf/scale/plain/1",
+      "solo": "rbf/scale/plain/1"
+    },
+    "wine_recognition": {
+      "guided": "shrink/scale/balanced/1",
+      "raw": "shrink/scale/balanced/1",
+      "solo": "shrink/scale/balanced/1"
+    }
+  },
+  "hashes": {
+    "challenge_packets.py": "213850a0959b9856fd730dc0d76610bad2929e8c08177564368b14c731b75c13",
+    "challenge_report.py": "15590db24a2233c493de445273f490498c0023438a734c51db3ad56d30308885",
+    "challenge_trial.py": "8122ab745b1044f8d011bd8e11f793b837d158b8ccb6f1a9a54541c79b77e66a",
+    "guided-1.json": "82650141a4049b7ffdc7a28788443958e24b192af955f45c7a0dde8f75950edb",
+    "guided-2.json": "5484f166759ddbf74db0451d6c3cc8b885ea3ed1dbbd0d99dfba1b48a425adb2",
+    "guided-3.json": "be2e2a391f1353a7b1de4ba8c2debd1493e1b7f98c63a22a11e5dde76c7bcca9",
+    "guided-4.json": "7b61a592c0fd7bbad6b6b0c7c23880d05ab24cac8dbb25584836828438f16c1c",
+    "idea_challenge.py": "1f028b4c793119763e1245ee3c5bfd44e98a87cd9e6f061c3b18318dc7adf78b",
+    "idea_memory.py": "1e3a2987e5fc8866f9cbdd412a7b90a4fbb9632d5cdd3e142098476bfedde386",
+    "idea_portfolio.py": "e032e41288049ce37531b795acec3f68d08761a6d4fb838d74ea4b8abf2c8382",
+    "profiles.json": "7a3e8225548088f47b6585e0de09f0f40b24ab47da1ddf7a464acddd2e60a660",
+    "protocol.json": "b4831e06a1a22f0302a6ff0244adca77a377e99fbc73458d374a6334cf0bbc12",
+    "raw-1.json": "96ee9f7201839f484181ce8c6413cdb12ab154d785e06a42f47247aefd2f6de2",
+    "raw-2.json": "30b6b69a7f00372370b2cb38cadaa53e3d3322c737c5b7173af010196534ca7c",
+    "raw-3.json": "918d37f920fc11ffab3ad7c1636bbb2615de7f7e83cc593b313a70c802c73561",
+    "raw-4.json": "b2e4a10800e1925c381279c1af3886fa072ab742d01b33ff6c1fea2a67ac74c0",
+    "solo-1.json": "bf83da88e4cb5d70f8c84d528539cbd2489dc83741253eddf789bfd80cc8e20a",
+    "solo-2.json": "ab1d8c6dd4134f3ba5f13a4dbd50b581e9a5a707647f235bcdff7ff99962cba1",
+    "solo-3.json": "4771ee010b75b145218ffe0146167f8161ef570cd0f8dbb0129fd453c067eee3",
+    "solo-4.json": "0dd271c8a14235afafafe2e7c192655909ad556a753e50a730ba54a2b07f632d"
+  }
+}

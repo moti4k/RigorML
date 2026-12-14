@@ -1,0 +1,191 @@
+{
+  "mean_percent": {
+    "assisted": 82.1703,
+    "independent": 86.7711,
+    "linear": 78.3793,
+    "observations": 82.5297,
+    "priority": 76.3969
+  },
+  "pairs": {
+    "assisted-independent": {
+      "ci95_pp": [
+        -11.2543,
+        0.0285
+      ],
+      "different_recipes": 16,
+      "losses": 9,
+      "mean_pp": -4.6008,
+      "ties": 2,
+      "wins": 5
+    },
+    "assisted-linear": {
+      "ci95_pp": [
+        -0.7475,
+        8.3696
+      ],
+      "different_recipes": 14,
+      "losses": 3,
+      "mean_pp": 3.791,
+      "ties": 2,
+      "wins": 11
+    },
+    "assisted-observations": {
+      "ci95_pp": [
+        -1.6926,
+        0.5262
+      ],
+      "different_recipes": 4,
+      "losses": 1,
+      "mean_pp": -0.3593,
+      "ties": 12,
+      "wins": 3
+    },
+    "observations-independent": {
+      "ci95_pp": [
+        -10.6119,
+        -0.0874
+      ],
+      "different_recipes": 16,
+      "losses": 11,
+      "mean_pp": -4.2415,
+      "ties": 2,
+      "wins": 3
+    },
+    "priority-independent": {
+      "ci95_pp": [
+        -18.0548,
+        -3.5318
+      ],
+      "different_recipes": 16,
+      "losses": 12,
+      "mean_pp": -10.3742,
+      "ties": 1,
+      "wins": 3
+    },
+    "priority-observations": {
+      "ci95_pp": [
+        -11.7149,
+        -1.1893
+      ],
+      "different_recipes": 11,
+      "losses": 7,
+      "mean_pp": -6.1327,
+      "ties": 5,
+      "wins": 4
+    }
+  },
+  "tasks": {
+    "Hill_Valley_with_noise": {
+      "assisted": 0.491758242,
+      "independent": 0.956043956,
+      "linear": 0.673076923,
+      "observations": 0.491758242,
+      "priority": 0.491758242
+    },
+    "analcatdata_authorship": {
+      "assisted": 0.967956656,
+      "independent": 0.997368421,
+      "linear": 0.995192308,
+      "observations": 0.967956656,
+      "priority": 0.980486425
+    },
+    "analcatdata_germangss": {
+      "assisted": 0.355747126,
+      "independent": 0.445675695,
+      "linear": 0.414331751,
+      "observations": 0.355747126,
+      "priority": 0.355747126
+    },
+    "analcatdata_lawsuit": {
+      "assisted": 0.952054795,
+      "independent": 0.938356164,
+      "linear": 0.952054795,
+      "observations": 0.952054795,
+      "priority": 1.0
+    },
+    "ann_thyroid": {
+      "assisted": 0.98998999,
+      "independent": 0.98998999,
+      "linear": 0.905228758,
+      "observations": 0.98998999,
+      "priority": 0.772831655
+    },
+    "cars": {
+      "assisted": 0.716816817,
+      "independent": 0.716816817,
+      "linear": 0.641891892,
+      "observations": 0.716816817,
+      "priority": 0.716816817
+    },
+    "chess": {
+      "assisted": 0.989949283,
+      "independent": 0.99127907,
+      "linear": 0.957292182,
+      "observations": 0.989949283,
+      "priority": 0.99297996
+    },
+    "coil2000": {
+      "assisted": 0.686525013,
+      "independent": 0.660099516,
+      "linear": 0.659830554,
+      "observations": 0.659830554,
+      "priority": 0.5
+    },
+    "collins": {
+      "assisted": 0.839614733,
+      "independent": 1.0,
+      "linear": 0.644279494,
+      "observations": 0.931257631,
+      "priority": 0.603250605
+    },
+    "haberman": {
+      "assisted": 0.726775956,
+      "independent": 0.743852459,
+      "linear": 0.726775956,
+      "observations": 0.726775956,
+      "priority": 0.5
+    },
+    "ionosphere": {
+      "assisted": 0.911565978,
+      "independent": 0.904213037,
+      "linear": 0.8686407,
+      "observations": 0.911565978,
+      "priority": 0.965620032
+    },
+    "movement_libras": {
+      "assisted": 0.834920635,
+      "independent": 0.855555556,
+      "linear": 0.725396825,
+      "observations": 0.834920635,
+      "priority": 0.834920635
+    },
+    "nursery": {
+      "assisted": 0.972229255,
+      "independent": 0.904676512,
+      "linear": 0.736863572,
+      "observations": 0.972229255,
+      "priority": 0.87556962
+    },
+    "optdigits": {
+      "assisted": 0.981787414,
+      "independent": 0.985973642,
+      "linear": 0.965233831,
+      "observations": 0.977677289,
+      "priority": 0.977677289
+    },
+    "spectf": {
+      "assisted": 0.808363971,
+      "independent": 0.875,
+      "linear": 0.780790441,
+      "observations": 0.808363971,
+      "priority": 0.749080882
+    },
+    "tokyo1": {
+      "assisted": 0.921195652,
+      "independent": 0.918478261,
+      "linear": 0.893812709,
+      "observations": 0.917851171,
+      "priority": 0.906772575
+    }
+  }
+}
