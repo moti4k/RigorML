@@ -38,10 +38,10 @@ Use the actual task family slug consistently. Here is the shape of an example re
 ```
 
 ```bash
-python -m superml reflect seal work/study own.json --artifact candidate.py
-python -m superml reflect archive work/study
-python -m superml reflect diagram work/study > work/methods.mmd
-python -m superml reflect verify work/study --artifact candidate.py
+python -m rigorml reflect seal work/study own.json --artifact candidate.py
+python -m rigorml reflect archive work/study
+python -m rigorml reflect diagram work/study > work/methods.mmd
+python -m rigorml reflect verify work/study --artifact candidate.py
 ```
 
 The archive adapter validates the existing ranked reference schema. It reads the requested family after checking the seal. The current snapshot covers **81 reference graphs across 19 slugs** with 372 nodes. Coverage varies. OTTO and ECG have ten ranked graphs each. The two Optiver tasks have two each. A graph may cover only the portion of a solution supported by its sources.
@@ -72,10 +72,10 @@ Write a trial before collecting its result. The following example would test the
 ```
 
 ```bash
-python -m superml reflect register work/study trial.json
-python -m superml reflect measure work/study edge-01 results/edge-01.npz
-python -m superml reflect verify work/study --results results --head "$SAVED_FINAL_HEAD"
-python -m superml reflect lessons work/study --target other-dataset
+python -m rigorml reflect register work/study trial.json
+python -m rigorml reflect measure work/study edge-01 results/edge-01.npz
+python -m rigorml reflect verify work/study --results results --head "$SAVED_FINAL_HEAD"
+python -m rigorml reflect lessons work/study --target other-dataset
 ```
 
 Save the most recent event hash in `SAVED_FINAL_HEAD` after measuring. The trusted evaluator writes a numeric NPZ with unique `unit` IDs, integer `fold` labels, `control` and `candidate` in the same row order. The evaluator is responsible for alignment, component grouping, no overlap and honest timing. Use chronological blocks for serial dependence. Each stratum needs at least two independent units.

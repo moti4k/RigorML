@@ -126,7 +126,7 @@ def evaluate(cases, candidate, controls, directory, args, phase):
 
 def propose(current, feedback, directory, args):
     prompt = (
-        "Propose one generalizable edit to the SuperML competition-review skill. "
+        "Propose one generalizable edit to the RigorML competition-review skill. "
         "Use only development feedback below. Preserve the existing task scope and core safeguards. "
         "Prefer short decision rules that would change a review, rather than extra boilerplate. "
         "Do not add answers keyed to named competitions. Return the complete Markdown body "

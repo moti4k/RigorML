@@ -7,8 +7,8 @@ Ask three different questions. **What does the code connect?** Inspect a path an
 ## Browse the atlas
 
 ```bash
-python -m superml atlas --out atlas.html
-python -m superml atlas --contest house-prices-advanced-regression-techniques --out housing.html
+python -m rigorml atlas --out atlas.html
+python -m rigorml atlas --contest house-prices-advanced-regression-techniques --out housing.html
 ```
 
 Open the file in a browser. Use `--language ru` for Russian controls or switch languages on the page. The default file contains the 2,919 programs linked to ranked authors and 63 comparisons reported by teams. Search a method, toggle **With dependencies**, pin a program, then choose another one. The view separates shared methods from methods that occur only on one side. **Team reports** has a separate filter for positive and negative outcomes. Try `DART` and pin either report.
@@ -18,13 +18,13 @@ A competition export covers programs tagged to that competition, including autho
 ## Query with the CLI
 
 ```bash
-python -m superml notebooks tfidf --track notebooks --direct --edges-only --limit 3
-python -m superml notebooks --patterns --method features:tfidf --length 3 --limit 4
-python -m superml notebooks --diagram ca61fa1d91f31e37
-python -m superml notebooks --compare 0a33df7bcd8976b8 38f960c3467142f9
-python -m superml effects DART --limit 2
-python -m superml effects --direction worse --panel lb --limit 4
-python -m superml measured interactions
+python -m rigorml notebooks tfidf --track notebooks --direct --edges-only --limit 3
+python -m rigorml notebooks --patterns --method features:tfidf --length 3 --limit 4
+python -m rigorml notebooks --diagram ca61fa1d91f31e37
+python -m rigorml notebooks --compare 0a33df7bcd8976b8 38f960c3467142f9
+python -m rigorml effects DART --limit 2
+python -m rigorml effects --direction worse --panel lb --limit 4
+python -m rigorml measured interactions
 ```
 
 These commands run offline from a checkout with the Python 3.12 standard library. Use `--methods` to see exact labels, `--show ID` for complete source positions and `--exclude contest-slug` for each protected competition. The [investigation workflow](../system/INVESTIGATION.md) connects these examples to a task, a development report, the proposed test and its result.
@@ -92,7 +92,7 @@ The parser records 1,200,501 method sites with 192 labels and 341,451 typed rela
 - Static analysis reads code as data. A hit can be a heuristic name, an explicit call or a traced operation. The tracer resolves supported imports and recognizes specific call shapes. Dynamic execution, omitted cells, notebook execution order, magic cells, aliases, overloaded names and unobserved fit scopes limit inference. The programs have **not** been trained or scored as a corpus.
 - The normalized digest includes parsed Python syntax and unparsed unit content. Markdown, outputs, ordinary comments in parsed code and source positions are excluded. Semantically equivalent rewrites can remain distinct. The cell number and line number are one-based, with cell zero for a script. Columns are zero-based UTF-8 byte offsets. Only the canonical file supplies exact positions. Related sources can have different line numbers.
 - Exclusions cover known tags, matches and aliases in the earlier index. Supply all destination aliases explicitly. Unknown copies and prior model knowledge remain possible. Keep a separate solution-blind protocol when reporting a benchmark.
-- The repository contains derived records, URLs, source hashes and compressed graph pages. No downloaded notebooks, competition data or full forum posts are bundled. `python -m superml notebooks --verify` checks file and page hashes, index agreement, edge endpoints and duplicate edges. `--stats` reports the inventory.
+- The repository contains derived records, URLs, source hashes and compressed graph pages. No downloaded notebooks, competition data or full forum posts are bundled. `python -m rigorml notebooks --verify` checks file and page hashes, index agreement, edge endpoints and duplicate edges. `--stats` reports the inventory.
 
 ### Rebuild with public inputs
 

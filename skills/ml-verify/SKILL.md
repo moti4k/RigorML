@@ -14,7 +14,7 @@ description: Verify ML code, loss math, configurations, evaluation, and inferenc
 7. Separate the predictor from its operating point. For binary F1, check the positive class and tie handling. Replay the exported probabilities and compare the selected threshold with 0.50 on the same rows. For log loss, test numerical clipping and probability normalization. For ranking, include ties and a split with no positives. Report undefined cases explicitly.
 8. Report each check as passed, failed, or unrun and cite the observed result. Give the smallest fix and the verification needed after it.
 
-For [Lab](../../benchmarks/system/LAB.md), run `python -m superml lab verify RUN` against the original environment. Check the row and class order, digest of each draft and the selector's inputs. Confirm that replacing evidence for B leaves A unchanged. Compare exported predictions with their backup and count fallbacks. An audit used to revise a rule is development evidence for the next version.
+For [Lab](../../benchmarks/system/LAB.md), run `python -m rigorml lab verify RUN` against the original environment. Check the row and class order, digest of each draft and the selector's inputs. Confirm that replacing evidence for B leaves A unchanged. Compare exported predictions with their backup and count fallbacks. An audit used to revise a rule is development evidence for the next version.
 
 For a positive scalar temperature, verify class ordering and unchanged top-class predictions on held rows. Compare the same probability mixture before and after scaling. Report the held loss gap and uncertainty separately from the training objective. A paired interval is unavailable when all records belong to one evaluation unit. The [confidence diagnostic](../../benchmarks/system/CALIBRATION.md) explains how to check the arithmetic.
 
@@ -24,7 +24,7 @@ For [paper evidence](../../benchmarks/system/PAPERS.md), report structural check
 
 ## Verify a Deep EDA report
 
-Use `python -m superml eda verify DIRECTORY --expect RECEIPT` with the original digest stored separately. Confirm the selected policy, unit boundaries, predictor availability and the training masks behind external forecasts. Check `audit.policy` for the retained decision. `audit.attempt` can describe an explicitly rejected alternative. Keep confirmation data outside this run.
+Use `python -m rigorml eda verify DIRECTORY --expect RECEIPT` with the original digest stored separately. Confirm the selected policy, unit boundaries, predictor availability and the training masks behind external forecasts. Check `audit.policy` for the retained decision. `audit.attempt` can describe an explicitly rejected alternative. Keep confirmation data outside this run.
 
 ## Replay a frozen decision
 

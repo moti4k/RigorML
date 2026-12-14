@@ -45,7 +45,7 @@ The first five score columns use seeds 42, 112 and 1121. The final two use **see
 | sounds | accuracy | 0.71695 | 0.748536 | 0.756207 | 0.741688 | 0.783404 | 0.799636 | 0.785064 |
 | temperature | rmse | 2.00248 | 1.77509 | 1.77509 | 1.67647 | 1.77509 | 1.57865 | 1.55679 |
 
-[Archived comparison](lab-legacy.json) · [Initial code](https://github.com/moti4k/superml/tree/653e18f) · [Main comparison](https://github.com/moti4k/superml/tree/a5b27d5) · [Aggregation and checks](lab_report.py)
+[Archived comparison](lab-legacy.json) · [Initial code](https://github.com/moti4k/RigorML/tree/653e18f) · [Main comparison](https://github.com/moti4k/RigorML/tree/a5b27d5) · [Aggregation and checks](lab_report.py)
 
 ### What the agent could see
 
@@ -58,7 +58,7 @@ The first five score columns use seeds 42, 112 and 1121. The final two use **see
 
 ## What did the knowledge base change?
 
-[Branch receipts](lab-ablation.json) · [Matched checker](lab_ablation.py) · [Tested revision](https://github.com/moti4k/superml/tree/f307d22)
+[Branch receipts](lab-ablation.json) · [Matched checker](lab_ablation.py) · [Tested revision](https://github.com/moti4k/RigorML/tree/f307d22)
 
 Four runs of 36 task-seed combinations each used the same first Codex program, three development folds, a cap of 16 fits, the same splits and the contest rule. With only one branch, its unused slot becomes an adaptive attempt. This isolates an allocation decision. Each row gives the outcome for the named **left-hand variant**. All 144 runs completed, consuming 2,304 fits.
 
@@ -76,7 +76,7 @@ A setup attempt failed after the 36 controls when a temporary environment lacked
 
 ### Turning sources into estimators
 
-[Transfer receipts](lab-bridge.json) · [Implementation](../../ml_system/lab_transfer.py) · [Checker](lab_bridge.py) · [Tested revision](https://github.com/moti4k/superml/tree/cc62835)
+[Transfer receipts](lab-bridge.json) · [Implementation](../../ml_system/lab_transfer.py) · [Checker](lab_bridge.py) · [Tested revision](https://github.com/moti4k/RigorML/tree/cc62835)
 
 This follow-up was designed after observing the null retrieval result. Two more panels ran with 36 combinations each and the same 16-fit cap, consuming 1,152 fits. Only B could gain an extra option, and only from a retrieved compatible source. A's choice and the control stayed identical across all pairs. The new reference reproduced the earlier scores. The extra option replaces a trial within the fixed budget.
 

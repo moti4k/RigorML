@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate a test suite YAML for a specialized ML domain.
-Calls Claude to create domain-specific test prompts that exercise SuperML skills.
+Calls Claude to create domain-specific test prompts that exercise RigorML skills.
 
 Usage:
     python self-refine/generate_suite.py "biomedical fine-tuning with clinical NLP"

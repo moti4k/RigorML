@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/research.svg" width="100%" alt="SuperML · ML research and experimentation for Codex and Claude Code">
+  <img src="assets/research.svg" width="100%" alt="RigorML · ML research and experimentation for Codex and Claude Code">
 </p>
 
 <p align="center">
@@ -10,39 +10,41 @@
   <a href="README.ru.md">По-русски</a>
 </p>
 
-# SuperML
+# RigorML
 
-**Give your coding agent a way to test its ML ideas.** SuperML is an experiment harness for Codex and Claude Code. It combines nine agent skills, a searchable library of solutions and local Python tools for training, comparison and verification.
+**Give your coding agent a way to test its ML ideas.** RigorML is an experiment harness for Codex and Claude Code. It combines nine agent skills, a searchable library of solutions and local Python tools for training, comparison and verification.
 
 > “Predict cancellations next month. We have several rows per customer and a budget of 12 fits. Find where the current model fails, try one original idea and one from a related problem, then check the exported predictions.”
 
 The first step is to reconstruct what was known at each prediction date. The agent can then reserve future customers or periods, save the original model and compare alternatives on the same examples. The result includes a decision, the evidence behind it and a way to rerun it.
 
-**[SuperML 1.6](https://github.com/moti4k/superml/releases/tag/v1.6.0)** &nbsp;·&nbsp; [Lab Arena](benchmarks/system/ARENA.md) &nbsp;·&nbsp; [Interactive results](https://github.com/moti4k/superml/releases/download/v1.6.0/SuperML-1.6-Arena.html) &nbsp;·&nbsp; [Agent workflow](examples/arena/workflow.json)
+**[Release 1.6](https://github.com/moti4k/RigorML/releases/tag/v1.6.0)** &nbsp;·&nbsp; [Lab Arena](benchmarks/system/ARENA.md) &nbsp;·&nbsp; [Interactive results](https://github.com/moti4k/RigorML/releases/download/v1.6.0/SuperML-1.6-Arena.html) &nbsp;·&nbsp; [Agent workflow](examples/arena/workflow.json)
 
 ## Quickstart
 
-### Add SuperML to your agent
+Upgrading from SuperML? Keep the existing checkout. `python -m superml` still works. [Update linked skills and plugins](GUIDE.md#upgrading-from-superml).
+
+### Add RigorML to your agent
 
 **Codex** · Link the skills to an existing project. Keep the checkout in place.
 
 ```bash
-git clone https://github.com/moti4k/superml.git
-cd superml
-python3.12 -m superml codex --project /path/to/your-project
+git clone https://github.com/moti4k/RigorML.git rigorml
+cd rigorml
+python3.12 -m rigorml codex --project /path/to/your-project
 ```
 
-Open the target project and select `$superml:using-superml` or `$using-superml` from the skills menu. Try the prompt above. [Install for all projects or remove the links](.codex/INSTALL.md)
+Open the target project and select `$rigorml:using-rigorml` or `$using-rigorml` from the skills menu. Try the prompt above. [Install for all projects or remove the links](.codex/INSTALL.md)
 
 **Claude Code** · Run these commands in a Claude Code session.
 
 ```text
-/plugin marketplace add moti4k/superml
-/plugin install superml@superml
+/plugin marketplace add moti4k/RigorML
+/plugin install rigorml@rigorml
 /reload-plugins
 ```
 
-Start with `/superml:ml-plan`. For the Python tools, run commands from a checkout. [Other editors and setup](GUIDE.md#agent-integrations)
+Start with `/rigorml:ml-plan`. For the Python tools, run commands from a checkout. [Other editors and setup](GUIDE.md#agent-integrations)
 
 ### Run a real experiment
 
@@ -52,12 +54,12 @@ This CPU example uses an included scikit-learn dataset. After dependency install
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r ml_system/requirements.txt
-python -m superml doctor
-python -m superml demo .superml-runs/demo
-python -m superml audit .superml-runs/demo/run
+python -m rigorml doctor
+python -m rigorml demo .rigorml-runs/demo
+python -m rigorml audit .rigorml-runs/demo/run
 ```
 
-Open `.superml-runs/demo/run/result.json`. Our two exports reproduced the predictions on 111 held examples. Both models scored 53.2042 RMSE. Run the same command again to verify the result without repeating its eight fits.
+Open `.rigorml-runs/demo/run/result.json`. Our two exports reproduced the predictions on 111 held examples. Both models scored 53.2042 RMSE. Run the same command again to verify the result without repeating its eight fits.
 
 [Bring your own CSV](GUIDE.md#your-first-dataset) · [Choose an adapter](GUIDE.md#choose-an-adapter) · [Data boundaries](GUIDE.md#data-boundaries)
 
@@ -66,39 +68,39 @@ Open `.superml-runs/demo/run/result.json`. Our two exports reproduced the predic
 [Lab Arena](benchmarks/system/ARENA.md) trains a strong portfolio, tests changes from model errors, source material and an independent analogy, then verifies a frozen output and its backup. It supports tables, short text, complete waveforms, small raster images, one-step forecasts and ranked slates. The default runs offline.
 
 ```bash
-python examples/arena/make.py .superml-runs/batches
-python -m superml lab arena run .superml-runs/batches/run .superml-runs/batches/train.csv examples/arena/card.json
+python examples/arena/make.py .rigorml-runs/batches
+python -m rigorml lab arena run .rigorml-runs/batches/run .rigorml-runs/batches/train.csv examples/arena/card.json
 ```
 
-Open `.superml-runs/batches/run/report.html`. The [example card](examples/arena/card.json) specifies the prediction unit, observed features, metric and budget. [Serve new rows or restore the original](benchmarks/system/ARENA.md#run-one-job).
+Open `.rigorml-runs/batches/run/report.html`. The [example card](examples/arena/card.json) specifies the prediction unit, observed features, metric and budget. [Serve new rows or restore the original](benchmarks/system/ARENA.md#run-one-job).
 
 **What changed on new data?** In a 30-task comparison, guarded search improved on the best starting choice on six tasks. Twenty-four stayed within the practical tie band. When Codex could write its own code on six additional tasks, Arena won two and lost four. Reading those entries led to a new optional specialist. On twelve further tasks, reserving one trial for the specialist helped six and tied six. The [study](benchmarks/system/arena16/README.md) includes every split, failure and cost.
 
-[![Explore 60 tasks across four separate studies](assets/lab-arena.png)](https://github.com/moti4k/superml/releases/download/v1.6.0/SuperML-1.6-Arena.html)
+[![Explore 60 tasks across four separate studies](assets/lab-arena.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.0/SuperML-1.6-Arena.html)
 
 ## Find a change worth testing
 
 ```bash
-python -m superml eda demo .superml-runs/eda
-python -m superml eda verify .superml-runs/eda
+python -m rigorml eda demo .rigorml-runs/eda
+python -m rigorml eda verify .rigorml-runs/eda
 ```
 
-Open `.superml-runs/eda/report.html`. The example uses simulated demand. SuperML finds where the reference model makes large errors, tests whether discounts interact with traffic, and checks the simpler explanation that either variable alone could help.
+Open `.rigorml-runs/eda/report.html`. The example uses simulated demand. RigorML finds where the reference model makes large errors, tests whether discounts interact with traffic, and checks the simpler explanation that either variable alone could help.
 
 On your data, choose independent rows, whole groups or a time split. Bring your own out-of-fold predictions or use the included reference. The report includes proposed follow-up tests that feed into `ideas rank`. [Use a CSV](benchmarks/system/DEEP-EDA.md#choose-the-split) · [Connect an existing model](benchmarks/system/DEEP-EDA.md#bring-your-model)
 
 **How often did this help?** On 62 public development datasets the default policy improved on a fixed linear model in 25, tied in 35 and lost in two. Its median gain was zero. The exploratory policy improved in 48 and lost in 11. [Compare both policies and a random choice](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets).
 
-[![Explore 62 development datasets, including ties, losses and selected features](assets/deep-eda-study.png)](https://github.com/moti4k/superml/releases/download/v1.5.0/SuperML-1.5-study.html)
+[![Explore 62 development datasets, including ties, losses and selected features](assets/deep-eda-study.png)](https://github.com/moti4k/RigorML/releases/download/v1.5.0/SuperML-1.5-study.html)
 
 ## Which idea is worth a fit?
 
 Save an independent solution. Read source observations without ready-made hypotheses. Then rank a mix of original proposals and related experiments.
 
 ```bash
-python -m superml ideas fresh "Forecast weekly store demand" --json
-python -m superml ideas evidence "Forecast weekly store demand" --limit 4
-python -m superml ideas rank "Forecast weekly store demand" --limit 4
+python -m rigorml ideas fresh "Forecast weekly store demand" --json
+python -m rigorml ideas evidence "Forecast weekly store demand" --limit 4
+python -m rigorml ideas rank "Forecast weekly store demand" --limit 4
 ```
 
 The local queue covers **7,216 records across 763 method labels**. A high placement can earn a method a closer look. A paired development gain can raise it in the queue, a loss lowers it, and an uncertain result leaves its score unchanged.
@@ -107,7 +109,7 @@ On 16 matched classification tasks, the agent reached **89.17%** mean balanced a
 
 On another eight regression tasks, independent design had the lowest mean relative RMSE. [Explore the actual source packets](benchmarks/system/reader116) and [what changed when we checked the target](benchmarks/system/IDEAS.md#regression--reading-the-actual-catalogue).
 
-[![Explore paired gains, losses and the exact recipes behind each result](assets/idea-report.png)](https://github.com/moti4k/superml/releases/download/v1.4.0/SuperML-1.4-report.html)
+[![Explore paired gains, losses and the exact recipes behind each result](assets/idea-report.png)](https://github.com/moti4k/RigorML/releases/download/v1.4.0/SuperML-1.4-report.html)
 
 ## Does longer search help?
 
@@ -137,11 +139,11 @@ For a custom architecture, generative model or unsupported data format, bring yo
 
 ## Test independent ideas
 
-[SuperML Lab](benchmarks/system/LAB.md) gives one branch the development data and a second branch relevant methods and previous failures. It tests each distinct registered idea and directs remaining trials using development results. Keep outside material away from a blind evaluation.
+[RigorML Lab](benchmarks/system/LAB.md) gives one branch the development data and a second branch relevant methods and previous failures. It tests each distinct registered idea and directs remaining trials using development results. Keep outside material away from a blind evaluation.
 
 ```bash
-python -m superml research start "forecast demand under distribution shift" .superml-runs/sources --domain series --data thin
-python -m superml brief "Generalize to machines never seen in training" --semantic --with-code
+python -m rigorml research start "forecast demand under distribution shift" .rigorml-runs/sources --domain series --data thin
+python -m rigorml brief "Generalize to machines never seen in training" --semantic --with-code
 ```
 
 `research start` prepares a local review plan. The agent reads sources with its permitted tools and records findings, counterexamples and gaps. If a dataset is missing, use `--data missing` to explore public archives, collection and licensed samples. [Research protocol](skills/ml-research/references/fieldwork.md)
@@ -151,9 +153,9 @@ python -m superml brief "Generalize to machines never seen in training" --semant
 Save the first working predictor before opening external solutions. Give it the same test as any new approach. For numeric binary classification on independent rows you can extend a search without losing earlier choices.
 
 ```bash
-python -m superml endurance fit.csv study --target y --independent-rows --budget 4
-python -m superml progress study
-python -m superml endurance fit.csv study --target y --independent-rows --budget 16 --predict query.csv
+python -m rigorml endurance fit.csv study --target y --independent-rows --budget 4
+python -m rigorml progress study
+python -m rigorml endurance fit.csv study --target y --independent-rows --budget 16 --predict query.csv
 ```
 
 Check `progress` before extending. It flags repeated predictions and shows when different feature limits would retry the same recipe. The query file contains the same ordered features without the target. For repeated entities or forecasting, use the [group or time split guide](GUIDE.md#choose-an-adapter).
@@ -163,8 +165,8 @@ Check `progress` before extending. It flags repeated predictions and shows when 
 Search **3,318 sources from 626 contests** with Python and the standard library. Select a contest, compare teams and trace a difference to a testable idea. No account is required.
 
 ```bash
-python3.12 -m superml solutions --html solutions.html
-python3.12 -m superml solutions --contest kelp-wanted
+python3.12 -m rigorml solutions --html solutions.html
+python3.12 -m rigorml solutions --contest kelp-wanted
 ```
 
 [![Solution explorer comparing teams in satellite image segmentation](assets/explorer.png)](benchmarks/campaign/SOLUTIONS.md)
@@ -189,7 +191,7 @@ The [catalog](benchmarks/campaign/SOLUTIONS.md) includes 36 organizer summaries,
 | [ml-research](skills/ml-research/SKILL.md) | Research ML techniques and compare approaches using primary sources and project evidence. |
 | [ml-trading](skills/ml-trading/SKILL.md) | Research and test trading signals, forecast probabilities, portfolio rules and execution in HFT, crypto, prediction markets and other financial markets. Use for an offline backtest, signal audit or paper ledger. |
 | [ml-verify](skills/ml-verify/SKILL.md) | Verify ML code, loss math, configurations, evaluation, and inference before expensive runs. |
-| [using-superml](skills/using-superml/SKILL.md) | Choose the next step for an ML task, from data inspection and research to training, evaluation and deployment. |
+| [using-rigorml](skills/using-rigorml/SKILL.md) | Choose the next step for an ML task, from data inspection and research to training, evaluation and deployment. |
 <!-- END_SKILLS_TABLE -->
 
 </details>

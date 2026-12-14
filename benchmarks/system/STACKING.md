@@ -9,9 +9,9 @@
 Decide on a mode before inspecting held labels. Follow the [CSV contract and isolation instructions](DECISION.md#run-on-your-data). The two commands below concern different hypotheses. Running both and picking the better held result requires a fresh confirmation set.
 
 ```bash
-python -m superml solve .superml-runs/three --contract case.json --csv train.csv --strategy stack
-python -m superml solve .superml-runs/six --contract case.json --csv train.csv --strategy feature-stack
-python -m superml diagnose .superml-runs/six
+python -m rigorml solve .rigorml-runs/three --contract case.json --csv train.csv --strategy stack
+python -m rigorml solve .rigorml-runs/six --contract case.json --csv train.csv --strategy feature-stack
+python -m rigorml diagnose .rigorml-runs/six
 ```
 
 - `stack` combines three models (12 fits for three folds) using the existing CSV menus, including text and multi-output regression. Its `original` comparison uses the [resampled rule](DECISION.md#c96--average-over-uncertain-decisions) on the same models.
@@ -45,7 +45,7 @@ The five text tasks went 0/0/5. Every text panel assigned all 32 votes to the jo
 
 ## Recheck
 
-The archived model locks use [revision 8ef9977](https://github.com/moti4k/superml/tree/8ef9977). Use that revision for the stored predictors. A fresh run on a later revision has a different source fingerprint.
+The archived model locks use [revision 8ef9977](https://github.com/moti4k/RigorML/tree/8ef9977). Use that revision for the stored predictors. A fresh run on a later revision has a different source fingerprint.
 
 ```bash
 python -m benchmarks.system.stack_report

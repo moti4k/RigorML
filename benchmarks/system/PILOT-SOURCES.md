@@ -44,7 +44,7 @@ This convenience sample favors small downloadable datasets with documented terms
 
 ## Matched panel on Challenge v9b49efd
 
-[Driver](lab_legacy.py) · [Panel metrics](lab-legacy.json) · [Archived engine](https://github.com/moti4k/superml/tree/9b49efdfa95c30c31667510c1735af84414a0149/ml_system)
+[Driver](lab_legacy.py) · [Panel metrics](lab-legacy.json) · [Archived engine](https://github.com/moti4k/RigorML/tree/9b49efdfa95c30c31667510c1735af84414a0149/ml_system)
 
 The archived Challenge engine accepts an initial script and user proposals. This comparison supplies a fixed menu from that revision's recipe bank. It measures the old decision rule on these tasks under this menu. It cannot establish how a human or autonomous agent would have proposed alternatives.
 

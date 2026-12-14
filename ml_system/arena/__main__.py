@@ -1,4 +1,4 @@
-"""SuperML Lab Arena. Compare strong starters and paired changes on separate development units."""
+"""RigorML Lab Arena. Compare strong starters and paired changes on separate development units."""
 import argparse
 import json
 from pathlib import Path
@@ -11,7 +11,7 @@ from .workflow import audit, freeze, remember
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, prog="python -m superml lab arena")
+    parser = argparse.ArgumentParser(description=__doc__, prog="python -m rigorml lab arena")
     actions = parser.add_subparsers(dest="action", required=True)
     for name in ("run", "grade", "verify", "predict", "remember"):
         command = actions.add_parser(name)

@@ -13,9 +13,9 @@ Use one numeric or mixed table, one target and at least two varying numeric inpu
 ```
 
 ```bash
-python -m superml solve .superml-runs/features --csv train.csv --contract case.json --strategy features
-python -m superml diagnose .superml-runs/features
-python -m superml solve .superml-runs/features --predict future.csv --out forecasts.csv
+python -m rigorml solve .rigorml-runs/features --csv train.csv --contract case.json --strategy features
+python -m rigorml diagnose .rigorml-runs/features
+python -m rigorml solve .rigorml-runs/features --predict future.csv --out forecasts.csv
 ```
 
 Use [groups or forward splits](DECISION.md#run-on-your-data) if subjects repeat or prediction order matters. Remove identifiers, unavailable columns and target proxies. Declare nominal integer fields as categorical. The strategy is experimental and excludes custom menus, text, multiple targets, calendar and competition-specific transforms. A large number of engineered columns can increase memory and inference cost.
@@ -55,7 +55,7 @@ The primary C99 contrasts were ramps against raw linear and the entire policy ag
 
 ## Reproduce
 
-The original training receipts use [revision 415e7c6](https://github.com/moti4k/superml/tree/415e7c6). For a stored run, use the code revision that created its lock. Later revisions can check the public report and train a fresh run in another directory.
+The original training receipts use [revision 415e7c6](https://github.com/moti4k/RigorML/tree/415e7c6). For a stored run, use the code revision that created its lock. Later revisions can check the public report and train a fresh run in another directory.
 
 Run `python -m benchmarks.system.feature_report` offline for the aggregate and decision checks. It rechecks the published task list, controls, switches, fit counts, signed gains and archived grades. To refit on macOS with the [pinned packages](../../ml_system/requirements.txt), use separate empty directories. Add `--hide` for any extra copies of the input tables and prior runs. The first step downloads public tables and fits isolated processes. The second opens the locked evaluation data.
 

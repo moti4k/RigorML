@@ -1,14 +1,16 @@
-# SuperML benchmarks
+# RigorML benchmarks
+
+RigorML was called SuperML through release 1.6.0. Historical score tables and downloads keep their original identifiers.
 
 [Home](README.md) · [Lab Arena](#lab-arena) · [Deep EDA](#deep-eda) · [Choosing methods](#choosing-methods) · [Longer search](#longer-search) · [Agent reviews](#agent-reviews) · [Model search](#model-search) · [MLE-bench](#mle-bench) · [Reproduce](#reproduce)
 
 **Which question are you trying to answer?** Reviews measure what an agent recommends. Model comparisons measure predictions on the same held rows. MLE-bench pilots compare task scores against frozen reference boards. Each has a different denominator.
 
-The [original comparison](benchmarks/release/comparisons.json) and [seventh reference panel](benchmarks/release/documents-c82.json) are separate records. Use `python -m superml benchmarks` to recompute the review totals, model comparisons and task medians from the local files. The [full verification](#reproduce) also checks 28 external files.
+The [original comparison](benchmarks/release/comparisons.json) and [seventh reference panel](benchmarks/release/documents-c82.json) are separate records. Use `python -m rigorml benchmarks` to recompute the review totals, model comparisons and task medians from the local files. The [full verification](#reproduce) also checks 28 external files.
 
 ## Lab Arena
 
-[Offline explorer](https://github.com/moti4k/superml/releases/download/v1.6.0/SuperML-1.6-Arena.html) · [All results and reproduction](benchmarks/system/arena16/README.md) · [Try your own task](benchmarks/system/ARENA.md)
+[Offline explorer](https://github.com/moti4k/RigorML/releases/download/v1.6.0/SuperML-1.6-Arena.html) · [All results and reproduction](benchmarks/system/arena16/README.md) · [Try your own task](benchmarks/system/ARENA.md)
 
 Four studies cover 60 public-data tasks and 108 split-level evaluations. They answer different questions. Twelve pilot tasks informed the design. These are small local comparisons, with no official competition ranking.
 
@@ -29,7 +31,7 @@ Run `python -m benchmarks.system.arena16.summary` and `python -m benchmarks.syst
 
 ## Deep EDA
 
-[Offline explorer](https://github.com/moti4k/superml/releases/download/v1.5.0/SuperML-1.5-study.html) · [Study design, controls and replay](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets) · [Frozen choices](benchmarks/system/deep15/freeze.json)
+[Offline explorer](https://github.com/moti4k/RigorML/releases/download/v1.5.0/SuperML-1.5-study.html) · [Study design, controls and replay](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets) · [Frozen choices](benchmarks/system/deep15/freeze.json)
 
 The study compares feature selection with a fixed logistic or ridge model. Each task contributes the mean of two relative reductions in audit log loss or RMSE. The data were previously used in development.
 
@@ -43,7 +45,7 @@ Against a random representative with the same check budget, screening out-of-fol
 
 ## Choosing methods
 
-[Interactive report](https://github.com/moti4k/superml/releases/download/v1.4.0/SuperML-1.4-report.html) · [Methods and reproducible commands](benchmarks/system/IDEAS.md)
+[Interactive report](https://github.com/moti4k/RigorML/releases/download/v1.4.0/SuperML-1.4-report.html) · [Methods and reproducible commands](benchmarks/system/IDEAS.md)
 
 | Study | Finding | Limit |
 |---|---|---|
@@ -55,7 +57,7 @@ Against a random representative with the same check budget, screening out-of-fol
 
 ## Longer search
 
-[Open the interactive 1.3 report](https://github.com/moti4k/superml/releases/download/v1.3.0/SuperML-1.3-report.html) · [Full study, controls and limits](benchmarks/system/LOOPS.md) · [Receipts](benchmarks/system/loops)
+[Open the interactive 1.3 report](https://github.com/moti4k/RigorML/releases/download/v1.3.0/SuperML-1.3-report.html) · [Full study, controls and limits](benchmarks/system/LOOPS.md) · [Receipts](benchmarks/system/loops)
 
 | Question | Observation | Decision |
 |---|---|---|
@@ -72,7 +74,7 @@ These measurements use different populations. The first two rows use mean balanc
 
 [Six short-horizon market rules](benchmarks/system/CROSSING.md) were measured against delayed crossing and abstention on recorded BTCUSDT quotes. Every active rule lost at an assumed 0.5 basis points per side on the later files at 250 ms.
 
-Download the [portable HTML report](https://github.com/moti4k/superml/releases/download/v1.2.0/SuperML-1.2-report.html) or rebuild it with `python -m benchmarks.release.field_report report.html`. It includes per-task results, adjustable cost assumptions, a second trading study with paired exits and all 22 reading notes.
+Download the [portable HTML report](https://github.com/moti4k/RigorML/releases/download/v1.2.0/SuperML-1.2-report.html) or rebuild it with `python -m benchmarks.release.field_report report.html`. It includes per-task results, adjustable cost assumptions, a second trading study with paired exits and all 22 reading notes.
 
 ## Does better retrieval improve predictions?
 
@@ -80,7 +82,7 @@ The [catalogue reader](benchmarks/system/READERS.md) found the annotated ID in t
 
 ## Agent reviews
 
-[Historical review archive](https://github.com/moti4k/superml/blob/v1.2.0/BENCHMARKS.md#agent-reviews) · [Planning study](benchmarks/system/SKILL-CHOICE.md) · [Evaluation protocol](benchmarks/kaggle/README.md)
+[Historical review archive](https://github.com/moti4k/RigorML/blob/v1.2.0/BENCHMARKS.md#agent-reviews) · [Planning study](benchmarks/system/SKILL-CHOICE.md) · [Evaluation protocol](benchmarks/kaggle/README.md)
 
 Historical recommendation studies used their own prompts, budgets and available evidence. Their preserved records include wins, ties and losses. A good recommendation score alone cannot establish predictive performance. The latest release evaluates concrete changes to predictions. It has no new matched host-agent trial.
 
@@ -104,7 +106,7 @@ Each comparison uses the same held population and metric for both arms. A win is
 | Neutral search vs FLAML 2.3.6 | 5 × 2 | 5 | 0 | 5 |
 | Guided vs neutral search | 7 × 2 | 6 | 2 | 6 |
 
-The panel covers Titanic, House Prices, Amazon Employee Access, Bike Sharing, SMS Spam, Spaceship Titanic and Disaster Tweets. FLAML ran on the five non-text tasks. It searched for up to 30 seconds or 40 iterations. Each SuperML policy screened at most four candidates and advanced three to cross-validation. Search costs differ. Neutral beat FLAML twice on House Prices and twice on Amazon. FLAML beat neutral twice on Bike Sharing and twice on Spaceship Titanic. Titanic split by seed. [Per-task metrics and intervals](benchmarks/system/RESULTS.md#earlier-seven-dataset-benchmark) · [Raw scores](benchmarks/system/results.json)
+The panel covers Titanic, House Prices, Amazon Employee Access, Bike Sharing, SMS Spam, Spaceship Titanic and Disaster Tweets. FLAML ran on the five non-text tasks. It searched for up to 30 seconds or 40 iterations. Each RigorML policy screened at most four candidates and advanced three to cross-validation. Search costs differ. Neutral beat FLAML twice on House Prices and twice on Amazon. FLAML beat neutral twice on Bike Sharing and twice on Spaceship Titanic. Titanic split by seed. [Per-task metrics and intervals](benchmarks/system/RESULTS.md#earlier-seven-dataset-benchmark) · [Raw scores](benchmarks/system/results.json)
 
 **Decision.** Neutral remains the default in `fit`. A targeted Spaceship feature bundle merits a local check. The [promotion test](benchmarks/system/promotion-result.json) and [option-order sensitivity study](benchmarks/system/SKILL-CHOICE.md) give insufficient evidence for globally preferring guided selection.
 
@@ -118,7 +120,7 @@ On six further panels, raw logistic lost to the guarded model five times and tie
 
 ## MLE-bench
 
-**SuperML has no official agent leaderboard position.** Seven Lite tasks have local research runs, each with seeds 41, 42 and 43. Fifteen Lite, 38 Medium and 15 High tasks remain unmeasured. Four tasks crossed a medal threshold on every run. The same held split is reused within each task and some seeds produced identical predictions.
+**RigorML has no official agent leaderboard position.** Seven Lite tasks have local research runs, each with seeds 41, 42 and 43. Fifteen Lite, 38 Medium and 15 High tasks remain unmeasured. Four tasks crossed a medal threshold on every run. The same held split is reused within each task and some seeds produced identical predictions.
 
 ### Where each score falls
 
@@ -136,11 +138,11 @@ The numbers in the three seed columns are **hypothetical insertion positions** i
 
 Position equals one plus the count of strictly better reference scores. Ties span every possible insertion slot at the recorded precision. Rounded board values can limit resolution. For example, 17 reference scores beat .05747 on NOMAD and one matched it. Cactus illustrates why high AUC alone can be misleading. [18 scores, split membership and export hashes](benchmarks/campaign/reports/mle-progress-c74.json) · [Official threshold logic](https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/grade_helpers.py)
 
-**Seventh task.** In [Denoising Dirty Documents](benchmarks/campaign/DOCUMENTS.md), every test page had a version of its clean original in training. All seven comparison systems scored lower median RMSE (0.00663–0.01717) than our 0.02497. In an additional five-fold test keeping whole templates together, SuperML reduced pooled RMSE from 0.05366 to 0.02660. That comparison uses the training collection and carries no benchmark rank.
+**Seventh task.** In [Denoising Dirty Documents](benchmarks/campaign/DOCUMENTS.md), every test page had a version of its clean original in training. All seven comparison systems scored lower median RMSE (0.00663–0.01717) than our 0.02497. In an additional five-fold test keeping whole templates together, RigorML reduced pooled RMSE from 0.05366 to 0.02660. That comparison uses the training collection and carries no benchmark rank.
 
 ### Seven systems on the same six task IDs
 
-Each cell is the median task score from three runs. Passes count all 18 task runs at or above the corresponding bronze threshold. An invalid submission counts as a miss and suppresses that median. SuperML used task-specific development, prior research and varying CPU budgets. The published agents ran their own workflows with different models, hardware and time allowances. This is descriptive context for each task. It cannot isolate the effect of the harness.
+Each cell is the median task score from three runs. Passes count all 18 task runs at or above the corresponding bronze threshold. An invalid submission counts as a miss and suppresses that median. RigorML used task-specific development, prior research and varying CPU budgets. The published agents ran their own workflows with different models, hardware and time allowances. This is descriptive context for each task. It cannot isolate the effect of the harness.
 
 | System | Insults ↑ | NOMAD ↓ | Pizza ↑ | Spooky ↓ | Leaf ↓ | Cactus ↑ | Passes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -179,7 +181,7 @@ The two Claude rows come from different systems and model generations. They are 
 [Four offline trading studies](benchmarks/system/TRADING.md) assess a blinded model request, an accounting counterexample, six portfolio rules and a follow-up timing hypothesis. The GPT-6.3 Astra request was explicit. The client did not independently verify the backend snapshot. Direct Brier was 0.251397, counterargument review 0.248211 and a fixed momentum forecast 0.240463 on the same 108 outcomes. Review won nine of 18 dates. The tests concern investing hypotheses and contain no live fills or broader agent ranking.
 
 ```bash
-python -m superml trading verify
+python -m rigorml trading verify
 ```
 
 ## Reproduce
@@ -188,9 +190,9 @@ From the checkout with the [core environment](README.md#run-a-real-experiment) i
 
 ```bash
 python -m benchmarks.release.iteration report.html
-python -m superml benchmarks
+python -m rigorml benchmarks
 python -m benchmarks.campaign.mle_progress
-python -m superml evidence --verify
+python -m rigorml evidence --verify
 ```
 
 To verify the reference data, use a throwaway checkout with Git LFS pointers retained. The final command downloads the seven score tables and 21 grading reports into a separate cache. It checks hashes, metric directions, task coverage, ties, group totals and the published comparison record. Omit `--download` to repeat from cache.
@@ -201,7 +203,7 @@ rev=3f3a50b15ed3a7362562dd3153bae373dde8f4d5
 git init -q "$work/mle"
 git -C "$work/mle" fetch --depth=1 https://github.com/openai/mle-bench.git "$rev"
 GIT_LFS_SKIP_SMUDGE=1 git -C "$work/mle" checkout -q FETCH_HEAD
-python -m superml benchmarks --upstream "$work/mle" --cache "$work/cache" --download
+python -m rigorml benchmarks --upstream "$work/mle" --cache "$work/cache" --download
 ```
 
 This verifies stored measurements. To retrain models use the [individual MLE-bench instructions](benchmarks/campaign/MLE-BENCH.md), [numerical replay](benchmarks/system/README.md#reproduce-the-benchmark-and-promotion-decision) or [temporal replay](benchmarks/system/TEMPORAL.md). To grade reviews again use the [paired Codex protocol](benchmarks/kaggle/README.md). Live model sessions require your own account and consume its quota.

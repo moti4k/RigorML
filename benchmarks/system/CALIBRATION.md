@@ -13,9 +13,9 @@ Use a fresh evaluation set. Choose this strategy when the objective is `log_loss
 ```
 
 ```bash
-python -m superml solve .superml-runs/intent --contract case.json --csv labeled.csv --strategy calibrated
-python -m superml diagnose .superml-runs/intent
-python -m superml solve .superml-runs/intent --predict new.csv --out forecasts.csv
+python -m rigorml solve .rigorml-runs/intent --contract case.json --csv labeled.csv --strategy calibrated
+python -m rigorml diagnose .rigorml-runs/intent
+python -m rigorml solve .rigorml-runs/intent --predict new.csv --out forecasts.csv
 ```
 
 - In `result.json` compare `selected` and `unscaled` to isolate scaling at identical model weights. Compare against `original` for the separate question of beating the resampled rule. The temperature, vote counts and OOF losses are recorded under `calibration` and `stack`. An absent temperature means identity.

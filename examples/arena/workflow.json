@@ -1,7 +1,7 @@
 {
   "schema": "superml.workflow/1",
   "name": "Lab Arena",
-  "entry": ["python", "-m", "superml", "lab", "arena"],
+  "entry": ["python", "-m", "rigorml", "lab", "arena"],
   "card_example": "examples/arena/card.json",
   "domains": ["table", "text", "forecast", "waveform", "image", "ranking"],
   "default": {"policy": "adaptive", "gate": "guarded", "hosted": false, "transfer_active": false},

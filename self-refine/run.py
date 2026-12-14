@@ -621,7 +621,7 @@ def run_refiner(judge_results: list, pass_num: int,
             skill_path = PLUGIN_DIR / "skills" / skill_name / "SKILL.md"
             if not skill_path.exists():
                 skill_path = (
-                    PLUGIN_DIR / "skills" / "using-superml" / "SKILL.md")
+                    PLUGIN_DIR / "skills" / "using-rigorml" / "SKILL.md")
             if not skill_path.exists():
                 continue
 
@@ -1307,7 +1307,7 @@ def run_full_pipeline(tests: list[dict],
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Self-refine: test and improve SuperML skills")
+        description="Self-refine: test and improve RigorML skills")
     parser.add_argument(
         "--suite",
         default=str(SELF_REFINE_DIR / "suites" / "default.yaml"),

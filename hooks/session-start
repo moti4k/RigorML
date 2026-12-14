@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Inject the local SuperML router into compatible coding agents.
+# Inject the local RigorML router into compatible coding agents.
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-context=$(cat "${script_dir}/../skills/using-superml/SKILL.md")
+context=$(cat "${script_dir}/../skills/using-rigorml/SKILL.md")
 context="${context//\\/\\\\}"
 context="${context//\"/\\\"}"
 context="${context//$'\n'/\\n}"

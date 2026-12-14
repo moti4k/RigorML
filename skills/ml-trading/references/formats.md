@@ -1,11 +1,11 @@
 # Offline replay inputs
 
-From the checkout run `python -m superml trading --help`. Python 3.12 and the standard library suffice. Each local file command reports the SHA256 of the entire input. Use JSON numbers, UTF-8, unique keys, ISO 8601 timestamps with explicit timezone and a single quote currency. Rates and returns are fractions. Charges are one-way basis points of notional. Keep the data and the original experiment specification with the results.
+From the checkout run `python -m rigorml trading --help`. Python 3.12 and the standard library suffice. Each local file command reports the SHA256 of the entire input. Use JSON numbers, UTF-8, unique keys, ISO 8601 timestamps with explicit timezone and a single quote currency. Rates and returns are fractions. Charges are one-way basis points of notional. Keep the data and the original experiment specification with the results.
 
 ## Resting daily limits
 
 ```bash
-python -m superml trading barriers skills/ml-trading/references/limits.json
+python -m rigorml trading barriers skills/ml-trading/references/limits.json
 ```
 
 The [fixture](limits.json) has a high above both targets. One buy never fills. The other could have filled before or after the high. Read `target_bounds` as bounds on a binary outcome. Aggregate bounds reflect feasible paths per call and may not occur simultaneously.
@@ -17,11 +17,11 @@ The [fixture](limits.json) has a high above both targets. One buy never fills. T
 
 ## Forecast rounds
 
-Use `python -m superml trading panel my-panel.json`. Generate a complete example locally from the archived C91 forecasts.
+Use `python -m rigorml trading panel my-panel.json`. Generate a complete example locally from the archived C91 forecasts.
 
 ```bash
 python -c 'from benchmarks.system.trading_panel import RECEIPT, as_panel; import json; print(json.dumps(as_panel(json.loads(RECEIPT.read_bytes()))))' > my-panel.json
-python -m superml trading panel my-panel.json
+python -m rigorml trading panel my-panel.json
 ```
 
 Top-level fields are `universe` (unique symbol strings), `control` and `candidate` (distinct method IDs), `threshold` (inclusive probability), `cost_bp` (list of integer charges) and `rounds` (at least six). Each round contains these fields.
@@ -41,7 +41,7 @@ Every decision must follow the prior delayed exit. Forecast Brier uses all slots
 Supply `date,BTC,ETH,SOL` or another unique set of at least three symbols followed by one complete positive close per day and asset. Dates are UTC in `YYYY-MM-DD`. Use an investable 24/7 universe, at least 52 preceding days, 90 evaluation days and variation in every trailing 30-return window. Never forward fill weekends to use this adapter on session-based assets.
 
 ```bash
-python -m superml trading rules my-prices.csv --start 2022-01-01
+python -m rigorml trading rules my-prices.csv --start 2022-01-01
 ```
 
 The start is the first **return end** day. With lag one the return ending on day i uses weights decided at close i−2 and traded at close i−1. The six locked rules are a 50-close gate, a 40% annualized volatility cap per sleeve, their product, two best 21-day assets, two worst seven-day assets and normalized inverse volatility. Ties use symbol order. Use the same specification for every period. A 365-day year is assumed.

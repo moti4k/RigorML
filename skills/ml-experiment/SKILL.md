@@ -15,7 +15,7 @@ A [paper registration](../../benchmarks/system/PAPERS.md) captures two readings 
 
 ## Turn a discovery into a test
 
-Once the independent proposal is sealed, review `proposals.json` from `superml eda scan` via `superml ideas rank "task" --proposals PATH`. Freeze one change, the control and a fresh validation plan. Separate missingness from curvature and joint information from the two main effects. Keep rejected trials and the original selection digest.
+Once the independent proposal is sealed, review `proposals.json` from `python -m rigorml eda scan` via `python -m rigorml ideas rank "task" --proposals PATH`. Freeze one change, the control and a fresh validation plan. Separate missingness from curvature and joint information from the two main effects. Keep rejected trials and the original selection digest.
 
 ## Before measurement
 
@@ -49,7 +49,7 @@ Summarize what changed, applicable populations, conditions where the result reve
 
 ## Revisit a missed mechanism
 
-After a completed solution and its reference graphs have been recorded, use `superml reflect register` before preparing a paired panel. Keep the original metric, directions, release clocks, split units and deployment constraints explicit. Recompute the metric inside resamples. Record negative and null transfers alongside gains. A reusable research card needs a source anchor or a falsifiable analogy, the strongest matched control, scope and a failure condition. A general policy change still requires separate evaluation. See [retrospective and prospective runs](../../benchmarks/system/REFLECT.md).
+After a completed solution and its reference graphs have been recorded, use `python -m rigorml reflect register` before preparing a paired panel. Keep the original metric, directions, release clocks, split units and deployment constraints explicit. Recompute the metric inside resamples. Record negative and null transfers alongside gains. A reusable research card needs a source anchor or a falsifiable analogy, the strongest matched control, scope and a failure condition. A general policy change still requires separate evaluation. See [retrospective and prospective runs](../../benchmarks/system/REFLECT.md).
 
 ## Save measured evidence
 

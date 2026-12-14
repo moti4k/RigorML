@@ -1,1 +1,1 @@
-"""SuperML's evidence index and offline experiment runner."""
+"""RigorML's evidence index and offline experiment runner."""

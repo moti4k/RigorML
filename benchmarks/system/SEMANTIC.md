@@ -105,8 +105,8 @@ review before any experiment. The pilot does not measure downstream ML quality.
 The optional search adds sparse BM25 and a multilingual encoder. Try the lightweight version first.
 
 ```bash
-python -m superml brief "Repeated measurements on previously unseen machines" --semantic --with-code
-python -m superml brief "Проверка прогноза для новых датчиков" --semantic \
+python -m rigorml brief "Repeated measurements on previously unseen machines" --semantic --with-code
+python -m rigorml brief "Проверка прогноза для новых датчиков" --semantic \
   --encoder "$ENCODER" --device cuda --json
 python -m benchmarks.system.lab_dense "$ENCODER" "$RERANKER" /tmp/lab-dense.json --device cuda
 ```

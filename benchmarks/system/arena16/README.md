@@ -1,15 +1,15 @@
 # What earned another trial?
 
-[Run Arena](../ARENA.md) · [Interactive results](https://github.com/moti4k/superml/releases/download/v1.6.0/SuperML-1.6-Arena.html) · [Main protocol](PROTOCOL.md) · [Six authored solutions](extra/PROTOCOL.md) · [Transfer experiment](transfer/PROTOCOL.md)
+[Run Arena](../ARENA.md) · [Interactive results](https://github.com/moti4k/RigorML/releases/download/v1.6.0/SuperML-1.6-Arena.html) · [Main protocol](PROTOCOL.md) · [Six authored solutions](extra/PROTOCOL.md) · [Transfer experiment](transfer/PROTOCOL.md)
 
 We evaluated 60 **small public-data tasks** in four separate stages. These are development studies. There is no common win rate across the stages, official competition ranking or evidence of trading returns.
 
 | Stage | Tasks | Splits | Decision made before grading |
 |---|---:|---:|---|
 | Pilot | 12 | 23 | Debug the adapters and compare conservative with permissive selection. |
-| Main check | 30 | 57 | Compare [frozen portfolios](https://github.com/moti4k/superml/commit/7c9744fd4d6a65f6f06f472972336b6938a1292c) on new sources. |
-| Authored models | 6 | 6 | Let Codex write actual programs. [Freeze](https://github.com/moti4k/superml/commit/5f7718c) same-row refits. |
-| Transfer | 12 | 22 | [Freeze](https://github.com/moti4k/superml/commit/e2f5087) one new operator per domain on further data. |
+| Main check | 30 | 57 | Compare [frozen portfolios](https://github.com/moti4k/RigorML/commit/7c9744fd4d6a65f6f06f472972336b6938a1292c) on new sources. |
+| Authored models | 6 | 6 | Let Codex write actual programs. [Freeze](https://github.com/moti4k/RigorML/commit/5f7718c) same-row refits. |
+| Transfer | 12 | 22 | [Freeze](https://github.com/moti4k/RigorML/commit/e2f5087) one new operator per domain on further data. |
 
 Use the [sources](sources.json), [extension](extension.json) and [transfer](transfer.json) manifests for exact URLs and hashes. Sources include [PMLB](https://epistasislab.github.io/pmlb/), the [time series classification archive](https://www.timeseriesclassification.com/), [Rdatasets](https://vincentarelbundock.github.io/Rdatasets/), [MovieLens](https://grouplens.org/datasets/movielens/latest/), [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) and public text and image samples. Respect each provider's conditions. Input archives and raw examples are excluded from the release. Explicit sampling, simplification and target construction live in [data.py](data.py).
 

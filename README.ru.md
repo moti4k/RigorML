@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/research.svg" width="100%" alt="SuperML · исследование и проверка ML-решений в Codex и Claude Code">
+  <img src="assets/research.svg" width="100%" alt="RigorML · исследование и проверка ML-решений в Codex и Claude Code">
 </p>
 
 <p align="center">
@@ -10,33 +10,35 @@
   <a href="README.md">English</a>
 </p>
 
-# SuperML
+# RigorML
 
-**SuperML помогает Codex и Claude Code проверять гипотезы на данных.** В комплекте девять навыков для агента, библиотека методов и локальные инструменты для обучения, сравнения и проверки моделей.
+**RigorML помогает Codex и Claude Code проверять гипотезы на данных.** В комплекте девять навыков для агента, библиотека методов и локальные инструменты для обучения, сравнения и проверки моделей.
 
 > «Предскажи отток в следующем месяце. На клиента приходится несколько строк, есть бюджет на 12 обучений. Найди ошибки текущей модели, проверь одну собственную идею и одну из похожей задачи. Сверь прогнозы после экспорта».
 
 Сначала агент выясняет, что было известно к моменту прогноза. Затем он выбирает разбиение по клиентам или времени, сохраняет исходную модель и сравнивает варианты на одинаковых примерах. В итоге можно увидеть, какая модель выбрана, чем обоснован выбор и как повторить эксперимент.
 
-**[SuperML 1.6](https://github.com/moti4k/superml/releases/tag/v1.6.0)** &nbsp;·&nbsp; [Lab Arena](benchmarks/system/ARENA.md) &nbsp;·&nbsp; [Интерактивный отчёт](https://github.com/moti4k/superml/releases/download/v1.6.0/SuperML-1.6-Arena.html) &nbsp;·&nbsp; [Инструкция для агента](examples/arena/workflow.json)
+**[Релиз 1.6](https://github.com/moti4k/RigorML/releases/tag/v1.6.0)** &nbsp;·&nbsp; [Lab Arena](benchmarks/system/ARENA.md) &nbsp;·&nbsp; [Интерактивный отчёт](https://github.com/moti4k/RigorML/releases/download/v1.6.0/SuperML-1.6-Arena.html) &nbsp;·&nbsp; [Инструкция для агента](examples/arena/workflow.json)
 
 ## Как начать
 
-**Codex** · Подключите навыки к существующему проекту. Оставьте каталог SuperML на месте.
+При обновлении с SuperML сохраните папку проекта. Команда `python -m superml` продолжает работать. [Как обновить навыки и плагины](GUIDE.md#upgrading-from-superml).
+
+**Codex** · Подключите навыки к существующему проекту. Оставьте каталог RigorML на месте.
 
 ```bash
-git clone https://github.com/moti4k/superml.git
-cd superml
-python3.12 -m superml codex --project /путь/к/проекту
+git clone https://github.com/moti4k/RigorML.git rigorml
+cd rigorml
+python3.12 -m rigorml codex --project /путь/к/проекту
 ```
 
-Откройте проект в Codex и выберите `$superml:using-superml` или `$using-superml`. Попробуйте запрос из примера выше. [Подключение для всех проектов и удаление](.codex/INSTALL.md)
+Откройте проект в Codex и выберите `$rigorml:using-rigorml` или `$using-rigorml`. Попробуйте запрос из примера выше. [Подключение для всех проектов и удаление](.codex/INSTALL.md)
 
-**Claude Code** · Выполните в сессии Claude Code и начните с `/superml:ml-plan`.
+**Claude Code** · Выполните в сессии Claude Code и начните с `/rigorml:ml-plan`.
 
 ```text
-/plugin marketplace add moti4k/superml
-/plugin install superml@superml
+/plugin marketplace add moti4k/RigorML
+/plugin install rigorml@rigorml
 /reload-plugins
 ```
 
@@ -48,12 +50,12 @@ python3.12 -m superml codex --project /путь/к/проекту
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r ml_system/requirements.txt
-python -m superml doctor
-python -m superml demo .superml-runs/demo
-python -m superml audit .superml-runs/demo/run
+python -m rigorml doctor
+python -m rigorml demo .rigorml-runs/demo
+python -m rigorml audit .rigorml-runs/demo/run
 ```
 
-В нашем прогоне обе модели получили **RMSE 53,2042** на 111 отложенных строках. После экспорта прогнозы воспроизвелись точно. Результат и затраты лежат в `.superml-runs/demo/run/result.json`. Повторный запуск проверяет результат без повторения восьми обучений.
+В нашем прогоне обе модели получили **RMSE 53,2042** на 111 отложенных строках. После экспорта прогнозы воспроизвелись точно. Результат и затраты лежат в `.rigorml-runs/demo/run/result.json`. Повторный запуск проверяет результат без повторения восьми обучений.
 
 [Свой CSV](GUIDE.md#your-first-dataset) · [Форматы входных данных](GUIDE.md#choose-an-adapter) · [Изоляция данных](GUIDE.md#data-boundaries)
 
@@ -62,39 +64,39 @@ python -m superml audit .superml-runs/demo/run
 [Lab Arena](benchmarks/system/ARENA.md) обучает стартовые модели, проверяет идеи из анализа ошибок, исследований и аналогий, затем воспроизводит выбранный прогноз и резервный вариант. Поддерживаются таблицы, короткие тексты, полные сигналы, небольшие растровые изображения, прогноз на один шаг и ранжирование. По умолчанию всё работает локально.
 
 ```bash
-python examples/arena/make.py .superml-runs/batches
-python -m superml lab arena run .superml-runs/batches/run .superml-runs/batches/train.csv examples/arena/card.json
+python examples/arena/make.py .rigorml-runs/batches
+python -m rigorml lab arena run .rigorml-runs/batches/run .rigorml-runs/batches/train.csv examples/arena/card.json
 ```
 
-Откройте `.superml-runs/batches/run/report.html`. В [карточке задачи](examples/arena/card.json) задаются единица прогноза, доступные признаки, метрика и бюджет. [Как получить прогнозы для новых строк](benchmarks/system/ARENA.md#run-one-job).
+Откройте `.rigorml-runs/batches/run/report.html`. В [карточке задачи](examples/arena/card.json) задаются единица прогноза, доступные признаки, метрика и бюджет. [Как получить прогнозы для новых строк](benchmarks/system/ARENA.md#run-one-job).
 
 **Что получилось на новых данных?** На 30 задачах строгий отбор дал шесть улучшений относительно сильного старта. Ещё 24 результата остались в пределах допуска. Когда на шести дополнительных задачах Codex сам написал код, Arena выиграла дважды и уступила четыре раза. Мы разобрали эти решения и добавили отдельную проверку специализированной модели. При одинаковом числе попыток на 12 других задачах она дала шесть улучшений и шесть ничьих. В [исследовании](benchmarks/system/arena16/README.md) есть каждое разбиение, затраты и неудачные попытки.
 
-[![Сравнение моделей на 60 задачах в четырёх отдельных исследованиях](assets/lab-arena.png)](https://github.com/moti4k/superml/releases/download/v1.6.0/SuperML-1.6-Arena.html)
+[![Сравнение моделей на 60 задачах в четырёх отдельных исследованиях](assets/lab-arena.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.0/SuperML-1.6-Arena.html)
 
 ## Найти полезное изменение модели
 
 ```bash
-python -m superml eda demo .superml-runs/eda
-python -m superml eda verify .superml-runs/eda
+python -m rigorml eda demo .rigorml-runs/eda
+python -m rigorml eda verify .rigorml-runs/eda
 ```
 
-Откройте `.superml-runs/eda/report.html`. В примере с искусственными данными о спросе SuperML находит группы с высокой ошибкой и проверяет, зависит ли эффект скидки от трафика. Отдельная проверка показывает, сколько дают эти признаки по отдельности.
+Откройте `.rigorml-runs/eda/report.html`. В примере с искусственными данными о спросе RigorML находит группы с высокой ошибкой и проверяет, зависит ли эффект скидки от трафика. Отдельная проверка показывает, сколько дают эти признаки по отдельности.
 
 Для своей задачи выберите разбиение по независимым наблюдениям, группам или времени. Можно передать прогнозы собственной модели для строк вне обучения. Предложенные эксперименты из отчёта принимает команда `ideas rank`. [Инструкция для CSV](benchmarks/system/DEEP-EDA.md#choose-the-split) · [Своя модель](benchmarks/system/DEEP-EDA.md#bring-your-model)
 
 **Как часто это помогало?** На 62 открытых наборах данных осторожный режим улучшил результат базовой линейной модели в 25 задачах, сохранил его в 35 и ухудшил в двух. Медианный выигрыш был нулевым. Исследовательский режим улучшил результат в 48 задачах и ухудшил в 11. [Сравнение со случайным выбором и ограничения](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets).
 
-[![Результаты по каждому набору, включая ухудшения и выбранные признаки](assets/deep-eda-study.png)](https://github.com/moti4k/superml/releases/download/v1.5.0/SuperML-1.5-study.html)
+[![Результаты по каждому набору, включая ухудшения и выбранные признаки](assets/deep-eda-study.png)](https://github.com/moti4k/RigorML/releases/download/v1.5.0/SuperML-1.5-study.html)
 
 ## Какую идею проверить первой?
 
 Сохраните самостоятельное решение. Дайте второй ветке прочитать источники без готовых гипотез. Затем сравните свои предложения с методами из похожих задач.
 
 ```bash
-python -m superml ideas fresh "Прогноз недельного спроса в магазинах" --json
-python -m superml ideas evidence "Прогноз недельного спроса в магазинах" --limit 4
-python -m superml ideas rank "Прогноз недельного спроса в магазинах" --limit 4
+python -m rigorml ideas fresh "Прогноз недельного спроса в магазинах" --json
+python -m rigorml ideas evidence "Прогноз недельного спроса в магазинах" --limit 4
+python -m rigorml ideas rank "Прогноз недельного спроса в магазинах" --limit 4
 ```
 
 В очереди **7 216 записей с 763 обозначениями методов**. Высокое место автора помогает при отборе источников. Убедительный выигрыш на сопоставимых данных повышает приоритет, проигрыш снижает, а неопределённый результат сохраняет его.
@@ -103,7 +105,7 @@ python -m superml ideas rank "Прогноз недельного спроса �
 
 На восьми задачах регрессии минимальную среднюю относительную ошибку дало самостоятельное решение. [Какие источники получил агент](benchmarks/system/reader116) · [Что изменилось после проверки типа цели](benchmarks/system/IDEAS.md#regression--reading-the-actual-catalogue)
 
-[![Сравнение методов и результатов по каждой задаче](assets/idea-report.png)](https://github.com/moti4k/superml/releases/download/v1.4.0/SuperML-1.4-report.html)
+[![Сравнение методов и результатов по каждой задаче](assets/idea-report.png)](https://github.com/moti4k/RigorML/releases/download/v1.4.0/SuperML-1.4-report.html)
 
 ## Когда помогает долгий поиск
 
@@ -134,8 +136,8 @@ python -m superml ideas rank "Прогноз недельного спроса �
 ### Как организовать исследование
 
 ```bash
-python -m superml research start "прогноз спроса при смене сезона" .superml-runs/sources --domain series --data thin
-python -m superml brief "Прогноз на ранее не встречавшихся устройствах" --semantic --with-code
+python -m rigorml research start "прогноз спроса при смене сезона" .rigorml-runs/sources --domain series --data thin
+python -m rigorml brief "Прогноз на ранее не встречавшихся устройствах" --semantic --with-code
 ```
 
 Первая команда формирует локальный план для десяти направлений. Доступные источники открывает агент. В журнал он заносит проверенные выводы, противоречия и пробелы. Если данных пока нет, укажите `--data missing`. Перед чтением решений похожего соревнования сохраните собственную попытку. Условия закрытого теста остаются в силе.
@@ -145,9 +147,9 @@ python -m superml brief "Прогноз на ранее не встречавш�
 Для независимых строк с числовыми признаками и метками 0 и 1 можно увеличить число попыток с сохранением прежних результатов.
 
 ```bash
-python -m superml endurance fit.csv study --target y --independent-rows --budget 4
-python -m superml progress study
-python -m superml endurance fit.csv study --target y --independent-rows --budget 16 --predict query.csv
+python -m rigorml endurance fit.csv study --target y --independent-rows --budget 4
+python -m rigorml progress study
+python -m rigorml endurance fit.csv study --target y --independent-rows --budget 16 --predict query.csv
 ```
 
 Команда `progress` показывает повторы прогнозов и предупреждает, если следующая настройка даст тот же набор признаков. В `query.csv` нужны те же признаки в том же порядке без целевого столбца. Если строки связаны или прогноз зависит от времени, используйте [групповое или временное разбиение](GUIDE.md#choose-an-adapter).
@@ -157,8 +159,8 @@ python -m superml endurance fit.csv study --target y --independent-rows --budget
 Библиотека содержит **3 318 источников по 626 соревнованиям**. Для просмотра достаточно стандартной библиотеки Python.
 
 ```bash
-python3.12 -m superml solutions --html solutions.html
-python3.12 -m superml solutions --contest kelp-wanted
+python3.12 -m rigorml solutions --html solutions.html
+python3.12 -m rigorml solutions --contest kelp-wanted
 ```
 
 [![Сравнение решений команд в задаче сегментации спутниковых снимков](assets/explorer.png)](benchmarks/campaign/SOLUTIONS.md)

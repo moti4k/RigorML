@@ -97,7 +97,7 @@ def summary(head, report):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="python -m superml eda", description=__doc__)
+    parser = argparse.ArgumentParser(prog="python -m rigorml eda", description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     for name in ("scan", "layout", "demo", "verify"):
         p = commands.add_parser(name, help={"demo":"Run a reproducible synthetic case",

@@ -20,8 +20,8 @@ Install [the runner dependencies](../../ml_system/requirements.txt) and run from
 ```
 
 ```bash
-python -m superml solve .superml-runs/retention --contract case.json --csv train.csv
-python -m superml solve .superml-runs/retention --predict future.csv --out forecasts.csv
+python -m rigorml solve .rigorml-runs/retention --contract case.json --csv train.csv
+python -m rigorml solve .rigorml-runs/retention --predict future.csv --out forecasts.csv
 ```
 
 - Supply the complete labeled source once. The runner reserves an outer quarter before model fitting. Preserve any separate final test. Use a new directory for new data or policy. Repeating the same command validates the saved run and charges no further fits.
@@ -83,9 +83,9 @@ Choose one policy before exposing any test scores. Repeating the command with a 
 | `resampled` | Average decisions that win across reweighted development samples | 128 weight draws, up to three active base predictors |
 
 ```bash
-python -m superml solve .superml-runs/retention-avg --contract case.json --csv train.csv --strategy resampled
-python -m superml diagnose .superml-runs/retention-avg
-python -m superml solve .superml-runs/retention-avg --predict future.csv --out decisions.csv
+python -m rigorml solve .rigorml-runs/retention-avg --contract case.json --csv train.csv --strategy resampled
+python -m rigorml diagnose .rigorml-runs/retention-avg
+python -m rigorml solve .rigorml-runs/retention-avg --predict future.csv --out decisions.csv
 ```
 
 An alternative to a veto is to ask how different the winner would be if a few typical groups had more influence. Inspired by [Lacoste et al.](https://proceedings.mlr.press/v32/lacoste14.html), assign an independent exponential weight to each development row, group or block of seven observed time units on every draw. Reuse out-of-fold predictions. All examples in a group share one weight. Compute the pooled metric on each draw. Split votes equally across candidates within 1e-12 of the optimum. The resulting shares weight the forecasts. Use probability means for classification, arithmetic means for RMSE, log-space means for log errors and a weighted mean cutoff for F1. Averaging the F1 cutoffs is equivalent to thresholding the mean signed margin at zero. Check the exported rule independently. This finite-grid adaptation is experimental.
@@ -105,7 +105,7 @@ Codex chose twice from the original grid. The resampled policy could combine the
 
 ## C97 · Separate the operating point from the model
 
-After grading, `python -m superml diagnose RUN` verifies the saved scores, labels, choices, row order and predictions. It runs without opening a pickle or changing a model. Each paired draw uses the same held rows for all methods. It recomputes each metric before taking the difference. A positive gain always favors the selected method. The ordinary Codex comparator is the mean of two separately graded choices. Averaging the probabilities first would test a different competitor.
+After grading, `python -m rigorml diagnose RUN` verifies the saved scores, labels, choices, row order and predictions. It runs without opening a pickle or changing a model. Each paired draw uses the same held rows for all methods. It recomputes each metric before taking the difference. A positive gain always favors the selected method. The ordinary Codex comparator is the mean of two separately graded choices. Averaging the probabilities first would test a different competitor.
 
 For binary F1, take exactly the exported probabilities and compare the selected decision with the standard 0.50 cutoff. This isolates the operating point even when the learner or mixture also changed.
 

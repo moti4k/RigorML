@@ -28,9 +28,9 @@ The [sensitivity check](repair/overlap.json) kept the same model choices. It ref
 
 ## Why the second wave matters
 
-1. **First attempt.** Preserve initial out-of-fold probabilities before researching the correction. In the first 40 series tasks 268 of 1,152 errors had model confidence of at least 0.9. Small training sets and fixed coordinate features suggested testing sensitivity to motif location. Confidence alone cannot diagnose its cause. [Initial receipt](repair/first.json) · [commit](https://github.com/moti4k/superml/commit/d03b7ab)
-2. **Alternative mechanisms.** Measure local contrasts with multiple spacings, maxima, peak positions and the fraction of outputs above thresholds fit within each training fold. Add first differences in a separate candidate. On tables test 160 extremely randomized trees. Include a half mixture with the linear probabilities. [Decision record](repair/choices.json) · [commit before grading](https://github.com/moti4k/superml/commit/dee5c8c)
-3. **A policy hypothesis.** On the first 40 waveforms the fixed levels-plus-changes model scored 90.18%, above the adaptive 89.30%. On tables adaptation beat the fixed forest. Freeze a specialized rule and its opposite on 36 additional tasks. [Rule](repair/transfer/policy.json) · [commit before grading](https://github.com/moti4k/superml/commit/42ed87e)
+1. **First attempt.** Preserve initial out-of-fold probabilities before researching the correction. In the first 40 series tasks 268 of 1,152 errors had model confidence of at least 0.9. Small training sets and fixed coordinate features suggested testing sensitivity to motif location. Confidence alone cannot diagnose its cause. [Initial receipt](repair/first.json) · [commit](https://github.com/moti4k/RigorML/commit/d03b7ab)
+2. **Alternative mechanisms.** Measure local contrasts with multiple spacings, maxima, peak positions and the fraction of outputs above thresholds fit within each training fold. Add first differences in a separate candidate. On tables test 160 extremely randomized trees. Include a half mixture with the linear probabilities. [Decision record](repair/choices.json) · [commit before grading](https://github.com/moti4k/RigorML/commit/dee5c8c)
+3. **A policy hypothesis.** On the first 40 waveforms the fixed levels-plus-changes model scored 90.18%, above the adaptive 89.30%. On tables adaptation beat the fixed forest. Freeze a specialized rule and its opposite on 36 additional tasks. [Rule](repair/transfer/policy.json) · [commit before grading](https://github.com/moti4k/RigorML/commit/42ed87e)
 4. **Failure to transfer.** The specialized rule scored 78.06% against 78.59% for its opposite, with 9 wins, 18 ties and 9 losses. The new waveform comparison reversed direction, 77.19% fixed versus 78.06% adaptive. Keep both options available. A routing rule needs another independent comparison before promotion.
 
 The transform is a compact independent variant inspired by [ROCKET](https://arxiv.org/abs/1910.13051), [MiniRocket](https://arxiv.org/abs/2012.08791) and [MultiRocket](https://arxiv.org/abs/2102.00457). See the [MiniRocket code](https://github.com/angus924/minirocket/blob/main/code/minirocket.py) and [MultiRocket implementation](https://github.com/ChangWeiTan/MultiRocket). We use 16 nine-point contrasts and at most five dilations. Adding changes also increases feature count, so the effect of differencing alone remains open. The table comparison follows questions about irregular inputs and the value of tuning raised by [Grinsztajn et al.](https://arxiv.org/abs/2207.08815) and [McElfresh et al.](https://arxiv.org/abs/2305.02997). The trials here evaluate a different tree estimator.
@@ -38,7 +38,7 @@ The transform is a compact independent variant inspired by [ROCKET](https://arxi
 ## Use on an independent-row classification task
 
 ```bash
-python -m superml repair fit.csv new-run --target label --kind series \
+python -m rigorml repair fit.csv new-run --target label --kind series \
   --independent-rows --predict unlabeled.csv
 python -m benchmarks.system.repair_report
 ```

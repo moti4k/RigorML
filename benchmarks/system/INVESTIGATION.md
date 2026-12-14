@@ -9,11 +9,11 @@
 With Python 3.12 and the [pinned packages](../../ml_system/requirements.txt), run these from the checkout. This example assumes that customers are independent sources, `record_id` is a row key, and `cancelled` is a categorical label.
 
 ```bash
-python -m superml investigate "Predict cancellation for new customers" \
+python -m rigorml investigate "Predict cancellation for new customers" \
   --csv development.csv --target cancelled --task classification --metric log_loss \
   --group customer_id --id record_id --k 5 --html study.html > plan.json
 
-python -m superml probe --plan plan.json --csv development.csv \
+python -m rigorml probe --plan plan.json --csv development.csv \
   --group customer_id --html results.html > results.json
 ```
 
@@ -28,7 +28,7 @@ Use `--exclude` repeatedly for the current challenge and its aliases. Use `--no-
 ### Time-ordered data
 
 ```bash
-python -m superml investigate "Forecast next-day store demand" \
+python -m rigorml investigate "Forecast next-day store demand" \
   --csv history.csv --target demand --task regression --metric rmse \
   --time date --group store --available target-history --k 6 > temporal.json
 ```
@@ -79,7 +79,7 @@ The added summary tied plain on nine tasks and lost on one. Its mean paired accu
 
 - The subject was `gpt-6.3-astra` under Codex CLI 0.177.3, low reasoning effort. One structured choice per anonymized case. Each call covered ten cases. Two seeds, two menu orders and three conditions produced 120 decisions. There was no tool use, solution-code retrieval, or held score feedback during selection. This measures a constrained planning decision. It does not evaluate unrestricted coding agents, the entire new archive, or MLE-bench placement.
 - Costs differed in input tokens and wall time. Sharing identical task, split, seed and recipe fits reduced 1,200 logical fits to 224 physical fits. Another 53 fits isolated the effects of L2 and interactions. All 76 refitted label vectors matched their archived digests. Both interaction fits on task 1475 reached the iteration cap. Neither was an agent-selected final model.
-- Against the linear control, pair products improved accuracy on 8/10 tasks by a mean 2.0073 pp across all ten. The interval included zero. Mean log loss worsened by 0.30491. Use `python -m superml measured interactions` to inspect every reversal. Stronger regularization lost about 0.315 pp on average.
+- Against the linear control, pair products improved accuracy on 8/10 tasks by a mean 2.0073 pp across all ten. The interval included zero. Mean log loss worsened by 0.30491. Use `python -m rigorml measured interactions` to inspect every reversal. Stronger regularization lost about 0.315 pp on average.
 - We average both orderings and seeds within a task. Intervals use 20,000 paired resamples of the ten tasks. Each task contributes once. Two splits from the same task do not create two independent experiments.
 
 [Prompts](planning-c86-prompts.json.gz) · [Choices and usage](planning-c86-votes.json) · [Prediction digests and fit counts](planning-c86-results.json) · [Paired summary](planning-c86-summary.json)
@@ -87,7 +87,7 @@ The added summary tied plain on nine tasks and lost on one. Its mean paired accu
 ### Optional ten-fit pilot
 
 ```bash
-python -m superml pilot --csv development.csv --target cancelled \
+python -m rigorml pilot --csv development.csv --target cancelled \
   --group customer_id --id record_id --predict inputs.csv --out labels.csv
 ```
 
@@ -100,11 +100,11 @@ C87 reused the 20 task/seed panels. The average was selected seven times. Accura
 The first command below downloads public data. Subsequent evaluation uses the recorded choices, so no account or model calls are needed. Compare the JSON with the receipts linked above.
 
 ```bash
-python -m benchmarks.system.planning_c86 .superml-runs/panel --fetch
-python -m benchmarks.system.planning_c86 .superml-runs/panel --votes benchmarks/system/planning-c86-votes.json
-python -m benchmarks.system.planning_c86 .superml-runs/panel --report .superml-runs/panel/results.json
-python -m benchmarks.system.planning_race .superml-runs/panel .superml-runs/panel/race.json
-python -m benchmarks.system.probe_c88 .superml-runs/panel --html balance.html
+python -m benchmarks.system.planning_c86 .rigorml-runs/panel --fetch
+python -m benchmarks.system.planning_c86 .rigorml-runs/panel --votes benchmarks/system/planning-c86-votes.json
+python -m benchmarks.system.planning_c86 .rigorml-runs/panel --report .rigorml-runs/panel/results.json
+python -m benchmarks.system.planning_race .rigorml-runs/panel .rigorml-runs/panel/race.json
+python -m benchmarks.system.probe_c88 .rigorml-runs/panel --html balance.html
 ```
 
 ## Research basis

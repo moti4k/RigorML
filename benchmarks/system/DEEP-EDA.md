@@ -11,30 +11,30 @@ A weak relationship between one column and the target can hide a strong interact
 Install the [Python environment](../../README.md#run-a-real-experiment) and run these commands from the checkout. The demo needs no downloads.
 
 ```bash
-python -m superml eda demo .superml-runs/eda
-python -m superml eda verify .superml-runs/eda
-python -m superml ideas rank "Model demand with promotions" \
-  --proposals .superml-runs/eda/proposals.json --limit 6 --json
+python -m rigorml eda demo .rigorml-runs/eda
+python -m rigorml eda verify .rigorml-runs/eda
+python -m rigorml ideas rank "Model demand with promotions" \
+  --proposals .rigorml-runs/eda/proposals.json --limit 6 --json
 ```
 
-Open `.superml-runs/eda/report.html`. In this **synthetic** demand example the discount effect changes with traffic. A reference fitted on discovery rows gets about 9.33 RMSE on audit. Adding both marginal bins gets about 9.32. Adding the joint bins and product gets about 3.52. Check *Comparisons* to see whether the product alone could explain the improvement. The simulator makes this interaction deliberately strong.
+Open `.rigorml-runs/eda/report.html`. In this **synthetic** demand example the discount effect changes with traffic. A reference fitted on discovery rows gets about 9.33 RMSE on audit. Adding both marginal bins gets about 9.32. Adding the joint bins and product gets about 3.52. Check *Comparisons* to see whether the product alone could explain the improvement. The simulator makes this interaction deliberately strong.
 
-[![Deep EDA report with the simulated example](../../assets/deep-eda.png)](https://github.com/moti4k/superml/releases/download/v1.5.0/SuperML-1.5-EDA.html)
+[![Deep EDA report with the simulated example](../../assets/deep-eda.png)](https://github.com/moti4k/RigorML/releases/download/v1.5.0/SuperML-1.5-EDA.html)
 
 ## Choose the split
 
 Declare the deployment unit first. Choose one of these examples and substitute your own fields and a new output directory.
 
 ```bash
-python -m superml eda scan sample.csv runs/independent \
+python -m rigorml eda scan sample.csv runs/independent \
   --task classification --target churn --metric log_loss \
   --split iid --drop row_id --categorical plan_code
 
-python -m superml eda scan customers.csv runs/customers \
+python -m rigorml eda scan customers.csv runs/customers \
   --task regression --target cost --metric mae \
   --split group --group account --drop invoice_id
 
-python -m superml eda scan orders.csv runs/later \
+python -m rigorml eda scan orders.csv runs/later \
   --task regression --target demand --metric rmse --split time \
   --time observed_at --series store_id --gap 7 --drop settled_price
 ```
@@ -58,7 +58,7 @@ The local reader accepts an uncompressed UTF-8 CSV up to 256 MiB with unique hea
 | Audit | A final development partition for the fixed decision | Reference and policy scores, direction of subgroup effects and an interval for the attempted change |
 | Follow-up | Check rows for component diagnostics | Smaller candidate explanations for a new experiment |
 
-The two digests record the computational sequence. A single-process scan can access its input table. For stronger isolation, keep a separate evaluator and a private final test. The release study [published its decisions before grading](https://github.com/moti4k/superml/commit/8ced129).
+The two digests record the computational sequence. A single-process scan can access its input table. For stronger isolation, keep a separate evaluator and a private final test. The release study [published its decisions before grading](https://github.com/moti4k/RigorML/commit/8ced129).
 
 ### Reference and feature search
 
@@ -102,11 +102,11 @@ Export the layout on the exact development file you will analyze. The included [
 ```bash
 mkdir -p runs
 python -c 'from ml_system.eda import demonstration; demonstration()[0].to_csv("runs/development.csv", index=False, mode="x")'
-python -m superml eda layout runs/development.csv runs/plan.csv \
+python -m rigorml eda layout runs/development.csv runs/plan.csv \
   --target demand --task regression --split iid
 python examples/eda/forecast.py runs/development.csv runs/plan.csv runs/pred.csv \
   --target demand --features traffic temperature discount stock
-python -m superml eda scan runs/development.csv runs/external \
+python -m rigorml eda scan runs/development.csv runs/external \
   --target demand --task regression --split iid --predictions runs/pred.csv
 ```
 
@@ -117,7 +117,7 @@ python -m superml eda scan runs/development.csv runs/external \
 
 ## Keep the evidence
 
-Each run needs a new directory. The CLI outputs a receipt. Store it separately, then run `python -m superml eda verify DIRECTORY --expect RECEIPT`. Without a trusted original digest, verification checks local consistency only.
+Each run needs a new directory. The CLI outputs a receipt. Store it separately, then run `python -m rigorml eda verify DIRECTORY --expect RECEIPT`. Without a trusted original digest, verification checks local consistency only.
 
 | File | Purpose |
 |---|---|
@@ -131,7 +131,7 @@ Column names, aggregate diagnostics and tokens can be sensitive. Review generate
 
 ## What changed on 62 datasets
 
-[Download the interactive study](https://github.com/moti4k/superml/releases/download/v1.5.0/SuperML-1.5-study.html) · [Frozen protocol](deep15/protocol.json) · [Decisions](deep15/freeze.json) · [Raw scores](deep15/grade.json) · [Per-task changes](deep15/summary.json)
+[Download the interactive study](https://github.com/moti4k/RigorML/releases/download/v1.5.0/SuperML-1.5-study.html) · [Frozen protocol](deep15/protocol.json) · [Decisions](deep15/freeze.json) · [Raw scores](deep15/grade.json) · [Per-task changes](deep15/summary.json)
 
 We reused 54 classification and eight regression datasets from earlier SuperML studies. The [pinned PMLB snapshot](https://github.com/EpistasisLab/pmlb/tree/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68) was verified by archive digest. Each table contributed up to 2,400 rows and two splits. The script masked audit targets after validating class support, froze decisions for all 124 splits, and graded them in a separate invocation. All 62 datasets were eligible.
 
@@ -170,19 +170,19 @@ The missing-value case illustrates a misleading attribution. On the ten guarded 
 From the repository root, recompute the frozen summary without downloading data. Use a fresh directory for each replay. The code creates new outputs exclusively and refuses to replace an earlier run.
 
 ```bash
-mkdir -p .superml-runs/replay
-cp benchmarks/system/deep15/{freeze,grade}.json .superml-runs/replay/
-python -m benchmarks.system.deep15_run summary --out .superml-runs/replay
-diff -u benchmarks/system/deep15/summary.json .superml-runs/replay/summary.json
-python -m benchmarks.release.deep_eda .superml-runs/study.html
+mkdir -p .rigorml-runs/replay
+cp benchmarks/system/deep15/{freeze,grade}.json .rigorml-runs/replay/
+python -m benchmarks.system.deep15_run summary --out .rigorml-runs/replay
+diff -u benchmarks/system/deep15/summary.json .rigorml-runs/replay/summary.json
+python -m benchmarks.release.deep_eda .rigorml-runs/study.html
 python -m unittest benchmarks.system.tests.test_deep_eda
 ```
 
 A full replay downloads the public archives if missing and checks every SHA-256. Inspect the dataset terms for your use. Raw tables are excluded from the release. The recorded run used Linux, Python 3.11.15, NumPy 2.2.6, pandas 2.3.3, SciPy 1.16.3 and scikit-learn 1.7.2. The release tests also exercise Python 3.12. Numerical, parser or dependency changes can alter fitted coefficients and hash values.
 
 ```bash
-out=.superml-runs/refit
-raw=.superml-runs/pmlb
+out=.rigorml-runs/refit
+raw=.rigorml-runs/pmlb
 python -m benchmarks.system.deep15_run freeze --out "$out" --raw "$raw" --workers 2
 python -m benchmarks.system.deep15_run grade --out "$out" --raw "$raw" --workers 2
 python -m benchmarks.system.deep15_run summary --out "$out"

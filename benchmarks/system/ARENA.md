@@ -1,6 +1,6 @@
 # Lab Arena
 
-[Quickstart](../../README.md) · [Study protocol](arena16/PROTOCOL.md) · [Scores](../../BENCHMARKS.md#lab-arena) · [Interactive results](https://github.com/moti4k/superml/releases/download/v1.6.0/SuperML-1.6-Arena.html) · [Machine-readable example](../../examples/arena/workflow.json)
+[Quickstart](../../README.md) · [Study protocol](arena16/PROTOCOL.md) · [Scores](../../BENCHMARKS.md#lab-arena) · [Interactive results](https://github.com/moti4k/RigorML/releases/download/v1.6.0/SuperML-1.6-Arena.html) · [Machine-readable example](../../examples/arena/workflow.json)
 
 Lab Arena takes a labeled CSV and a small JSON card. It trains strong starting models, finds errors on held-out training folds, tests concrete changes, locks the decision and reproduces the forecasts. Use it when your scoring and serving conditions match the supported tasks below. The default path is local and requires no API key.
 
@@ -11,12 +11,12 @@ Use the [core environment](../../README.md#run-a-real-experiment) from the repos
 ```bash
 work=$(mktemp -d)
 python examples/arena/make.py "$work"
-python -m superml lab arena run "$work/run" "$work/train.csv" examples/arena/card.json \
+python -m rigorml lab arena run "$work/run" "$work/train.csv" examples/arena/card.json \
   --stop freeze > "$work/receipt.json"
 key=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["receipt"])' "$work/receipt.json")
-python -m superml lab arena grade "$work/run" "$work/train.csv" --expect "$key"
-python -m superml lab arena verify "$work/run" "$work/train.csv" --expect "$key"
-python -m superml lab arena predict "$work/run" "$work/train.csv" "$work/query.csv" "$work/predictions.csv" --expect "$key"
+python -m rigorml lab arena grade "$work/run" "$work/train.csv" --expect "$key"
+python -m rigorml lab arena verify "$work/run" "$work/train.csv" --expect "$key"
+python -m rigorml lab arena predict "$work/run" "$work/train.csv" "$work/query.csv" "$work/predictions.csv" --expect "$key"
 ```
 
 Open `$work/run/report.html`. In the example the supplied model scored 0.35201 log loss, the stronger starter 0.26261 and the selected blend 0.24302 on 92 unseen batches. These are synthetic data. Changing the data or implementation can change the decision. Use `--backup` on predict for the original model. Without `--stop freeze` the run grades immediately and prints the receipt as part of the summary.
@@ -89,7 +89,7 @@ The caps are 900 search rows and 5,000 total rows, 16–128 columns for waveform
 
 Only the two hosted options require a logged-in CLI. They send aggregate fit statistics, method descriptions and optionally public references to the selected host. No raw CSV, column names, source IDs of the task or held scores are included by this adapter. Consider whether aggregates or retrieved sources are sensitive before enabling hosting. `--library` adds an offline semantic lookup, excluding the named family and any `exclude` aliases, to the research packet. In offline mode the matches are available to review in `proposals.json`. `--model` chooses a CLI model. A failed hosted call falls back to the starter portfolio and is recorded as such.
 
-To keep measured development evidence, run `python -m superml lab arena remember "$work/run" "$work/train.csv" "$work/memory.jsonl" --expect "$key"`. On a new task pass `--memory PATH` to inspect prior wins, harms and unclear effects under a matched metric, model and error profile. `--experimental-transfer` opts into reordering adaptive or uniform trials. The initial transfer test had two harmful changes and no wins. Leave ranking in observation mode until independently validated. Avoiding repetition of a single source is the caller's responsibility when family aliases are ambiguous.
+To keep measured development evidence, run `python -m rigorml lab arena remember "$work/run" "$work/train.csv" "$work/memory.jsonl" --expect "$key"`. On a new task pass `--memory PATH` to inspect prior wins, harms and unclear effects under a matched metric, model and error profile. `--experimental-transfer` opts into reordering adaptive or uniform trials. The initial transfer test had two harmful changes and no wins. Leave ranking in observation mode until independently validated. Avoiding repetition of a single source is the caller's responsibility when family aliases are ambiguous.
 
 ## Read the artifacts
 
@@ -105,7 +105,7 @@ The receipt detects changes relative to a separately saved hash. This is a trust
 
 ## Execution sensitivity
 
-Run `python -m superml execution /path/to/archives benchmarks/system/loops/markets.json output.json --cost 0.001`. The [manifest](loops/markets.json) pins 40 five-minute historical Polymarket windows from [the public archive](https://huggingface.co/datasets/predict-quant/poly-btc-orderbook). Supply the verified ZIPs separately, following the [data instructions](LOOPS.md#execution). No live order interface is involved.
+Run `python -m rigorml execution /path/to/archives benchmarks/system/loops/markets.json output.json --cost 0.001`. The [manifest](loops/markets.json) pins 40 five-minute historical Polymarket windows from [the public archive](https://huggingface.co/datasets/predict-quant/poly-btc-orderbook). Supply the verified ZIPs separately, following the [data instructions](LOOPS.md#execution). No live order interface is involved.
 
 The probe measures equal-price sell volume in the next two seconds conditional on a fresh book and an unchanged bid at arrival. It changes latency (250/550 ms), assumed queue ahead (0.5/1/1.5 times displayed volume) and subsequent midpoint horizon (250/1,000 ms). The forecast uses only decision-time inputs. A fixed high-probability threshold is learned in the earlier windows. A hypothetical per-unit cost is deducted from the conditional mark only. The optional `available_at` helper aligns a second feed as of decision time while respecting receipt time, source delay, late updates and a freshness bound.
 

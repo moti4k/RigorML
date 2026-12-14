@@ -14,7 +14,7 @@ Use the [research protocol](references/fieldwork.md) for every new task. Investi
 
 ## Read past the abstract
 
-Use [paired paper reviews](../../benchmarks/system/PAPERS.md) where applicable. Open the relevant methods, ablations and limitations. Identify the most informative negative result and the assumption most likely to fail here. Check the original population, reference, evaluation unit and budget. A locator confirms where text occurs. Verify what the table actually compares before transferring a claim. Use `python -m superml papers TOPIC` and register a separate, unmeasured test. Keep task-specific sources out of blind attempts.
+Use [paired paper reviews](../../benchmarks/system/PAPERS.md) where applicable. Open the relevant methods, ablations and limitations. Identify the most informative negative result and the assumption most likely to fail here. Check the original population, reference, evaluation unit and budget. A locator confirms where text occurs. Verify what the table actually compares before transferring a claim. Use `python -m rigorml papers TOPIC` and register a separate, unmeasured test. Keep task-specific sources out of blind attempts.
 
 ## Research what the reference missed
 
@@ -24,7 +24,7 @@ Read the coverage and field availability notes before interpreting a [diagnostic
 
 In the research branch, describe the observation, paraphrase it in terms of its cause and try a different domain with the same constraint. Use [semantic retrieval](../../benchmarks/system/SEMANTIC.md) with all held-out origins excluded. Check what each source actually measured and which assumption may fail here. Inspect linked code sites when allowed. Treat an unverified edge as a lead. If the results disagree, derive a discriminating experiment. Keep these notes out of the independent branch until both proposals are sealed.
 
-For a reader who should form an independent interpretation, use `python -m superml ideas evidence "task" --exclude FAMILY --json`. This packet omits priority scores, proposed tests and author rankings. Check the original passage for failed attempts and scope. Seal the reader's proposed mechanism before revealing the [ranked queue](../../benchmarks/system/IDEAS.md).
+For a reader who should form an independent interpretation, use `python -m rigorml ideas evidence "task" --exclude FAMILY --json`. This packet omits priority scores, proposed tests and author rankings. Check the original passage for failed attempts and scope. Seal the reader's proposed mechanism before revealing the [ranked queue](../../benchmarks/system/IDEAS.md).
 
 ## Investigate mechanisms
 
@@ -36,7 +36,7 @@ Use public and authorized private sources within their permissions. A social pos
 
 ## Use and extend the evidence catalog
 
-When outside examples are allowed, search `python -m superml solutions "task" --exclude SLUG` before reading code. Omit the flag for unrestricted work. Compare a paper, a team report and a matched local result when available. Keep each claim at its actual evidence level. [Find ranked approaches](../../benchmarks/campaign/SOLUTIONS.md).
+When outside examples are allowed, search `python -m rigorml solutions "task" --exclude SLUG` before reading code. Omit the flag for unrestricted work. Compare a paper, a team report and a matched local result when available. Keep each claim at its actual evidence level. [Find ranked approaches](../../benchmarks/campaign/SOLUTIONS.md).
 
 When the research modules are available, search the bundled evidence index with `python -m ml_system.campaign.research_index search 'task and mechanism' --available capability`. Supply missing capabilities with `--unavailable`. Use `method ID` to inspect fit conditions, implementation, the control and source locations. Use `pipeline CONTEST RANK` for dependencies between stages. Exclude the evaluated competition with `--exclude CONTEST` when the experiment requires source blindness.
 
@@ -44,7 +44,7 @@ Use `python -m ml_system.campaign.ideas --profile profile.json --source paper` f
 
 If coverage is sparse, search by task family, learning mechanism and deployment constraint. `python -m ml_system.campaign.literature 'public research keywords'` returns bibliographic metadata from Crossref. Read the original reports before recording findings. Record conflicting results and budget differences, and register separate local controls for the useful claims. For a solution-blind benchmark, avoid adding papers that contain a solution to the exact evaluation task.
 
-When local results are available, run `python -m superml brief "task and metric" --with-trials --json`. Use `--exclude SOURCE` for held tasks and known aliases. Check both the matched control and negative outcomes. An observed comparison applies to the recorded split, sample and compute budget. Verify the proposed method on the current task. For blind work, inspect source provenance before sharing any records with the solving agent.
+When local results are available, run `python -m rigorml brief "task and metric" --with-trials --json`. Use `--exclude SOURCE` for held tasks and known aliases. Check both the matched control and negative outcomes. An observed comparison applies to the recorded split, sample and compute budget. Verify the proposed method on the current task. For blind work, inspect source provenance before sharing any records with the solving agent.
 
 ## Forecasting and execution
 
@@ -54,13 +54,13 @@ For market tasks record event, receipt, decision, arrival and outcome availabili
 
 ## Find counterexamples and inspect implementation
 
-For a new task, state what evidence would change the decision before reading a notebook. Check `python -m superml effects "mechanism"` for positive, negative and unclear observations on separate panels. Check `python -m superml notebooks --patterns --method features:tfidf --length 3` with an appropriate method label to locate directed paths. Open the sources and inspect where encoders fit, where labels enter, what reaches inference and which controls the team actually ran. Use `--exclude` for each known held source. Frequencies measure coverage. They cannot establish effectiveness.
+For a new task, state what evidence would change the decision before reading a notebook. Check `python -m rigorml effects "mechanism"` for positive, negative and unclear observations on separate panels. Check `python -m rigorml notebooks --patterns --method features:tfidf --length 3` with an appropriate method label to locate directed paths. Open the sources and inspect where encoders fit, where labels enter, what reaches inference and which controls the team actually ran. Use `--exclude` for each known held source. Frequencies measure coverage. They cannot establish effectiveness.
 
-For tabular data, follow the [investigation workflow](../../benchmarks/system/INVESTIGATION.md) to relate this evidence to the observed sample. Use `python -m superml measured interactions` or the corresponding registered intervention for earlier local gains and losses. Keep the assessment set closed during exploration.
+For tabular data, follow the [investigation workflow](../../benchmarks/system/INVESTIGATION.md) to relate this evidence to the observed sample. Use `python -m rigorml measured interactions` or the corresponding registered intervention for earlier local gains and losses. Keep the assessment set closed during exploration.
 
 ## Choose a reading budget
 
-When the eligible catalogue fits the context, compare reading every card against a shortlist. Export with `python -m superml readall "question" --exclude SLUG --output reading.json`. Give the reader just the request and instructions. Check cited sources and unmet requirements after decoding. Keep abstention possible. Use neural pruning only after verifying candidate recall on representative tasks. A ranking improvement still needs a downstream comparison at the same fit budget. See the [reading experiment](../../benchmarks/system/READERS.md).
+When the eligible catalogue fits the context, compare reading every card against a shortlist. Export with `python -m rigorml readall "question" --exclude SLUG --output reading.json`. Give the reader just the request and instructions. Check cited sources and unmet requirements after decoding. Keep abstention possible. Use neural pruning only after verifying candidate recall on representative tasks. A ranking improvement still needs a downstream comparison at the same fit budget. See the [reading experiment](../../benchmarks/system/READERS.md).
 
 For an independent idea, translate a distant mechanism into an exact operator with a measurable signature, availability time, a failure condition and an ablation that removes only that operator. In Lab use `--analogy` on A and consider `--read-all` on B with an explicit hosted engine. Preserve A's separation from external ideas. Prior exposure and a plausible analogy do not establish novelty.
 

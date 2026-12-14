@@ -53,9 +53,9 @@ Final predictions matched element by element for every light/full pair. The read
 ## Use the two modes deliberately
 
 ```bash
-python -m superml readall "How can I handle recurring users at an unseen site?" \
+python -m rigorml readall "How can I handle recurring users at an unseen site?" \
   --exclude otto-recommender-system --output cards.json
-python -m superml lab run work/run train.csv config.json --family new-sites \
+python -m rigorml lab run work/run train.csv config.json --family new-sites \
   --engine codex --read-all --analogy
 ```
 

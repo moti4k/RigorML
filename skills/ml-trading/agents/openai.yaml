@@ -1,4 +1,4 @@
 interface:
-  display_name: "SuperML Trading Research"
+  display_name: "RigorML Trading Research"
   short_description: "Test market forecasts and execution assumptions"
   default_prompt: "Use $ml-trading to compare my trading hypothesis with a matched control after costs."

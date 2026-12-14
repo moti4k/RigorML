@@ -280,12 +280,12 @@ def html(plan, outcomes=None):
     status = "development results" if outcomes is not None else plan["status"]
     out = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">',
            '<link rel="icon" href="data:,">',
-           '<title>SuperML · Development review</title><style>body{font:16px/1.5 system-ui;color:#172d40;'
+           '<title>RigorML · Development review</title><style>body{font:16px/1.5 system-ui;color:#172d40;'
            'max-width:980px;margin:3em auto;padding:0 1em}h2{border-top:2px solid #16665c;padding-top:1em}'
            'summary{cursor:pointer;padding:7px}b{color:#17665e}table{width:100%;text-align:left}td{padding:4px}'
            'i{background:#207969;display:inline-block;width:7%;margin-right:1px}article{padding:0 1em;'
            'border-left:3px solid #ccdfe0}small{overflow-wrap:anywhere}strong{color:#a73513}</style></head><body>',
-           f'<b>SuperML · {e(status)}</b><h1>{e(plan["task"])}</h1>',
+           f'<b>RigorML · {e(status)}</b><h1>{e(plan["task"])}</h1>',
            f'<small>{e(plan["plan_sha256"])}</small><h2>1. Research</h2>']
     out.append(f'<p>Target <b>{e(plan["target"])}</b> · {e(plan["objective"])} · {e(plan["metric"])}</p>')
     if outcomes is not None:

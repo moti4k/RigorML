@@ -1,4 +1,4 @@
-"""Run SuperML against a CSV task contract, or predict with its fitted artifact."""
+"""Run RigorML against a CSV task contract, or predict with its fitted artifact."""
 
 import argparse
 import hashlib

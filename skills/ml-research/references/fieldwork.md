@@ -13,14 +13,14 @@
 Run from the checkout. The command prepares query suggestions and a data plan on disk. The agent performs the searches with its permitted tools. A planned query has zero evidentiary weight.
 
 ```bash
-python -m superml research start "repeated model selection small samples" .superml-runs/review --data thin
-python -m superml research record .superml-runs/review papers counter \
+python -m rigorml research start "repeated model selection small samples" .rigorml-runs/review --data thin
+python -m rigorml research record .rigorml-runs/review papers counter \
   "Optimizing a noisy validation criterion can overfit it." \
   --origin "Cawley and Talbot 2010" --locator "Abstract and model selection experiments" \
   --url https://jmlr.org/papers/v11/cawley10a.html \
   --limit "The impact depends on the variance of this evaluator." \
   --test "Freeze choices at 1, 4, 8 and 16 trials and grade together once."
-python -m superml research audit .superml-runs/review
+python -m rigorml research audit .rigorml-runs/review
 ```
 
 Use `--mode blind` to suppress external queries and refuse evidence imports. A later permitted review gets a separate folder. Use `--mode offline` to document permitted local copies by canonical link. Keep a receipt digest outside the folder and supply `--expect DIGEST` during review. A local chain alone cannot authenticate its author.

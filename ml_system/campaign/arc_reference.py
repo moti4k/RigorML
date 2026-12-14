@@ -1,4 +1,4 @@
-"""Replay a pinned AlexNot solver on the same blinded inputs as SuperML C17."""
+"""Replay a pinned AlexNot solver on the same blinded inputs as RigorML C17."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor

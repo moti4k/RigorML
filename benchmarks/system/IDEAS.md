@@ -1,6 +1,6 @@
 # Which idea should the agent try next?
 
-[Home](../../README.md) · [Examples](../../examples/ideas) · [Study](#what-happened-on-held-out-data) · [Replay](#reproduce) · [Offline viewer](https://github.com/moti4k/superml/releases/download/v1.4.0/SuperML-1.4-report.html)
+[Home](../../README.md) · [Examples](../../examples/ideas) · [Study](#what-happened-on-held-out-data) · [Replay](#reproduce) · [Offline viewer](https://github.com/moti4k/RigorML/releases/download/v1.4.0/SuperML-1.4-report.html)
 
 Keep your first solution. Ask a second reader to design an alternative from observations. Use a ranked list to decide which experiment earns compute. Keep the final test closed until you have a decision.
 
@@ -10,9 +10,9 @@ From a checkout with the [core environment](../../README.md#run-a-real-experimen
 
 ```bash
 task="Predict weekly demand for new stores with promotions known seven days ahead"
-python -m superml ideas fresh "$task" --json
-python -m superml ideas evidence "$task" --exclude m5-forecasting-accuracy --limit 6 --json
-python -m superml ideas rank "$task" --exclude m5-forecasting-accuracy --limit 6 --json
+python -m rigorml ideas fresh "$task" --json
+python -m rigorml ideas evidence "$task" --exclude m5-forecasting-accuracy --limit 6 --json
+python -m rigorml ideas rank "$task" --exclude m5-forecasting-accuracy --limit 6 --json
 ```
 
 | Packet | What the agent gets | What to save |
@@ -33,10 +33,10 @@ Try this in a fresh directory. These example measurements are real. They come fr
 run=$(mktemp -d)
 demo=examples/ideas
 task="Numeric tabular classification with limited minority examples"
-python -m superml ideas rank "$task" --proposals "$demo/proposals.json" --limit 6
-python -m superml ideas record "$demo/lessons.json" --memory "$run/history.jsonl"
-python -m superml ideas audit --memory "$run/history.jsonl"
-python -m superml ideas rank "$task" --proposals "$demo/proposals.json" \
+python -m rigorml ideas rank "$task" --proposals "$demo/proposals.json" --limit 6
+python -m rigorml ideas record "$demo/lessons.json" --memory "$run/history.jsonl"
+python -m rigorml ideas audit --memory "$run/history.jsonl"
+python -m rigorml ideas rank "$task" --proposals "$demo/proposals.json" \
   --context "$demo/context.json" --memory "$run/history.jsonl" --limit 6 --json
 ```
 
@@ -55,11 +55,11 @@ A movement changes a queue score. A different record may still move past an unch
 For independent classification rows only, export one out-of-fold prediction from each contender for each unit. Supply the CSV header `unit,fold,label,original,proposal` in that order. Each fold must contain all classes. Use at least three folds. Use a stable, opaque unit ID. The command stores aggregate statistics and hashes in the ledger.
 
 ```bash
-mkdir -p .superml-runs
-python -m superml ideas compare development-oof.csv --margin 0.005
-python -m superml ideas compare development-oof.csv --margin 0.005 --independent-rows \
+mkdir -p .rigorml-runs
+python -m rigorml ideas compare development-oof.csv --margin 0.005
+python -m rigorml ideas compare development-oof.csv --margin 0.005 --independent-rows \
   --context examples/ideas/context.json --method proposed:forest \
-  --family my-task-v1 --memory .superml-runs/my-history.jsonl
+  --family my-task-v1 --memory .rigorml-runs/my-history.jsonl
 ```
 
 Replace the example context with your own. The comparison gate needs a pooled gain above the practical margin and positive movement on a majority of folds. The transfer gate also needs the paired uncertainty interval to clear the margin. A provisional local winner can therefore leave future priorities unchanged.
@@ -92,7 +92,7 @@ We collected **24 isolated Codex sessions** across two studies. Each session cov
 
 ### First study · different design spaces
 
-[Choices sealed before scoring](https://github.com/moti4k/superml/commit/e7116a6) · [Results by task](priority/results.json) · [Original recipes](priority_original.py)
+[Choices sealed before scoring](https://github.com/moti4k/RigorML/commit/e7116a6) · [Results by task](priority/results.json) · [Original recipes](priority_original.py)
 
 | Single proposal | Mean balanced accuracy |
 |---|---:|
@@ -106,7 +106,7 @@ The two menu policies differed on four tasks. The ordered one won three, lost on
 
 ### Follow-up · matched design space
 
-[Decisions](https://github.com/moti4k/superml/commit/b3717b5) · [Inner folds sealed before grading](https://github.com/moti4k/superml/commit/ce7fb5e) · [Full comparison](challenge/comparison.json)
+[Decisions](https://github.com/moti4k/RigorML/commit/b3717b5) · [Inner folds sealed before grading](https://github.com/moti4k/RigorML/commit/ce7fb5e) · [Full comparison](challenge/comparison.json)
 
 All policies could compose the same learners, transforms, class weights and parameters. Evidence contained historical numerical observations, no prewritten hypothesis. Ordering added a recommendation from the [same scoped memory mechanism](../../ml_system/idea_portfolio.py). The study tests this small numerical history. It does not measure the effect of reading all 7,216 records or the impact of author popularity.
 
@@ -122,7 +122,7 @@ The primary comparison gave both workflows an independent proposal plus one chal
 
 ### Regression · reading the actual catalogue
 
-[Initial decisions](https://github.com/moti4k/superml/commit/a60d1c9) · [Follow-up frozen before grading](https://github.com/moti4k/superml/commit/73ddc39) · [Source packets](reader116) · [Per-task results](reader116/results.json)
+[Initial decisions](https://github.com/moti4k/RigorML/commit/a60d1c9) · [Follow-up frozen before grading](https://github.com/moti4k/RigorML/commit/73ddc39) · [Source packets](reader116) · [Per-task results](reader116/results.json)
 
 Ten more isolated sessions covered eight numerical regression tasks with one decision per context per task. The independent solver saw only the task and training data description. A second solver saw four unranked observations. A third saw the queue with its candidate tests and priority scores. The last two contexts were repeated after separating target-incompatible analogies. Each context allowed exactly the same recipe grammar. The comparison changes the content, selection and presentation of evidence together.
 

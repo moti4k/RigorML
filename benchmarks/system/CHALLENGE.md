@@ -33,17 +33,17 @@ Write `contract.json` before fitting. The example uses one numeric target, chron
 ```
 
 ```bash
-python -m superml challenge start run --contract contract.json --csv train.csv \
+python -m rigorml challenge start run --contract contract.json --csv train.csv \
   --script benchmarks/system/challenge/control.py --idea "Calendar interactions from a forest"
-python -m superml challenge research run
-python -m superml challenge add run --name additive --recipe linear_onehot \
+python -m rigorml challenge research run
+python -m rigorml challenge add run --name additive --recipe linear_onehot \
   --origin independent --idea "Smoothing rare calendar states reduces variance"
-python -m superml challenge add run --name trees --recipe hist_ordinal \
+python -m rigorml challenge add run --name trees --recipe hist_ordinal \
   --origin data --idea "Thresholds can model demand peaks"
-python -m superml challenge decide run
-python -m superml challenge audit run
-python -m superml challenge predict run --csv future.csv --out predictions.csv
-python -m superml challenge predict run --csv future.csv --out original.csv --baseline
+python -m rigorml challenge decide run
+python -m rigorml challenge audit run
+python -m rigorml challenge predict run --csv future.csv --out predictions.csv
+python -m rigorml challenge predict run --csv future.csv --out original.csv --baseline
 ```
 
 Substitute the host's own `--script initial.py` for the example. Challengers can also supply `--script alternative.py`. Implement `fit(x, y, *, metric, seed)` with fold-local transforms and return a joblib-serializable object. Regression requires `predict`. Classification requires `predict_proba`, sorted `classes_` and one probability per class. Predictions follow input order. Use the same class and feature order at serving. The CSV adapter supports tabular and short text tasks with one target. It assumes rowwise predictions. For future entities first seen in the evaluation window, use a time split with a group key. See the [Lab contract](LAB.md#evaluation-contract). Stateful inference, retrieval, generation and raw images need a native evaluator with equivalent checks.

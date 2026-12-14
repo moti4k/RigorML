@@ -60,12 +60,12 @@ cat > "$work/config.json" <<'JSON'
   "folds": 3, "max_fits": 16, "seed": 42, "timeout": 300
 }
 JSON
-python -m superml lab run "$work/run" "$work/train.csv" "$work/config.json" \
+python -m rigorml lab run "$work/run" "$work/train.csv" "$work/config.json" \
   --family sensors --stop development
-python -m superml lab resume "$work/run"
-python -m superml lab verify "$work/run"
-python -m superml lab predict "$work/run" "$work/serve.csv" "$work/out.csv"
-python -m superml lab predict "$work/run" "$work/serve.csv" "$work/base.csv" --backup
+python -m rigorml lab resume "$work/run"
+python -m rigorml lab verify "$work/run"
+python -m rigorml lab predict "$work/run" "$work/serve.csv" "$work/out.csv"
+python -m rigorml lab predict "$work/run" "$work/serve.csv" "$work/base.csv" --backup
 paste "$work/out.csv" "$work/base.csv"
 ```
 
@@ -93,10 +93,10 @@ The hosted sessions start in separate scratch directories with read-only permiss
 ### Review generated code
 
 ```bash
-python -m superml lab run "$work/authored" "$work/train.csv" "$work/config.json" \
+python -m rigorml lab run "$work/authored" "$work/train.csv" "$work/config.json" \
   --family sensors --engine author
 # Review the returned draft files, frozen.json and the printed digest.
-python -m superml lab resume "$work/authored" --reviewed REVIEWED_SHA256
+python -m rigorml lab resume "$work/authored" --reviewed REVIEWED_SHA256
 ```
 
 The approved digest binds the complete proposal set. Check `fit(x, y, *, metric, seed)`, fold-local preprocessing, compute, file access and imports. Return a joblib-serializable estimator with `predict` for regression or `classes_` and `predict_proba` for classification. Reject inappropriate code. Changing a registered script requires a new run. Treat user controls and saved models as trusted executable inputs.
@@ -141,10 +141,10 @@ The versioned [policy registry](../../ml_system/evolution.py) uses a finite list
 
 ```bash
 python -m benchmarks.system.lab_canary "$work/rehearsal" --jobs 2
-python -m superml evolve status "$work/rehearsal/synthetic-only"
+python -m rigorml evolve status "$work/rehearsal/synthetic-only"
 # The generated plan.json illustrates the protocol. Replace all cases for real transfer.
-python -m superml evolve run "$work/study" approved-protocol.json --jobs 2 --replay
-python -m superml evolve status "$work/study"
+python -m rigorml evolve run "$work/study" approved-protocol.json --jobs 2 --replay
+python -m rigorml evolve status "$work/study"
 ```
 
 Use [the runnable protocol builder](lab_canary.py) for the exact structure. Each case contains `family`, an absolute `csv` path and a Lab `config`. Add `related` for aliases and derivatives. List development cases in `research` and new evaluation cases in each `cycles` entry with its `level` and `scope`. Set `purpose`, `minimum`, `severe` and a global `max_fits`. Count research once and evaluation twice. The protocol is hashed before work starts. A resumed run with the same registered inputs reuses completed rounds.

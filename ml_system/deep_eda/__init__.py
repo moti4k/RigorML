@@ -1,1 +1,1 @@
-"""SuperML development-only evidence, experiments and error diagnostics."""
+"""RigorML development-only evidence, experiments and error diagnostics."""

@@ -28,7 +28,7 @@ Place the five unmodified level-one ZIPs from the [sample page](https://php.lobs
 For a new instrument, supply one uninterrupted session in order. Columns are `seconds,bid,ask,bid_size,ask_size`. Use consistent price units, numeric seconds and a documented receive clock. The default horizon and step are one and five seconds.
 
 ```bash
-python -m superml microstudy book.csv --delay .1 --horizon 1 --step 5 --max-age 2 --fee-bps 0
+python -m rigorml microstudy book.csv --delay .1 --horizon 1 --step 5 --max-age 2 --fee-bps 0
 ```
 
 ## Can we predict observable actions?
@@ -36,7 +36,7 @@ python -m superml microstudy book.csv --delay .1 --horizon 1 --step 5 --max-age 
 Use only authorized observations with a well-defined risk set, including inactive decisions. Avoid collecting identities. An exchange tape of completed trades leaves rejected orders, hidden inventory and missing opportunities unresolved. It cannot establish an operator's policy or net return. The [imitation study](https://arxiv.org/abs/2110.01325) motivates checking observables separately from underlying intent.
 
 ```bash
-python -m superml behavior opportunities.csv --base spread --base volatility \
+python -m rigorml behavior opportunities.csv --base spread --base volatility \
   --extra queue_imbalance --complete-opportunities
 ```
 

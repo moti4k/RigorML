@@ -1,4 +1,4 @@
-# SuperML for Gemini CLI
+# RigorML for Gemini CLI
 
 Choose the skill for the current stage and read its instructions in the extension checkout.
 Use the project’s metric, data boundaries and compute limits. Include the evidence behind
@@ -20,5 +20,5 @@ each recommendation and record failed experiments as well as improvements.
   Source · `skills/ml-trading/SKILL.md`
 - **ml-verify** — Verify ML code, loss math, configurations, evaluation, and inference before expensive runs.
   Source · `skills/ml-verify/SKILL.md`
-- **using-superml** — Choose the next step for an ML task, from data inspection and research to training, evaluation and deployment.
-  Source · `skills/using-superml/SKILL.md`
+- **using-rigorml** — Choose the next step for an ML task, from data inspection and research to training, evaluation and deployment.
+  Source · `skills/using-rigorml/SKILL.md`

@@ -1,1 +1,1 @@
-"""SuperML Lab. A small, auditable research portfolio for a bounded computing budget."""
+"""RigorML Lab. A small, auditable research portfolio for a bounded computing budget."""

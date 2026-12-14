@@ -105,7 +105,7 @@ def command(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, prog="python -m superml ideas")
+    parser = argparse.ArgumentParser(description=__doc__, prog="python -m rigorml ideas")
     actions = parser.add_subparsers(dest="action", required=True)
     for act, help_text in [
         ("fresh", "Start independently, without a catalogue or history"),

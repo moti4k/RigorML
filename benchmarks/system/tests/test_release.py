@@ -11,6 +11,7 @@ import tempfile
 import unittest
 
 from benchmarks.release import compare
+import rigorml
 import superml
 
 
@@ -64,11 +65,40 @@ class ReleaseTests(unittest.TestCase):
     def test_no_partial_install_on_collision(self):
         with tempfile.TemporaryDirectory() as base:
             target = Path(base) / ".agents/skills"
-            owned = target / "using-superml"
+            owned = target / "using-rigorml"
             owned.mkdir(parents=True)
             with self.assertRaises(ValueError):
                 superml.link_skills(Path(base))
             self.assertEqual(list(target.iterdir()), [owned])
+
+    def test_cli_compatibility_and_brand(self):
+        self.assertIs(superml.main, rigorml.main)
+        self.assertIn("python -m rigorml", self.command("--help").stdout)
+        args = ["brief", "forecast", "--limit", "1", "--json"]
+        output = subprocess.check_output([sys.executable, "-S", "-m", "rigorml", *args],
+                                         cwd=rigorml.ROOT, text=True)
+        self.assertEqual(json.loads(output), json.loads(self.command(*args).stdout))
+
+    def test_rename_only_replaces_links_to_our_old_router(self):
+        with tempfile.TemporaryDirectory() as base, redirect_stdout(io.StringIO()):
+            target = Path(base) / ".agents/skills"
+            target.mkdir(parents=True)
+            legacy = target / "using-superml"
+            legacy.symlink_to(rigorml.ROOT / "skills/using-superml", target_is_directory=True)
+            other = target / "using-rigorml"
+            other.mkdir()
+            with self.assertRaises(ValueError):
+                rigorml.link_skills(Path(base))
+            self.assertTrue(legacy.is_symlink())
+            other.rmdir()
+            rigorml.link_skills(Path(base))
+            self.assertFalse(legacy.is_symlink())
+            self.assertTrue((other / "SKILL.md").is_file())
+            legacy.symlink_to(Path(base) / "another-checkout", target_is_directory=True)
+            rigorml.link_skills(Path(base))
+            superml.link_skills(Path(base), remove=True)
+            self.assertEqual(list(target.iterdir()), [legacy])
+            self.assertTrue(legacy.is_symlink())
 
     def test_ties_both_metric_directions_and_invalid_numbers(self):
         values = list(map(Decimal, ["0.13", "0.20", "0.20", "0.4", "0.5"]))
@@ -120,6 +150,9 @@ class ReleaseTests(unittest.TestCase):
         cursor = compare.read(root / ".cursor-plugin/plugin.json")
         gemini = compare.read(root / "gemini-extension.json")
         self.assertTrue((root / gemini["contextFileName"]).is_file())
+        self.assertEqual(claude["name"], "rigorml")
+        self.assertEqual(claude["repository"], "https://github.com/moti4k/RigorML")
+        self.assertEqual(compare.read(root / ".claude-plugin/marketplace.json")["name"], "rigorml")
         for manifest in (market, cursor, gemini):
             for key in ("name", "version", "description"):
                 self.assertEqual(manifest[key], claude[key])
@@ -127,6 +160,7 @@ class ReleaseTests(unittest.TestCase):
         context = json.loads(hook)["hookSpecificOutput"]
         self.assertEqual(context["hookEventName"], "SessionStart")
         self.assertIn("ml-verify", context["additionalContext"])
+        self.assertIn("# Use RigorML", context["additionalContext"])
 
     def test_public_links(self):
         for name in ("README.md", "README.ru.md", "BENCHMARKS.md", "GUIDE.md",

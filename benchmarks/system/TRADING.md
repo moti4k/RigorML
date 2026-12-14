@@ -5,11 +5,11 @@
 **Decision on December 13, 2026. Keep the controls.** A prompt that asked for counterarguments changed exposure much more than forecast quality. Entry checks invalidated 34 apparent wins in a deliberately constructed accounting test. Six spot rules failed the joint screen. A follow-up timing rule lost its advantage on later dates. These are historical simulations with no order placement.
 
 ```bash
-python -m superml trading plan "LLM crypto volatility" --have daily_closes
-python -m superml trading research "astra" --limit 4
-python -m superml trading research "queue latency" --kind code
-python -m superml trading barriers skills/ml-trading/references/limits.json
-python -m superml trading verify
+python -m rigorml trading plan "LLM crypto volatility" --have daily_closes
+python -m rigorml trading research "astra" --limit 4
+python -m rigorml trading research "queue latency" --kind code
+python -m rigorml trading barriers skills/ml-trading/references/limits.json
+python -m rigorml trading verify
 ```
 
 Run from the root with Python 3.12. These commands need no API key, downloads or model calls. The planner matches keywords and declared inputs. A match leads to an audit, never automatic approval.
@@ -141,7 +141,7 @@ The [110-card library](../../skills/ml-trading/references/library.json) has 44 s
 
 ```bash
 # Offline. Checks receipt hashes, model scores, call transitions and block statistics.
-python -m superml trading verify
+python -m rigorml trading verify
 python -m unittest benchmarks.system.tests.test_trading
 
 # Online archive retrieval. Run from the repository root in an empty scratch area.

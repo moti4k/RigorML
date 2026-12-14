@@ -16,3 +16,4 @@ self-refine/logs/
 .venv/
 .ruff_cache/
 .superml-runs/
+.rigorml-runs/

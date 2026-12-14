@@ -169,7 +169,7 @@ def align(plans, references):
 
 
 def render(graph):
-    title = ("План SuperML" if graph["role"] == "superml_plan"
+    title = ("План RigorML" if graph["role"] == "superml_plan"
              else f'{graph["rank"]}-е место, {graph["team"]}')
     lines = [f"### {title}", "", "```mermaid", "flowchart LR"]
     ids = {node["id"]: f"n{i}" for i, node in enumerate(graph["nodes"], 1)}

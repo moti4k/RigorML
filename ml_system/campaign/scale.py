@@ -1,4 +1,4 @@
-"""Refit a frozen SuperML blend on complete development and export on all training rows."""
+"""Refit a frozen RigorML blend on complete development and export on all training rows."""
 
 import argparse
 from hashlib import file_digest

@@ -51,7 +51,7 @@ def discover(query, limit):
     }
     request = Request(f"{CROSSREF}?{urlencode(parameters)}", headers={
         "Accept": "application/json",
-        "User-Agent": "SuperML literature lookup (https://github.com/moti4k/superml)",
+        "User-Agent": "RigorML literature lookup (https://github.com/moti4k/RigorML)",
     })
     with urlopen(request, timeout=15) as response:
         payload = json.loads(response.read(2_000_000))

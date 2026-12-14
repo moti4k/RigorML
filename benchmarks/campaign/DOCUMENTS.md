@@ -74,4 +74,4 @@ python -m benchmarks.campaign.documents_grade "$root" "$root/upstream"
 python -m benchmarks.campaign.documents_oof "$root"
 ```
 
-The drivers check archive and prepared CSV hashes, mask hidden data and disable networking during fitting and export. The grader pairs frozen vectors with the official template and calls the reference scorer in memory. A different CPU or library build can affect floating-point results. To check the published aggregates and source digests offline use `python -m superml benchmarks`.
+The drivers check archive and prepared CSV hashes, mask hidden data and disable networking during fitting and export. The grader pairs frozen vectors with the official template and calls the reference scorer in memory. A different CPU or library build can affect floating-point results. To check the published aggregates and source digests offline use `python -m rigorml benchmarks`.

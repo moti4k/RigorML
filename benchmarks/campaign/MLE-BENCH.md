@@ -8,7 +8,7 @@ The workflow research catalog covers [MLE-STAR](https://arxiv.org/abs/2506.15692
 
 ## Measured coverage
 
-**Seven distinct Lite tasks have local results.** Four cleared a reference threshold for all three seeds. Fifteen Lite, 38 Medium and 15 High tasks remain unmeasured. Use `python -m superml benchmarks` for the combined count. Additional experiments on previously inspected tasks leave the original scores intact.
+**Seven distinct Lite tasks have local results.** Four cleared a reference threshold for all three seeds. Fifteen Lite, 38 Medium and 15 High tasks remain unmeasured. Use `python -m rigorml benchmarks` for the combined count. Additional experiments on previously inspected tasks leave the original scores intact.
 
 [Documents](DOCUMENTS.md) added a seventh task. Its RMSE was 0.02562, 0.02497 and 0.02410. All 29 test targets had a matching clean template in training. The separate grouped audit obtained 0.02660 on the training collection. [Calibration retests](../system/PROBABILITIES.md#what-changed) improved Spooky and exposed a failure on Leaf.
 

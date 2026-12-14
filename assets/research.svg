@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="306" viewBox="0 0 1240 306" role="img" aria-labelledby="name detail">
-<title id="name">SuperML · Research and experiments for Codex and Claude Code</title>
+<title id="name">RigorML · Research and experiments for Codex and Claude Code</title>
 <desc id="detail">A fixed starting point branches into competing experiments. A selected branch meets an independent check. Decorative paths, no data.</desc>
 <defs>
  <linearGradient id="sky" x2="1" y2=".6"><stop stop-color="#0b1c31"/><stop offset="1" stop-color="#152a47"/></linearGradient>
@@ -13,10 +13,10 @@
  <rect x="600" width="640" height="306" fill="url(#grid)"/>
  <g font-family="Arial, Helvetica, sans-serif">
   <g transform="translate(48 59) scale(.93)" fill="none" stroke="#61ecd4" stroke-width="12" stroke-linecap="round">
-    <path d="M75 26H38a13 13 0 0 0 0 26h24a13 13 0 0 1 0 26H25M73 26 58 41M27 78l15-15"/>
-    <circle cx="25" cy="78" r="7" stroke="none" fill="#ffb57d"/><circle cx="75" cy="26" r="7" stroke="none" fill="#f3f9ff"/>
+    <path d="M26 78V25H56a15 15 0 0 1 0 30H27M49 55l24 23"/>
+    <circle cx="26" cy="78" r="7" stroke="none" fill="#ffb57d"/><circle cx="73" cy="78" r="7" stroke="none" fill="#f3f9ff"/>
   </g>
-  <text x="146" y="142" fill="#f7fcff" font-size="94" font-weight="700" letter-spacing="-5.5">SuperML</text>
+  <text x="146" y="142" fill="#f7fcff" font-size="94" font-weight="700" letter-spacing="-5.5">RigorML</text>
   <text x="61" y="201" fill="#d4e4f6" font-size="28" letter-spacing="-.8">ML research and experimentation</text>
   <text x="62" y="240" fill="#90afc9" font-size="25" letter-spacing="-.3">for Codex and Claude Code</text>
  </g>

@@ -3,9 +3,9 @@
   "inputs": ["local development CSV", "target", "task", "decision time", "split unit", "metric", "allowed fields"],
   "stop_if": ["test labels", "undocumented availability", "uncertain row identity", "unsupported metric for a deployment decision"],
   "commands": [
-    ["python", "-m", "superml", "eda", "demo", ".superml-runs/eda"],
-    ["python", "-m", "superml", "eda", "verify", ".superml-runs/eda", "--expect", "{receipt}"],
-    ["python", "-m", "superml", "ideas", "rank", "Model demand with promotions", "--proposals", ".superml-runs/eda/proposals.json", "--limit", "6", "--json"]
+    ["python", "-m", "rigorml", "eda", "demo", ".rigorml-runs/eda"],
+    ["python", "-m", "rigorml", "eda", "verify", ".rigorml-runs/eda", "--expect", "{receipt}"],
+    ["python", "-m", "rigorml", "ideas", "rank", "Model demand with promotions", "--proposals", ".rigorml-runs/eda/proposals.json", "--limit", "6", "--json"]
   ],
   "contracts": {
     "iid": "Keep identical retained inputs together. Use only for independent units.",

@@ -1,12 +1,12 @@
 {
-  "name": "superml",
-  "description": "SuperML for Claude Code",
+  "name": "rigorml",
+  "description": "RigorML for Claude Code",
   "owner": {
     "name": "moti4k"
   },
   "plugins": [
     {
-      "name": "superml",
+      "name": "rigorml",
       "description": "An ML and AI engineering harness for Codex and Claude Code. Research methods, run controlled experiments and verify model exports.",
       "version": "1.6.0",
       "source": "./"

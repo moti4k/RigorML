@@ -5,17 +5,17 @@
 The first question is what was knowable at the time of a prediction. A repeated customer, an image tile and an order-book update each require a different unit of evaluation. Start with that unit and the actual metric. Keep the agent's independent solution available before reading external recipes.
 
 ```bash
-python -m superml study "Forecast demand for new stores" --html demand.html > demand.json
-python -m superml study "Вероятность оттока" --csv development.csv --target cancelled \
+python -m rigorml study "Forecast demand for new stores" --html demand.html > demand.json
+python -m rigorml study "Вероятность оттока" --csv development.csv --target cancelled \
   --group customer_id --metric log_loss --html churn.html > churn.json
-python -m superml study "HFT queue imbalance" --have quotes --have clock --html book.html
-python -m superml study "Polymarket probability" --have rules --have event_id
-python -m superml study "Solana inclusion delay and imitation of actions"
-python -m superml study "Segmentation across different scanners" --have images --have masks
-python -m superml study --contrasts --contest optiver-trading-at-the-close
-python -m superml study --calls "groupby shift"
-python -m superml study --review-sites --contest godaddy-microbusiness-density-forecasting
-python -m superml study --stats
+python -m rigorml study "HFT queue imbalance" --have quotes --have clock --html book.html
+python -m rigorml study "Polymarket probability" --have rules --have event_id
+python -m rigorml study "Solana inclusion delay and imitation of actions"
+python -m rigorml study "Segmentation across different scanners" --have images --have masks
+python -m rigorml study --contrasts --contest optiver-trading-at-the-close
+python -m rigorml study --calls "groupby shift"
+python -m rigorml study --review-sites --contest godaddy-microbusiness-density-forecasting
+python -m rigorml study --stats
 ```
 
 The offline lookup needs Python 3.12. Install [the core dependencies](../../ml_system/requirements.txt) for CSV diagnostics. Use only development rows. The HTML has no remote dependencies. Treat it as a local artifact because the brief, feature names and summaries may be sensitive. Repeating `--have` declares possible inputs. Each mechanism lists missing requirements. The system cannot verify a timestamp or an opportunity set from a declaration. English and Russian keywords route to a starting set. Refine the query or pass `--contest SLUG` to focus the team comparison.
@@ -86,10 +86,10 @@ The [location ledger](review-c110.tsv) holds eight observations, each with a pro
 ### Rebuild
 
 ```bash
-python -m superml notebooks --verify
-python -m superml notebooks --patterns --length 3 --limit 5
-python -m superml atlas --language ru --out atlas.html
-python -m superml study --contrasts > comparisons.json
+python -m rigorml notebooks --verify
+python -m rigorml notebooks --patterns --length 3 --limit 5
+python -m rigorml atlas --language ru --out atlas.html
+python -m rigorml study --contrasts > comparisons.json
 ```
 
 To regenerate the structural records from private caches, run `python -m benchmarks.campaign.extend_notebooks NEW_CACHE --out benchmarks/campaign/notebooks-c110.jsonl.gz` followed by `python -m benchmarks.campaign.chain_scan BASE_CACHE NEW_CACHE`. Reproducing the exact manifest needs the saved status log and source hashes. A new public access attempt can return different availability. No service request is required for end users.

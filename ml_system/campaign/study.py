@@ -408,7 +408,7 @@ def render(report):
         return ", ".join(sorted(items)) or "No shared mention recorded"
 
     sections = ['''<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>SuperML · Research notebook</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>RigorML · Research notebook</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f7f3;color:#19343b;font:16px/1.53 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
 main{width:min(1100px,93%);margin:38px auto 70px}header{border-top:5px solid #08786d;padding:18px 0}
@@ -421,7 +421,7 @@ article p{margin:8px 0}article strong{color:#87461e}article:last-child{margin-bo
 a{color:#006a65;text-underline-offset:3px}small{color:#4d6265;letter-spacing:.03em}
 summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
 article,header{overflow-wrap:anywhere}details{margin-top:10px}code{color:#5d3626}
-</style><main><header><small>SUPERML &nbsp; / &nbsp; RESEARCH NOTEBOOK</small>''',
+</style><main><header><small>RIGORML &nbsp; / &nbsp; RESEARCH NOTEBOOK</small>''',
                 f'<h1>{safe(report["task"])}</h1>', flow(["Original model", "Development evidence",
                      "One challenger", "Confirmation", "Audit"]), '</header>',
                 f'<small>{safe(show(report["routes"]))} · proposals require local measurement</small>']

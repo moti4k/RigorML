@@ -16,12 +16,12 @@ Start with the exact decision the user needs to make. Keep this workflow offline
 3. For an experiment, use `ml-plan` to lock the test, `ml-experiment` to record it before evaluation, and `ml-verify` to check it. For unexplained gaps use `ml-debug`, then `ml-iterate` for the next discriminating experiment. Open sibling skills only at the relevant step. Carry one experiment record through all steps.
 4. Read the relevant section of [market checks](references/markets.md) for venue assumptions. For any language model, also read [forecast isolation](references/forecasts.md). A technology name alone is insufficient to identify a research result.
 
-When the SuperML checkout is available, run these offline commands from its root. Use the user's inputs in their project. The installed skill also works from the checklists and the [research library](references/library.json) alone.
+When the RigorML checkout is available, run these offline commands from its root. Use the user's inputs in their project. The installed skill also works from the checklists and the [research library](references/library.json) alone.
 
 ```bash
-python -m superml trading plan "crypto volatility" --have daily_closes
-python -m superml trading research "queue latency" --limit 4
-python -m superml trading verify
+python -m rigorml trading plan "crypto volatility" --have daily_closes
+python -m rigorml trading research "queue latency" --limit 4
+python -m rigorml trading verify
 ```
 
 Read one closely matched failure as well as a positive lead. A catalog entry describes a comparison to try. Check `kind`, `url` and any implementation before relying on it. To inspect unaudited accounts explicitly use `--kind claim`. Record discrepancies as questions to test. No number of mentions establishes an effect.
@@ -32,7 +32,7 @@ For event tables, use [time-aware EDA](../../benchmarks/system/DEEP-EDA.md#choos
 
 ## Check whether the edge survives the clock
 
-When ordered best quotes and five-level sizes are available, [replay recorded crossing](../../benchmarks/system/CROSSING.md) with `python -m superml crossing QUOTES.csv --delay 250 --fee 0 .5 2`. Replace the scenario costs with sourced assumptions when known. Separate unavailable exits, usable displayed size, spread, fee, latency and abstention. Compare any selected rule on later sessions. Preserve adverse results. A missing exit is unresolved exposure.
+When ordered best quotes and five-level sizes are available, [replay recorded crossing](../../benchmarks/system/CROSSING.md) with `python -m rigorml crossing QUOTES.csv --delay 250 --fee 0 .5 2`. Replace the scenario costs with sourced assumptions when known. Separate unavailable exits, usable displayed size, spread, fee, latency and abstention. Compare any selected rule on later sessions. Preserve adverse results. A missing exit is unresolved exposure.
 
 ## Short horizons and observable behavior
 

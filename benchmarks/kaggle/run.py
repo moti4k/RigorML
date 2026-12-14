@@ -9,7 +9,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SKILLS = ("using-superml", "ml-competition", "ml-research", "ml-verify", "ml-experiment")
+SKILLS = ("using-rigorml", "ml-competition", "ml-research", "ml-verify", "ml-experiment")
 
 
 def review_prompt(case, use_skill, competition_skill=None):
@@ -21,7 +21,7 @@ def review_prompt(case, use_skill, competition_skill=None):
             for name in SKILLS
         ]
         instructions = "\n\n".join(skills)
-        instructions = f"Apply these SuperML workflows.\n\n{instructions}\n\n"
+        instructions = f"Apply these RigorML workflows.\n\n{instructions}\n\n"
     evidence = "\n".join(
         f"[{row['id']}] {row['text']} Source: {row['url']}" for row in case["evidence"]
     )

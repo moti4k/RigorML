@@ -1,5 +1,5 @@
 suite: default
-description: SuperML default test suite - 38 ML/AI tasks covering fine-tuning, inference, debugging, RAG, agents, and more.
+description: RigorML default test suite - 38 ML/AI tasks covering fine-tuning, inference, debugging, RAG, agents, and more.
 
 tests:
   - id: t01_agent_orchestration

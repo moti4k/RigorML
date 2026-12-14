@@ -1,6 +1,6 @@
 # When does more search help?
 
-[Home](../../README.md) · [Run instructions](#reproduce) · [Interactive results](https://github.com/moti4k/superml/releases/download/v1.3.0/SuperML-1.3-report.html) · [All evidence](loops)
+[Home](../../README.md) · [Run instructions](#reproduce) · [Interactive results](https://github.com/moti4k/RigorML/releases/download/v1.3.0/SuperML-1.3-report.html) · [All evidence](loops)
 
 **Run the strongest available fixed method early.** Keep it eligible while new approaches compete on development data. Longer search improved the average on four high-dimensional datasets. On five complete waveform tasks, a specialized starting point mattered more than the number of trials.
 
@@ -13,10 +13,10 @@ Across these nine tasks, comparing the protected paths at 8 and 16 trials gives 
 Use fresh output directories outside source control. The commands below require independent rows, ordered numeric columns, finite inputs, complete labels 0 and 1 and at least three examples per class. Remove identifiers and information unavailable at inference. For grouped observations or a forecast use the [appropriate split](../../GUIDE.md#choose-an-adapter).
 
 ```bash
-python -m superml endurance fit.csv study --target y --independent-rows --budget 4
-python -m superml progress study
-python -m superml endurance fit.csv study --target y --independent-rows --budget 16 --predict query.csv
-python -m superml waveform waves.csv signal --target y --independent-rows --budget 8
+python -m rigorml endurance fit.csv study --target y --independent-rows --budget 4
+python -m rigorml progress study
+python -m rigorml endurance fit.csv study --target y --independent-rows --budget 16 --predict query.csv
+python -m rigorml waveform waves.csv signal --target y --independent-rows --budget 8
 ```
 
 Inspect `progress` before extending. It compares effective feature caps, held-fold margins and class decisions without loading external grades. Equal decisions can still have different margins. If the next cap repeats a previous recipe, consider a new mechanism on development data. Supply `--expect DIGEST` with the last search receipt to detect tail loss. This audit covers the generic path only.
@@ -25,7 +25,7 @@ An extension verifies input, code and previous fold predictions before continuin
 
 ## High-dimensional classification
 
-The [NIPS feature selection challenge](https://proceedings.neurips.cc/paper_files/paper/2004/file/5e751896e527c862bf67251a474b3819-Paper.pdf) supplies a difficult setting for training with many features. We used four UCI public validation splits and left out previously explored Madelon. This gives no hidden-test score or competition rank. [Decisions frozen before grading](https://github.com/moti4k/superml/commit/58a8e73) · [Measured scores](loops/held.json) · [FLAML](loops/automl.json)
+The [NIPS feature selection challenge](https://proceedings.neurips.cc/paper_files/paper/2004/file/5e751896e527c862bf67251a474b3819-Paper.pdf) supplies a difficult setting for training with many features. We used four UCI public validation splits and left out previously explored Madelon. This gives no hidden-test score or competition rank. [Decisions frozen before grading](https://github.com/moti4k/RigorML/commit/58a8e73) · [Measured scores](loops/held.json) · [FLAML](loops/automl.json)
 
 | Balanced accuracy (%) | 1 | 4 | 8 | 16 | FLAML cap 16 |
 |---|---:|---:|---:|---:|---:|
@@ -51,7 +51,7 @@ Combining both interventions gave a smaller gain than normalization alone. This 
 
 ## Complete waveforms
 
-Five additional UCR tasks use their provided train/test partitions. Each row represents an entire observed signal. The specialist is a deterministic bank of local contrasts on levels and first differences, fitted thresholds and a logistic readout. It shares a general idea with [MiniRocket](https://arxiv.org/abs/2012.08791). See [actual transforms](../../ml_system/repair.py). A separate three-fold comparison against this specialist uses the same folds as each generic path. The guarded choice retains it unless the challenger passes the rule above. The extra specialist costs three development fits per seed plus a refit when needed. [Frozen choices](https://github.com/moti4k/superml/commit/d94fe17) · [Test scores](loops/waveform-held.json)
+Five additional UCR tasks use their provided train/test partitions. Each row represents an entire observed signal. The specialist is a deterministic bank of local contrasts on levels and first differences, fitted thresholds and a logistic readout. It shares a general idea with [MiniRocket](https://arxiv.org/abs/2012.08791). See [actual transforms](../../ml_system/repair.py). A separate three-fold comparison against this specialist uses the same folds as each generic path. The guarded choice retains it unless the challenger passes the rule above. The extra specialist costs three development fits per seed plus a refit when needed. [Frozen choices](https://github.com/moti4k/RigorML/commit/d94fe17) · [Test scores](loops/waveform-held.json)
 
 | Balanced accuracy (%) | Fixed specialist | Generic at 16 | Protected at 8 | Protected at 16 |
 |---|---:|---:|---:|---:|
@@ -67,9 +67,9 @@ Ten of 77 WormsTwoClass test rows match training features byte-for-byte at float
 ## Learning across tasks
 
 ```bash
-python -m superml advisor fit.csv --family stable-origin --kind table --target y --independent-rows
-python -m superml advisor fit.csv --family stable-origin --kind table --target y --independent-rows --memory private-history --learn
-python -m superml lineage local-registry
+python -m rigorml advisor fit.csv --family stable-origin --kind table --target y --independent-rows
+python -m rigorml advisor fit.csv --family stable-origin --kind table --target y --independent-rows --memory private-history --learn
+python -m rigorml lineage local-registry
 ```
 
 Use stable family names across related datasets. Use `--kind series` for complete numeric waveforms of at least ten steps. The first call uses a cross-fitted linear model. The optional learning pass evaluates all eligible accuracy alternatives and records aggregate development results in a dedicated local folder. Reuse that folder on later tasks. Prior evidence should exclude held sources, their aliases and derivatives. The built-in archive and local CSV runs use different source fingerprints, so preserve family exclusions explicitly. Omit the advisor if the archive conflicts with a blind evaluation.
@@ -117,7 +117,7 @@ python -m benchmarks.system.waveform_trial data/series runs/series --grade-lock 
 python -m benchmarks.system.advisor_trial runs/advisor
 ```
 
-Set `TAB_SEAL` and `SERIES_SEAL` to the corresponding printed hashes. For the external baseline, use a separate environment with `flaml[automl]==2.3.6`. Run `python -m benchmarks.system.endurance_auto data/nips runs/auto` and repeat with `--grade`. For recursive evaluation follow [Lab](LAB.md#learn-across-tasks), use [the replay builder](endurance_registry.py) and run `python -m superml evolve run REGISTRY PLAN --replay`. The source layouts for this replay require the prior pilot, wave and OpenML fit inputs. Published outputs keep only aggregate evidence.
+Set `TAB_SEAL` and `SERIES_SEAL` to the corresponding printed hashes. For the external baseline, use a separate environment with `flaml[automl]==2.3.6`. Run `python -m benchmarks.system.endurance_auto data/nips runs/auto` and repeat with `--grade`. For recursive evaluation follow [Lab](LAB.md#learn-across-tasks), use [the replay builder](endurance_registry.py) and run `python -m rigorml evolve run REGISTRY PLAN --replay`. The source layouts for this replay require the prior pilot, wave and OpenML fit inputs. Published outputs keep only aggregate evidence.
 
 The market scripts download large public archives. Check available disk first. Generating matching Binance Parquet files requires the [quote preparation](CROSSING.md) with the recorded pandas 2.3.3 and PyArrow 22.0.0 environment. The driver stops on different file hashes.
 

@@ -1,6 +1,6 @@
-# Contributing to SuperML
+# Contributing to RigorML
 
-[Report an issue](https://github.com/moti4k/superml/issues) or propose a change with a small reproducible example. Include the skill or command, Python and host versions, expected outcome and observed behavior. Keep credentials, private prompts, restricted datasets and fitted models out of issues and commits.
+[Report an issue](https://github.com/moti4k/RigorML/issues) or propose a change with a small reproducible example. Include the skill or command, Python and host versions, expected outcome and observed behavior. Keep credentials, private prompts, restricted datasets and fitted models out of issues and commits.
 
 ## What makes a useful contribution?
 

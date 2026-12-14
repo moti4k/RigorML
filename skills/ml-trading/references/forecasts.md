@@ -15,6 +15,6 @@
 4. Use negative controls. Compare identifiers only, anonymized inputs, shifted release time, lag-only predictors and random portfolios matched within date and sector. If the unique identifier alone works before cutoff, prioritize an actual forward test. A different result after both a row reversal and a fresh sample is combined sensitivity.
 5. Freeze the probability-to-action policy in advance. Treat a missed deadline, invalid prediction or unavailable data using a declared policy and count it. Report Brier on all scored opportunities separately from the economics of selected actions. Measure marginal profit after inference and execution at feasible arrival times.
 
-For a replay of a historical model request, distinguish re-scoring archived outputs from independent fresh sampling. C91 in SuperML uses the former for deterministic verification. The scored model request has no live brokerage path.
+For a replay of a historical model request, distinguish re-scoring archived outputs from independent fresh sampling. C91 in RigorML uses the former for deterministic verification. The scored model request has no live brokerage path.
 
 Use the [factor attribution](https://arxiv.org/abs/2611.19530), [reasoning cost](https://arxiv.org/abs/2609.30705) and [time-to-close](https://arxiv.org/abs/2604.04220) studies as protocol ideas. Their results describe their own models and dates.

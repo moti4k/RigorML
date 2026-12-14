@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Smoke test harness for SuperML.
+Smoke test harness for RigorML.
 Launches Claude Code with the plugin and runs each test scenario.
 Captures full logs for analysis.
 """
@@ -20,7 +20,7 @@ LOG_DIR.mkdir(exist_ok=True)
 TESTS = [
     {
         "id": "test1_basic_setup",
-        "prompt": "List the SuperML skills and when to use each one. Include competition-solution review.",
+        "prompt": "List the RigorML skills and when to use each one. Include competition-solution review.",
         "max_turns": 3,
     },
     {

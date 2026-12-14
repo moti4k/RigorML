@@ -21,9 +21,9 @@ Use Python 3.12 with the [core dependencies](../../ml_system/requirements.txt). 
 For numeric input replace `"text": "body"` with `"numeric": ["x1", "x2"]`. Add `"group": "source_id"` when the same source contributes multiple examples. Roles must have different names. Numeric duplicates and text identical after case folding and whitespace normalization stay together. If copies span different declared groups, reconcile those groups before fitting. Check near duplicates separately.
 
 ```bash
-python -m superml classify fit .superml-runs/classes --csv train.csv --contract classes.json
-python -m superml classify predict .superml-runs/classes --csv new.csv --mean --output mean.csv
-python -m superml guard --run .superml-runs/classes --csv new.csv --output bounded.csv
+python -m rigorml classify fit .rigorml-runs/classes --csv train.csv --contract classes.json
+python -m rigorml classify predict .rigorml-runs/classes --csv new.csv --mean --output mean.csv
+python -m rigorml guard --run .rigorml-runs/classes --csv new.csv --output bounded.csv
 ```
 
 - Each class needs at least five training rows and representation in the fit, calibration and selection sets of every split. Repeated groups can require more examples. New rows must have unique IDs outside training and omit the target. Outputs contain the ID and one column per class, with labels sorted as strings. Match that schema to the downstream consumer.
@@ -53,7 +53,7 @@ The full-data estimator receives the same inputs and parameters for every seed. 
 Keep a separate labeled holdout. Use predictions made before opening its labels. A comparison is a final test only while the data remains outside design decisions.
 
 ```bash
-python -m superml compare --truth held.csv --id row_id --target label --unit source_id \
+python -m rigorml compare --truth held.csv --id row_id --target label --unit source_id \
   --metric log_loss --baseline baseline.csv --candidate mean.csv --margin 0.002
 ```
 
@@ -68,7 +68,7 @@ The truth file contains exactly the ID, target and optional unit. Replace `--uni
 For any two aligned probability CSVs run
 
 ```bash
-python -m superml guard --baseline baseline.csv --candidate mean.csv --id row_id --output bounded.csv
+python -m rigorml guard --baseline baseline.csv --candidate mean.csv --id row_id --output bounded.csv
 ```
 
 For baseline probabilities `b` and proposal `p` the output is `q_i = max(b_i / 2, z p_i)`. A single scale `z` per row restores the sum to one. Rows that already satisfy the bound stay unchanged. For any true class with positive baseline probability, `log(b_i / q_i) ≤ ln(2)`. This caps excess log loss relative to the baseline. A mistaken baseline can still have arbitrarily large loss. The floor can change the winning class and raise average loss. Use it when the application calls for that constraint.

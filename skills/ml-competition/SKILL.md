@@ -14,7 +14,7 @@ description: Analyze a competition solution, audit its evidence, and turn promis
 
 Deliver a concise analysis with source anchors, the strongest supported lessons, open questions, and ranked tests. When asked for structured output, use the requested schema.
 
-When outside evidence is permitted, run `python -m superml study --contrasts --contest SLUG` for line-anchored differences between top-ten accounts. Use `study --calls "groupby shift"` or `study --review-sites` with the same exclusions to inspect explicit call chains. Trace suspected leakage to predictors versus label construction. Verify rankings independently of a notebook author's ranking and check whether an idea was only mentioned or actually evaluated.
+When outside evidence is permitted, run `python -m rigorml study --contrasts --contest SLUG` for line-anchored differences between top-ten accounts. Use `study --calls "groupby shift"` or `study --review-sites` with the same exclusions to inspect explicit call chains. Trace suspected leakage to predictors versus label construction. Verify rankings independently of a notebook author's ranking and check whether an idea was only mentioned or actually evaluated.
 
 When learning from an archive, preserve a [first attempt and a second-wave check](../../benchmarks/system/REPAIR.md). Separate leaderboard selection from local grading. Never attribute all gains over a simple starting solution to an agent, a search engine or a single operation in a larger recipe.
 
@@ -22,11 +22,11 @@ Keep author rank, solution placement and effect on a controlled comparison in se
 
 ## Review an archive with several ranks
 
-After any required freeze, run `python -m superml solutions --contest SLUG` from the checkout. Compare steps across teams, identify one difference and hold the other steps fixed. A community listing needs verification. A method mention may describe a failed attempt. Use the [source guide](../../benchmarks/campaign/SOLUTIONS.md) for exclusions, exact source lines and controls.
+After any required freeze, run `python -m rigorml solutions --contest SLUG` from the checkout. Compare steps across teams, identify one difference and hold the other steps fixed. A community listing needs verification. A method mention may describe a failed attempt. Use the [source guide](../../benchmarks/campaign/SOLUTIONS.md) for exclusions, exact source lines and controls.
 
 When an archive is available, check coverage before generalizing. Review winners, mid-ranked top-10 teams, and ranks 6–10 when accessible. Count multiple writeups of the same entry once for rank-level conclusions. Preserve failed or discarded approaches and verify material claims against the authors' pages. Use a different competition or later period for transfer tests when possible.
 
-The [offline SuperML system](../../benchmarks/system/README.md) includes archive queries, registered recipes, and a holdout evaluator for supported tasks. Use its benchmark to test whether a change to the experiment policy transfers across problems.
+The [offline RigorML system](../../benchmarks/system/README.md) includes archive queries, registered recipes, and a holdout evaluator for supported tasks. Use its benchmark to test whether a change to the experiment policy transfers across problems.
 
 For a prospective competition campaign, freeze the anonymous task contract and proposed tests before opening the target competition's solutions. After the freeze, use code observations as leads and isolate promising changes on fixed development folds. Promote a change only after confirmation on distinct task families. The [campaign runner](../../benchmarks/campaign/README.md) implements source receipts, staged tabular trials and assessment checks.
 
@@ -36,14 +36,14 @@ Freeze your own approach first. Build a graph of the data, model, validation and
 
 ## Compare notebook plans
 
-When the [local source archive](../../benchmarks/campaign/NOTEBOOKS.md) is available, use `python -m superml notebooks --track competitions --direct --edges-only` to find author-linked programs. Filter by method and exclude held tasks. Inspect `--diagram ID`, then `--compare FIRST SECOND`. Verify dependencies in the cited cells. Check whether a rank belongs to the author, a specific competition entry or a writeup. Only an entry's verified rank supports a placement claim.
+When the [local source archive](../../benchmarks/campaign/NOTEBOOKS.md) is available, use `python -m rigorml notebooks --track competitions --direct --edges-only` to find author-linked programs. Filter by method and exclude held tasks. Inspect `--diagram ID`, then `--compare FIRST SECOND`. Verify dependencies in the cited cells. Check whether a rank belongs to the author, a specific competition entry or a writeup. Only an entry's verified rank supports a placement claim.
 
-Use `python -m superml effects --direction worse` to include reported failures. Separate selection folds, leaderboard scores, private scores and unknown panels. Carry one transferable intervention into a matched fit-only test. Report untested steps even when they occur in many programs.
+Use `python -m rigorml effects --direction worse` to include reported failures. Separate selection folds, leaderboard scores, private scores and unknown panels. Carry one transferable intervention into a matched fit-only test. Report untested steps even when they occur in many programs.
 
 ## Learn after submitting or grading
 
-1. Keep the independent answer, its predictions or runnable export and its actual score on a named population. Mark prior exposure. Seal with `python -m superml reflect seal STUDY own.json --artifact SOLUTION` before reading the matching archive. Retain the returned hash separately.
-2. Run `python -m superml reflect archive STUDY` for a supported family or `reflect reveal STUDY sources.json` for a curated set. Inspect `reflect diagram STUDY` and the dependency differences in `reflect verify STUDY`. Distinguish shared operators with different inputs, changes absent from your record, and unsupported secondhand reports. An unexplained score gap remains unexplained until tested.
+1. Keep the independent answer, its predictions or runnable export and its actual score on a named population. Mark prior exposure. Seal with `python -m rigorml reflect seal STUDY own.json --artifact SOLUTION` before reading the matching archive. Retain the returned hash separately.
+2. Run `python -m rigorml reflect archive STUDY` for a supported family or `reflect reveal STUDY sources.json` for a curated set. Inspect `reflect diagram STUDY` and the dependency differences in `reflect verify STUDY`. Distinguish shared operators with different inputs, changes absent from your record, and unsupported secondhand reports. An unexplained score gap remains unexplained until tested.
 3. Register a matched change before measuring it. Preserve failures and frozen controls. Transfer to unrelated tasks through the research branch only. See the [complete protocol](../../benchmarks/system/REFLECT.md).
 
 ## Audit candidate features

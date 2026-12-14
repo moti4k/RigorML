@@ -1,4 +1,4 @@
-# SuperML for Gemini CLI
+# RigorML for Gemini CLI
 
 Choose the skill for the current stage and read its instructions in the extension checkout.
 Use the project’s metric, data boundaries and compute limits. Include the evidence behind

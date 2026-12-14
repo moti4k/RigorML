@@ -15,7 +15,7 @@ Inspect high-confidence errors and fragile class slices. For a proposed change, 
 
 ## Locate a repeatable error
 
-Run `python -m superml eda layout` to obtain fold masks for the original pipeline. Fit preprocessing and estimators on each indicated mask. Return one prediction per requested token through `eda scan --predictions`. Read support, excess loss, loss share and direction on later units. A significant association can be useless to a model that already has the signal. Investigate calibration, leakage and distribution shift before adding a specialist. [Forecast contract](../../benchmarks/system/DEEP-EDA.md#bring-your-model)
+Run `python -m rigorml eda layout` to obtain fold masks for the original pipeline. Fit preprocessing and estimators on each indicated mask. Return one prediction per requested token through `eda scan --predictions`. Read support, excess loss, loss share and direction on later units. A significant association can be useless to a model that already has the signal. Investigate calibration, leakage and distribution shift before adding a specialist. [Forecast contract](../../benchmarks/system/DEEP-EDA.md#bring-your-model)
 
 ## When validation wins but deployment loses
 

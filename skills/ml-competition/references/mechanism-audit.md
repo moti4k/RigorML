@@ -1,6 +1,6 @@
 # From a ranked solution to a testable change
 
-Read this when a competition has an unfamiliar data type, a strong baseline stops improving, or an experiment is supposed to improve SuperML across tasks.
+Read this when a competition has an unfamiliar data type, a strong baseline stops improving, or an experiment is supposed to improve RigorML across tasks.
 
 ## Capture what the sources establish
 

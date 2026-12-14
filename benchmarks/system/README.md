@@ -1,4 +1,4 @@
-# SuperML system benchmark
+# RigorML system benchmark
 
 [Search budgets, specialist controls and policy traces](LOOPS.md) · [Agent setup](../../README.md#quickstart) · [Evidence and benchmarks](../../BENCHMARKS.md)
 
@@ -62,7 +62,7 @@ Classification metrics are accuracy, binary F1, AUC, average precision and log l
 
 For multi-target tabular regression, set `target` to an ordered JSON list such as `["heating_load", "cooling_load"]`. All targets must have finite labels. RMSE, log RMSE and RMSLE are calculated separately for each target, then averaged with equal weights. The trusted grade includes individual target errors. Both targets are removed from the feature matrix and the exported columns follow the declared order. The first two multi-target screening slots compare independent forests and a forest with shared splits. This preserves a target-specific control even when labels share the same inputs. See the [sealed workflow comparison](MULTI-TARGET.md).
 
-For a new project, use SuperML's [planning](../../skills/ml-plan/SKILL.md), [competition research](../../skills/ml-competition/SKILL.md) and [verification](../../skills/ml-verify/SKILL.md) workflows to review the resulting contract. Set a new outer split when earlier scores informed a change. The runner implements local model selection for tabular data, short text and tabular forecasting. Other modalities or special inference contracts need their own evaluator and model adapter.
+For a new project, use RigorML's [planning](../../skills/ml-plan/SKILL.md), [competition research](../../skills/ml-competition/SKILL.md) and [verification](../../skills/ml-verify/SKILL.md) workflows to review the resulting contract. Set a new outer split when earlier scores informed a change. The runner implements local model selection for tabular data, short text and tabular forecasting. Other modalities or special inference contracts need their own evaluator and model adapter.
 
 ### Freeze a comparison before fitting
 
@@ -76,7 +76,7 @@ This example applies to short text. Six fits cover the development folds and up 
 
 ## Historical competition index
 
-The [2026 archive snapshot](https://github.com/TaeyanG4/kaggle-top-solutions-and-strategies/tree/5eed0d0ccb330a4b887c0e0f773f5938265c1458) links public writeups to ranks and machine-extracted method tags. Its [CC BY-NC-SA 4.0 license](https://github.com/TaeyanG4/kaggle-top-solutions-and-strategies/blob/5eed0d0ccb330a4b887c0e0f773f5938265c1458/LICENSE) applies to that source. Competition rank provenance comes from [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle). Keep the source files and derived SQLite index in your own research directory. SuperML distributes the importer, coverage counts and independent evidence cards.
+The [2026 archive snapshot](https://github.com/TaeyanG4/kaggle-top-solutions-and-strategies/tree/5eed0d0ccb330a4b887c0e0f773f5938265c1458) links public writeups to ranks and machine-extracted method tags. Its [CC BY-NC-SA 4.0 license](https://github.com/TaeyanG4/kaggle-top-solutions-and-strategies/blob/5eed0d0ccb330a4b887c0e0f773f5938265c1458/LICENSE) applies to that source. Competition rank provenance comes from [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle). Keep the source files and derived SQLite index in your own research directory. RigorML distributes the importer, coverage counts and independent evidence cards.
 
 ```bash
 mkdir -p archive

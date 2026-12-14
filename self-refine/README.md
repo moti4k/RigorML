@@ -1,6 +1,6 @@
 # Self-Refine
 
-Optimize SuperML skills for your specialized ML domain. Describe what you work on, generate a targeted test suite, and let the automated judge-refine loop improve the skills for your use case.
+Optimize RigorML skills for your specialized ML domain. Describe what you work on, generate a targeted test suite, and let the automated judge-refine loop improve the skills for your use case.
 
 ## How It Works
 
@@ -122,7 +122,7 @@ python self-refine/run.py --suite self-refine/suites/biomed.yaml biomed_01 biome
 For each test in the suite:
 
 1. **Baseline** — runs the prompt through Claude without the plugin
-2. **Plugin** — runs the same prompt with SuperML skills loaded
+2. **Plugin** — runs the same prompt with RigorML skills loaded
 3. **Judge** — 3 independent LLM judges score both responses (median scores for consistency)
 4. **Efficiency** — records source links and observed web tool calls
 

@@ -1,18 +1,18 @@
 {
   "schema": "superml.workflow/1",
   "packet_schema": "superml.ideas/1",
-  "runtime": "Run from a SuperML checkout with the core Python dependencies",
+  "runtime": "Run from a RigorML checkout with the core Python dependencies",
   "inputs": ["brief", "decision_time", "unit", "metric", "direction", "fit_only_observations", "budget", "excluded_families"],
   "stages": [
     {
       "id": "original",
-      "command": ["python", "-m", "superml", "ideas", "fresh", "{brief}", "--json"],
+      "command": ["python", "-m", "rigorml", "ideas", "fresh", "{brief}", "--json"],
       "save": ["split_digest", "budget", "original_recipe", "falsifier"],
       "visibility": "task and fit observations"
     },
     {
       "id": "reader",
-      "command": ["python", "-m", "superml", "ideas", "evidence", "{brief}", "--exclude", "{family}", "--json"],
+      "command": ["python", "-m", "rigorml", "ideas", "evidence", "{brief}", "--exclude", "{family}", "--json"],
       "repeat_flag": {"--exclude": "excluded_families"},
       "save": ["source_ids", "new_proposal", "constraint_checks"],
       "visibility": "separate context without the original answer"
@@ -20,7 +20,7 @@
     {
       "id": "prioritize",
       "after": ["original", "reader"],
-      "command": ["python", "-m", "superml", "ideas", "rank", "{brief}", "--exclude", "{family}", "--proposals", "{proposals_json}", "--json"],
+      "command": ["python", "-m", "rigorml", "ideas", "rank", "{brief}", "--exclude", "{family}", "--proposals", "{proposals_json}", "--json"],
       "repeat_flag": {"--exclude": "excluded_families"},
       "optional_args": ["--context", "{context_json}", "--memory", "{memory_jsonl}", "--expect", "{last_head}"],
       "save": ["method", "components", "position", "verify", "source", "test"],
@@ -30,13 +30,13 @@
       "id": "challenge",
       "after": ["prioritize"],
       "guard": "Compute predictions on identical development units. For independent rows and balanced accuracy use compare. For other tasks use an appropriate grouped or temporal evaluator.",
-      "command": ["python", "-m", "superml", "ideas", "compare", "{development_csv}", "--margin", "{margin}"],
+      "command": ["python", "-m", "rigorml", "ideas", "compare", "{development_csv}", "--margin", "{margin}"],
       "save": ["split_sha256", "margin", "control", "candidate", "half_width", "fold_gains", "replace"]
     },
     {
       "id": "learn",
       "after": ["challenge"],
-      "command": ["python", "-m", "superml", "ideas", "record", "{lessons_json}", "--memory", "{memory_jsonl}"],
+      "command": ["python", "-m", "rigorml", "ideas", "record", "{lessons_json}", "--memory", "{memory_jsonl}"],
       "guard": "Only measured paired development comparisons enter memory. Keep the receipt head separately. Omit this step if compare already recorded the trial.",
       "save": ["head", "decisions"]
     }

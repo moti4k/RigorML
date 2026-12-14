@@ -5,11 +5,11 @@
 Start with a decision you could change. For example, when two satellite segmentation models disagree, should you combine logits or probabilities before choosing a cutoff?
 
 ```bash
-python -m superml solutions --contest kelp-wanted
-python -m superml solutions "energy demand cold start" --limit 3
-python -m superml solutions --method catboost --kind primary --limit 4 --json
-python -m superml solutions --stage validation --exclude titanic --html validation.html
-python -m superml solutions --html solutions.html
+python -m rigorml solutions --contest kelp-wanted
+python -m rigorml solutions "energy demand cold start" --limit 3
+python -m rigorml solutions --method catboost --kind primary --limit 4 --json
+python -m rigorml solutions --stage validation --exclude titanic --html validation.html
+python -m rigorml solutions --html solutions.html
 ```
 
 Open the HTML file locally. Search by team, task or method, then click a contest to compare ranks. The export contains every match after filtering. The CLI limits printed results. Files are created exclusively, so pick a new filename to save another view. It works offline until you follow a source link. The CLI also expands common Russian terms such as `сегментация облаков`.
@@ -52,7 +52,7 @@ The [12 fixture queries](solutions/queries.json) found the intended organizer co
 ## Rebuild and verify
 
 ```bash
-python -m superml solutions --verify
+python -m rigorml solutions --verify
 python -m unittest benchmarks.campaign.tests.test_solution_register
 ```
 

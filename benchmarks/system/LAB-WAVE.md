@@ -1,6 +1,6 @@
 # Testing an update on five additional sources
 
-[Experimental plan](https://github.com/moti4k/superml/tree/040728c) · [Data correction](https://github.com/moti4k/superml/commit/a50c271) · [Source hashes](lab-wave-sources.json) · [Paired evidence](lab-wave.json) · [Main study](LAB-RESULTS.md)
+[Experimental plan](https://github.com/moti4k/RigorML/tree/040728c) · [Data correction](https://github.com/moti4k/RigorML/commit/a50c271) · [Source hashes](lab-wave-sources.json) · [Paired evidence](lab-wave.json) · [Main study](LAB-RESULTS.md)
 
 **Decision · keep the previous version.** A proposed coordination rule helped two datasets, hurt two and tied one. The family mean of normalized improvements was −0.000041. The central 95% bootstrap interval was **[−0.00512, +0.00541]**. Its lower endpoint missed the prespecified +0.002 requirement. The rule also had to avoid a decline worse than −0.05 on any family and preserve an unrelated group's scores.
 
@@ -42,8 +42,8 @@ work=$(mktemp -d)
 python -m benchmarks.system.pilot_sources "$work/pilot" --cache "$work/raw-pilot"
 python -m benchmarks.system.lab_wave "$work/wave" "$work/pilot" --cache "$work/raw-wave"
 cmp "$work/wave/wave-sources.json" benchmarks/system/lab-wave-sources.json
-python -m superml evolve run "$work/study" "$work/wave/protocol.json" --replay --jobs 4
-python -m superml evolve status "$work/study"
+python -m rigorml evolve run "$work/study" "$work/wave/protocol.json" --replay --jobs 4
+python -m rigorml evolve status "$work/study"
 python -m unittest benchmarks.system.tests.test_lab_wave
 ```
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="name detail">
-  <title id="name">SuperML</title>
+  <title id="name">RigorML</title>
   <desc id="detail">ML engineering for Codex and Claude Code. A bundle of experimental curves converges on a verified result.</desc>
   <defs>
     <linearGradient id="bg" x2="1" y2=".25"><stop stop-color="#081827"/><stop offset="1" stop-color="#10263e"/></linearGradient>
@@ -10,13 +10,13 @@
     <rect width="1280" height="320" fill="url(#bg)"/>
     <rect x="588" width="692" height="320" fill="url(#grid)"/>
     <g transform="translate(40 73) scale(1.13)"><g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M75 26H38a13 13 0 0 0 0 26h24a13 13 0 0 1 0 26H25" stroke="#61ecd4"/>
-    <path d="M73 26 58 41M27 78l15-15" stroke="#61ecd4"/>
-    <circle cx="25" cy="78" r="7" stroke="none" fill="#ffb57d"/>
-    <circle cx="75" cy="26" r="7" stroke="none" fill="#f3f9ff"/>
+    <path d="M26 78V25H56a15 15 0 0 1 0 30H27" stroke="#61ecd4"/>
+    <path d="M49 55l24 23" stroke="#61ecd4"/>
+    <circle cx="26" cy="78" r="7" stroke="none" fill="#ffb57d"/>
+    <circle cx="73" cy="78" r="7" stroke="none" fill="#f3f9ff"/>
   </g></g>
     <g font-family="Arial, Helvetica, sans-serif">
-      <text x="160" y="165" font-size="97" font-weight="700" fill="#f2f8ff" letter-spacing="-5">Super<tspan fill="#61ecd4">ML</tspan></text>
+      <text x="160" y="165" font-size="97" font-weight="700" fill="#f2f8ff" letter-spacing="-5">Rigor<tspan fill="#61ecd4">ML</tspan></text>
       <text x="60" y="237" font-size="29" fill="#d2e3f2" letter-spacing="-.55">ML engineering for Codex and Claude Code</text>
     </g>
     <g transform="translate(145.5 0) scale(.889 1)">

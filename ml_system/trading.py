@@ -224,7 +224,7 @@ def run(opt):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="python -m superml trading", description=__doc__)
+    parser = argparse.ArgumentParser(prog="python -m rigorml trading", description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     research = sub.add_parser("research", help="Find mechanisms, controls, failure criteria and sources")
     research.add_argument("query", nargs="?", default="")

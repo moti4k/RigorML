@@ -5,10 +5,10 @@
 A literature review has a concrete output here. It should tell the agent which **comparison would change the next decision**. A claim about contemporaneous explanatory power does not establish a predictive edge after a delay. A stronger transformer in one comparison may have received more tuning opportunities. Write down what can transfer and what needs another measurement.
 
 ```bash
-python -m superml papers --audit
-python -m superml papers series
-python -m superml papers 1011.6402 --json
-python -m superml papers --pdf-dir private-pdfs --audit
+python -m rigorml papers --audit
+python -m rigorml papers series
+python -m rigorml papers 1011.6402 --json
+python -m rigorml papers --pdf-dir private-pdfs --audit
 ```
 
 The default audit checks structure and linked readings. Add `--pdf-dir` to match each local `ID.pdf` against its SHA-256 digest and check two brief locators on the specified PDF pages with Poppler's `pdftotext -layout`. The release checked 22 PDFs and 44 locators. A digest verifies the file. A locator verifies that the passage is present. Neither verifies the interpretation. The readings are human-readable summaries, not scores for SuperML. Papers are linked and not redistributed.
@@ -39,7 +39,7 @@ Save this proposed transfer as `trial.json`. All nine fields are required.
 ```
 
 ```bash
-python -m superml papers 2102.00457 --register trial.json --out registered.json
+python -m rigorml papers 2102.00457 --register trial.json --out registered.json
 ```
 
 This creates one immutable-by-default record with the proposed experiment, two readings and status `unmeasured`. Save its printed digest independently. Use the existing [experiment workflow](../../skills/ml-experiment/SKILL.md) and [reflection protocol](REFLECT.md) to record the actual outcome. The equal-width test above is a proposal for a follow-up. The published waveforms trial allowed the feature count to grow.
