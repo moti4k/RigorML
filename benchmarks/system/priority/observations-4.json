@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "boost | Strong discrete predictors favor threshold interactions, while balanced weighting supports rare-class recall.",
+    "case02": "radial | Nearly balanced classes and correlated features favor nonlinear boundaries, consistent with gains on d09 and d20.",
+    "case03": "shrink | Covariance shrinkage stabilizes estimation with 44 correlated features and only 186 observations. Uniform priors support minority recall.",
+    "case04": "boost | Strong individual predictors and redundant features favor selective tree splits that can capture additional interactions."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "1fbba176cc7b837b6cf7d46ee3341dbfd57755da8405f35a4012e72c46fcc9b3",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 10.849,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14929,
+        "output_tokens": 184,
+        "reasoning_output_tokens": 72
+      }
+    ]
+  }
+}

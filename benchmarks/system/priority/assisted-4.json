@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "boost | Strong discrete predictors favor threshold interactions, with balanced weights supporting rare-class recall.",
+    "case02": "extra | Randomized trees can capture nonlinear interactions across 64 correlated features with nearly uniform class frequencies.",
+    "case03": "shrink | Covariance shrinkage can stabilize estimates with 44 correlated features and only 186 observations, while uniform priors support minority recall.",
+    "case04": "forest | Balanced subsampling and tree averaging can exploit strong nonlinear signals while limiting variance from redundant predictors."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "9e1f57a228ea5054704d8bc6214c54ffe5032ad7f6ada27cfe1b1ce985fa8f81",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 8.275,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 15408,
+        "output_tokens": 152,
+        "reasoning_output_tokens": 40
+      }
+    ]
+  }
+}

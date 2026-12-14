@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "Median imputation \u2192 RandomForestClassifier(n_estimators=600, criterion='entropy', max_features=0.75, min_samples_leaf=1, class_weight='balanced', n_jobs=-1). Average probabilities from random_state=42 and 137, then argmax.",
+    "case02": "Median imputation \u2192 SVC(kernel='rbf', C=10, gamma='scale', probability=True). Average probabilities from random_state=42 and 137, then argmax.",
+    "case03": "Median imputation \u2192 StandardScaler() \u2192 LogisticRegression(C=0.1, penalty='l2', solver='liblinear', class_weight='balanced', max_iter=3000). Average probabilities from random_state=42 and 137, then argmax.",
+    "case04": "Median imputation \u2192 ExtraTreesClassifier(n_estimators=800, max_features='sqrt', min_samples_leaf=2, class_weight='balanced', n_jobs=-1). Average probabilities from random_state=42 and 137, then argmax."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "338bc88df745c13e6ee25b1d22fe387beb814b3253205debeea32c071e08ddb4",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 10.977,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 11595,
+        "output_tokens": 281,
+        "reasoning_output_tokens": 62
+      }
+    ]
+  }
+}

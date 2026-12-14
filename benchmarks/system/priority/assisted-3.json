@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "forest | Perfect univariate separation favors threshold splits, and balanced subsampling supports rare classes.",
+    "case02": "linear | Only 198 rows and weak marginal signals favor a low-variance, class-balanced fit.",
+    "case03": "extra | Moderate univariate signal and correlated features favor randomized trees that capture nonlinear interactions.",
+    "case04": "radial | Strong feature separation and nearly balanced classes favor a smooth nonlinear boundary across 90 standardized features."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "f7ea0944cacb25035f708dc75f81a14bb2b2442d7346e8aea62453b65945ca58",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 8.499,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 10368,
+        "input_tokens": 15413,
+        "output_tokens": 163,
+        "reasoning_output_tokens": 61
+      }
+    ]
+  }
+}

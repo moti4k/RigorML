@@ -1,0 +1,482 @@
+{
+  "Hill_Valley_with_noise": [
+    {
+      "id": "radial",
+      "weight": 0.11045403
+    },
+    {
+      "id": "forest",
+      "weight": 0.09108325
+    },
+    {
+      "id": "boost",
+      "weight": 0.06648854
+    },
+    {
+      "id": "extra",
+      "weight": 0.06005368
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.02002364
+    },
+    {
+      "id": "shrink",
+      "weight": -0.06132199
+    }
+  ],
+  "analcatdata_authorship": [
+    {
+      "id": "radial",
+      "weight": 0.08604271
+    },
+    {
+      "id": "forest",
+      "weight": 0.05426446
+    },
+    {
+      "id": "boost",
+      "weight": 0.04635847
+    },
+    {
+      "id": "extra",
+      "weight": 0.03583689
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.05623206
+    },
+    {
+      "id": "shrink",
+      "weight": -0.09589764
+    }
+  ],
+  "analcatdata_germangss": [
+    {
+      "id": "radial",
+      "weight": 0.10562683
+    },
+    {
+      "id": "forest",
+      "weight": 0.06082717
+    },
+    {
+      "id": "boost",
+      "weight": 0.0578407
+    },
+    {
+      "id": "extra",
+      "weight": 0.0555354
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.02050426
+    },
+    {
+      "id": "shrink",
+      "weight": -0.08812855
+    }
+  ],
+  "analcatdata_lawsuit": [
+    {
+      "id": "radial",
+      "weight": 0.09731496
+    },
+    {
+      "id": "forest",
+      "weight": 0.09147218
+    },
+    {
+      "id": "boost",
+      "weight": 0.06845542
+    },
+    {
+      "id": "extra",
+      "weight": 0.05305202
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.02086098
+    },
+    {
+      "id": "shrink",
+      "weight": -0.06954456
+    }
+  ],
+  "ann_thyroid": [
+    {
+      "id": "radial",
+      "weight": 0.06762974
+    },
+    {
+      "id": "forest",
+      "weight": 0.04545412
+    },
+    {
+      "id": "boost",
+      "weight": 0.03527276
+    },
+    {
+      "id": "extra",
+      "weight": 0.02158801
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.06123709
+    },
+    {
+      "id": "shrink",
+      "weight": -0.0973026
+    }
+  ],
+  "cars": [
+    {
+      "id": "radial",
+      "weight": 0.09146917
+    },
+    {
+      "id": "forest",
+      "weight": 0.05803243
+    },
+    {
+      "id": "boost",
+      "weight": 0.05051545
+    },
+    {
+      "id": "extra",
+      "weight": 0.04113353
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.05385537
+    },
+    {
+      "id": "shrink",
+      "weight": -0.10069035
+    }
+  ],
+  "chess": [
+    {
+      "id": "radial",
+      "weight": 0.11979878
+    },
+    {
+      "id": "forest",
+      "weight": 0.09795994
+    },
+    {
+      "id": "boost",
+      "weight": 0.08584089
+    },
+    {
+      "id": "extra",
+      "weight": 0.08266824
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.00630008
+    },
+    {
+      "id": "shrink",
+      "weight": -0.05959179
+    }
+  ],
+  "coil2000": [
+    {
+      "id": "radial",
+      "weight": 0.0869806
+    },
+    {
+      "id": "forest",
+      "weight": 0.07932836
+    },
+    {
+      "id": "boost",
+      "weight": 0.0739692
+    },
+    {
+      "id": "extra",
+      "weight": 0.05745619
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.03377788
+    },
+    {
+      "id": "shrink",
+      "weight": -0.05802036
+    }
+  ],
+  "collins": [
+    {
+      "id": "radial",
+      "weight": 0.09919017
+    },
+    {
+      "id": "forest",
+      "weight": 0.05472876
+    },
+    {
+      "id": "boost",
+      "weight": 0.05267544
+    },
+    {
+      "id": "extra",
+      "weight": 0.05070835
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.04886412
+    },
+    {
+      "id": "shrink",
+      "weight": -0.09235924
+    }
+  ],
+  "haberman": [
+    {
+      "id": "radial",
+      "weight": 0.12551955
+    },
+    {
+      "id": "forest",
+      "weight": 0.10815785
+    },
+    {
+      "id": "boost",
+      "weight": 0.09349775
+    },
+    {
+      "id": "extra",
+      "weight": 0.08653405
+    },
+    {
+      "id": "near",
+      "weight": 0.01148365
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "shrink",
+      "weight": -0.0600663
+    }
+  ],
+  "ionosphere": [
+    {
+      "id": "radial",
+      "weight": 0.11241059
+    },
+    {
+      "id": "forest",
+      "weight": 0.09447521
+    },
+    {
+      "id": "boost",
+      "weight": 0.07164558
+    },
+    {
+      "id": "extra",
+      "weight": 0.06165156
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.02037434
+    },
+    {
+      "id": "shrink",
+      "weight": -0.06982238
+    }
+  ],
+  "movement_libras": [
+    {
+      "id": "radial",
+      "weight": 0.10975702
+    },
+    {
+      "id": "extra",
+      "weight": 0.06288155
+    },
+    {
+      "id": "boost",
+      "weight": 0.05304
+    },
+    {
+      "id": "forest",
+      "weight": 0.05197846
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.04804026
+    },
+    {
+      "id": "shrink",
+      "weight": -0.09258502
+    }
+  ],
+  "nursery": [
+    {
+      "id": "radial",
+      "weight": 0.0808967
+    },
+    {
+      "id": "forest",
+      "weight": 0.03832861
+    },
+    {
+      "id": "boost",
+      "weight": 0.03727598
+    },
+    {
+      "id": "extra",
+      "weight": 0.03065963
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.04169529
+    },
+    {
+      "id": "shrink",
+      "weight": -0.08886687
+    }
+  ],
+  "optdigits": [
+    {
+      "id": "radial",
+      "weight": 0.11010077
+    },
+    {
+      "id": "extra",
+      "weight": 0.06617083
+    },
+    {
+      "id": "forest",
+      "weight": 0.06051555
+    },
+    {
+      "id": "boost",
+      "weight": 0.05745245
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.05094659
+    },
+    {
+      "id": "shrink",
+      "weight": -0.09589784
+    }
+  ],
+  "spectf": [
+    {
+      "id": "radial",
+      "weight": 0.10095999
+    },
+    {
+      "id": "forest",
+      "weight": 0.09025086
+    },
+    {
+      "id": "boost",
+      "weight": 0.06961357
+    },
+    {
+      "id": "extra",
+      "weight": 0.05248438
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.02762417
+    },
+    {
+      "id": "shrink",
+      "weight": -0.06814431
+    }
+  ],
+  "tokyo1": [
+    {
+      "id": "radial",
+      "weight": 0.11045914
+    },
+    {
+      "id": "forest",
+      "weight": 0.08777489
+    },
+    {
+      "id": "boost",
+      "weight": 0.07469006
+    },
+    {
+      "id": "extra",
+      "weight": 0.06685271
+    },
+    {
+      "id": "linear",
+      "weight": 0.0
+    },
+    {
+      "id": "near",
+      "weight": -0.03741116
+    },
+    {
+      "id": "shrink",
+      "weight": -0.06899832
+    }
+  ]
+}

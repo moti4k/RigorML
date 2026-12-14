@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "radial | Near-zero marginal signal and extreme correlation favor testing nonlinear separation across correlated features.",
+    "case02": "boost | Strong marginal signal supports selective tree splits, while balanced weighting targets minority-class recall.",
+    "case03": "radial | Five mostly low-cardinality features and moderate class balance favor learning nonlinear interactions with regularization.",
+    "case04": "linear | Only 13 minority observations make a class-weighted, low-variance decision boundary attractive for balanced accuracy."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "32cf8a95fc8ba3158fb9e1cb9153de3e41256eacd7ff577f2ceb03608e0a6a5e",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 10.585,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14928,
+        "output_tokens": 171,
+        "reasoning_output_tokens": 65
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "boost | Balanced weighting and nonlinear splits can capture minority-class thresholds across mixed-cardinality features.",
+    "case02": "radial | Eight mostly continuous features and moderate class imbalance favor a regularized nonlinear boundary.",
+    "case03": "boost | Fully discrete predictors and nearly balanced classes favor interaction learning, consistent with gains on d11 and d19.",
+    "case04": "linear | Weak individual signals and only 103 minority examples favor regularized additive learning with balanced weights."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "6f56c794fad2a8a8065fb50ef2cfdbd8a285caa8da3cae20be6952554b312ae1",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 8.686,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14933,
+        "output_tokens": 160,
+        "reasoning_output_tokens": 55
+      }
+    ]
+  }
+}

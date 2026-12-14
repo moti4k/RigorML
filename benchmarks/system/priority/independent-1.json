@@ -1,0 +1,29 @@
+{
+  "answer": {
+    "case01": "Median imputation \u2192 Normalizer(norm='l2') \u2192 SVC(kernel='linear', C=10000, probability=True, random_state=seed).",
+    "case02": "Median imputation \u2192 ExtraTreesClassifier(n_estimators=600, max_features='sqrt', min_samples_leaf=1, class_weight='balanced', n_jobs=-1, random_state=seed).",
+    "case03": "Median imputation \u2192 RandomForestClassifier(n_estimators=500, max_features=0.8, min_samples_leaf=2, class_weight='balanced', n_jobs=-1, random_state=seed).",
+    "case04": "Median imputation \u2192 StandardScaler() \u2192 LogisticRegression(C=0.5, class_weight='balanced', solver='liblinear', max_iter=1000, random_state=seed)."
+  },
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "f2cd672731f43dd71c8c6026e23b5e0c0ee3ff85e31a1d23a99532879712a9ba",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 14.739,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 11594,
+        "output_tokens": 333,
+        "reasoning_output_tokens": 156
+      }
+    ]
+  }
+}
