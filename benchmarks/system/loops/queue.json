@@ -1,0 +1,114 @@
+{
+  "250": {
+    "counts": [
+      {
+        "arrival_missing": 4,
+        "at_risk": 438,
+        "books": 72873,
+        "censored": 41,
+        "depleted": 27,
+        "files": 16,
+        "grids": 816,
+        "late": 290820,
+        "missing_mark": 1,
+        "moved": 220,
+        "no_signal": 113,
+        "partial": 0,
+        "sell_prints": 7932,
+        "touched": 227
+      },
+      {
+        "arrival_missing": 11,
+        "at_risk": 687,
+        "books": 134518,
+        "censored": 50,
+        "depleted": 27,
+        "files": 24,
+        "grids": 1224,
+        "late": 381921,
+        "missing_mark": 0,
+        "moved": 327,
+        "no_signal": 149,
+        "partial": 1,
+        "sell_prints": 11914,
+        "touched": 338
+      }
+    ],
+    "grade": {
+      "earlier_events": 27,
+      "events": 27,
+      "held": 687,
+      "markouts": 27,
+      "mean_markout": 0.009074074074074071,
+      "model": {
+        "brier": 0.03811367103249668,
+        "forecast": 0.05295745534637102,
+        "log_loss": 0.15733650158267945
+      },
+      "negative_markouts": 6,
+      "observed": 0.039301310043668124,
+      "prior": {
+        "brier": 0.038348911905878955,
+        "forecast": 0.06363636363636362,
+        "log_loss": 0.17142548041242628
+      },
+      "train": 438
+    }
+  },
+  "550": {
+    "counts": [
+      {
+        "arrival_missing": 8,
+        "at_risk": 324,
+        "books": 72873,
+        "censored": 29,
+        "depleted": 16,
+        "files": 16,
+        "grids": 816,
+        "late": 290820,
+        "missing_mark": 0,
+        "moved": 342,
+        "no_signal": 113,
+        "partial": 0,
+        "sell_prints": 7932,
+        "touched": 166
+      },
+      {
+        "arrival_missing": 12,
+        "at_risk": 465,
+        "books": 134518,
+        "censored": 34,
+        "depleted": 18,
+        "files": 24,
+        "grids": 1224,
+        "late": 381921,
+        "missing_mark": 0,
+        "moved": 564,
+        "no_signal": 149,
+        "partial": 0,
+        "sell_prints": 11914,
+        "touched": 237
+      }
+    ],
+    "grade": {
+      "earlier_events": 16,
+      "events": 18,
+      "held": 465,
+      "markouts": 18,
+      "mean_markout": 0.017222222222222222,
+      "model": {
+        "brier": 0.0366456493150685,
+        "forecast": 0.041472308518504,
+        "log_loss": 0.15746590966655888
+      },
+      "negative_markouts": 1,
+      "observed": 0.03870967741935484,
+      "prior": {
+        "brier": 0.0373918063617677,
+        "forecast": 0.05214723926380368,
+        "log_loss": 0.16581912122411818
+      },
+      "train": 324
+    }
+  }
+}

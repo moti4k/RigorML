@@ -1,0 +1,422 @@
+{
+  "ACSF1": {
+    "estimated_gains": {
+      "half": 0.11529212562658875,
+      "levels": 0.10662425848774193,
+      "levels_changes": 0.13118575335308652,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "Adiac": {
+    "estimated_gains": {
+      "half": 0.09949086634856151,
+      "levels": 0.09397432361247089,
+      "levels_changes": 0.11986487718726742,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "Car": {
+    "estimated_gains": {
+      "half": 0.07222559162994367,
+      "levels": 0.08784136987658832,
+      "levels_changes": 0.0883222960968505,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "ChlorineConcentration": {
+    "estimated_gains": {
+      "half": 0.07633067885970737,
+      "levels": 0.08420090475998204,
+      "levels_changes": 0.0914923714972868,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "CinCECGTorso": {
+    "estimated_gains": {
+      "half": 0.08904633168476861,
+      "levels": 0.09499147295337677,
+      "levels_changes": 0.1077027585180476,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "Computers": {
+    "estimated_gains": {
+      "half": 0.07046769314306511,
+      "levels": 0.08395407338780554,
+      "levels_changes": 0.08364985766593702,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "CricketX": {
+    "estimated_gains": {
+      "half": 0.1153293188069373,
+      "levels": 0.10020789507431366,
+      "levels_changes": 0.13198782370628148,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "Crop": {
+    "estimated_gains": {
+      "half": 0.07327162506362561,
+      "levels": 0.07722149423711791,
+      "levels_changes": 0.09180749491141439,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "ECG5000": {
+    "estimated_gains": {
+      "half": 0.07646621303282834,
+      "levels": 0.08414109776738356,
+      "levels_changes": 0.09541782457355258,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "EOGHorizontalSignal": {
+    "estimated_gains": {
+      "half": 0.11218867974335343,
+      "levels": 0.10961085194134336,
+      "levels_changes": 0.12880561045901942,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "Earthquakes": {
+    "estimated_gains": {
+      "half": 0.08320246789777135,
+      "levels": 0.0913110940870055,
+      "levels_changes": 0.10090496657121345,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "FordA": {
+    "estimated_gains": {
+      "half": 0.07199293214710191,
+      "levels": 0.06564864613032463,
+      "levels_changes": 0.07449204359967028,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "FreezerRegularTrain": {
+    "estimated_gains": {
+      "half": 0.015053605373989148,
+      "levels": -0.0007523530196408071,
+      "levels_changes": 0.004963687851149149,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "half",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "InsectWingbeatSound": {
+    "estimated_gains": {
+      "half": 0.11081429432943524,
+      "levels": 0.11235110969124269,
+      "levels_changes": 0.13013035654110638,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "LargeKitchenAppliances": {
+    "estimated_gains": {
+      "half": 0.07277024308277442,
+      "levels": 0.0874682159954836,
+      "levels_changes": 0.08924153965788113,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "Meat": {
+    "estimated_gains": {
+      "half": 0.010592340939888355,
+      "levels": -0.022700413225777885,
+      "levels_changes": -0.013849124063544216,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "half",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "RefrigerationDevices": {
+    "estimated_gains": {
+      "half": 0.09144817165393604,
+      "levels": 0.09731663868380892,
+      "levels_changes": 0.10354268065887723,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "ScreenType": {
+    "estimated_gains": {
+      "half": 0.09233795802721055,
+      "levels": 0.09596833594886434,
+      "levels_changes": 0.10285771277237606,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "SmallKitchenAppliances": {
+    "estimated_gains": {
+      "half": 0.08558584927790881,
+      "levels": 0.0939469938282274,
+      "levels_changes": 0.09916994349350405,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "Strawberry": {
+    "estimated_gains": {
+      "half": 0.024219775252661353,
+      "levels": 0.01679636550971157,
+      "levels_changes": 0.020379832436109246,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "half",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "ToeSegmentation1": {
+    "estimated_gains": {
+      "half": 0.07437383314089913,
+      "levels": 0.08811611667132312,
+      "levels_changes": 0.09316767464105886,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "Wine": {
+    "estimated_gains": {
+      "half": 0.027207525987225794,
+      "levels": 0.006076586363426624,
+      "levels_changes": 0.014646382720004169,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "half",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "WordSynonyms": {
+    "estimated_gains": {
+      "half": 0.11935897853263129,
+      "levels": 0.10373109145861976,
+      "levels_changes": 0.13627238204924902,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "Worms": {
+    "estimated_gains": {
+      "half": 0.10853664577229101,
+      "levels": 0.11001708514938317,
+      "levels_changes": 0.12764806840712928,
+      "linear": 0.0
+    },
+    "examples": 40,
+    "first": "levels_changes",
+    "history": "a941cbeef39193618034e97d588ff78c7e2d4c239406e3462a62df31be32d831",
+    "reason": "development only"
+  },
+  "openml-1475": {
+    "estimated_gains": {
+      "forest": 0.011339451312255866,
+      "half": 0.02631088449707347,
+      "linear": 0.0
+    },
+    "examples": 24,
+    "first": "half",
+    "history": "0f954cb5ed0facfda5d72148233931b1aae835a479a2acb14fc6e96715b87505",
+    "reason": "development only"
+  },
+  "openml-1480": {
+    "estimated_gains": {
+      "forest": -0.0041937856243201,
+      "half": 0.013974464097554084,
+      "linear": 0.0
+    },
+    "examples": 24,
+    "first": "half",
+    "history": "0f954cb5ed0facfda5d72148233931b1aae835a479a2acb14fc6e96715b87505",
+    "reason": "development only"
+  },
+  "openml-1485": {
+    "estimated_gains": {
+      "forest": 0.008521003301342771,
+      "half": 0.013462566332875894,
+      "linear": 0.0
+    },
+    "examples": 24,
+    "first": "half",
+    "history": "0f954cb5ed0facfda5d72148233931b1aae835a479a2acb14fc6e96715b87505",
+    "reason": "development only"
+  },
+  "openml-1489": {
+    "estimated_gains": {
+      "forest": 0.01920909735078379,
+      "half": 0.023249219362347733,
+      "linear": 0.0
+    },
+    "examples": 24,
+    "first": "half",
+    "history": "0f954cb5ed0facfda5d72148233931b1aae835a479a2acb14fc6e96715b87505",
+    "reason": "development only"
+  },
+  "openml-1494": {
+    "estimated_gains": {
+      "forest": 0.004169313518757823,
+      "half": 0.007808540086333905,
+      "linear": 0.0
+    },
+    "examples": 24,
+    "first": "half",
+    "history": "0f954cb5ed0facfda5d72148233931b1aae835a479a2acb14fc6e96715b87505",
+    "reason": "development only"
+  },
+  "openml-1497": {
+    "estimated_gains": {
+      "forest": 0.01784683669134851,
+      "half": 0.027226064061191654,
+      "linear": 0.0
+    },
+    "examples": 24,
+    "first": "half",
+    "history": "0f954cb5ed0facfda5d72148233931b1aae835a479a2acb14fc6e96715b87505",
+    "reason": "development only"
+  },
+  "openml-1501": {
+    "estimated_gains": {
+      "forest": 0.01144423160875415,
+      "half": 0.009932530092953605,
+      "linear": 0.0
+    },
+    "examples": 24,
+    "first": "forest",
+    "history": "0f954cb5ed0facfda5d72148233931b1aae835a479a2acb14fc6e96715b87505",
+    "reason": "development only"
+  },
+  "openml-38": {
+    "estimated_gains": {
+      "forest": 0.017357233968240238,
+      "half": 0.015489982350970924,
+      "linear": 0.0
+    },
+    "examples": 24,
+    "first": "forest",
+    "history": "0f954cb5ed0facfda5d72148233931b1aae835a479a2acb14fc6e96715b87505",
+    "reason": "development only"
+  },
+  "openml-40975": {
+    "estimated_gains": {
+      "forest": 0.0021405318523439695,
+      "half": 0.016528446843556647,
+      "linear": 0.0
+    },
+    "examples": 24,
+    "first": "half",
+    "history": "0f954cb5ed0facfda5d72148233931b1aae835a479a2acb14fc6e96715b87505",
+    "reason": "development only"
+  },
+  "openml-46": {
+    "estimated_gains": {
+      "forest": 0.01705487421281594,
+      "half": 0.015064606427642187,
+      "linear": 0.0
+    },
+    "examples": 24,
+    "first": "forest",
+    "history": "0f954cb5ed0facfda5d72148233931b1aae835a479a2acb14fc6e96715b87505",
+    "reason": "development only"
+  },
+  "openml-469": {
+    "estimated_gains": {
+      "forest": 0.0013180458501518796,
+      "half": 0.02455877421232282,
+      "linear": 0.0
+    },
+    "examples": 24,
+    "first": "half",
+    "history": "0f954cb5ed0facfda5d72148233931b1aae835a479a2acb14fc6e96715b87505",
+    "reason": "development only"
+  },
+  "openml-54": {
+    "estimated_gains": {
+      "forest": 0.0033509100778517527,
+      "half": 0.020169630955991818,
+      "linear": 0.0
+    },
+    "examples": 24,
+    "first": "half",
+    "history": "0f954cb5ed0facfda5d72148233931b1aae835a479a2acb14fc6e96715b87505",
+    "reason": "development only"
+  }
+}

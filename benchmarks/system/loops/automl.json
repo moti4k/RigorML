@@ -1,0 +1,143 @@
+{
+  "arcene-173": {
+    "balanced_accuracy": 0.8327922077922079,
+    "best": "lrl2",
+    "best_iteration": 7,
+    "config": {
+      "C": "0.03125"
+    },
+    "name": "arcene",
+    "seed": 173,
+    "sha256": "3ce0f32c8ec1cbfc34987d6ab16efda08439b9d8af775ca8cc2bb601e3f31b0c"
+  },
+  "arcene-421": {
+    "balanced_accuracy": 0.8214285714285714,
+    "best": "lrl2",
+    "best_iteration": 5,
+    "config": {
+      "C": "0.24999999999999997"
+    },
+    "name": "arcene",
+    "seed": 421,
+    "sha256": "2ed476216065b2d26d6f70f514cb3aedc459afa8c73b0107cdd400c28df5532d"
+  },
+  "arcene-877": {
+    "balanced_accuracy": 0.8214285714285714,
+    "best": "lrl2",
+    "best_iteration": 11,
+    "config": {
+      "C": "0.5000000000000001"
+    },
+    "name": "arcene",
+    "seed": 877,
+    "sha256": "0af848608a9e8d382ada2ca4eb3bcc45a79957da6d8a2318fee8a9b0934cf9c5"
+  },
+  "dexter-173": {
+    "balanced_accuracy": 0.93,
+    "best": "lrl2",
+    "best_iteration": 8,
+    "config": {
+      "C": "0.5000000000000001"
+    },
+    "name": "dexter",
+    "seed": 173,
+    "sha256": "b044305eadf028a7082e3f339e4e05b3c786a5ff777c826bd4f289028061557d"
+  },
+  "dexter-421": {
+    "balanced_accuracy": 0.88,
+    "best": "lrl2",
+    "best_iteration": 8,
+    "config": {
+      "C": "3.9999999999999987"
+    },
+    "name": "dexter",
+    "seed": 421,
+    "sha256": "7c5ae18cb93fbc553ad0e9d8611650ad966020ac08a3eeedc61a8d270fa44c3d"
+  },
+  "dexter-877": {
+    "balanced_accuracy": 0.9233333333333333,
+    "best": "lrl2",
+    "best_iteration": 14,
+    "config": {
+      "C": "3.860220606736763"
+    },
+    "name": "dexter",
+    "seed": 877,
+    "sha256": "c55e8502828ef22e6d5d0b084fbad37824acd2debe1db6ed74ce2ac616f7ae65"
+  },
+  "dorothea-173": {
+    "balanced_accuracy": 0.7945830230826507,
+    "best": "extra_tree",
+    "best_iteration": 12,
+    "config": {
+      "criterion": "gini",
+      "max_features": "0.003162277660168379",
+      "max_leaves": "29",
+      "n_estimators": "4"
+    },
+    "name": "dorothea",
+    "seed": 173,
+    "sha256": "7b612dd5f05e807464795f9d694c7c1e3e6f9515378a17fc3facb5a560c3846f"
+  },
+  "dorothea-421": {
+    "balanced_accuracy": 0.7520476545048399,
+    "best": "extra_tree",
+    "best_iteration": 14,
+    "config": {
+      "criterion": "gini",
+      "max_features": "0.04942988466602013",
+      "max_leaves": "9",
+      "n_estimators": "6"
+    },
+    "name": "dorothea",
+    "seed": 421,
+    "sha256": "d0880608bdbc66c75b98f7c682242c65e4b3a2308bc148d8abbc16089aa68178"
+  },
+  "dorothea-877": {
+    "balanced_accuracy": 0.797747580044676,
+    "best": "extra_tree",
+    "best_iteration": 14,
+    "config": {
+      "criterion": "gini",
+      "max_features": "0.011306224356991199",
+      "max_leaves": "16",
+      "n_estimators": "13"
+    },
+    "name": "dorothea",
+    "seed": 877,
+    "sha256": "236cb24691e1f429ee435c5c4899c36d3989ee7d6b7d319e13504a0d175cfc69"
+  },
+  "gisette-173": {
+    "balanced_accuracy": 0.974,
+    "best": "lrl2",
+    "best_iteration": 5,
+    "config": {
+      "C": "3.9999999999999987"
+    },
+    "name": "gisette",
+    "seed": 173,
+    "sha256": "e9a3246d0095514c2f3659d53f6387e45eab6f3fa63396684377b03edeef987f"
+  },
+  "gisette-421": {
+    "balanced_accuracy": 0.974,
+    "best": "lrl2",
+    "best_iteration": 4,
+    "config": {
+      "C": "1.0"
+    },
+    "name": "gisette",
+    "seed": 421,
+    "sha256": "f04790d75d73117864e5c23d6cdb0edae08eb8b59d06e67f2ba78dd439a871a6"
+  },
+  "gisette-877": {
+    "balanced_accuracy": 0.973,
+    "best": "lrl2",
+    "best_iteration": 9,
+    "config": {
+      "C": "0.03125"
+    },
+    "name": "gisette",
+    "seed": 877,
+    "sha256": "c2a8865791a35840e5b2664b96d13740b878de80f8c0821faa1d654e62535ac5"
+  }
+}
