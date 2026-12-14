@@ -1,0 +1,24 @@
+{
+  "study": "superml-1.5-development-replay",
+  "seeds": [150, 1150],
+  "classification": ["priority/protocol.json", "challenge/protocol.json"],
+  "regression": "reader116/sources.json",
+  "raw": "PMLB archives with SHA256 from the three 1.4 source manifests. Drop Text, Counter and phone number as before. No temporal deployment claims.",
+  "row_cap": 2400,
+  "sample_seed": 150,
+  "split": "By complete feature signatures, 60% search with three folds, 20% check, 20% audit",
+  "metric": {"classification": "log_loss", "regression": "rmse"},
+  "margin": 0.005,
+  "arms": {
+    "fixed": "Ridge or logistic regression, standardized numeric and capped categorical features",
+    "random": "Choose a seeded feature or pair for each available family with the same check, matched additive control and guard as screened. Reuse the same input clustering.",
+    "screened": "Choose each family representative from search residuals. Use the best eligible check score, else fixed.",
+    "unchecked": "Same screened terms. Use the best check gain above the practical margin without the uncertainty requirement. Require the same margin against additive."
+  },
+  "primary": "Macro relative loss reduction of screened versus fixed on audit. Average seeds within dataset. Positive favors screened.",
+  "secondary": "Differences of relative reductions for screened minus random and screened minus unchecked. Same fixed denominator. Keep equality and regression counts.",
+  "uncertainty": "Paired resampling of datasets, 20000 draws. A single dataset is one unit. Related datasets may violate independence.",
+  "eligibility": "All panels in the manifests. Record invalid splits. Require two valid seeds and positive reference losses for the paired summary.",
+  "guard": "Allow switch only if gain exceeds the margin and paired 1000-resample lower percentile at 0.05 divided by the number of contrasts exceeds zero, including pair ablation. The association tests are diagnostic only.",
+  "scope": "Repeated public data previously used in development. No claims of independent agent superiority."
+}
