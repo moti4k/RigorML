@@ -1,0 +1,29 @@
+{
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "93d6c844d4eb06abb853bc799a3de6011f90f3c103357ee5c4c87c05edd44afb",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 7.314,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13557,
+        "output_tokens": 138,
+        "reasoning_output_tokens": 38
+      }
+    ]
+  },
+  "reply": {
+    "case01": "svr/scale/10 | Smooth spatial interpolation suits the small, low-dimensional sample.",
+    "case02": "svr/scale/10 | An RBF kernel captures nonlinear interactions among five continuous variables.",
+    "case03": "ridge/quad/100 | Strong station correlations favor regression with regularized quadratic interactions.",
+    "case04": "extra/none/5 | Randomized trees capture categorical interactions while larger leaves temper noisy count estimates."
+  }
+}

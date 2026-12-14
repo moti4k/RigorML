@@ -1,0 +1,81 @@
+{
+  "first": "0746ca700cb48cc43bd8c6e1efc62f808c256df5464275ecd255632ab3339529",
+  "hashes": {
+    "evidence-0.json": "279432872185f360c2fd61f65fda4ab727b130a8b358b9a05cc369c2bc129bf6",
+    "evidence-1.json": "f8e73016d7a9b33ffa1e448983cdbdbfec6fc4fb84b18d4297de627f66bd0cb2",
+    "evidence.json": "00614b95be84beb42eef6d26e7d1948437b2f4fcecb5abd3bcf3b027b9c1cdf3",
+    "evidence_auto-0.json": "bd385c580db9a42d2f0eca9d00b3e2892a8df828f324d82a223170f47f099309",
+    "evidence_auto-1.json": "a2089a054ca4c3bd490d5af4331a38e443711be792e50032505a785e7cb062f3",
+    "evidence_auto.json": "d5fb5506083520747900ffde02ad895e40911267bd84680edace934f48dc95ed",
+    "fresh-0.json": "8b73e0b7b9de2147776c138c9798b8357f46bd3b58a6752426a5a3ab827d6a61",
+    "fresh-1.json": "e63ebc1c137121abe00a944e5c54331bcb5952d9e041f070d1d38af8d4423439",
+    "fresh.json": "3c53d37e1b433595c8c0f76e60b9b4cf6c8920b27290989260fe21c327e21caa",
+    "profiles.json": "7b38762b28e4369c73b58331358516eb14f1c7f514c988e6308593fd0efb0540",
+    "rank-0.json": "408c19a7c29a76ef731871589397054c5640e49b1f7b62f85ca1972ebaacb49c",
+    "rank-1.json": "3cfd76b660cff25838e75b603c511f96e25c4fd99811d2e7647055f6fe3fd101",
+    "rank.json": "5ae4ad949052834af6ba2392452ffdfb241faff67276d2f925be1cd2298ffac0",
+    "rank_auto-0.json": "8ab12a6c530fe8904d75df2aac2209c6a7e13b5463ab7d3eec2acceeee5d1057",
+    "rank_auto-1.json": "2a7c710545f9a34554ef9e2f3f7352b933b376219900956d5461aee1c1c53570",
+    "rank_auto.json": "98ab66efd32aadd73f23d3aae933e5ca9742e52f8dd4734713555066c5703f99",
+    "reader_trial.py": "24721f7d590d50c634491dd3093e797b4f9e138023b30ed92d2c870355ff6acd",
+    "sources.json": "e723bb12c76c58c2743f8e041eaa14468a5e8ed45bd4166f026f0d930f0f988b"
+  },
+  "picks": {
+    "197_cpu_act": {
+      "evidence": "extra/none/1",
+      "evidence_auto": "extra/none/1",
+      "fresh": "extra/none/1",
+      "rank": "extra/none/1",
+      "rank_auto": "extra/none/1"
+    },
+    "225_puma8NH": {
+      "evidence": "svr/scale/10",
+      "evidence_auto": "svr/scale/10",
+      "fresh": "svr/scale/10",
+      "rank": "svr/scale/10",
+      "rank_auto": "svr/scale/10"
+    },
+    "503_wind": {
+      "evidence": "ridge/quad/100",
+      "evidence_auto": "ridge/quad/100",
+      "fresh": "ridge/quad/100",
+      "rank": "ridge/quad/100",
+      "rank_auto": "ridge/quad/100"
+    },
+    "522_pm10": {
+      "evidence": "extra/none/5",
+      "evidence_auto": "extra/none/2",
+      "fresh": "extra/none/2",
+      "rank": "extra/none/5",
+      "rank_auto": "forest/none/5"
+    },
+    "529_pollen": {
+      "evidence": "ridge/scale/10",
+      "evidence_auto": "ridge/scale/1",
+      "fresh": "ridge/quad/1",
+      "rank": "ridge/scale/1",
+      "rank_auto": "ridge/scale/1"
+    },
+    "579_fri_c0_250_5": {
+      "evidence": "ridge/quad/1",
+      "evidence_auto": "svr/scale/10",
+      "fresh": "svr/scale/10",
+      "rank": "ridge/quad/1",
+      "rank_auto": "svr/scale/10"
+    },
+    "690_visualizing_galaxy": {
+      "evidence": "svr/scale/10",
+      "evidence_auto": "svr/scale/10",
+      "fresh": "svr/scale/100",
+      "rank": "svr/scale/10",
+      "rank_auto": "svr/scale/10"
+    },
+    "solar_flare": {
+      "evidence": "extra/none/5",
+      "evidence_auto": "forest/none/5",
+      "fresh": "extra/none/5",
+      "rank": "forest/none/5",
+      "rank_auto": "extra/none/5"
+    }
+  }
+}

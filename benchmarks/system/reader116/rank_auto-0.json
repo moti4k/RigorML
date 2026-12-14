@@ -1,0 +1,29 @@
+{
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "a30fee271f4a3720abb25de4e84925b8300bd3c66bfc8f3f57d04ec2633fd97c",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 9.213,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13317,
+        "output_tokens": 124,
+        "reasoning_output_tokens": 12
+      }
+    ]
+  },
+  "reply": {
+    "case01": "extra/none/1 | Randomized trees capture nonlinear counter interactions and sharp changes in the skewed response.",
+    "case02": "svr/scale/10 | Standardized joint measurements support smooth nonlinear interpolation of robot dynamics.",
+    "case03": "forest/none/5 | Larger leaves reduce variance on 350 observations while retaining nonlinear traffic and weather interactions.",
+    "case04": "ridge/scale/1 | Four continuous predictors and moderate linear correlation favor a stable, low-variance linear fit."
+  }
+}

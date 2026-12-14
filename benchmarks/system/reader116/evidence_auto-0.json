@@ -1,0 +1,29 @@
+{
+  "audit": {
+    "effort": "medium",
+    "engine": "codex",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt": "ff28fac5d1ebe6630695614e25fa20c37f2a1d4a71d1221eec3663db328f8306",
+    "requested_model": "gpt-6.3-astra",
+    "seconds": 9.881,
+    "usage": [
+      {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 10368,
+        "input_tokens": 12555,
+        "output_tokens": 141,
+        "reasoning_output_tokens": 30
+      }
+    ]
+  },
+  "reply": {
+    "case01": "extra/none/1 | Randomized trees capture nonlinear interactions among correlated counters and sharp activity changes.",
+    "case02": "svr/scale/10 | A scaled RBF kernel supports smooth interpolation across joint angles and velocities.",
+    "case03": "extra/none/2 | Tree averaging captures traffic and weather interactions while limiting variance on the small sample.",
+    "case04": "ridge/scale/1 | Four continuous predictors and moderate linear correlation favor a stable, low-variance linear fit."
+  }
+}

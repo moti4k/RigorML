@@ -1,0 +1,378 @@
+{
+  "197_cpu_act": {
+    "brief": "Estimate CPU activity from correlated numeric system counters. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 21,
+      "discrete_fraction": 0.0,
+      "distinct_targets": 51,
+      "max_linear_corr": 0.685,
+      "rows": 1750,
+      "skewness": -3.35
+    },
+    "provenance": [
+      "solution:19d1ddc672b32211e0bc",
+      "solution:75e3acb9e46b00712513",
+      "solution:fb132b67d24d5d4d686e",
+      "solution:fe21bab4c6b2e6ec4e21"
+    ],
+    "reading": [
+      {
+        "kind": "mention",
+        "method": "xgboost",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions xgboost.",
+        "title": "Regression with a Tabular Gemstone Price Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "sampling",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions sampling.",
+        "title": "Regression with a Tabular Paris Housing Price Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "forest",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions forest.",
+        "title": "Regression with a Tabular Paris Housing Price Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "clustering",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions clustering.",
+        "title": "Regression with a Tabular Media Campaign Cost Dataset"
+      }
+    ]
+  },
+  "225_puma8NH": {
+    "brief": "Estimate a continuous robot arm response from joint angles and velocities. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 8,
+      "discrete_fraction": 0.0,
+      "distinct_targets": 1750,
+      "max_linear_corr": 0.499,
+      "rows": 1750,
+      "skewness": -0.148
+    },
+    "provenance": [
+      "solution:fe21bab4c6b2e6ec4e21",
+      "solution:75e3acb9e46b00712513",
+      "solution:83bdfcf917384da930ad",
+      "solution:2529873aa87d65f8314f"
+    ],
+    "reading": [
+      {
+        "kind": "mention",
+        "method": "clustering",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions clustering.",
+        "title": "Regression with a Tabular Media Campaign Cost Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "sampling",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions sampling.",
+        "title": "Regression with a Tabular Paris Housing Price Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "blending",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions blending.",
+        "title": "Regression with a Tabular Gemstone Price Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "target-encoding",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions target-encoding.",
+        "title": "Regression with a Tabular Media Campaign Cost Dataset"
+      }
+    ]
+  },
+  "503_wind": {
+    "brief": "Interpolate wind readings from calendar date and simultaneous readings at other stations. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 14,
+      "discrete_fraction": 0.071,
+      "distinct_targets": 585,
+      "max_linear_corr": 0.811,
+      "rows": 1750,
+      "skewness": 0.516
+    },
+    "provenance": [
+      "solution:26bd24b993cbc2c84bf5",
+      "solution:fe21bab4c6b2e6ec4e21",
+      "solution:19d1ddc672b32211e0bc",
+      "solution:75e3acb9e46b00712513"
+    ],
+    "reading": [
+      {
+        "kind": "mention",
+        "method": "lightgbm",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions lightgbm.",
+        "title": "Regression with a Tabular Gemstone Price Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "clustering",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions clustering.",
+        "title": "Regression with a Tabular Media Campaign Cost Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "xgboost",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions xgboost.",
+        "title": "Regression with a Tabular Gemstone Price Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "sampling",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions sampling.",
+        "title": "Regression with a Tabular Paris Housing Price Dataset"
+      }
+    ]
+  },
+  "522_pm10": {
+    "brief": "Estimate urban air pollution from traffic volume and weather observations. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 7,
+      "discrete_fraction": 0.0,
+      "distinct_targets": 97,
+      "max_linear_corr": 0.317,
+      "rows": 350,
+      "skewness": -0.395
+    },
+    "provenance": [
+      "solution:75e3acb9e46b00712513",
+      "solution:7a4acb4e6cb247395c4c",
+      "solution:fe21bab4c6b2e6ec4e21",
+      "solution:25180764c07d7d05b910"
+    ],
+    "reading": [
+      {
+        "kind": "mention",
+        "method": "sampling",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions sampling.",
+        "title": "Regression with a Tabular Paris Housing Price Dataset"
+      },
+      {
+        "kind": "organizer",
+        "method": "forest",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Time and weather \u2192 two forest families \u2192 mean prediction",
+        "title": "Building energy forecasting"
+      },
+      {
+        "kind": "mention",
+        "method": "clustering",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions clustering.",
+        "title": "Regression with a Tabular Media Campaign Cost Dataset"
+      },
+      {
+        "kind": "organizer",
+        "method": "blending",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Time and weather \u2192 two forest families \u2192 mean prediction",
+        "title": "Building energy forecasting"
+      }
+    ]
+  },
+  "529_pollen": {
+    "brief": "Estimate a continuous response from four numerical pollen measurements. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 4,
+      "discrete_fraction": 0.0,
+      "distinct_targets": 1735,
+      "max_linear_corr": 0.559,
+      "rows": 1750,
+      "skewness": 0.153
+    },
+    "provenance": [
+      "solution:fe21bab4c6b2e6ec4e21",
+      "solution:26bd24b993cbc2c84bf5",
+      "solution:19d1ddc672b32211e0bc",
+      "solution:75e3acb9e46b00712513"
+    ],
+    "reading": [
+      {
+        "kind": "mention",
+        "method": "clustering",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions clustering.",
+        "title": "Regression with a Tabular Media Campaign Cost Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "lightgbm",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions lightgbm.",
+        "title": "Regression with a Tabular Gemstone Price Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "xgboost",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions xgboost.",
+        "title": "Regression with a Tabular Gemstone Price Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "sampling",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions sampling.",
+        "title": "Regression with a Tabular Paris Housing Price Dataset"
+      }
+    ]
+  },
+  "579_fri_c0_250_5": {
+    "brief": "Estimate a synthetic continuous response with five numeric variables and a small sample. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 5,
+      "discrete_fraction": 0.0,
+      "distinct_targets": 175,
+      "max_linear_corr": 0.575,
+      "rows": 175,
+      "skewness": 0.026
+    },
+    "provenance": [
+      "solution:693d35ee98230bfe56bc",
+      "solution:19d1ddc672b32211e0bc",
+      "solution:fe21bab4c6b2e6ec4e21",
+      "solution:75e3acb9e46b00712513"
+    ],
+    "reading": [
+      {
+        "kind": "mention",
+        "method": "synthetic",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions synthetic.",
+        "title": "Regression with an Abalone Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "xgboost",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions xgboost.",
+        "title": "Regression with a Tabular Gemstone Price Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "clustering",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions clustering.",
+        "title": "Regression with a Tabular Media Campaign Cost Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "sampling",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions sampling.",
+        "title": "Regression with a Tabular Paris Housing Price Dataset"
+      }
+    ]
+  },
+  "690_visualizing_galaxy": {
+    "brief": "Estimate a spatial astronomical response from coordinates, angles and radial position. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 4,
+      "discrete_fraction": 0.25,
+      "distinct_targets": 167,
+      "max_linear_corr": 0.88,
+      "rows": 226,
+      "skewness": 0.161
+    },
+    "provenance": [
+      "solution:19d1ddc672b32211e0bc",
+      "solution:75e3acb9e46b00712513",
+      "notebook:4f036e1f1bbd8035",
+      "solution:8c1d50f91ce6c5ec62a7"
+    ],
+    "reading": [
+      {
+        "kind": "mention",
+        "method": "xgboost",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions xgboost.",
+        "title": "Regression with a Tabular Gemstone Price Dataset"
+      },
+      {
+        "kind": "mention",
+        "method": "sampling",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions sampling.",
+        "title": "Regression with a Tabular Paris Housing Price Dataset"
+      },
+      {
+        "kind": "notebook",
+        "method": "features:table-join/architecture:spatial-convolution",
+        "scope": "Static calls. The ranks belong to the author. Placement and effect are unknown.",
+        "text": "features:table-join, architecture:spatial-convolution, features:group-aggregation",
+        "title": "physionet-ecg-image-digitization"
+      },
+      {
+        "kind": "mention",
+        "method": "clustering",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions clustering.",
+        "title": "Ordinal Regression with a Tabular Wine Quality Dataset"
+      }
+    ]
+  },
+  "solar_flare": {
+    "brief": "Estimate a solar flare count from repeated categorical sunspot descriptions. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 10,
+      "discrete_fraction": 1.0,
+      "distinct_targets": 7,
+      "max_linear_corr": 0.305,
+      "rows": 790,
+      "skewness": 4.048
+    },
+    "provenance": [
+      "notebook:b675789280bcd936",
+      "solution:75e3acb9e46b00712513",
+      "notebook:129f0181459f36df",
+      "solution:fe21bab4c6b2e6ec4e21"
+    ],
+    "reading": [
+      {
+        "kind": "notebook",
+        "method": "features:group-aggregation",
+        "scope": "Static calls. The ranks belong to the author. Placement and effect are unknown.",
+        "text": "features:group-aggregation",
+        "title": "make-data-count-finding-data-references"
+      },
+      {
+        "kind": "mention",
+        "method": "sampling",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions sampling.",
+        "title": "Regression with a Tabular Paris Housing Price Dataset"
+      },
+      {
+        "kind": "notebook",
+        "method": "features:count-vectors",
+        "scope": "Static calls. The ranks belong to the author. Placement and effect are unknown.",
+        "text": "features:count-vectors",
+        "title": "stanford-rna-3d-folding-2"
+      },
+      {
+        "kind": "mention",
+        "method": "clustering",
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "text": "Discussion mentions clustering.",
+        "title": "Regression with a Tabular Media Campaign Cost Dataset"
+      }
+    ]
+  }
+}

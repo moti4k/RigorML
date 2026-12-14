@@ -1,0 +1,532 @@
+{
+  "197_cpu_act": {
+    "brief": "Estimate CPU activity from correlated numeric system counters. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 21,
+      "discrete_fraction": 0.0,
+      "distinct_targets": 51,
+      "max_linear_corr": 0.685,
+      "rows": 1750,
+      "skewness": -3.35
+    },
+    "provenance": [
+      "solution:fe21bab4c6b2e6ec4e21",
+      "report:9a159396e9fffd20e506",
+      "solution:75e3acb9e46b00712513",
+      "notebook:190ae048b6e5d54e"
+    ],
+    "reading": [
+      {
+        "kind": "mention",
+        "method": "clustering",
+        "position": 1,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.33158636,
+        "test": "Fit clusters on development inputs and project new points without refitting.",
+        "text": "Discussion mentions clustering.",
+        "title": "Regression with a Tabular Media Campaign Cost Dataset",
+        "verify": []
+      },
+      {
+        "kind": "author-report",
+        "method": "model:residual-learning",
+        "outcomes": {
+          "cv": "better"
+        },
+        "position": 3,
+        "scope": "First-person comparison in its reported setting.",
+        "score": 0.31642104,
+        "test": "Reported error 0.0608 to 0.0599. Cross-fit residual targets.",
+        "text": "Compared with Direct neural regression",
+        "title": "Train the network on linear residuals",
+        "verify": []
+      },
+      {
+        "kind": "mention",
+        "method": "sampling",
+        "position": 4,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.2972593,
+        "test": "Match optimizer steps and score a holdout with the deployment class mix.",
+        "text": "Discussion mentions sampling.",
+        "title": "Regression with a Tabular Paris Housing Price Dataset",
+        "verify": []
+      },
+      {
+        "kind": "notebook",
+        "method": "eda:missingness/model:logistic-regression",
+        "position": 5,
+        "scope": "Static calls. The ranks belong to the author. Placement and effect are unknown.",
+        "score": 0.2972507,
+        "test": "Check input availability at each call. Reproduce one operation on a matched split.",
+        "text": "eda:missingness, model:logistic-regression",
+        "title": "statoil-iceberg-classifier-challenge",
+        "verify": []
+      }
+    ]
+  },
+  "225_puma8NH": {
+    "brief": "Estimate a continuous robot arm response from joint angles and velocities. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 8,
+      "discrete_fraction": 0.0,
+      "distinct_targets": 1750,
+      "max_linear_corr": 0.499,
+      "rows": 1750,
+      "skewness": -0.148
+    },
+    "provenance": [
+      "solution:90ba6ae6bd1d3d94750e",
+      "model:regression-with-classification-head",
+      "report:9a159396e9fffd20e506",
+      "solution:fe21bab4c6b2e6ec4e21"
+    ],
+    "reading": [
+      {
+        "kind": "mention",
+        "method": "blending",
+        "position": 1,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.29804425,
+        "test": "Compare weights fitted inside development against equal weights on excluded groups.",
+        "text": "Discussion mentions blending.",
+        "title": "Regression with a Tabular Gemstone Price Dataset",
+        "verify": []
+      },
+      {
+        "kind": "reviewed",
+        "method": "regression-with-classification-head",
+        "position": 3,
+        "scope": "A continuous target has informative auxiliary classes from the training set. A ranked example does not establish an effect.",
+        "score": 0.29633404,
+        "test": "Fit class definitions within training data and describe exactly which heads are available at inference. Compare to supervised regression without the auxiliary head and evaluate under held groups.",
+        "text": "Joint supervision can regularize the shared representation",
+        "title": "regression with classification head",
+        "verify": []
+      },
+      {
+        "kind": "author-report",
+        "method": "model:residual-learning",
+        "outcomes": {
+          "cv": "better"
+        },
+        "position": 5,
+        "scope": "First-person comparison in its reported setting.",
+        "score": 0.28337913,
+        "test": "Reported error 0.0608 to 0.0599. Cross-fit residual targets.",
+        "text": "Compared with Direct neural regression",
+        "title": "Train the network on linear residuals",
+        "verify": []
+      },
+      {
+        "kind": "mention",
+        "method": "clustering",
+        "position": 7,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.27863895,
+        "test": "Fit clusters on development inputs and project new points without refitting.",
+        "text": "Discussion mentions clustering.",
+        "title": "Regression with a Tabular Media Campaign Cost Dataset",
+        "verify": []
+      }
+    ]
+  },
+  "503_wind": {
+    "brief": "Interpolate wind readings from calendar date and simultaneous readings at other stations. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 14,
+      "discrete_fraction": 0.071,
+      "distinct_targets": 585,
+      "max_linear_corr": 0.811,
+      "rows": 1750,
+      "skewness": 0.516
+    },
+    "provenance": [
+      "solution:fe21bab4c6b2e6ec4e21",
+      "report:9a159396e9fffd20e506",
+      "features:calendar-and-store-covariates",
+      "solution:b539c76b05631c23441b"
+    ],
+    "reading": [
+      {
+        "kind": "mention",
+        "method": "clustering",
+        "position": 1,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.2877323,
+        "test": "Fit clusters on development inputs and project new points without refitting.",
+        "text": "Discussion mentions clustering.",
+        "title": "Regression with a Tabular Media Campaign Cost Dataset",
+        "verify": []
+      },
+      {
+        "kind": "author-report",
+        "method": "model:residual-learning",
+        "outcomes": {
+          "cv": "better"
+        },
+        "position": 2,
+        "scope": "First-person comparison in its reported setting.",
+        "score": 0.28694066,
+        "test": "Reported error 0.0608 to 0.0599. Cross-fit residual targets.",
+        "text": "Compared with Direct neural regression",
+        "title": "Train the network on linear residuals",
+        "verify": []
+      },
+      {
+        "kind": "reviewed",
+        "method": "calendar-and-store-covariates",
+        "position": 4,
+        "scope": "A forecasting contract supplies date fields and observable store metadata. A ranked example does not establish an effect.",
+        "score": 0.27155446,
+        "test": "Join the latest available store metadata at each forecast cutoff and handle closures explicitly. Use forward-time splits and ablate calendar and store blocks separately.",
+        "text": "Captures recurring and entity-specific patterns alongside known promotions",
+        "title": "calendar and store covariates",
+        "verify": []
+      },
+      {
+        "kind": "organizer",
+        "method": "hashing",
+        "position": 5,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.26425084,
+        "test": "Replace the learned vocabulary with a fixed hash space at the same memory cap. Report collisions on common terms and isolate districts.",
+        "text": "Budget text \u2192 hashed features \u2192 online logistic regression",
+        "title": "Budget line classification",
+        "verify": []
+      }
+    ]
+  },
+  "522_pm10": {
+    "brief": "Estimate urban air pollution from traffic volume and weather observations. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 7,
+      "discrete_fraction": 0.0,
+      "distinct_targets": 97,
+      "max_linear_corr": 0.317,
+      "rows": 350,
+      "skewness": -0.395
+    },
+    "provenance": [
+      "solution:7a4acb4e6cb247395c4c",
+      "solution:25180764c07d7d05b910",
+      "solution:fe21bab4c6b2e6ec4e21",
+      "report:9a159396e9fffd20e506"
+    ],
+    "reading": [
+      {
+        "kind": "organizer",
+        "method": "forest",
+        "position": 1,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.35866613,
+        "test": "Use only forecasts available at issue time. Compare single and mixed forest families at fixed total tree count.",
+        "text": "Time and weather \u2192 two forest families \u2192 mean prediction",
+        "title": "Building energy forecasting",
+        "verify": []
+      },
+      {
+        "kind": "organizer",
+        "method": "blending",
+        "position": 2,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.35154291,
+        "test": "Use only forecasts available at issue time. Compare single and mixed forest families at fixed total tree count.",
+        "text": "Time and weather \u2192 two forest families \u2192 mean prediction",
+        "title": "Building energy forecasting",
+        "verify": []
+      },
+      {
+        "kind": "mention",
+        "method": "clustering",
+        "position": 3,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.31196961,
+        "test": "Fit clusters on development inputs and project new points without refitting.",
+        "text": "Discussion mentions clustering.",
+        "title": "Regression with a Tabular Media Campaign Cost Dataset",
+        "verify": []
+      },
+      {
+        "kind": "author-report",
+        "method": "model:residual-learning",
+        "outcomes": {
+          "cv": "better"
+        },
+        "position": 5,
+        "scope": "First-person comparison in its reported setting.",
+        "score": 0.30749801,
+        "test": "Reported error 0.0608 to 0.0599. Cross-fit residual targets.",
+        "text": "Compared with Direct neural regression",
+        "title": "Train the network on linear residuals",
+        "verify": []
+      }
+    ]
+  },
+  "529_pollen": {
+    "brief": "Estimate a continuous response from four numerical pollen measurements. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 4,
+      "discrete_fraction": 0.0,
+      "distinct_targets": 1735,
+      "max_linear_corr": 0.559,
+      "rows": 1750,
+      "skewness": 0.153
+    },
+    "provenance": [
+      "solution:fe21bab4c6b2e6ec4e21",
+      "report:9a159396e9fffd20e506",
+      "model:rbf-kernel-ridge",
+      "solution:75e3acb9e46b00712513"
+    ],
+    "reading": [
+      {
+        "kind": "mention",
+        "method": "clustering",
+        "position": 1,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.3138925,
+        "test": "Fit clusters on development inputs and project new points without refitting.",
+        "text": "Discussion mentions clustering.",
+        "title": "Regression with a Tabular Media Campaign Cost Dataset",
+        "verify": []
+      },
+      {
+        "kind": "author-report",
+        "method": "model:residual-learning",
+        "outcomes": {
+          "cv": "better"
+        },
+        "position": 3,
+        "scope": "First-person comparison in its reported setting.",
+        "score": 0.30666175,
+        "test": "Reported error 0.0608 to 0.0599. Cross-fit residual targets.",
+        "text": "Compared with Direct neural regression",
+        "title": "Train the network on linear residuals",
+        "verify": []
+      },
+      {
+        "kind": "reviewed",
+        "method": "rbf-kernel-ridge",
+        "position": 4,
+        "scope": "Small or medium regression panels have a meaningful continuous descriptor distance. A ranked example does not establish an effect.",
+        "score": 0.28929811,
+        "test": "Fit descriptor centers, scales and the length scale on training data, solve the ridge-regularized Gram system, and batch prediction. Compare with Ridge and boosting on the same features and groups and measure quadratic Gram storage.",
+        "text": "Smooth nonlinear regression with deterministic fitting and modest tuning",
+        "title": "rbf kernel ridge",
+        "verify": []
+      },
+      {
+        "kind": "mention",
+        "method": "sampling",
+        "position": 5,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.28238255,
+        "test": "Match optimizer steps and score a holdout with the deployment class mix.",
+        "text": "Discussion mentions sampling.",
+        "title": "Regression with a Tabular Paris Housing Price Dataset",
+        "verify": []
+      }
+    ]
+  },
+  "579_fri_c0_250_5": {
+    "brief": "Estimate a synthetic continuous response with five numeric variables and a small sample. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 5,
+      "discrete_fraction": 0.0,
+      "distinct_targets": 175,
+      "max_linear_corr": 0.575,
+      "rows": 175,
+      "skewness": 0.026
+    },
+    "provenance": [
+      "idea:small-data-in-context-tabular",
+      "solution:693d35ee98230bfe56bc",
+      "model:rbf-kernel-ridge",
+      "solution:75e3acb9e46b00712513"
+    ],
+    "reading": [
+      {
+        "kind": "reviewed",
+        "method": "small-data-in-context-tabular",
+        "position": 1,
+        "scope": "Test the permitted checkpoint version. Declare the size and model availability before qualifying a recipe.",
+        "score": 0.40922992,
+        "test": "Measure single-row and batched inference and peak memory. Fit and tune CatBoost and a linear baseline on the same data and report per-fold effects.",
+        "text": "Compare an in-context tabular learner with fit-only tree and linear controls.",
+        "title": "Try the permitted small-table pretrained predictor",
+        "verify": [
+          "allowed-pretrained-weights",
+          "small-table",
+          "tabular-input"
+        ]
+      },
+      {
+        "kind": "mention",
+        "method": "synthetic",
+        "position": 2,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.35520664,
+        "test": "Keep a real-only test set. Remove near copies and match training steps.",
+        "text": "Discussion mentions synthetic.",
+        "title": "Regression with an Abalone Dataset",
+        "verify": []
+      },
+      {
+        "kind": "reviewed",
+        "method": "rbf-kernel-ridge",
+        "position": 4,
+        "scope": "Small or medium regression panels have a meaningful continuous descriptor distance. A ranked example does not establish an effect.",
+        "score": 0.32346719,
+        "test": "Fit descriptor centers, scales and the length scale on training data, solve the ridge-regularized Gram system, and batch prediction. Compare with Ridge and boosting on the same features and groups and measure quadratic Gram storage.",
+        "text": "Smooth nonlinear regression with deterministic fitting and modest tuning",
+        "title": "rbf kernel ridge",
+        "verify": []
+      },
+      {
+        "kind": "mention",
+        "method": "sampling",
+        "position": 5,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.31340218,
+        "test": "Match optimizer steps and score a holdout with the deployment class mix.",
+        "text": "Discussion mentions sampling.",
+        "title": "Regression with a Tabular Paris Housing Price Dataset",
+        "verify": []
+      }
+    ]
+  },
+  "690_visualizing_galaxy": {
+    "brief": "Estimate a spatial astronomical response from coordinates, angles and radial position. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 4,
+      "discrete_fraction": 0.25,
+      "distinct_targets": 167,
+      "max_linear_corr": 0.88,
+      "rows": 226,
+      "skewness": 0.161
+    },
+    "provenance": [
+      "features:spatial-coordinate-channels",
+      "report:9a159396e9fffd20e506",
+      "idea:periodic-radial-contact-kernels",
+      "model:event-offset-regression"
+    ],
+    "reading": [
+      {
+        "kind": "reviewed",
+        "method": "spatial-coordinate-channels",
+        "position": 1,
+        "scope": "Image position carries information after canonical alignment. A ranked example does not establish an effect.",
+        "score": 0.30385031,
+        "test": "Add normalized spatial coordinates in the same frame used to fit and evaluate. Ablate the coordinate channels at fixed preprocessing and measure sensitivity to crop or alignment drift.",
+        "text": "Explicit coordinate channels expose position-dependent semantics",
+        "title": "spatial coordinate channels",
+        "verify": []
+      },
+      {
+        "kind": "author-report",
+        "method": "model:residual-learning",
+        "outcomes": {
+          "cv": "better"
+        },
+        "position": 2,
+        "scope": "First-person comparison in its reported setting.",
+        "score": 0.26844497,
+        "test": "Reported error 0.0608 to 0.0599. Cross-fit residual targets.",
+        "text": "Compared with Direct neural regression",
+        "title": "Train the network on linear residuals",
+        "verify": []
+      },
+      {
+        "kind": "reviewed",
+        "method": "periodic-radial-contact-kernels",
+        "position": 3,
+        "scope": "C45 shared selection improved RMSLE from 0.06154 to 0.05747 on the 240 MLE-bench rows and from 0.06760 to 0.05200 on the 600 original test rows. The paired interval crossed zero on MLE-bench. Targetwise selection had no advantage. The original 600 rows combine two Kaggle subsets.",
+        "score": 0.26084678,
+        "test": "Hold the regressor and grouped development folds fixed. Compare composition only, plus radial distances, plus typed contacts, and both. Freeze one aggregate OOF choice and check whether targetwise selection adds value.",
+        "text": "Smooth minimum-image distance histograms and local coordination counts summarize different aspects of a crystal. Standardize blocks within fit and sum their RBF kernels.",
+        "title": "Add separate periodic radial and contact kernels to a composition baseline",
+        "verify": [
+          "atomic-species",
+          "periodic-geometry",
+          "small-to-medium-regression"
+        ]
+      },
+      {
+        "kind": "reviewed",
+        "method": "event-offset-regression",
+        "position": 4,
+        "scope": "The candidate detector already proposes approximate event times. A ranked example does not establish an effect.",
+        "score": 0.25120276,
+        "test": "Pair fit-side candidates with eligible labels and predict a bounded signed timing correction. Report recall at each time tolerance before and after the correction on held series.",
+        "text": "Regressing a local residual can improve event localization without changing proposal coverage",
+        "title": "event offset regression",
+        "verify": []
+      }
+    ]
+  },
+  "solar_flare": {
+    "brief": "Estimate a solar flare count from repeated categorical sunspot descriptions. Tabular regression. Optimize RMSE.",
+    "fit": {
+      "columns": 10,
+      "discrete_fraction": 1.0,
+      "distinct_targets": 7,
+      "max_linear_corr": 0.305,
+      "rows": 790,
+      "skewness": 4.048
+    },
+    "provenance": [
+      "features:group-aggregation",
+      "features:count-vectors",
+      "solution:b539c76b05631c23441b",
+      "notebook:b675789280bcd936"
+    ],
+    "reading": [
+      {
+        "kind": "reviewed",
+        "method": "group-aggregation",
+        "position": 1,
+        "scope": "Repeated group keys have observable supporting rows. A ranked example does not establish an effect.",
+        "score": 0.3643581,
+        "test": "Aggregate eligible training or past rows and define an unknown-group fallback. Check group isolation, availability at inference and an exact coverage report.",
+        "text": "Group counts or moments provide context beyond a single row",
+        "title": "group aggregation",
+        "verify": []
+      },
+      {
+        "kind": "reviewed",
+        "method": "count-vectors",
+        "position": 2,
+        "scope": "Sparse text has discriminative local terms. A ranked example does not establish an effect.",
+        "score": 0.29475037,
+        "test": "Fit vocabulary in the training fold and compare count and TF-IDF weighting. Test grouped duplicates, vocabulary drift and sparse serving cost.",
+        "text": "Cheap lexical counts retain interpretable occurrences",
+        "title": "count vectors",
+        "verify": []
+      },
+      {
+        "kind": "organizer",
+        "method": "hashing",
+        "position": 3,
+        "scope": "Placement belongs to the whole solution. This operation has no isolated score here.",
+        "score": 0.29376538,
+        "test": "Replace the learned vocabulary with a fixed hash space at the same memory cap. Report collisions on common terms and isolate districts.",
+        "text": "Budget text \u2192 hashed features \u2192 online logistic regression",
+        "title": "Budget line classification",
+        "verify": []
+      },
+      {
+        "kind": "notebook",
+        "method": "features:group-aggregation",
+        "position": 4,
+        "scope": "Static calls. The ranks belong to the author. Placement and effect are unknown.",
+        "score": 0.29256642,
+        "test": "Check input availability at each call. Reproduce one operation on a matched split.",
+        "text": "features:group-aggregation",
+        "title": "make-data-count-finding-data-references",
+        "verify": []
+      }
+    ]
+  }
+}

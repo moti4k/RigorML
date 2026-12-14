@@ -26,7 +26,8 @@ BRIEFS = {
     "503_wind": "Interpolate wind readings from calendar date and simultaneous readings at other stations",
     "solar_flare": "Estimate a solar flare count from repeated categorical sunspot descriptions",
 }
-ARMS = ("fresh", "evidence", "rank")
+BASE_ARMS = ("fresh", "evidence", "rank")
+ARMS = (*BASE_ARMS, "evidence_auto", "rank_auto")
 
 
 def read(key):
@@ -68,14 +69,18 @@ def packets():
     from ml_system.idea_queue import queue
     profiles = read("profiles")
     for arm in ARMS:
+        if (ROOT / (arm+".json")).exists():
+            continue
         collection = {}
         for n, label in BRIEFS.items():
             task = label+". Tabular regression. Optimize RMSE."
-            result = queue(task, mode=arm, exclude=list(BRIEFS), limit=4)
+            mode = arm.removesuffix("_auto")
+            result = queue(task, mode=mode, target="auto" if arm != mode else "any",
+                           exclude=list(BRIEFS), limit=4)
             brief = dict(brief=task, fit=profiles[n])
             if arm != "fresh":
                 show = ("kind", "method", "title", "text", "scope", "outcomes")
-                if arm == "rank":
+                if mode == "rank":
                     show += ("test", "position", "score", "verify")
                 brief["reading"] = [dict((k, row[k]) for k in show if k in row) for row in result["items"]]
                 brief["provenance"] = [r["id"] for r in result["items"]]
@@ -148,11 +153,18 @@ def sealed():
                 choice = r["reply"][k].split("|")[0].strip()
                 model(choice, 0)
                 decisions[name][arm] = choice
-    return dict(picks=decisions, hashes={f.name:sha256(f.read_bytes()).hexdigest() for f in files})
+    # The earlier three arms were locked before running the two target-aware readers.
+    first = read("sealed")
+    if first["picks"] != {n:{k: row[k] for k in BASE_ARMS} for n,row in decisions.items()}:
+        raise ValueError("Original choices changed")
+    hashes = {f.name:sha256(f.read_bytes()).hexdigest() for f in files}
+    if any(hashes[k] != v for k,v in first["hashes"].items() if k != "reader_trial.py"):
+        raise ValueError("Original packet changed")
+    return dict(picks=decisions, hashes=hashes, first=fingerprint(first))
 
 
 def grade(raw):
-    record = read("sealed")
+    record = read("expanded")
     if record != sealed():
         raise ValueError("Decision change")
     results = {}
@@ -172,7 +184,7 @@ def grade(raw):
 
 def summary():
     picks = sealed()
-    if read("sealed") != picks:
+    if read("expanded") != picks:
         raise ValueError("Decision change")
     scores = read("grade")
     if set(scores) != set(BRIEFS):
@@ -180,7 +192,9 @@ def summary():
     ratios = {n: {a: row[picks["picks"][n][a]]["rmse"]/row["mean"] for a in ARMS} for n,row in scores.items()}
     mean = {a:float(np.mean([r[a] for r in ratios.values()])) for a in ARMS}
     pairs = {}
-    for a,b in [("rank","evidence"), ("evidence","fresh"), ("rank","fresh")]:
+    for a,b in [("rank","evidence"), ("evidence","fresh"), ("rank","fresh"),
+                ("rank_auto","evidence_auto"), ("rank_auto","fresh"), ("evidence_auto","fresh"),
+                ("rank_auto","rank"), ("evidence_auto","evidence")]:
         delta = np.array([ratios[n][b]-ratios[n][a] for n in BRIEFS])
         ix = np.random.default_rng(116).integers(0, len(delta), size=(20000,len(delta)))
         pairs[a+" vs "+b] = dict(wins=int(sum(delta>0)), ties=int(sum(delta==0)), losses=int(sum(delta<0)),
@@ -197,7 +211,7 @@ if __name__ == "__main__":
     elif stage == "collect":
         collect()
     elif stage == "seal":
-        save(ROOT/"sealed.json", sealed())
+        save(ROOT/"expanded.json", sealed())
     elif stage == "grade":
         grade(Path(sys.argv[2]))
     elif stage == "report":
