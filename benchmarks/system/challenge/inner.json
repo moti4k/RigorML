@@ -1,0 +1,450 @@
+{
+  "adult": {
+    "guided": {
+      "candidate": 0.8130124027748581,
+      "control": 0.8130124027748581,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "7b37ecac9340b4de2dec2d32e0cf8515190aa706fcb6633a9e20bdd3d01995ab"
+    },
+    "raw": {
+      "candidate": 0.8130124027748581,
+      "control": 0.8130124027748581,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "7b37ecac9340b4de2dec2d32e0cf8515190aa706fcb6633a9e20bdd3d01995ab"
+    }
+  },
+  "breast_cancer_wisconsin_diagnostic": {
+    "guided": {
+      "candidate": 0.9711081081081081,
+      "control": 0.9711081081081081,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "01ca1ac4ce74c5191e953f7379c14f01b4ec12e358dfbba9c93692c6cb2440c0"
+    },
+    "raw": {
+      "candidate": 0.9744864864864865,
+      "control": 0.9711081081081081,
+      "fold_gains": [
+        0.022048192771084496,
+        0.0,
+        -0.012048192771084376
+      ],
+      "half_width": 0.010274158004387694,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "01ca1ac4ce74c5191e953f7379c14f01b4ec12e358dfbba9c93692c6cb2440c0"
+    }
+  },
+  "car_evaluation": {
+    "guided": {
+      "candidate": 0.9681885281507198,
+      "control": 0.9534490063089253,
+      "fold_gains": [
+        0.015783812085599647,
+        0.014738475177304977,
+        0.013733747044917255
+      ],
+      "half_width": 0.017540226025770787,
+      "margin": 0.005,
+      "replace": true,
+      "split_sha256": "1fa450bb34457bc4e267c7019c3a2e2c78bc4baa93aafc9cf4d72e7cb2018c55"
+    },
+    "raw": {
+      "candidate": 0.9534490063089253,
+      "control": 0.9534490063089253,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "1fa450bb34457bc4e267c7019c3a2e2c78bc4baa93aafc9cf4d72e7cb2018c55"
+    }
+  },
+  "congressional_voting_records": {
+    "guided": {
+      "candidate": 0.9562296100668013,
+      "control": 0.9562296100668013,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "d38fe94c61009f81a4fc4e36d12df4c0fd0bc1d57ab242cf066a2ba597ec998c"
+    },
+    "raw": {
+      "candidate": 0.9562296100668013,
+      "control": 0.9562296100668013,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "d38fe94c61009f81a4fc4e36d12df4c0fd0bc1d57ab242cf066a2ba597ec998c"
+    }
+  },
+  "dermatology": {
+    "guided": {
+      "candidate": 0.9697902416780666,
+      "control": 0.9697902416780666,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "5fca5379bf34c052e91f7f88b2112e8fffde1367c44a933efe79c84b5bf969ee"
+    },
+    "raw": {
+      "candidate": 0.9697902416780666,
+      "control": 0.9697902416780666,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "5fca5379bf34c052e91f7f88b2112e8fffde1367c44a933efe79c84b5bf969ee"
+    }
+  },
+  "heart_disease_cleveland": {
+    "guided": {
+      "candidate": 0.8162259076647242,
+      "control": 0.8102644554011654,
+      "fold_gains": [
+        0.0,
+        0.001993620414673103,
+        0.015625
+      ],
+      "half_width": 0.01657222059086859,
+      "margin": 0.005,
+      "replace": true,
+      "split_sha256": "53604a8fa8b8a995f4023b88f82fbb972566408e3f9b8618f4132f8a77bb97e3"
+    },
+    "raw": {
+      "candidate": 0.8162259076647242,
+      "control": 0.8102644554011654,
+      "fold_gains": [
+        0.0,
+        0.001993620414673103,
+        0.015625
+      ],
+      "half_width": 0.01657222059086859,
+      "margin": 0.005,
+      "replace": true,
+      "split_sha256": "53604a8fa8b8a995f4023b88f82fbb972566408e3f9b8618f4132f8a77bb97e3"
+    }
+  },
+  "led24": {
+    "guided": {
+      "candidate": 0.7098166714027441,
+      "control": 0.72091040804828,
+      "fold_gains": [
+        -0.012402093669896419,
+        -0.003446613666982845,
+        -0.017763093330098956
+      ],
+      "half_width": 0.01238816595120118,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "301d51dc6c5c4c70d30529320127b950d7fbfab8618d459a805f1853e56b8c14"
+    },
+    "raw": {
+      "candidate": 0.7148537855054383,
+      "control": 0.72091040804828,
+      "fold_gains": [
+        -0.009458924249982181,
+        0.007161441125772883,
+        -0.016099974048854215
+      ],
+      "half_width": 0.012478722136735235,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "301d51dc6c5c4c70d30529320127b950d7fbfab8618d459a805f1853e56b8c14"
+    }
+  },
+  "letter": {
+    "guided": {
+      "candidate": 0.8369322023777561,
+      "control": 0.8368757381666553,
+      "fold_gains": [
+        -0.0035797535797535973,
+        0.0,
+        0.0037545787545788523
+      ],
+      "half_width": 0.0024079838712931945,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "459b7d68cfec21f8617d7aabcd3ab7eea7e35a596f618bc2c0f4a8436bc1f766"
+    },
+    "raw": {
+      "candidate": 0.8369322023777561,
+      "control": 0.8368757381666553,
+      "fold_gains": [
+        -0.0035797535797535973,
+        0.0,
+        0.0037545787545788523
+      ],
+      "half_width": 0.0024079838712931945,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "459b7d68cfec21f8617d7aabcd3ab7eea7e35a596f618bc2c0f4a8436bc1f766"
+    }
+  },
+  "magic": {
+    "guided": {
+      "candidate": 0.7950392460753924,
+      "control": 0.7882274272572742,
+      "fold_gains": [
+        -0.007760126190073824,
+        0.02202318229715483,
+        0.006111696522655308
+      ],
+      "half_width": 0.01826926245354884,
+      "margin": 0.005,
+      "replace": true,
+      "split_sha256": "4d1ba4961f87d4f510afe20ed96123255c4e58010921d51017c8c7165ec7c684"
+    },
+    "raw": {
+      "candidate": 0.7950392460753924,
+      "control": 0.7882274272572742,
+      "fold_gains": [
+        -0.007760126190073824,
+        0.02202318229715483,
+        0.006111696522655308
+      ],
+      "half_width": 0.01826926245354884,
+      "margin": 0.005,
+      "replace": true,
+      "split_sha256": "4d1ba4961f87d4f510afe20ed96123255c4e58010921d51017c8c7165ec7c684"
+    }
+  },
+  "mushroom": {
+    "guided": {
+      "candidate": 0.9993827160493827,
+      "control": 0.9976585781183482,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.005172413793103514
+      ],
+      "half_width": 0.0019487992820118889,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "f918de05a113c223c2d96ff39b7f0f6937b9e393ef9516c9249e101a565d9121"
+    },
+    "raw": {
+      "candidate": 0.9993827160493827,
+      "control": 0.9976585781183482,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.005172413793103514
+      ],
+      "half_width": 0.0019487992820118889,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "f918de05a113c223c2d96ff39b7f0f6937b9e393ef9516c9249e101a565d9121"
+    }
+  },
+  "ring": {
+    "guided": {
+      "candidate": 0.9701446843251089,
+      "control": 0.9701446843251089,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "20f04a923c8eb9415f5595b6b2af227152f765c7fdf13e42d7022196d46adbb0"
+    },
+    "raw": {
+      "candidate": 0.9701446843251089,
+      "control": 0.9701446843251089,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "20f04a923c8eb9415f5595b6b2af227152f765c7fdf13e42d7022196d46adbb0"
+    }
+  },
+  "sonar": {
+    "guided": {
+      "candidate": 0.7897249809014515,
+      "control": 0.7897249809014515,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "cc9eb9949242e5cb418147966593bd6d22d97040c96f46fad3dc9d092f35bbf8"
+    },
+    "raw": {
+      "candidate": 0.7897249809014515,
+      "control": 0.7897249809014515,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "cc9eb9949242e5cb418147966593bd6d22d97040c96f46fad3dc9d092f35bbf8"
+    }
+  },
+  "spambase": {
+    "guided": {
+      "candidate": 0.9364933187009906,
+      "control": 0.9364933187009906,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "29155c0818490851146c20144359417a899ee76e598d48af9dd54c53a9efd137"
+    },
+    "raw": {
+      "candidate": 0.9364933187009906,
+      "control": 0.9364933187009906,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "29155c0818490851146c20144359417a899ee76e598d48af9dd54c53a9efd137"
+    }
+  },
+  "splice": {
+    "guided": {
+      "candidate": 0.9547072728209297,
+      "control": 0.953984207021942,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0021715526601520097
+      ],
+      "half_width": 0.005180137824845172,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "6b5b428393ce864251ccb9326bc57261e2c442499463b3ee6dfb229f3cd0a257"
+    },
+    "raw": {
+      "candidate": 0.953984207021942,
+      "control": 0.953984207021942,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "6b5b428393ce864251ccb9326bc57261e2c442499463b3ee6dfb229f3cd0a257"
+    }
+  },
+  "tae": {
+    "guided": {
+      "candidate": 0.4433760683760684,
+      "control": 0.4433760683760684,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "8f70c1cd662cd96bac8100e8125d26a7d0a395e2491758a5430f5b1518788f3b"
+    },
+    "raw": {
+      "candidate": 0.4433760683760684,
+      "control": 0.4433760683760684,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "8f70c1cd662cd96bac8100e8125d26a7d0a395e2491758a5430f5b1518788f3b"
+    }
+  },
+  "wine_recognition": {
+    "guided": {
+      "candidate": 0.98,
+      "control": 0.98,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "376f553888ca2ab51351de012299de21a8bcc1b74773cf1a090853d263de330d"
+    },
+    "raw": {
+      "candidate": 0.98,
+      "control": 0.98,
+      "fold_gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_width": 0.0,
+      "margin": 0.005,
+      "replace": false,
+      "split_sha256": "376f553888ca2ab51351de012299de21a8bcc1b74773cf1a090853d263de330d"
+    }
+  }
+}
