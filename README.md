@@ -18,7 +18,7 @@
 
 The first step is to reconstruct what was known at each prediction date. The agent can then reserve future customers or periods, save the original model and compare alternatives on the same examples. The result includes a decision, the evidence behind it and a way to rerun it.
 
-**[SuperML 1.4](https://github.com/moti4k/superml/releases/tag/v1.4.0)** &nbsp;·&nbsp; [Choose the next experiment](benchmarks/system/IDEAS.md) &nbsp;·&nbsp; [Interactive report](https://github.com/moti4k/superml/releases/download/v1.4.0/SuperML-1.4-report.html) &nbsp;·&nbsp; [Agent workflow](examples/ideas/workflow.json)
+**[SuperML 1.5](https://github.com/moti4k/superml/releases/tag/v1.5.0)** &nbsp;·&nbsp; [Deep EDA](benchmarks/system/DEEP-EDA.md) &nbsp;·&nbsp; [Study explorer](https://github.com/moti4k/superml/releases/download/v1.5.0/SuperML-1.5-study.html) &nbsp;·&nbsp; [Agent workflow](examples/eda/workflow.json)
 
 ## Quickstart
 
@@ -60,6 +60,21 @@ python -m superml audit .superml-runs/demo/run
 Open `.superml-runs/demo/run/result.json`. Our two exports reproduced the predictions on 111 held examples. Both models scored 53.2042 RMSE. Run the same command again to verify the result without repeating its eight fits.
 
 [Bring your own CSV](GUIDE.md#your-first-dataset) · [Choose an adapter](GUIDE.md#choose-an-adapter) · [Data boundaries](GUIDE.md#data-boundaries)
+
+## Find a change worth testing
+
+```bash
+python -m superml eda demo .superml-runs/eda
+python -m superml eda verify .superml-runs/eda
+```
+
+Open `.superml-runs/eda/report.html`. The example uses simulated demand. SuperML finds where the reference model makes large errors, tests whether discounts interact with traffic, and checks the simpler explanation that either variable alone could help.
+
+On your data, choose independent rows, whole groups or a time split. Bring your own out-of-fold predictions or use the included reference. The report includes proposed follow-up tests that feed into `ideas rank`. [Use a CSV](benchmarks/system/DEEP-EDA.md#choose-the-split) · [Connect an existing model](benchmarks/system/DEEP-EDA.md#bring-your-model)
+
+**How often did this help?** On 62 public development datasets the default policy improved on a fixed linear model in 25, tied in 35 and lost in two. Its median gain was zero. The exploratory policy improved in 48 and lost in 11. [Compare both policies and a random choice](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets).
+
+[![Explore 62 development datasets, including ties, losses and selected features](assets/deep-eda-study.png)](https://github.com/moti4k/superml/releases/download/v1.5.0/SuperML-1.5-study.html)
 
 ## Which idea is worth a fit?
 

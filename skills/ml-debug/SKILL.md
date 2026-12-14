@@ -13,6 +13,10 @@ Apply the narrowest fix supported by the evidence and rerun the failing path. Re
 
 Inspect high-confidence errors and fragile class slices. For a proposed change, count corrected cases, new mistakes and unchanged errors by independent unit. Check for an unintended feature-count increase, extra tuning or data access. Compare with the [observed failures](../../benchmarks/system/REPAIR.md) before attributing a gain to a mechanism.
 
+## Locate a repeatable error
+
+Run `python -m superml eda layout` to obtain fold masks for the original pipeline. Fit preprocessing and estimators on each indicated mask. Return one prediction per requested token through `eda scan --predictions`. Read support, excess loss, loss share and direction on later units. A significant association can be useless to a model that already has the signal. Investigate calibration, leakage and distribution shift before adding a specialist. [Forecast contract](../../benchmarks/system/DEEP-EDA.md#bring-your-model)
+
 ## When validation wins but deployment loses
 
 Reproduce the exact metric, mask and weights from the same raw predictions. Inspect availability clocks and cohort support before tuning. Decompose the loss by operating state, population share, label maturity and independent source. For each adverse state distinguish fewer eligible examples from a larger conditional error. A signal in a later period becomes a new hypothesis. Preserve the measured loss and reserve a different period for its test. See the [seasonal reversal](../../benchmarks/system/CHALLENGE.md).

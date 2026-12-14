@@ -1,0 +1,1242 @@
+{
+  "197_cpu_act": {
+    "1150": {
+      "decision": "b417e53c598cc00b53077d9ccb85ce0de269c23f37e359cd50b148e45912edc7",
+      "scores": {
+        "fixed": 7.382399119166019,
+        "random": 7.382399119166019,
+        "screened": 5.528887773664592,
+        "unchecked": 5.101011536269684
+      }
+    },
+    "150": {
+      "decision": "a25f16e815227f10ebe56dbb14759cc03bb593d4ab5752e4d50814dec5b52588",
+      "scores": {
+        "fixed": 7.623589390350366,
+        "random": 7.623589390350366,
+        "screened": 2.9860542975104827,
+        "unchecked": 2.9860542975104827
+      }
+    }
+  },
+  "225_puma8NH": {
+    "1150": {
+      "decision": "a767b05acc9e55ec341f4484f7a163c117658e5194e55e4485b3abd4dcda1735",
+      "scores": {
+        "fixed": 4.3820592826464155,
+        "random": 4.352757493688146,
+        "screened": 3.6393475833319973,
+        "unchecked": 3.6393475833319973
+      }
+    },
+    "150": {
+      "decision": "2722a5a97d4f4e0538ffa6ed592fe66ddaa4756629d7f5246aa8283069db3afc",
+      "scores": {
+        "fixed": 4.422710572807689,
+        "random": 4.422710572807689,
+        "screened": 3.410263586058475,
+        "unchecked": 3.410263586058475
+      }
+    }
+  },
+  "503_wind": {
+    "1150": {
+      "decision": "b57c30253f0d270cbe18c852945273083876c49fda3f98f6dae0c76ca77b8e3d",
+      "scores": {
+        "fixed": 3.198942165229516,
+        "random": 3.198942165229516,
+        "screened": 3.0696385801215818,
+        "unchecked": 3.0696385801215818
+      }
+    },
+    "150": {
+      "decision": "46fc5ae9d1284a03ce6dad5acdb080e2aeae0d4ab87ba157abcef7bd37d2f7fc",
+      "scores": {
+        "fixed": 3.1562908872720152,
+        "random": 3.1562908872720152,
+        "screened": 3.1562908872720152,
+        "unchecked": 3.044743665696776
+      }
+    }
+  },
+  "522_pm10": {
+    "1150": {
+      "decision": "5f470a6c76ea4db07b75dc5c753acb96620fc6f236188e10e36fd4ff89d24f82",
+      "scores": {
+        "fixed": 0.809301184488388,
+        "random": 0.7993690530249861,
+        "screened": 0.7993690530249861,
+        "unchecked": 0.7993690530249861
+      }
+    },
+    "150": {
+      "decision": "577a97e2d5ed2d53f59c82ff05d489f4b954c2271a4583050762d9c21b16278e",
+      "scores": {
+        "fixed": 0.7393613438260401,
+        "random": 0.7282426301309007,
+        "screened": 0.7282426301309007,
+        "unchecked": 0.776670493492247
+      }
+    }
+  },
+  "529_pollen": {
+    "1150": {
+      "decision": "6d574fb8ff8475fd74871a6b4cf67a7c31cd64da64bb05af2a3262dcdc7b5a21",
+      "scores": {
+        "fixed": 1.3801346686929805,
+        "random": 1.3801346686929805,
+        "screened": 1.3801346686929805,
+        "unchecked": 1.3801346686929805
+      }
+    },
+    "150": {
+      "decision": "89a8091226773696a5a6b4c0dbd9169a305960dd9957366febad0f204a021649",
+      "scores": {
+        "fixed": 1.440772849560219,
+        "random": 1.440772849560219,
+        "screened": 1.4438055235016396,
+        "unchecked": 1.4438055235016396
+      }
+    }
+  },
+  "579_fri_c0_250_5": {
+    "1150": {
+      "decision": "8d5a354aa471cb130b85b90a64e7399e0199af849e8ed73e87b4472bd6537a9b",
+      "scores": {
+        "fixed": 0.47719844172676146,
+        "random": 0.4534200292851208,
+        "screened": 0.4381561423898344,
+        "unchecked": 0.4381561423898344
+      }
+    },
+    "150": {
+      "decision": "c7b932160e4b390c3fe734c8ecb40b1a8994bdcb706741f87bcdc5bfd0969e0d",
+      "scores": {
+        "fixed": 0.4363384092046206,
+        "random": 0.4363384092046206,
+        "screened": 0.4363384092046206,
+        "unchecked": 0.3402252437152522
+      }
+    }
+  },
+  "690_visualizing_galaxy": {
+    "1150": {
+      "decision": "a7c3eea03971326e52f92f49e2fd9d4e9a048e08af1366e989327fe81c2b013c",
+      "scores": {
+        "fixed": 31.690014829013492,
+        "random": 21.978586799608063,
+        "screened": 19.824282287657873,
+        "unchecked": 19.824282287657873
+      }
+    },
+    "150": {
+      "decision": "783862af38acc6a304142a3e222d09f0c63815528afbb8b6affaf9e14283d36d",
+      "scores": {
+        "fixed": 31.326727771886087,
+        "random": 31.326727771886087,
+        "screened": 31.326727771886087,
+        "unchecked": 25.790456803232214
+      }
+    }
+  },
+  "Hill_Valley_with_noise": {
+    "1150": {
+      "decision": "2020f8572088b7df520a184e66ce90978350fb46e228410d748d23ae31b823b1",
+      "scores": {
+        "fixed": 0.628283878615507,
+        "random": 0.628283878615507,
+        "screened": 0.628283878615507,
+        "unchecked": 0.6281867902775476
+      }
+    },
+    "150": {
+      "decision": "96b52676c0a4ea64ddfaeea6fe139c38e1f7362ba8cfe63ff96c1ba3680baf61",
+      "scores": {
+        "fixed": 0.6336274566090769,
+        "random": 0.6336274566090769,
+        "screened": 0.6336274566090769,
+        "unchecked": 0.6336274566090769
+      }
+    }
+  },
+  "adult": {
+    "1150": {
+      "decision": "9adec797cee05af19f6218bb150f360caaef4626c3ad89d45f829538fadaea23",
+      "scores": {
+        "fixed": 0.42517223976545115,
+        "random": 0.42517223976545115,
+        "screened": 0.37522426858373875,
+        "unchecked": 0.37522426858373875
+      }
+    },
+    "150": {
+      "decision": "5a7c85ed137646f348a15aa30a53491abd10ab7ca5da9851a5d2d0ecd94ae860",
+      "scores": {
+        "fixed": 0.3993212877187308,
+        "random": 0.3493606312278549,
+        "screened": 0.3493606312278549,
+        "unchecked": 0.3493606312278549
+      }
+    }
+  },
+  "analcatdata_authorship": {
+    "1150": {
+      "decision": "154ae50814b0fa9381b1ec709fc500ac77769b79857c902e482bf057695920a5",
+      "scores": {
+        "fixed": 0.013221014292945798,
+        "random": 0.013221014292945798,
+        "screened": 0.013221014292945798,
+        "unchecked": 0.011191606442741047
+      }
+    },
+    "150": {
+      "decision": "abc78b64a625c357aeb54c2f06c42741ed2710065b37abb8ebdd2b9f4e597480",
+      "scores": {
+        "fixed": 0.027077611212065835,
+        "random": 0.027077611212065835,
+        "screened": 0.027077611212065835,
+        "unchecked": 0.026024864877376166
+      }
+    }
+  },
+  "analcatdata_germangss": {
+    "1150": {
+      "decision": "380c095eb14493b1a9d5869b2c975e8e946bc692abb6f3389d5c3baeff6e0a27",
+      "scores": {
+        "fixed": 1.269220950630759,
+        "random": 1.269220950630759,
+        "screened": 1.269220950630759,
+        "unchecked": 1.269220950630759
+      }
+    },
+    "150": {
+      "decision": "83528c0dc380c3031d9ba670318466d48edb318e18464b48a82788153e7ef32b",
+      "scores": {
+        "fixed": 1.285722658853609,
+        "random": 1.2330503207168557,
+        "screened": 1.285722658853609,
+        "unchecked": 1.2210975403577262
+      }
+    }
+  },
+  "analcatdata_lawsuit": {
+    "1150": {
+      "decision": "ddedad17648d5f369bd1152855853a51e1f1f2380a86eafa1b6570f9b640d3df",
+      "scores": {
+        "fixed": 0.08475286220129492,
+        "random": 0.08475286220129492,
+        "screened": 0.08475286220129492,
+        "unchecked": 0.08554780528049345
+      }
+    },
+    "150": {
+      "decision": "673f67ff8c579f47065c4498afde86b0a769d230667ee9745edb9adc2f279cb6",
+      "scores": {
+        "fixed": 0.05379970386821834,
+        "random": 0.05379970386821834,
+        "screened": 0.05379970386821834,
+        "unchecked": 0.04096705875690265
+      }
+    }
+  },
+  "ann_thyroid": {
+    "1150": {
+      "decision": "84c823b8eee0527006dfb5436929a1f5123d11992d4fae147f31af6eae04a6e4",
+      "scores": {
+        "fixed": 0.10281898902970094,
+        "random": 0.10281898902970094,
+        "screened": 0.10281898902970094,
+        "unchecked": 0.08529679098994268
+      }
+    },
+    "150": {
+      "decision": "1e08bd761a2839670d635cb67f551318a34aae7e16ce2a7312a49711a8c0c97b",
+      "scores": {
+        "fixed": 0.22544942805825657,
+        "random": 0.22094012836965374,
+        "screened": 0.22544942805825657,
+        "unchecked": 0.15144304809332887
+      }
+    }
+  },
+  "balance_scale": {
+    "1150": {
+      "decision": "2c1c6b1140939a616acc23b0aee944d60ddbcf3c9ccb6369fb5c319cd3236834",
+      "scores": {
+        "fixed": 0.2911533691539142,
+        "random": 0.2911533691539142,
+        "screened": 0.2911533691539142,
+        "unchecked": 0.28627551112219657
+      }
+    },
+    "150": {
+      "decision": "3d1be6ebf8e3319460f045a319d9ba2b6722d86b9f4a83c332a603d604ae0b21",
+      "scores": {
+        "fixed": 0.2704050189539676,
+        "random": 0.2704050189539676,
+        "screened": 0.2704050189539676,
+        "unchecked": 0.2704050189539676
+      }
+    }
+  },
+  "banana": {
+    "1150": {
+      "decision": "f71cba9765f190e1a8daf8e189c53979c2aee781345b738c97db4a549ceac4d7",
+      "scores": {
+        "fixed": 0.6901399787478862,
+        "random": 0.37838212427879186,
+        "screened": 0.37838212427879186,
+        "unchecked": 0.37838212427879186
+      }
+    },
+    "150": {
+      "decision": "c730436f7327779f77d51f735476a202c34aa2af6a6d03ed12e4948e928a76e0",
+      "scores": {
+        "fixed": 0.683298888274704,
+        "random": 0.40390081897232233,
+        "screened": 0.40390081897232233,
+        "unchecked": 0.40390081897232233
+      }
+    }
+  },
+  "breast_cancer_wisconsin_diagnostic": {
+    "1150": {
+      "decision": "89fb549a8911e065ed77bbceb3e5fa6269ec8ae86fb323de486002243455092f",
+      "scores": {
+        "fixed": 0.04888169870007283,
+        "random": 0.04888169870007283,
+        "screened": 0.04888169870007283,
+        "unchecked": 0.052152207946182166
+      }
+    },
+    "150": {
+      "decision": "aab36cbcedfee6471451c7c8e4ee93440ac34171d05ed50c7a06354d14e0a2ce",
+      "scores": {
+        "fixed": 0.11728907063244087,
+        "random": 0.11728907063244087,
+        "screened": 0.11728907063244087,
+        "unchecked": 0.11803448234824891
+      }
+    }
+  },
+  "bupa": {
+    "1150": {
+      "decision": "83f798bed01a92c430c06aaa50d652a48e03130bf493e0725d929c19b45ef6a7",
+      "scores": {
+        "fixed": 0.7060769872860638,
+        "random": 0.7060769872860638,
+        "screened": 0.7060769872860638,
+        "unchecked": 0.7060769872860638
+      }
+    },
+    "150": {
+      "decision": "2c489650450df0bbcb33db750a7c45d27fb06914cd4ab2a6e0e38b987dd10537",
+      "scores": {
+        "fixed": 0.6420337754422587,
+        "random": 0.6420337754422587,
+        "screened": 0.6420337754422587,
+        "unchecked": 0.6354894566009978
+      }
+    }
+  },
+  "car_evaluation": {
+    "1150": {
+      "decision": "19ee0f7bad48990508d0799ea5caf7c2845df67d01c3a7d0cc752e49328ef60c",
+      "scores": {
+        "fixed": 0.40863074382786546,
+        "random": 0.40863074382786546,
+        "screened": 0.2714668343618495,
+        "unchecked": 0.2714668343618495
+      }
+    },
+    "150": {
+      "decision": "3e32442e1004b958dc047e3eb73ffa7b95333e81d3ecfde6eaf5e36a0daa6ca6",
+      "scores": {
+        "fixed": 0.39206695965412314,
+        "random": 0.2707311682055345,
+        "screened": 0.2707311682055345,
+        "unchecked": 0.2707311682055345
+      }
+    }
+  },
+  "cars": {
+    "1150": {
+      "decision": "d366f9c876b9df3455a67c537ed3b3d1fafc4c7758ac6139204069dad93a1e84",
+      "scores": {
+        "fixed": 0.5505815309107572,
+        "random": 0.5505815309107572,
+        "screened": 0.5505815309107572,
+        "unchecked": 0.5048003958292708
+      }
+    },
+    "150": {
+      "decision": "8be242071fdb9dde8264b0e48fe2f38d152b5bea69c00b675b78219cba3d9770",
+      "scores": {
+        "fixed": 0.6228508217385667,
+        "random": 0.6228508217385667,
+        "screened": 0.6228508217385667,
+        "unchecked": 0.5645946165564982
+      }
+    }
+  },
+  "chess": {
+    "1150": {
+      "decision": "e8c357d8a9a0517beb30acce72d85021ee74de4382af7c8219582577bb150b00",
+      "scores": {
+        "fixed": 0.12396817640560967,
+        "random": 0.12396817640560967,
+        "screened": 0.12396817640560967,
+        "unchecked": 0.12437815604040683
+      }
+    },
+    "150": {
+      "decision": "c51826c6b2010010318e243eb22262db513de9ddde6a106db08726c8865297ed",
+      "scores": {
+        "fixed": 0.08069890525396685,
+        "random": 0.08069890525396685,
+        "screened": 0.08069890525396685,
+        "unchecked": 0.07817135221425241
+      }
+    }
+  },
+  "churn": {
+    "1150": {
+      "decision": "9e0925f91de0e50fe8603a871a5ee91856b2ea7fe2dd5181d47e400f173755a0",
+      "scores": {
+        "fixed": 0.34952468174597867,
+        "random": 0.3476145497351852,
+        "screened": 0.32298674180352616,
+        "unchecked": 0.2956150035359239
+      }
+    },
+    "150": {
+      "decision": "c01fa33461f9dc178a1013cc1792efd4286b6dac077359bb5221d7f19ebc23d2",
+      "scores": {
+        "fixed": 0.2715507161916935,
+        "random": 0.2715507161916935,
+        "screened": 0.2715507161916935,
+        "unchecked": 0.2445882546581087
+      }
+    }
+  },
+  "coil2000": {
+    "1150": {
+      "decision": "38f4cddfd55b4642105ad0927107aae3bef28d914905f8a7e8b29dad68e986e2",
+      "scores": {
+        "fixed": 0.20474003805819016,
+        "random": 0.20474003805819016,
+        "screened": 0.20474003805819016,
+        "unchecked": 0.20547557581510476
+      }
+    },
+    "150": {
+      "decision": "ecf8255b5c23af7914ac26383057b2b3ee668d76feb405dc0d9090e5353e5c12",
+      "scores": {
+        "fixed": 0.25425989023241585,
+        "random": 0.25425989023241585,
+        "screened": 0.25425989023241585,
+        "unchecked": 0.25425989023241585
+      }
+    }
+  },
+  "collins": {
+    "1150": {
+      "decision": "de85a02e3bee85805d36e47ce47217c2dd9a1507a17b1a72213b2712e5c5d84c",
+      "scores": {
+        "fixed": 1.7487205971419846,
+        "random": 1.7487205971419846,
+        "screened": 1.7487205971419846,
+        "unchecked": 1.7487205971419846
+      }
+    },
+    "150": {
+      "decision": "1025729ab6fe9778be0a28327fe79602b6663b8a94c251d4f08d419d15b8923d",
+      "scores": {
+        "fixed": 1.7993762429823699,
+        "random": 1.7993762429823699,
+        "screened": 1.7993762429823699,
+        "unchecked": 1.7993762429823699
+      }
+    }
+  },
+  "congressional_voting_records": {
+    "1150": {
+      "decision": "22b5f39d0eee88c4fba91f17fd9187c500d3b08896330044ed55eb95910dcb8c",
+      "scores": {
+        "fixed": 0.12948895344295555,
+        "random": 0.12948895344295555,
+        "screened": 0.12948895344295555,
+        "unchecked": 0.11757029801176937
+      }
+    },
+    "150": {
+      "decision": "3142cc1ee8e3b6c4dd7cbe4f3b654f761e47c190c5488c5fe52a7f1e2cdaa06a",
+      "scores": {
+        "fixed": 0.20843141997981632,
+        "random": 0.20843141997981632,
+        "screened": 0.20843141997981632,
+        "unchecked": 0.212001043707505
+      }
+    }
+  },
+  "contraceptive_method": {
+    "1150": {
+      "decision": "47020ff29cee012dd39fe55d43f34bfe1523ddcf8d89fdf396527a7a9244382e",
+      "scores": {
+        "fixed": 0.9597637588590386,
+        "random": 0.9597637588590386,
+        "screened": 0.9410078770814851,
+        "unchecked": 0.9410078770814851
+      }
+    },
+    "150": {
+      "decision": "dc53be1802eefe5503368362c9d25b8d88e8e73ed3c9c7582665c4291ab94a7f",
+      "scores": {
+        "fixed": 1.0045253083447518,
+        "random": 1.0045253083447518,
+        "screened": 0.9693678546331207,
+        "unchecked": 0.9693678546331207
+      }
+    }
+  },
+  "credit_approval_australia": {
+    "1150": {
+      "decision": "864e15805667d7673386334a473672b71b93d673da531476be3af172b0fe7af1",
+      "scores": {
+        "fixed": 0.3359808753972708,
+        "random": 0.3359808753972708,
+        "screened": 0.3359808753972708,
+        "unchecked": 0.3700370725334666
+      }
+    },
+    "150": {
+      "decision": "5149dfeec50cc9ae2ace4aac096e9cb6b063c2a2c7191debb2329c28abe017f3",
+      "scores": {
+        "fixed": 0.2699775494391724,
+        "random": 0.2699775494391724,
+        "screened": 0.2699775494391724,
+        "unchecked": 0.2700317146334049
+      }
+    }
+  },
+  "dermatology": {
+    "1150": {
+      "decision": "5354b4c47dd400158d2f13a202fdfc1fa3f1c0ff06a41f5c29758e446bf9f5cc",
+      "scores": {
+        "fixed": 0.08420931110875075,
+        "random": 0.08420931110875075,
+        "screened": 0.08420931110875075,
+        "unchecked": 0.0761461950455964
+      }
+    },
+    "150": {
+      "decision": "dca7e2cec926d1ca5c96433e69c648f006f144638aeac8ed7a4f2fc14ed6f398",
+      "scores": {
+        "fixed": 0.11698270450868255,
+        "random": 0.11698270450868255,
+        "screened": 0.11698270450868255,
+        "unchecked": 0.11654710115062064
+      }
+    }
+  },
+  "haberman": {
+    "1150": {
+      "decision": "4e993efc1c27e4dbc760cb19a8a7992ced521b26ff64260e540cca3ea4d7b2e2",
+      "scores": {
+        "fixed": 0.5719277147826326,
+        "random": 0.5719277147826326,
+        "screened": 0.5719277147826326,
+        "unchecked": 0.5719277147826326
+      }
+    },
+    "150": {
+      "decision": "937bc3ce7d4cb71c60ef342d7effd8976f8108a42b2feae909ae75ab0579d674",
+      "scores": {
+        "fixed": 0.6318888802923347,
+        "random": 0.6318888802923347,
+        "screened": 0.6318888802923347,
+        "unchecked": 0.6318888802923347
+      }
+    }
+  },
+  "heart_disease_cleveland": {
+    "1150": {
+      "decision": "f92b3bf092484834c38069fee3534183e50207ecd9d71853e4933a0f93ae526b",
+      "scores": {
+        "fixed": 0.4239789057155535,
+        "random": 0.4239789057155535,
+        "screened": 0.4239789057155535,
+        "unchecked": 0.4239789057155535
+      }
+    },
+    "150": {
+      "decision": "36c81aac2ffbbd8a23f99d5a55abd9662560232ff7c9f3cafffb7be8dc214ff3",
+      "scores": {
+        "fixed": 0.27892304212816665,
+        "random": 0.27892304212816665,
+        "screened": 0.27892304212816665,
+        "unchecked": 0.2710275909364259
+      }
+    }
+  },
+  "ionosphere": {
+    "1150": {
+      "decision": "7b108f833bf0848d06b0e2f1e742e2bbbaba144feaab9e5c51bd70e0bd5622d1",
+      "scores": {
+        "fixed": 0.382675368122175,
+        "random": 0.30960985481173586,
+        "screened": 0.37372193851269175,
+        "unchecked": 0.33062820897157036
+      }
+    },
+    "150": {
+      "decision": "7d08941e738aafa7636e26bfa22da618f2c5884bd646fe214aa4d8c4c3c05177",
+      "scores": {
+        "fixed": 0.4305243786114839,
+        "random": 0.4305243786114839,
+        "screened": 0.4305243786114839,
+        "unchecked": 0.39089712724215575
+      }
+    }
+  },
+  "led24": {
+    "1150": {
+      "decision": "26d5ef029a15de9a901175d1ef0f8add7e182d575b85e32f0cbddcb9c2367044",
+      "scores": {
+        "fixed": 0.8949557913680238,
+        "random": 0.8949557913680238,
+        "screened": 0.8949557913680238,
+        "unchecked": 0.8949557913680238
+      }
+    },
+    "150": {
+      "decision": "6d5e24570f69b73404ff806151e5bf41ff0643cf3deccc9840eecc336e0eefb8",
+      "scores": {
+        "fixed": 0.7929233959935149,
+        "random": 0.7929233959935149,
+        "screened": 0.7929233959935149,
+        "unchecked": 0.7929233959935149
+      }
+    }
+  },
+  "letter": {
+    "1150": {
+      "decision": "b53a0ff511aeb5be29809b6c898714a4de60837d35922174de10c43315f6d58f",
+      "scores": {
+        "fixed": 0.9333991633431449,
+        "random": 0.9333991633431449,
+        "screened": 0.8200187734308491,
+        "unchecked": 0.8200187734308491
+      }
+    },
+    "150": {
+      "decision": "1f0de8666a89d343915ab4107ee323f16ea0b94cb33e673a6725b0b685cff1d6",
+      "scores": {
+        "fixed": 0.9525549723558145,
+        "random": 0.9525549723558145,
+        "screened": 0.8748284840759694,
+        "unchecked": 0.8421321087340173
+      }
+    }
+  },
+  "magic": {
+    "1150": {
+      "decision": "00b8d28fc108a54f16b588a13ef003fb51af6ae958c9e4c85ac43feceb7373f1",
+      "scores": {
+        "fixed": 0.49415940450842544,
+        "random": 0.49415940450842544,
+        "screened": 0.43168535492648696,
+        "unchecked": 0.44162468505208174
+      }
+    },
+    "150": {
+      "decision": "653c4014b6553c7f4bf0d8c3a6b97a009570e62f6b788b1f83da29341ed51cb5",
+      "scores": {
+        "fixed": 0.44435230647064633,
+        "random": 0.44435230647064633,
+        "screened": 0.4024109165076882,
+        "unchecked": 0.4024109165076882
+      }
+    }
+  },
+  "mofn_3_7_10": {
+    "1150": {
+      "decision": "91b7183cb78a003ab620f3cec23e5208188bea6664a7c9e18d2c5063a60d2c5c",
+      "scores": {
+        "fixed": 0.029356659901352524,
+        "random": 0.029356659901352524,
+        "screened": 0.029356659901352524,
+        "unchecked": 0.029356659901352524
+      }
+    },
+    "150": {
+      "decision": "fdb1c9beb97d9ad08b5d38197ff6da995d007e6aad72ede8649f66afb4acdcf1",
+      "scores": {
+        "fixed": 0.03290092218173674,
+        "random": 0.03290092218173674,
+        "screened": 0.03290092218173674,
+        "unchecked": 0.031947204070928964
+      }
+    }
+  },
+  "monk2": {
+    "1150": {
+      "decision": "dbf8715b4f5c7fcb9e2e1447e5004d48bfbdc93eb74c97afeb8f2288235eabee",
+      "scores": {
+        "fixed": 0.6868643420518108,
+        "random": 0.6779365317169366,
+        "screened": 0.6779365317169366,
+        "unchecked": 0.6779365317169366
+      }
+    },
+    "150": {
+      "decision": "371c4d91d3f3c3b9012ea0fa6e6c1454b82a3db957550c82f04afb39e913dd12",
+      "scores": {
+        "fixed": 0.6625529843488255,
+        "random": 0.6625529843488255,
+        "screened": 0.6625529843488255,
+        "unchecked": 0.7361442336667864
+      }
+    }
+  },
+  "movement_libras": {
+    "1150": {
+      "decision": "2553186c3472deb0d4e6b285f09e3e8ef218290c874126988a9fd9d33536d14f",
+      "scores": {
+        "fixed": 1.5339887049566894,
+        "random": 1.5096307193394933,
+        "screened": 1.5096307193394933,
+        "unchecked": 1.4578558293230899
+      }
+    },
+    "150": {
+      "decision": "21020403d50141f6913afae79fd7827c75cc3d0baf34b89297b605c935294f5e",
+      "scores": {
+        "fixed": 1.391763174804105,
+        "random": 1.3454796766356825,
+        "screened": 1.3454796766356825,
+        "unchecked": 1.2999362422221787
+      }
+    }
+  },
+  "mushroom": {
+    "1150": {
+      "decision": "76c91e7d4bb55de0eb99531123746053b37307fabd50ece46a592ce5882ea5af",
+      "scores": {
+        "fixed": 0.2270272744981418,
+        "random": 0.12071775657976973,
+        "screened": 0.12071775657976973,
+        "unchecked": 0.037585456857462965
+      }
+    },
+    "150": {
+      "decision": "13f2de9723ef5f03e14662b58cb0cd117edce18de8676d28a553b30ff345f7ff",
+      "scores": {
+        "fixed": 0.13884009209642675,
+        "random": 0.11446987566751728,
+        "screened": 0.019158368671342234,
+        "unchecked": 0.019158368671342234
+      }
+    }
+  },
+  "nursery": {
+    "1150": {
+      "decision": "f79b71c77e0a7724bb24e35192922cc9a3aa690d73fbda37cc233e732b8c9456",
+      "scores": {
+        "fixed": 0.4699590528847722,
+        "random": 0.4334202257916837,
+        "screened": 0.26022612424086844,
+        "unchecked": 0.2514198632317121
+      }
+    },
+    "150": {
+      "decision": "aafaad7fc03e306d235af6f1faf2aa18c37ad27b135716c036e10b983e967fde",
+      "scores": {
+        "fixed": 0.4774904261950868,
+        "random": 0.45343380983420534,
+        "screened": 0.26475077607169545,
+        "unchecked": 0.26475077607169545
+      }
+    }
+  },
+  "optdigits": {
+    "1150": {
+      "decision": "a9a005795b41cb792192e9ac7a8ccabaaba42faf63c80657b412b0d76d6a9ad4",
+      "scores": {
+        "fixed": 0.13194521214399543,
+        "random": 0.13194521214399543,
+        "screened": 0.13194521214399543,
+        "unchecked": 0.12774290375803343
+      }
+    },
+    "150": {
+      "decision": "8f50ae1b350571aa44a058268df77690f385d6db8dd3cdac8a3970e3e46eb404",
+      "scores": {
+        "fixed": 0.10566639846699762,
+        "random": 0.10566639846699762,
+        "screened": 0.10566639846699762,
+        "unchecked": 0.10427351736982254
+      }
+    }
+  },
+  "page_blocks": {
+    "1150": {
+      "decision": "126e1c06397f5f85b8fb2909f23797aa0fe3d84def3c3ac4d8c3b425dd24c206",
+      "scores": {
+        "fixed": 0.13403789421833207,
+        "random": 0.13403789421833207,
+        "screened": 0.13403789421833207,
+        "unchecked": 0.11781685608647507
+      }
+    },
+    "150": {
+      "decision": "c34f4c74f62bc8ae082789e933b2f9b3928606604ad64dd71f8ecd338c6b44be",
+      "scores": {
+        "fixed": 0.12494433859392944,
+        "random": 0.12494433859392944,
+        "screened": 0.12494433859392944,
+        "unchecked": 0.10496860904729967
+      }
+    }
+  },
+  "pendigits": {
+    "1150": {
+      "decision": "16151b72db3247927ee6916965a6913be34487325d9d95fe63e08d67107bda86",
+      "scores": {
+        "fixed": 0.2268718467421824,
+        "random": 0.20741558121960293,
+        "screened": 0.18201834159911456,
+        "unchecked": 0.18201834159911456
+      }
+    },
+    "150": {
+      "decision": "1acdf2ad26a98629332e20850d3b3e351b971071221c365a692a28ca1799e3c2",
+      "scores": {
+        "fixed": 0.22224347575540282,
+        "random": 0.18179045799074778,
+        "screened": 0.1624299904792619,
+        "unchecked": 0.1624299904792619
+      }
+    }
+  },
+  "penguins": {
+    "1150": {
+      "decision": "d1c60bd589d6695d11af831851eaab1055ceb413ad733fcecd261aa6527201eb",
+      "scores": {
+        "fixed": 0.08581888144093049,
+        "random": 0.0606372825098545,
+        "screened": 0.05976171129572445,
+        "unchecked": 0.05976171129572445
+      }
+    },
+    "150": {
+      "decision": "30f7b2d0f55b0fe8a46bc05c73905326f76fa209ccc6e0863d2ddf896a4b0610",
+      "scores": {
+        "fixed": 0.0619772815853231,
+        "random": 0.05866258253833797,
+        "screened": 0.05866258253833797,
+        "unchecked": 0.04529352252265473
+      }
+    }
+  },
+  "phoneme": {
+    "1150": {
+      "decision": "d5c387f3eb25d1664358acba97c3d1ed48ad300f01e40966c669da3be1aa3ac4",
+      "scores": {
+        "fixed": 0.4569759431775368,
+        "random": 0.40559673340314467,
+        "screened": 0.42792763848226867,
+        "unchecked": 0.42792763848226867
+      }
+    },
+    "150": {
+      "decision": "815a32ba1f9ba8f1796d401585896adb31287476f7ff51ce88644812067fd8c1",
+      "scores": {
+        "fixed": 0.4472620314264123,
+        "random": 0.43523835199033245,
+        "screened": 0.3821166162833203,
+        "unchecked": 0.3821166162833203
+      }
+    }
+  },
+  "ring": {
+    "1150": {
+      "decision": "84fc94f5bf536e66827f8952e0729f6424d30e194489dd0de6a22fe12e6f955a",
+      "scores": {
+        "fixed": 0.5195925410662414,
+        "random": 0.4743075929285165,
+        "screened": 0.4646307490117423,
+        "unchecked": 0.4646307490117423
+      }
+    },
+    "150": {
+      "decision": "0b0d1369498c25940ffef1ef09ceb2b88b9fcf29d222d8a401f028e5193b2823",
+      "scores": {
+        "fixed": 0.5022676159358357,
+        "random": 0.5022676159358357,
+        "screened": 0.4564436442971333,
+        "unchecked": 0.4564436442971333
+      }
+    }
+  },
+  "saheart": {
+    "1150": {
+      "decision": "929ae23c650c44e566c9225dab971358fdaf795f3899e98432589051e8c7a2b8",
+      "scores": {
+        "fixed": 0.5068634729224096,
+        "random": 0.5068634729224096,
+        "screened": 0.5068634729224096,
+        "unchecked": 0.5126378182001483
+      }
+    },
+    "150": {
+      "decision": "f40b7ef1ce623a841aec899459e9a11a8cf0bdac2831ad921c99e4f98eab11c6",
+      "scores": {
+        "fixed": 0.6517294010042055,
+        "random": 0.6517294010042055,
+        "screened": 0.6517294010042055,
+        "unchecked": 0.6517294010042055
+      }
+    }
+  },
+  "satimage": {
+    "1150": {
+      "decision": "f959f0d838255b8249f2ef2125bbdf12be86a638a605dd18d466a2b6df5e5dc8",
+      "scores": {
+        "fixed": 0.42901106227489844,
+        "random": 0.43099251435499825,
+        "screened": 0.43099251435499825,
+        "unchecked": 0.42854661896138957
+      }
+    },
+    "150": {
+      "decision": "2f96767ce5a909cb25dfe599beb98a7d2087705d04eb6a4ccf19f8b7d30705e0",
+      "scores": {
+        "fixed": 0.38700495376650773,
+        "random": 0.38700495376650773,
+        "screened": 0.36422111197999424,
+        "unchecked": 0.3853160961387392
+      }
+    }
+  },
+  "segmentation": {
+    "1150": {
+      "decision": "57bfed6e858c75915a29d27e470d7231f496c428b9eb067ed53e6094a66debba",
+      "scores": {
+        "fixed": 0.24935963607163797,
+        "random": 0.24935963607163797,
+        "screened": 0.22403106598623954,
+        "unchecked": 0.19830313791082133
+      }
+    },
+    "150": {
+      "decision": "400382a3a75f9aa5d2fb55a8430ffab6cf54449e174558cc12eb1f1931d0c803",
+      "scores": {
+        "fixed": 0.23737902736195768,
+        "random": 0.23737902736195768,
+        "screened": 0.23737902736195768,
+        "unchecked": 0.19206152187815595
+      }
+    }
+  },
+  "solar_flare": {
+    "1150": {
+      "decision": "d00e98448675ab950cf12f8bcecedeaa30a0a393acc60ec3b8dc9f7e1eb25a25",
+      "scores": {
+        "fixed": 0.7504301233768406,
+        "random": 0.7504301233768406,
+        "screened": 0.7504301233768406,
+        "unchecked": 0.7504301233768406
+      }
+    },
+    "150": {
+      "decision": "ff1b99d23d1aea17afe5a636e334faa7b146353af32e4b5cc759031540a3835e",
+      "scores": {
+        "fixed": 0.7177838823471766,
+        "random": 0.7177838823471766,
+        "screened": 0.7177838823471766,
+        "unchecked": 0.704525602270215
+      }
+    }
+  },
+  "sonar": {
+    "1150": {
+      "decision": "05b0c8e1e8dac70995ecc4f05c5ca5c8864829b5d72bb4d95750c5db3f50bdac",
+      "scores": {
+        "fixed": 0.9473379045255806,
+        "random": 0.9473379045255806,
+        "screened": 0.9473379045255806,
+        "unchecked": 0.7399355856161448
+      }
+    },
+    "150": {
+      "decision": "2424a312835471e2caf1dc8ab5a51b36f42379812f1e40e4c39b48eec0c26607",
+      "scores": {
+        "fixed": 0.3664606057306753,
+        "random": 0.3664606057306753,
+        "screened": 0.3664606057306753,
+        "unchecked": 0.268247647034975
+      }
+    }
+  },
+  "spambase": {
+    "1150": {
+      "decision": "4fb97bc32b3c0724e98ae8705bc17d5d3c078e43891be9804a1efaf5c6ed7c88",
+      "scores": {
+        "fixed": 0.24520804956406683,
+        "random": 0.24520804956406683,
+        "screened": 0.24520804956406683,
+        "unchecked": 0.23155572726582097
+      }
+    },
+    "150": {
+      "decision": "b470ab95609edfc8dff0844de5a87483481f7f6323aafd9aab11a6f30b425afd",
+      "scores": {
+        "fixed": 0.18056635941928062,
+        "random": 0.18056635941928062,
+        "screened": 0.18056635941928062,
+        "unchecked": 0.17110299109357885
+      }
+    }
+  },
+  "spectf": {
+    "1150": {
+      "decision": "20b7fb80fbfaa1f77c34ecb3ccc0140fa1f39b561c3f7118b923e29880532029",
+      "scores": {
+        "fixed": 0.5126906483111768,
+        "random": 0.5126906483111768,
+        "screened": 0.5126906483111768,
+        "unchecked": 0.49066435199294256
+      }
+    },
+    "150": {
+      "decision": "e8638f630529a5d548e6369124e1f70b245317105cc02df63795a4d9e65b69b3",
+      "scores": {
+        "fixed": 0.6337460237486783,
+        "random": 0.6337460237486783,
+        "screened": 0.6337460237486783,
+        "unchecked": 0.6337460237486783
+      }
+    }
+  },
+  "splice": {
+    "1150": {
+      "decision": "61e87244f33dd32aeb9a5c5403106901d64a2eb4a6a5d5bcaaac4390a3d4d520",
+      "scores": {
+        "fixed": 0.4057882472596517,
+        "random": 0.4057882472596517,
+        "screened": 0.3326148399645602,
+        "unchecked": 0.3326148399645602
+      }
+    },
+    "150": {
+      "decision": "a5b8ae1ca2275d8f3f7f33631b54d439f93326c5202825d7496464ca4d71564b",
+      "scores": {
+        "fixed": 0.4528176383549601,
+        "random": 0.4528176383549601,
+        "screened": 0.35708068621053046,
+        "unchecked": 0.35708068621053046
+      }
+    }
+  },
+  "tae": {
+    "1150": {
+      "decision": "4a4fbf63ea6dd09dc97e1e6103aec4468352cdfce94af06012793b5101867ff8",
+      "scores": {
+        "fixed": 1.1632682537672396,
+        "random": 1.1632682537672396,
+        "screened": 1.1632682537672396,
+        "unchecked": 1.0983957038242185
+      }
+    },
+    "150": {
+      "decision": "1ba7725891112e68157e72fbe5b3091beb1dd82eb6fda17ac78c51f1b583bcfb",
+      "scores": {
+        "fixed": 0.9732594315674808,
+        "random": 0.9732594315674808,
+        "screened": 0.9732594315674808,
+        "unchecked": 0.9732594315674808
+      }
+    }
+  },
+  "texture": {
+    "1150": {
+      "decision": "5591a7f6b716aa68112b4f589d994153b53f8dda81b686923a9e2197d81c7d2f",
+      "scores": {
+        "fixed": 0.06786993537338061,
+        "random": 0.06786993537338061,
+        "screened": 0.06786993537338061,
+        "unchecked": 0.06786993537338061
+      }
+    },
+    "150": {
+      "decision": "72cdd837326d1ff2a3fc09d90312c3fb07dcc8cf485eb6330d17b460ab2ee9d0",
+      "scores": {
+        "fixed": 0.08700759561361755,
+        "random": 0.08700759561361755,
+        "screened": 0.08700759561361755,
+        "unchecked": 0.08132334667718573
+      }
+    }
+  },
+  "threeOf9": {
+    "1150": {
+      "decision": "2623b0987fc8b94eb5dba4b5856a5a5865f53fb0ada2a5ff6b8f86cba53686b4",
+      "scores": {
+        "fixed": 0.5446672001064657,
+        "random": 0.5446672001064657,
+        "screened": 0.5446672001064657,
+        "unchecked": 0.514498026701104
+      }
+    },
+    "150": {
+      "decision": "fb8283e5d040af0b9163ce1a75333dcbfac6de914594cf4d6abcf22dd0cc3139",
+      "scores": {
+        "fixed": 0.4181625493372843,
+        "random": 0.4181625493372843,
+        "screened": 0.4181625493372843,
+        "unchecked": 0.4181625493372843
+      }
+    }
+  },
+  "tic_tac_toe": {
+    "1150": {
+      "decision": "6e8d5b647d60475e49d1c8fb50f1666cb3f757147873d2db2945ea1e5c6b47b6",
+      "scores": {
+        "fixed": 0.6375106363869483,
+        "random": 0.6375106363869483,
+        "screened": 0.6375106363869483,
+        "unchecked": 0.577612956065126
+      }
+    },
+    "150": {
+      "decision": "1e773e5c07a0424eb2dee75d5614f55848e97e170d014ac96abace2f17d3d1ae",
+      "scores": {
+        "fixed": 0.6459591321084092,
+        "random": 0.6459591321084092,
+        "screened": 0.6459591321084092,
+        "unchecked": 0.6015474327611328
+      }
+    }
+  },
+  "tokyo1": {
+    "1150": {
+      "decision": "fa674b1e938f4faf309c8586bbab9fe1da83ee32daf900a1258644562f665c02",
+      "scores": {
+        "fixed": 0.22154549009884952,
+        "random": 0.22154549009884952,
+        "screened": 0.22154549009884952,
+        "unchecked": 0.21674711083826934
+      }
+    },
+    "150": {
+      "decision": "41b310ae5866b3df26ab36748032ee273810189890681334e3a1ef0a20f3a284",
+      "scores": {
+        "fixed": 0.2141595131547566,
+        "random": 0.2141595131547566,
+        "screened": 0.22556704400285235,
+        "unchecked": 0.22556704400285235
+      }
+    }
+  },
+  "twonorm": {
+    "1150": {
+      "decision": "efe0c6c865e46c5e9f958ac46ddd21f5d15b827d29c3ca7b95b9bb4e1125faff",
+      "scores": {
+        "fixed": 0.082163622797211,
+        "random": 0.082163622797211,
+        "screened": 0.082163622797211,
+        "unchecked": 0.082163622797211
+      }
+    },
+    "150": {
+      "decision": "1de52f1abfd3e320445e7464c13306193d740e25165eac9ed6c7b88495500800",
+      "scores": {
+        "fixed": 0.08048175667574059,
+        "random": 0.08048175667574059,
+        "screened": 0.08048175667574059,
+        "unchecked": 0.08626723080686126
+      }
+    }
+  },
+  "vehicle": {
+    "1150": {
+      "decision": "a41073d6f731036a94d582e385cf725f65b4f71debd099ee0341c57f767183e5",
+      "scores": {
+        "fixed": 0.4887141362530671,
+        "random": 0.4887141362530671,
+        "screened": 0.4887141362530671,
+        "unchecked": 0.4951479232519309
+      }
+    },
+    "150": {
+      "decision": "31a270a66337cfb4c695680d866870ce89125c3d21acf335631dd80570cdd6e8",
+      "scores": {
+        "fixed": 0.5344438038795356,
+        "random": 0.5344438038795356,
+        "screened": 0.5344438038795356,
+        "unchecked": 0.5245648315446279
+      }
+    }
+  },
+  "waveform_21": {
+    "1150": {
+      "decision": "e6272128316d461a5ab8b08b5031d89f47b4a023f58b257652806a701f804d27",
+      "scores": {
+        "fixed": 0.3190984077992116,
+        "random": 0.3190984077992116,
+        "screened": 0.3190984077992116,
+        "unchecked": 0.3289268769668447
+      }
+    },
+    "150": {
+      "decision": "de099f3f7e78e62d4fa6de8d8606240b228874efe2988fc01010ac566c0868f9",
+      "scores": {
+        "fixed": 0.3040190884401697,
+        "random": 0.3040190884401697,
+        "screened": 0.3040190884401697,
+        "unchecked": 0.3040190884401697
+      }
+    }
+  },
+  "wine_recognition": {
+    "1150": {
+      "decision": "8eb166e2cfc8f3f3a425841461e8e6d5d3d454a79d5367ce64184435d1453fbc",
+      "scores": {
+        "fixed": 0.016718658722642117,
+        "random": 0.016718658722642117,
+        "screened": 0.016718658722642117,
+        "unchecked": 0.016718658722642117
+      }
+    },
+    "150": {
+      "decision": "b2be5aebdf5275c401f8a7882eaf0cc75e54e58c66510a4ae95303e1f07964a3",
+      "scores": {
+        "fixed": 0.04987042480871045,
+        "random": 0.04987042480871045,
+        "screened": 0.04987042480871045,
+        "unchecked": 0.06133845458144291
+      }
+    }
+  },
+  "yeast": {
+    "1150": {
+      "decision": "5c4635be8183e48f357588e073336edf20eac7d57bd96298b141925dd99b8fb9",
+      "scores": {
+        "fixed": 1.0541518511508579,
+        "random": 1.0541518511508579,
+        "screened": 1.0541518511508579,
+        "unchecked": 1.0445581940201718
+      }
+    },
+    "150": {
+      "decision": "8356a446d59dd9f4143018894487432ff131c8e86611cb9c1715f71dfb5f24e0",
+      "scores": {
+        "fixed": 1.0484300474032135,
+        "random": 1.0484300474032135,
+        "screened": 1.0484300474032135,
+        "unchecked": 1.0484300474032135
+      }
+    }
+  }
+}

@@ -9,9 +9,14 @@ trap 'rm -rf -- "$work"' EXIT
 bash scripts/publish.sh --check
 python -m superml doctor
 python -m superml papers --audit
+python -m superml eda demo "$work/eda" > "$work/eda.json"
+receipt=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["receipt"])' "$work/eda.json")
+python -m superml eda verify "$work/eda" --expect "$receipt" > "$work/verified.json"
+diff -u "$work/eda.json" "$work/verified.json"
 python -m benchmarks.release.field_report "$work/report.html"
 python -m benchmarks.release.iteration "$work/iterations.html"
 python -m benchmarks.release.ideas "$work/ideas.html"
+python -m benchmarks.release.deep_eda "$work/study.html"
 python -m superml ideas record examples/ideas/lessons.json --memory "$work/ideas.jsonl"
 python -m superml ideas audit --memory "$work/ideas.jsonl"
 python -m superml ideas rank "Numeric tabular classification" --context examples/ideas/context.json \

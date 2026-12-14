@@ -8,12 +8,12 @@ from threadpoolctl import threadpool_limits
 from .checks import error_profile, held_tests, interval, lower_gain, region_stats
 from .design import Design, digest
 from .encoding import Encoding, losses, oof, predict, relative_gain, score
-from .search import Blocks, screen
+from .search import Blocks, Term, screen
 from .signals import describe, shift
 from ..idea_memory import fingerprint
 
 
-def _proposal(title, fields, kind, i, body=None):
+def _proposal(title, fields, kind, body=None):
     changes = {
         "interaction": "Add the joint cell block against the same learner with both marginal blocks. Remove each field in turn.",
         "lag": "Append the indicated earlier event and its availability flag within each series. Replay every prefix.",
@@ -30,14 +30,14 @@ def _proposal(title, fields, kind, i, body=None):
     return dict(method="eda-"+kind+"-"+fingerprint([title, fields])[:12], title=title[:450],
                 text=details[:1700], test=changes[kind]+" Reject if the primary metric fails to improve or major slices regress.",
                 stage="validation" if kind in ("proxy", "slice", "shift") else "features",
-                risk="Selection bias, drift and unavailable inputs. Use new evaluation units.", priority=i)
+                risk="Selection bias, drift and unavailable inputs. Use new evaluation units.")
 
 
 def proposals(r):
     items = []
 
     def add(title, keys, kind, body=None):
-        items.append(_proposal(title, keys, kind, len(items), body))
+        items.append(_proposal(title, keys, kind, body))
 
     if r["quarantine"]:
         fields = list(r["quarantine"])
@@ -61,8 +61,6 @@ def proposals(r):
     if clock and clock["spectrum"] and clock["spectrum"][0]["share"] > .15:
         add("Check a repeating target pattern", [], "period",
             f"The largest spectral component spans {clock['spectrum'][0]['period']:.2f} observed ticks.")
-    for row in items:
-        row.pop("priority")
     return items
 
 
@@ -122,7 +120,35 @@ def _select(d, r, blocks, picks, reference, raw, adjusted, external):
     return min(valid or candidates, key=lambda x: x[1])[0]
 
 
-def _run(d, external):
+def _ablate(d, blocks, term, reference):
+    """Explain a frozen choice on check only. Never feed these post-selection contrasts to the chooser."""
+    fields = blocks.enc.fields
+    parts = []
+    if term.kind == "curve":
+        k = term.keys[0]
+        matrix = blocks.matrix(term)
+        parts = [("bins only", matrix[:, :-1]), ("quadratic only", matrix[:, -1:])]
+        if fields[k].missing[d.search].any():
+            parts.append(("missing indicator only", blocks.matrix(Term("missing", (k,)))))
+    elif term.kind == "interaction" and all(fields[k].numeric for k in term.keys):
+        matrix = blocks.matrix(term)
+        n = blocks.matrix(term, additive=True).shape[1]
+        parts = [("marginal bins + joint bins", matrix[:, :-1]),
+                 ("marginal bins + product", matrix[:, [*range(n), matrix.shape[1]-1]])]
+    out = []
+    for label, x in parts:
+        pred = predict(d, blocks.enc, d.search, d.check, x)
+        loss = losses(d, d.check, pred)
+        out.append(dict(component=label, check_score=score(d, loss),
+                        gain_vs_reference=relative_gain(d, reference, loss)))
+    return out
+
+
+def _run(d, external, policy):
+    if policy not in ("guarded", "explore"):
+        raise ValueError("Choose guarded or explore")
+    if external is not None and policy != "guarded":
+        raise ValueError("External predictions are diagnostic only")
     r, blocks, picks, regions, search_pred, search_loss = _screen(d, external)
     check_pred = external[d.check] if external is not None else predict(d, blocks.enc, d.search, d.check)
     check_loss = losses(d, d.check, check_pred)
@@ -138,6 +164,15 @@ def _run(d, external):
         row["repeated_on_check"] = all((row[k]["excess"] or 0.) > 0 for k in ("search", "check"))
         r["errors"]["slices"].append(row)
     index = _select(d, r, blocks, picks, check_loss, raw, adj, external is not None)
+    r["policy"] = policy if external is None else "diagnose"
+    if policy == "explore":
+        # The pre-registered margin-only arm. Retain uncertainty estimates in the report.
+        for term in r["terms"]:
+            term["eligible"] = ((term["check_gain"] or 0.) > d.spec.margin
+                                and (term.get("gain_over_additive", 1.) or 0.) > d.spec.margin)
+        valid = [i for i, t in enumerate(r["terms"]) if t["eligible"]]
+        if valid:
+            index = max(valid, key=lambda i: r["terms"][i]["check_gain"])
     picked = r["terms"][index] if index is not None else None
     accepted = bool(picked and picked["eligible"])
     r["decision"] = dict(index=index, accept=accepted, action="diagnose" if external is not None else
@@ -169,18 +204,19 @@ def _run(d, external):
         row["audit"] = region_stats(mask[d.audit], audit_loss, audit_pred-d.response[d.audit])
         row["repeated_on_audit"] = row["repeated_on_check"] and (row["audit"]["excess"] or 0.) > 0
         masks[f"slice_{i+1}"] = mask
+    r["component_checks"] = _ablate(d, blocks, picks[index][0], check_loss) if accepted else []
     r["input_sha256"] = d.fingerprint
     return r, masks
 
 
-def analyze(data, spec, predictions=None, *, include_members=False):
+def analyze(data, spec, predictions=None, *, include_members=False, policy="guarded"):
     """Analyze the supplied development table. Never pass final test or production labels."""
     with threadpool_limits(limits=1), warnings.catch_warnings():
         warnings.simplefilter("error", ConvergenceWarning)
         d = Design(data, spec)
         external = d.align(predictions) if predictions is not None else None
         try:
-            r, masks = _run(d, external)
+            r, masks = _run(d, external, policy)
         except ConvergenceWarning as exc:
             raise ValueError("Reference did not converge. Inspect scale and redundant columns.") from exc
     if external is not None:

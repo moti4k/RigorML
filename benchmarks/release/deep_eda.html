@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SuperML · Deep EDA study</title>
+<style>__STYLE__
+section{margin-top:20px}.hero .score strong{font-size:24px;letter-spacing:-.7px}.hero .track{height:14px;display:flex;margin:14px 0 9px}
+select{appearance:auto;background:white;font-size:14px;color:inherit;padding:9px;border-radius:8px;border:1px solid #cdd9d7;max-width:100%}
+details{border-top:1px solid #e3ebe9;margin-top:8px;padding:8px 0}summary{cursor:pointer;display:grid;grid-template-columns:1.75fr repeat(3,1fr);gap:10px;font-size:14px;align-items:center;font-variant-numeric:tabular-nums}
+summary span{text-align:right}summary strong{overflow-wrap:anywhere}summary strong:before{content:"+  ";color:#147f74}details[open] strong:before{content:"−  "}summary::-webkit-details-marker{display:none}
+#key{display:grid;grid-template-columns:1.75fr repeat(3,1fr);gap:10px;text-align:right;margin:24px 0 10px}#key :first-child{text-align:left}
+#filters{margin-top:15px;justify-content:flex-start;gap:8px}.compare{cursor:pointer;padding:7px 12px;border:1px solid #b4c7c3;border-radius:20px}
+.compare[aria-pressed=true]{background:#e2f5ee;border-color:#138275}
+@media(max-width:560px){summary{font-size:12px}#key,summary{gap:4px}#key{font-size:9px;letter-spacing:0}#filters>*{font-size:12px}}
+</style>
+<header><div class="wrap row"><div class="brand"><span class="logo"><i></i><i></i><i></i></span>SuperML <small>Deep EDA study</small></div><div class="row"><span class="tag">Public data · development</span><span class="mono">1.5</span></div></div></header>
+<main class="wrap">
+<div class="intro row"><div><h1>When does a change help?</h1><p>62 PMLB datasets · 2 splits per dataset · 4 policies · 1 frozen decision per split and policy</p></div></div>
+<div class="hero"><div><div class="cap" id="heading"></div><h2 id="avg"></h2><p id="median"></p></div><div class="score"><strong id="tally"></strong><div class="track" id="track"></div><small id="worst"></small></div></div>
+<section>
+<article><div class="row"><h2>Choose a policy</h2><div class="row" id="buttons"></div></div>
+<p id="description"></p><div id="arms"></div>
+<p class="note">Each value compares with a fixed logistic or ridge model. Each dataset counts once. Positive percentages indicate lower log loss or RMSE. The intervals below resample datasets.</p></article>
+<article><h2>Inspect the decisions</h2><p>Expand a dataset to see both seeds, selected features and raw audit losses. Filters apply to this list only.</p>
+<div class="row" id="filters"><input type="search" aria-label="Dataset" id="filter" placeholder="Find a dataset"><select id="task" aria-label="Task"><option value="">All tasks</option><option>classification</option><option>regression</option></select>
+<select id="result" aria-label="Result"><option value="">All outcomes</option><option>Improved</option><option>Unchanged</option><option>Worse</option></select>
+<select id="order" aria-label="Order"><option>Largest gains</option><option>Largest losses</option><option>Dataset name</option></select><span class="cap" id="count"></span></div>
+<div id="key" class="cap"><span>Dataset</span><span>Guarded</span><span>Explore</span><span>Random</span></div>
+<div id="list"></div></article>
+<article><h2>Paired comparisons</h2><p>Mean difference in loss reduction, in percentage points on a shared denominator. A negative value favors the second policy.</p><div id="pairs"></div></article>
+<article><h2>Controls with known structure</h2><p>Separate synthetic runs. Each count covers 20 seeds. The adjusted association and error tests are distinct from the decision to change a model.</p><div id="controls"></div></article>
+</section>
+<footer>These public datasets were used in earlier development. The replay compares feature selection rules. It does not measure agents, private contest scores or trading returns.</footer>
+</main>
+<script type="application/json" id="study">__REPORT__</script>
+<script>
+"use strict";
+const $=s=>document.getElementById(s),data=JSON.parse($("study").textContent);
+const names={fixed:"Reference",random:"Random",screened:"Guarded",unchecked:"Explore"};
+const descriptions={screened:"Screen features on out-of-fold errors, then require a practical gain and a positive bootstrap lower bound.",unchecked:"Use the same shortlist and require a practical gain alone. The looser check changes the model more often.",random:"Pick a seeded random representative from each available family. Apply the same guard as the guarded policy."};
+const fmt=v=>Math.abs(v)<.005&&v!==0?(v>0?"+<0.005":"−<0.005"):(v>0?"+":"")+v.toFixed(2);
+const pct=x=>fmt(x)+"%",kind=x=>x>0?"Improved":x<0?"Worse":"Unchanged";
+function el(p,k,t,c){const x=document.createElement(k);if(t!=null)x.textContent=t;if(c)x.className=c;p.append(x);return x}
+function table(p,cols,rows){
+ const t=el(el(p,"div",null,"scroll"),"table"),h=el(el(t,"thead"),"tr");
+ for(const c of cols)el(h,"th",c);
+ for(const vals of rows){const tr=el(t,"tr");for(const v of vals)el(tr,"td",v??"—")}
+}
+let chosen="screened";
+const key=["screened","unchecked","random"];
+function draw(){
+ const name=$("filter").value.trim().toLowerCase(),task=$("task").value,result=$("result").value;
+ const rows=data.tasks.filter(t=>(!task||t.task===task)&&t.name.toLowerCase().includes(name)&&(!result||kind(t.gain[chosen])===result));
+ const order=$("order").selectedIndex;
+ if(order!==2)rows.sort((a,b)=>(order===1?1:-1)*(a.gain[chosen]-b.gain[chosen]));
+ $("count").textContent=rows.length+" datasets";
+ $("list").replaceChildren();
+ for(const t of rows){
+  const d=el($("list"),"details"),s=el(d,"summary");
+  el(s,"strong",t.name);
+  for(const a of key){const x=t.gain[a];el(s,"span",pct(x),x>0?"good":x<0?"bad":"")}
+  el(d,"p",t.task+" · audit "+(t.task==="regression"?"RMSE":"log loss")+" · lower is better","note");
+  table(d,["Choice","Seed","Rows","Policy","Loss"],t.rows.flatMap(row=>["fixed",...key].map(a=>[row.choices[a]||"Reference",row.seed,row.rows,names[a],row.losses[a].toPrecision(6)])))
+ }
+}
+function select(a){
+ chosen=a.name;
+ for(const b of $("buttons").children)b.setAttribute("aria-pressed",b.textContent===names[chosen]?"true":"false");
+ $("heading").textContent=names[chosen]+" · mean loss reduction";$("avg").textContent=pct(a.mean);
+ $("median").textContent="Median "+pct(a.median)+" · "+a.switches+" changes in 124 splits";
+ $("description").textContent=descriptions[chosen];
+ $("tally").textContent=a.higher+" improved · "+a.equal+" tied · "+a.lower+" worse";
+ $("track").replaceChildren();
+ for(const [x,c] of [[a.higher,"#64dfc0"],[a.equal,"#a1bbca"],[a.lower,"#f79d76"]]){
+  const i=el($("track"),"i");i.style.width=100*x/data.tasks.length+"%";i.style.background=c
+ }
+ $("worst").textContent="Largest loss increase on one dataset   "+pct(-a.worst);
+ draw()
+}
+for(const a of data.arms)el($("buttons"),"button",names[a.name],"compare").onclick=()=>select(a);
+table($("arms"),["Policy","Mean","Median","Improved","Tied","Worse","Changes"],data.arms.map(a=>[names[a.name],pct(a.mean),pct(a.median),a.higher,a.equal,a.lower,a.switches]));
+table($("pairs"),["Comparison","Mean","95% interval","Higher","Equal","Lower"],Object.entries(data.pairs).filter(([k])=>k.startsWith("all vs")).map(([k,x])=>["Guarded vs "+names[k.split(" ").pop()],fmt(x.mean),x.ci.map(fmt).join(" to "),x.higher,x.equal,x.lower]));
+table($("controls"),["Case","Adjusted hits","Guarded changes","Explore changes"],data.controls.map(c=>[c.case.replaceAll("_"," "),c.hits,c.guarded,c.explore]));
+for(const name of ["task","result","order","filter"])$(name).oninput=draw;
+select(data.arms[0])
+</script>
+</html>

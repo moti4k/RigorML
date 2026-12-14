@@ -8,6 +8,7 @@ Start with the task and the cost of a wrong answer. Ask your agent to write down
 
 | I have… | What to do next |
 |---|---|
+| Labeled rows or out-of-fold predictions | [Locate recurring errors and test one feature change](benchmarks/system/DEEP-EDA.md). Keep a separate final evaluation. |
 | A set of possible approaches | [Separate independent design, source reading and ranking](benchmarks/system/IDEAS.md). Try the [feedback example](examples/ideas) and keep your initial solution. |
 | A problem statement | [Plan a source review](skills/ml-research/references/fieldwork.md) and register a separate first attempt. |
 | No usable sample | Run `python -m superml research start "public topic" .superml-runs/needs --data missing`. Compare collection, public data, partners and licensed options. |
@@ -30,6 +31,19 @@ Start with the task and the cost of a wrong answer. Ask your agent to write down
 The primary integrations are Codex and Claude Code. The others have configuration files and have not received the same release checks. Claude loads the router through a [session hook](hooks/hooks.json) and includes [ml-expert](agents/ml-expert.md). See the host documentation for [Codex skill discovery](https://developers.openai.com/codex/skills) and [Claude Code plugins](https://code.claude.com/docs/en/plugins).
 
 The skills work with an existing codebase. To run the included Python tools, keep a local checkout, install the [core packages](README.md#run-a-real-experiment) and tell your agent its location. Run the commands below from that checkout. The default CLI never starts a paid agent session. Live review and refinement scripts use the account configured in the corresponding host.
+
+## Investigate a table
+
+Run `python -m superml eda demo .superml-runs/eda` for a local walkthrough. Open `report.html` and inspect the original errors, ranked dependencies and matched checks. For your own data, set aside the final test and pick a [split contract](benchmarks/system/DEEP-EDA.md#choose-the-split).
+
+```bash
+python -m superml eda scan dev.csv .superml-runs/check \
+  --task classification --target churn --split group --group account
+python -m superml ideas rank "Churn for new accounts" \
+  --proposals .superml-runs/check/proposals.json --limit 6
+```
+
+Pick a policy before opening the results. Use the original reference for a paired follow-up on independent units. For a fitted model, [supply aligned predictions](benchmarks/system/DEEP-EDA.md#bring-your-model) to locate failures. [Agent instructions](examples/eda/workflow.json)
 
 ## Improve a first attempt
 

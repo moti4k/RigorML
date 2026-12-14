@@ -5,6 +5,7 @@ from hashlib import sha256
 from itertools import combinations
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 import warnings
 
@@ -49,8 +50,14 @@ def dataset(name, seed, raw):
             data = response.read(32*1024**2)
         if sha256(data).hexdigest() != signature:
             raise ValueError(f"{name} download changed")
-        with f.open("xb") as file:
-            file.write(data)
+        # Two seeds may request the same missing archive concurrently. Expose a complete file once.
+        with TemporaryDirectory(dir=raw) as tmp:
+            candidate = Path(tmp)/f.name
+            candidate.write_bytes(data)
+            try:
+                f.hardlink_to(candidate)
+            except FileExistsError:
+                pass
     if sha256(f.read_bytes()).hexdigest() != signature:
         raise ValueError(f"{name} archive changed")
     df = pd.read_csv(f, sep="\t").drop(columns=["Text", "Counter", "phone number"], errors="ignore")

@@ -26,6 +26,10 @@ python -m superml trading verify
 
 Read one closely matched failure as well as a positive lead. A catalog entry describes a comparison to try. Check `kind`, `url` and any implementation before relying on it. To inspect unaudited accounts explicitly use `--kind claim`. Record discrepancies as questions to test. No number of mentions establishes an effect.
 
+## Check input history
+
+For event tables, use [time-aware EDA](../../benchmarks/system/DEEP-EDA.md#choose-the-split) on training periods only. Purge overlapping outcome windows by actual event times, including label and feed delays. A fixed number of observed ticks can be too short. Verify every feature was available before the decision. Recheck a lag on later venues or sessions under the existing execution evaluator.
+
 ## Check whether the edge survives the clock
 
 When ordered best quotes and five-level sizes are available, [replay recorded crossing](../../benchmarks/system/CROSSING.md) with `python -m superml crossing QUOTES.csv --delay 250 --fee 0 .5 2`. Replace the scenario costs with sourced assumptions when known. Separate unavailable exits, usable displayed size, spread, fee, latency and abstention. Compare any selected rule on later sessions. Preserve adverse results. A missing exit is unresolved exposure.

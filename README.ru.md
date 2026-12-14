@@ -18,7 +18,7 @@
 
 Сначала агент выясняет, что было известно к моменту прогноза. Затем он выбирает разбиение по клиентам или времени, сохраняет исходную модель и сравнивает варианты на одинаковых примерах. В итоге можно увидеть, какая модель выбрана, чем обоснован выбор и как повторить эксперимент.
 
-**[SuperML 1.4](https://github.com/moti4k/superml/releases/tag/v1.4.0)** &nbsp;·&nbsp; [Как выбрать эксперимент](benchmarks/system/IDEAS.md) &nbsp;·&nbsp; [Интерактивный отчёт](https://github.com/moti4k/superml/releases/download/v1.4.0/SuperML-1.4-report.html) &nbsp;·&nbsp; [Инструкция для агента](examples/ideas/workflow.json)
+**[SuperML 1.5](https://github.com/moti4k/superml/releases/tag/v1.5.0)** &nbsp;·&nbsp; [Глубокий анализ данных](benchmarks/system/DEEP-EDA.md) &nbsp;·&nbsp; [Отчёт по 62 задачам](https://github.com/moti4k/superml/releases/download/v1.5.0/SuperML-1.5-study.html) &nbsp;·&nbsp; [Для агента](examples/eda/workflow.json)
 
 ## Как начать
 
@@ -56,6 +56,21 @@ python -m superml audit .superml-runs/demo/run
 В нашем прогоне обе модели получили **RMSE 53,2042** на 111 отложенных строках. После экспорта прогнозы воспроизвелись точно. Результат и затраты лежат в `.superml-runs/demo/run/result.json`. Повторный запуск проверяет результат без повторения восьми обучений.
 
 [Свой CSV](GUIDE.md#your-first-dataset) · [Форматы входных данных](GUIDE.md#choose-an-adapter) · [Изоляция данных](GUIDE.md#data-boundaries)
+
+## Найти полезное изменение модели
+
+```bash
+python -m superml eda demo .superml-runs/eda
+python -m superml eda verify .superml-runs/eda
+```
+
+Откройте `.superml-runs/eda/report.html`. В примере с искусственными данными о спросе SuperML находит группы с высокой ошибкой и проверяет, зависит ли эффект скидки от трафика. Отдельная проверка показывает, сколько дают эти признаки по отдельности.
+
+Для своей задачи выберите разбиение по независимым наблюдениям, группам или времени. Можно передать прогнозы собственной модели для строк вне обучения. Предложенные эксперименты из отчёта принимает команда `ideas rank`. [Инструкция для CSV](benchmarks/system/DEEP-EDA.md#choose-the-split) · [Своя модель](benchmarks/system/DEEP-EDA.md#bring-your-model)
+
+**Как часто это помогало?** На 62 открытых наборах данных осторожный режим улучшил результат базовой линейной модели в 25 задачах, сохранил его в 35 и ухудшил в двух. Медианный выигрыш был нулевым. Исследовательский режим улучшил результат в 48 задачах и ухудшил в 11. [Сравнение со случайным выбором и ограничения](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets).
+
+[![Результаты по каждому набору, включая ухудшения и выбранные признаки](assets/deep-eda-study.png)](https://github.com/moti4k/superml/releases/download/v1.5.0/SuperML-1.5-study.html)
 
 ## Какую идею проверить первой?
 

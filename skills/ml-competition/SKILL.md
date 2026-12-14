@@ -45,3 +45,7 @@ Use `python -m superml effects --direction worse` to include reported failures. 
 1. Keep the independent answer, its predictions or runnable export and its actual score on a named population. Mark prior exposure. Seal with `python -m superml reflect seal STUDY own.json --artifact SOLUTION` before reading the matching archive. Retain the returned hash separately.
 2. Run `python -m superml reflect archive STUDY` for a supported family or `reflect reveal STUDY sources.json` for a curated set. Inspect `reflect diagram STUDY` and the dependency differences in `reflect verify STUDY`. Distinguish shared operators with different inputs, changes absent from your record, and unsupported secondhand reports. An unexplained score gap remains unexplained until tested.
 3. Register a matched change before measuring it. Preserve failures and frozen controls. Transfer to unrelated tasks through the research branch only. See the [complete protocol](../../benchmarks/system/REFLECT.md).
+
+## Audit candidate features
+
+Keep hidden labels closed. For development tables use [Deep EDA](../../benchmarks/system/DEEP-EDA.md) with the competition's real split unit. Check each interacting pair against both marginal features. Re-evaluate the selected change under the official metric on a separate fold before promotion. Preserve losses and ties.

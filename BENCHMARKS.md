@@ -1,10 +1,24 @@
 # SuperML benchmarks
 
-[Home](README.md) · [Choosing methods](#choosing-methods) · [Longer search](#longer-search) · [Agent reviews](#agent-reviews) · [Model search](#model-search) · [MLE-bench](#mle-bench) · [Reproduce](#reproduce)
+[Home](README.md) · [Deep EDA](#deep-eda) · [Choosing methods](#choosing-methods) · [Longer search](#longer-search) · [Agent reviews](#agent-reviews) · [Model search](#model-search) · [MLE-bench](#mle-bench) · [Reproduce](#reproduce)
 
 **Which question are you trying to answer?** Reviews measure what an agent recommends. Model comparisons measure predictions on the same held rows. MLE-bench pilots compare task scores against frozen reference boards. Each has a different denominator.
 
 The [original comparison](benchmarks/release/comparisons.json) and [seventh reference panel](benchmarks/release/documents-c82.json) are separate records. Use `python -m superml benchmarks` to recompute the review totals, model comparisons and task medians from the local files. The [full verification](#reproduce) also checks 28 external files.
+
+## Deep EDA
+
+[Offline explorer](https://github.com/moti4k/superml/releases/download/v1.5.0/SuperML-1.5-study.html) · [Study design, controls and replay](benchmarks/system/DEEP-EDA.md#what-changed-on-62-datasets) · [Frozen choices](benchmarks/system/deep15/freeze.json)
+
+The study compares feature selection with a fixed logistic or ridge model. Each task contributes the mean of two relative reductions in audit log loss or RMSE. The data were previously used in development.
+
+| Selection | Mean | Median | Better | Tied | Worse |
+|---|---:|---:|---:|---:|---:|
+| Random field per family with eligibility checks | 2.91% | 0.00% | 19 | 42 | 1 |
+| Guarded | 6.54% | 0.00% | 25 | 35 | 2 |
+| Explore | 9.68% | 3.51% | 48 | 3 | 11 |
+
+Against a random representative with the same check budget, screening out-of-fold errors added an average of **3.63 percentage points** of loss reduction. The guarded policy made 45 changes across 124 splits. Explore made 100, with a larger worst loss increase of 11.50%. The [known-answer controls](benchmarks/system/DEEP-EDA.md#known-answer-checks) include false leads under pure noise.
 
 ## Choosing methods
 

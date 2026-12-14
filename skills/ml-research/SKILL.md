@@ -16,6 +16,10 @@ Use the [research protocol](references/fieldwork.md) for every new task. Investi
 
 Use [paired paper reviews](../../benchmarks/system/PAPERS.md) where applicable. Open the relevant methods, ablations and limitations. Identify the most informative negative result and the assumption most likely to fail here. Check the original population, reference, evaluation unit and budget. A locator confirms where text occurs. Verify what the table actually compares before transferring a claim. Use `python -m superml papers TOPIC` and register a separate, unmeasured test. Keep task-specific sources out of blind attempts.
 
+## Research what the reference missed
+
+Read the coverage and field availability notes before interpreting a [diagnostic report](../../benchmarks/system/DEEP-EDA.md). Translate a repeated high-error group or lag into a public mechanism question with no private identifiers. Find an alternative explanation and a paired way to disprove it. Preserve an independent idea before opening source proposals.
+
 ## Retrieve a mechanism from an observation
 
 In the research branch, describe the observation, paraphrase it in terms of its cause and try a different domain with the same constraint. Use [semantic retrieval](../../benchmarks/system/SEMANTIC.md) with all held-out origins excluded. Check what each source actually measured and which assumption may fail here. Inspect linked code sites when allowed. Treat an unverified edge as a lead. If the results disagree, derive a discriminating experiment. Keep these notes out of the independent branch until both proposals are sealed.

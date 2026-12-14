@@ -19,6 +19,10 @@ For independent classification rows evaluated by accuracy, [test an error-driven
 
 Use the [idea queue](../../benchmarks/system/IDEAS.md) with the actual domain, oriented metric, baseline version and fit-only descriptors. Call `ideas record` after a paired development comparison. Keep the receipt head, then run `ideas rank --memory … --context …` with the same brief and exclusions. Compare with `--no-prior` if the lead relies on reputation. Preserve mixed and inconclusive results at zero movement. Keep the incumbent until a matched local challenge passes the task-specific replacement rule.
 
+## Check the failure before another search
+
+If development errors concentrate on a subgroup, inspect `errors.slices` in [Deep EDA](../../benchmarks/system/DEEP-EDA.md). Require enough independent units and compare the complement. Register the repair on new data. Do not rank the same method higher based on a reused audit partition, nominal association or a synthetic control.
+
 ## Learn across tasks
 
 Use a [versioned comparison](../../benchmarks/system/LAB.md#learn-across-tasks) for a change to retrieval, a specialist or the allocation rule. Run both versions with the same budget on fresh source families. Include a different task type as a regression check for a specialist. Preserve the prior version, family exclusions, failures and rollback digest. A replay diagnoses behavior. Only a fresh transfer study can support a release.

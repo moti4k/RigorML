@@ -83,6 +83,10 @@ class Design:
                 self.x[col] = self.x[col].astype("string")
             else:
                 self.x[col] = self.x[col].astype(float).replace([np.inf, -np.inf], np.nan)
+        # Canonicalize signed zero so equivalent numeric rows cannot be separated.
+        for col in keys:
+            if pd.api.types.is_numeric_dtype(self.x[col]):
+                self.x.loc[self.x[col] == 0., col] = 0.
         self.signature = pd.util.hash_pandas_object(self.x, index=False).to_numpy()
         self.series = pd.factorize(df[spec.series])[0] if spec.series else np.zeros(len(df), dtype=int)
         self.clock = time_key(df[spec.time]) if spec.time else None
@@ -107,7 +111,6 @@ class Design:
         self.search = loc(units < cut1-gap)
         self.check = loc((units >= cut1) & (units < cut2-gap))
         self.audit = loc(units >= cut2)
-        self.refit = np.sort(np.r_[self.search, self.check])
         # Every forward test uses strictly earlier timestamps, omitting the declared number of ticks.
         self.folds = []
         chunks = np.array_split(np.arange(cut1-gap), 4 if self.timed else 3)
@@ -130,6 +133,8 @@ class Design:
                           if self.timed else None)
         self.labels = None
         if spec.classification:
+            if pd.api.types.is_numeric_dtype(self.target) and not np.isfinite(self.target.to_numpy(float)).all():
+                raise ValueError("Provide finite classification labels")
             self.labels = pd.Index(self.target.iloc[self.search].unique()).sort_values()
             if not 2 <= len(self.labels) <= 32:
                 raise ValueError("Classification requires 2–32 classes in search")
@@ -153,10 +158,13 @@ class Design:
         for i, (fit, val) in enumerate(self.folds):
             table.loc[val, ["phase", "fold"]] = ["search", i]
             table[f"fit_{i}"] = np.isin(table.position, fit).astype(int)
-        for name, fit, val in [("check", self.search, self.check), ("audit", self.refit, self.audit)]:
+        for name, fit, val in [("check", self.search, self.check), ("audit", self.search, self.audit)]:
             table.loc[val, "phase"] = name
             table["fit_"+name] = np.isin(table.position, fit).astype(int)
-        key = self.fingerprint + digest(table)
+        spec = self.spec
+        binding = [spec.target, spec.task, spec.split, spec.group, spec.time, spec.series, spec.gap,
+                   spec.seed, list(spec.drop), list(spec.categorical)]
+        key = self.fingerprint + digest(table) + json.dumps(binding)
         table["token"] = [sha256(f"{key}/{i}".encode()).hexdigest() for i in range(len(table))]
         return table
 

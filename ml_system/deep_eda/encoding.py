@@ -77,7 +77,8 @@ class Field:
             self.code = np.where(self.missing, 0, top.get_indexer(series)+2).astype(np.int32)
             self.novel = (~series.isin(train.dropna().unique())).to_numpy() & ~self.missing
         if not self.reason and not self.missing[fit].any() and len(np.unique(y)) > 1:
-            if self.numeric and abs(correlation(self.z[fit], y) or 0.) > .9999999:
+            if self.numeric and (np.array_equal(train.to_numpy(dtype=float), y)
+                                 or abs(correlation(self.z[fit], y) or 0.) > .9999999):
                 self.reason = "target_proxy"
             if 1 < distinct <= min(64, n//4):
                 mapping = pd.Series(y).groupby(train.reset_index(drop=True), sort=False).nunique()

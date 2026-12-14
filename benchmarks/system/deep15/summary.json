@@ -1,0 +1,485 @@
+{
+  "excluded": {},
+  "gains": {
+    "197_cpu_act": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 42.969277,
+      "unchecked": 45.8672254
+    },
+    "225_puma8NH": {
+      "fixed": 0.0,
+      "random": 0.3343381,
+      "screened": 19.9204607,
+      "unchecked": 19.9204607
+    },
+    "503_wind": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 2.0210366,
+      "unchecked": 3.7880984
+    },
+    "522_pm10": {
+      "fixed": 0.0,
+      "random": 1.3655373,
+      "screened": 1.3655373,
+      "unchecked": -1.9094421
+    },
+    "529_pollen": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": -0.1052447,
+      "unchecked": -0.1052447
+    },
+    "579_fri_c0_250_5": {
+      "fixed": 0.0,
+      "random": 2.4914596,
+      "screened": 4.0907824,
+      "unchecked": 15.104386
+    },
+    "690_visualizing_galaxy": {
+      "fixed": 0.0,
+      "random": 15.3225363,
+      "screened": 18.7215636,
+      "unchecked": 27.5579014
+    },
+    "Hill_Valley_with_noise": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 0.0077265
+    },
+    "adult": {
+      "fixed": 0.0,
+      "random": 6.2556966,
+      "screened": 12.129548,
+      "unchecked": 12.129548
+    },
+    "analcatdata_authorship": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 9.6188749
+    },
+    "analcatdata_germangss": {
+      "fixed": 0.0,
+      "random": 2.0483554,
+      "screened": 0.0,
+      "unchecked": 2.5131827
+    },
+    "analcatdata_lawsuit": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 11.4573386
+    },
+    "ann_thyroid": {
+      "fixed": 0.0,
+      "random": 1.000069,
+      "screened": 0.0,
+      "unchecked": 24.9339737
+    },
+    "balance_scale": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 0.8376784
+    },
+    "banana": {
+      "fixed": 0.0,
+      "random": 43.0313585,
+      "screened": 43.0313585,
+      "unchecked": 43.0313585
+    },
+    "breast_cancer_wisconsin_diagnostic": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": -3.6630979
+    },
+    "bupa": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 0.5096553
+    },
+    "car_evaluation": {
+      "fixed": 0.0,
+      "random": 15.4738608,
+      "screened": 32.2572174,
+      "unchecked": 32.2572174
+    },
+    "cars": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 8.8341032
+    },
+    "chess": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 1.4006824
+    },
+    "churn": {
+      "fixed": 0.0,
+      "random": 0.2732471,
+      "screened": 3.7962898,
+      "unchecked": 12.6763909
+    },
+    "coil2000": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": -0.1796272
+    },
+    "collins": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 0.0
+    },
+    "congressional_voting_records": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 3.7458835
+    },
+    "contraceptive_method": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 2.7270629,
+      "unchecked": 2.7270629
+    },
+    "credit_approval_australia": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": -5.0782064
+    },
+    "dermatology": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 4.9737271
+    },
+    "haberman": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 0.0
+    },
+    "heart_disease_cleveland": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 1.4153458
+    },
+    "ionosphere": {
+      "fixed": 0.0,
+      "random": 9.5466705,
+      "screened": 1.1698466,
+      "unchecked": 11.40264
+    },
+    "led24": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 0.0
+    },
+    "letter": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 10.1534162,
+      "unchecked": 11.8696623
+    },
+    "magic": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 11.0406294,
+      "unchecked": 10.0349488
+    },
+    "mofn_3_7_10": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 1.449379
+    },
+    "monk2": {
+      "fixed": 0.0,
+      "random": 0.6498962,
+      "screened": 0.6498962,
+      "unchecked": -4.9037162
+    },
+    "movement_libras": {
+      "fixed": 0.0,
+      "random": 2.4567077,
+      "screened": 2.4567077,
+      "unchecked": 5.7804756
+    },
+    "mushroom": {
+      "fixed": 0.0,
+      "random": 32.1897416,
+      "screened": 66.5139435,
+      "unchecked": 84.8228228
+    },
+    "nursery": {
+      "fixed": 0.0,
+      "random": 6.4065159,
+      "screened": 44.5908075,
+      "unchecked": 45.5277254
+    },
+    "optdigits": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 2.2515381
+    },
+    "page_blocks": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 14.0447664
+    },
+    "pendigits": {
+      "fixed": 0.0,
+      "random": 13.3890004,
+      "screened": 23.3419546,
+      "unchecked": 23.3419546
+    },
+    "penguins": {
+      "fixed": 0.0,
+      "random": 17.3454871,
+      "screened": 17.8556145,
+      "unchecked": 28.6410665
+    },
+    "phoneme": {
+      "fixed": 0.0,
+      "random": 6.9657963,
+      "screened": 10.4610089,
+      "unchecked": 10.4610089
+    },
+    "ring": {
+      "fixed": 0.0,
+      "random": 4.3577365,
+      "screened": 9.8506407,
+      "unchecked": 9.8506407
+    },
+    "saheart": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": -0.5696154
+    },
+    "satimage": {
+      "fixed": 0.0,
+      "random": -0.2309325,
+      "screened": 2.7126786,
+      "unchecked": 0.2723254
+    },
+    "segmentation": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 5.0787229,
+      "unchecked": 19.7829121
+    },
+    "solar_flare": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 0.9235565
+    },
+    "sonar": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 24.346793
+    },
+    "spambase": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 5.4042925
+    },
+    "spectf": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 2.1481079
+    },
+    "splice": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 19.587454,
+      "unchecked": 19.587454
+    },
+    "tae": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 2.7883745
+    },
+    "texture": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 3.2665245
+    },
+    "threeOf9": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 2.7695053
+    },
+    "tic_tac_toe": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 8.1354344
+    },
+    "tokyo1": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": -2.6633257,
+      "unchecked": -1.5803925
+    },
+    "twonorm": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": -3.5942767
+    },
+    "vehicle": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 0.2659931
+    },
+    "waveform_21": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": -1.5400373
+    },
+    "wine_recognition": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": -11.4978264
+    },
+    "yeast": {
+      "fixed": 0.0,
+      "random": 0.0,
+      "screened": 0.0,
+      "unchecked": 0.4550415
+    }
+  },
+  "included": 62,
+  "pairs": {
+    "all vs fixed": {
+      "ci": [
+        3.50321,
+        10.11888
+      ],
+      "equal": 35,
+      "higher": 25,
+      "lower": 2,
+      "mean": 6.54395,
+      "median": 0.0
+    },
+    "all vs random": {
+      "ci": [
+        1.57661,
+        6.11993
+      ],
+      "equal": 37,
+      "higher": 20,
+      "lower": 5,
+      "mean": 3.62987,
+      "median": 0.0
+    },
+    "all vs unchecked": {
+      "ci": [
+        -4.8042,
+        -1.586
+      ],
+      "equal": 13,
+      "higher": 11,
+      "lower": 38,
+      "mean": -3.13849,
+      "median": -1.00993
+    },
+    "classification vs fixed": {
+      "ci": [
+        2.73363,
+        9.6274
+      ],
+      "equal": 34,
+      "higher": 19,
+      "lower": 1,
+      "mean": 5.86558,
+      "median": 0.0
+    },
+    "classification vs random": {
+      "ci": [
+        1.0034,
+        5.18744
+      ],
+      "equal": 35,
+      "higher": 15,
+      "lower": 4,
+      "mean": 2.88115,
+      "median": 0.0
+    },
+    "classification vs unchecked": {
+      "ci": [
+        -5.02199,
+        -1.49718
+      ],
+      "equal": 11,
+      "higher": 10,
+      "lower": 33,
+      "mean": -3.19302,
+      "median": -1.00993
+    },
+    "regression vs fixed": {
+      "ci": [
+        2.72405,
+        21.76248
+      ],
+      "equal": 1,
+      "higher": 6,
+      "lower": 1,
+      "mean": 11.12293,
+      "median": 3.05591
+    },
+    "regression vs random": {
+      "ci": [
+        0.85111,
+        19.46683
+      ],
+      "equal": 2,
+      "higher": 5,
+      "lower": 1,
+      "mean": 8.68369,
+      "median": 1.81018
+    },
+    "regression vs unchecked": {
+      "ci": [
+        -6.10615,
+        0.02992
+      ],
+      "equal": 2,
+      "higher": 1,
+      "lower": 5,
+      "mean": -2.77044,
+      "median": -1.34531
+    }
+  },
+  "switches": {
+    "fixed": 0,
+    "random": 28,
+    "screened": 45,
+    "unchecked": 100
+  }
+}

@@ -21,3 +21,7 @@ For a positive scalar temperature, verify class ordering and unchanged top-class
 For time series and event data, compare the latest input release to the decision time. Perturb every later row and require earlier feature vectors, predictions and actions to remain unchanged. Purge training labels that mature at or after the next evaluation boundary, including in inner validation. The [challenge clocks](../../benchmarks/system/CHALLENGE.md#delayed-inputs-and-variable-label-maturity) support declared release and resolution times. Inspect censored outcomes, service interruptions and stale states separately.
 
 For [paper evidence](../../benchmarks/system/PAPERS.md), report structural checks separately from PDF digest and locator checks. For [classification repairs](../../benchmarks/system/REPAIR.md), recompute corrected minus broken counts, check paired row and class order and verify the committed choice before using its grade.
+
+## Verify a Deep EDA report
+
+Use `python -m superml eda verify DIRECTORY --expect RECEIPT` with the original digest stored separately. Confirm the selected policy, unit boundaries, predictor availability and the training masks behind external forecasts. Check `audit.policy` for the retained decision. `audit.attempt` can describe an explicitly rejected alternative. Keep confirmation data outside this run.

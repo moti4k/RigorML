@@ -13,6 +13,10 @@ For [Lab](../../benchmarks/system/LAB.md), preserve each branch's observation, h
 
 A [paper registration](../../benchmarks/system/PAPERS.md) captures two readings and an unmeasured test. Link its digest to this trial. Record selection costs alongside training costs. After one wave, freeze the proposed lesson and a competing policy before grading the next.
 
+## Turn a discovery into a test
+
+Once the independent proposal is sealed, review `proposals.json` from `superml eda scan` via `superml ideas rank "task" --proposals PATH`. Freeze one change, the control and a fresh validation plan. Separate missingness from curvature and joint information from the two main effects. Keep rejected trials and the original selection digest.
+
 ## Before measurement
 
 Record one short entry per comparison or prespecified batch. Give it an ID and a timestamp.

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SuperML · Deep EDA</title>
+<style>__STYLE__</style>
+<header><div class="wrap row"><div class="brand"><span class="logo"><i></i><i></i><i></i></span>SuperML <small>Deep EDA</small></div><div class="row"><span id="kind" class="tag"></span><span class="mono">1.5</span></div></div></header>
+<main class="wrap">
+<noscript>Open report.json to read the full results without JavaScript.</noscript>
+<div class="intro row"><div><h1 id="headline"></h1><p id="subtitle"></p></div><div class="cap" id="meta"></div></div>
+<div class="hero"><div id="call"></div><div class="score" id="score"></div></div>
+<nav aria-label="Report sections"></nav><div id="pages"></div>
+<footer>Development evidence only. Keep the final test separate. Treat field names and aggregates as private.<br><code id="receipt"></code></footer>
+</main>
+<script type="application/json" id="analysis">__REPORT__</script>
+<script>
+"use strict";
+const r=JSON.parse(document.getElementById("analysis").textContent);
+const {profile:P,audit:A,decision:D,errors:E,layout:L,contract:C}=r, cov=P.coverage;
+const picked=r.terms[D.index], external=r.reference==="external", acc=r.metric==="accuracy";
+const by=id=>document.getElementById(id);
+function el(parent,tag,text,cls){
+ const node=document.createElement(tag);
+ if(cls)node.className=cls;
+ if(text!=null)node.textContent=String(text);
+ parent.append(node);return node
+}
+const fmt=(x,n=3)=>Number.isFinite(x)?x.toLocaleString("en-US",{maximumFractionDigits:n}):"—";
+const pct=(x,sign=false)=>Number.isFinite(x)?(sign&&x>0?"+":"")+(100*x).toFixed(1)+"%":"—";
+const met=({rmse:"RMSE",mae:"MAE",log_loss:"Log loss",accuracy:"Accuracy",brier:"Brier"})[r.metric];
+const diff=x=>Number.isFinite(x)?{value:pct(x,true),cls:x>0?"good":x<0?"bad":""}:"—";
+const use=(id,value)=>{by(id).textContent=value};
+function page(name){
+ const button=el(document.querySelector("nav"),"button",name),panel=el(by("pages"),"section");
+ panel.id="page-"+by("pages").children.length;
+ button.setAttribute("aria-controls",panel.id);
+ panel.hidden=true;button.setAttribute("aria-pressed","false");
+ button.onclick=()=>{
+  for(const node of by("pages").children)node.hidden=node!==panel;
+  for(const b of document.querySelectorAll("nav button"))b.setAttribute("aria-pressed",b===button?"true":"false");
+ };
+ if(by("pages").children.length===1)button.click();
+ return panel
+}
+function card(parent,title,body){
+ const box=el(parent,"article");el(box,"h2",title);if(body)el(box,"p",body);return box
+}
+function table(box,cols,rows){
+ if(!rows.length){el(box,"p","No eligible observations for this comparison.","note");return}
+ const t=el(el(box,"div",null,"scroll"),"table"),head=el(el(t,"thead"),"tr");
+ for(const c of cols)el(head,"th",c);
+ const body=el(t,"tbody");
+ for(const row of rows){
+  const tr=el(body,"tr");
+  for(const item of row){
+   if(item&&typeof item==="object")el(tr,"td",item.value,item.cls);
+   else el(tr,"td",item??"—")
+  }
+ }
+ return body
+}
+function meter(box,name,value,scale=1,suffix=null,cls="line"){
+ const row=el(box,"div",null,cls),heading=el(row,"span",name);
+ heading.title=name;
+ if(cls==="bar")row.className="bar";
+ const track=el(row,"div",null,"track");
+ el(track,"i").style.width=Math.max(0,Math.min(100,100*value/(scale||1)))+"%";
+ if(cls==="bar"){
+  const top=el(row,"div",null,"row");top.append(heading);el(top,"strong",fmt(value,5));row.prepend(top)
+ }else el(row,"b",suffix??pct(value))
+}
+const pretty=s=>s.replaceAll("_"," ");
+const sections=["search","check","audit"], names=["Discovery","Check","Audit"];
+const pairs=cov.screened.interaction||0;
+use("kind",r.synthetic_demo?"Synthetic demo":"Development only");
+use("headline","Target · "+C.target);
+use("subtitle",fmt(r.rows)+" rows   ·   "+cov.total_features+" features   ·   "+C.task+"   ·   "+({iid:"Independent units",time:"Time split",group:"Group split"})[C.split]);
+use("meta",r.reference+"  /  "+r.policy+"  /  "+met);
+use("receipt","Selection SHA-256   "+r.selection_sha256);
+el(by("call"),"div",external?"External model · audit":D.accept?"Audit · relative loss reduction":"Audit · reference retained","cap");
+el(by("call"),"h2",external?fmt(A.control,5):D.accept?pct(A.relative_gain,true):"Keep reference");
+el(by("call"),"p",external?"Diagnostics only. Supplied predictions were aligned by token.":D.accept?picked.title:"No change met the check criteria. The original prediction stays in use.");
+const scale=acc?1:Math.max(A.control,A.policy);
+meter(by("score"),"Reference",A.control,scale,null,"bar");
+if(!external)meter(by("score"),D.accept?"Selected change":"Retained",A.policy,scale,null,"bar");
+el(by("score"),"small",met+" · "+(acc?"higher is better. Gain uses the error rate.":"lower is better")+" · "+fmt(L.audit.rows)+" audit rows");
+const main=page("Overview"),grid=el(main,"div",null,"grid");
+const a=card(grid,"Where the errors are","Share of reference loss in the worst 10% of rows in each partition.");
+sections.forEach((s,i)=>meter(a,names[i],E[s].top_decile_loss_share));
+el(a,"p",E.slices.filter(x=>x.repeated_on_audit).length+" of "+E.slices.length+" groups had excess loss in all three partitions.","note");
+const b=card(grid,"Data split","Each evaluated unit belongs to one partition.");
+table(b,["Stage","Rows","Units"],sections.map((s,i)=>[names[i],fmt(L[s].rows),fmt(L[s].units)]));
+el(b,"p",fmt(L.error_rows)+" out-of-fold predictions · "+fmt(L.warmup)+" warm-up rows · "+fmt(L.gap_rows)+" purged","note");
+const c=card(main,external?"Dependency leads":"Which changes passed the check?",external?"Associations in held rows can motivate a paired experiment.":"Selection used the check rows only. A positive gain means less loss.");
+const checkRows=r.terms.map((t,i)=>[t.title,fmt(t.mi_nats,4),fmt(t.association.holm_p,4),...(external?[]:[diff(t.check_gain),diff(t.lower_gain),D.index===i&&D.accept?"Selected":t.eligible?"Eligible":"Held back"])]);
+table(c,["Candidate","MI · nats","Holm p",...(external?[]:["Check gain","Lower bound","Decision"])],checkRows);
+el(c,"p",fmt(pairs)+" pairs screened · "+fmt(cov.screen_rows)+" discovery rows · "+Object.keys(r.quarantine).length+" fields quarantined. Adjusted p tests association only.","note");
+const feats=page("Features"),fbox=card(feats,"Feature signals","Discovery estimates. Sort order follows binned mutual information. Small samples and repeated values can distort these estimates.");
+const input=el(fbox,"input");input.type="search";input.placeholder="Filter by name or flag";input.setAttribute("aria-label",input.placeholder);input.style.marginTop="14px";
+const fields=Object.entries(P.columns).sort((a,b)=>(b[1].mi_nats??-1)-(a[1].mi_nats??-1));
+const body=table(fbox,["Field","Type","Missing","MI","Pearson","dCor","Kernel","Review"],fields.map(([k,v])=>[k,v.kind,fmt(v.missing),fmt(v.mi_nats,4),fmt(v.pearson),fmt(v.distance_correlation),fmt(v.normalized_hsic),[v.quarantined,...v.flags].filter(Boolean).map(pretty).join(", ")||"—"]));
+input.oninput=()=>{for(const row of body.rows)row.hidden=!row.textContent.toLowerCase().includes(input.value.toLowerCase())};
+el(fbox,"p",fmt(cov.marginal_rows)+" marginal rows · "+fmt(cov.kernel_rows)+" kernel rows. Kernel is normalized centered alignment.","note");
+const gg=el(feats,"div",null,"grid"),geo=P.geometry;
+const matrix=card(gg,"Geometry",geo?"Estimates use "+geo.columns.length+" numeric fields on "+fmt(geo.rows)+" rows.":"Insufficient numeric variation.");
+if(geo)table(matrix,["Diagnostic","Value"],[["Effective rank",fmt(geo.effective_rank)],["First direction",pct(geo.leading_share)],["Two nearest neighbors",fmt(geo.two_nn)],["Untied neighbor pairs",fmt(geo.untied)]]);
+const dup=card(gg,"Repeated inputs","Counts on discovery rows, after excluded fields are removed.");
+table(dup,["Diagnostic","Count"],Object.entries(P.duplicates).map(([k,v])=>[pretty(k),fmt(v)]));
+const shifts=el(feats,"div",null,"grid");
+for(const s of ["check","audit"])table(card(shifts,"Distribution shift · "+s,"Total variation from the discovery bins."),["Field","TV","New levels","Missing Δ"],r[s+"_shift"].map(t=>[t.field,fmt(t.total_variation),pct(t.novel_rate),pct(t.missing_rate_change,true)]));
+const err=page("Error groups");
+const eg=card(err,"Where does the reference fail?","Each frozen rule compares mean row loss inside and outside the group. Positive excess in all three partitions indicates repetition. Groups can overlap.");
+table(eg,["Rule","Discovery Δ","Check Δ","Audit Δ","Audit rows","Audit loss share","Holm p"],E.slices.map(s=>[s.rule,...sections.map(k=>fmt(s[k].excess,4)),fmt(s.audit.rows),pct(s.audit.loss_share),fmt(s.test.holm_p,4)]));
+el(eg,"p","RMSE uses squared row errors here. A dash indicates missing support or an unavailable test.","note");
+const eb=card(err,"Reference diagnostics","Out-of-fold discovery and both held partitions.");
+if(E.audit.calibration){
+ table(eb,["Partition","Rows","Score","Mean loss","Top 10% share"],sections.map((s,i)=>[names[i],E[s].rows,fmt(E[s].score),fmt(E[s].mean_loss),pct(E[s].top_decile_loss_share)]));
+ table(card(err,"Audit calibration","Confidence and observed accuracy by probability band."),["Band","Rows","Confidence","Accuracy"],E.audit.calibration.map(z=>[z.bin*20+"–"+(z.bin+1)*20+"%",z.rows,pct(z.confidence),pct(z.accuracy)]))
+}else table(eb,["Partition","Rows","Score","Bias","P90 absolute error"],sections.map((s,i)=>[names[i],E[s].rows,fmt(E[s].score),fmt(E[s].mean_prediction_minus_actual),fmt(E[s].absolute_error_p90)]));
+const trials=page("Comparisons");
+const ab=card(trials,"Frozen decision",external?"The identity check cannot establish which data trained an external model.":"The check requires more than "+pct(C.margin)+" loss reduction"+(r.policy==="guarded"?" and a positive paired bootstrap lower bound.":" with no lower bound requirement.")+" Interactions must also beat an additive control.");
+if(picked&&!external){
+ const ci=A.attempt_difference_interval;
+ table(ab,["Model","Check "+met,"Audit "+met],[["Reference",fmt(D.check_control,6),fmt(A.control,6)],...(A.additive!=null?[["Additive only",fmt(picked.additive_score,6),fmt(A.additive,6)]]:[]),[D.accept?"Selected change":"Rejected · diagnostic only",fmt(picked.check_score,6),fmt(A.attempt,6)]]);
+ el(ab,"p",picked.title+" · "+(ci.ci95?"95% paired interval for absolute improvement over the reference ["+ci.ci95.map(x=>fmt(x,5)).join(", ")+"]. "+fmt(ci.draws)+" draws using "+ci.method+".":"Insufficient units for an interval."),"note")
+}
+if(r.component_checks.length){
+ const split=card(trials,"Which part helped?", "These follow-up fits use the check partition after selection. Similar scores can indicate a shared signal. Test the simpler version on fresh examples.");
+ table(split,["Component","Check "+met,"Gain over reference"],r.component_checks.map(p=>[p.component,fmt(p.check_score,6),diff(p.gain_vs_reference)]))
+}
+const family=r.family;
+el(ab,"p",family.reason||fmt(family.tests)+" held comparisons · "+fmt(family.sampled_rows)+" check rows · "+fmt(family.permutations)+" permutations per test with Holm adjustment.","note");
+for(const t of r.terms){
+ const part=el(ab,"div",null,"entry");el(part,"h3",t.title);
+ el(part,"p","Residual screen "+fmt(t.residual_screen,5)+" · association p "+fmt(t.association.p,4)+" · Holm p "+fmt(t.association.holm_p,4));
+ if(!external)el(part,"p","Check "+met+" "+fmt(t.check_score,6)+" · gain "+pct(t.check_gain,true)+(t.additive_score!=null?" · over additive "+pct(t.gain_over_additive,true)+" · additive lower bound "+pct(t.additive_lower_gain,true):""))
+}
+if(P.time){
+ const clk=P.time,times=page("Time"),tc=card(times,"Time structure",fmt(clk.ticks)+" observed ticks in the largest discovery series. Periods count distinct observations. Spacing "+(clk.even_time_spacing===true?"is regular.":clk.even_time_spacing===false?"is irregular.":"could not be assessed."));
+ table(tc,["Period in ticks","Spectral share"],clk.spectrum.map(t=>[fmt(t.period),pct(t.share)]));
+ const tg=el(times,"div",null,"grid");
+ table(card(tg,"Autocorrelation"),["Lag","Correlation"],Object.entries(clk.autocorrelation).map(([k,v])=>[k,fmt(v)]));
+ table(card(tg,"Haar decomposition"),["Ticks","Detail energy"],clk.haar.map(t=>[t.ticks,fmt(t.detail_energy,5)]))
+}
+const tasks=page("Next tests"),tb=card(tasks,"Experiments to run","Generated before audit scoring. Review availability and reserve new data before testing any change.");
+for(const p of r.proposals){
+ const e=el(tb,"div",null,"entry");el(e,"div",p.stage,"cap");el(e,"h3",p.title);el(e,"p",p.text);el(e,"p",p.test)
+}
+if(!r.proposals.length)el(tb,"p","No proposals. Review the split, inputs and reference.");
+</script>
+</html>
