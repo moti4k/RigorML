@@ -1,10 +1,23 @@
 # SuperML benchmarks
 
-[Home](README.md) · [Agent reviews](#agent-reviews) · [Model search](#model-search) · [MLE-bench](#mle-bench) · [Reproduce](#reproduce)
+[Home](README.md) · [Longer search](#longer-search) · [Agent reviews](#agent-reviews) · [Model search](#model-search) · [MLE-bench](#mle-bench) · [Reproduce](#reproduce)
 
 **Which question are you trying to answer?** Reviews measure what an agent recommends. Model comparisons measure predictions on the same held rows. MLE-bench pilots compare task scores against frozen reference boards. Each has a different denominator.
 
 The [original comparison](benchmarks/release/comparisons.json) and [seventh reference panel](benchmarks/release/documents-c82.json) are separate records. Use `python -m superml benchmarks` to recompute the review totals, model comparisons and task medians from the local files. The [full verification](#reproduce) also checks 28 external files.
+
+## Longer search
+
+[Open the interactive 1.3 report](https://github.com/moti4k/superml/releases/download/v1.3.0/SuperML-1.3-report.html) · [Full study, controls and limits](benchmarks/system/LOOPS.md) · [Receipts](benchmarks/system/loops)
+
+| Question | Observation | Decision |
+|---|---|---|
+| Do more trials help? | Four high-dimensional panels averaged 84.84% at 1 trial and 87.81% at 16. Two regressed from 8 to 16. | Precommit budgets and protect the first solution. |
+| What if a domain baseline is strong? | On five waveform tasks a fixed specialist scored 88.10%. A 16-trial generic search scored 76.17%. The path with an extra specialist scored 89.14%. | Test the specialist early. |
+| Can past tasks pick a method? | Across 36 archive tasks the learned pick averaged 77.97% accuracy. A fixed recipe reached 78.01%. | Use recommendations to prioritize trials. |
+| Does the recursive process help? | Three of twenty paired tests changed predictions. All three improved under a coordination update. The lower bound missed the required margin. | Keep the prior policy and test on new families. |
+
+These measurements use different populations. The first two rows use mean balanced accuracy. Waveforms are complete observations, so the results tell us nothing about forecasting unseen suffixes. A separate [FLAML reference](benchmarks/system/LOOPS.md#high-dimensional-classification) averaged 87.29% on the four high-dimensional tasks. It used the same maximum trial count with different estimators and compute.
 
 ## Does adapting to development errors improve accuracy?
 
@@ -18,79 +31,21 @@ Download the [portable HTML report](https://github.com/moti4k/superml/releases/d
 
 The [catalogue reader](benchmarks/system/READERS.md) found the annotated ID in the top five for 50 of 50 Russian prompts. The saved dense fusion run found 31. In a separate three-task comparison, the final predictions matched exactly under both full and lightweight review. The [conditional fill study](benchmarks/system/FLOW.md) reports a small gain with an uncertain final interval. The [retrospective protocol](benchmarks/system/REFLECT.md) retains the unsuccessful tests as well.
 
-## SuperML Lab · December 2026
-
-[Scores by task and seed](benchmarks/system/LAB-RESULTS.md) · [Data and terms](benchmarks/system/PILOT-SOURCES.md) · [Agent programs](benchmarks/system/lab-entries.json) · [Retrieval](benchmarks/system/SEMANTIC.md) · [External exams](benchmarks/system/LAB-EXAMS.md)
-
-| Comparison | Wins | Ties | Losses | Scope |
-|---|---:|---:|---:|---|
-| Production vs first Codex program | 2 | 10 | 0 | Three seeds |
-| Contest vs first Codex program | 5 | 4 | 3 | Three seeds |
-| Production vs Codex with one revision opportunity | 1 | 11 | 0 | Seed 42 only |
-| Contest vs Codex with one revision opportunity | 3 | 7 | 2 | Seed 42 only |
-| Both branches vs A alone | 1 | 6 | 5 | Equal fit cap, contest |
-| Experimental source transfers vs standard proposals | 2 | 7 | 3 | Same known tasks, equal fit cap, contest |
-
-Each task contributes one signed comparison after averaging seeds. Lab could spend extra training to challenge Codex. The last two rows isolate decisions within Lab. A tie frequently means the original predictor was retained. These measurements share datasets and cannot establish a general advantage across new tasks. The separate [Leaf replay](benchmarks/system/LAB-EXAMS.md) earned no medals in three runs and adds no new task to historical coverage.
-
-A [separate five-source study](benchmarks/system/LAB-WAVE.md) tested an allocation update on 5,509 additional rows. Two wins, a tie and two losses left the mean effect unresolved. The registry retained its previous version.
-
-## What changed in the latest studies?
-
-| Question | Matched comparison | Result |
-|---|---|---|
-| Can research improve an agent's original model? | [Nine datasets and 16 panels](benchmarks/system/CHALLENGE.md), 192 fits and a separate audit | One improvement, one regression, 14 retained originals. Extra compute for alternatives |
-| Does short-term direction translate to an executable gain? | [Five level-one books](benchmarks/system/MICROSTUDY.md), one historical day | Queue sign gave +0.066 basis points on the midpoint and −3.509 crossing both sides at 100 ms. Quote diagnostic only |
-| Can an agent pick a rule from the metric alone? | [32 historical tasks](benchmarks/system/METRIC-POLICY.md) with 90 recorded Codex choices | 16 wins, four ties and 12 losses. The interval spans zero |
-| Does pooled calibration help? | [12 PMLB datasets](benchmarks/system/consensus-results.json), two seeds per dataset | 11 wins over the SuperML transfer control and one loss |
-| Should all folds have to agree? | Same forecasts, with and without a veto | Four wins and eight losses for the veto |
-| Can a finer F1 threshold fix the shortfall? | [Six prior splits](benchmarks/system/F1.md) with the same probabilities | Two tasks improved and two declined vs the original. Only one beat the archived Codex mean |
-| Can an agent find a known solution? | [12 development queries](benchmarks/campaign/SOLUTIONS.md) for the organizer summaries | All 12 retrieved the expected contest first. These are lookup checks |
-
-The agent comparison is retrospective. The PMLB experiment measured prediction quality under a fixed training budget. It had no Codex arm.
-
 ## Agent reviews
 
-| Evaluation | Plain | With skills | Wins / ties / losses for skills |
-| --- | ---: | ---: | ---: |
-| Codex · three contest reviews | 21/24 | **23/24** | 2 / 1 / 0 |
-| Claude Code · historical ML and agent prompts | 282/510 | **450/510** | 32 / 0 / 2 |
-| Claude Code · historical non-ML controls | **31/60** | 30/60 | 2 / 0 / 2 |
+[Historical review archive](https://github.com/moti4k/superml/blob/v1.2.0/BENCHMARKS.md#agent-reviews) · [Planning study](benchmarks/system/SKILL-CHOICE.md) · [Evaluation protocol](benchmarks/kaggle/README.md)
 
-**Codex.** The same model (`gpt-6.2-sol`) received the same source packet in each pair. The treatment included five SuperML skill files. One reviewer scored anonymized answers on four criteria worth two points each. Optiver improved from 7 to 8, Jane Street tied at 8 and M5 improved from 6 to 7. Both M5 answers missed a seasonal baseline. With one response per arm, the two-point difference is exploratory. A separate [identical-instructions check](benchmarks/kaggle/REFINEMENT.md) varied by three points. [Six responses, ratings and assignment](benchmarks/kaggle/runs/2026-12-08/) · [Cases and rubric](benchmarks/kaggle/cases.json)
+Historical recommendation studies used their own prompts, budgets and available evidence. Their preserved records include wins, ties and losses. A good recommendation score alone cannot establish predictive performance. The latest release evaluates concrete changes to predictions. It has no new matched host-agent trial.
 
-**Claude Code.** The [original snapshot](SOURCE_SNAPSHOT.json) includes a [38-prompt evaluation](TESTED_TASKS.md). Three model judges rated each answer with a 15-point rubric using the median score. The table separates 34 ML and agent tasks from four controls. Combined totals were 313/570 plain and 480/570 with skills. GPU tasks were judged on plans and code. This is historical evidence about that snapshot. A fresh paired evaluation of this release on current Claude models remains open.
+## How to investigate a change
 
-The two protocols differ in models, cases and judges. Neither gives a Codex-versus-Claude ranking or an estimate of end-to-end competition performance.
-
-## From Codex decisions to predictions
-
-The [ten-task comparison](benchmarks/system/INVESTIGATION.md#what-changes-when-codex-sees-more-evidence) measures a different outcome from the reviews. Codex selected two additions to a fixed classifier. We measured held accuracy after grouped model selection, with ten logical fits per decision.
-
-| Context | Mean accuracy | Mean log loss |
-| --- | ---: | ---: |
-| Plain task | 82.8885% | 0.53088 |
-| Earlier SuperML brief | 82.8860% | 0.53048 |
-| Brief and development diagnostics | 82.8660% | 0.53125 |
-
-The added diagnostics tied plain on nine tasks and lost on one. No default change. Each model saw two option orders and two grouped splits. Token budgets differed. [Votes](benchmarks/system/planning-c86-votes.json), [paired intervals](benchmarks/system/planning-c86-summary.json) and a [separate ten-fit model screen](benchmarks/system/planning-c87-summary.json) are published separately from the historical release totals above.
-
-## Prediction rules under a common fit budget
-
-Two [held CSV studies](benchmarks/system/DECISION.md) compared one numerical policy per study with the earlier SuperML rule and ordinary Codex (`gpt-6.3-astra`) choosing from a grid. Each split used 12 shared pipeline fits. Codex saw anonymous score tables, twice in shuffled order. SuperML could recompute metrics on individual development predictions. These experiments isolate the selection stage. They do not measure autonomous end-to-end agent competence.
-
-| Study | Tasks | Against prior SuperML · W/T/L | Against Codex · W/T/L | Net wins / tasks vs Codex, 95% interval |
-|---|---:|---:|---:|---:|
-| [Transfer check](benchmarks/system/decision-c95-summary.json) | 16 | 9/6/1 | 3/9/4 | −0.063 [−0.357, 0.286] |
-| [Resampled rule](benchmarks/system/decision-c96-summary.json) | 16 | 11/2/3 | 7/3/6 | +0.063 [−0.375, 0.500] |
-
-The policies used different source panels. Neither passed its promotion gate. Across 45 evaluated splits, 540 pipeline fits and 90 Codex ballots, the [paired follow-up](benchmarks/system/decision-c97.json) isolated an F1 gain from the decision threshold on five of six panels with a positive lower bound. Four datasets supplied those six panels. The follow-up is descriptive and uses no new fits. Both tools are opt-in. The original `run` path remains unchanged.
-
-[C98 and C99](benchmarks/system/FEATURES.md) isolate numeric feature engineering on 24 historical UCI and 16 distinct PMLB tasks. Ramps improved the linear control on 18 and 12 tasks respectively. In C99 the full feature policy won eight and lost eight against a two-seed ensemble with the same fit count. Recheck both tables with `python -m benchmarks.system.feature_report`.
-
-[C100 and C101](benchmarks/system/STACKING.md) test greedy combination. The 12-fit strategy scored 7/6/19 against 32 historical Codex menu choices aggregated from 90 votes. The richer 24-fit strategy scored 6/2/8 against the same-budget feature replacement method on 16 further tasks. Run `python -m benchmarks.system.stack_report` for paired source intervals.
-
-[C102–C104](benchmarks/system/CALIBRATION.md) test probability calibration. Among seven previously studied log-loss tasks the calibrated variant beat the historical Codex menu score six times. On seven additional official text test sets totaling 26,399 examples, calibration improved log loss on five and hurt on two with all top-class predictions unchanged. No new Codex ballots. Reproduce the scores with `python -m benchmarks.system.calibration_report` and the loss breakdown with `python -m benchmarks.system.confidence_audit`.
+| Question | Check |
+|---|---|
+| Did two branches generate genuinely different experiments? | Trace [Lab decisions](benchmarks/system/LAB.md) through candidate sets and predictions. |
+| Did the result survive a change of source? | The [five-source allocation study](benchmarks/system/LAB-WAVE.md) had two wins, one tie and two losses. |
+| Does the control survive an inconclusive trial? | Inspect the [protected predictor](benchmarks/system/CHALLENGE.md) and its backup. |
+| Did a feature group add useful information? | Compare [matched numeric features](benchmarks/system/FEATURES.md) and check [probability calibration](benchmarks/system/CALIBRATION.md). |
+| Does an ensemble earn its extra cost? | Check [fixed-budget combination](benchmarks/system/STACKING.md) and [time-sensitive validation](benchmarks/system/ORIGINS.md). |
 
 ## Model search
 
@@ -153,7 +108,7 @@ Each cell is the median task score from three runs. Passes count all 18 task run
 
 **What to investigate next.** NOMAD is competitive with several reference systems. On Leaf and Spooky every reference median is better. Calibration helped Spooky without closing the gap. Prioritize a new representation with separate calibration and a fresh evaluation population. For Cactus, check image equivalences and class errors on training folds before expanding the model. Insults beats the historical board maximum while trailing all seven agent medians. That contrast shows why both comparisons matter.
 
-### Official main table for context
+### Published agent results for context
 
 The [OpenAI MLE-bench v1 main table](https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/README.md#leaderboard) reports **Any Medal across 75 tasks**, mean ± standard error. Selected configurations are shown below. The table at this revision says new leaderboard submissions are paused. Additional test-feedback runs belong to a separate protocol.
 
@@ -161,15 +116,18 @@ The [OpenAI MLE-bench v1 main table](https://github.com/openai/mle-bench/blob/3f
 | --- | --- | ---: | ---: |
 | Famou-Agent 2.0 | Gemini 3 Pro Preview | 24 | 64.44 ± 1.18 |
 | AIBuildAI | Claude Opus 4.6 | 24 | 63.11 ± 0.44 |
+| AIDE | Claude 3.5 Sonnet | 24 | 7.56 ± 1.60 |
 | MARS+ | Gemini 3 Pro Preview | 24 | 62.67 ± 0.77 |
 | MLEvolve | Gemini 3 Pro Preview | 12 | 61.33 ± 1.33 |
 | Thesis | GPT-5-Codex | 24 | 48.44 ± 3.64 |
 | MLE-STAR-Pro-1.5 | Gemini 2.5 Pro | 24 | 44.00 ± 1.33 |
 | R&D-Agent | GPT-5 | 12 | 35.11 ± 0.44 |
 
-The [run archive](https://github.com/openai/mle-bench/tree/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/runs) contains the underlying reports. The experiment mapping CSV at this revision contains unresolved Git LFS pointer conflict markers. The [reproduction code](benchmarks/release/compare.py) pins each group explicitly and checks that its aggregate matches the published percentage. The three MLEvolve reports contain 73, 74 and 74 tasks. Each includes the six shared tasks. The full-suite check counts absent tasks as misses. The [comparison file](benchmarks/release/comparisons.json) records every report path and SHA256.
+The two Claude rows come from different systems and model generations. They are published results. This release ran no Claude session. The [run archive](https://github.com/openai/mle-bench/tree/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/runs) contains the underlying reports. The experiment mapping CSV at this revision contains unresolved Git LFS pointer conflict markers. The [reproduction code](benchmarks/release/compare.py) pins each group explicitly and checks that its aggregate matches the published percentage. The three MLEvolve reports contain 73, 74 and 74 tasks. Each includes the six shared tasks. The full-suite check counts absent tasks as misses. The [comparison file](benchmarks/release/comparisons.json) records every report path and SHA256.
 
 ## Trading research
+
+[New passive and cross-venue diagnostics](benchmarks/system/LOOPS.md#execution) separate price touches from displayed depth and stress-test a delayed external feed. They use historical observations. Live execution and profitability remain unverified.
 
 [Four offline trading studies](benchmarks/system/TRADING.md) assess a blinded model request, an accounting counterexample, six portfolio rules and a follow-up timing hypothesis. The GPT-6.3 Astra request was explicit. The client did not independently verify the backend snapshot. Direct Brier was 0.251397, counterargument review 0.248211 and a fixed momentum forecast 0.240463 on the same 108 outcomes. Review won nine of 18 dates. The tests concern investing hypotheses and contain no live fills or broader agent ranking.
 
@@ -182,6 +140,7 @@ python -m superml trading verify
 From the checkout with the [core environment](README.md#run-a-real-experiment) installed, use the bundled records offline.
 
 ```bash
+python -m benchmarks.release.iteration report.html
 python -m superml benchmarks
 python -m benchmarks.campaign.mle_progress
 python -m superml evidence --verify

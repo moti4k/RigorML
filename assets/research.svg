@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="306" viewBox="0 0 1240 306" role="img" aria-labelledby="name detail">
+<title id="name">SuperML · Research and experiments for Codex and Claude Code</title>
+<desc id="detail">A fixed starting point branches into competing experiments. A selected branch meets an independent check. Decorative paths, no data.</desc>
+<defs>
+ <linearGradient id="sky" x2="1" y2=".6"><stop stop-color="#0b1c31"/><stop offset="1" stop-color="#152a47"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#247774" stop-opacity=".42"/><stop offset="1" stop-color="#184857" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#9ab6e1" opacity=".34"/></pattern>
+ <clipPath id="crop"><rect width="1240" height="306" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#crop)">
+ <rect width="1240" height="306" fill="url(#sky)"/>
+ <ellipse cx="977" cy="150" rx="418" ry="265" fill="url(#aura)"/>
+ <rect x="600" width="640" height="306" fill="url(#grid)"/>
+ <g font-family="Arial, Helvetica, sans-serif">
+  <g transform="translate(48 59) scale(.93)" fill="none" stroke="#61ecd4" stroke-width="12" stroke-linecap="round">
+    <path d="M75 26H38a13 13 0 0 0 0 26h24a13 13 0 0 1 0 26H25M73 26 58 41M27 78l15-15"/>
+    <circle cx="25" cy="78" r="7" stroke="none" fill="#ffb57d"/><circle cx="75" cy="26" r="7" stroke="none" fill="#f3f9ff"/>
+  </g>
+  <text x="146" y="142" fill="#f7fcff" font-size="94" font-weight="700" letter-spacing="-5.5">SuperML</text>
+  <text x="61" y="201" fill="#d4e4f6" font-size="28" letter-spacing="-.8">ML research and experimentation</text>
+  <text x="62" y="240" fill="#90afc9" font-size="25" letter-spacing="-.3">for Codex and Claude Code</text>
+ </g>
+ <g fill="none" stroke-linecap="round">
+  <path d="M624 168H1190" stroke="#aec9e1" stroke-dasharray="4 10" opacity=".6" stroke-width="2"/>
+  <g stroke="#8c9feb" stroke-width="3">
+   <path opacity=".5" d="M645 168 C704 168 713 106 771 106 S846 65 902 65 S969 189 1036 189"/>
+   <path opacity=".4" d="M645 168 C701 168 700 225 771 225 S839 194 902 194 S957 151 1036 151"/>
+   <path opacity=".65" d="M645 168 C711 168 700 196 771 196 S820 241 902 241 S967 206 1036 206"/>
+   <path opacity=".8" d="M645 168 C707 168 720 106 771 106 S841 143 902 143 S976 121 1036 121"/>
+  </g>
+  <path d="M645 168 C707 168 717 141 771 141 S840 100 902 100 S974 64 1036 64 S1097 86 1151 86" stroke="#082539" stroke-width="12"/>
+  <path d="M645 168 C707 168 717 141 771 141 S840 100 902 100 S974 64 1036 64 S1097 86 1151 86" stroke="#67f0cc" stroke-width="5"/>
+  <g fill="#132841" stroke="#b3bdf7" stroke-width="3"><circle cx="771" cy="106" r="5"/><circle cx="771" cy="196" r="5"/><circle cx="902" cy="143" r="5"/><circle cx="902" cy="241" r="5"/><circle cx="1036" cy="121" r="5"/><circle cx="1036" cy="206" r="5"/></g>
+  <g fill="#0b2738" stroke="#67f0cc" stroke-width="4"><circle cx="771" cy="141" r="8"/><circle cx="902" cy="100" r="8"/><circle cx="1036" cy="64" r="8"/></g>
+  <circle cx="645" cy="168" r="10" stroke="#132841" stroke-width="4" fill="#ffb57d"/>
+  <circle cx="1151" cy="86" r="26" fill="#67f0cc" opacity=".12"/><circle cx="1151" cy="86" r="17" stroke="#67f0cc" fill="#112d3b" stroke-width="3"/>
+  <path d="M1144 86l5 5 9-11" stroke="#67f0cc" stroke-width="3.5"/>
+ </g>
+ <g font-family="monospace" font-size="15" fill="#a5c4db" text-anchor="middle" letter-spacing="1.5">
+   <text x="645" y="277">BASE</text><text x="902" y="277">TRIALS</text><text x="1151" y="277">AUDIT</text>
+ </g>
+</g></svg>

@@ -4,6 +4,18 @@
 
 Start with the task and the cost of a wrong answer. Ask your agent to write down the prediction unit, decision time, target, allowed inputs, metric, baseline and budget. If a number can change the decision, capture how to recompute it.
 
+## Start here
+
+| I have… | What to do next |
+|---|---|
+| A problem statement | [Plan a source review](skills/ml-research/references/fieldwork.md) and register a separate first attempt. |
+| No usable sample | Run `python -m superml research start "public topic" .superml-runs/needs --data missing`. Compare collection, public data, partners and licensed options. |
+| Too few labels | Start with `--data thin`. Estimate the value of more labels with a held sample and a random acquisition control. |
+| A working model | [Preserve its predictions](benchmarks/system/CHALLENGE.md) and inspect residuals before opening a related solution. |
+| Binary examples or complete waveforms | [Resume up to 16 trials](benchmarks/system/LOOPS.md#use-it-on-your-own-data) and compare with a strong starting model. |
+| Completed experiments | [Trace a policy change](benchmarks/system/LOOPS.md#learning-across-tasks) before spending more compute. |
+| Historical market events | [Audit execution assumptions](benchmarks/system/LOOPS.md#execution) before optimizing a forecast. |
+
 ## Agent integrations
 
 | Host | Setup | First request |

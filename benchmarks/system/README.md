@@ -1,5 +1,7 @@
 # SuperML system benchmark
 
+[Search budgets, specialist controls and policy traces](LOOPS.md) · [Agent setup](../../README.md#quickstart) · [Evidence and benchmarks](../../BENCHMARKS.md)
+
 [C80–C81](PROBABILITIES.md) add class probabilities, compute reuse and paired evaluation for external models. [C82–C83](../campaign/DOCUMENTS.md) test local document regression under overlapping and disjoint templates.
 
 [C76–C79](TEMPORAL.md) add panel, hourly, L1 quote and cross-market contracts. Run `python -m benchmarks.system.temporal_suite /tmp/superml-time --download` for the public inputs, chronological fits, independent comparison, inference checks and cost diagnostics. See [market scope](MARKET-REPLAY.md) for additional venue constraints.
