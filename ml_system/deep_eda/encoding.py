@@ -46,6 +46,8 @@ class Field:
                 self.kind = "text_length"
                 self.numeric = True
                 series = series.str.len().astype(float)
+                train = series.iloc[fit]
+                distinct = int(train.nunique())
         self.unique = distinct
         if distinct == 0 or (distinct == 1 and not self.missing[fit].any()):
             self.reason = "constant"

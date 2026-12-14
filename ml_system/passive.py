@@ -45,10 +45,12 @@ def records(lines, start):
     return quotes,prints,late
 
 
-def probe(quotes,prints,start,delay=250):
+def probe(quotes,prints,start,delay=250, *, queue_factor=1., horizon_ms=1000):
     """Classify observable equal-price sell volume. Do not equate this with a real fill."""
     if type(delay) is not int or not 0<=delay<=1000:
         raise ValueError("Delay must be 0 to 1000 ms")
+    if not math.isfinite(queue_factor) or not 0 <= queue_factor <= 5 or type(horizon_ms) is not int or not 1 <= horizon_ms <= 2000:
+        raise ValueError("Check queue factor or mark horizon")
     times=[q[0] for q in quotes]
     trades=[r[0] for r in prints]
     if times!=sorted(times) or trades!=sorted(trades):
@@ -83,19 +85,20 @@ def probe(quotes,prints,start,delay=250):
             counts["censored"]+=1
             continue
         counts["at_risk"]+=1
+        ahead=entry[3]*queue_factor
         total,fill=0.,None
         for ts,original,price,amount in prints[bisect_right(trades,arrival):bisect_right(trades,end)]:
             if original>arrival and price==q[1]:
                 total+=amount
-                if total>=entry[3]+1:
+                if total>=ahead+1:
                     fill=ts
                     break
         counts["touched"]+=int(total>=1)
-        counts["partial"]+=int(entry[3]<total<entry[3]+1)
+        counts["partial"]+=int(ahead<total<ahead+1)
         counts["depleted"]+=int(fill is not None)
         mark=None
         if fill is not None:
-            later=at(fill+1000)
+            later=at(fill+horizon_ms)
             if later:
                 mark=(later[1]+later[2])/2-q[1]
             else:

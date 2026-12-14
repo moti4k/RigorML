@@ -1,0 +1,473 @@
+{
+  "irish": {
+    "wave": "pilot",
+    "domain": "classification",
+    "files": {
+      "irish.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/irish/irish.tsv.gz",
+        "sha256": "b83ed3585be7a593faa1ae58d7021bed6ffa1af2e3d8298cdfb8f1bc2a0f2879",
+        "size": 1928
+      }
+    }
+  },
+  "prnn_synth": {
+    "wave": "pilot",
+    "domain": "classification",
+    "files": {
+      "prnn_synth.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/prnn_synth/prnn_synth.tsv.gz",
+        "sha256": "6f1e38ad833f935f34dea145a8a8c3932f0ea3e56e38305b09f064f7e68d0ab4",
+        "size": 2806
+      }
+    }
+  },
+  "xd6": {
+    "wave": "pilot",
+    "domain": "classification",
+    "files": {
+      "xd6.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/xd6/xd6.tsv.gz",
+        "sha256": "104e99890ea7e473e56d29c38452e79f173cbd5078cc30e1702eb45b42600585",
+        "size": 2548
+      }
+    }
+  },
+  "1027_ESL": {
+    "wave": "pilot",
+    "domain": "regression",
+    "files": {
+      "1027_ESL.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/1027_ESL/1027_ESL.tsv.gz",
+        "sha256": "cb678bbf79f2daf10d64ecbafab7019ead486dad2e925ba4bdab445a4886fc79",
+        "size": 1489
+      }
+    }
+  },
+  "215_2dplanes": {
+    "wave": "pilot",
+    "domain": "regression",
+    "files": {
+      "215_2dplanes.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/215_2dplanes/215_2dplanes.tsv.gz",
+        "sha256": "ae5fc47c8b6d2aa8022890876e7f5f29fbc0220857cf6e38fe484c71a4ca108d",
+        "size": 577413
+      }
+    }
+  },
+  "519_vinnie": {
+    "wave": "pilot",
+    "domain": "regression",
+    "files": {
+      "519_vinnie.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/519_vinnie/519_vinnie.tsv.gz",
+        "sha256": "c732ca37d4225a8b159ed5150ebf42422ad6d8eb61e9bf8d63f2d14be299e7db",
+        "size": 891
+      }
+    }
+  },
+  "Computers": {
+    "wave": "pilot",
+    "domain": "waveform",
+    "files": {
+      "Computers.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/Computers.zip",
+        "sha256": "482d87ec9dd6d933a7c42a393bce7e53f958d6a366c80dbbf01b5e40af57d6d1",
+        "size": 263702
+      }
+    }
+  },
+  "Strawberry": {
+    "wave": "pilot",
+    "domain": "waveform",
+    "files": {
+      "Strawberry.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/Strawberry.zip",
+        "sha256": "1293ba770d15817be769958f077cab6f76d65a66465aff80ed393d1e80a71e00",
+        "size": 3464338
+      }
+    }
+  },
+  "sms": {
+    "wave": "pilot",
+    "domain": "text",
+    "files": {
+      "sms.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+        "sha256": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3",
+        "size": 203415
+      }
+    }
+  },
+  "trec": {
+    "wave": "pilot",
+    "domain": "text",
+    "files": {
+      "trec.txt": {
+        "url": "https://cogcomp.seas.upenn.edu/Data/QA/QC/train_5500.label",
+        "sha256": "9e4c8bdcaffb96ed61041bd64b564183d52793a8e91d84fc3a8646885f466ec3",
+        "size": 335858
+      }
+    }
+  },
+  "UKgas": {
+    "wave": "pilot",
+    "domain": "forecast",
+    "files": {
+      "UKgas.csv": {
+        "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/datasets/UKgas.csv",
+        "sha256": "69ec013fbeeaf956a42603aaf8f68d943a3aab5f90b6ed89c5de2ed02eba59ff",
+        "size": 1732
+      }
+    }
+  },
+  "mnist": {
+    "wave": "pilot",
+    "domain": "image",
+    "files": {
+      "mnist.gz": {
+        "url": "https://storage.googleapis.com/cvdf-datasets/mnist/train-images-idx3-ubyte.gz",
+        "sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+        "size": 9912422
+      },
+      "mnist-labels.gz": {
+        "url": "https://storage.googleapis.com/cvdf-datasets/mnist/train-labels-idx1-ubyte.gz",
+        "sha256": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+        "size": 28881
+      }
+    }
+  },
+  "GAMETES_Epistasis_2_Way_20atts_0.4H_EDM_1_1": {
+    "wave": "confirm",
+    "domain": "classification",
+    "files": {
+      "GAMETES_Epistasis_2_Way_20atts_0.4H_EDM_1_1.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/GAMETES_Epistasis_2_Way_20atts_0.4H_EDM_1_1/GAMETES_Epistasis_2_Way_20atts_0.4H_EDM_1_1.tsv.gz",
+        "sha256": "35aefd558529484575b142f122c5e2af2eb337025a9607e3df5ab60a57783e09",
+        "size": 8545
+      }
+    }
+  },
+  "analcatdata_dmft": {
+    "wave": "confirm",
+    "domain": "classification",
+    "files": {
+      "analcatdata_dmft.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/analcatdata_dmft/analcatdata_dmft.tsv.gz",
+        "sha256": "2bdda1022a866fd7fa6307e667173c821c206ae007308fb54cf580d668e01e6c",
+        "size": 1842
+      }
+    }
+  },
+  "breast_cancer": {
+    "wave": "confirm",
+    "domain": "classification",
+    "files": {
+      "breast_cancer.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/breast_cancer/breast_cancer.tsv.gz",
+        "sha256": "29e767fa6b55442918c0fc8e9bc5648ef071f4b76278f69a2f3dbbb8ca731a25",
+        "size": 1250
+      }
+    }
+  },
+  "calendarDOW": {
+    "wave": "confirm",
+    "domain": "classification",
+    "files": {
+      "calendarDOW.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/calendarDOW/calendarDOW.tsv.gz",
+        "sha256": "4ef0487948a47e6394e4d5f9884dc4f2c931e6a488fed2134322e510c54c7c10",
+        "size": 3426
+      }
+    }
+  },
+  "ecoli": {
+    "wave": "confirm",
+    "domain": "classification",
+    "files": {
+      "ecoli.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/ecoli/ecoli.tsv.gz",
+        "sha256": "65b5b5ccc50a20d50008e94c78d1bc1a56aa1e02869a3d3f66d8e57c5aa8619e",
+        "size": 2527
+      }
+    }
+  },
+  "kr_vs_kp": {
+    "wave": "confirm",
+    "domain": "classification",
+    "files": {
+      "kr_vs_kp.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/kr_vs_kp/kr_vs_kp.tsv.gz",
+        "sha256": "f1004d98e1ca1fcfd9809627e4a751c7acd821743a75e49c6f2a8853f32fb24f",
+        "size": 11880
+      }
+    }
+  },
+  "profb": {
+    "wave": "confirm",
+    "domain": "classification",
+    "files": {
+      "profb.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/profb/profb.tsv.gz",
+        "sha256": "dee348826f188c8aaa54cb4537f9dc27afd14b077d8484f451f92f46ee255675",
+        "size": 5243
+      }
+    }
+  },
+  "schizo": {
+    "wave": "confirm",
+    "domain": "classification",
+    "files": {
+      "schizo.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/schizo/schizo.tsv.gz",
+        "sha256": "596303e877cb91ec3f96cab8c0eac3205f8c50d2e56debdde6a6b4bcffe57ccd",
+        "size": 5849
+      }
+    }
+  },
+  "1030_ERA": {
+    "wave": "confirm",
+    "domain": "regression",
+    "files": {
+      "1030_ERA.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/1030_ERA/1030_ERA.tsv.gz",
+        "sha256": "cc5b7c9f04e56da7063b1162ec057f6e777634b73d4cd0e3a4b253ba330bce91",
+        "size": 2589
+      }
+    }
+  },
+  "201_pol": {
+    "wave": "confirm",
+    "domain": "regression",
+    "files": {
+      "201_pol.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/201_pol/201_pol.tsv.gz",
+        "sha256": "bfd1b9c6e5f6314f6ddfc285ace11381570ad688c6c857562c3155a4e478530d",
+        "size": 231185
+      }
+    }
+  },
+  "218_house_8L": {
+    "wave": "confirm",
+    "domain": "regression",
+    "files": {
+      "218_house_8L.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/218_house_8L/218_house_8L.tsv.gz",
+        "sha256": "034378d7304b89725c914779ed819b6d22e62f60f15d1eac774c4a1244bbc790",
+        "size": 1161094
+      }
+    }
+  },
+  "4544_GeographicalOriginalofMusic": {
+    "wave": "confirm",
+    "domain": "regression",
+    "files": {
+      "4544_GeographicalOriginalofMusic.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/4544_GeographicalOriginalofMusic/4544_GeographicalOriginalofMusic.tsv.gz",
+        "sha256": "5b20048751e68b6dd76a7b66ada790fb90f9dd41bd8c82d448fe439f8d038969",
+        "size": 730076
+      }
+    }
+  },
+  "505_tecator": {
+    "wave": "confirm",
+    "domain": "regression",
+    "files": {
+      "505_tecator.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/505_tecator/505_tecator.tsv.gz",
+        "sha256": "4a2bfb8dd7b1b617c1d7ffe8ae85a3dade9178e5d5dd6aa049189843321e1ff3",
+        "size": 224993
+      }
+    }
+  },
+  "547_no2": {
+    "wave": "confirm",
+    "domain": "regression",
+    "files": {
+      "547_no2.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/547_no2/547_no2.tsv.gz",
+        "sha256": "e116f24d2cabc7388a0714f1d0bf3a85f7613e3fc2b88642c47154fece000c73",
+        "size": 15471
+      }
+    }
+  },
+  "564_fried": {
+    "wave": "confirm",
+    "domain": "regression",
+    "files": {
+      "564_fried.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/564_fried/564_fried.tsv.gz",
+        "sha256": "f64bb4a6d214a59a50b70b0f3270e334725b6cc010443a484cc751b595a46fe9",
+        "size": 1484936
+      }
+    }
+  },
+  "581_fri_c3_500_25": {
+    "wave": "confirm",
+    "domain": "regression",
+    "files": {
+      "581_fri_c3_500_25.tsv.gz": {
+        "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/581_fri_c3_500_25/581_fri_c3_500_25.tsv.gz",
+        "sha256": "c894c39ab4164e11c82c792b5774d990ee12da947e74348ebe96138643586278",
+        "size": 117288
+      }
+    }
+  },
+  "ChlorineConcentration": {
+    "wave": "confirm",
+    "domain": "waveform",
+    "files": {
+      "ChlorineConcentration.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/ChlorineConcentration.zip",
+        "sha256": "185d0239049dc138d0917fa8faea19084cf4e0c31cd963833c659714d113a129",
+        "size": 10842306
+      }
+    }
+  },
+  "ElectricDevices": {
+    "wave": "confirm",
+    "domain": "waveform",
+    "files": {
+      "ElectricDevices.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/ElectricDevices.zip",
+        "sha256": "0d63e83f7b49e90c7d0bd4bb20320e2b26719da596e0d96de6581bbeecca58d5",
+        "size": 5327513
+      }
+    }
+  },
+  "FordA": {
+    "wave": "confirm",
+    "domain": "waveform",
+    "files": {
+      "FordA.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/FordA.zip",
+        "sha256": "4d78a72e5165e8da40c51115a8219c9d01978aafac6334ed8dfabd29da359ffb",
+        "size": 36365254
+      }
+    }
+  },
+  "TwoPatterns": {
+    "wave": "confirm",
+    "domain": "waveform",
+    "files": {
+      "TwoPatterns.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/TwoPatterns.zip",
+        "sha256": "86e59d0d1bfb917335f54c13b5a9632ba8765b8ce3f06ac481de67778516f960",
+        "size": 6778727
+      }
+    }
+  },
+  "UWaveGestureLibraryX": {
+    "wave": "confirm",
+    "domain": "waveform",
+    "files": {
+      "UWaveGestureLibraryX.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/UWaveGestureLibraryX.zip",
+        "sha256": "10f1896bc32a2010778b71ceb1f1451e479fb711dd95bbc5eba820ef04b74133",
+        "size": 16072397
+      }
+    }
+  },
+  "Yoga": {
+    "wave": "confirm",
+    "domain": "waveform",
+    "files": {
+      "Yoga.zip": {
+        "url": "https://www.timeseriesclassification.com/aeon-toolkit/Yoga.zip",
+        "sha256": "0d60db1d03c16e469b80a32705d9bbcadeddbb032d3b728ff2f55827207a2f29",
+        "size": 20908976
+      }
+    }
+  },
+  "sentiment": {
+    "wave": "confirm",
+    "domain": "text",
+    "files": {
+      "sentiment.zip": {
+        "url": "https://archive.ics.uci.edu/static/public/331/sentiment+labelled+sentences.zip",
+        "sha256": "afc26626d710899948693e1a61405dce197f57ffa719fa1130d346b4cc095343",
+        "size": 84188
+      }
+    }
+  },
+  "news": {
+    "wave": "confirm",
+    "domain": "text",
+    "files": {
+      "news.csv": {
+        "url": "https://raw.githubusercontent.com/mhjabreel/CharCnn_Keras/master/data/ag_news_csv/test.csv",
+        "sha256": "521465c2428ed7f02f8d6db6ffdd4b5447c1c701962353eb2c40d548c3c85699",
+        "size": 1857427
+      }
+    }
+  },
+  "emotion": {
+    "wave": "confirm",
+    "domain": "text",
+    "files": {
+      "emotion.tsv": {
+        "url": "https://raw.githubusercontent.com/google-research/google-research/master/goemotions/data/train.tsv",
+        "sha256": "1c254a142be5c00e80d819b9ae1bbd36d94b2eeb8f4b1271846508d57e57d9c5",
+        "size": 3519053
+      }
+    }
+  },
+  "AirPassengers": {
+    "wave": "confirm",
+    "domain": "forecast",
+    "files": {
+      "AirPassengers.csv": {
+        "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/datasets/AirPassengers.csv",
+        "sha256": "bdb98adbd418a6de6842a742e0602f363c3b841c26677e7e61a1e055e9509bd8",
+        "size": 3032
+      }
+    }
+  },
+  "sunspot.month": {
+    "wave": "confirm",
+    "domain": "forecast",
+    "files": {
+      "sunspot.month.csv": {
+        "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/datasets/sunspot.month.csv",
+        "sha256": "aeed4106d5c5112307a47814efd3f096db75c49e37e4162bb3a0757d85e1d177",
+        "size": 77059
+      }
+    }
+  },
+  "nottem": {
+    "wave": "confirm",
+    "domain": "forecast",
+    "files": {
+      "nottem.csv": {
+        "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/datasets/nottem.csv",
+        "sha256": "634e2e374c5d59c1332e6e6de207d691cb4ebdcd007f7f0e2993ac2a19c90473",
+        "size": 5306
+      }
+    }
+  },
+  "fashion": {
+    "wave": "confirm",
+    "domain": "image",
+    "files": {
+      "fashion.gz": {
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-images-idx3-ubyte.gz",
+        "sha256": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+        "size": 26421880
+      },
+      "fashion-labels.gz": {
+        "url": "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-labels-idx1-ubyte.gz",
+        "sha256": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+        "size": 29515
+      }
+    }
+  },
+  "ratings": {
+    "wave": "confirm",
+    "domain": "ranking",
+    "files": {
+      "ratings.zip": {
+        "url": "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip",
+        "sha256": "696d65a3dfceac7c45750ad32df2c259311949efec81f0f144fdfb91ebc9e436"
+      }
+    }
+  }
+}

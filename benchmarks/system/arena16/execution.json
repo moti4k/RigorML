@@ -1,0 +1,1214 @@
+{
+  "schema": "superml.execution/1",
+  "scope": "equal-price sell volume proxy conditioned on book coverage",
+  "markets": 40,
+  "assumed_cost": 0.001,
+  "manifest_sha256": "2c7e0d4083b8807611b9956efd57636c2595d0dd3c0f93713786a1a7b0fffbed",
+  "keys": [
+    "latency_ms",
+    "displayed_queue_factor",
+    "mark_horizon_ms"
+  ],
+  "settings": {
+    "250/0.5/250": {
+      "counts": [
+        {
+          "grids": 816,
+          "no_signal": 113,
+          "arrival_missing": 4,
+          "moved": 220,
+          "censored": 41,
+          "at_risk": 438,
+          "touched": 227,
+          "partial": 0,
+          "depleted": 37,
+          "missing_mark": 0,
+          "files": 16,
+          "late": 290820
+        },
+        {
+          "grids": 1224,
+          "no_signal": 149,
+          "arrival_missing": 11,
+          "moved": 327,
+          "censored": 50,
+          "at_risk": 687,
+          "touched": 338,
+          "partial": 3,
+          "depleted": 45,
+          "missing_mark": 0,
+          "files": 24,
+          "late": 381921
+        }
+      ],
+      "calibration": {
+        "train": 438,
+        "held": 687,
+        "earlier_events": 37,
+        "events": 45,
+        "prior": {
+          "brier": 0.06164684759464434,
+          "log_loss": 0.24483350699804365,
+          "forecast": 0.08636363636363638
+        },
+        "model": {
+          "brier": 0.06053747351849857,
+          "log_loss": 0.23121291769905333,
+          "forecast": 0.0730274157889335
+        },
+        "observed": 0.06550218340611354,
+        "markouts": 45,
+        "mean_markout": 0.005222222222222219,
+        "negative_markouts": 6
+      },
+      "training_cut": 0.11772835215411227,
+      "conditional": {
+        "all": {
+          "opportunities": 687,
+          "proxy_events": 45,
+          "marks": 45,
+          "negative_marks": 6,
+          "missing_marks": 0,
+          "mean_move": 0.005222222222222219,
+          "mean_move_minus_assumed_cost": 0.004222222222222219
+        },
+        "high_proxy": {
+          "opportunities": 122,
+          "proxy_events": 17,
+          "marks": 17,
+          "negative_marks": 3,
+          "missing_marks": 0,
+          "mean_move": 0.002647058823529414,
+          "mean_move_minus_assumed_cost": 0.0016470588235294138
+        },
+        "low_proxy": {
+          "opportunities": 565,
+          "proxy_events": 28,
+          "marks": 28,
+          "negative_marks": 3,
+          "missing_marks": 0,
+          "mean_move": 0.0067857142857142795,
+          "mean_move_minus_assumed_cost": 0.0057857142857142795
+        },
+        "tight": {
+          "opportunities": 578,
+          "proxy_events": 36,
+          "marks": 36,
+          "negative_marks": 4,
+          "missing_marks": 0,
+          "mean_move": 0.005000000000000001,
+          "mean_move_minus_assumed_cost": 0.004000000000000001
+        },
+        "wide": {
+          "opportunities": 109,
+          "proxy_events": 9,
+          "marks": 9,
+          "negative_marks": 2,
+          "missing_marks": 0,
+          "mean_move": 0.0061111111111110915,
+          "mean_move_minus_assumed_cost": 0.0051111111111110915
+        }
+      }
+    },
+    "250/0.5/1000": {
+      "counts": [
+        {
+          "grids": 816,
+          "no_signal": 113,
+          "arrival_missing": 4,
+          "moved": 220,
+          "censored": 41,
+          "at_risk": 438,
+          "touched": 227,
+          "partial": 0,
+          "depleted": 37,
+          "missing_mark": 1,
+          "files": 16,
+          "late": 290820
+        },
+        {
+          "grids": 1224,
+          "no_signal": 149,
+          "arrival_missing": 11,
+          "moved": 327,
+          "censored": 50,
+          "at_risk": 687,
+          "touched": 338,
+          "partial": 3,
+          "depleted": 45,
+          "missing_mark": 0,
+          "files": 24,
+          "late": 381921
+        }
+      ],
+      "calibration": {
+        "train": 438,
+        "held": 687,
+        "earlier_events": 37,
+        "events": 45,
+        "prior": {
+          "brier": 0.06164684759464434,
+          "log_loss": 0.24483350699804365,
+          "forecast": 0.08636363636363638
+        },
+        "model": {
+          "brier": 0.06053747351849857,
+          "log_loss": 0.23121291769905333,
+          "forecast": 0.0730274157889335
+        },
+        "observed": 0.06550218340611354,
+        "markouts": 45,
+        "mean_markout": 0.007333333333333329,
+        "negative_markouts": 12
+      },
+      "training_cut": 0.11772835215411227,
+      "conditional": {
+        "all": {
+          "opportunities": 687,
+          "proxy_events": 45,
+          "marks": 45,
+          "negative_marks": 12,
+          "missing_marks": 0,
+          "mean_move": 0.007333333333333329,
+          "mean_move_minus_assumed_cost": 0.006333333333333329
+        },
+        "high_proxy": {
+          "opportunities": 122,
+          "proxy_events": 17,
+          "marks": 17,
+          "negative_marks": 5,
+          "missing_marks": 0,
+          "mean_move": 0.008529411764705883,
+          "mean_move_minus_assumed_cost": 0.0075294117647058826
+        },
+        "low_proxy": {
+          "opportunities": 565,
+          "proxy_events": 28,
+          "marks": 28,
+          "negative_marks": 7,
+          "missing_marks": 0,
+          "mean_move": 0.006607142857142851,
+          "mean_move_minus_assumed_cost": 0.005607142857142851
+        },
+        "tight": {
+          "opportunities": 578,
+          "proxy_events": 36,
+          "marks": 36,
+          "negative_marks": 11,
+          "missing_marks": 0,
+          "mean_move": 0.005694444444444443,
+          "mean_move_minus_assumed_cost": 0.004694444444444443
+        },
+        "wide": {
+          "opportunities": 109,
+          "proxy_events": 9,
+          "marks": 9,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.013888888888888876,
+          "mean_move_minus_assumed_cost": 0.012888888888888877
+        }
+      }
+    },
+    "250/1.0/250": {
+      "counts": [
+        {
+          "grids": 816,
+          "no_signal": 113,
+          "arrival_missing": 4,
+          "moved": 220,
+          "censored": 41,
+          "at_risk": 438,
+          "touched": 227,
+          "partial": 0,
+          "depleted": 27,
+          "missing_mark": 0,
+          "files": 16,
+          "late": 290820
+        },
+        {
+          "grids": 1224,
+          "no_signal": 149,
+          "arrival_missing": 11,
+          "moved": 327,
+          "censored": 50,
+          "at_risk": 687,
+          "touched": 338,
+          "partial": 1,
+          "depleted": 27,
+          "missing_mark": 0,
+          "files": 24,
+          "late": 381921
+        }
+      ],
+      "calibration": {
+        "train": 438,
+        "held": 687,
+        "earlier_events": 27,
+        "events": 27,
+        "prior": {
+          "brier": 0.038348911905878955,
+          "log_loss": 0.17142548041242628,
+          "forecast": 0.06363636363636362
+        },
+        "model": {
+          "brier": 0.03811367103249668,
+          "log_loss": 0.15733650158267945,
+          "forecast": 0.05295745534637102
+        },
+        "observed": 0.039301310043668124,
+        "markouts": 27,
+        "mean_markout": 0.00537037037037037,
+        "negative_markouts": 4
+      },
+      "training_cut": 0.08351106053264448,
+      "conditional": {
+        "all": {
+          "opportunities": 687,
+          "proxy_events": 27,
+          "marks": 27,
+          "negative_marks": 4,
+          "missing_marks": 0,
+          "mean_move": 0.00537037037037037,
+          "mean_move_minus_assumed_cost": 0.00437037037037037
+        },
+        "high_proxy": {
+          "opportunities": 114,
+          "proxy_events": 10,
+          "marks": 10,
+          "negative_marks": 3,
+          "missing_marks": 0,
+          "mean_move": 0.0004999999999999998,
+          "mean_move_minus_assumed_cost": -0.0005000000000000002
+        },
+        "low_proxy": {
+          "opportunities": 573,
+          "proxy_events": 17,
+          "marks": 17,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.008235294117647058,
+          "mean_move_minus_assumed_cost": 0.007235294117647058
+        },
+        "tight": {
+          "opportunities": 578,
+          "proxy_events": 21,
+          "marks": 21,
+          "negative_marks": 2,
+          "missing_marks": 0,
+          "mean_move": 0.006190476190476192,
+          "mean_move_minus_assumed_cost": 0.005190476190476192
+        },
+        "wide": {
+          "opportunities": 109,
+          "proxy_events": 6,
+          "marks": 6,
+          "negative_marks": 2,
+          "missing_marks": 0,
+          "mean_move": 0.002499999999999993,
+          "mean_move_minus_assumed_cost": 0.001499999999999993
+        }
+      }
+    },
+    "250/1.0/1000": {
+      "counts": [
+        {
+          "grids": 816,
+          "no_signal": 113,
+          "arrival_missing": 4,
+          "moved": 220,
+          "censored": 41,
+          "at_risk": 438,
+          "touched": 227,
+          "partial": 0,
+          "depleted": 27,
+          "missing_mark": 1,
+          "files": 16,
+          "late": 290820
+        },
+        {
+          "grids": 1224,
+          "no_signal": 149,
+          "arrival_missing": 11,
+          "moved": 327,
+          "censored": 50,
+          "at_risk": 687,
+          "touched": 338,
+          "partial": 1,
+          "depleted": 27,
+          "missing_mark": 0,
+          "files": 24,
+          "late": 381921
+        }
+      ],
+      "calibration": {
+        "train": 438,
+        "held": 687,
+        "earlier_events": 27,
+        "events": 27,
+        "prior": {
+          "brier": 0.038348911905878955,
+          "log_loss": 0.17142548041242628,
+          "forecast": 0.06363636363636362
+        },
+        "model": {
+          "brier": 0.03811367103249668,
+          "log_loss": 0.15733650158267945,
+          "forecast": 0.05295745534637102
+        },
+        "observed": 0.039301310043668124,
+        "markouts": 27,
+        "mean_markout": 0.009074074074074071,
+        "negative_markouts": 6
+      },
+      "training_cut": 0.08351106053264448,
+      "conditional": {
+        "all": {
+          "opportunities": 687,
+          "proxy_events": 27,
+          "marks": 27,
+          "negative_marks": 6,
+          "missing_marks": 0,
+          "mean_move": 0.009074074074074071,
+          "mean_move_minus_assumed_cost": 0.00807407407407407
+        },
+        "high_proxy": {
+          "opportunities": 114,
+          "proxy_events": 10,
+          "marks": 10,
+          "negative_marks": 4,
+          "missing_marks": 0,
+          "mean_move": 0.008500000000000002,
+          "mean_move_minus_assumed_cost": 0.007500000000000002
+        },
+        "low_proxy": {
+          "opportunities": 573,
+          "proxy_events": 17,
+          "marks": 17,
+          "negative_marks": 2,
+          "missing_marks": 0,
+          "mean_move": 0.009411764705882347,
+          "mean_move_minus_assumed_cost": 0.008411764705882348
+        },
+        "tight": {
+          "opportunities": 578,
+          "proxy_events": 21,
+          "marks": 21,
+          "negative_marks": 5,
+          "missing_marks": 0,
+          "mean_move": 0.009047619047619049,
+          "mean_move_minus_assumed_cost": 0.00804761904761905
+        },
+        "wide": {
+          "opportunities": 109,
+          "proxy_events": 6,
+          "marks": 6,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.009166666666666648,
+          "mean_move_minus_assumed_cost": 0.008166666666666648
+        }
+      }
+    },
+    "250/1.5/250": {
+      "counts": [
+        {
+          "grids": 816,
+          "no_signal": 113,
+          "arrival_missing": 4,
+          "moved": 220,
+          "censored": 41,
+          "at_risk": 438,
+          "touched": 227,
+          "partial": 1,
+          "depleted": 17,
+          "missing_mark": 0,
+          "files": 16,
+          "late": 290820
+        },
+        {
+          "grids": 1224,
+          "no_signal": 149,
+          "arrival_missing": 11,
+          "moved": 327,
+          "censored": 50,
+          "at_risk": 687,
+          "touched": 338,
+          "partial": 1,
+          "depleted": 20,
+          "missing_mark": 0,
+          "files": 24,
+          "late": 381921
+        }
+      ],
+      "calibration": {
+        "train": 438,
+        "held": 687,
+        "earlier_events": 17,
+        "events": 20,
+        "prior": {
+          "brier": 0.028403737654432375,
+          "log_loss": 0.1336073621088961,
+          "forecast": 0.0409090909090909
+        },
+        "model": {
+          "brier": 0.027811600946232872,
+          "log_loss": 0.12167662531438263,
+          "forecast": 0.028357129199958492
+        },
+        "observed": 0.02911208151382824,
+        "markouts": 20,
+        "mean_markout": 0.005749999999999993,
+        "negative_markouts": 6
+      },
+      "training_cut": 0.04845295803436772,
+      "conditional": {
+        "all": {
+          "opportunities": 687,
+          "proxy_events": 20,
+          "marks": 20,
+          "negative_marks": 6,
+          "missing_marks": 0,
+          "mean_move": 0.005749999999999993,
+          "mean_move_minus_assumed_cost": 0.004749999999999993
+        },
+        "high_proxy": {
+          "opportunities": 92,
+          "proxy_events": 8,
+          "marks": 8,
+          "negative_marks": 4,
+          "missing_marks": 0,
+          "mean_move": 0.003125,
+          "mean_move_minus_assumed_cost": 0.002125
+        },
+        "low_proxy": {
+          "opportunities": 595,
+          "proxy_events": 12,
+          "marks": 12,
+          "negative_marks": 2,
+          "missing_marks": 0,
+          "mean_move": 0.0074999999999999884,
+          "mean_move_minus_assumed_cost": 0.006499999999999988
+        },
+        "tight": {
+          "opportunities": 578,
+          "proxy_events": 14,
+          "marks": 14,
+          "negative_marks": 3,
+          "missing_marks": 0,
+          "mean_move": 0.007500000000000001,
+          "mean_move_minus_assumed_cost": 0.006500000000000001
+        },
+        "wide": {
+          "opportunities": 109,
+          "proxy_events": 6,
+          "marks": 6,
+          "negative_marks": 3,
+          "missing_marks": 0,
+          "mean_move": 0.0016666666666666403,
+          "mean_move_minus_assumed_cost": 0.0006666666666666403
+        }
+      }
+    },
+    "250/1.5/1000": {
+      "counts": [
+        {
+          "grids": 816,
+          "no_signal": 113,
+          "arrival_missing": 4,
+          "moved": 220,
+          "censored": 41,
+          "at_risk": 438,
+          "touched": 227,
+          "partial": 1,
+          "depleted": 17,
+          "missing_mark": 0,
+          "files": 16,
+          "late": 290820
+        },
+        {
+          "grids": 1224,
+          "no_signal": 149,
+          "arrival_missing": 11,
+          "moved": 327,
+          "censored": 50,
+          "at_risk": 687,
+          "touched": 338,
+          "partial": 1,
+          "depleted": 20,
+          "missing_mark": 0,
+          "files": 24,
+          "late": 381921
+        }
+      ],
+      "calibration": {
+        "train": 438,
+        "held": 687,
+        "earlier_events": 17,
+        "events": 20,
+        "prior": {
+          "brier": 0.028403737654432375,
+          "log_loss": 0.1336073621088961,
+          "forecast": 0.0409090909090909
+        },
+        "model": {
+          "brier": 0.027811600946232872,
+          "log_loss": 0.12167662531438263,
+          "forecast": 0.028357129199958492
+        },
+        "observed": 0.02911208151382824,
+        "markouts": 20,
+        "mean_markout": 0.010499999999999999,
+        "negative_markouts": 3
+      },
+      "training_cut": 0.04845295803436772,
+      "conditional": {
+        "all": {
+          "opportunities": 687,
+          "proxy_events": 20,
+          "marks": 20,
+          "negative_marks": 3,
+          "missing_marks": 0,
+          "mean_move": 0.010499999999999999,
+          "mean_move_minus_assumed_cost": 0.009499999999999998
+        },
+        "high_proxy": {
+          "opportunities": 92,
+          "proxy_events": 8,
+          "marks": 8,
+          "negative_marks": 2,
+          "missing_marks": 0,
+          "mean_move": 0.0037500000000000007,
+          "mean_move_minus_assumed_cost": 0.0027500000000000007
+        },
+        "low_proxy": {
+          "opportunities": 595,
+          "proxy_events": 12,
+          "marks": 12,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.015,
+          "mean_move_minus_assumed_cost": 0.013999999999999999
+        },
+        "tight": {
+          "opportunities": 578,
+          "proxy_events": 14,
+          "marks": 14,
+          "negative_marks": 2,
+          "missing_marks": 0,
+          "mean_move": 0.011428571428571429,
+          "mean_move_minus_assumed_cost": 0.01042857142857143
+        },
+        "wide": {
+          "opportunities": 109,
+          "proxy_events": 6,
+          "marks": 6,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.008333333333333331,
+          "mean_move_minus_assumed_cost": 0.0073333333333333315
+        }
+      }
+    },
+    "550/0.5/250": {
+      "counts": [
+        {
+          "grids": 816,
+          "no_signal": 113,
+          "arrival_missing": 8,
+          "moved": 342,
+          "censored": 29,
+          "at_risk": 324,
+          "touched": 166,
+          "partial": 3,
+          "depleted": 28,
+          "missing_mark": 0,
+          "files": 16,
+          "late": 290820
+        },
+        {
+          "grids": 1224,
+          "no_signal": 149,
+          "arrival_missing": 12,
+          "moved": 564,
+          "censored": 34,
+          "at_risk": 465,
+          "touched": 237,
+          "partial": 0,
+          "depleted": 29,
+          "missing_mark": 0,
+          "files": 24,
+          "late": 381921
+        }
+      ],
+      "calibration": {
+        "train": 324,
+        "held": 465,
+        "earlier_events": 28,
+        "events": 29,
+        "prior": {
+          "brier": 0.0591832303553701,
+          "log_loss": 0.2382548188127619,
+          "forecast": 0.08895705521472394
+        },
+        "model": {
+          "brier": 0.05961625980229239,
+          "log_loss": 0.23898926973687917,
+          "forecast": 0.08297590905448908
+        },
+        "observed": 0.06236559139784946,
+        "markouts": 29,
+        "mean_markout": 0.004310344827586209,
+        "negative_markouts": 7
+      },
+      "training_cut": 0.10139693442527328,
+      "conditional": {
+        "all": {
+          "opportunities": 465,
+          "proxy_events": 29,
+          "marks": 29,
+          "negative_marks": 7,
+          "missing_marks": 0,
+          "mean_move": 0.004310344827586209,
+          "mean_move_minus_assumed_cost": 0.0033103448275862086
+        },
+        "high_proxy": {
+          "opportunities": 114,
+          "proxy_events": 8,
+          "marks": 8,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.005000000000000008,
+          "mean_move_minus_assumed_cost": 0.004000000000000008
+        },
+        "low_proxy": {
+          "opportunities": 351,
+          "proxy_events": 21,
+          "marks": 21,
+          "negative_marks": 6,
+          "missing_marks": 0,
+          "mean_move": 0.004047619047619048,
+          "mean_move_minus_assumed_cost": 0.003047619047619048
+        },
+        "tight": {
+          "opportunities": 398,
+          "proxy_events": 22,
+          "marks": 22,
+          "negative_marks": 4,
+          "missing_marks": 0,
+          "mean_move": 0.005454545454545458,
+          "mean_move_minus_assumed_cost": 0.0044545454545454576
+        },
+        "wide": {
+          "opportunities": 67,
+          "proxy_events": 7,
+          "marks": 7,
+          "negative_marks": 3,
+          "missing_marks": 0,
+          "mean_move": 0.0007142857142857149,
+          "mean_move_minus_assumed_cost": -0.0002857142857142851
+        }
+      }
+    },
+    "550/0.5/1000": {
+      "counts": [
+        {
+          "grids": 816,
+          "no_signal": 113,
+          "arrival_missing": 8,
+          "moved": 342,
+          "censored": 29,
+          "at_risk": 324,
+          "touched": 166,
+          "partial": 3,
+          "depleted": 28,
+          "missing_mark": 0,
+          "files": 16,
+          "late": 290820
+        },
+        {
+          "grids": 1224,
+          "no_signal": 149,
+          "arrival_missing": 12,
+          "moved": 564,
+          "censored": 34,
+          "at_risk": 465,
+          "touched": 237,
+          "partial": 0,
+          "depleted": 29,
+          "missing_mark": 0,
+          "files": 24,
+          "late": 381921
+        }
+      ],
+      "calibration": {
+        "train": 324,
+        "held": 465,
+        "earlier_events": 28,
+        "events": 29,
+        "prior": {
+          "brier": 0.0591832303553701,
+          "log_loss": 0.2382548188127619,
+          "forecast": 0.08895705521472394
+        },
+        "model": {
+          "brier": 0.05961625980229239,
+          "log_loss": 0.23898926973687917,
+          "forecast": 0.08297590905448908
+        },
+        "observed": 0.06236559139784946,
+        "markouts": 29,
+        "mean_markout": 0.00862068965517241,
+        "negative_markouts": 5
+      },
+      "training_cut": 0.10139693442527328,
+      "conditional": {
+        "all": {
+          "opportunities": 465,
+          "proxy_events": 29,
+          "marks": 29,
+          "negative_marks": 5,
+          "missing_marks": 0,
+          "mean_move": 0.00862068965517241,
+          "mean_move_minus_assumed_cost": 0.00762068965517241
+        },
+        "high_proxy": {
+          "opportunities": 114,
+          "proxy_events": 8,
+          "marks": 8,
+          "negative_marks": 2,
+          "missing_marks": 0,
+          "mean_move": 0.010000000000000016,
+          "mean_move_minus_assumed_cost": 0.009000000000000015
+        },
+        "low_proxy": {
+          "opportunities": 351,
+          "proxy_events": 21,
+          "marks": 21,
+          "negative_marks": 3,
+          "missing_marks": 0,
+          "mean_move": 0.008095238095238086,
+          "mean_move_minus_assumed_cost": 0.007095238095238086
+        },
+        "tight": {
+          "opportunities": 398,
+          "proxy_events": 22,
+          "marks": 22,
+          "negative_marks": 4,
+          "missing_marks": 0,
+          "mean_move": 0.007499999999999999,
+          "mean_move_minus_assumed_cost": 0.006499999999999999
+        },
+        "wide": {
+          "opportunities": 67,
+          "proxy_events": 7,
+          "marks": 7,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.01214285714285713,
+          "mean_move_minus_assumed_cost": 0.011142857142857131
+        }
+      }
+    },
+    "550/1.0/250": {
+      "counts": [
+        {
+          "grids": 816,
+          "no_signal": 113,
+          "arrival_missing": 8,
+          "moved": 342,
+          "censored": 29,
+          "at_risk": 324,
+          "touched": 166,
+          "partial": 0,
+          "depleted": 16,
+          "missing_mark": 0,
+          "files": 16,
+          "late": 290820
+        },
+        {
+          "grids": 1224,
+          "no_signal": 149,
+          "arrival_missing": 12,
+          "moved": 564,
+          "censored": 34,
+          "at_risk": 465,
+          "touched": 237,
+          "partial": 0,
+          "depleted": 18,
+          "missing_mark": 0,
+          "files": 24,
+          "late": 381921
+        }
+      ],
+      "calibration": {
+        "train": 324,
+        "held": 465,
+        "earlier_events": 16,
+        "events": 18,
+        "prior": {
+          "brier": 0.0373918063617677,
+          "log_loss": 0.16581912122411818,
+          "forecast": 0.05214723926380368
+        },
+        "model": {
+          "brier": 0.0366456493150685,
+          "log_loss": 0.15746590966655888,
+          "forecast": 0.041472308518504
+        },
+        "observed": 0.03870967741935484,
+        "markouts": 18,
+        "mean_markout": 0.008333333333333338,
+        "negative_markouts": 3
+      },
+      "training_cut": 0.06258376224306625,
+      "conditional": {
+        "all": {
+          "opportunities": 465,
+          "proxy_events": 18,
+          "marks": 18,
+          "negative_marks": 3,
+          "missing_marks": 0,
+          "mean_move": 0.008333333333333338,
+          "mean_move_minus_assumed_cost": 0.007333333333333338
+        },
+        "high_proxy": {
+          "opportunities": 68,
+          "proxy_events": 5,
+          "marks": 5,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.010000000000000004,
+          "mean_move_minus_assumed_cost": 0.009000000000000005
+        },
+        "low_proxy": {
+          "opportunities": 397,
+          "proxy_events": 13,
+          "marks": 13,
+          "negative_marks": 2,
+          "missing_marks": 0,
+          "mean_move": 0.007692307692307696,
+          "mean_move_minus_assumed_cost": 0.006692307692307696
+        },
+        "tight": {
+          "opportunities": 398,
+          "proxy_events": 14,
+          "marks": 14,
+          "negative_marks": 2,
+          "missing_marks": 0,
+          "mean_move": 0.00928571428571429,
+          "mean_move_minus_assumed_cost": 0.008285714285714289
+        },
+        "wide": {
+          "opportunities": 67,
+          "proxy_events": 4,
+          "marks": 4,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.0050000000000000044,
+          "mean_move_minus_assumed_cost": 0.004000000000000004
+        }
+      }
+    },
+    "550/1.0/1000": {
+      "counts": [
+        {
+          "grids": 816,
+          "no_signal": 113,
+          "arrival_missing": 8,
+          "moved": 342,
+          "censored": 29,
+          "at_risk": 324,
+          "touched": 166,
+          "partial": 0,
+          "depleted": 16,
+          "missing_mark": 0,
+          "files": 16,
+          "late": 290820
+        },
+        {
+          "grids": 1224,
+          "no_signal": 149,
+          "arrival_missing": 12,
+          "moved": 564,
+          "censored": 34,
+          "at_risk": 465,
+          "touched": 237,
+          "partial": 0,
+          "depleted": 18,
+          "missing_mark": 0,
+          "files": 24,
+          "late": 381921
+        }
+      ],
+      "calibration": {
+        "train": 324,
+        "held": 465,
+        "earlier_events": 16,
+        "events": 18,
+        "prior": {
+          "brier": 0.0373918063617677,
+          "log_loss": 0.16581912122411818,
+          "forecast": 0.05214723926380368
+        },
+        "model": {
+          "brier": 0.0366456493150685,
+          "log_loss": 0.15746590966655888,
+          "forecast": 0.041472308518504
+        },
+        "observed": 0.03870967741935484,
+        "markouts": 18,
+        "mean_markout": 0.017222222222222222,
+        "negative_markouts": 1
+      },
+      "training_cut": 0.06258376224306625,
+      "conditional": {
+        "all": {
+          "opportunities": 465,
+          "proxy_events": 18,
+          "marks": 18,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.017222222222222222,
+          "mean_move_minus_assumed_cost": 0.01622222222222222
+        },
+        "high_proxy": {
+          "opportunities": 68,
+          "proxy_events": 5,
+          "marks": 5,
+          "negative_marks": 0,
+          "missing_marks": 0,
+          "mean_move": 0.01800000000000001,
+          "mean_move_minus_assumed_cost": 0.017000000000000008
+        },
+        "low_proxy": {
+          "opportunities": 397,
+          "proxy_events": 13,
+          "marks": 13,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.016923076923076923,
+          "mean_move_minus_assumed_cost": 0.015923076923076922
+        },
+        "tight": {
+          "opportunities": 398,
+          "proxy_events": 14,
+          "marks": 14,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.017142857142857147,
+          "mean_move_minus_assumed_cost": 0.016142857142857146
+        },
+        "wide": {
+          "opportunities": 67,
+          "proxy_events": 4,
+          "marks": 4,
+          "negative_marks": 0,
+          "missing_marks": 0,
+          "mean_move": 0.017499999999999988,
+          "mean_move_minus_assumed_cost": 0.016499999999999987
+        }
+      }
+    },
+    "550/1.5/250": {
+      "counts": [
+        {
+          "grids": 816,
+          "no_signal": 113,
+          "arrival_missing": 8,
+          "moved": 342,
+          "censored": 29,
+          "at_risk": 324,
+          "touched": 166,
+          "partial": 0,
+          "depleted": 10,
+          "missing_mark": 0,
+          "files": 16,
+          "late": 290820
+        },
+        {
+          "grids": 1224,
+          "no_signal": 149,
+          "arrival_missing": 12,
+          "moved": 564,
+          "censored": 34,
+          "at_risk": 465,
+          "touched": 237,
+          "partial": 0,
+          "depleted": 15,
+          "missing_mark": 0,
+          "files": 24,
+          "late": 381921
+        }
+      ],
+      "calibration": {
+        "train": 324,
+        "held": 465,
+        "earlier_events": 10,
+        "events": 15,
+        "prior": {
+          "brier": 0.031219684837653396,
+          "log_loss": 0.14254014144517982,
+          "forecast": 0.03374233128834357
+        },
+        "model": {
+          "brier": 0.030996074926304382,
+          "log_loss": 0.1408308174805796,
+          "forecast": 0.021412793377635228
+        },
+        "observed": 0.03225806451612903,
+        "markouts": 15,
+        "mean_markout": 0.008333333333333333,
+        "negative_markouts": 4
+      },
+      "training_cut": 0.0410875858283348,
+      "conditional": {
+        "all": {
+          "opportunities": 465,
+          "proxy_events": 15,
+          "marks": 15,
+          "negative_marks": 4,
+          "missing_marks": 0,
+          "mean_move": 0.008333333333333333,
+          "mean_move_minus_assumed_cost": 0.007333333333333333
+        },
+        "high_proxy": {
+          "opportunities": 33,
+          "proxy_events": 2,
+          "marks": 2,
+          "negative_marks": 0,
+          "missing_marks": 0,
+          "mean_move": 0.010000000000000009,
+          "mean_move_minus_assumed_cost": 0.009000000000000008
+        },
+        "low_proxy": {
+          "opportunities": 432,
+          "proxy_events": 13,
+          "marks": 13,
+          "negative_marks": 4,
+          "missing_marks": 0,
+          "mean_move": 0.008076923076923075,
+          "mean_move_minus_assumed_cost": 0.007076923076923075
+        },
+        "tight": {
+          "opportunities": 398,
+          "proxy_events": 12,
+          "marks": 12,
+          "negative_marks": 2,
+          "missing_marks": 0,
+          "mean_move": 0.010416666666666676,
+          "mean_move_minus_assumed_cost": 0.009416666666666677
+        },
+        "wide": {
+          "opportunities": 67,
+          "proxy_events": 3,
+          "marks": 3,
+          "negative_marks": 2,
+          "missing_marks": 0,
+          "mean_move": -3.700743415417188e-17,
+          "mean_move_minus_assumed_cost": -0.001000000000000037
+        }
+      }
+    },
+    "550/1.5/1000": {
+      "counts": [
+        {
+          "grids": 816,
+          "no_signal": 113,
+          "arrival_missing": 8,
+          "moved": 342,
+          "censored": 29,
+          "at_risk": 324,
+          "touched": 166,
+          "partial": 0,
+          "depleted": 10,
+          "missing_mark": 0,
+          "files": 16,
+          "late": 290820
+        },
+        {
+          "grids": 1224,
+          "no_signal": 149,
+          "arrival_missing": 12,
+          "moved": 564,
+          "censored": 34,
+          "at_risk": 465,
+          "touched": 237,
+          "partial": 0,
+          "depleted": 15,
+          "missing_mark": 0,
+          "files": 24,
+          "late": 381921
+        }
+      ],
+      "calibration": {
+        "train": 324,
+        "held": 465,
+        "earlier_events": 10,
+        "events": 15,
+        "prior": {
+          "brier": 0.031219684837653396,
+          "log_loss": 0.14254014144517982,
+          "forecast": 0.03374233128834357
+        },
+        "model": {
+          "brier": 0.030996074926304382,
+          "log_loss": 0.1408308174805796,
+          "forecast": 0.021412793377635228
+        },
+        "observed": 0.03225806451612903,
+        "markouts": 15,
+        "mean_markout": 0.016333333333333342,
+        "negative_markouts": 1
+      },
+      "training_cut": 0.0410875858283348,
+      "conditional": {
+        "all": {
+          "opportunities": 465,
+          "proxy_events": 15,
+          "marks": 15,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.016333333333333342,
+          "mean_move_minus_assumed_cost": 0.015333333333333341
+        },
+        "high_proxy": {
+          "opportunities": 33,
+          "proxy_events": 2,
+          "marks": 2,
+          "negative_marks": 0,
+          "missing_marks": 0,
+          "mean_move": 0.025000000000000022,
+          "mean_move_minus_assumed_cost": 0.02400000000000002
+        },
+        "low_proxy": {
+          "opportunities": 432,
+          "proxy_events": 13,
+          "marks": 13,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.015000000000000005,
+          "mean_move_minus_assumed_cost": 0.014000000000000005
+        },
+        "tight": {
+          "opportunities": 398,
+          "proxy_events": 12,
+          "marks": 12,
+          "negative_marks": 1,
+          "missing_marks": 0,
+          "mean_move": 0.017916666666666674,
+          "mean_move_minus_assumed_cost": 0.016916666666666674
+        },
+        "wide": {
+          "opportunities": 67,
+          "proxy_events": 3,
+          "marks": 3,
+          "negative_marks": 0,
+          "missing_marks": 0,
+          "mean_move": 0.010000000000000009,
+          "mean_move_minus_assumed_cost": 0.009000000000000008
+        }
+      }
+    }
+  }
+}

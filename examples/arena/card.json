@@ -1,0 +1,17 @@
+{
+  "goal": "Estimate a rare defect risk for unseen manufacturing batches",
+  "unit": "one component from a new production batch",
+  "known_at": "two sensor readings recorded before quality inspection",
+  "data_origin": "offline synthetic example created by make.py",
+  "failure_cost": "a confident miss is costly, keep a reproducible fallback",
+  "family": "demo-batch-defects",
+  "domain": "table",
+  "purpose": "production",
+  "trials": 5,
+  "seconds": 300,
+  "contract": {
+    "target": "defect", "task": "classification", "metric": "log_loss",
+    "split": "group", "group": "batch", "seed": 160
+  },
+  "control": {"kind": "linear", "C": 0.3}
+}

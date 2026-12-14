@@ -1,0 +1,654 @@
+{
+  "choices": {
+    "irish": {
+      "packet": "b1411ff146c790d8da263a9d342fcf2d77dba9db4ee061854aea979d3bf2de20",
+      "direct": {
+        "id": "study-forest",
+        "reason": "The mean wins every fold and all residual energies are negative. Averaging randomized trees may reduce boosting variance."
+      },
+      "mathematician": {
+        "id": "error-curve",
+        "reason": "Curve has the least negative residual energy. Evidence is weak, but adding curvature should reduce validation log loss versus boost."
+      },
+      "researcher": {
+        "id": "study-forest",
+        "reason": "Boost consistently beats linear, while averaging performs best. Randomized partitions may reduce variance but dilute rare patterns."
+      },
+      "inventor": {
+        "id": "invent-gain",
+        "reason": "Divisive inhibition exposes relative feature patterns that boosting may miss. It fails when absolute thresholds dominate or normalization amplifies noise."
+      },
+      "skeptic": {
+        "id": "error-curve",
+        "reason": "Selecting the least negative residual energy risks fitting search noise. No positive evidence supports adding curvature."
+      },
+      "engineer": {
+        "id": "study-forest",
+        "reason": "Averaging wins every fold, suggesting variance reduction is worth testing. Negative residual energy weakens the case for curvature."
+      }
+    },
+    "prnn_synth": {
+      "packet": "6532bace02daeb0ddc414c52d9839635016f62b2a235f923163a62356a9a0791",
+      "direct": {
+        "id": "error-curve",
+        "reason": "Curvature has the only positive residual energy, and the strong linear baseline favors a targeted nonlinear extension."
+      },
+      "mathematician": {
+        "id": "error-curve",
+        "reason": "Only curvature has positive residual energy. A nonlinear marginal term should reduce validation log loss versus linear."
+      },
+      "researcher": {
+        "id": "study-kernel",
+        "reason": "Linear consistently beats boosting on this narrow table. Smooth nonlinear features merit study, though limited data increases overfitting risk."
+      },
+      "inventor": {
+        "id": "invent-root",
+        "reason": "Sensory compression adds gentle curvature while preserving the competitive linear response. It fails when extremes carry disproportionate predictive information."
+      },
+      "skeptic": {
+        "id": "study-kernel",
+        "reason": "Random Fourier features risk overfitting just 150 observations when linear consistently outperforms boosting."
+      },
+      "engineer": {
+        "id": "error-curve",
+        "reason": "Positive curvature energy supports a cheap, targeted extension of linear regression with less overfitting risk than random Fourier features."
+      }
+    },
+    "xd6": {
+      "packet": "8ee61992807ea6564af984fcb7f512377dade34392c7e8470c1f04c32be1da70",
+      "direct": {
+        "id": "error-interaction",
+        "reason": "Interaction energy dominates regime energy, while boosting\u2019s consistent advantage supports modeling additional nonlinear dependencies."
+      },
+      "mathematician": {
+        "id": "error-interaction",
+        "reason": "Interaction energy exceeds regime energy fourfold. Explicit feature interactions should reduce validation log loss versus boost."
+      },
+      "researcher": {
+        "id": "study-forest",
+        "reason": "Boosting dominates every fold, supporting local partitions. Extensive repetition may inflate apparent generalization to unfamiliar patterns."
+      },
+      "inventor": {
+        "id": "invent-gain",
+        "reason": "Divisive inhibition offers new relative features alongside strong boosted thresholds. It fails when repeated patterns depend exclusively on absolute values."
+      },
+      "skeptic": {
+        "id": "study-forest",
+        "reason": "With 94% repetition, randomized local partitions may memorize familiar patterns and fail on unseen feature combinations."
+      },
+      "engineer": {
+        "id": "error-interaction",
+        "reason": "Positive interaction energy supports a targeted extension of strong boosting. Extensive repetition makes another partition ensemble vulnerable to memorization."
+      }
+    },
+    "1027_ESL": {
+      "packet": "299d7077a81d3ddd51dfd5a0a5c3ed85dd8eb27234cca83449002cbd17d83c6d",
+      "direct": {
+        "id": "error-interaction",
+        "reason": "Interaction energy is four times the next strongest signal. A targeted extension preserves the consistently superior linear baseline."
+      },
+      "mathematician": {
+        "id": "error-interaction",
+        "reason": "Interaction energy dominates both alternatives. Adding pairwise terms should reduce validation RMSE versus linear."
+      },
+      "researcher": {
+        "id": "study-kernel",
+        "reason": "Linear wins every fold and lower effective rank favors smooth similarity. Repeated observations may exaggerate transfer to novel inputs."
+      },
+      "inventor": {
+        "id": "invent-gain",
+        "reason": "Reduced effective rank suggests shared amplitude that divisive inhibition could separate. It fails when shared variation carries the predictive signal."
+      },
+      "skeptic": {
+        "id": "study-kernel",
+        "reason": "High repetition can inflate similarity-based validation performance, while consistent linear superiority weakens the case for nonlinear kernels."
+      },
+      "engineer": {
+        "id": "error-interaction",
+        "reason": "Positive interaction energy supports inexpensive pairwise terms while preserving the consistently superior linear baseline and limiting similarity-based memorization."
+      }
+    },
+    "215_2dplanes": {
+      "packet": "f5ccac704b3604efcc50620d8451f813252991c57078a550c1663d108b77d160",
+      "direct": {
+        "id": "study-forest",
+        "reason": "Boosting dominates every fold, suggesting strong nonlinear structure. Randomized partitions offer complementary predictions where residual diagnostics show little signal."
+      },
+      "mathematician": {
+        "id": "error-interaction",
+        "reason": "Only interaction energy is positive, albeit small. Explicit interactions should marginally reduce validation RMSE versus boost."
+      },
+      "researcher": {
+        "id": "study-forest",
+        "reason": "Boosting substantially outperforms linear regression across folds, supporting nonlinear partitions. Random thresholds may miss important precise boundaries."
+      },
+      "inventor": {
+        "id": "invent-gain",
+        "reason": "Boosting\u2019s substantial advantage suggests nonlinear structure. Divisive inhibition exposes relative interactions but fails when feature magnitudes lack comparable scales."
+      },
+      "skeptic": {
+        "id": "error-interaction",
+        "reason": "Selecting the only positive residual energy despite its tiny magnitude risks mistaking search noise for transferable interactions."
+      },
+      "engineer": {
+        "id": "study-forest",
+        "reason": "Boosting dominates every fold and repetition is low. Randomized partitions merit testing despite computational cost and potentially imprecise thresholds."
+      }
+    },
+    "519_vinnie": {
+      "packet": "1228bce7ebc1751e634fc3926bac13178749ab9805bca02c15f8b2d6d566e179",
+      "direct": {
+        "id": "invent-root",
+        "reason": "Linear wins every fold and all residual energies are negative. Gentle amplitude compression preserves the raw linear response."
+      },
+      "mathematician": {
+        "id": "error-curve",
+        "reason": "Curvature has the least negative energy, giving weak support. A regularized curve should reduce validation RMSE versus linear."
+      },
+      "researcher": {
+        "id": "study-kernel",
+        "reason": "Consistent linear superiority and narrow width favor smooth kernel features. Extreme repetition may conceal poor generalization to unseen values."
+      },
+      "inventor": {
+        "id": "invent-root",
+        "reason": "Sensory compression provides modest curvature for a competitive linear model. It fails when repeated values leave little amplitude variation."
+      },
+      "skeptic": {
+        "id": "study-kernel",
+        "reason": "With 97% repetition, kernel similarity may exploit familiar values during validation and generalize poorly to unseen inputs."
+      },
+      "engineer": {
+        "id": "invent-root",
+        "reason": "Cheap amplitude compression preserves the winning linear response. Extreme repetition limits potential gains but makes kernel generalization particularly uncertain."
+      }
+    },
+    "Computers": {
+      "packet": "65af2997468592b497d0a93942135042951c5907a3cbb33ee4a625b2168cf99b",
+      "direct": {
+        "id": "study-contrast",
+        "reason": "Fourier amplitudes could expose phase-invariant structure, especially given poor local performance and limited training data."
+      },
+      "mathematician": {
+        "id": "error-interaction",
+        "reason": "Only interaction energy is positive (0.03804). Adding interactions should reduce boosted log loss on fresh IID folds."
+      },
+      "researcher": {
+        "id": "study-contrast",
+        "reason": "Poor local performance favors testing Fourier amplitudes for shift tolerance. Transfer risk arises if event timing determines labels."
+      },
+      "inventor": {
+        "id": "invent-gain",
+        "reason": "Neural gain control separates waveform shape from amplitude. Small samples and poor locality favor restraint. It fails when phase dominates."
+      },
+      "skeptic": {
+        "id": "error-interaction",
+        "reason": "Selecting the only positive residual energy from 150 observations risks fitting noise, especially when boosting already captures interactions."
+      },
+      "engineer": {
+        "id": "study-contrast",
+        "reason": "Fourier amplitudes cheaply test shift tolerance. Poor locality and only 150 rows weaken the case for additional interactions."
+      }
+    },
+    "Strawberry": {
+      "packet": "df3baa12b056871c00376332d3c73ae49d79b2c6e658095bbf44f872fd10b49e",
+      "direct": {
+        "id": "invent-gain",
+        "reason": "Low effective rank and strong linear performance favor separating amplitude from direction while preserving predictive raw features."
+      },
+      "mathematician": {
+        "id": "error-interaction",
+        "reason": "Interaction energy (0.06947) exceeds curve energy (0.03068). Adding interactions should reduce linear log loss on fresh IID folds."
+      },
+      "researcher": {
+        "id": "study-forest",
+        "reason": "Low effective rank suggests compact structure suitable for randomized partitions. Averaging may dilute rare predictive patterns."
+      },
+      "inventor": {
+        "id": "invent-gain",
+        "reason": "Divisive inhibition isolates direction within concentrated, low-rank signals. It fails when subtle phase interactions determine the label."
+      },
+      "skeptic": {
+        "id": "error-interaction",
+        "reason": "Selecting interactions by residual energy risks overfitting search folds. Nonlinear baselines already underperform the linear parent."
+      },
+      "engineer": {
+        "id": "invent-gain",
+        "reason": "Concentrated, low-rank signals favor inexpensive shape and amplitude separation. The raw bypass preserves information while nonlinear baselines underperform."
+      }
+    },
+    "sms": {
+      "packet": "e24e3f517d13be0bc23272aef048817900bb5b43f4ed564ee870933387f6971b",
+      "direct": {
+        "id": "study-char",
+        "reason": "Local models consistently outperform boosting, suggesting shared subword patterns could improve discrimination across similar texts."
+      },
+      "mathematician": {
+        "id": "error-regime",
+        "reason": "Regime energy is less negative, though evidence is weak. Regime correction should outperform curve correction on fresh IID folds."
+      },
+      "researcher": {
+        "id": "study-word",
+        "reason": "Strong local performance supports testing recurring lexical phrases. Sparse bigrams may transfer poorly to unfamiliar vocabulary."
+      },
+      "inventor": {
+        "id": "invent-wave",
+        "reason": "Wave interference can encode neighborhood similarity, supported by consistently strong local scores. It fails when sampled frequencies distort meaningful distances."
+      },
+      "skeptic": {
+        "id": "error-regime",
+        "reason": "Selecting the least negative residual energy rewards relative noise despite no positive evidence supporting regime correction."
+      },
+      "engineer": {
+        "id": "study-word",
+        "reason": "Local predictions win every fold. Sparse word features cheaply test lexical similarity, while negative residual energy provides little support for regimes."
+      }
+    },
+    "trec": {
+      "packet": "59f8502ec50e2cdf5103f265d06af92124c9bdfa8bfec3c042aa06e57697fa22",
+      "direct": {
+        "id": "study-char",
+        "reason": "The substantial, consistent local advantage suggests character n-grams could capture useful similarities despite few exact repetitions."
+      },
+      "mathematician": {
+        "id": "error-curve",
+        "reason": "Curve energy is positive (0.00193) while regime energy is negative. Curve correction should marginally reduce linear log loss."
+      },
+      "researcher": {
+        "id": "study-char",
+        "reason": "Consistent local dominance despite few repeats supports shared subword evidence. Source-specific spelling patterns may fail to transfer."
+      },
+      "inventor": {
+        "id": "invent-wave",
+        "reason": "Phase responses can approximate localized receptive fields, matching the large local advantage. They fail when frequencies miss neighborhood scales."
+      },
+      "skeptic": {
+        "id": "error-curve",
+        "reason": "The tiny positive residual energy may reflect search noise. Selecting it provides weak evidence of transferable improvement."
+      },
+      "engineer": {
+        "id": "study-char",
+        "reason": "Consistent local dominance despite few repeats favors shared subword features. Tiny curve energy offers weak evidence, and phase sampling needs tuning."
+      }
+    },
+    "UKgas": {
+      "packet": "be9f3e6e53d24433972007c0ebca3a7fb301a034dd2f788cf437cdddd12b8b37",
+      "direct": {
+        "id": "error-lag",
+        "reason": "Lag has the highest residual energy, and a targeted temporal feature preserves the strong linear baseline with limited data."
+      },
+      "mathematician": {
+        "id": "error-lag",
+        "reason": "Lag energy leads at 0.1528. Adding strictly historical lag features should reduce linear RMSE on subsequent time folds."
+      },
+      "researcher": {
+        "id": "study-contrast",
+        "reason": "Linear models win every temporal fold, supporting lag and difference features. Reporting delays or changing dynamics may undermine transfer."
+      },
+      "inventor": {
+        "id": "invent-gain",
+        "reason": "Biological gain control preserves raw trend alongside relative changes. Linear extrapolation leads every fold. Normalization fails when absolute levels dominate."
+      },
+      "skeptic": {
+        "id": "error-lag",
+        "reason": "Choosing the strongest residual lag signal from only 57 observations risks selection bias and failure under changing temporal dynamics."
+      },
+      "engineer": {
+        "id": "error-lag",
+        "reason": "Strong lag energy and consistent linear dominance justify one strictly historical lag. Limit complexity and validate chronologically given only 57 observations."
+      }
+    },
+    "mnist": {
+      "packet": "bcea92f85153738a7586e34a0d637810294ffb77cff2a74c1039f53c5512819a",
+      "direct": {
+        "id": "study-contrast",
+        "reason": "Signed spatial derivatives expose edges and shape information that boosting may struggle to recover from individual pixels."
+      },
+      "mathematician": {
+        "id": "error-interaction",
+        "reason": "Interaction energy (0.01084) narrowly exceeds curve energy (0.008203). Interaction correction should outperform curve correction on fresh IID folds."
+      },
+      "researcher": {
+        "id": "study-contrast",
+        "reason": "Signed derivatives can expose directional edges for boosted trees. Changes in image orientation or contrast may undermine transfer."
+      },
+      "inventor": {
+        "id": "invent-gain",
+        "reason": "Retinal contrast normalization separates image structure from overall intensity while retaining raw pixels. It fails when brightness itself distinguishes classes."
+      },
+      "skeptic": {
+        "id": "error-interaction",
+        "reason": "The narrow residual energy advantage over curvature risks winner\u2019s curse, with no independent evidence that the ranking transfers."
+      },
+      "engineer": {
+        "id": "study-contrast",
+        "reason": "Signed derivatives cheaply expose directional edges to boosted trees. The narrow residual interaction advantage may reflect search noise."
+      }
+    }
+  },
+  "costs": [
+    {
+      "tasks": [
+        "irish",
+        "prnn_synth",
+        "xd6",
+        "1027_ESL",
+        "215_2dplanes",
+        "519_vinnie"
+      ],
+      "receipts": [
+        {
+          "role": "direct",
+          "binding": "1cfbb009afcbfc5c7bcda60159d4364b6cc271702ccd49d01cc986729a5d8d09",
+          "engine": "codex",
+          "requested_model": "cli-default",
+          "effort": "low",
+          "prompt": "7894e7772e8e20dd448054d98ad5929c54f2418736e90ed56b0b7cfed5da6615",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 13662,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 199,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "seconds": 11.303
+        }
+      ]
+    },
+    {
+      "tasks": [
+        "irish",
+        "prnn_synth",
+        "xd6",
+        "1027_ESL",
+        "215_2dplanes",
+        "519_vinnie"
+      ],
+      "receipts": [
+        {
+          "role": "mathematician",
+          "binding": "e651294846dcf2626e51e662f399192fb7758023f26c757c79c71cf0ac975396",
+          "engine": "codex",
+          "requested_model": "cli-default",
+          "effort": "low",
+          "prompt": "c852edb19f08786b841e260540f3abf09ca4998eaa154cb353ed1744dedc7f7f",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 13191,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 202,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "seconds": 10.472
+        },
+        {
+          "role": "researcher",
+          "binding": "082b48024c8306a6f5a0d46388c3fab5db24d36542449a07949e11c4abe342d6",
+          "engine": "codex",
+          "requested_model": "cli-default",
+          "effort": "low",
+          "prompt": "bfd51e3d62cedd7f3d3e8130c3a146f3747a10e5f95fe5c5421a9ff0b938a6ae",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 13612,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 213,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "seconds": 11.323
+        },
+        {
+          "role": "inventor",
+          "binding": "5f3c796a23168674dbb230baf3b82a00355efc02b8b58a161a14aff99806c4f0",
+          "engine": "codex",
+          "requested_model": "cli-default",
+          "effort": "low",
+          "prompt": "3c34caa9228e3f50671b7bd7d458e365eba90108f45488ac5b3a4436f9a76e1c",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 13089,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 219,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "seconds": 11.936
+        },
+        {
+          "role": "skeptic",
+          "binding": "0d152e98ac4ef931a4a54a696d95a78f479c4d5563f58907344f5bbcd77912d4",
+          "engine": "codex",
+          "requested_model": "cli-default",
+          "effort": "low",
+          "prompt": "89a74f6cce6309cc5fe62dc54f3b01c61d0eecdfd94e24a7976a6b7f551d2565",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 13848,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 197,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "seconds": 11.234
+        },
+        {
+          "role": "engineer",
+          "binding": "bc00265640451699cfc0b0860d5afa7e69db6a4f8a11c3a983cf97941c194438",
+          "engine": "codex",
+          "requested_model": "cli-default",
+          "effort": "low",
+          "prompt": "4745fe4513eaa6df69a3d49e0bc22ad64a6dd49a1cca4e136164108a931ccb0e",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 14057,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 215,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "seconds": 10.614
+        }
+      ]
+    },
+    {
+      "tasks": [
+        "Computers",
+        "Strawberry",
+        "sms",
+        "trec",
+        "UKgas",
+        "mnist"
+      ],
+      "receipts": [
+        {
+          "role": "direct",
+          "binding": "309bfacab9093fa5c53602c2ea8ddb5cbf11a00fdd165083d4e85a195af51591",
+          "engine": "codex",
+          "requested_model": "cli-default",
+          "effort": "low",
+          "prompt": "8e5d53b21329e98a5946383c9b5129ed8819c2e838710c7983bd37dc048380c5",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 13874,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 192,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "seconds": 11.418
+        }
+      ]
+    },
+    {
+      "tasks": [
+        "Computers",
+        "Strawberry",
+        "sms",
+        "trec",
+        "UKgas",
+        "mnist"
+      ],
+      "receipts": [
+        {
+          "role": "mathematician",
+          "binding": "8d52470222a123180bc7c174ca577d601b70183e5c87c05ebd97947a1202374f",
+          "engine": "codex",
+          "requested_model": "cli-default",
+          "effort": "low",
+          "prompt": "5f7c55376c7abcd59f56e6a8222865bcdc7721f150c87ae4f190e97d0cf3bd21",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 13423,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 234,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "seconds": 11.287
+        },
+        {
+          "role": "researcher",
+          "binding": "5b2875d9772f973f3c4e01582af6f60f5550ba40390ef4e388556c7acfc03207",
+          "engine": "codex",
+          "requested_model": "cli-default",
+          "effort": "low",
+          "prompt": "335a6351eae7f6bd349e07f33c10d0da5257cc883f7ffe11d82f267c76acc17b",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 13752,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 200,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "seconds": 12.299
+        },
+        {
+          "role": "inventor",
+          "binding": "88b04e7f2b16a276ad97ab7392490806b729e34175e4a07dfe1b536a8d6c041f",
+          "engine": "codex",
+          "requested_model": "cli-default",
+          "effort": "low",
+          "prompt": "f538b80083e286fef9d29aa949a16468455a935931b4824b63ce3e4ebc5a7c38",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 13301,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 218,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "seconds": 13.1
+        },
+        {
+          "role": "skeptic",
+          "binding": "0386641d1cefe8452faab803b83610f25ef4050c182bb9c3d85bb2b7d2cde519",
+          "engine": "codex",
+          "requested_model": "cli-default",
+          "effort": "low",
+          "prompt": "f7e4f62c845e5c104dac1f56ee0dfb35827cc962bf3710f4800e9c915aabb5df",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 14118,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 200,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "seconds": 12.16
+        },
+        {
+          "role": "engineer",
+          "binding": "bf5c3afd8dca069b329692db3a42e033cc088078e3bf4d41ce7d231c169efd65",
+          "engine": "codex",
+          "requested_model": "cli-default",
+          "effort": "low",
+          "prompt": "bf65b364106573eefd3518fda73e71dd72b0102dbbd8042dd48b98afbfb4a7ae",
+          "events": {
+            "events": 4,
+            "turn_completed": true,
+            "unexpected_item_types": []
+          },
+          "usage": [
+            {
+              "input_tokens": 14332,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 221,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "seconds": 10.915
+        }
+      ]
+    }
+  ]
+}

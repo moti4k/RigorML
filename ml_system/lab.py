@@ -5,6 +5,7 @@ from importlib.metadata import version
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 import numpy as np
@@ -405,7 +406,15 @@ def predict(root, csv, output, backup=False):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ["arena"]:
+        from .arena.__main__ import main as launch
+        argv = sys.argv
+        try:
+            sys.argv = [argv[0], *argv[2:]]
+            return launch()
+        finally:
+            sys.argv = argv
+    parser = argparse.ArgumentParser(description=__doc__, epilog="Use lab arena --help for paired model selection.")
     sub = parser.add_subparsers(dest="action", required=True)
     start = sub.add_parser("run")
     start.add_argument("root", type=Path)

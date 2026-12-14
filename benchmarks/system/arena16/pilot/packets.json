@@ -1,0 +1,588 @@
+{
+  "irish": {
+    "domain": "table",
+    "metric": "log_loss",
+    "split": "iid",
+    "search_rows": 304,
+    "outputs": 2,
+    "traits": {
+      "concentration": 0.4895,
+      "width": 0.0390625,
+      "effective_rank": 0.9753858701587409,
+      "log_rows": 0.4138122639347923,
+      "repeated": 0.13157894736842105
+    },
+    "parent": "boost",
+    "scores": {
+      "linear": 0.5483861923894366,
+      "boost": 0.5357358125916714,
+      "mean": 0.49662471214447174
+    },
+    "folds": {
+      "linear": [
+        0.5528080958994561,
+        0.5341850729787647,
+        0.5580695336243966
+      ],
+      "boost": [
+        0.5382103660435211,
+        0.5211203869532557,
+        0.5477576566195453
+      ],
+      "mean": [
+        0.5048147588647085,
+        0.4786653179867942,
+        0.5062982816658594
+      ]
+    },
+    "menu": {
+      "error-curve": "Residual cell energy -0.00673. Add curve.",
+      "error-regime": "Residual cell energy -0.008446. Add regime.",
+      "error-interaction": "Residual cell energy -0.01391. Add interaction.",
+      "study-forest": "Average randomized local partitions.",
+      "study-kernel": "Approximate an RBF with random frequencies.",
+      "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+      "invent-root": "Compress amplitude like sensory transduction. Retain the raw response."
+    }
+  },
+  "prnn_synth": {
+    "domain": "table",
+    "metric": "log_loss",
+    "split": "iid",
+    "search_rows": 150,
+    "outputs": 2,
+    "traits": {
+      "concentration": 0.4401,
+      "width": 0.015625,
+      "effective_rank": 0.9875647764195417,
+      "log_rows": 0.36268187650928024,
+      "repeated": 0.0
+    },
+    "parent": "linear",
+    "scores": {
+      "linear": 0.318632994483418,
+      "boost": 0.43542886548114257,
+      "mean": 0.33889239960218637
+    },
+    "folds": {
+      "linear": [
+        0.2632879144269049,
+        0.37685625329583977,
+        0.31575481572750935
+      ],
+      "boost": [
+        0.4271750929881177,
+        0.5117370714855752,
+        0.36737443196973507
+      ],
+      "mean": [
+        0.2980591881235163,
+        0.40715303960892407,
+        0.31146497107411875
+      ]
+    },
+    "menu": {
+      "error-curve": "Residual cell energy 0.01439. Add curve.",
+      "error-interaction": "Residual cell energy -0.01091. Add interaction.",
+      "error-regime": "Residual cell energy -0.01623. Add regime.",
+      "study-forest": "Average randomized local partitions.",
+      "study-kernel": "Approximate an RBF with random frequencies.",
+      "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+      "invent-root": "Compress amplitude like sensory transduction. Retain the raw response."
+    }
+  },
+  "xd6": {
+    "domain": "table",
+    "metric": "log_loss",
+    "split": "iid",
+    "search_rows": 581,
+    "outputs": 2,
+    "traits": {
+      "concentration": 0.5121,
+      "width": 0.0703125,
+      "effective_rank": 0.9943346795788676,
+      "log_rows": 0.4606960220650551,
+      "repeated": 0.9432013769363167
+    },
+    "parent": "boost",
+    "scores": {
+      "linear": 0.4455603797066589,
+      "boost": 0.059725428202218656,
+      "mean": 0.20119184206544466
+    },
+    "folds": {
+      "linear": [
+        0.41586737409131497,
+        0.4378298529781199,
+        0.4825957683465288
+      ],
+      "boost": [
+        0.05337030177749068,
+        0.06387372376845864,
+        0.062026823586077647
+      ],
+      "mean": [
+        0.19097775537987655,
+        0.2022112773637255,
+        0.21036558796856927
+      ]
+    },
+    "menu": {
+      "error-interaction": "Residual cell energy 0.02993. Add interaction.",
+      "error-regime": "Residual cell energy 0.006821. Add regime.",
+      "study-forest": "Average randomized local partitions.",
+      "study-kernel": "Approximate an RBF with random frequencies.",
+      "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+      "invent-root": "Compress amplitude like sensory transduction. Retain the raw response."
+    }
+  },
+  "1027_ESL": {
+    "domain": "table",
+    "metric": "rmse",
+    "split": "iid",
+    "search_rows": 303,
+    "outputs": 1,
+    "traits": {
+      "concentration": 0.5374,
+      "width": 0.03125,
+      "effective_rank": 0.6054832186991591,
+      "log_rows": 0.4135737714170508,
+      "repeated": 0.8184818481848185
+    },
+    "parent": "linear",
+    "scores": {
+      "linear": 0.5063368350725991,
+      "boost": 0.6044311544834665,
+      "mean": 0.5293063782342594
+    },
+    "folds": {
+      "linear": [
+        0.4912690468189551,
+        0.519096175487858,
+        0.5061365771596805
+      ],
+      "boost": [
+        0.6096759398674358,
+        0.621005445137862,
+        0.5770920526016835
+      ],
+      "mean": [
+        0.5213326987758611,
+        0.551733891029628,
+        0.5087378581867651
+      ]
+    },
+    "menu": {
+      "error-interaction": "Residual cell energy 0.0291. Add interaction.",
+      "error-curve": "Residual cell energy 0.007001. Add curve.",
+      "error-regime": "Residual cell energy 0.005199. Add regime.",
+      "study-forest": "Average randomized local partitions.",
+      "study-kernel": "Approximate an RBF with random frequencies.",
+      "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+      "invent-root": "Compress amplitude like sensory transduction. Retain the raw response."
+    }
+  },
+  "215_2dplanes": {
+    "domain": "table",
+    "metric": "rmse",
+    "split": "iid",
+    "search_rows": 718,
+    "outputs": 1,
+    "traits": {
+      "concentration": 0.4248,
+      "width": 0.078125,
+      "effective_rank": 0.993311784903127,
+      "log_rows": 0.47602074070705,
+      "repeated": 0.016713091922005572
+    },
+    "parent": "boost",
+    "scores": {
+      "linear": 2.541885359648634,
+      "boost": 1.0630005943396654,
+      "mean": 1.5876886831116201
+    },
+    "folds": {
+      "linear": [
+        2.5691673880710497,
+        2.543226766102906,
+        2.5127239746258914
+      ],
+      "boost": [
+        0.978034444112292,
+        1.0975324874785801,
+        1.1092994294964136
+      ],
+      "mean": [
+        1.5249684895078963,
+        1.6135428951847082,
+        1.6233288291315668
+      ]
+    },
+    "menu": {
+      "error-interaction": "Residual cell energy 0.001228. Add interaction.",
+      "error-regime": "Residual cell energy -0.002583. Add regime.",
+      "error-curve": "Residual cell energy -0.002802. Add curve.",
+      "study-forest": "Average randomized local partitions.",
+      "study-kernel": "Approximate an RBF with random frequencies.",
+      "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+      "invent-root": "Compress amplitude like sensory transduction. Retain the raw response."
+    }
+  },
+  "519_vinnie": {
+    "domain": "table",
+    "metric": "rmse",
+    "split": "iid",
+    "search_rows": 246,
+    "outputs": 1,
+    "traits": {
+      "concentration": 0.4297,
+      "width": 0.015625,
+      "effective_rank": 0.9888085060973888,
+      "log_rows": 0.39848918451722987,
+      "repeated": 0.9715447154471545
+    },
+    "parent": "linear",
+    "scores": {
+      "linear": 1.478568890284681,
+      "boost": 1.628691264729779,
+      "mean": 1.5073792045995433
+    },
+    "folds": {
+      "linear": [
+        1.340280163678351,
+        1.585312477828201,
+        1.4899386927680143
+      ],
+      "boost": [
+        1.5158902532071294,
+        1.7686874559916694,
+        1.563139583689295
+      ],
+      "mean": [
+        1.3831745943002607,
+        1.6141171461134418,
+        1.5033923323467295
+      ]
+    },
+    "menu": {
+      "error-curve": "Residual cell energy -0.009006. Add curve.",
+      "error-regime": "Residual cell energy -0.01078. Add regime.",
+      "error-interaction": "Residual cell energy -0.03209. Add interaction.",
+      "study-forest": "Average randomized local partitions.",
+      "study-kernel": "Approximate an RBF with random frequencies.",
+      "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+      "invent-root": "Compress amplitude like sensory transduction. Retain the raw response."
+    }
+  },
+  "Computers": {
+    "domain": "waveform",
+    "metric": "log_loss",
+    "split": "iid",
+    "search_rows": 150,
+    "outputs": 2,
+    "traits": {
+      "concentration": 0.3282,
+      "width": 0.5,
+      "effective_rank": 0.504281203483883,
+      "log_rows": 0.36268187650928024,
+      "repeated": 0.0
+    },
+    "parent": "boost",
+    "scores": {
+      "linear": 1.253550024635825,
+      "boost": 0.9207993795109541,
+      "local": 2.9518996716084356,
+      "mean": 0.824589078515484
+    },
+    "folds": {
+      "linear": [
+        1.3996537674487017,
+        1.309913219423563,
+        1.0510830870352117
+      ],
+      "boost": [
+        1.1488969963087639,
+        0.8590965957737979,
+        0.7544045464503012
+      ],
+      "local": [
+        2.9546162213756046,
+        2.9793187492968656,
+        2.9217640441528356
+      ],
+      "mean": [
+        0.9528456361863222,
+        0.7956388680293314,
+        0.7252827313307983
+      ]
+    },
+    "menu": {
+      "error-interaction": "Residual cell energy 0.03804. Add interaction.",
+      "error-curve": "Residual cell energy -0.001912. Add curve.",
+      "error-regime": "Residual cell energy -0.01201. Add regime.",
+      "study-forest": "Average randomized local partitions.",
+      "study-contrast": "Add phase-invariant Fourier amplitudes.",
+      "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+      "invent-wave": "Sample phase responses and retain the original coordinate system."
+    }
+  },
+  "Strawberry": {
+    "domain": "waveform",
+    "metric": "log_loss",
+    "split": "iid",
+    "search_rows": 367,
+    "outputs": 2,
+    "traits": {
+      "concentration": 0.6806,
+      "width": 0.5,
+      "effective_rank": 0.06638912939098411,
+      "log_rows": 0.42744434404201487,
+      "repeated": 0.0
+    },
+    "parent": "linear",
+    "scores": {
+      "linear": 0.11701739567740214,
+      "boost": 0.13942082844774165,
+      "local": 0.15729413475798176,
+      "mean": 0.11458324421527433
+    },
+    "folds": {
+      "linear": [
+        0.08861727694636173,
+        0.11599531037815511,
+        0.1466723875661407
+      ],
+      "boost": [
+        0.1000053069089645,
+        0.11872661794541399,
+        0.1998536385342463
+      ],
+      "local": [
+        0.14347289755100412,
+        0.18674511487703585,
+        0.14177768067547067
+      ],
+      "mean": [
+        0.07995256234865111,
+        0.10868572980068893,
+        0.15539529854457007
+      ]
+    },
+    "menu": {
+      "error-interaction": "Residual cell energy 0.06947. Add interaction.",
+      "error-curve": "Residual cell energy 0.03068. Add curve.",
+      "error-regime": "Residual cell energy -0.006322. Add regime.",
+      "study-forest": "Average randomized local partitions.",
+      "study-contrast": "Add phase-invariant Fourier amplitudes.",
+      "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+      "invent-wave": "Sample phase responses and retain the original coordinate system."
+    }
+  },
+  "sms": {
+    "domain": "text",
+    "metric": "log_loss",
+    "split": "iid",
+    "search_rows": 723,
+    "outputs": 2,
+    "traits": {
+      "concentration": 0.696,
+      "width": 0.0078125,
+      "effective_rank": 1.0,
+      "log_rows": 0.4765230495490885,
+      "repeated": 0.051175656984785614
+    },
+    "parent": "boost",
+    "scores": {
+      "linear": 0.3301535772521644,
+      "boost": 0.2750998162959265,
+      "local": 0.22792722824782558,
+      "mean": 0.2675413224696069
+    },
+    "folds": {
+      "linear": [
+        0.3422626067677717,
+        0.32060963274983434,
+        0.32806867444546534
+      ],
+      "boost": [
+        0.28299776642592794,
+        0.28263483361744873,
+        0.2595787100080251
+      ],
+      "local": [
+        0.21517514490221618,
+        0.2572548856643719,
+        0.2102837294464792
+      ],
+      "mean": [
+        0.26661372063377375,
+        0.27217917995844826,
+        0.26368033594257695
+      ]
+    },
+    "menu": {
+      "error-regime": "Residual cell energy -0.003553. Add regime.",
+      "error-curve": "Residual cell energy -0.006533. Add curve.",
+      "study-word": "Word unigrams and bigrams preserve phrases.",
+      "study-char": "Character n-grams share subword evidence.",
+      "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+      "invent-wave": "Sample phase responses and retain the original coordinate system."
+    }
+  },
+  "trec": {
+    "domain": "text",
+    "metric": "log_loss",
+    "split": "iid",
+    "search_rows": 720,
+    "outputs": 6,
+    "traits": {
+      "concentration": 0.147,
+      "width": 0.0078125,
+      "effective_rank": 1.0,
+      "log_rows": 0.47622208273854477,
+      "repeated": 0.013888888888888888
+    },
+    "parent": "linear",
+    "scores": {
+      "linear": 1.6111749977523497,
+      "boost": 1.8685531627619267,
+      "local": 1.0011838395672494,
+      "mean": 1.658206115963385
+    },
+    "folds": {
+      "linear": [
+        1.6205205924095953,
+        1.6070212510611417,
+        1.60598745726048
+      ],
+      "boost": [
+        1.8813426851262451,
+        1.8906986756369282,
+        1.8338549762699687
+      ],
+      "local": [
+        1.0078241756254749,
+        1.0083516955505056,
+        0.987462685069439
+      ],
+      "mean": [
+        1.659986004099357,
+        1.6646251539344512,
+        1.650067845308953
+      ]
+    },
+    "menu": {
+      "error-curve": "Residual cell energy 0.00193. Add curve.",
+      "error-regime": "Residual cell energy -0.001906. Add regime.",
+      "study-word": "Word unigrams and bigrams preserve phrases.",
+      "study-char": "Character n-grams share subword evidence.",
+      "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+      "invent-wave": "Sample phase responses and retain the original coordinate system."
+    }
+  },
+  "UKgas": {
+    "domain": "forecast",
+    "metric": "rmse",
+    "split": "time",
+    "search_rows": 57,
+    "outputs": 1,
+    "traits": {
+      "concentration": 0.5263,
+      "width": 0.0390625,
+      "effective_rank": 0.5629397955579968,
+      "log_rows": 0.29264580927874856,
+      "repeated": 0.0
+    },
+    "parent": "linear",
+    "scores": {
+      "linear": 51.83785489861448,
+      "boost": 107.48718720586305,
+      "local": 97.381228471641,
+      "mean": 74.45012012124882
+    },
+    "folds": {
+      "linear": [
+        34.54604403365572,
+        58.15334652468893,
+        59.04446401715913
+      ],
+      "boost": [
+        56.562910501886705,
+        75.23640591017721,
+        160.62567236142345
+      ],
+      "local": [
+        56.562910501886705,
+        73.45224999999924,
+        140.9067603113172
+      ],
+      "mean": [
+        42.748957588229,
+        63.259753578378934,
+        103.91915781282923
+      ]
+    },
+    "menu": {
+      "error-lag": "Residual cell energy 0.1528. Add lag.",
+      "error-interaction": "Residual cell energy 0.09818. Add interaction.",
+      "error-curve": "Residual cell energy 0.08314. Add curve.",
+      "error-regime": "Residual cell energy 0.009916. Add regime.",
+      "study-forest": "Average randomized local partitions.",
+      "study-contrast": "Add dyadic lags and past differences.",
+      "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+      "invent-wave": "Sample phase responses and retain the original coordinate system."
+    }
+  },
+  "mnist": {
+    "domain": "image",
+    "metric": "log_loss",
+    "split": "iid",
+    "search_rows": 720,
+    "outputs": 10,
+    "traits": {
+      "concentration": 0.5975,
+      "width": 1.0,
+      "effective_rank": 0.4548511073646317,
+      "log_rows": 0.47622208273854477,
+      "repeated": 0.0
+    },
+    "parent": "boost",
+    "scores": {
+      "linear": 0.6143252738030491,
+      "boost": 0.5599630064027044,
+      "local": 0.6026089183715932,
+      "mean": 0.4703591517300353
+    },
+    "folds": {
+      "linear": [
+        0.6098595251019939,
+        0.5619568393996229,
+        0.6711594569075306
+      ],
+      "boost": [
+        0.5536452646784189,
+        0.5772639519910783,
+        0.548979802538616
+      ],
+      "local": [
+        0.5699750306733421,
+        0.5559639025767079,
+        0.68188782186473
+      ],
+      "mean": [
+        0.47275174581370033,
+        0.4789407213783371,
+        0.45938498799806854
+      ]
+    },
+    "menu": {
+      "error-interaction": "Residual cell energy 0.01084. Add interaction.",
+      "error-curve": "Residual cell energy 0.008203. Add curve.",
+      "error-regime": "Residual cell energy -0.001447. Add regime.",
+      "study-forest": "Average randomized local partitions.",
+      "study-contrast": "Add signed horizontal and vertical derivatives.",
+      "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+      "invent-wave": "Sample phase responses and retain the original coordinate system."
+    }
+  }
+}
