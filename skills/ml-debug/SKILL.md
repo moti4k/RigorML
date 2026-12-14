@@ -20,3 +20,7 @@ Run `python -m superml eda layout` to obtain fold masks for the original pipelin
 ## When validation wins but deployment loses
 
 Reproduce the exact metric, mask and weights from the same raw predictions. Inspect availability clocks and cohort support before tuning. Decompose the loss by operating state, population share, label maturity and independent source. For each adverse state distinguish fewer eligible examples from a larger conditional error. A signal in a later period becomes a new hypothesis. Preserve the measured loss and reserve a different period for its test. See the [seasonal reversal](../../benchmarks/system/CHALLENGE.md).
+
+## Diagnose the decision
+
+If search did nothing, inspect the [Arena trace](../../benchmarks/system/ARENA.md) in order. Check whether the mechanism was proposed, fitted, distinct, eligible, selected and useful outside selection. Inspect the fallback reason and missing evidence. Never turn a failed host request into a successful agent comparison.

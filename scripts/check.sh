@@ -17,6 +17,12 @@ python -m benchmarks.release.field_report "$work/report.html"
 python -m benchmarks.release.iteration "$work/iterations.html"
 python -m benchmarks.release.ideas "$work/ideas.html"
 python -m benchmarks.release.deep_eda "$work/study.html"
+python -m benchmarks.release.arena "$work/arena.html"
+python examples/arena/make.py "$work/arena"
+python -m superml lab arena run "$work/arena/run" "$work/arena/train.csv" examples/arena/card.json --stop freeze > "$work/arena/seal.json"
+decision=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["receipt"])' "$work/arena/seal.json")
+python -m superml lab arena grade "$work/arena/run" "$work/arena/train.csv" --expect "$decision" > "$work/arena/grade.json"
+python -m superml lab arena predict "$work/arena/run" "$work/arena/train.csv" "$work/arena/query.csv" "$work/arena/results.csv" --expect "$decision"
 python -m superml ideas record examples/ideas/lessons.json --memory "$work/ideas.jsonl"
 python -m superml ideas audit --memory "$work/ideas.jsonl"
 python -m superml ideas rank "Numeric tabular classification" --context examples/ideas/context.json \

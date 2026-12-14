@@ -50,3 +50,7 @@ Summarize what changed, applicable populations, conditions where the result reve
 ## Revisit a missed mechanism
 
 After a completed solution and its reference graphs have been recorded, use `superml reflect register` before preparing a paired panel. Keep the original metric, directions, release clocks, split units and deployment constraints explicit. Recompute the metric inside resamples. Record negative and null transfers alongside gains. A reusable research card needs a source anchor or a falsifiable analogy, the strongest matched control, scope and a failure condition. A general policy change still requires separate evaluation. See [retrospective and prospective runs](../../benchmarks/system/REFLECT.md).
+
+## Save measured evidence
+
+For [Lab Arena](../../benchmarks/system/ARENA.md), keep the decision receipt elsewhere before grading. Preserve the order, cost, forecast hashes and every matched failure. Record paired development trials with `lab arena remember`. Separate evaluation labels and leaderboard observations from training memory. Keep history in observation mode until transfer improves a fresh panel.

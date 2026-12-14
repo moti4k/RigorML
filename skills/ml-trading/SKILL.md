@@ -61,3 +61,7 @@ Use `trading panel` for blinded non-overlapping forecast rounds, `trading barrie
 ## Return a decision
 
 Lead with the measured difference, comparison universe, dates, cost and uncertainty. Separate source claims, independently reproduced measurements and assumptions. Say whether to reject the mechanism, repair the evaluation, collect missing evidence or test a fixed candidate on a fresh period. Give the reproducible artifact path and the single observation most likely to change the decision. Avoid profit guarantees.
+
+## Separate execution uncertainty from direction
+
+Use the [queue sensitivity study](../../benchmarks/system/ARENA.md#execution-sensitivity) to vary arrival latency, displayed volume ahead and mark horizon. Keep late events late. Exclude stale observations. Compare adverse moves conditional on a volume proxy. Never interpret a depleted queue proxy as a fill or a markout as realized profit.

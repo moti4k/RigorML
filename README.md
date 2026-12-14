@@ -18,7 +18,7 @@
 
 The first step is to reconstruct what was known at each prediction date. The agent can then reserve future customers or periods, save the original model and compare alternatives on the same examples. The result includes a decision, the evidence behind it and a way to rerun it.
 
-**[SuperML 1.5](https://github.com/moti4k/superml/releases/tag/v1.5.0)** &nbsp;·&nbsp; [Deep EDA](benchmarks/system/DEEP-EDA.md) &nbsp;·&nbsp; [Study explorer](https://github.com/moti4k/superml/releases/download/v1.5.0/SuperML-1.5-study.html) &nbsp;·&nbsp; [Agent workflow](examples/eda/workflow.json)
+**[SuperML 1.6](https://github.com/moti4k/superml/releases/tag/v1.6.0)** &nbsp;·&nbsp; [Lab Arena](benchmarks/system/ARENA.md) &nbsp;·&nbsp; [Interactive results](https://github.com/moti4k/superml/releases/download/v1.6.0/SuperML-1.6-Arena.html) &nbsp;·&nbsp; [Agent workflow](examples/arena/workflow.json)
 
 ## Quickstart
 
@@ -60,6 +60,21 @@ python -m superml audit .superml-runs/demo/run
 Open `.superml-runs/demo/run/result.json`. Our two exports reproduced the predictions on 111 held examples. Both models scored 53.2042 RMSE. Run the same command again to verify the result without repeating its eight fits.
 
 [Bring your own CSV](GUIDE.md#your-first-dataset) · [Choose an adapter](GUIDE.md#choose-an-adapter) · [Data boundaries](GUIDE.md#data-boundaries)
+
+## Compare models before spending another fit
+
+[Lab Arena](benchmarks/system/ARENA.md) trains a strong portfolio, tests changes from model errors, source material and an independent analogy, then verifies a frozen output and its backup. It supports tables, short text, complete waveforms, small raster images, one-step forecasts and ranked slates. The default runs offline.
+
+```bash
+python examples/arena/make.py .superml-runs/batches
+python -m superml lab arena run .superml-runs/batches/run .superml-runs/batches/train.csv examples/arena/card.json
+```
+
+Open `.superml-runs/batches/run/report.html`. The [example card](examples/arena/card.json) specifies the prediction unit, observed features, metric and budget. [Serve new rows or restore the original](benchmarks/system/ARENA.md#run-one-job).
+
+**What changed on new data?** In a 30-task comparison, guarded search improved on the best starting choice on six tasks. Twenty-four stayed within the practical tie band. When Codex could write its own code on six additional tasks, Arena won two and lost four. Reading those entries led to a new optional specialist. On twelve further tasks, reserving one trial for the specialist helped six and tied six. The [study](benchmarks/system/arena16/README.md) includes every split, failure and cost.
+
+[![Explore 60 tasks across four separate studies](assets/lab-arena.png)](https://github.com/moti4k/superml/releases/download/v1.6.0/SuperML-1.6-Arena.html)
 
 ## Find a change worth testing
 

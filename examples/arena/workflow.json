@@ -1,0 +1,34 @@
+{
+  "schema": "superml.workflow/1",
+  "name": "Lab Arena",
+  "entry": ["python", "-m", "superml", "lab", "arena"],
+  "card_example": "examples/arena/card.json",
+  "domains": ["table", "text", "forecast", "waveform", "image", "ranking"],
+  "default": {"policy": "adaptive", "gate": "guarded", "hosted": false, "transfer_active": false},
+  "contract_required": ["goal", "unit", "known_at", "data_origin", "failure_cost", "family", "domain", "trials", "seconds", "contract"],
+  "policies": {
+    "strong": "starter portfolio only",
+    "adaptive": "initial coverage, then marginal gain, diversity and cost",
+    "uniform": "rotate across branches",
+    "random": "shuffle alternatives within each branch",
+    "direct": "one hosted nomination",
+    "panel": "three independent nominations, skeptic and engineer"
+  },
+  "evidence_rules": {
+    "selection": "check",
+    "memory": "paired development only",
+    "final_metric": "audit",
+    "transfer": "shadow unless --experimental-transfer is explicit",
+    "specialist": "set specialist true in the run card for supported small jobs",
+    "unsupported_metric": "use the project's native evaluation harness",
+    "failed_host": "record fallback and use starter portfolio"
+  },
+  "steps": [
+    {"args": ["run", "$root", "$train", "$card", "--stop", "freeze"], "capture": "receipt"},
+    {"args": ["verify", "$root", "$train", "--expect", "$receipt"], "require": ["selected", "backup", "strong"]},
+    {"args": ["grade", "$root", "$train", "--expect", "$receipt"], "read": ["audit.json", "report.html"]},
+    {"args": ["predict", "$root", "$train", "$query", "$out", "--expect", "$receipt"]},
+    {"args": ["remember", "$root", "$train", "$ledger", "--expect", "$receipt"], "optional": true}
+  ],
+  "disclose": ["scope", "score", "unit", "paired interval", "weak slices", "time used", "fallback", "uncertainty"]
+}

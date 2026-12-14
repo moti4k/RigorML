@@ -1,10 +1,31 @@
 # SuperML benchmarks
 
-[Home](README.md) · [Deep EDA](#deep-eda) · [Choosing methods](#choosing-methods) · [Longer search](#longer-search) · [Agent reviews](#agent-reviews) · [Model search](#model-search) · [MLE-bench](#mle-bench) · [Reproduce](#reproduce)
+[Home](README.md) · [Lab Arena](#lab-arena) · [Deep EDA](#deep-eda) · [Choosing methods](#choosing-methods) · [Longer search](#longer-search) · [Agent reviews](#agent-reviews) · [Model search](#model-search) · [MLE-bench](#mle-bench) · [Reproduce](#reproduce)
 
 **Which question are you trying to answer?** Reviews measure what an agent recommends. Model comparisons measure predictions on the same held rows. MLE-bench pilots compare task scores against frozen reference boards. Each has a different denominator.
 
 The [original comparison](benchmarks/release/comparisons.json) and [seventh reference panel](benchmarks/release/documents-c82.json) are separate records. Use `python -m superml benchmarks` to recompute the review totals, model comparisons and task medians from the local files. The [full verification](#reproduce) also checks 28 external files.
+
+## Lab Arena
+
+[Offline explorer](https://github.com/moti4k/superml/releases/download/v1.6.0/SuperML-1.6-Arena.html) · [All results and reproduction](benchmarks/system/arena16/README.md) · [Try your own task](benchmarks/system/ARENA.md)
+
+Four studies cover 60 public-data tasks and 108 split-level evaluations. They answer different questions. Twelve pilot tasks informed the design. These are small local comparisons, with no official competition ranking.
+
+| Controlled comparison | Tasks | Wins / ties / losses |
+|---|---:|---:|
+| Guarded search vs strong portfolio | 30 | 6 / 24 / 0 |
+| Guarded search vs Deep EDA 1.5 on supported tasks | 29 | 18 / 7 / 4 |
+| Guarded search vs randomized order | 30 | 4 / 23 / 3 |
+| Pilot history vs no history | 30 | 0 / 28 / 2 |
+| Codex council vs direct Codex, one bounded proposal each | 30 | 3 / 25 / 2 |
+| Arena vs a separately authored Codex program | 6 | 2 / 0 / 4 |
+| Arena vs Codex running Lab 1.5 | 6 | 3 / 1 / 2 |
+| Same five-trial cap, with vs without the new specialist | 12 | 6 / 6 / 0 |
+
+The tie band is ±0.5 points of symmetric loss reduction. The main comparison averaged +3.36 points (paired task bootstrap 95% interval +0.56 to +7.97) with a median of zero. New domain operators followed the authored comparison. On twelve further tasks the median change was +6.60 points. Two smooth regression tasks drive much of the mean. Hosts, prompts and compute differed between authored solutions and bounded choices. No result supports unconditional superiority or a comparison to a full-hour autonomous run.
+
+Run `python -m benchmarks.system.arena16.summary` and `python -m benchmarks.system.arena16.followup` to verify the archived comparisons. The [market sensitivity test](benchmarks/system/ARENA.md#execution-sensitivity) is separate from task counts.
 
 ## Deep EDA
 

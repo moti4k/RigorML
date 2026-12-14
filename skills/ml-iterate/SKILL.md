@@ -44,3 +44,7 @@ A stronger input representation can still remove a useful source of disagreement
 For a log-loss regression, test calibration on its own split before changing the representation. Check each failure's loss contribution. A floor relative to baseline probabilities can help with an explicit worst-case constraint and hurt mean loss. Compare its incremental effect against the same unguarded proposal. For a suspiciously easy task, compare a simple similarity baseline with a source-disjoint split before increasing model capacity.
 
 In a [classification audit](../../benchmarks/system/CALIBRATION.md), check the loss contributions of correct and incorrect reference decisions separately. A smaller mean loss can coexist with more confident mistakes. Report the numerator and denominator at a fixed confidence floor. Assess that tradeoff against the deployment use case.
+
+## Spend another fit only for an observable change
+
+Give each mechanism one trial before spending remaining time on improvement, novelty and cost. Use [Lab Arena](../../benchmarks/system/ARENA.md) to compare the adaptive schedule to a uniform one. Check whether a ranking change affected the selected predictions. If a family prior harms new tasks, disable its influence while keeping the evidence.

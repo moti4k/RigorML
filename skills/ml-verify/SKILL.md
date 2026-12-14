@@ -25,3 +25,7 @@ For [paper evidence](../../benchmarks/system/PAPERS.md), report structural check
 ## Verify a Deep EDA report
 
 Use `python -m superml eda verify DIRECTORY --expect RECEIPT` with the original digest stored separately. Confirm the selected policy, unit boundaries, predictor availability and the training masks behind external forecasts. Check `audit.policy` for the retained decision. `audit.attempt` can describe an explicitly rejected alternative. Keep confirmation data outside this run.
+
+## Replay a frozen decision
+
+Use `lab arena verify` with the externally stored receipt, original CSV and environment. Verify that changing the audit targets cannot change the chosen recipe. Check the original, strong starter and selected forecasts. For a time task perturb a later input and compare all earlier outputs. For a ranking task resample whole queries. Record partial or over-budget runs separately.

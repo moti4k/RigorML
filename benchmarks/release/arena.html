@@ -23,9 +23,10 @@ header .row{min-height:64px}.small{font-size:12px}.intro{margin:24px 0 16px}.int
 .hint{margin-top:10px}.mono{font-size:10px}footer{line-height:1.6}
 @media(max-width:840px){.grid,.hero{grid-template-columns:1fr}.wrap{padding:0 12px}.brand small{display:none}.hero{padding:20px}.intro h1{font-size:30px}
 #tasks button{max-width:125px}#tasks td{font-size:12px}article{padding:15px}#bar{margin-bottom:8px}.controls label{max-width:100%}.controls select{width:100%}}
+@media(max-width:540px){#tasks td:last-child,#tasks th:last-child{display:none}#tasks button{max-width:107px}.controls label{min-width:0}#split td,#split th{font-size:11px}}
 </style></head>
 <body><header><div class="wrap row"><div class="brand"><span class="logo"><i></i><i></i><i></i></span>SuperML <small>Lab Arena · 1.6</small></div>
-<select id="wave" aria-label="Study panel"><option value="confirm">30 confirmation tasks</option><option value="pilot">12 pilot tasks</option></select></div></header>
+<select id="wave" aria-label="Study panel"><option value="confirm">30 confirmation tasks</option><option value="pilot">12 pilot tasks</option><option value="extra">6 authored models</option><option value="transfer">12 transfer tasks</option></select></div></header>
 <main class="wrap"><div class="intro"><h1>Which changes earned their place?</h1>
 <p>Explore frozen predictions, decisions and rejected ideas. Each task counts once.</p></div>
 <div class="controls"><label><span>Comparison · candidate vs reference</span><select id="pair"></select></label>
@@ -37,11 +38,11 @@ header .row{min-height:64px}.small{font-size:12px}.intro{margin:24px 0 16px}.int
 <p>Choose a task to inspect its held scores. The filter only changes this list.</p>
 <div class="scroll"><table><thead><tr><th>Dataset</th><th>Domain</th><th>Change</th><th>Loss ↔ Gain</th></tr></thead><tbody id="tasks"></tbody></table></div></article>
 <article id="detail"><div class="cap">Decision record</div><h2 id="dataset" class="detail"></h2><p id="about"></p><div id="split"></div></article></div>
-<footer>Positive change favors the first method. Each change is 200 × (reference loss − candidate loss) / (reference loss + candidate loss), averaged over splits per task. The tie band is ±0.5 points. Intervals use 10,000 paired task resamples. For ranking, loss is 1 − NDCG@10. Random uses the mean loss of three orderings. Codex comparisons use one bounded nomination per task. The council used five calls per batch versus one direct call. No live leaderboard or trading results are measured here.</footer></main>
+<footer>Positive change favors the first method. Each change is 200 × (reference loss − candidate loss) / (reference loss + candidate loss), averaged over splits per task. The tie band is ±0.5 points. Intervals use 10,000 paired task resamples. For ranking, loss is 1 − NDCG@10. Random uses the mean loss of three orderings. Pilot and confirmation compare bounded Codex nominations. The extra panel includes actual code written independently, with unequal compute. Transfer tests a new specialist on different data. No live leaderboard or trading results are measured here.</footer></main>
 <script type="application/json" id="data">__REPORT__</script>
 <script>
 const $=id=>document.getElementById(id), src=JSON.parse($('data').textContent);
-const names={arena:'Guarded search',strong:'Strong start',eda15:'1.5 EDA',equal:'Round robin',open:'Open gate',stable:'Both halves',no_memory:'No memory',random:'Random order',linear:'Linear',boost:'Boosting',direct:'Direct Codex',first:'First offline',panel:'Council',direct_proposal:'Direct proposal',panel_proposal:'Council proposal',first_proposal:'Offline proposal'};
+const names={guarded:'With specialist',original:'Original schedule',specialist:'Specialist alone',codex:'Authored Codex',adaptive:'Arena offline',protected:'Protected Codex',lab15:'Lab 1.5',arena:'Guarded search',strong:'Strong start',eda15:'1.5 EDA',equal:'Round robin',open:'Open gate',stable:'Both halves',no_memory:'No memory',random:'Random order',linear:'Linear',boost:'Boosting',direct:'Direct Codex',first:'First offline',panel:'Council',direct_proposal:'Direct proposal',panel_proposal:'Council proposal',first_proposal:'Offline proposal'};
 const node=(tag,text,root,cl='')=>{let z=document.createElement(tag);z.textContent=text;z.className=cl;root.appendChild(z);return z};
 const points=x=>(x>.0001?'+':'')+x.toFixed(2), pretty=x=>x==null?'—':Number(x.toPrecision(6)).toString();
 let active='', current;
@@ -57,6 +58,15 @@ function details(n){
  headers.forEach(c=>node('th',c,r));
  const all=node('tbody','',t);items.forEach(values=>{const row=node('tr','',all);values.forEach(c=>node('td',c,row))})}
  table(['Seed','Choice','Candidate','Reference'],rows.map(r=>[r.seed,r.choices[a]||names[a],pretty(r.scores[a]),pretty(r.scores[b])]));
+ if($('wave').value==='extra'){
+ const r=rows[0];node('h3','Authored method',$('split'));node('p',r.authored,$('split'));
+ node('h3','Locked choices',$('split'));node('p','Lab 1.5 · '+r.choices.lab15+' · Arena · '+r.choices.panel+' · Challenger weight '+r.weight,$('split'));return
+ }
+ if($('wave').value==='transfer'){
+ node('h3','Additional mechanism',$('split'));node('p',rows[0].mechanism,$('split'));
+ table(['Seed','Without','With','Fit time'],rows.map(r=>[r.seed,r.choices.original,r.choices.guarded,r.seconds.toFixed(3)+' s']));
+ node('p','Five trials in each schedule. A specialist occupies the final slot in the second schedule.',$('split'));return
+ }
  for(const r of rows){
  node('h3','Guarded trials · seed '+r.seed,$('split'));
  table(['Parent','Change','Check gain','Audit score'],r.trials.map(t=>[t.parent,(t.selected?'✓ ':'')+t.id,t.check==null?'—':points(t.check*100)+'%',pretty(t.test)]));
@@ -85,6 +95,10 @@ function render(){
  }
  details(items.find(([n])=>n===active)?.[0]||items[0]?.[0]||'')
 }
-for(const key of Object.keys(src.confirm.comparisons))node('option',key.split('/').map(k=>names[k]).join('  vs  '),$('pair')).value=key;
+function pairs(){
+ $('pair').replaceChildren();names.panel=$('wave').value==='extra'?'Arena council':'Council';
+ for(const key of Object.keys(src[$('wave').value].comparisons))node('option',key.split('/').map(k=>names[k]).join('  vs  '),$('pair')).value=key;
+}
+$('wave').addEventListener('input',pairs);pairs();
 for(const k of ['wave','pair','order','query'])$(k).addEventListener('input',()=>{active='';render()});render();
 </script></body></html>

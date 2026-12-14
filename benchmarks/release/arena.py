@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 
 from benchmarks.system.arena16.summary import raw, summary, FROZEN
+from benchmarks.system.arena16.followup import additional, transfer
 from ml_system.deep_eda.view import compose
 
 
@@ -23,6 +24,7 @@ def data():
                               for t in r["trials"]]
             metrics["rows"].append(item)
         report[wave] = metrics
+    report.update(extra=additional(), transfer=transfer())
     return report
 
 

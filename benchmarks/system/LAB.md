@@ -1,5 +1,7 @@
 # SuperML Lab
 
+For a single local portfolio with domain starters and paired changes use [Lab Arena](ARENA.md). This page describes the two-branch workflow with isolated user scripts.
+
 [Results on 12 tasks](LAB-RESULTS.md) · [Retrieval](SEMANTIC.md) · [Diagnostics and routing](SPECIALISTS.md) · [Benchmark coverage](LAB-EXAMS.md)
 
 **Start with a working predictor. Test two independent alternatives. Keep a recoverable decision.**

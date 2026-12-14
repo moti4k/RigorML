@@ -189,6 +189,32 @@ class Arena(unittest.TestCase):
         with self.assertRaises(ValueError):
             probe(quotes, prints, 0, horizon_ms=-10)
 
+    def test_transfer_waveform_is_fold_local(self):
+        from ml_system.arena.models import Fold, Recipe
+        x = np.random.default_rng(16).normal(size=(140, 32))
+        df = pd.DataFrame(x, columns=[f"v{i:03}" for i in range(32)])
+        df["y"] = (x[:, 0] > 0).astype(int)
+        d = Design(df, Contract("y", "classification", "iid"))
+        pred = Fold(d, d.search, d.check, "waveform", 12).predict(Recipe("specialist"))
+        df.loc[d.audit, "v001"] = 1.e8
+        other = Design(df, d.spec)
+        np.testing.assert_allclose(pred, Fold(other, other.search, other.check, "waveform", 12).predict(
+            Recipe("specialist")))
+        candidates = start(d, "waveform", family="waves", specialist=True)
+        result, z = run(Bank(d, candidates), trials=4)
+        self.assertEqual(result["trials"][-1]["id"], "transfer-specialist")
+        np.testing.assert_allclose(pred, z["transfer-specialist"][:len(d.check)])
+
+    def test_transfer_size_limit(self):
+        d = Design(regression(), Contract("y", "regression", "iid"))
+        with self.assertRaises(ValueError):
+            start(d, "waveform", family="waves", specialist=True)
+
+    def test_followup(self):
+        from benchmarks.system.arena16.followup import additional, transfer
+        self.assertEqual(additional()["comparisons"]["panel/codex"]["losses"], 4)
+        self.assertEqual(transfer()["comparisons"]["guarded/original"]["wins"], 6)
+
     def test_archive(self):
         p = summary("confirm")
         self.assertEqual((p["tasks"], p["splits"]), (30, 57))

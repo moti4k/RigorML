@@ -63,3 +63,7 @@ For tabular data, follow the [investigation workflow](../../benchmarks/system/IN
 When the eligible catalogue fits the context, compare reading every card against a shortlist. Export with `python -m superml readall "question" --exclude SLUG --output reading.json`. Give the reader just the request and instructions. Check cited sources and unmet requirements after decoding. Keep abstention possible. Use neural pruning only after verifying candidate recall on representative tasks. A ranking improvement still needs a downstream comparison at the same fit budget. See the [reading experiment](../../benchmarks/system/READERS.md).
 
 For an independent idea, translate a distant mechanism into an exact operator with a measurable signature, availability time, a failure condition and an ablation that removes only that operator. In Lab use `--analogy` on A and consider `--read-all` on B with an explicit hosted engine. Preserve A's separation from external ideas. Prior exposure and a plausible analogy do not establish novelty.
+
+## Convert a source into an experiment
+
+Compare a retrieved method, a diagnosis from held-out training errors and an independent analogy. Freeze the original first. Give only the research branch the bibliography and failure history. Trace the source to one executable change, expected observation and a paired refutation test. The [Arena study](../../benchmarks/system/arena16/PROTOCOL.md) separates retrieval, training, selection and improvement.

@@ -8,6 +8,7 @@ Start with the task and the cost of a wrong answer. Ask your agent to write down
 
 | I have… | What to do next |
 |---|---|
+| A labeled CSV and a limited time budget | [Lab Arena](benchmarks/system/ARENA.md) trains and compares a portfolio, checks interventions, seals the decision and replays its forecasts. |
 | Labeled rows or out-of-fold predictions | [Locate recurring errors and test one feature change](benchmarks/system/DEEP-EDA.md). Keep a separate final evaluation. |
 | A set of possible approaches | [Separate independent design, source reading and ranking](benchmarks/system/IDEAS.md). Try the [feedback example](examples/ideas) and keep your initial solution. |
 | A problem statement | [Plan a source review](skills/ml-research/references/fieldwork.md) and register a separate first attempt. |
@@ -48,6 +49,10 @@ Pick a policy before opening the results. Use the original reference for a paire
 ## Improve a first attempt
 
 [Read a mechanism and its limitations](benchmarks/system/PAPERS.md), register the smallest informative experiment and preserve the first predictions. For independent table rows or complete time series labels, [try the classification workflow](benchmarks/system/REPAIR.md). For short-horizon prices, [stress-test a recorded quote stream](benchmarks/system/CROSSING.md). Use a separate chronological or grouped protocol for repeated observations.
+
+## Compare a local portfolio
+
+Run `python -m superml lab arena --help`. Copy the [example card](examples/arena/card.json) or follow the [machine workflow](examples/arena/workflow.json). Use `--stop freeze` to export a receipt before scoring. A time split requires actual feature availability at each prediction. Supply complete slates for ranking. Keep agent calls, specialist fits and history-based reordering opt-in. The [decision guide](benchmarks/system/ARENA.md) covers controls, new rows and paired uncertainty. For an unrestricted agent-written pipeline continue to Lab below.
 
 ## Run independent experiments
 

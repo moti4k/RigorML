@@ -49,3 +49,7 @@ Use `python -m superml effects --direction worse` to include reported failures. 
 ## Audit candidate features
 
 Keep hidden labels closed. For development tables use [Deep EDA](../../benchmarks/system/DEEP-EDA.md) with the competition's real split unit. Check each interacting pair against both marginal features. Re-evaluate the selected change under the official metric on a separate fold before promotion. Preserve losses and ties.
+
+## Test the value of the search
+
+Keep source-family exclusions active while drafting the original. Record which ideas actually change the final prediction. Compare against a strong portfolio and multiple random orderings at the same proposal cap. Count a task once across seeds. Preserve losses and the worst failure. See the [paired study](../../benchmarks/system/ARENA.md).

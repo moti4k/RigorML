@@ -18,7 +18,7 @@
 
 Сначала агент выясняет, что было известно к моменту прогноза. Затем он выбирает разбиение по клиентам или времени, сохраняет исходную модель и сравнивает варианты на одинаковых примерах. В итоге можно увидеть, какая модель выбрана, чем обоснован выбор и как повторить эксперимент.
 
-**[SuperML 1.5](https://github.com/moti4k/superml/releases/tag/v1.5.0)** &nbsp;·&nbsp; [Глубокий анализ данных](benchmarks/system/DEEP-EDA.md) &nbsp;·&nbsp; [Отчёт по 62 задачам](https://github.com/moti4k/superml/releases/download/v1.5.0/SuperML-1.5-study.html) &nbsp;·&nbsp; [Для агента](examples/eda/workflow.json)
+**[SuperML 1.6](https://github.com/moti4k/superml/releases/tag/v1.6.0)** &nbsp;·&nbsp; [Lab Arena](benchmarks/system/ARENA.md) &nbsp;·&nbsp; [Интерактивный отчёт](https://github.com/moti4k/superml/releases/download/v1.6.0/SuperML-1.6-Arena.html) &nbsp;·&nbsp; [Инструкция для агента](examples/arena/workflow.json)
 
 ## Как начать
 
@@ -56,6 +56,21 @@ python -m superml audit .superml-runs/demo/run
 В нашем прогоне обе модели получили **RMSE 53,2042** на 111 отложенных строках. После экспорта прогнозы воспроизвелись точно. Результат и затраты лежат в `.superml-runs/demo/run/result.json`. Повторный запуск проверяет результат без повторения восьми обучений.
 
 [Свой CSV](GUIDE.md#your-first-dataset) · [Форматы входных данных](GUIDE.md#choose-an-adapter) · [Изоляция данных](GUIDE.md#data-boundaries)
+
+## Сравнить модели и проверить улучшение
+
+[Lab Arena](benchmarks/system/ARENA.md) обучает стартовые модели, проверяет идеи из анализа ошибок, исследований и аналогий, затем воспроизводит выбранный прогноз и резервный вариант. Поддерживаются таблицы, короткие тексты, полные сигналы, небольшие растровые изображения, прогноз на один шаг и ранжирование. По умолчанию всё работает локально.
+
+```bash
+python examples/arena/make.py .superml-runs/batches
+python -m superml lab arena run .superml-runs/batches/run .superml-runs/batches/train.csv examples/arena/card.json
+```
+
+Откройте `.superml-runs/batches/run/report.html`. В [карточке задачи](examples/arena/card.json) задаются единица прогноза, доступные признаки, метрика и бюджет. [Как получить прогнозы для новых строк](benchmarks/system/ARENA.md#run-one-job).
+
+**Что получилось на новых данных?** На 30 задачах строгий отбор дал шесть улучшений относительно сильного старта. Ещё 24 результата остались в пределах допуска. Когда на шести дополнительных задачах Codex сам написал код, Arena выиграла дважды и уступила четыре раза. Мы разобрали эти решения и добавили отдельную проверку специализированной модели. При одинаковом числе попыток на 12 других задачах она дала шесть улучшений и шесть ничьих. В [исследовании](benchmarks/system/arena16/README.md) есть каждое разбиение, затраты и неудачные попытки.
+
+[![Сравнение моделей на 60 задачах в четырёх отдельных исследованиях](assets/lab-arena.png)](https://github.com/moti4k/superml/releases/download/v1.6.0/SuperML-1.6-Arena.html)
 
 ## Найти полезное изменение модели
 
