@@ -5,6 +5,8 @@ description: Rank the next ML experiments from prior results, uncertainty, and d
 
 # Choose the next experiment
 
+Check your best fixed specialist alongside the original. For independent numeric binary rows use [a resumable search](../../benchmarks/system/LOOPS.md). For complete independent binary waveforms use the protected waveform control. Probe choices at fixed budgets without consulting the test set. When a policy appears unchanged, run `python -m superml lineage REGISTRY` and check which menus, selected models and predictions actually changed. A repeated ordering of the same trials offers little evidence about new mechanisms. Treat meta-learning as a trial priority until its out-of-family advantage is measured.
+
 Read the latest experiment journal, evaluator, and strongest related controls. Identify what the current evidence rules out and what remains confounded. Check that offline scores, public results, and full-fit diagnostics are being compared on compatible data and metrics.
 
 Rank up to three mechanisms. For each, provide the hypothesis, a matched control, one isolated change, the expected result, the alternative explanation, and the cheapest falsifiable check. Prefer tests of data or measurement when a split or metric mismatch could account for the regression. Keep final confirmation independent of configuration search.

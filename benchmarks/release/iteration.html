@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>SuperML · Does longer search help?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:#152842;font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1130px;margin:auto;padding:0 28px}header{color:#f5fbff;background:#0d2136;border-top:5px solid #53dabc;padding:26px 0 42px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.05em;line-height:1.07;margin:32px 0 14px}
+h2{font-size:26px;letter-spacing:-.04em}h3{font-size:17px}p{color:#53657a;max-width:80ch}header p{color:#c3d5e5}
+nav,.flex,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav strong{font-size:23px;letter-spacing:-1px}nav b{color:#69e8cb}small,.tag{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+nav small{color:#9bc6d8}.tag{color:#137664}section{margin:32px 0}.card{border:1px solid #dfe5ec;border-radius:16px;background:white;padding:22px;margin-top:16px}
+select{font:inherit;background:white;padding:7px 10px;color:inherit;border:1px solid #c5d0df;border-radius:8px}label{font-size:14px;color:#40546c;display:inline-flex;align-items:center;gap:7px}input{accent-color:#147d69}
+#metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}#metrics div{background:#eef7f6;padding:14px 18px;border-radius:10px}
+#metrics strong{font-size:clamp(21px,4vw,36px);display:block;letter-spacing:-.04em;line-height:1.25}#metrics small{color:#496d6a}
+.keys{justify-content:center;gap:22px;color:#44536a;font-size:13px}.keys b{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+svg{display:block;width:100%;margin:12px 0 0}text{font:14px system-ui;fill:#526583}
+.overflow{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+thead{color:#627489;font-size:13px}td,th{border-bottom:1px solid #e6ebf0;padding:10px 12px;text-align:right}td:first-child,th:first-child{text-align:left;padding-left:0}tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f6f9fc}.sub{font-size:14px;margin-top:10px}.up{color:#0a7865}.down{color:#a63a25}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid p{margin:9px 0;font-size:15px}
+footer{padding:12px 0 36px;color:#53657a;font-size:14px}a{color:#0d6f62}button:focus,select:focus{outline:3px solid #82ddc9}
+@media(max-width:680px){main,header>div{padding:0 14px}.card{padding:14px}.grid{grid-template-columns:1fr;gap:0}#metrics{gap:5px}#metrics div{padding:9px}#metrics small{font-size:10px;letter-spacing:0}td,th{padding:9px}.keys{gap:9px}text{font-size:20px}}
+@media print{body{background:white}header{background:white;color:#142847}header p{color:#54657b}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div><nav><strong><b>∿</b> SuperML</strong><small>Research notes &nbsp; / &nbsp; 1.3.0</small></nav>
+<h1>Does longer search help?</h1>
+<p>Follow the same search at four budgets. Explore when a specialist wins, when search catches up and when a later choice gives back an earlier gain.</p>
+</div></header>
+<main>
+<section>
+<div class="flex"><div><div class="tag">01 &nbsp; / &nbsp; Search budget</div><h2>Held balanced accuracy</h2></div>
+<label>Data <select id="panel"><option value="tabular">Feature selection · 4 tasks</option><option value="series">Waveform classification · 5 tasks</option></select></label></div>
+<div class="card">
+<div class="flex">
+<label>View <select id="task"></select></label>
+<label>Seed <select id="seed"><option value="">All three</option><option>173</option><option>421</option><option>877</option></select></label>
+<label><input id="copies" type="checkbox" disabled>Exclude exact train copies</label>
+</div>
+<div id="metrics" aria-live="polite"></div>
+<div id="legend" class="keys"></div>
+<svg id="chart" viewBox="0 0 850 220" role="img" aria-label="Balanced accuracy percentages at 1, 4, 8 and 16 trials. Full values appear in the table."></svg>
+<div class="overflow"><table id="numbers"></table></div>
+<p class="sub" id="caption"></p>
+</div>
+<p class="sub">Means give each task equal weight after averaging its seeds. Seeds share evaluation examples. Public validation scores and archive tests are distinct from hidden leaderboard results.</p>
+</section>
+<section>
+<div class="tag">02 &nbsp; / &nbsp; Learning between tasks</div><h2>Which changes reached the predictions?</h2>
+<div class="card"><div class="overflow"><table id="lineage"></table></div>
+<p class="sub">Five paired tasks per change. The coordination update helped on three, but its lower bootstrap bound fell short of the required margin. The replay retained all four prior policies.</p></div>
+<div class="card"><h3>Which method should run first?</h3>
+<div class="overflow"><table id="routing"></table></div>
+<p class="sub">A method advisor learned from 64 prior tasks. It stays advisory after a retrospective check on 36 others. The adaptive route pays for further local training.</p></div>
+</section>
+<section>
+<div class="tag">03 &nbsp; / &nbsp; Market data</div><h2>What survives a slower clock?</h2>
+<div class="grid">
+<div class="card"><div class="flex"><h3>Polymarket · BTC</h3><label>Delay<select id="lag"><option value="250">250 ms</option><option value="550">550 ms</option></select></label></div>
+<p id="queue"></p><div class="overflow"><table id="marks"></table></div><p>Snapshots cannot establish real priority or fills. Each delay conditions on a different usable population. No money or live accounts were involved.</p></div>
+<div class="card"><h3>Bybit flow → Binance midpoint</h3><p>33,731 later observations. Lower mean squared error is better. Extra delay removes the small initial gain.</p>
+<div class="overflow"><table id="venues"></table></div><p>Squared basis points over one second after 250 ms. Costs and executions would require separate evidence.</p></div>
+</div></section>
+<footer>SuperML 1.3.0 · This page works offline. <a href="https://github.com/moti4k/superml/blob/v1.3.0/benchmarks/system/LOOPS.md">Methods, limitations and source files ↗</a></footer>
+</main>
+<script>
+"use strict";
+const D=__RESULTS__;
+const el=id=>document.getElementById(id), pct=n=>(100*n).toFixed(2)+"%", average=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const delta=d=>(d>1e-10?"+":"")+(100*d).toFixed(2);
+function table(id,head,rows){
+ const row=(items,t)=>"<tr>"+items.map(s=>"<"+t+">"+s+"</"+t+">").join("")+"</tr>";
+ el(id).innerHTML="<thead>"+row(head,"th")+"</thead><tbody>"+rows.map(r=>row(r,"td")).join("")+"</tbody>";
+}
+function refresh(){
+ const k=el("panel").value;
+ el("task").innerHTML='<option value="">All tasks</option>'+Object.keys(D[k].tasks).map(n=>"<option>"+n+"</option>").join("");
+ el("copies").disabled=k!=="series"; draw();
+}
+function draw(){
+ const name=el("task").value, seed=el("seed").value, k=el("panel").value, w=k==="series", data=D[k];
+ const mask=el("copies").checked&&w?"distinct":"all";
+ const entries=Object.entries(data.seeds).filter(([id])=>(!name||id.startsWith(name+"-"))&&(!seed||id.endsWith("-"+seed)));
+ const keys=w?["selected_"+mask,"candidate_"+mask,"base_"+mask]:["guarded","greedy"];
+ const labels=w?["Protected","Generic","Specialist"]:["Guarded","Greedy"];
+ const colors=["#087c6c","#7653bc","#bf601d"];
+ const vals=keys.map(key=>D.budgets.map((_,i)=>average(entries.map(([,r])=>r[key][r[key].length===1?0:i]))));
+ el("legend").innerHTML=labels.map((v,i)=>'<span><b style="background:'+colors[i]+'"></b>'+v+'</span>').join("");
+ el("metrics").innerHTML=[["1 trial",pct(vals[0][0])],["16 trials",pct(vals[0][3])],["8 → 16 · pp",delta(vals[0][3]-vals[0][2])]].map(([a,b])=>"<div><small>"+a+"</small><strong>"+b+"</strong></div>").join("");
+ const low=Math.max(0,Math.floor(Math.min(...vals.flat())*100-1)),hi=Math.min(100,Math.ceil(Math.max(...vals.flat())*100+1));
+ const x=i=>84+232*i, y=v=>172-145*(v*100-low)/(hi-low);
+ let graph="";
+ for(let i=0;i<4;i++){let ypos=172-145*i/3;graph+='<path stroke="#dde5ee" d="M75 '+ypos+'H801"/><text x="66" y="'+(ypos+5)+'" text-anchor="end">'+(low+(hi-low)*i/3).toFixed(1)+'%</text><text x="'+x(i)+'" y="207" text-anchor="middle">'+D.budgets[i]+(i?' trials':' trial')+'</text>';}
+ for(let j=vals.length-1;j>=0;j--){
+  graph+='<polyline points="'+vals[j].map((v,i)=>x(i)+","+y(v)).join(" ")+'" fill="none" stroke="'+colors[j]+'" stroke-width="'+(j?2.5:4)+'" '+(j?'stroke-dasharray="7 6"':"")+'/>';
+  graph+=vals[j].map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(j?7:4)+'" fill="'+colors[j]+'"><title>'+labels[j]+" · "+pct(v)+'</title></circle>').join("");
+ }
+ el("chart").innerHTML=graph;
+ table("numbers",["Selection",...D.budgets.map(n=>n===1?"1 trial":n+" trials")],labels.map((n,i)=>[n,...vals[i].map(pct)]));
+ el("caption").textContent=w?"The protected path also fits the specialist. Ten WormsTwoClass test examples repeat training features. The exclusion toggle removes those rows.":"The two policies choose among identical trials. FLAML on this view scored "+pct(average(entries.map(([,r])=>r.flaml[0])))+" with a 16-trial cap and a separate search space. Runtime was unmatched.";
+}
+function queue(){
+ const q=D.queue[el("lag").value],c=q.counts[1],g=q.grade;
+ el("queue").textContent=c.at_risk+" usable of "+c.grids+" grids in 24 later windows. "+c.touched+" saw a touch. Only "+c.depleted+" met the displayed-queue proxy.";
+ table("marks",["Measure","Observed"],[["Negative markouts",g.negative_markouts+" / "+g.markouts],["Prior Brier",g.prior.brier.toFixed(6)],["Model Brier",g.model.brier.toFixed(6)]]);
+}
+el("panel").onchange=refresh;["copies","task","seed"].forEach(n=>el(n).onchange=draw);el("lag").onchange=queue;
+refresh();queue();
+table("lineage",["Change","Pairs","New menu","New choice","New predictions","Changed score"],D.trace.map(({level,changes:c})=>[level,c.pairs,c.menu,c.final,c.predictions,c.score]));
+table("routing",["Accuracy","Tasks","First linear","Learned pick","Fixed","Adaptive"],["table","series","all"].map(n=>{let r=D.routing[n];return [n,r.n,...["linear","learned","fixed","adaptive"].map(k=>pct(r.means[k]))]}));
+table("venues",["Added lag","Local","With flow"],Object.entries(D.venues).map(([k,r])=>[k+" ms",r.local.mse.toFixed(6),r.combined.mse.toFixed(6)]));
+</script>
+</body>
+</html>

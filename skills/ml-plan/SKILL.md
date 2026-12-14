@@ -5,6 +5,8 @@ description: Design ML training and deployment workflows with explicit data boun
 
 # Plan an ML workflow
 
+Start the independent and [research](../ml-research/references/fieldwork.md) branches before selecting mechanisms. Record what a stronger existing model already solves. For missing or thin data compare free, collected, partner and licensed routes on the relevant observation unit. Require an untouched evaluation sample before claiming gains. Never infer permission to purchase or disclose data.
+
 - Define the task contract: target, metric and aggregation, expected deployment behavior, data availability, compute, and limits.
 - Inspect existing data, code and baselines. Specify the split unit and fit-only operations. Include chronology and overlap handling when observations are dependent. Keep confirmation data out of tuning.
 - Start with a simple baseline. Sequence the smallest experiments that reduce uncertainty, with explicit controls, seeds, resource caps, checkpoints, and promotion or stop criteria.

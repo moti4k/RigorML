@@ -5,6 +5,10 @@ description: Choose the next step for an ML task, from data inspection and resea
 
 # Use SuperML
 
+## Start every new task with a research branch
+
+Use the [research protocol](../ml-research/references/fieldwork.md) on every new ML problem. Give the research branch the task constraints and public keywords. Keep a separate original solution sealed before sharing retrieved methods. Check coverage again after EDA and after the first failure. Respect exclusions, offline requests and the available time. If data are missing, propose several ways to acquire a useful sample, the minimum viable schema and what would make a paid sample worth testing. Never buy or upload anything by default.
+
 Read the relevant skill for the current task. Start by checking the repository's existing evaluator, experiment history, and constraints.
 
 | Task | Skill |
