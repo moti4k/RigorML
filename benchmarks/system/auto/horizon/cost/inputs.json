@@ -1,0 +1,122 @@
+[
+  {
+    "name": "coil2000_insurance_policies",
+    "task": 363624,
+    "dataset": 46916,
+    "label": "CC BY 4.0",
+    "source": "https://doi.org/10.24432/C5630S",
+    "target": "MobileHomePolicy",
+    "sha256": {
+      "pq": "0ee5db0a99138321d9384ffc3db18e068da6a9f215ab7922bc7f0bc2f18b6796",
+      "arff": "2049b946c8bf721f13648788585a90a0e5d8ced04377c32a053e75c1145fd6fc"
+    }
+  },
+  {
+    "name": "credit_card_clients_default",
+    "task": 363627,
+    "dataset": 46919,
+    "label": "CC BY 4.0",
+    "source": "https://doi.org/10.24432/C55S3H",
+    "target": "DefaultOnPaymentNextMonth",
+    "sha256": {
+      "pq": "b49c5ab1e36de1a512f30523be95e996070327acf79d503745686bcdf2fc6e77",
+      "arff": "b7c08e2d431bd2a702a45dce759ccb77b73f41a43fc9eb57bb9b22a1aaca8074"
+    }
+  },
+  {
+    "name": "in_vehicle_coupon_recommendation",
+    "task": 363681,
+    "dataset": 46937,
+    "label": "CC BY 4.0",
+    "source": "https://doi.org/10.24432/C5GS4P",
+    "target": "AcceptCoupon",
+    "sha256": {
+      "pq": "283ffe518c4d0f7ff119896002716d64de4962c4346aec752a128bc92d644962",
+      "arff": "a9c6a3170aaabae73b91ca31f2b38f3dc7ae9da2de9c6e2074c6eee8de2ae19e"
+    }
+  },
+  {
+    "name": "maternal_health_risk",
+    "task": 363685,
+    "dataset": 46941,
+    "label": "CC BY 4.0",
+    "source": "https://doi.org/10.24432/C5DP5D",
+    "target": "RiskLevel",
+    "sha256": {
+      "pq": "d9697e031fb0e3db02f3f62445ebbfdb15baff56c8cc2bc75520a4deaba83bc4",
+      "arff": "40cb502bf5c780c9a851c304dd75cdeac689aa1532a3820f44f44de442c3ad4c"
+    }
+  },
+  {
+    "name": "online_shoppers_intention",
+    "task": 363691,
+    "dataset": 46947,
+    "label": "CC BY 4.0",
+    "source": "https://doi.org/10.24432/C5F88Q",
+    "target": "Revenue",
+    "sha256": {
+      "pq": "0c2e251ee858a9fade1822ba109f9e1ae70fdf0c7ebd76e5ff5d290d0b48e580",
+      "arff": "cf202c1ffa252c774e9a391b6babded7afd5a7060edb7c2cb090b3f9c021cdef"
+    }
+  },
+  {
+    "name": "polish_companies_bankruptcy",
+    "task": 363694,
+    "dataset": 46950,
+    "label": "CC BY 4.0",
+    "source": "https://doi.org/10.24432/C5F600",
+    "target": "company_bankrupt",
+    "sha256": {
+      "pq": "afe5fcf497e005cd4da0e6c36ce87e899f8b3080abe53b0e52f6e6d92f3d24e1",
+      "arff": "b7a25dd575855d96d4359c8db09a339b6f675b2fd7cdc4dd4fd4bb79e5c34890"
+    }
+  },
+  {
+    "name": "seismic-bumps",
+    "task": 363700,
+    "dataset": 46956,
+    "label": "CC BY 4.0",
+    "source": "https://doi.org/10.24432/C5W902",
+    "target": "HighEnergySeismicBump",
+    "sha256": {
+      "pq": "907dfa3a1301742a86bd6d3e2901814d8f50489567530ce99429a4002c426a4b",
+      "arff": "ad73cb9e0154acd1dec4746e44fc0c1789f50caec50497eeffe664f7d9020f2f"
+    }
+  },
+  {
+    "name": "students_dropout_and_academic_success",
+    "task": 363704,
+    "dataset": 46960,
+    "label": "CC BY 4.0",
+    "source": "https://doi.org/10.24432/C5MC89",
+    "target": "AcademicOutcome",
+    "sha256": {
+      "pq": "37fb1767ab33ed77c316eae266e9f868f90d923af0ce68a4137e5e80b71c14ec",
+      "arff": "a5008b6d840b309c82cb7a8c5f246bd04567afad492f15594868055132dd44fe"
+    }
+  },
+  {
+    "name": "taiwanese_bankruptcy_prediction",
+    "task": 363706,
+    "dataset": 46962,
+    "label": "CC BY 4.0",
+    "source": "https://doi.org/10.24432/C5004D",
+    "target": "Bankrupt",
+    "sha256": {
+      "pq": "0c39553394605c0807d94797ec59b9ac7cb1ab88be24b31bfe2f284a752ba55d",
+      "arff": "804e833ff8344336975f98066e95694de58891f91a84bea69ca6d1ebd08d6537"
+    }
+  },
+  {
+    "name": "website_phishing",
+    "task": 363707,
+    "dataset": 46963,
+    "label": "CC BY 4.0",
+    "source": "https://doi.org/10.24432/C5B301",
+    "target": "WebsiteType",
+    "sha256": {
+      "pq": "c7879d5e9acb671441ad4014ca09ebd40ef5b74edee740b31fbde7f593312a0a",
+      "arff": "aef0c87787ad12fd6673925f56747396b8177c274850e5603b4c65071c44ee12"
+    }
+  }
+]
