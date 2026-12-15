@@ -1,0 +1,72 @@
+{
+  "229_pwLinear": {
+    "sha256": "b815690f48bb9680c2c997c9190b826099d93178f6d948c2b525b44b3672f0c1",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/229_pwLinear/229_pwLinear.tsv.gz",
+    "task": "regression"
+  },
+  "505_tecator": {
+    "sha256": "4a2bfb8dd7b1b617c1d7ffe8ae85a3dade9178e5d5dd6aa049189843321e1ff3",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/505_tecator/505_tecator.tsv.gz",
+    "task": "regression"
+  },
+  "breast_cancer": {
+    "sha256": "29e767fa6b55442918c0fc8e9bc5648ef071f4b76278f69a2f3dbbb8ca731a25",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/breast_cancer/breast_cancer.tsv.gz",
+    "task": "classification"
+  },
+  "bupa": {
+    "sha256": "169f66e07a933521e65fbcc4bdfeb1a2ad942441ae0aa48480fcb0a8e78e37a7",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/bupa/bupa.tsv.gz",
+    "task": "classification"
+  },
+  "dermatology": {
+    "sha256": "c8852ba546e92249debecd9a897cda3f94fd10872fa13c62eb14ab40e279166e",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/dermatology/dermatology.tsv.gz",
+    "task": "classification"
+  },
+  "haberman": {
+    "sha256": "2f44ac12e09d2fd09d9ac70231cecbfbc333356339dec0509ad1ed96e36e94c0",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/haberman/haberman.tsv.gz",
+    "task": "classification"
+  },
+  "mushroom": {
+    "sha256": "d8daa6822f14604f8567a5a8e5dfa93db6c383cf01aac01812c0ebdce3ab158a",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/mushroom/mushroom.tsv.gz",
+    "task": "classification"
+  },
+  "new_thyroid": {
+    "sha256": "7164f21d0c4a5bd5fdfcab5918cd1e070314750bdfab0b9a32c2c7f1b3df5e87",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/new_thyroid/new_thyroid.tsv.gz",
+    "task": "classification"
+  },
+  "optdigits": {
+    "sha256": "b70b7ac68a54d1ccd41bd24f11324c3af96b67541791fb9d8684cbdf151533c3",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/optdigits/optdigits.tsv.gz",
+    "task": "classification"
+  },
+  "penguins": {
+    "sha256": "416c13c9349eba384c5af4711f77a7761ffebcef23cb7e780f65172827b29087",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/penguins/penguins.tsv.gz",
+    "task": "classification"
+  },
+  "prnn_synth": {
+    "sha256": "6f1e38ad833f935f34dea145a8a8c3932f0ea3e56e38305b09f064f7e68d0ab4",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/prnn_synth/prnn_synth.tsv.gz",
+    "task": "classification"
+  },
+  "segmentation": {
+    "sha256": "980ba4342d2fe489793cc3431678318f8d1467fe6bf6a687eb18bfc2267a049f",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/segmentation/segmentation.tsv.gz",
+    "task": "classification"
+  },
+  "sonar": {
+    "sha256": "64378cabaecdb50e2e1e644c1d6bc359f0627ebe313870ad09e1e41ed972529b",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/sonar/sonar.tsv.gz",
+    "task": "classification"
+  },
+  "wine_recognition": {
+    "sha256": "56f5ba3f3ba78f6e522a13e5a97e03ff28cf9fa4107021b22b932f6d4064c145",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/wine_recognition/wine_recognition.tsv.gz",
+    "task": "classification"
+  }
+}

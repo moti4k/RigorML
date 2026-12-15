@@ -1,0 +1,337 @@
+{
+  "choices": "ea325759f1c2f71bd807fb881f5022e0b4b16909c29b72cb6c123959a4d0cb73",
+  "evaluation": "af74eb957f914b2e3d51b4db6ab7cbbc211ee6c3f6bcc9d48a25cefaf33e57af",
+  "results": {
+    "brier": 0.10160018265830295,
+    "contrasts": {
+      "cheapest": {
+        "interval": [
+          -0.03604386320623375,
+          -0.003458581087829682
+        ],
+        "mean": -0.018347973302241426
+      },
+      "fixed": {
+        "interval": [
+          -0.011347326558632829,
+          0.15120198280223596
+        ],
+        "mean": 0.04721714448134388
+      },
+      "history": {
+        "interval": [
+          -0.03604386320623375,
+          -0.003458581087829682
+        ],
+        "mean": -0.018347973302241426
+      }
+    },
+    "decision": "hold",
+    "fixed_p10": 0.09571428571428568,
+    "gradable": 28,
+    "policies": {
+      "card": {
+        "extra_ms": 0,
+        "losses": 0,
+        "mean": 0.0,
+        "repeats": 0,
+        "ties": 14,
+        "wins": 0
+      },
+      "cheapest": {
+        "extra_ms": 44582,
+        "losses": 2,
+        "mean": 0.0737498334795587,
+        "repeats": 26,
+        "ties": 8,
+        "wins": 4
+      },
+      "coverage": {
+        "extra_ms": 47198,
+        "losses": 1,
+        "mean": 0.055401860177317276,
+        "repeats": 15,
+        "ties": 11,
+        "wins": 2
+      },
+      "fixed": {
+        "extra_ms": 47285,
+        "losses": 2,
+        "mean": 0.0081847156959734,
+        "repeats": 9,
+        "ties": 10,
+        "wins": 2
+      },
+      "history": {
+        "extra_ms": 44582,
+        "losses": 2,
+        "mean": 0.0737498334795587,
+        "repeats": 26,
+        "ties": 8,
+        "wins": 4
+      },
+      "unlimited": {
+        "extra_ms": 95502,
+        "losses": 2,
+        "mean": 0.0737498334795587,
+        "repeats": 28,
+        "ties": 8,
+        "wins": 4
+      }
+    }
+  },
+  "rows": [
+    {
+      "brier": 0.03431081373152066,
+      "card": 2.1662172042829155,
+      "event": false,
+      "id": "229_pwLinear-2911",
+      "quality": 2.1662172042829155,
+      "seed": 2911,
+      "task": "229_pwLinear"
+    },
+    {
+      "brier": 0.03418382685088445,
+      "card": 1.7738806214988159,
+      "event": false,
+      "id": "229_pwLinear-2912",
+      "quality": 1.7738806214988159,
+      "seed": 2912,
+      "task": "229_pwLinear"
+    },
+    {
+      "brier": 0.05179242191629958,
+      "card": 1.1462062635072414,
+      "event": false,
+      "id": "505_tecator-2911",
+      "quality": 0.94068109394188,
+      "seed": 2911,
+      "task": "505_tecator"
+    },
+    {
+      "brier": 0.05260827224118564,
+      "card": 1.1661860772574406,
+      "event": false,
+      "id": "505_tecator-2912",
+      "quality": 1.1661860772574406,
+      "seed": 2912,
+      "task": "505_tecator"
+    },
+    {
+      "brier": 0.004900148816089143,
+      "card": 0.5061574806574275,
+      "event": false,
+      "id": "breast_cancer-2911",
+      "quality": 0.5061574806574275,
+      "seed": 2911,
+      "task": "breast_cancer"
+    },
+    {
+      "brier": 0.004950423293605463,
+      "card": 0.5527633555064333,
+      "event": false,
+      "id": "breast_cancer-2912",
+      "quality": 0.5527633555064333,
+      "seed": 2912,
+      "task": "breast_cancer"
+    },
+    {
+      "brier": 0.005429637353572773,
+      "card": 0.6283825617644215,
+      "event": false,
+      "id": "bupa-2911",
+      "quality": 0.6283825617644215,
+      "seed": 2911,
+      "task": "bupa"
+    },
+    {
+      "brier": 0.005327861692480508,
+      "card": 0.7226337992054175,
+      "event": false,
+      "id": "bupa-2912",
+      "quality": 0.7226337992054175,
+      "seed": 2912,
+      "task": "bupa"
+    },
+    {
+      "brier": 0.006983952835876483,
+      "card": 0.09914231226825468,
+      "event": false,
+      "id": "dermatology-2911",
+      "quality": 0.09914231226825468,
+      "seed": 2911,
+      "task": "dermatology"
+    },
+    {
+      "brier": 0.007466275482993321,
+      "card": 0.0723208050062649,
+      "event": false,
+      "id": "dermatology-2912",
+      "quality": 0.0723208050062649,
+      "seed": 2912,
+      "task": "dermatology"
+    },
+    {
+      "brier": 0.00529528178408125,
+      "card": 0.6371940559320464,
+      "event": false,
+      "id": "haberman-2911",
+      "quality": 0.6371940559320464,
+      "seed": 2911,
+      "task": "haberman"
+    },
+    {
+      "brier": 0.005261503328749363,
+      "card": 0.5090839549323101,
+      "event": false,
+      "id": "haberman-2912",
+      "quality": 0.5167995302582724,
+      "seed": 2912,
+      "task": "haberman"
+    },
+    {
+      "brier": 0.838402894637543,
+      "card": 0.0021182324294974427,
+      "event": true,
+      "id": "mushroom-2911",
+      "quality": 0.00040051601829472496,
+      "seed": 2911,
+      "task": "mushroom"
+    },
+    {
+      "brier": 0.8481534201974698,
+      "card": 0.0001926092333158124,
+      "event": true,
+      "id": "mushroom-2912",
+      "quality": 6.516373655649268e-05,
+      "seed": 2912,
+      "task": "mushroom"
+    },
+    {
+      "brier": 0.006561280674585118,
+      "card": 0.1671198407637907,
+      "event": false,
+      "id": "new_thyroid-2911",
+      "quality": 0.1671198407637907,
+      "seed": 2911,
+      "task": "new_thyroid"
+    },
+    {
+      "brier": 0.0070214454832898425,
+      "card": 0.1415359444185936,
+      "event": false,
+      "id": "new_thyroid-2912",
+      "quality": 0.1415359444185936,
+      "seed": 2912,
+      "task": "new_thyroid"
+    },
+    {
+      "brier": 0.008686758401982362,
+      "card": 0.06715385838441755,
+      "event": false,
+      "id": "optdigits-2911",
+      "quality": 0.06715385838441755,
+      "seed": 2911,
+      "task": "optdigits"
+    },
+    {
+      "brier": 0.008688888145457818,
+      "card": 0.09094167424063784,
+      "event": false,
+      "id": "optdigits-2912",
+      "quality": 0.09094167424063784,
+      "seed": 2912,
+      "task": "optdigits"
+    },
+    {
+      "brier": 0.006221923251043737,
+      "card": 0.06307105507114671,
+      "event": false,
+      "id": "penguins-2911",
+      "quality": 0.06307105507114671,
+      "seed": 2911,
+      "task": "penguins"
+    },
+    {
+      "brier": 0.0065985030019646085,
+      "card": 0.07386922350696112,
+      "event": false,
+      "id": "penguins-2912",
+      "quality": 0.07386922350696112,
+      "seed": 2912,
+      "task": "penguins"
+    },
+    {
+      "brier": 0.006156628742840551,
+      "card": 0.3536900776037421,
+      "event": false,
+      "id": "prnn_synth-2911",
+      "quality": 0.3233216725225148,
+      "seed": 2911,
+      "task": "prnn_synth"
+    },
+    {
+      "brier": 0.8490808667102221,
+      "card": 0.4028660833943008,
+      "event": true,
+      "id": "prnn_synth-2912",
+      "quality": 0.3683957940244851,
+      "seed": 2912,
+      "task": "prnn_synth"
+    },
+    {
+      "brier": 0.00719040353644066,
+      "card": 0.08692347755136072,
+      "event": false,
+      "id": "segmentation-2911",
+      "quality": 0.08692347755136072,
+      "seed": 2911,
+      "task": "segmentation"
+    },
+    {
+      "brier": 0.007185416902002765,
+      "card": 0.08650983103046675,
+      "event": false,
+      "id": "segmentation-2912",
+      "quality": 0.07273380031011184,
+      "seed": 2912,
+      "task": "segmentation"
+    },
+    {
+      "brier": 0.0067662675723619645,
+      "card": 0.39040657584151495,
+      "event": false,
+      "id": "sonar-2911",
+      "quality": 0.39040657584151495,
+      "seed": 2911,
+      "task": "sonar"
+    },
+    {
+      "brier": 0.006807724796665808,
+      "card": 0.32261102813726095,
+      "event": false,
+      "id": "sonar-2912",
+      "quality": 0.32261102813726095,
+      "seed": 2912,
+      "task": "sonar"
+    },
+    {
+      "brier": 0.0065379825920217766,
+      "card": 0.03658467946029285,
+      "event": false,
+      "id": "wine_recognition-2911",
+      "quality": 0.03790342084841062,
+      "seed": 2911,
+      "task": "wine_recognition"
+    },
+    {
+      "brier": 0.006234290459252485,
+      "card": 0.06282741887801242,
+      "event": false,
+      "id": "wine_recognition-2912",
+      "quality": 0.06282741887801242,
+      "seed": 2912,
+      "task": "wine_recognition"
+    }
+  ]
+}

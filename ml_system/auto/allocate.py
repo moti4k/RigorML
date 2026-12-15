@@ -173,10 +173,15 @@ def allocate(plan, rows, *, previous=None, result=None, now=None):
             "mode",
             "branch_caps",
             "history",
+            "use_estimates",
         ),
     )
     ctx = plan["context"]
     memory.context(ctx)
+    if type(plan.get("use_estimates", False)) is not bool:
+        raise ValueError("use_estimates must be boolean")
+    if plan.get("use_estimates") and plan.get("history") == "blind":
+        raise ValueError("Blind planning cannot prioritize historical estimates")
     if plan.get("history", "bundled") not in ("bundled", "local", "blind"):
         raise ValueError("Choose bundled, local or blind history")
     if plan.get("history") == "blind" and rows:
@@ -221,6 +226,14 @@ def allocate(plan, rows, *, previous=None, result=None, now=None):
         raise ValueError("Duplicate candidate or unknown branch cap")
     db = odds.index(rows)
     available, skipped, unmet = [], {}, []
+    edges = {x["id"]: x["after_win"] for x in items if "after_win" in x}
+    for key in edges:
+        path = set()
+        while key in edges:
+            if key in path or edges[key] not in branches:
+                raise ValueError("Cyclic or missing pilot dependency")
+            path.add(key)
+            key = edges[key]
     for item in items:
         _only(item, FIELDS)
         _resources(item)
@@ -268,7 +281,7 @@ def allocate(plan, rows, *, previous=None, result=None, now=None):
         evidence = odds.estimate(
             db, dict(ctx, baseline=base), method, plan.get("exclude", [])
         )
-        p = evidence["probability"]
+        p = evidence["probability"] if plan.get("use_estimates") else None
         win, loss = (p["win"], p["loss"]) if p else (assumed, 1 - assumed)
         utility = win * upside - loss * downside
         available.append(
@@ -280,8 +293,14 @@ def allocate(plan, rows, *, previous=None, result=None, now=None):
                 basis="development" if p else "assumption",
             )
         )
-    chosen = None if unmet else select(available, room)
-    if chosen is None:
+    if mode == "fast" and not any(i.get("required") for i in available):
+        positive = [i for i in available if i["utility"] > 0]
+        chosen = sorted(positive, key=lambda x: (x["seconds"], -x["utility"], x["id"]))[
+            :1
+        ]
+    else:
+        chosen = None if unmet else select(available, room)
+    if chosen is None or unmet:
         unmet = sorted(set(unmet) | {i["id"] for i in available if i.get("required")})
         chosen = []
     order = (

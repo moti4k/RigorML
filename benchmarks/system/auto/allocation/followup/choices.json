@@ -1,0 +1,326 @@
+{
+  "bids": [
+    {
+      "branch": "229_pwLinear-2911",
+      "id": "229_pwLinear-2911",
+      "seconds": 653,
+      "support": 9.118001,
+      "utility": 0.1852317838048337
+    },
+    {
+      "branch": "229_pwLinear-2912",
+      "id": "229_pwLinear-2912",
+      "seconds": 644,
+      "support": 8.900371,
+      "utility": 0.18488868773098166
+    },
+    {
+      "branch": "505_tecator-2911",
+      "id": "505_tecator-2911",
+      "seconds": 1869,
+      "support": 2.627428,
+      "utility": 0.22757948483178264
+    },
+    {
+      "branch": "505_tecator-2912",
+      "id": "505_tecator-2912",
+      "seconds": 1856,
+      "support": 2.569484,
+      "utility": 0.2293649324573956
+    },
+    {
+      "branch": "breast_cancer-2911",
+      "id": "breast_cancer-2911",
+      "seconds": 818,
+      "support": 12.193992,
+      "utility": 0.07000106296399465
+    },
+    {
+      "branch": "breast_cancer-2912",
+      "id": "breast_cancer-2912",
+      "seconds": 739,
+      "support": 12.184013,
+      "utility": 0.07035924454970692
+    },
+    {
+      "branch": "bupa-2911",
+      "id": "bupa-2911",
+      "seconds": 783,
+      "support": 11.823429,
+      "utility": 0.07368607299600632
+    },
+    {
+      "branch": "bupa-2912",
+      "id": "bupa-2912",
+      "seconds": 660,
+      "support": 11.919471,
+      "utility": 0.0729922029567577
+    },
+    {
+      "branch": "dermatology-2911",
+      "id": "dermatology-2911",
+      "seconds": 1463,
+      "support": 10.623553,
+      "utility": 0.08357004748040103
+    },
+    {
+      "branch": "dermatology-2912",
+      "id": "dermatology-2912",
+      "seconds": 1630,
+      "support": 10.301135,
+      "utility": 0.08640761241345186
+    },
+    {
+      "branch": "haberman-2911",
+      "id": "haberman-2911",
+      "seconds": 688,
+      "support": 11.886369,
+      "utility": 0.07276868683768624
+    },
+    {
+      "branch": "haberman-2912",
+      "id": "haberman-2912",
+      "seconds": 769,
+      "support": 11.931914,
+      "utility": 0.07253622080553523
+    },
+    {
+      "branch": "mushroom-2911",
+      "id": "mushroom-2911",
+      "seconds": 5494,
+      "support": 12.13932,
+      "utility": 0.08435656796024416
+    },
+    {
+      "branch": "mushroom-2912",
+      "id": "mushroom-2912",
+      "seconds": 5179,
+      "support": 12.04154,
+      "utility": 0.07904754726562034
+    },
+    {
+      "branch": "new_thyroid-2911",
+      "id": "new_thyroid-2911",
+      "seconds": 811,
+      "support": 11.967319,
+      "utility": 0.0810017325406384
+    },
+    {
+      "branch": "new_thyroid-2912",
+      "id": "new_thyroid-2912",
+      "seconds": 826,
+      "support": 11.786831,
+      "utility": 0.08379406591931103
+    },
+    {
+      "branch": "optdigits-2911",
+      "id": "optdigits-2911",
+      "seconds": 24389,
+      "support": 8.853025,
+      "utility": 0.09320278108502107
+    },
+    {
+      "branch": "optdigits-2912",
+      "id": "optdigits-2912",
+      "seconds": 26531,
+      "support": 8.857736,
+      "utility": 0.09321420570630755
+    },
+    {
+      "branch": "penguins-2911",
+      "id": "penguins-2911",
+      "seconds": 847,
+      "support": 12.075115,
+      "utility": 0.07887916867617037
+    },
+    {
+      "branch": "penguins-2912",
+      "id": "penguins-2912",
+      "seconds": 842,
+      "support": 12.022828,
+      "utility": 0.0812311701378517
+    },
+    {
+      "branch": "prnn_synth-2911",
+      "id": "prnn_synth-2911",
+      "seconds": 685,
+      "support": 12.300423,
+      "utility": 0.07846418764532359
+    },
+    {
+      "branch": "prnn_synth-2912",
+      "id": "prnn_synth-2912",
+      "seconds": 736,
+      "support": 12.305243,
+      "utility": 0.07854415911004059
+    },
+    {
+      "branch": "segmentation-2911",
+      "id": "segmentation-2911",
+      "seconds": 5911,
+      "support": 9.268461,
+      "utility": 0.0847962471837089
+    },
+    {
+      "branch": "segmentation-2912",
+      "id": "segmentation-2912",
+      "seconds": 6666,
+      "support": 9.434025,
+      "utility": 0.08476683845704501
+    },
+    {
+      "branch": "sonar-2911",
+      "id": "sonar-2911",
+      "seconds": 1272,
+      "support": 8.664525,
+      "utility": 0.08225732534164945
+    },
+    {
+      "branch": "sonar-2912",
+      "id": "sonar-2912",
+      "seconds": 1218,
+      "support": 8.728022,
+      "utility": 0.08250893767747715
+    },
+    {
+      "branch": "wine_recognition-2911",
+      "id": "wine_recognition-2911",
+      "seconds": 789,
+      "support": 11.311669,
+      "utility": 0.08085779240136214
+    },
+    {
+      "branch": "wine_recognition-2912",
+      "id": "wine_recognition-2912",
+      "seconds": 734,
+      "support": 11.478326,
+      "utility": 0.07895752313271032
+    }
+  ],
+  "budget_ms": 47751,
+  "followup": true,
+  "lock": "e1f1108dc509a0667e4be84f580a803cc5349bda869a0532b351d387cd2d9532",
+  "picks": {
+    "card": [],
+    "cheapest": [
+      "229_pwLinear-2912",
+      "229_pwLinear-2911",
+      "bupa-2912",
+      "prnn_synth-2911",
+      "haberman-2911",
+      "wine_recognition-2912",
+      "prnn_synth-2912",
+      "breast_cancer-2912",
+      "haberman-2912",
+      "bupa-2911",
+      "wine_recognition-2911",
+      "new_thyroid-2911",
+      "breast_cancer-2911",
+      "new_thyroid-2912",
+      "penguins-2912",
+      "penguins-2911",
+      "sonar-2912",
+      "sonar-2911",
+      "dermatology-2911",
+      "dermatology-2912",
+      "505_tecator-2912",
+      "505_tecator-2911",
+      "mushroom-2912",
+      "mushroom-2911",
+      "segmentation-2911",
+      "segmentation-2912"
+    ],
+    "coverage": [
+      "229_pwLinear-2911",
+      "505_tecator-2912",
+      "breast_cancer-2912",
+      "bupa-2911",
+      "dermatology-2912",
+      "haberman-2911",
+      "mushroom-2911",
+      "new_thyroid-2912",
+      "optdigits-2911",
+      "penguins-2912",
+      "prnn_synth-2912",
+      "segmentation-2911",
+      "sonar-2912",
+      "wine_recognition-2911",
+      "229_pwLinear-2912"
+    ],
+    "fixed": [
+      "dermatology-2912",
+      "wine_recognition-2912",
+      "segmentation-2912",
+      "segmentation-2911",
+      "wine_recognition-2911",
+      "sonar-2912",
+      "mushroom-2912",
+      "haberman-2912",
+      "optdigits-2911"
+    ],
+    "history": [
+      "229_pwLinear-2911",
+      "229_pwLinear-2912",
+      "505_tecator-2911",
+      "505_tecator-2912",
+      "breast_cancer-2911",
+      "breast_cancer-2912",
+      "bupa-2911",
+      "bupa-2912",
+      "dermatology-2911",
+      "dermatology-2912",
+      "haberman-2911",
+      "haberman-2912",
+      "mushroom-2911",
+      "mushroom-2912",
+      "new_thyroid-2911",
+      "new_thyroid-2912",
+      "penguins-2911",
+      "penguins-2912",
+      "prnn_synth-2911",
+      "prnn_synth-2912",
+      "segmentation-2911",
+      "segmentation-2912",
+      "sonar-2911",
+      "sonar-2912",
+      "wine_recognition-2911",
+      "wine_recognition-2912"
+    ],
+    "unlimited": [
+      "229_pwLinear-2911",
+      "229_pwLinear-2912",
+      "505_tecator-2911",
+      "505_tecator-2912",
+      "breast_cancer-2911",
+      "breast_cancer-2912",
+      "bupa-2911",
+      "bupa-2912",
+      "dermatology-2911",
+      "dermatology-2912",
+      "haberman-2911",
+      "haberman-2912",
+      "mushroom-2911",
+      "mushroom-2912",
+      "new_thyroid-2911",
+      "new_thyroid-2912",
+      "optdigits-2911",
+      "optdigits-2912",
+      "penguins-2911",
+      "penguins-2912",
+      "prnn_synth-2911",
+      "prnn_synth-2912",
+      "segmentation-2911",
+      "segmentation-2912",
+      "sonar-2911",
+      "sonar-2912",
+      "wine_recognition-2911",
+      "wine_recognition-2912"
+    ]
+  },
+  "source": {
+    "code": "2866bd4e3c4faa2abebf77800fbcdaa086b2c86dc975c86957749442c35eea74",
+    "history": "c1383085a57370536f4beada9532fe10c1f6b9be039c9b4c834db8fcf46e22d8",
+    "odds": "cca924f479b20284f9c454a7e8107076c5d06f8a5b13ff6f982d716b73fd0fb3",
+    "optimizer": "380f15b366d90820f108513da1e0f4b0201b0f969ae6eeaacef49a145dca2510"
+  }
+}

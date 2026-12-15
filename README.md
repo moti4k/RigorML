@@ -165,7 +165,7 @@ python -m rigorml ideas evidence "Forecast weekly store demand" --limit 4
 python -m rigorml ideas rank "Forecast weekly store demand" --limit 4
 ```
 
-The local index covers **7,276 records across 823 method labels**. A clear gain moves a method up, a loss moves it down and uncertain comparisons leave its score unchanged. More search can still make a particular prediction worse.
+The local index covers **7,317 records across 864 method labels**. A clear gain moves a method up, a loss moves it down and uncertain comparisons leave its score unchanged. More search can still make a particular prediction worse.
 
 [Record feedback](benchmarks/system/IDEAS.md#learn-from-a-comparison) · [Compare idea sources](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-experiment-selection.html) · [Compare trial budgets](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-trial-budget.html)
 
@@ -219,7 +219,7 @@ python3.12 -m rigorml solutions --contest kelp-wanted
 
 The [catalog](benchmarks/campaign/SOLUTIONS.md) includes 36 organizer summaries, 2,478 ranked Kaggle writeups and 804 community links. The [code index](benchmarks/campaign/NOTEBOOKS.md) covers 85,295 programs and 39,614 code graphs. These collections overlap. Mentioning a technique can mean that it failed. Read the original passage and compare a matched control before transferring a claim.
 
-[34 paper reviews](benchmarks/system/PAPERS.md) · [Search by meaning](benchmarks/system/SEMANTIC.md) · [MLE-bench pilot results](BENCHMARKS.md#mle-bench) · [Run the checks](CONTRIBUTING.md#verify-locally)
+[58 paper reviews](benchmarks/system/PAPERS.md) · [Search by meaning](benchmarks/system/SEMANTIC.md) · [MLE-bench pilot results](BENCHMARKS.md#mle-bench) · [Run the checks](CONTRIBUTING.md#verify-locally)
 
 ## Agent skills
 

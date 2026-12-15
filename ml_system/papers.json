@@ -712,5 +712,509 @@
       }
     ],
     "sha256": "91d79561dc846aa76daaf538de8290660e82f21a7b410d15bc4c4fd658abb8a0"
+  },
+  {
+    "id": "1206.2944",
+    "title": "Practical Bayesian Optimization of Machine Learning Algorithms",
+    "topic": "budget-search",
+    "read_with": "2111.06537",
+    "scope": "variable duration of model fits",
+    "reported": "The acquisition can put a separate surrogate on runtime and schedule parallel experiments.",
+    "limit": "A ratio of improvement to time can starve expensive regions near the final decision.",
+    "test": "Freeze a finite set of timed trials. Compare improvement per second with maximum terminal improvement, charging probes.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "expected improvement"
+      },
+      {
+        "page": 4,
+        "find": "duration"
+      }
+    ],
+    "sha256": "9863ea49c983f3fce20baba203f798431e6808f231353a694b7d57c8caa59d68"
+  },
+  {
+    "id": "2111.06537",
+    "title": "Multi-Step Budgeted Bayesian Optimization",
+    "topic": "budget-search",
+    "read_with": "1206.2944",
+    "scope": "heterogeneous evaluation cost and finite horizon",
+    "reported": "Looking ahead can value a costly observation for the alternatives it unlocks.",
+    "limit": "A poor model of duration can exhaust the remaining budget prematurely.",
+    "test": "Hold out cost traces by hardware. Compare one-step, lookahead and fixed orders including incomplete work.",
+    "anchors": [
+      {
+        "page": 13,
+        "find": "lookahead"
+      },
+      {
+        "page": 10,
+        "find": "budget constraint"
+      }
+    ],
+    "sha256": "b375ced772e9062f84c9caa84242b793bd1439d883df48894cbff60127051836"
+  },
+  {
+    "id": "1603.06560",
+    "title": "Hyperband",
+    "topic": "multi-fidelity",
+    "read_with": "1406.3896",
+    "scope": "large candidate pools with a meaningful resource unit",
+    "reported": "Multiple brackets trade initial breadth for training depth and retain stronger partial runs.",
+    "limit": "Poor early ranks or high startup costs can erase savings.",
+    "test": "Check early versus final rank correlation separately by architecture. Reserve a full run for a slow starter.",
+    "anchors": [
+      {
+        "page": 6,
+        "find": "successive halving"
+      },
+      {
+        "page": 22,
+        "find": "non-stochastic"
+      }
+    ],
+    "sha256": "81b7aa7f62d5bdaf0636c938fa726b92b748e24053aca76adb13bd6cc0681c70"
+  },
+  {
+    "id": "1406.3896",
+    "title": "Freeze-Thaw Bayesian Optimization",
+    "topic": "multi-fidelity",
+    "read_with": "1603.06560",
+    "scope": "iterative models with checkpoints and partial learning curves",
+    "reported": "A curve model can allocate another epoch to a paused run or start a fresh one.",
+    "limit": "Restarts, curricula and late phase changes violate simple curve extrapolation.",
+    "test": "Log restore overhead and compare to equal training depth. Count finalists wrongly stopped at the first plateau.",
+    "anchors": [
+      {
+        "page": 4,
+        "find": "asymptotic"
+      },
+      {
+        "page": 7,
+        "find": "training epochs"
+      }
+    ],
+    "sha256": "374495a402b5a04da48ccdcd4853944f63d97af9f17ff229bf6c9a2cdfaaaa48"
+  },
+  {
+    "id": "1807.01774",
+    "title": "BOHB",
+    "topic": "search-proposals",
+    "read_with": "2105.09821",
+    "scope": "mixed hyperparameter spaces with multiple fidelities",
+    "reported": "Fit good and bad configuration densities using a sufficiently populated budget and sample proposals for successive halving.",
+    "limit": "A sparse top bracket may give unstable local proposals.",
+    "test": "Keep identical brackets, seeds and initial samples. Change only the proposer and compare best held result under a clock.",
+    "anchors": [
+      {
+        "page": 3,
+        "find": "density estimator"
+      },
+      {
+        "page": 12,
+        "find": "bandwidth"
+      }
+    ],
+    "sha256": "4d5825788f6a68918816d5631c2a0ea4dc7ddcb5dda392c1dcad9e48c462dcff"
+  },
+  {
+    "id": "2105.09821",
+    "title": "DEHB",
+    "topic": "search-proposals",
+    "read_with": "1807.01774",
+    "scope": "evolutionary optimization across training budgets",
+    "reported": "Populations at different fidelities share promising configurations during mutation and promotion.",
+    "limit": "Cheap fidelities may favor small models that cannot scale.",
+    "test": "Compare random promotions and differential evolution with identical full-run slots. Count unique final architectures.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "mutation"
+      },
+      {
+        "page": 9,
+        "find": "crossover"
+      }
+    ],
+    "sha256": "90b2d08b7234c591b1e74a7b91a5d8c9ce695669e2b4f5fd3b5482b3c7f30fbd"
+  },
+  {
+    "id": "2007.04074",
+    "title": "Auto-sklearn 2.0",
+    "topic": "automl-budget",
+    "read_with": "2003.06505",
+    "scope": "portfolio initialization and policy selection across datasets",
+    "reported": "A portfolio learned across tasks and a selector for model selection strategies can warm-start search.",
+    "limit": "A second copy of the test family in meta-training can falsely reward retrieval.",
+    "test": "Leave out every variant of the target dataset and compare portfolio warm starts to random ones at equal search time.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "portfolio"
+      },
+      {
+        "page": 23,
+        "find": "policy selection"
+      }
+    ],
+    "sha256": "c4d5a1de2783776ccd07bfefcedcd0d2270a3aafdfb1a09598b58cd09c89dd68"
+  },
+  {
+    "id": "2003.06505",
+    "title": "AutoGluon-Tabular",
+    "topic": "automl-budget",
+    "read_with": "2007.04074",
+    "scope": "structured classification and regression with limited tuning time",
+    "reported": "Repeated bagging and stacked out-of-fold predictions form successive ensemble layers.",
+    "limit": "High per-query cost and non-independent folds can make an apparent gain unusable.",
+    "test": "Compare the strongest single learner to one extra OOF layer. Hold groups together and charge refit plus serving time.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "stacking"
+      },
+      {
+        "page": 16,
+        "find": "ablation"
+      }
+    ],
+    "sha256": "dc6e99575b5edf760c5f70adb5dbb3b4514bc37d06ae7615428aa88969a378fa"
+  },
+  {
+    "id": "1506.02629",
+    "title": "Generalization in Adaptive Data Analysis and Holdout Reuse",
+    "topic": "selection-risk",
+    "read_with": "2506.19540",
+    "scope": "sequences of decisions informed by prior evaluations",
+    "reported": "Restricted feedback can control generalization error under explicit reuse mechanisms.",
+    "limit": "Ordinary repeated access to an audit score does not inherit these guarantees.",
+    "test": "Replay a fixed search with frequent versus delayed feedback. Grade once on a third sample and count information releases.",
+    "anchors": [
+      {
+        "page": 3,
+        "find": "thresholdout"
+      },
+      {
+        "page": 12,
+        "find": "description length"
+      }
+    ],
+    "sha256": "dcfbb9aa401c62949123be2d74787c4f9cca48597f18860760ef1580ddb4bc71"
+  },
+  {
+    "id": "2506.19540",
+    "title": "Overtuning in Hyperparameter Optimization",
+    "topic": "selection-risk",
+    "read_with": "1506.02629",
+    "scope": "resampling error after extensive hyperparameter search",
+    "reported": "Optimizing a noisy validation estimate can produce a worse selected configuration as search proceeds.",
+    "limit": "A widening validation gap alone cannot identify the cause of distribution shift.",
+    "test": "Freeze candidates at several budget prefixes. Re-evaluate the entire trajectory in an outer loop without changing search.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "overtuning"
+      },
+      {
+        "page": 15,
+        "find": "resampling"
+      }
+    ],
+    "sha256": "eeddfbd3569be17bb8de3e5255bfb65810830e7f3666381aaef4e144fe62acd6"
+  },
+  {
+    "id": "1103.4601",
+    "title": "Doubly Robust Policy Evaluation and Learning",
+    "topic": "logged-decisions",
+    "read_with": "2012.07421",
+    "scope": "contextual decisions with rewards observed only for chosen actions",
+    "reported": "A reward model and propensity correction can reduce sensitivity to one misspecified nuisance model under support assumptions.",
+    "limit": "Deterministic historical scheduling can leave actions with zero support. No estimator supplies their missing outcomes.",
+    "test": "Log actual randomized action probabilities. Check overlap and effective sample size before comparing estimates to a complete small panel.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "propensity"
+      },
+      {
+        "page": 3,
+        "find": "variance"
+      }
+    ],
+    "sha256": "fd0c6570334e8479ba91e0c287a111d90ca145a473c00b8b224b7b47ddf9b010"
+  },
+  {
+    "id": "2012.07421",
+    "title": "WILDS",
+    "topic": "logged-decisions",
+    "read_with": "1103.4601",
+    "scope": "shifts across sites, users or time",
+    "reported": "Evaluation on held environments reveals differences that random test partitions can mask.",
+    "limit": "A recorded group can be a poor proxy for a future environment.",
+    "test": "Train a fixed control on two split designs. Report average and worst-group error including support, then test on another site.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "distribution shift"
+      },
+      {
+        "page": 66,
+        "find": "group dro"
+      }
+    ],
+    "sha256": "35e7bc2db39b1890ce60ffc1dec9ed6b83f87f2bcf6d8501610010442a52f581"
+  },
+  {
+    "id": "1911.08731",
+    "title": "Distributionally Robust Neural Networks for Group Shifts",
+    "topic": "robust-training",
+    "read_with": "1708.02002",
+    "scope": "overparameterized networks with rare groups",
+    "reported": "Regularization and early stopping can change whether group-robust training improves minority generalization.",
+    "limit": "Tiny or noisy groups can dominate updates and uncertainty.",
+    "test": "Factor the objective and regularization separately, matching selection budget. Track the smallest unseen group and aggregate risk.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "regularization"
+      },
+      {
+        "page": 6,
+        "find": "worst-group"
+      }
+    ],
+    "sha256": "7342848c5921ff5cedf2c27a0f84e38c221c085a9ce28befd9208f2bb0fe36d6"
+  },
+  {
+    "id": "1708.02002",
+    "title": "Focal Loss for Dense Object Detection",
+    "topic": "robust-training",
+    "read_with": "1911.08731",
+    "scope": "dense detection dominated by easy background examples",
+    "reported": "Modulate the contribution of well-classified examples by a function of their predicted probability.",
+    "limit": "Overweighting mislabeled hard examples can degrade calibration.",
+    "test": "Compare fixed class weights to focal modulation at the same prior, thresholds and label audit. Check precision and calibration.",
+    "anchors": [
+      {
+        "page": 3,
+        "find": "modulating factor"
+      },
+      {
+        "page": 4,
+        "find": "retinanet"
+      }
+    ],
+    "sha256": "2e6f45b97007009f32b82a3c19f35638d8da7022d8d4e4416b9078de91339f71"
+  },
+  {
+    "id": "1803.05407",
+    "title": "Stochastic Weight Averaging",
+    "topic": "training-stability",
+    "read_with": "1905.09788",
+    "scope": "late iterates in a region explored by a non-vanishing learning rate",
+    "reported": "Weight averaging along one trajectory can produce a wider solution with a single prediction path.",
+    "limit": "Normalization statistics may be inconsistent after averaging.",
+    "test": "Fix the trajectory. Compare last checkpoint, averaged weights with refreshed statistics and prediction averaging at matched inference cost.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "cyclical"
+      },
+      {
+        "page": 5,
+        "find": "batch normalization"
+      }
+    ],
+    "sha256": "e8d364405f461d619149bbb3ff4653a669b1a42934751b56f731f085f815c830"
+  },
+  {
+    "id": "1905.09788",
+    "title": "Multi-Sample Dropout",
+    "topic": "training-stability",
+    "read_with": "1803.05407",
+    "scope": "multiple stochastic paths after a shared feature extractor",
+    "reported": "Share the final weights across dropout samples and average training losses.",
+    "limit": "Sampling near the input can duplicate most of the forward pass.",
+    "test": "Fix the trunk and optimizer schedule. Compare gradient variance and held performance at equal elapsed time.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "shared weights"
+      },
+      {
+        "page": 3,
+        "find": "dropout samples"
+      }
+    ],
+    "sha256": "6be7c26877217c7ccf9b7ef279477bf596dfa1fd801eb9a23afb0eb6cfb7b9e2"
+  },
+  {
+    "id": "2002.04745",
+    "title": "On Layer Normalization in the Transformer Architecture",
+    "topic": "transformer-training",
+    "read_with": "1706.03762",
+    "scope": "residual normalization order and learning-rate warmup",
+    "reported": "The placement of normalization changes the gradient scale near initialization and sensitivity to warmup.",
+    "limit": "One architecture and initialization cannot establish an optimal schedule across model sizes.",
+    "test": "Cross pre/post normalization with two warmup schedules. Log per-layer gradients, divergence and final held loss.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "pre-ln transformer"
+      },
+      {
+        "page": 33,
+        "find": "gradient"
+      }
+    ],
+    "sha256": "e1fa0519ed8e09a676d56c983e99ead5effd7ef840ae86a186729287469bf883"
+  },
+  {
+    "id": "1706.03762",
+    "title": "Attention Is All You Need",
+    "topic": "transformer-training",
+    "read_with": "2002.04745",
+    "scope": "sequence transduction with parallel attention heads",
+    "reported": "Distinct projections can route information over positions while a causal decoder mask constrains visibility.",
+    "limit": "An incorrect mask can turn future labels into predictive inputs.",
+    "test": "Compare a fixed receptive field with causal attention using the same tokens. Perturb suffixes and require unchanged prefix outputs.",
+    "anchors": [
+      {
+        "page": 3,
+        "find": "masking"
+      },
+      {
+        "page": 5,
+        "find": "multi-head"
+      }
+    ],
+    "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+  },
+  {
+    "id": "1808.03668",
+    "title": "DeepLOB",
+    "topic": "microstructure",
+    "read_with": "1907.06230",
+    "scope": "limit-order book snapshots and mid-price movement classes",
+    "reported": "Spatial convolution and temporal recurrence combine depth structure with history.",
+    "limit": "Anonymous or reordered columns need not share depth geometry. Classification accuracy does not establish tradability.",
+    "test": "Compare raw recurrence to verified depth kernels on future sessions. Stress receipt delay and include a no-action control.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "inception"
+      },
+      {
+        "page": 4,
+        "find": "mid-price"
+      }
+    ],
+    "sha256": "f50d57a80644ac427433824b540c9bc713ffd2249c2042ba975d986078295913"
+  },
+  {
+    "id": "1907.06230",
+    "title": "Multi-Level Order-Flow Imbalance",
+    "topic": "microstructure",
+    "read_with": "1808.03668",
+    "scope": "order-book events at multiple depths and concurrent price changes",
+    "reported": "Regularization can stabilize estimates when flows at nearby levels are correlated.",
+    "limit": "A contemporaneous relation can disappear at a forward horizon or after delay.",
+    "test": "Freeze a best-level control and compare deeper incremental flows computed only before the decision. Split by day and instrument.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "ridge regression"
+      },
+      {
+        "page": 14,
+        "find": "contemporaneous"
+      }
+    ],
+    "sha256": "a4da688fe33e8bf981e96e265b89cee3e42d0ae7efd187aa3f6cbd5c27359460"
+  },
+  {
+    "id": "1803.09820",
+    "title": "A Disciplined Approach to Neural Network Hyper-Parameters",
+    "topic": "optimization-diagnostics",
+    "read_with": "2102.06604",
+    "scope": "coupled learning rate, batch size and regularization",
+    "reported": "A short range test can suggest learning-rate scales worth testing in longer training.",
+    "limit": "A short stable interval need not survive long training or a shift in effective batch size.",
+    "test": "Charge the sweep and compare its suggested schedule to a fixed schedule at equal updates, then at equal time.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "range test"
+      },
+      {
+        "page": 7,
+        "find": "weight decay"
+      }
+    ],
+    "sha256": "7610a166552d7cb886725733d68e38e6ac876e41974b47e618627cf4de1fb30d"
+  },
+  {
+    "id": "2102.06604",
+    "title": "Cockpit",
+    "topic": "optimization-diagnostics",
+    "read_with": "1803.09820",
+    "scope": "diagnosing stochastic gradient training",
+    "reported": "Gradient statistics and effective step diagnostics can help localize failures beyond a loss curve.",
+    "limit": "Detailed monitoring can itself change the cost of the comparison.",
+    "test": "Trigger a narrow window of gradient monitoring at a stall. Count overhead and test one attributed intervention against a restart.",
+    "anchors": [
+      {
+        "page": 5,
+        "find": "gradient noise"
+      },
+      {
+        "page": 13,
+        "find": "curvature"
+      }
+    ],
+    "sha256": "1e694d483b4f21876c00d2f001719384bdd92d1c551858af220277925deafc74"
+  },
+  {
+    "id": "2410.24210",
+    "title": "TabM",
+    "topic": "representation-budget",
+    "read_with": "2010.11929",
+    "scope": "parameter sharing across tabular ensemble members",
+    "reported": "Member-specific factors diversify predictions while much of the MLP remains shared.",
+    "limit": "More members may yield highly correlated errors and increase activation memory.",
+    "test": "Compare independent models, a single wider MLP and a shared ensemble. Match parameters and record disagreement and peak RAM.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "parameter-efficient"
+      },
+      {
+        "page": 6,
+        "find": "ensemble members"
+      }
+    ],
+    "sha256": "a6988aa10d726e99c706dc92856c5a07f4e3f9fa854d08c8f854f06dc83ea34f"
+  },
+  {
+    "id": "2010.11929",
+    "title": "An Image Is Worth 16x16 Words",
+    "topic": "representation-budget",
+    "read_with": "2410.24210",
+    "scope": "visual patches and representation transfer",
+    "reported": "Patch tokenization enables applying a sequence encoder to images with large-scale pretraining.",
+    "limit": "A comparison confounding initialization data with architecture cannot isolate a patch effect.",
+    "test": "Fix image splits and source weights. Test patch sizes against local convolutions at equal resolution and compute.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "inductive bias"
+      },
+      {
+        "page": 8,
+        "find": "patch size"
+      }
+    ],
+    "sha256": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
   }
 ]

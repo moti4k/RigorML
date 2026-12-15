@@ -6,7 +6,7 @@ from math import ceil
 from pathlib import Path
 
 from ml_system.auto import odds, allocate, seal
-from .freeze import CASES, identity
+from .freeze import panel, identity
 
 
 def signature():
@@ -18,7 +18,7 @@ def signature():
     )
 
 
-def policies(bids, cap):
+def policies(bids, cap, followup):
     def greedy(seq):
         spent, picks = 0, []
         for b in seq:
@@ -27,7 +27,7 @@ def policies(bids, cap):
                 picks.append(b["id"])
         return picks
 
-    return dict(
+    result = dict(
         history=[b["id"] for b in allocate.select(bids, cap)],
         cheapest=greedy(sorted(bids, key=lambda x: x["seconds"])),
         fixed=greedy(sorted(bids, key=lambda x: sha256(x["id"].encode()).hexdigest())),
@@ -35,10 +35,22 @@ def policies(bids, cap):
         unlimited=[b["id"] for b in bids],
     )
 
+    if followup:
+        # Offer each family one representative before buying more seeds.
+        first = allocate.select(
+            [dict(b, branch=b["id"].rsplit("-", 1)[0]) for b in bids], cap
+        )
+        chosen = [b["id"] for b in first]
+        remaining = cap - sum(b["seconds"] for b in first)
+        extra = allocate.select([b for b in bids if b["id"] not in chosen], remaining)
+        result["coverage"] = chosen + [b["id"] for b in extra]
+    return result
 
-def plan(root, expect):
+
+def plan(root, expect, followup=False):
+    _, _, CASES = panel(followup)
     lock = seal.load(root / "lock.json", expect)
-    if lock["source"] != identity() or len(lock["cases"]) != len(CASES):
+    if lock["source"] != identity(followup) or len(lock["cases"]) != len(CASES):
         raise ValueError("Unexpected experiment")
     index = odds.index(odds.corpus())
     bids = []
@@ -77,7 +89,8 @@ def plan(root, expect):
         source=signature(),
         budget_ms=cap,
         bids=bids,
-        picks=policies(bids, cap),
+        followup=followup,
+        picks=policies(bids, cap, followup),
     )
 
 
@@ -85,5 +98,10 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("--expect", required=True)
+    cli.add_argument("--followup", action="store_true")
     args = cli.parse_args()
-    print(seal.save(args.root / "choices.json", plan(args.root, args.expect)))
+    print(
+        seal.save(
+            args.root / "choices.json", plan(args.root, args.expect, args.followup)
+        )
+    )

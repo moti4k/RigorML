@@ -35,7 +35,7 @@ class MethodsTest(unittest.TestCase):
 
     def test_schema_and_negative(self):
         rows = methods.cards()
-        self.assertEqual(len([r for r in rows if "commit" in r]), 31)
+        self.assertEqual(len([r for r in rows if "commit" in r]), 46)
         self.assertEqual(len({r["url"] for r in rows}), len(rows))
         self.assertNotIn("mlfinlab", {r["id"] for r in methods.eligible([])})
 

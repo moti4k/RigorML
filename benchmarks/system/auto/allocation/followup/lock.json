@@ -1,0 +1,522 @@
+{
+  "cases": [
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.311668218,
+          "receipt": "9b4027c5257c157af8d96074aa9f0045ad3d1d2df0873bc6faaa349c9c112adf"
+        },
+        "quality": {
+          "cpu": 0.65263481,
+          "receipt": "c2c1092e7e4f12d310144f4ac21b09433d9e411066096b7f270444a85be60ba1"
+        }
+      },
+      "data": "449a1d97e7c0a79e9995227935cc5875fe7ac0d72799a4f83d0ef9d68ec73d13",
+      "task": [
+        "229_pwLinear",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.322549857,
+          "receipt": "c6091703d3dea9e49a4462c082471df184256075cf9132f549cdbf7755546406"
+        },
+        "quality": {
+          "cpu": 0.64311421,
+          "receipt": "14d1220fd3c6a62c5ea5276c6d92a5d7fff1b18c7382608f4bc03c93ce6f3360"
+        }
+      },
+      "data": "449a1d97e7c0a79e9995227935cc5875fe7ac0d72799a4f83d0ef9d68ec73d13",
+      "task": [
+        "229_pwLinear",
+        2912
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.8766585969999998,
+          "receipt": "6876c1a14bea16376d09654b259387eb43b8082a42c6c3eca8529bcc15588f8c"
+        },
+        "quality": {
+          "cpu": 1.868702664,
+          "receipt": "5317259fb6413937f1c584c0b9153085a03dc1f559ef37d026525473c6a2afd5"
+        }
+      },
+      "data": "793b8e51b34602d7a39eba59f232363a09f604f982a8b4da0ffe087d21c2ee1c",
+      "task": [
+        "505_tecator",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.0254036960000001,
+          "receipt": "c3ca2ac965e4f7f3e668fd1e634a31ab6daaa1c03314901733847997eb50465c"
+        },
+        "quality": {
+          "cpu": 1.855086769,
+          "receipt": "88c0bfeac349fde0df87636ce17b9c507b16b05ac7eaa51a382afc5fcc6db2d3"
+        }
+      },
+      "data": "793b8e51b34602d7a39eba59f232363a09f604f982a8b4da0ffe087d21c2ee1c",
+      "task": [
+        "505_tecator",
+        2912
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.2466098029999999,
+          "receipt": "cc4adb5382d85f906cdb8e8e325323fd38fed29dfd3ca2e6550658a9d2842236"
+        },
+        "quality": {
+          "cpu": 0.817460724,
+          "receipt": "97a5fde2757b5bed3cfbe0d2af8b2f80155c0f90d0a07dca06d5e3032112ae4b"
+        }
+      },
+      "data": "2751f232659f67e2607e2ccae6b1c2632e17bcdacd12a659725ff430b6e24fbd",
+      "task": [
+        "breast_cancer",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.255742035,
+          "receipt": "c382d7f2714f09b783afa8a99ddd12bd2ce83387d0a38644435712970484a86e"
+        },
+        "quality": {
+          "cpu": 0.738290875,
+          "receipt": "e677fca0c03ea4b390dfed071509d99a66c6f043eeee79d10532b5ff97583643"
+        }
+      },
+      "data": "2751f232659f67e2607e2ccae6b1c2632e17bcdacd12a659725ff430b6e24fbd",
+      "task": [
+        "breast_cancer",
+        2912
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.2512495290000003,
+          "receipt": "f44d0a1ad8397bd0362102ec04c8259aaf349d90f998f240a825df4d9d721428"
+        },
+        "quality": {
+          "cpu": 0.782925528,
+          "receipt": "015af0370172e3ec322b4d68059fb5dfb81c1713d1ee517a46e27b87fc2fac9e"
+        }
+      },
+      "data": "b9f6be78b7ec8cbbe791fae169fb940d88d47ac8e5b79e8750e8c3b5e541d0cb",
+      "task": [
+        "bupa",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.25011149899999985,
+          "receipt": "68aeb345638e61f5b6e08dd060675994948d55e75b7a37410cd7f00974cae153"
+        },
+        "quality": {
+          "cpu": 0.659292242,
+          "receipt": "530085a79b08f36bffb2514583ba5d805361dae5270ad7064fe028b559807228"
+        }
+      },
+      "data": "b9f6be78b7ec8cbbe791fae169fb940d88d47ac8e5b79e8750e8c3b5e541d0cb",
+      "task": [
+        "bupa",
+        2912
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.7102355249999999,
+          "receipt": "aff6482256b4bbe2011aca0e94e5e1115ca4601c410daef0f49e1bdc37ef41c0"
+        },
+        "quality": {
+          "cpu": 1.4620894350000002,
+          "receipt": "cc0f6f293083a80b42a71b508493d480cfb5627f518f3cba6093bf79db417f93"
+        }
+      },
+      "data": "b3e70119e2dabe4f409237b84f0c713a13e42d3c2a0c8cb9653f8298a2b9b088",
+      "task": [
+        "dermatology",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.717430333,
+          "receipt": "e14ee4f367a1f1d10fec6fe89c4603b6d752c253391182d3adcb3070ebbb3b33"
+        },
+        "quality": {
+          "cpu": 1.629286733,
+          "receipt": "5e93969ee23ba8555c95c102650bfcc86919cef6adaa15a5b6a3fffcaa8a5e85"
+        }
+      },
+      "data": "b3e70119e2dabe4f409237b84f0c713a13e42d3c2a0c8cb9653f8298a2b9b088",
+      "task": [
+        "dermatology",
+        2912
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.21569202099999973,
+          "receipt": "291feb7972550dddab0b9ac3c2cbbedd6133558c97f3cb6fba344252cff6830a"
+        },
+        "quality": {
+          "cpu": 0.6874900369999999,
+          "receipt": "b7435200cfbca0042151d2d4925dd2c379c8316faecb9f9b479cbd7dbbb70e6f"
+        }
+      },
+      "data": "371ac100ea2b5d45046a544685585603b5a7655b213811d46048608c9ba9ea7c",
+      "task": [
+        "haberman",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.21642140599999982,
+          "receipt": "23277c0900528d393694f9ee74e7e10ca5af00469aabda2fb8975b2b726a7eb6"
+        },
+        "quality": {
+          "cpu": 0.7685001689999997,
+          "receipt": "a265e89af1368a2d3f1622d2f69752b4e67a0d80262f5f9843c8dabcbca384bb"
+        }
+      },
+      "data": "371ac100ea2b5d45046a544685585603b5a7655b213811d46048608c9ba9ea7c",
+      "task": [
+        "haberman",
+        2912
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 2.758535533,
+          "receipt": "c9908a6ced61f97d2bef40fbf30ed62f3a453c75a2720ff76f6cc762ac465f9f"
+        },
+        "quality": {
+          "cpu": 5.493136559,
+          "receipt": "afede0f50e5861b5dec669a984beb2c2c2dc55417b20020917b674587f35b747"
+        }
+      },
+      "data": "b2b1d30a4c9ad916efe4c4ef049edc0633d0d23489951bd96d1c55cdffc149a7",
+      "task": [
+        "mushroom",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 2.7754379640000004,
+          "receipt": "a3c23a5b51e7805d8ca7dc7f044269767e5146a334f7b40788b750ff140e988d"
+        },
+        "quality": {
+          "cpu": 5.178021266,
+          "receipt": "0ecd0fdaad4cf9f104bb05e24bc259d003af4fa6a0899baffbf4df14580c3fa5"
+        }
+      },
+      "data": "b2b1d30a4c9ad916efe4c4ef049edc0633d0d23489951bd96d1c55cdffc149a7",
+      "task": [
+        "mushroom",
+        2912
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.2866704399999995,
+          "receipt": "42c72f3ef15fdd0638b9332a0e9eeb24a4cb80bed1f35d357a6a011a0c9f2372"
+        },
+        "quality": {
+          "cpu": 0.8104133610000002,
+          "receipt": "1a1d3b4fe01515471f7fec670552319aa7656e01bddc1aee03069c54b487b7f3"
+        }
+      },
+      "data": "ef012c9171db51812bf7e33fa7f8d0de9722ca163890fbbe2e3d0e9c4e34a729",
+      "task": [
+        "new_thyroid",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.291862482,
+          "receipt": "936f8422e3d25384a09f9088f4c05295c99f8a398bc0c8042bde2832073789ba"
+        },
+        "quality": {
+          "cpu": 0.8253063840000001,
+          "receipt": "cc00e6ccb44efb1f620e3a30b369a63dd295643074f298cd0c9002487973bbab"
+        }
+      },
+      "data": "ef012c9171db51812bf7e33fa7f8d0de9722ca163890fbbe2e3d0e9c4e34a729",
+      "task": [
+        "new_thyroid",
+        2912
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 11.959195661999996,
+          "receipt": "f1153fac862a53f796eaac62526f406ac5e37b00da249b36bf535e070b3a0055"
+        },
+        "quality": {
+          "cpu": 24.388595590999998,
+          "receipt": "aa4efd2c20cc343103fdb2f9e91cbd8b1c622325dc8f6b1e307a2f792a1940b0"
+        }
+      },
+      "data": "ea7af0b992e84dcd5642cf63aaf1c0e57722bb06094318b1160645b82f4ca4d8",
+      "task": [
+        "optdigits",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 12.601594170999999,
+          "receipt": "c4c67e7621a2fd362232a81c9cd3797db801c2ad85aebd78782423349de51b89"
+        },
+        "quality": {
+          "cpu": 26.530523170999995,
+          "receipt": "cbc09ea905fc0e4025e5120d0e650f6b1db9588cafdaceceace51dadba53fbc6"
+        }
+      },
+      "data": "ea7af0b992e84dcd5642cf63aaf1c0e57722bb06094318b1160645b82f4ca4d8",
+      "task": [
+        "optdigits",
+        2912
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.35009718199999984,
+          "receipt": "4a31617f61850a9669a91782f577f799c9f5ffe9fe2e5eb52c2f804cfdb98ee3"
+        },
+        "quality": {
+          "cpu": 0.846561544,
+          "receipt": "c4932b1e771977bb3f77ca3a957d5280965756c45b1a33d13fcd46e180f63de2"
+        }
+      },
+      "data": "a14cb3693c9c1de294b9585384ac5f6d01fde54afc64796cf01e2b2dc8350d53",
+      "task": [
+        "penguins",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.35267999300000064,
+          "receipt": "a01d2593dbd819ca7869b96b5460d7c1cab78bc7f8f565451fb0ae9b33934b2e"
+        },
+        "quality": {
+          "cpu": 0.8414705160000002,
+          "receipt": "54c63d29b918d892793cbfb61d7383c16016609621a75cf1b3f9e63b761f324e"
+        }
+      },
+      "data": "a14cb3693c9c1de294b9585384ac5f6d01fde54afc64796cf01e2b2dc8350d53",
+      "task": [
+        "penguins",
+        2912
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.21090655400000013,
+          "receipt": "67547f2d0a74d118cbca448120c5c7db44341e0d58cc7db6f01ecb45b093e5bf"
+        },
+        "quality": {
+          "cpu": 0.6848972939999998,
+          "receipt": "cf811eab611fd303644cc9acf2ef99e63beb859e96921aaea6b3a9137d871233"
+        }
+      },
+      "data": "9f93ec4808200f5f08e77b7c1f006fbf96304c73d04ad32a04c98035d75723be",
+      "task": [
+        "prnn_synth",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.2103321669999998,
+          "receipt": "409bdc0c510fef6de3b9afe5b89c86f45cbc08f8bc6d447e71172637ba6233a6"
+        },
+        "quality": {
+          "cpu": 0.7353682240000001,
+          "receipt": "75265f3ed8d3692d21699bf3bcae9ca70ed537172b4e6bf93c2325da6a0cc026"
+        }
+      },
+      "data": "9f93ec4808200f5f08e77b7c1f006fbf96304c73d04ad32a04c98035d75723be",
+      "task": [
+        "prnn_synth",
+        2912
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 2.997132895,
+          "receipt": "677dd9a715db5b0a4da7974a4653b1df3c0434164dfab6e9fe707af3bf3084ed"
+        },
+        "quality": {
+          "cpu": 5.910360515,
+          "receipt": "050f3c41757626fc708b7c1b2c26d5eb8c1c220e23a41a8d7b293b38c05a37f2"
+        }
+      },
+      "data": "737683db37ee425fff68fb194dd4670eb9a9606546e5ace281c74b6133567c0b",
+      "task": [
+        "segmentation",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 3.0607215409999995,
+          "receipt": "2841b5174f4e67eec17403774b5403109e3f1e7e601388f47eba15f76451c582"
+        },
+        "quality": {
+          "cpu": 6.665911672999998,
+          "receipt": "69ddc30cb7c261a3cbbe87d149124c07602084d42e088484496b542ddc67788c"
+        }
+      },
+      "data": "737683db37ee425fff68fb194dd4670eb9a9606546e5ace281c74b6133567c0b",
+      "task": [
+        "segmentation",
+        2912
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.626726391,
+          "receipt": "28a975213ee0415be030abc397f0da9b69d7f4e4c4e231fa571ca376e9d975e2"
+        },
+        "quality": {
+          "cpu": 1.2714188049999997,
+          "receipt": "daad2a0e8792e45862b6cb3dbd703ac0a4c773fe4a09a925d12e5d7246da11ca"
+        }
+      },
+      "data": "4b8b949d2da8c70696f0318c8f3de34a9b533d42d018d9e7b28a993e80693968",
+      "task": [
+        "sonar",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.6338586050000004,
+          "receipt": "04d1c0e3abb25e97160fec8a15bcf774c7fb727a25517916b55509f3124377ee"
+        },
+        "quality": {
+          "cpu": 1.2177881690000003,
+          "receipt": "981479e870e084cb0b0cf5f91ea15cd011f8442ea15bcd28c12029afd078e337"
+        }
+      },
+      "data": "4b8b949d2da8c70696f0318c8f3de34a9b533d42d018d9e7b28a993e80693968",
+      "task": [
+        "sonar",
+        2912
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.2600970130000011,
+          "receipt": "1d66963d5c51b527b1cb32b5fe32ecc82ea2b0c03c889c44e0e017727effb30d"
+        },
+        "quality": {
+          "cpu": 0.7880059280000005,
+          "receipt": "1587eb4c2345eb1030a0d9c1d59673f2850ead68fccca70cbadf3a39bce6f426"
+        }
+      },
+      "data": "e32a16657933e56520a81ebb7c29f1ede807f56e8be2c38c3dca1dbc202562f4",
+      "task": [
+        "wine_recognition",
+        2911
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.26281891,
+          "receipt": "e77e4be0efcc14e9f3f8b5e03576273c254832999da753306e3a93840fd391f3"
+        },
+        "quality": {
+          "cpu": 0.7336251740000002,
+          "receipt": "1f10c9a5de67b8de9469fe8b230384018a23c5c2fd372e4848a87b25848ee475"
+        }
+      },
+      "data": "e32a16657933e56520a81ebb7c29f1ede807f56e8be2c38c3dca1dbc202562f4",
+      "task": [
+        "wine_recognition",
+        2912
+      ]
+    }
+  ],
+  "source": {
+    "code": "b1ae646377701ba12f5c07a7f39f9fbee45539d3572d8774e5a1e6937ce1bf44",
+    "data": "2d68e163e1cab27ddc3ee727dabd2de6ca3a4a87bad0cd30a0cfc05aa1105348",
+    "source": {
+      "files": {
+        "arena/__init__.py": "293430b3dcfe2a6833cc2c81df1e37722b08073c8e8ad3dec2aaf34578b0ca31",
+        "arena/__main__.py": "a73b1c1d7b869b7337f9fe7a8a75d91f90581c56cf9082a6a64e3f5284db6438",
+        "arena/agents.py": "1d922d79d323c89a7b04d2f3dc4636d75d4e7c5d95644945c03fb624ca0d8ae2",
+        "arena/budget.py": "b8f50763337de75b698e7cd36070a6eac0cd4c3bac21f565199ac4663ba2580b",
+        "arena/bundle.py": "96a4c8a0f613a6b7ff57fd024e2ae51336143a005fa70cb61cf29efddb0f8467",
+        "arena/decision.py": "dbb67b3216358d2f89efb4b5e0baa7f6d9499604d3d65f225bc6c512b1197993",
+        "arena/discovery.py": "030739526aad45b5c99902cf9319212f1c86bb3f4c971635aeda57b4e6a377ce",
+        "arena/effort.py": "d5f63c886001d0b0b3a6292406817a44a5cd0b5022deca67e821f658ab5d291c",
+        "arena/models.py": "fa8c5a6a378c0f8decf08e93e6bc9f15e45e2fe099203c046e82cd9248b25a27",
+        "arena/report.html": "0e174e40726fe86f0fae3e021563987ecde2f32ea4f3ef5d728baac0cf543da1",
+        "arena/specialist.py": "826063ac2732a1c0eca0fa18722a7bdb0a9758b8c1c6f50778b0f6a49ad6b2e4",
+        "arena/workflow.py": "335a0534e6698dff7b3d2f875af52665c9dd01f04e34029bd30debfaaf5c3f69",
+        "auto/stacking.py": "e85737d8e948a79b10c16e254c0f071e3877ec641d50fdfeed93e4ca7e969770",
+        "deep_eda/__init__.py": "7efb68c4343564ff157302c69f81142103fd141533dc6214e3b9c0ad9c61e66e",
+        "deep_eda/checks.py": "83f2a8437c076dc5c46b74c71884fcc77216b3bb38de8da2acba75a8aecac497",
+        "deep_eda/design.py": "85489de7222e77c20ce7722e47746a0d2a5e07aa51f61a34e61f3dfa5e819a79",
+        "deep_eda/encoding.py": "0970f06459b31ca49493cf9c4e651c39163c9f709e1ec4f21a9955866b30995d",
+        "deep_eda/engine.py": "fcbc002000020b75a90ddb123d6564e76e4d93158bf439824de2337cfcc75b06",
+        "deep_eda/report.css": "ed16b519f2031cc202e9287cfebb1011a6ce8b0083bd1ded615576f0d862ef74",
+        "deep_eda/search.py": "631eb9be55a6811d27bf5f23600c397d472c77528eb44aec29a3f95cd160d446",
+        "deep_eda/signals.py": "c649fd4f5fba8d2ccfe49c3a08272be5082f3b883765f9a5116650e3c8a2efc4",
+        "deep_eda/view.py": "4417efbcc7326a89e8446f04d24c232c1797dc8aee88771195f2736495e972d2",
+        "exploration.py": "1d24a3295c6da167dc0194af11bfc3a98d2b0c1d2df3c93a18dd821f91fbd7c5",
+        "idea_memory.py": "1e3a2987e5fc8866f9cbdd412a7b90a4fbb9632d5cdd3e142098476bfedde386",
+        "lab_agents.py": "354cd722f9644789b19a8c6aa8e1f77ff284881f8322bc8adb52e9b035e7c966",
+        "structure.py": "ad6540bc74727150140625d40254f0d1ad1c025143332bfa719a8446ab2beebc"
+      },
+      "versions": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0"
+      }
+    }
+  }
+}

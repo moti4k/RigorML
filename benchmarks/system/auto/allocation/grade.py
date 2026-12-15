@@ -7,7 +7,7 @@ import numpy as np
 
 from ml_system.auto import seal
 from .choose import plan
-from .freeze import CASES, design
+from .freeze import panel, design
 from ..effort.run import evaluate, value
 
 
@@ -39,8 +39,11 @@ def compare(rows, choices):
     rng = np.random.default_rng(2903)
     samples = rng.integers(len(by_task), size=(10000, len(by_task)))
     bounds = {}
-    for mode in ("fixed", "cheapest"):
-        diff = effects["history"] - effects[mode]
+    challenger = "coverage" if "coverage" in effects else "history"
+    for mode in ("fixed", "cheapest", "history"):
+        if mode == challenger:
+            continue
+        diff = effects[challenger] - effects[mode]
         interval = np.quantile(diff[samples].mean(axis=1), [0.025, 0.975]).tolist()
         bounds[mode] = dict(mean=float(diff.mean()), interval=interval)
     brier = [r["brier"] for r in rows if r["brier"] is not None]
@@ -60,12 +63,14 @@ def compare(rows, choices):
 def grade(raw, root, expect):
     choices = seal.load(root / "choices.json", expect)
     lock = seal.load(root / "lock.json", choices["lock"])
-    if choices != plan(root, choices["lock"]):
+    followup = choices["followup"]
+    _, _, CASES = panel(followup)
+    if choices != plan(root, choices["lock"], followup):
         raise ValueError("Different plan or implementation")
     rows = []
     for i, (name, seed) in enumerate(CASES):
         case = lock["cases"][i]
-        _, d, card = design(raw, i)
+        _, d, card = design(raw, i, followup)
         if d.fingerprint != case["data"]:
             raise ValueError("Replaced data")
         bid = choices["bids"][i]

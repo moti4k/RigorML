@@ -326,6 +326,22 @@ def comparisons():
             )
         yield item
 
+    for folder, method, policy, explanation in (
+        ("", "historical-allocation", "history",
+         "Maximize the expected count of clear development wins, using one vote per task family."),
+        ("followup/", "coverage-allocation", "coverage",
+         "Try at most one expensive repeat per family before spending residual time on more seeds."),
+    ):
+        directory = "auto/allocation/" + folder
+        families = json.loads((REPORTS / directory / "panel.json").read_bytes())
+        yield pair(
+            directory + "audit.json", "results/policies", "cheapest/mean", policy + "/mean",
+            "mean relative loss reduction", True, " ".join(families), method,
+            "CPU budget scheduling historical odds expensive training планирование экспериментов бюджет",
+            explanation, "Compare to cheapest and fixed orders at one CPU cap on new families.",
+            "14 tables, two seeds. Cost quotes supplied to all schedulers. No promotion over cheapest.",
+        )
+
     yield pair(
         "auto/receipt/results.json",
         "summary/means",
@@ -377,6 +393,18 @@ def extend(record):
             delta=item["delta"],
             **({"follow_up": follow} if follow else {}),
         )
+    from .methods import cards
+
+    for card in cards():
+        if card["kind"] != "source" or "locator" not in card:
+            continue
+        r = record(
+            "implementation:" + card["id"], card["id"], card["title"], card["mechanism"],
+            card["control"], card["domain"] + " " + card["tags"],
+            card["evidence"] + " Reject if " + card["reject"], [card["repo"]],
+            [(card["url"], card["sha256"])], requires=card["requires"],
+        )
+        yield dict(r, evidence_type="implementation", locator=card["locator"])
     for k, p in papers.load().items():
         url = f"https://arxiv.org/abs/{k}"
         r = record(

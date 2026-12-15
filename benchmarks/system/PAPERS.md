@@ -1,6 +1,6 @@
 # Reading papers to make decisions
 
-[Home](../../README.md) · [34 paper records](../../ml_system/papers.json) · [Classification trial](REPAIR.md) · [Market study](CROSSING.md)
+[Home](../../README.md) · [58 paper records](../../ml_system/papers.json) · [Classification trial](REPAIR.md) · [Market study](CROSSING.md)
 
 A literature review has a concrete output here. It should tell the agent which **comparison would change the next decision**. A claim about contemporaneous explanatory power does not establish a predictive edge after a delay. A stronger transformer in one comparison may have received more tuning opportunities. Write down what can transfer and what needs another measurement.
 
