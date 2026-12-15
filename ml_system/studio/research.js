@@ -98,6 +98,50 @@ async function toggleIndex() {
   $("source").value = $("domain").value = "";
   library();
 }
+function depthStudy(d) {
+  if (!d) return "";
+  const count = (k) => d.rows.reduce((n, r) => n + r[k], 0);
+  const total = count("scheduled"),
+    known = count("matched"),
+    history = count("history");
+  return `<div class="columns"><article class="pad"><div class="eyebrow">05 · ${t("Order book", "Стакан")} · 5 s</div>
+ <h2>${t("Where did the signal go?", "Куда исчез сигнал?")}</h2>
+ <p>${t("Trade in the direction of queue imbalance above 60% in magnitude. Values are mean basis points per matched clock, with equal weight per file.", "Проверка направления при дисбалансе заявок от 60% по модулю. Значения в базисных пунктах на сопоставимый момент. Вес каждого файла одинаков.")}</p>
+ ${table(
+   [
+     t("Asset", "Актив"),
+     t("Mid", "Середина"),
+     t("After spread", "Со спредом"),
+     t("Net", "Итог"),
+     t("Late", "Позже"),
+   ],
+   d.rows.map((r) => [r.symbol, ...r.values.map((v) => sign(v, 4))]),
+ )}
+ <p class="fine">${t("250 ms delay, 0.5 bp per side. Late entry uses 750 ms. Four sessions per asset. No live fills.", "Задержка 250 мс, комиссия 0,5 б. п. за сторону. Поздний вход через 750 мс. По четыре сессии на актив. Исполнение заявок не проверено.")}</p>
+ <div class="note">${t("The midpoint signal was positive in every period. After costs all 16 results were negative. The frozen policy abstained for all four assets.", "Сигнал по средней цене положителен во всех периодах. С издержками все 16 результатов отрицательны. До проверки по всем четырём активам был выбран пропуск сделок.")}</div>
+ <details id="depthCoverage"><summary>${t("Coverage by asset", "Покрытие по активам")}</summary>${table(
+   [
+     t("Asset", "Актив"),
+     t("Scheduled", "Всего"),
+     t("Matched", "Учтено"),
+     t("Actions", "Действия"),
+     t("Unknown actions", "Без оценки"),
+   ],
+   d.rows.map((r) => [r.symbol, r.scheduled, r.matched, r.actions, r.unresolved]),
+ )}</details></article>
+ <article class="pad"><div class="eyebrow">${t("Session detail", "По сессиям")}</div><h2>${t("After spread and fees", "После спреда и комиссий")}</h2>
+ ${plot(
+   "book",
+   d.rows.map((r) => ({ label: r.symbol, points: r.daily.map((v, i) => [i + 1, v]) })),
+   {
+     axis: t("Held-out file · Mar 29, Apr 4, 5, 7", "Файл проверки · 29 марта, 4, 5, 7 апреля"),
+     compact: true,
+   },
+ )}
+ <div class="trio">${stat(t("Matched", "Учтено"), known)}${stat(t("No history", "Нет истории"), total - history)}${stat(t("Unresolved", "Без оценки"), history - known)}</div>
+ <p class="fine">${t("Gaps and stale quotes remove clocks from the comparison. The four dates are shared across assets. Treat this as a descriptive result.", "Пробелы и устаревшие котировки исключают моменты из сравнения. Даты у активов общие. Это описательный результат.")}</p>
+ </article></div>`;
+}
 function studies() {
   if (!results) return;
   const { budget: b, participation: p } = results;
@@ -215,6 +259,7 @@ function priorStudies(overview) {
  <details id="days"><summary>${t("Daily log loss", "Log loss по дням")}</summary>${table(
    [t("Day", "День"), ...models],
    w.held_days.map((day, i) => [day, ...models.map((k) => f(w.audit[k].by_day[i], 5))]),
- )}</details></article></div>`,
+ )}</details></article></div>` +
+      depthStudy(results.depth),
   );
 }

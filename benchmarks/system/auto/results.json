@@ -1,0 +1,3211 @@
+{
+  "audit": {
+    "BTCUSDT": {
+      "history": 33236,
+      "inference": "Quote simulation only. No fills, impact, borrow, funding or portfolio returns.",
+      "matched": 32292,
+      "scheduled": 34453,
+      "scores": {
+        "average": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 13694,
+          "gross_bps": -0.11840706853959143,
+          "late_net_bps": -0.5140470539830391,
+          "midpoint_bps": -0.11200911884024949,
+          "net_bps": -0.5410467282273441,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.8089657072906018,
+          "unresolved": 345
+        },
+        "queue": {
+          "actions": 13694,
+          "gross_bps": 0.10561116914091045,
+          "late_net_bps": -0.3441670920404028,
+          "midpoint_bps": 0.11200911884024949,
+          "net_bps": -0.31702848176008297,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.5849474344630634,
+          "unresolved": 345
+        },
+        "tree": {
+          "actions": 156,
+          "gross_bps": 0.0020024780452232325,
+          "late_net_bps": -0.0028451013834404505,
+          "midpoint_bps": 0.002074146566458833,
+          "net_bps": -0.0028025473280972957,
+          "positive_sessions": 0,
+          "stress_fee_bps": -0.01721762344805888,
+          "unresolved": 2
+        }
+      },
+      "sessions": [
+        {
+          "history": 8445,
+          "insufficient_size": 0,
+          "matched": 8329,
+          "scheduled": 8626,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 3773,
+              "break_even_fee_bps": -0.15276173724207423,
+              "gross_bps": -0.13840069789372492,
+              "late_net_bps": -0.5646789524563427,
+              "midpoint_bps": -0.13154611542779676,
+              "net_bps": -0.5913959976081028,
+              "stress_fee_bps": -1.9503818967512363,
+              "unresolved": 47
+            },
+            "queue": {
+              "actions": 3773,
+              "break_even_fee_bps": 0.13763005124603328,
+              "gross_bps": 0.1246915329618588,
+              "late_net_bps": -0.35526382607846724,
+              "midpoint_bps": 0.13154611542779676,
+              "net_bps": -0.3283037679661157,
+              "stress_fee_bps": -1.6872896707500393,
+              "unresolved": 47
+            },
+            "tree": {
+              "actions": 71,
+              "break_even_fee_bps": 0.27271221487956865,
+              "gross_bps": 0.004649612653548029,
+              "late_net_bps": -0.004617994005387296,
+              "midpoint_bps": 0.004777967128028195,
+              "net_bps": -0.003875147881291465,
+              "stress_fee_bps": -0.029449429485809947,
+              "unresolved": 1
+            }
+          },
+          "unknown_clock": 116
+        },
+        {
+          "history": 8059,
+          "insufficient_size": 0,
+          "matched": 7589,
+          "scheduled": 8633,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 2834,
+              "break_even_fee_bps": -0.10367948897291265,
+              "gross_bps": -0.07743511561617251,
+              "late_net_bps": -0.44076221717441455,
+              "midpoint_bps": -0.07185061944305574,
+              "net_bps": -0.45087019126745803,
+              "stress_fee_bps": -1.5711754182213147,
+              "unresolved": 162
+            },
+            "queue": {
+              "actions": 2834,
+              "break_even_fee_bps": 0.08872509204861523,
+              "gross_bps": 0.06626612326994266,
+              "late_net_bps": -0.3174126255955332,
+              "midpoint_bps": 0.07185061944305574,
+              "net_bps": -0.30716895433828,
+              "stress_fee_bps": -1.427474187162948,
+              "unresolved": 162
+            },
+            "tree": {
+              "actions": 23,
+              "break_even_fee_bps": 0.1498322363580982,
+              "gross_bps": 0.0009082117526458957,
+              "late_net_bps": -0.0022222890372797094,
+              "midpoint_bps": 0.0009533641807504346,
+              "net_bps": -0.0021225504341884347,
+              "stress_fee_bps": -0.011214836994691424,
+              "unresolved": 1
+            }
+          },
+          "unknown_clock": 470
+        },
+        {
+          "history": 8307,
+          "insufficient_size": 0,
+          "matched": 7992,
+          "scheduled": 8632,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 3199,
+              "break_even_fee_bps": -0.13368818417459183,
+              "gross_bps": -0.10702445805335165,
+              "late_net_bps": -0.4864027919257596,
+              "midpoint_bps": -0.10106366976473456,
+              "net_bps": -0.5073008875453614,
+              "stress_fee_bps": -1.7081301760213905,
+              "unresolved": 120
+            },
+            "queue": {
+              "actions": 3199,
+              "break_even_fee_bps": 0.11879650467410392,
+              "gross_bps": 0.09510288147612611,
+              "late_net_bps": -0.32631368979994535,
+              "midpoint_bps": 0.10106366976473456,
+              "net_bps": -0.3051735481083265,
+              "stress_fee_bps": -1.5060028368616845,
+              "unresolved": 120
+            },
+            "tree": {
+              "actions": 46,
+              "break_even_fee_bps": 0.06861604329292902,
+              "gross_bps": 0.0007898913828059955,
+              "late_net_bps": -0.005315203642101502,
+              "midpoint_bps": 0.0008756069392975284,
+              "net_bps": -0.00496598832767124,
+              "stress_fee_bps": -0.02223362745910295,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 315
+        },
+        {
+          "history": 8425,
+          "insufficient_size": 0,
+          "matched": 8382,
+          "scheduled": 8562,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 3888,
+              "break_even_fee_bps": -0.16251741566875613,
+              "gross_bps": -0.15076800259511666,
+              "late_net_bps": -0.5643442543756393,
+              "midpoint_bps": -0.1435760707254109,
+              "net_bps": -0.6146198364884542,
+              "stress_fee_bps": -2.006175338168466,
+              "unresolved": 16
+            },
+            "queue": {
+              "actions": 3888,
+              "break_even_fee_bps": 0.14701262362648054,
+              "gross_bps": 0.1363841388557143,
+              "late_net_bps": -0.37767822668766543,
+              "midpoint_bps": 0.1435760707254109,
+              "net_bps": -0.3274676566276098,
+              "stress_fee_bps": -1.7190230430775821,
+              "unresolved": 16
+            },
+            "tree": {
+              "actions": 16,
+              "break_even_fee_bps": 0.43542652315971414,
+              "gross_bps": 0.0016621963918930097,
+              "late_net_bps": 0.0007750811510067055,
+              "midpoint_bps": 0.001689648017759175,
+              "net_bps": -0.0002465026692380427,
+              "stress_fee_bps": -0.005972599852631201,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 43
+        }
+      ]
+    },
+    "ETHUSDT": {
+      "history": 32404,
+      "inference": "Quote simulation only. No fills, impact, borrow, funding or portfolio returns.",
+      "matched": 32287,
+      "scheduled": 32705,
+      "scores": {
+        "average": {
+          "actions": 2,
+          "gross_bps": 0.00020726139314247778,
+          "late_net_bps": 0.0001675923519880001,
+          "midpoint_bps": 0.0002103743779743291,
+          "net_bps": 0.00014122245911042582,
+          "positive_sessions": 1,
+          "stress_fee_bps": -5.689434298573e-05,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 13043,
+          "gross_bps": -0.13250532221493583,
+          "late_net_bps": -0.5051707653866822,
+          "midpoint_bps": -0.1126595011066164,
+          "net_bps": -0.5356706332259129,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.745166566258844,
+          "unresolved": 39
+        },
+        "queue": {
+          "actions": 13043,
+          "gross_bps": 0.09281367999829392,
+          "late_net_bps": -0.3406838946739211,
+          "midpoint_bps": 0.1126595011066164,
+          "net_bps": -0.31035164117747505,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.519847604704782,
+          "unresolved": 39
+        },
+        "tree": {
+          "actions": 96,
+          "gross_bps": -0.0029699284293992234,
+          "late_net_bps": -0.0056317664015503015,
+          "midpoint_bps": -0.0028198915348437085,
+          "net_bps": -0.006054915241598013,
+          "positive_sessions": 0,
+          "stress_fee_bps": -0.015309875678194383,
+          "unresolved": 0
+        }
+      },
+      "sessions": [
+        {
+          "history": 8608,
+          "insufficient_size": 0,
+          "matched": 8604,
+          "scheduled": 8626,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 3844,
+              "break_even_fee_bps": -0.17717111376728653,
+              "gross_bps": -0.15830912892359858,
+              "late_net_bps": -0.5777277779978905,
+              "midpoint_bps": -0.13579547555313998,
+              "net_bps": -0.605078146618935,
+              "stress_fee_bps": -1.9453851997049445,
+              "unresolved": 0
+            },
+            "queue": {
+              "actions": 3844,
+              "break_even_fee_bps": 0.12677895552067944,
+              "gross_bps": 0.11328182218268591,
+              "late_net_bps": -0.3607027341047322,
+              "midpoint_bps": 0.13579547555313998,
+              "net_bps": -0.33348720867673,
+              "stress_fee_bps": -1.6737943012549776,
+              "unresolved": 0
+            },
+            "tree": {
+              "actions": 30,
+              "break_even_fee_bps": -0.274088832444696,
+              "gross_bps": -0.001911499985636112,
+              "late_net_bps": -0.004462310313919677,
+              "midpoint_bps": -0.0017362517662458511,
+              "net_bps": -0.005398508136582581,
+              "stress_fee_bps": -0.01585953258942199,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 4
+        },
+        {
+          "history": 8429,
+          "insufficient_size": 0,
+          "matched": 8349,
+          "scheduled": 8633,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 3152,
+              "break_even_fee_bps": -0.13868430788814493,
+              "gross_bps": -0.10471524526484943,
+              "late_net_bps": -0.4687573439619291,
+              "midpoint_bps": -0.08633080260880113,
+              "net_bps": -0.48224622501097525,
+              "stress_fee_bps": -1.6148391642493527,
+              "unresolved": 29
+            },
+            "queue": {
+              "actions": 3152,
+              "break_even_fee_bps": 0.08998779405418343,
+              "gross_bps": 0.0679463599527466,
+              "late_net_bps": -0.3230680306791703,
+              "midpoint_bps": 0.08633080260880113,
+              "net_bps": -0.30958461892553746,
+              "stress_fee_bps": -1.4421775555603895,
+              "unresolved": 29
+            },
+            "tree": {
+              "actions": 6,
+              "break_even_fee_bps": -0.42226846193066875,
+              "gross_bps": -0.0006069497243642579,
+              "late_net_bps": -0.0025736375883101043,
+              "midpoint_bps": -0.0005721300237699252,
+              "net_bps": -0.0013256272708582599,
+              "stress_fee_bps": -0.003481659910340266,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 80
+        },
+        {
+          "history": 8557,
+          "insufficient_size": 0,
+          "matched": 8529,
+          "scheduled": 8632,
+          "scores": {
+            "average": {
+              "actions": 1,
+              "break_even_fee_bps": 4.096371278043127,
+              "gross_bps": 0.0009601792115775201,
+              "late_net_bps": 0.0009484600300445863,
+              "midpoint_bps": 0.000965729380430692,
+              "net_bps": 0.0008429804585342893,
+              "stress_fee_bps": 0.0004913841994045969,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 3375,
+              "break_even_fee_bps": -0.1669428151255136,
+              "gross_bps": -0.13212194395413285,
+              "late_net_bps": -0.5087281999373192,
+              "midpoint_bps": -0.11271690250057478,
+              "net_bps": -0.5278321272728903,
+              "stress_fee_bps": -1.7149626772291624,
+              "unresolved": 7
+            },
+            "queue": {
+              "actions": 3375,
+              "break_even_fee_bps": 0.11790429746592729,
+              "gross_bps": 0.09331186104701777,
+              "late_net_bps": -0.3216904260764284,
+              "midpoint_bps": 0.11271690250057478,
+              "net_bps": -0.302398316836802,
+              "stress_fee_bps": -1.4895288504882616,
+              "unresolved": 7
+            },
+            "tree": {
+              "actions": 23,
+              "break_even_fee_bps": -0.264859099959841,
+              "gross_bps": -0.0014285054977964254,
+              "late_net_bps": -0.002678319530138765,
+              "midpoint_bps": -0.00129792040131677,
+              "net_bps": -0.004125232735057711,
+              "stress_fee_bps": -0.012215414446841568,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 28
+        },
+        {
+          "history": 6810,
+          "insufficient_size": 0,
+          "matched": 6805,
+          "scheduled": 6814,
+          "scores": {
+            "average": {
+              "actions": 1,
+              "break_even_fee_bps": -0.4461633474463126,
+              "gross_bps": -0.00013113363900760897,
+              "late_net_bps": -0.000278090622092586,
+              "midpoint_bps": -0.0001242318685333756,
+              "net_bps": -0.000278090622092586,
+              "stress_fee_bps": -0.0007189615713475169,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 2672,
+              "break_even_fee_bps": -0.17174914743541134,
+              "gross_bps": -0.13487497071716248,
+              "late_net_bps": -0.4654697396495895,
+              "midpoint_bps": -0.11579482376394973,
+              "net_bps": -0.527526034000851,
+              "stress_fee_bps": -1.7054792238519165,
+              "unresolved": 3
+            },
+            "queue": {
+              "actions": 2672,
+              "break_even_fee_bps": 0.12315599972796852,
+              "gross_bps": 0.09671467681072538,
+              "late_net_bps": -0.3572743878353534,
+              "midpoint_bps": 0.11579482376394973,
+              "net_bps": -0.2959364202708309,
+              "stress_fee_bps": -1.4738897115154996,
+              "unresolved": 3
+            },
+            "tree": {
+              "actions": 37,
+              "break_even_fee_bps": -0.7294444551126222,
+              "gross_bps": -0.007932758509800098,
+              "late_net_bps": -0.012812798173832662,
+              "midpoint_bps": -0.007673263948042288,
+              "net_bps": -0.013370292823893503,
+              "stress_fee_bps": -0.029682895766173712,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 5
+        }
+      ]
+    },
+    "SOLUSDT": {
+      "history": 21916,
+      "inference": "Quote simulation only. No fills, impact, borrow, funding or portfolio returns.",
+      "matched": 21905,
+      "scheduled": 38865,
+      "scores": {
+        "average": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 1,
+          "gross_bps": 0.0004388920760581408,
+          "late_net_bps": 0.00015535804176729142,
+          "midpoint_bps": 0.0004876578622867769,
+          "net_bps": 0.00039920404093592924,
+          "positive_sessions": 1,
+          "stress_fee_bps": 0.00028013993556929445,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 5607,
+          "gross_bps": -0.43488924380706423,
+          "late_net_bps": -0.6627878687013868,
+          "midpoint_bps": -0.11521720311664412,
+          "net_bps": -0.6921319050982033,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.4638598889716206,
+          "unresolved": 0
+        },
+        "queue": {
+          "actions": 5607,
+          "gross_bps": -0.20445483757378272,
+          "late_net_bps": -0.49104196980681225,
+          "midpoint_bps": 0.11521720311664412,
+          "net_bps": -0.46169749886492173,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.2334254827383389,
+          "unresolved": 0
+        },
+        "tree": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        }
+      },
+      "sessions": [
+        {
+          "history": 6307,
+          "insufficient_size": 0,
+          "matched": 6303,
+          "scheduled": 14783,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 1,
+              "break_even_fee_bps": 5.529274436321399,
+              "gross_bps": 0.0017555683042325633,
+              "late_net_bps": 0.0006214321670691657,
+              "midpoint_bps": 0.0019506314491471075,
+              "net_bps": 0.001596816163743717,
+              "stress_fee_bps": 0.0011205597422771778,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 1675,
+              "break_even_fee_bps": -0.856612086848132,
+              "gross_bps": -0.45528248398347254,
+              "late_net_bps": -0.6953692233508181,
+              "midpoint_bps": -0.13230013006330107,
+              "net_bps": -0.721028491408295,
+              "stress_fee_bps": -1.5182665136827622,
+              "unresolved": 0
+            },
+            "queue": {
+              "actions": 1675,
+              "break_even_fee_bps": -0.35876780559124344,
+              "gross_bps": -0.19068222385687564,
+              "late_net_bps": -0.482088021611032,
+              "midpoint_bps": 0.13230013006330107,
+              "net_bps": -0.456428231281698,
+              "stress_fee_bps": -1.2536662535561653,
+              "unresolved": 0
+            },
+            "tree": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 4
+        },
+        {
+          "history": 5258,
+          "insufficient_size": 0,
+          "matched": 5252,
+          "scheduled": 13728,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 1340,
+              "break_even_fee_bps": -0.8023579511315736,
+              "gross_bps": -0.4094295547800889,
+              "late_net_bps": -0.6545885646036734,
+              "midpoint_bps": -0.09101431972101502,
+              "net_bps": -0.6645710126560072,
+              "stress_fee_bps": -1.429995386283762,
+              "unresolved": 0
+            },
+            "queue": {
+              "actions": 1340,
+              "break_even_fee_bps": -0.44563693652767333,
+              "gross_bps": -0.22740091533805723,
+              "late_net_bps": -0.492524821413714,
+              "midpoint_bps": 0.09101431972101502,
+              "net_bps": -0.4825423732139754,
+              "stress_fee_bps": -1.2479667468417301,
+              "unresolved": 0
+            },
+            "tree": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 6
+        },
+        {
+          "history": 3542,
+          "insufficient_size": 0,
+          "matched": 3541,
+          "scheduled": 3545,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 940,
+              "break_even_fee_bps": -0.8565520859263056,
+              "gross_bps": -0.45476590896891117,
+              "late_net_bps": -0.6862130828248522,
+              "midpoint_bps": -0.12262351492832696,
+              "net_bps": -0.7202289884716079,
+              "stress_fee_bps": -1.5166182269796982,
+              "unresolved": 0
+            },
+            "queue": {
+              "actions": 940,
+              "break_even_fee_bps": -0.3946290375007447,
+              "gross_bps": -0.20951887911226574,
+              "late_net_bps": -0.5089987099522951,
+              "midpoint_bps": 0.12262351492832696,
+              "net_bps": -0.4749819586149625,
+              "stress_fee_bps": -1.2713711971230528,
+              "unresolved": 0
+            },
+            "tree": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 1
+        },
+        {
+          "history": 6809,
+          "insufficient_size": 0,
+          "matched": 6809,
+          "scheduled": 6809,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 1652,
+              "break_even_fee_bps": -0.8657135721041528,
+              "gross_bps": -0.4200790274957844,
+              "late_net_bps": -0.6149806040262039,
+              "midpoint_bps": -0.11493084775393343,
+              "net_bps": -0.6626991278569032,
+              "stress_fee_bps": -1.3905594289402594,
+              "unresolved": 0
+            },
+            "queue": {
+              "actions": 1652,
+              "break_even_fee_bps": -0.39200653965770016,
+              "gross_bps": -0.19021733198793223,
+              "late_net_bps": -0.48055632625020783,
+              "midpoint_bps": 0.11493084775393343,
+              "net_bps": -0.43283743234905103,
+              "stress_fee_bps": -1.1606977334324071,
+              "unresolved": 0
+            },
+            "tree": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 0
+        }
+      ]
+    },
+    "XRPUSDT": {
+      "history": 30504,
+      "inference": "Quote simulation only. No fills, impact, borrow, funding or portfolio returns.",
+      "matched": 30389,
+      "scheduled": 39364,
+      "scores": {
+        "average": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 9039,
+          "gross_bps": -0.3400143173057535,
+          "late_net_bps": -0.6127818535768382,
+          "midpoint_bps": -0.11584765595803126,
+          "net_bps": -0.6350487342354272,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.5201519850244485,
+          "unresolved": 31
+        },
+        "queue": {
+          "actions": 9039,
+          "gross_bps": -0.108319005389693,
+          "late_net_bps": -0.42559728029855787,
+          "midpoint_bps": 0.11584765595803126,
+          "net_bps": -0.4033534212285933,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.288456668745294,
+          "unresolved": 31
+        },
+        "tree": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        }
+      },
+      "sessions": [
+        {
+          "history": 8568,
+          "insufficient_size": 0,
+          "matched": 8541,
+          "scheduled": 8626,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 2758,
+              "break_even_fee_bps": -0.5534258644415101,
+              "gross_bps": -0.35741693111409145,
+              "late_net_bps": -0.6564568451609218,
+              "midpoint_bps": -0.11456172006849952,
+              "net_bps": -0.6803300384322495,
+              "stress_fee_bps": -1.6490693603867237,
+              "unresolved": 10
+            },
+            "queue": {
+              "actions": 2758,
+              "break_even_fee_bps": -0.19865017565033918,
+              "gross_bps": -0.12829349097709783,
+              "late_net_bps": -0.47516813606565744,
+              "midpoint_bps": 0.11456172006849952,
+              "net_bps": -0.45120659829525595,
+              "stress_fee_bps": -1.4199459202497298,
+              "unresolved": 10
+            },
+            "tree": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 27
+        },
+        {
+          "history": 8457,
+          "insufficient_size": 0,
+          "matched": 8393,
+          "scheduled": 8633,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 2330,
+              "break_even_fee_bps": -0.5319615067052529,
+              "gross_bps": -0.29535786055912305,
+              "late_net_bps": -0.5623663848772592,
+              "midpoint_bps": -0.08413830733940099,
+              "net_bps": -0.5729699216163657,
+              "stress_fee_bps": -1.405806104788094,
+              "unresolved": 16
+            },
+            "queue": {
+              "actions": 2330,
+              "break_even_fee_bps": -0.2288827895235534,
+              "gross_bps": -0.1270812458803295,
+              "late_net_bps": -0.4152968160399044,
+              "midpoint_bps": 0.08413830733940099,
+              "net_bps": -0.4046933069375723,
+              "stress_fee_bps": -1.2375294901093006,
+              "unresolved": 16
+            },
+            "tree": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 64
+        },
+        {
+          "history": 5051,
+          "insufficient_size": 0,
+          "matched": 5038,
+          "scheduled": 13543,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 1383,
+              "break_even_fee_bps": -0.5626909268623407,
+              "gross_bps": -0.3089334578550071,
+              "late_net_bps": -0.5702358098855385,
+              "midpoint_bps": -0.09819318497880752,
+              "net_bps": -0.583447798771851,
+              "stress_fee_bps": -1.4069908215223832,
+              "unresolved": 4
+            },
+            "queue": {
+              "actions": 1383,
+              "break_even_fee_bps": -0.20499309347829617,
+              "gross_bps": -0.11254708789739895,
+              "late_net_bps": -0.40027323745368115,
+              "midpoint_bps": 0.09819318497880752,
+              "net_bps": -0.38706142881424294,
+              "stress_fee_bps": -1.210604451564775,
+              "unresolved": 4
+            },
+            "tree": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 13
+        },
+        {
+          "history": 8428,
+          "insufficient_size": 0,
+          "matched": 8417,
+          "scheduled": 8562,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 2568,
+              "break_even_fee_bps": -0.6528210818270506,
+              "gross_bps": -0.3983490196947922,
+              "late_net_bps": -0.6620683743836336,
+              "midpoint_bps": -0.166497411445417,
+              "net_bps": -0.7034471781212425,
+              "stress_fee_bps": -1.618741653400593,
+              "unresolved": 1
+            },
+            "queue": {
+              "actions": 2568,
+              "break_even_fee_bps": -0.10710355984385003,
+              "gross_bps": -0.06535419680394573,
+              "late_net_bps": -0.41165093163498834,
+              "midpoint_bps": 0.166497411445417,
+              "net_bps": -0.37045235086730205,
+              "stress_fee_bps": -1.285746813057371,
+              "unresolved": 1
+            },
+            "tree": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 11
+        }
+      ]
+    }
+  },
+  "choices": {
+    "BTCUSDT": {
+      "challenger": "linear",
+      "checks": [
+        {
+          "history": 8425,
+          "insufficient_size": 0,
+          "matched": 8374,
+          "scheduled": 8578,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 3449,
+              "break_even_fee_bps": -0.16008755711971598,
+              "gross_bps": -0.13187016136543672,
+              "late_net_bps": -0.4947223177501403,
+              "midpoint_bps": -0.12588710030704317,
+              "net_bps": -0.5437390278096356,
+              "stress_fee_bps": -1.7793456271422319,
+              "unresolved": 23
+            },
+            "queue": {
+              "actions": 3449,
+              "break_even_fee_bps": 0.1455609408510874,
+              "gross_bps": 0.11990403924864905,
+              "late_net_bps": -0.34105349270430785,
+              "midpoint_bps": 0.12588710030704317,
+              "net_bps": -0.2919648266283378,
+              "stress_fee_bps": -1.5275714242592981,
+              "unresolved": 23
+            },
+            "tree": {
+              "actions": 12,
+              "break_even_fee_bps": -0.8785283113482603,
+              "gross_bps": -0.002517889468028526,
+              "late_net_bps": -0.00589510749534573,
+              "midpoint_bps": -0.0024973176334015658,
+              "net_bps": -0.003950905021143923,
+              "stress_fee_bps": -0.008249951680490112,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 51
+        },
+        {
+          "history": 8472,
+          "insufficient_size": 0,
+          "matched": 8422,
+          "scheduled": 8632,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 3413,
+              "break_even_fee_bps": -0.2008239083015262,
+              "gross_bps": -0.16276712454825853,
+              "late_net_bps": -0.5146227524957637,
+              "midpoint_bps": -0.1565743924621294,
+              "net_bps": -0.5680154984218327,
+              "stress_fee_bps": -1.7837606200425555,
+              "unresolved": 26
+            },
+            "queue": {
+              "actions": 3413,
+              "break_even_fee_bps": 0.18554258526765646,
+              "gross_bps": 0.15038166037600528,
+              "late_net_bps": -0.3081350330725608,
+              "midpoint_bps": 0.1565743924621294,
+              "net_bps": -0.2548667093151646,
+              "stress_fee_bps": -1.4706118183886738,
+              "unresolved": 26
+            },
+            "tree": {
+              "actions": 47,
+              "break_even_fee_bps": 0.4754789848993816,
+              "gross_bps": 0.005307276253856951,
+              "late_net_bps": -0.001396170610714512,
+              "midpoint_bps": 0.005412172385848835,
+              "net_bps": -0.0002737025300740033,
+              "stress_fee_bps": -0.01701663888186687,
+              "unresolved": 1
+            }
+          },
+          "unknown_clock": 50
+        }
+      ],
+      "development": {
+        "average": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 6862,
+          "gross_bps": -0.14731864295684763,
+          "late_net_bps": -0.504672535122952,
+          "midpoint_bps": -0.14123074638458627,
+          "net_bps": -0.5558772631157342,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.7815531235923938,
+          "unresolved": 49
+        },
+        "queue": {
+          "actions": 6862,
+          "gross_bps": 0.13514284981232716,
+          "late_net_bps": -0.3245942628884343,
+          "midpoint_bps": 0.14123074638458627,
+          "net_bps": -0.27341576797175116,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.499091621323986,
+          "unresolved": 49
+        },
+        "tree": {
+          "actions": 59,
+          "gross_bps": 0.0013946933929142125,
+          "late_net_bps": -0.003645639053030121,
+          "midpoint_bps": 0.0014574273762236348,
+          "net_bps": -0.002112303775608963,
+          "positive_sessions": 0,
+          "stress_fee_bps": -0.01263329528117849,
+          "unresolved": 1
+        }
+      },
+      "feature_rank": 8,
+      "features": [
+        "queue",
+        "spread",
+        "previous",
+        "momentum",
+        "flow",
+        "pressure",
+        "age",
+        "depth",
+        "shape"
+      ],
+      "fit_rows": 21498,
+      "fit_target_std": 2.3566808918317403,
+      "forecasts": [
+        {
+          "actions": "f9e65650687286c05f9d76b39a2908f4c58f2726ff71d57d9e792d74c626a496",
+          "clocks": "9af7026ea363f11aecfebec3d34aca42d51c3440aa7564ee036bf048b395b457",
+          "session": 5
+        },
+        {
+          "actions": "76c74d02951bf1f0b88a2cd13745d19336227b4f5b1c91e39de4c39534358d1b",
+          "clocks": "03a4d47976722905605ff057ca52cdb0910a97ea35d729d49a2709b84b60da51",
+          "session": 6
+        },
+        {
+          "actions": "c78c2baddf05c85ea8604d19cbf6fbdc0c042957dad476d41caa21119347dc6f",
+          "clocks": "45ced77aafdb369919335cd2a9754718d315d644833cfc78c352d43679aa915b",
+          "session": 7
+        },
+        {
+          "actions": "810e801f0515462cb356509f047ffa7f3d31c18b2ad983657b8b66d6499d25d5",
+          "clocks": "fb05b9747c756f17e3c6592b2ca23565385176c662f0fb1102ed28d55c413e0f",
+          "session": 8
+        }
+      ],
+      "hypotheses": {
+        "average": "Average flow and tree forecasts before applying a common spread and fee filter.",
+        "flat": "No action. Keep this control even if every active rule loses.",
+        "flow": "Add normalized order flow, quote age, pressure and available depth or trade features.",
+        "linear": "Fit a ridge model on queue, spread, previous imbalance and one-second return.",
+        "opposite": "Reverse queue direction on exactly the same clocks.",
+        "queue": "Act in the direction of displayed size imbalance when its magnitude reaches 0.6.",
+        "tree": "Use a shallow histogram tree on the same features as flow."
+      },
+      "selected": "flat",
+      "training": [
+        {
+          "history": 4702,
+          "labels": 4668,
+          "rows": 448460,
+          "scheduled": 4736
+        },
+        {
+          "history": 8459,
+          "labels": 8416,
+          "rows": 804354,
+          "scheduled": 8628
+        },
+        {
+          "history": 8422,
+          "labels": 8414,
+          "rows": 804591,
+          "scheduled": 8631
+        }
+      ]
+    },
+    "ETHUSDT": {
+      "challenger": "linear",
+      "checks": [
+        {
+          "history": 8474,
+          "insufficient_size": 0,
+          "matched": 8468,
+          "scheduled": 8578,
+          "scores": {
+            "average": {
+              "actions": 5,
+              "break_even_fee_bps": -0.30840862746959735,
+              "gross_bps": -0.00036421655311310387,
+              "late_net_bps": -0.001815603249052332,
+              "midpoint_bps": -0.0003364044041259542,
+              "net_bps": -0.000954693797704791,
+              "stress_fee_bps": -0.002726125531479852,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 3640,
+              "break_even_fee_bps": -0.2011290261261604,
+              "gross_bps": -0.17291216954789373,
+              "late_net_bps": -0.536093949417642,
+              "midpoint_bps": -0.15272898411483474,
+              "net_bps": -0.6027660123230103,
+              "stress_fee_bps": -1.89232754064836,
+              "unresolved": 5
+            },
+            "queue": {
+              "actions": 3640,
+              "break_even_fee_bps": 0.15417543204610526,
+              "gross_bps": 0.1325457986817738,
+              "late_net_bps": -0.3636764713220637,
+              "midpoint_bps": 0.15272898411483474,
+              "net_bps": -0.2973080273225431,
+              "stress_fee_bps": -1.5868695053354935,
+              "unresolved": 5
+            },
+            "tree": {
+              "actions": 77,
+              "break_even_fee_bps": 0.012119278468213535,
+              "gross_bps": 0.00022039869859719942,
+              "late_net_bps": -0.0125924798306031,
+              "midpoint_bps": 0.0006449622964387403,
+              "net_bps": -0.008872498175390039,
+              "stress_fee_bps": -0.03615118879735176,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 6
+        },
+        {
+          "history": 8530,
+          "insufficient_size": 0,
+          "matched": 8516,
+          "scheduled": 8632,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 3689,
+              "break_even_fee_bps": -0.1663370465382618,
+              "gross_bps": -0.14410922099777923,
+              "late_net_bps": -0.5312201290069142,
+              "midpoint_bps": -0.1225685104049762,
+              "net_bps": -0.5772936017383331,
+              "stress_fee_bps": -1.8768467439599943,
+              "unresolved": 7
+            },
+            "queue": {
+              "actions": 3689,
+              "break_even_fee_bps": 0.11661062295352964,
+              "gross_bps": 0.10102779981218767,
+              "late_net_bps": -0.37827054152098816,
+              "midpoint_bps": 0.1225685104049762,
+              "net_bps": -0.3321565759048006,
+              "stress_fee_bps": -1.6317097030557652,
+              "unresolved": 7
+            },
+            "tree": {
+              "actions": 52,
+              "break_even_fee_bps": -0.19850480767684733,
+              "gross_bps": -0.0024241662266939264,
+              "late_net_bps": -0.01012468654573795,
+              "midpoint_bps": -0.0020919819216299097,
+              "net_bps": -0.008530230495525913,
+              "stress_fee_bps": -0.02684842330202188,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 14
+        }
+      ],
+      "development": {
+        "average": {
+          "actions": 5,
+          "gross_bps": -0.00018210827655655194,
+          "late_net_bps": -0.000907801624526166,
+          "midpoint_bps": -0.0001682022020629771,
+          "net_bps": -0.0004773468988523955,
+          "positive_sessions": 0,
+          "stress_fee_bps": -0.001363062765739926,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 7329,
+          "gross_bps": -0.15851069527283648,
+          "late_net_bps": -0.5336570392122781,
+          "midpoint_bps": -0.13764874725990547,
+          "net_bps": -0.5900298070306718,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.8845871423041771,
+          "unresolved": 12
+        },
+        "queue": {
+          "actions": 7329,
+          "gross_bps": 0.11678679924698074,
+          "late_net_bps": -0.37097350642152593,
+          "midpoint_bps": 0.13764874725990547,
+          "net_bps": -0.3147323016136718,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.6092896041956295,
+          "unresolved": 12
+        },
+        "tree": {
+          "actions": 129,
+          "gross_bps": -0.0011018837640483635,
+          "late_net_bps": -0.011358583188170526,
+          "midpoint_bps": -0.0007235098125955847,
+          "net_bps": -0.008701364335457977,
+          "positive_sessions": 0,
+          "stress_fee_bps": -0.03149980604968682,
+          "unresolved": 0
+        }
+      },
+      "feature_rank": 8,
+      "features": [
+        "queue",
+        "spread",
+        "previous",
+        "momentum",
+        "flow",
+        "pressure",
+        "age",
+        "depth",
+        "shape"
+      ],
+      "fit_rows": 16854,
+      "fit_target_std": 3.2077921894048624,
+      "forecasts": [
+        {
+          "actions": "3a2ab6f611e1a7b5fa9ad2b2ebfdf71de1aa21c5141a0b8dd75c8561b1620b5a",
+          "clocks": "5d4535bb635002e93b93aaff3c6b8f112e92b6cb9cb0c4d84b86e7185419743c",
+          "session": 5
+        },
+        {
+          "actions": "138d60b07013ce37b22b90bee3ca3413a0e72d6cc61fe1f6b4f23270f22d0251",
+          "clocks": "55e416ca9d507a1f949cdd2b54364abb5f853107f5a6318b288214e05054f8aa",
+          "session": 6
+        },
+        {
+          "actions": "ad593c91109a08be84b027291ed248beb6de8bdbd9e3897ab14b18e88ec99aef",
+          "clocks": "29ad40e3b22b42954f0f8c938e9c49b1b67e5ffa78e4e6e5e5129f91a71dbb23",
+          "session": 7
+        },
+        {
+          "actions": "bdc3d04507c7b0b575ca676713776249bff7d41a0a060e3b73297bd11141b656",
+          "clocks": "1ca300be2b4be668663fca46b48f01401b83d6a78aed6a83956691756e16b84a",
+          "session": 8
+        }
+      ],
+      "hypotheses": {
+        "average": "Average flow and tree forecasts before applying a common spread and fee filter.",
+        "flat": "No action. Keep this control even if every active rule loses.",
+        "flow": "Add normalized order flow, quote age, pressure and available depth or trade features.",
+        "linear": "Fit a ridge model on queue, spread, previous imbalance and one-second return.",
+        "opposite": "Reverse queue direction on exactly the same clocks.",
+        "queue": "Act in the direction of displayed size imbalance when its magnitude reaches 0.6.",
+        "tree": "Use a shallow histogram tree on the same features as flow."
+      },
+      "selected": "flat",
+      "training": [
+        {
+          "history": 4726,
+          "labels": 4724,
+          "rows": 454151,
+          "scheduled": 4736
+        },
+        {
+          "history": 3698,
+          "labels": 3692,
+          "rows": 353000,
+          "scheduled": 3705
+        },
+        {
+          "history": 8439,
+          "labels": 8438,
+          "rows": 816761,
+          "scheduled": 8631
+        }
+      ]
+    },
+    "SOLUSDT": {
+      "challenger": "linear",
+      "checks": [
+        {
+          "history": 6411,
+          "insufficient_size": 0,
+          "matched": 6408,
+          "scheduled": 40354,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 1770,
+              "break_even_fee_bps": -0.8271103292566492,
+              "gross_bps": -0.4569241008697477,
+              "late_net_bps": -0.6745373311747728,
+              "midpoint_bps": -0.14724145338146108,
+              "net_bps": -0.7331412418649522,
+              "stress_fee_bps": -1.5617926648505653,
+              "unresolved": 0
+            },
+            "queue": {
+              "actions": 1770,
+              "break_even_fee_bps": -0.2940461868542291,
+              "gross_bps": -0.16244119410683366,
+              "late_net_bps": -0.49726234987714396,
+              "midpoint_bps": 0.14724145338146108,
+              "net_bps": -0.43865833510203817,
+              "stress_fee_bps": -1.2673097580876513,
+              "unresolved": 0
+            },
+            "tree": {
+              "actions": 2,
+              "break_even_fee_bps": -1.1193193733386668,
+              "gross_bps": -0.0006987403876906233,
+              "late_net_bps": -0.0010108677413012577,
+              "midpoint_bps": -0.00034981877947924553,
+              "net_bps": -0.0010108677413012577,
+              "stress_fee_bps": -0.0019472498021331607,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 3
+        },
+        {
+          "history": 6589,
+          "insufficient_size": 0,
+          "matched": 6585,
+          "scheduled": 15143,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 1773,
+              "break_even_fee_bps": -0.8134102006369918,
+              "gross_bps": -0.43801857362725816,
+              "late_net_bps": -0.6626700902452693,
+              "midpoint_bps": -0.12055475422563541,
+              "net_bps": -0.7072668405436554,
+              "stress_fee_bps": -1.5150116412928476,
+              "unresolved": 0
+            },
+            "queue": {
+              "actions": 1773,
+              "break_even_fee_bps": -0.3656644740218346,
+              "gross_bps": -0.19690906517598722,
+              "late_net_bps": -0.5103884072127368,
+              "midpoint_bps": 0.12055475422563541,
+              "net_bps": -0.46615735037340206,
+              "stress_fee_bps": -1.2739022059656466,
+              "unresolved": 0
+            },
+            "tree": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 4
+        }
+      ],
+      "development": {
+        "average": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 3543,
+          "gross_bps": -0.44747133724850296,
+          "late_net_bps": -0.6686037107100211,
+          "midpoint_bps": -0.13389810380354825,
+          "net_bps": -0.7202040412043038,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.5384021530717065,
+          "unresolved": 0
+        },
+        "queue": {
+          "actions": 3543,
+          "gross_bps": -0.17967512964141044,
+          "late_net_bps": -0.5038253785449404,
+          "midpoint_bps": 0.13389810380354825,
+          "net_bps": -0.4524078427377201,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.270605982026649,
+          "unresolved": 0
+        },
+        "tree": {
+          "actions": 2,
+          "gross_bps": -0.00034937019384531165,
+          "late_net_bps": -0.0005054338706506289,
+          "midpoint_bps": -0.00017490938973962277,
+          "net_bps": -0.0005054338706506289,
+          "positive_sessions": 0,
+          "stress_fee_bps": -0.0009736249010665804,
+          "unresolved": 0
+        }
+      },
+      "feature_rank": 8,
+      "features": [
+        "queue",
+        "spread",
+        "previous",
+        "momentum",
+        "flow",
+        "pressure",
+        "age",
+        "depth",
+        "shape"
+      ],
+      "fit_rows": 16029,
+      "fit_target_std": 3.2442578505369473,
+      "forecasts": [
+        {
+          "actions": "612944bb7048dd005464d8b5555f856f986145b72534ac4ff6aa9dc263017fe4",
+          "clocks": "ae17bc1e90a61f2b300bb94522f1be779e380c132dd200f15ce858c9474f8450",
+          "session": 5
+        },
+        {
+          "actions": "9c57ed006290d4e759395c7dd409d797ff76fbadaa112840ce9266dbd9e0fb1c",
+          "clocks": "a71baaa7b0f920719e3063237eb865a0cb7147e306b151b3e742948f06d8c562",
+          "session": 6
+        },
+        {
+          "actions": "0ad5b87157c970003954fc2da78be2df854e5dc43d7159d69d9ca2088d616790",
+          "clocks": "703a2613f17c439697d3aa4d13e5ab9aef9f1ac384e6550d79ae1ad8c1c9136e",
+          "session": 7
+        },
+        {
+          "actions": "8e9a748963c5c300cfaad89f0a0e75aabc9b85ab3f34aaf49fb5472665d04f30",
+          "clocks": "9d84871b9a46f87115ccdd4458024e9e261f6da228f492b7cecace31eabf9847",
+          "session": 8
+        }
+      ],
+      "hypotheses": {
+        "average": "Average flow and tree forecasts before applying a common spread and fee filter.",
+        "flat": "No action. Keep this control even if every active rule loses.",
+        "flow": "Add normalized order flow, quote age, pressure and available depth or trade features.",
+        "linear": "Fit a ridge model on queue, spread, previous imbalance and one-second return.",
+        "opposite": "Reverse queue direction on exactly the same clocks.",
+        "queue": "Act in the direction of displayed size imbalance when its magnitude reaches 0.6.",
+        "tree": "Use a shallow histogram tree on the same features as flow."
+      },
+      "selected": "flat",
+      "training": [
+        {
+          "history": 4734,
+          "labels": 4732,
+          "rows": 434866,
+          "scheduled": 4736
+        },
+        {
+          "history": 3702,
+          "labels": 3702,
+          "rows": 336000,
+          "scheduled": 3702
+        },
+        {
+          "history": 7595,
+          "labels": 7595,
+          "rows": 699000,
+          "scheduled": 24710
+        }
+      ]
+    },
+    "XRPUSDT": {
+      "challenger": "linear",
+      "checks": [
+        {
+          "history": 8470,
+          "insufficient_size": 0,
+          "matched": 8456,
+          "scheduled": 8578,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 2993,
+              "break_even_fee_bps": -0.5581226083796204,
+              "gross_bps": -0.3950952229476462,
+              "late_net_bps": -0.6908648168568582,
+              "midpoint_bps": -0.15154490337762846,
+              "net_bps": -0.7490454276300131,
+              "stress_fee_bps": -1.8108960416771138,
+              "unresolved": 4
+            },
+            "queue": {
+              "actions": 2993,
+              "break_even_fee_bps": -0.12996943341935457,
+              "gross_bps": -0.09200541619239394,
+              "late_net_bps": -0.5040533770181329,
+              "midpoint_bps": 0.15154490337762846,
+              "net_bps": -0.4459556249908453,
+              "stress_fee_bps": -1.5078062513861994,
+              "unresolved": 4
+            },
+            "tree": {
+              "actions": 3,
+              "break_even_fee_bps": -2.760274470586407,
+              "gross_bps": -0.001958274445484546,
+              "late_net_bps": -0.002068322922665522,
+              "midpoint_bps": -0.0017143720243425447,
+              "net_bps": -0.002312999032903659,
+              "stress_fee_bps": -0.0033771727951609964,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 14
+        },
+        {
+          "history": 8516,
+          "insufficient_size": 0,
+          "matched": 8502,
+          "scheduled": 8632,
+          "scores": {
+            "average": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flat": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "flow": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "linear": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            },
+            "opposite": {
+              "actions": 2301,
+              "break_even_fee_bps": -0.6114439516630209,
+              "gross_bps": -0.3309639151779451,
+              "late_net_bps": -0.5592134216646903,
+              "midpoint_bps": -0.12927166664541348,
+              "net_bps": -0.6016051687857213,
+              "stress_fee_bps": -1.4135289296090503,
+              "unresolved": 4
+            },
+            "queue": {
+              "actions": 2301,
+              "break_even_fee_bps": -0.1337944295069169,
+              "gross_bps": -0.07242058188711495,
+              "late_net_bps": -0.3855412802442484,
+              "midpoint_bps": 0.12927166664541348,
+              "net_bps": -0.34306182664600443,
+              "stress_fee_bps": -1.154985560922673,
+              "unresolved": 4
+            },
+            "tree": {
+              "actions": 0,
+              "break_even_fee_bps": null,
+              "gross_bps": 0.0,
+              "late_net_bps": 0.0,
+              "midpoint_bps": 0.0,
+              "net_bps": 0.0,
+              "stress_fee_bps": 0.0,
+              "unresolved": 0
+            }
+          },
+          "unknown_clock": 14
+        }
+      ],
+      "development": {
+        "average": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 5294,
+          "gross_bps": -0.36302956906279565,
+          "late_net_bps": -0.6250391192607743,
+          "midpoint_bps": -0.14040828501152097,
+          "net_bps": -0.6753252982078672,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.6122124856430822,
+          "unresolved": 8
+        },
+        "queue": {
+          "actions": 5294,
+          "gross_bps": -0.08221299903975444,
+          "late_net_bps": -0.44479732863119065,
+          "midpoint_bps": 0.14040828501152097,
+          "net_bps": -0.3945087258184249,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.331395906154436,
+          "unresolved": 8
+        },
+        "tree": {
+          "actions": 3,
+          "gross_bps": -0.000979137222742273,
+          "late_net_bps": -0.001034161461332761,
+          "midpoint_bps": -0.0008571860121712724,
+          "net_bps": -0.0011564995164518295,
+          "positive_sessions": 0,
+          "stress_fee_bps": -0.0016885863975804982,
+          "unresolved": 0
+        }
+      },
+      "feature_rank": 8,
+      "features": [
+        "queue",
+        "spread",
+        "previous",
+        "momentum",
+        "flow",
+        "pressure",
+        "age",
+        "depth",
+        "shape"
+      ],
+      "fit_rows": 14588,
+      "fit_target_std": 2.7898833034594257,
+      "forecasts": [
+        {
+          "actions": "92e0b1cd03ca7a98fcad6a688cf06b6e41a1ef663e4257ad89ddc337f2bf50b9",
+          "clocks": "78cc1c0eec1b998bf02a82ccc6a22d60fa85739c3ec1657967a7ff1899717df2",
+          "session": 5
+        },
+        {
+          "actions": "07431e99030540cbfbccb7562bd76c1338097c748fb36f80ae1f7a243ed8e0e1",
+          "clocks": "10db54b45e20f2e3087bf71be84e09000c152d5366c12ef060f82728417723b6",
+          "session": 6
+        },
+        {
+          "actions": "97d3d4eb7e022e8644abc8c2151ba1b303670102feaaae4db15f0730104656f2",
+          "clocks": "307021c2a0bb1c5ee011c22053916951e337c7c0b409623b0f5483300ac20762",
+          "session": 7
+        },
+        {
+          "actions": "2d576152e8b19bc827a5e36175025a3abbc145f391d9f09fdc12222e8586f4e1",
+          "clocks": "bc4ded19aa4f9a6754d2b0dff2a49837b592ff1b1d5cb3f42c0658e748f2a2e0",
+          "session": 8
+        }
+      ],
+      "hypotheses": {
+        "average": "Average flow and tree forecasts before applying a common spread and fee filter.",
+        "flat": "No action. Keep this control even if every active rule loses.",
+        "flow": "Add normalized order flow, quote age, pressure and available depth or trade features.",
+        "linear": "Fit a ridge model on queue, spread, previous imbalance and one-second return.",
+        "opposite": "Reverse queue direction on exactly the same clocks.",
+        "queue": "Act in the direction of displayed size imbalance when its magnitude reaches 0.6.",
+        "tree": "Use a shallow histogram tree on the same features as flow."
+      },
+      "selected": "flat",
+      "training": [
+        {
+          "history": 4721,
+          "labels": 4712,
+          "rows": 432151,
+          "scheduled": 4736
+        },
+        {
+          "history": 3693,
+          "labels": 3687,
+          "rows": 334000,
+          "scheduled": 3705
+        },
+        {
+          "history": 6189,
+          "labels": 6189,
+          "rows": 570999,
+          "scheduled": 16242
+        }
+      ]
+    }
+  },
+  "datasets": {
+    "data": {
+      "BTCUSDT": {
+        "data": "b4d9515784f38c8c771e4a8e949e83df9fc0bd1e5fee9317226d607f5bf884c7",
+        "sessions": [
+          {
+            "disorder": 0,
+            "file": "2026-03-05",
+            "first_ms": 1772707847578,
+            "invalidated": 0,
+            "last_ms": 1772755200079,
+            "overlap": 0,
+            "raw": 448460,
+            "rows": 448460
+          },
+          {
+            "disorder": 9,
+            "file": "2026-03-06",
+            "first_ms": 1772755320665,
+            "invalidated": 9,
+            "last_ms": 1772841600053,
+            "overlap": 0,
+            "raw": 804363,
+            "rows": 804354
+          },
+          {
+            "disorder": 0,
+            "file": "2026-03-16",
+            "first_ms": 1773619298632,
+            "invalidated": 0,
+            "last_ms": 1773705600035,
+            "overlap": 0,
+            "raw": 804591,
+            "rows": 804591
+          },
+          {
+            "disorder": 2,
+            "file": "2026-03-19",
+            "first_ms": 1773879026107,
+            "invalidated": 2,
+            "last_ms": 1773964800101,
+            "overlap": 0,
+            "raw": 799010,
+            "rows": 799008
+          },
+          {
+            "disorder": 0,
+            "file": "2026-03-27",
+            "first_ms": 1774569681965,
+            "invalidated": 0,
+            "last_ms": 1774656000027,
+            "overlap": 0,
+            "raw": 801504,
+            "rows": 801504
+          },
+          {
+            "disorder": 1,
+            "file": "2026-03-29",
+            "first_ms": 1774742540900,
+            "invalidated": 1,
+            "last_ms": 1774828800041,
+            "overlap": 0,
+            "raw": 783370,
+            "rows": 783369
+          },
+          {
+            "disorder": 0,
+            "file": "2026-04-04",
+            "first_ms": 1775260877235,
+            "invalidated": 0,
+            "last_ms": 1775347200108,
+            "overlap": 0,
+            "raw": 710285,
+            "rows": 710285
+          },
+          {
+            "disorder": 0,
+            "file": "2026-04-05",
+            "first_ms": 1775347286811,
+            "invalidated": 0,
+            "last_ms": 1775433600056,
+            "overlap": 0,
+            "raw": 743043,
+            "rows": 743043
+          },
+          {
+            "disorder": 1,
+            "file": "2026-04-07",
+            "first_ms": 1775520781761,
+            "invalidated": 1,
+            "last_ms": 1775606400053,
+            "overlap": 0,
+            "raw": 797489,
+            "rows": 797488
+          }
+        ]
+      },
+      "ETHUSDT": {
+        "data": "58124deda2eadedc0aec54d9e6dc23aa31f5964048953b271e0db39b038fcd28",
+        "sessions": [
+          {
+            "disorder": 1,
+            "file": "2026-03-05",
+            "first_ms": 1772707847490,
+            "invalidated": 1,
+            "last_ms": 1772755200015,
+            "overlap": 0,
+            "raw": 454152,
+            "rows": 454151
+          },
+          {
+            "disorder": 0,
+            "file": "2026-03-06",
+            "first_ms": 1772755320629,
+            "invalidated": 0,
+            "last_ms": 1772792373483,
+            "overlap": 0,
+            "raw": 353000,
+            "rows": 353000
+          },
+          {
+            "disorder": 0,
+            "file": "2026-03-16",
+            "first_ms": 1773619298659,
+            "invalidated": 0,
+            "last_ms": 1773705600107,
+            "overlap": 0,
+            "raw": 816761,
+            "rows": 816761
+          },
+          {
+            "disorder": 1,
+            "file": "2026-03-19",
+            "first_ms": 1773879026134,
+            "invalidated": 1,
+            "last_ms": 1773964800043,
+            "overlap": 0,
+            "raw": 813419,
+            "rows": 813418
+          },
+          {
+            "disorder": 0,
+            "file": "2026-03-27",
+            "first_ms": 1774569681969,
+            "invalidated": 0,
+            "last_ms": 1774656000002,
+            "overlap": 0,
+            "raw": 817906,
+            "rows": 817906
+          },
+          {
+            "disorder": 0,
+            "file": "2026-03-29",
+            "first_ms": 1774742540869,
+            "invalidated": 0,
+            "last_ms": 1774828800000,
+            "overlap": 0,
+            "raw": 824480,
+            "rows": 824480
+          },
+          {
+            "disorder": 1,
+            "file": "2026-04-04",
+            "first_ms": 1775260877211,
+            "invalidated": 1,
+            "last_ms": 1775347200101,
+            "overlap": 0,
+            "raw": 776594,
+            "rows": 776593
+          },
+          {
+            "disorder": 0,
+            "file": "2026-04-05",
+            "first_ms": 1775347286792,
+            "invalidated": 0,
+            "last_ms": 1775433600081,
+            "overlap": 0,
+            "raw": 805448,
+            "rows": 805448
+          },
+          {
+            "disorder": 0,
+            "file": "2026-04-07",
+            "first_ms": 1775520781742,
+            "invalidated": 0,
+            "last_ms": 1775588920277,
+            "overlap": 0,
+            "raw": 655000,
+            "rows": 655000
+          }
+        ]
+      },
+      "SOLUSDT": {
+        "data": "f83417905a7d90bdc528e8f712c4f19522c034a43265f86fc8d8c2e1cf934943",
+        "sessions": [
+          {
+            "disorder": 0,
+            "file": "2026-03-05",
+            "first_ms": 1772707847547,
+            "invalidated": 0,
+            "last_ms": 1772755200021,
+            "overlap": 0,
+            "raw": 434866,
+            "rows": 434866
+          },
+          {
+            "disorder": 0,
+            "file": "2026-03-06",
+            "first_ms": 1772755320648,
+            "invalidated": 0,
+            "last_ms": 1772792349051,
+            "overlap": 0,
+            "raw": 336000,
+            "rows": 336000
+          },
+          {
+            "disorder": 0,
+            "file": "2026-03-16",
+            "first_ms": 1773619298667,
+            "invalidated": 0,
+            "last_ms": 1773866396176,
+            "overlap": 0,
+            "raw": 699000,
+            "rows": 699000
+          },
+          {
+            "disorder": 2,
+            "file": "2026-03-19",
+            "first_ms": 1773879026100,
+            "invalidated": 2,
+            "last_ms": 1774282562270,
+            "overlap": 0,
+            "raw": 585000,
+            "rows": 584998
+          },
+          {
+            "disorder": 0,
+            "file": "2026-03-27",
+            "first_ms": 1774569681983,
+            "invalidated": 0,
+            "last_ms": 1774721111519,
+            "overlap": 0,
+            "raw": 596000,
+            "rows": 596000
+          },
+          {
+            "disorder": 0,
+            "file": "2026-03-29",
+            "first_ms": 1774742540870,
+            "invalidated": 0,
+            "last_ms": 1774890375091,
+            "overlap": 0,
+            "raw": 555000,
+            "rows": 555000
+          },
+          {
+            "disorder": 0,
+            "file": "2026-04-04",
+            "first_ms": 1775260877228,
+            "invalidated": 0,
+            "last_ms": 1775398150105,
+            "overlap": 0,
+            "raw": 453000,
+            "rows": 453000
+          },
+          {
+            "disorder": 0,
+            "file": "2026-04-05",
+            "first_ms": 1775398150213,
+            "invalidated": 0,
+            "last_ms": 1775433600085,
+            "overlap": 0,
+            "raw": 315168,
+            "rows": 315168
+          },
+          {
+            "disorder": 0,
+            "file": "2026-04-07",
+            "first_ms": 1775520781776,
+            "invalidated": 0,
+            "last_ms": 1775588878785,
+            "overlap": 0,
+            "raw": 611000,
+            "rows": 611000
+          }
+        ]
+      },
+      "XRPUSDT": {
+        "data": "9c5b602c6f21dc16a63fe922376f4b4e39e1fa03fa44e3c05e13369a47be9896",
+        "sessions": [
+          {
+            "disorder": 0,
+            "file": "2026-03-05",
+            "first_ms": 1772707847551,
+            "invalidated": 0,
+            "last_ms": 1772755200039,
+            "overlap": 0,
+            "raw": 432151,
+            "rows": 432151
+          },
+          {
+            "disorder": 0,
+            "file": "2026-03-06",
+            "first_ms": 1772755320646,
+            "invalidated": 0,
+            "last_ms": 1772792376851,
+            "overlap": 0,
+            "raw": 334000,
+            "rows": 334000
+          },
+          {
+            "disorder": 1,
+            "file": "2026-03-16",
+            "first_ms": 1773619298644,
+            "invalidated": 1,
+            "last_ms": 1773781715530,
+            "overlap": 0,
+            "raw": 571000,
+            "rows": 570999
+          },
+          {
+            "disorder": 1,
+            "file": "2026-03-19",
+            "first_ms": 1773879026115,
+            "invalidated": 1,
+            "last_ms": 1773964800050,
+            "overlap": 0,
+            "raw": 776176,
+            "rows": 776175
+          },
+          {
+            "disorder": 0,
+            "file": "2026-03-27",
+            "first_ms": 1774569681945,
+            "invalidated": 0,
+            "last_ms": 1774656000042,
+            "overlap": 0,
+            "raw": 775554,
+            "rows": 775554
+          },
+          {
+            "disorder": 0,
+            "file": "2026-03-29",
+            "first_ms": 1774742540887,
+            "invalidated": 0,
+            "last_ms": 1774828800028,
+            "overlap": 0,
+            "raw": 768123,
+            "rows": 768123
+          },
+          {
+            "disorder": 1,
+            "file": "2026-04-04",
+            "first_ms": 1775260877217,
+            "invalidated": 1,
+            "last_ms": 1775347200057,
+            "overlap": 0,
+            "raw": 753953,
+            "rows": 753952
+          },
+          {
+            "disorder": 0,
+            "file": "2026-04-05",
+            "first_ms": 1775347286791,
+            "invalidated": 0,
+            "last_ms": 1775482713229,
+            "overlap": 0,
+            "raw": 452000,
+            "rows": 452000
+          },
+          {
+            "disorder": 0,
+            "file": "2026-04-07",
+            "first_ms": 1775520781759,
+            "invalidated": 0,
+            "last_ms": 1775606400053,
+            "overlap": 0,
+            "raw": 773056,
+            "rows": 773056
+          }
+        ]
+      }
+    },
+    "inputs": {
+      "PROTOCOL.md": "37e98a1e41b7caf6f7f40d335121f4b8c59032d2fa94813cc4082f7463b5762b",
+      "books.py": "d59304191c4015fd01e23cffb249f700ac18eda06e219a0a868692ccc53b0d5a",
+      "btc_data.py": "4439655f7f988c44dba0b893e2f3687ea7f226fe768f6831adc605c6e6371cca",
+      "inputs.json": "5404d379eb4ec4b2777c7a3c23593f57a8eddba181ea83b168b93a064c2ae4e7",
+      "market.json": "9046683c3357569cd0389a6bbd0d4d549fe2ae6b670db9d095d260c06de00330",
+      "panel.py": "433bb39e9127b9ffe92cab3126f8613080d4762f48e6ebf72adb66de33cc47b6"
+    }
+  },
+  "manifest": {
+    "datasets": "49ccba95603da52c92b9476343d248a6af00b85c14c138005aa6c2b71d6fbddd",
+    "locks": {
+      "BTCUSDT": "b97beaa75d29ef82eb535bf132a8aeed3bfca2ec35ccd119d9f5468b43564952",
+      "ETHUSDT": "f674046b660e008dfa49c61369bd517538122ad1d8a9c792c7b0e1b82323dbd8",
+      "SOLUSDT": "7a3453cf0c4774af104154628e1c3592689405d4c827275fe6e8f8065c15d70f",
+      "XRPUSDT": "3c5eb9565a468dd1e88a23d394eae82ab820d05a0c9d37858cd3f2fc8281ff0b"
+    },
+    "source": {
+      "files": {
+        "book.py": "42c6c0d9a1ed60a70b25c6d4b332e35faf90b5eb50b32af57495b4b10c423cfd",
+        "market.py": "4b5bb2e8360d3818b1cd0cb21021b75f6ab3622002221e5f893e400acd15497a",
+        "seal.py": "9cb8974a6af0cd4deec789499017758d5eb31ab51d55d49369243af3df376563"
+      },
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0"
+      }
+    }
+  },
+  "protocol": "a33c62b2c9842c140edbd47a7b1da8a9252d130527d08aba80dd3a0d0ca7a749"
+}

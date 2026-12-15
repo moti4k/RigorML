@@ -1,0 +1,67 @@
+# Run a local RigorML project
+
+[Quickstart](README.md) · [Studio](STUDIO.md) · [Verification runs](benchmarks/system/auto/README.md) · [На русском](README.ru.md#проект-одной-командой)
+
+Start with the [core environment](README.md#run-a-real-experiment) in a trusted checkout. This workflow reads a task card and a local file, runs bounded CPU trials, freezes one choice and verifies it before scoring held-out rows. The runner works offline. It never submits a job to an external service.
+
+## First project
+
+```bash
+python examples/arena/make.py .rigorml-runs/batches
+python -m rigorml auto run .rigorml-runs/first .rigorml-runs/batches/train.csv examples/arena/card.json
+```
+
+Read `.rigorml-runs/first/report.md`. It identifies the decision, forecast changes, alternative trials and follow-up checks. The first JSON line on stdout contains a receipt. Keep it outside the run directory if another process can write to the run. The second line contains the measured score.
+
+To pause before scoring, use a **new directory** and append `--stop-after-freeze`. Supply the original files and the printed receipt to resume. The same command checks a completed run.
+
+```bash
+python -m rigorml auto run .rigorml-runs/second .rigorml-runs/batches/train.csv examples/arena/card.json --stop-after-freeze
+python -m rigorml auto verify .rigorml-runs/second .rigorml-runs/batches/train.csv examples/arena/card.json --expect RECEIPT
+```
+
+Replace `RECEIPT` with the 64 hexadecimal characters. A changed input, card, prediction, relevant implementation or saved report fails verification. Keep the same checkout, library versions and numerical environment for a refit. Each run owns its directory. If a verification process dies, check that it has exited before removing its empty `.verifying` directory. The receipt protects reproducibility when stored independently. A user with full access to data and source code can still inspect labels. For a submission-grade evaluation use an independent evaluator.
+
+## Adapt the card
+
+Copy the [classification card](examples/arena/card.json) or [depth card](examples/auto/market.json). Write the goal, unit of prediction, information known at decision time, data origin, cost of an error and a stable family name. Set `trials` and `seconds` for the search. The budget is checked between operations. Verification, source retrieval and reports take additional time. No trainer gets interrupted halfway through a fit.
+
+| Domain | Input | Evaluation |
+| --- | --- | --- |
+| `table` | CSV with predictors, target and any group or time column | Classification or regression on unseen units |
+| `forecast` | CSV in time order, causal covariates, period and optional series | Time split with an explicit gap where labels overlap |
+| `text` | CSV with a document column | Keep related documents together |
+| `waveform` | CSV with fixed-width numeric windows | Columns sorted lexically, windows available by the prediction time |
+| `image` | CSV with a flattened square raster | Pad pixel indices with zeroes so sorting preserves order |
+| `ranking` | CSV with nonnegative relevance and complete candidate groups | Group split, regression surrogate and `ndcg10` |
+| `market` | Single-instrument CSV or Parquet | Matched opportunities in separate chronological sessions |
+
+Use the [Arena contract](benchmarks/system/ARENA.md) for all domains except market. The local search compares starters and tests changes based on fit errors, existing study templates and feature transformations. The default policy is `adaptive`. `strong`, `uniform` and `random` provide controls. The optional card field `control` specifies a supported starter. CSV projects also produce `arena/report.html`, a recipe bundle, predictions and a separate Arena receipt. Use the nested receipt with Arena's `predict` command.
+
+**If data is missing**, start with an acquisition plan. Check whether groups, rare outcomes, publication times, revisions and rights match the intended population. Use `--data thin` if only a small sample exists. No data will be purchased or shared.
+
+```bash
+python -m rigorml auto plan examples/arena/card.json --data missing
+python -m rigorml auto coverage
+```
+
+The second command verifies the bundled notebook archive and counts each evidence type. It can take several seconds. [Read the census](benchmarks/system/auto/coverage.json).
+
+## Research boundaries
+
+The plan lists questions to cover in a separate research pass. For the offline reading list the card's `family` and optional `exclude` list restrict retrieval. Supply source aliases, URLs and IDs as needed. Optional `available` and `unavailable` lists constrain the implementation and analogy search. Check unverified prerequisites before training. The list can contain two relevant method cards, a paper with page references and one analogy from a related task. Each comes with a scope or failure condition. A failed transfer can be informative. Relative to the task, some sources may still be poor fits.
+
+Lookup happens after the decision. Its output can guide a new experiment on fresh data. `--skip-review` suppresses supplemental retrieval. The runner still includes prewritten algorithm templates. For a truly blind comparison, separate the people or processes who see historical solutions from the independent solver. To document a live literature search, use [fieldwork](ml_system/fieldwork.py) with a public description and log the sources actually read.
+
+## Five-second quote diagnostic
+
+```bash
+python -m rigorml auto run .rigorml-runs/depth quotes.parquet examples/auto/market.json
+```
+
+- Each row is an ordered, reconstructed snapshot. Supply `session`, `ms`, `segment`, `bid`, `ask`, `bid_size` and `ask_size`. One instrument and one unit system per file. Use unique, strictly increasing integer milliseconds, contiguous sessions and nondecreasing segment numbers within each session. Increment the segment on gaps, resets or out-of-sequence updates. Never mix raw deltas with snapshots.
+- Optionally supply both `bid_five` and `ask_five` as cumulative sizes including the best level. For `signed_volume` use the incremental signed quantity since the previous row that had already become observable at this row. Do not join later trades. The included historical experiment used quotes only.
+- Fit period and check period are specified in sessions. Reserve at least one later session for audit. The recipe uses six contrasts plus abstention. It requires enough actions and positive check means in every check session for an active choice. An additional diagnostic reports the strongest rule meeting the action count alone. The receipt fixes all directions and clocks before audit.
+- Midpoint movement, spread crossings and explicit per-leg fees use the same opportunities. A missing, stale or undersized quote removes the clock for all methods. Counts distinguish missing histories and unresolved actions. An inactive method has no observed trading edge. The simulator cannot determine actual fills, impact, borrow or funding.
+
+Inspect `plan.json`, `choice.json` and `summary.json`. `complete.json` appears only after report creation. Do not treat an interrupted run as a completed result. [Read the four-instrument experiment](benchmarks/system/auto/README.md#five-second-order-book-check).

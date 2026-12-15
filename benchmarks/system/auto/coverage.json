@@ -1,0 +1,110 @@
+{
+  "claims": {
+    "by_panel_result": {
+      "better": 62,
+      "no reported gain": 13,
+      "unclear": 1,
+      "worse": 15
+    },
+    "contests": 39,
+    "reported_changes": 63,
+    "reports": 47
+  },
+  "methods": {
+    "by_type": {
+      "documentation": 3,
+      "paper": 20,
+      "source": 30,
+      "stub": 1
+    },
+    "cards": 54,
+    "distinct_urls": 54
+  },
+  "notebook_index": {
+    "calls": 1206779,
+    "edges": 343205,
+    "graph_contests": 556,
+    "nonempty_graphs": 39614,
+    "program_contests": 722,
+    "programs": 85295,
+    "ranked_author_graphs": 1039,
+    "ranked_author_programs": 2919,
+    "ranked_author_programs_in_search": 414
+  },
+  "papers": {
+    "distinct_normalized_urls": 66,
+    "idea_catalog": 45,
+    "page_anchored": 22
+  },
+  "scope": "Offline snapshot. Collections overlap. Static code, stated outcomes and reproduced local scores are different units.",
+  "search": {
+    "by_type": {
+      "author-report": 63,
+      "mention": 6167,
+      "notebook": 414,
+      "organizer": 68,
+      "reviewed": 504
+    },
+    "ids": 7216,
+    "marked_caution": 305,
+    "method_labels": 763,
+    "records": 7216
+  },
+  "sources": {
+    "annotated_contests": 40,
+    "annotated_graphs": 146,
+    "by_type": {
+      "directory": 804,
+      "organizer": 36,
+      "primary": 2478
+    },
+    "contests": 626,
+    "contests_with_all_ten_ranks": 41,
+    "ranked_contests": 550,
+    "slots": 2514
+  },
+  "ten_task_development_panel": {
+    "interactions": {
+      "accuracy": {
+        "losses": 2,
+        "tasks": 10,
+        "ties": 0,
+        "wins": 8
+      },
+      "log_loss": {
+        "losses": 5,
+        "tasks": 10,
+        "ties": 0,
+        "wins": 5
+      }
+    },
+    "oof-average": {
+      "accuracy": {
+        "losses": 1,
+        "tasks": 10,
+        "ties": 6,
+        "wins": 3
+      },
+      "log_loss": {
+        "losses": 1,
+        "tasks": 10,
+        "ties": 5,
+        "wins": 4
+      }
+    },
+    "regularization": {
+      "accuracy": {
+        "losses": 4,
+        "tasks": 10,
+        "ties": 4,
+        "wins": 2
+      },
+      "log_loss": {
+        "losses": 7,
+        "tasks": 10,
+        "ties": 0,
+        "wins": 3
+      }
+    }
+  }
+}

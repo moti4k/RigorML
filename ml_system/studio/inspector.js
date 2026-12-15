@@ -15,6 +15,10 @@ function badge(j) {
 }
 const stageName = (k) =>
   ({
+    Predicting: t("Predicting", "Прогнозы"),
+    Replaying: t("Refitting and verifying", "Повторное обучение"),
+    Grading: t("Scoring held-out data", "Оценка на отложенных данных"),
+    Reporting: t("Writing report", "Подготовка отчёта"),
     Preparing: t("Preparing", "Подготовка"),
     Screening: t("Search folds", "Поиск по фолдам"),
     Frozen: t("Verifying", "Проверка"),
@@ -230,4 +234,43 @@ function comparison() {
    .join("")}</tbody></table></div>
  <p class="fine">${t("Positive gain favors the selected model over its own starter. A frontier run has no faster, equally good alternative or better one at the same time. Times include process startup.", "Прирост считается к контролю каждого запуска. На границе Парето нет более быстрого варианта с тем же качеством или лучшего за то же время. Длительность включает запуск процесса.")}</p></article>`,
   );
+}
+function projectDetails(d) {
+  const p = d.project;
+  if (!p) return "";
+  if (d.stage !== "Audited")
+    return `<div class="notice">${esc(stageName(d.stage))}${p.session ? " · " + t("Session", "Сессия") + " " + p.session : ""}</div>`;
+  let content = "";
+  if (p.rows) {
+    const selected = p.rows.find((row) => row.rule === d.choice);
+    content = `<h3>${t("Locked decision", "Зафиксированное решение")} · ${esc(d.choice)}</h3>
+   <div class="trio">${stat(t("Net bp", "Итог, б. п."), f(p.score, 5))}${stat(t("Actions", "Действия"), selected?.actions)}${stat(t("Matched", "Учтено"), p.matched)}</div>
+   <p class="fine">${t("Scheduled", "По сетке")} ${p.scheduled} · ${t("No history", "Нет истории")} ${p.absent} · ${t("Unresolved", "Без оценки")} ${p.unknown}</p>
+   <div class="note">${t("Quote simulation per matched clock. A rule with zero actions gives no evidence of an executable edge.", "Модель по котировкам на сопоставимый момент. Если действий нет, преимущество при исполнении оценить нельзя.")}</div>
+   ${table(
+     [
+       t("Rule", "Правило"),
+       t("Check", "Подбор"),
+       t("Audit", "Проверка"),
+       t("Actions", "Действия"),
+       t("Unknown", "Без оценки"),
+     ],
+     p.rows.map((r) => [r.rule, sign(r.check, 5), sign(r.net, 5), r.actions, r.unknown]),
+   )}
+   <details id="stress"><summary>${t("Delay and fee sensitivity", "Влияние задержки и комиссии")}</summary>${table(
+     [
+       t("Rule", "Правило"),
+       t("Check actions", "Действий на подборе"),
+       t("Later", "Позже"),
+       t("Higher fee", "Выше комиссия"),
+     ],
+     p.rows.map((r) => [r.rule, r.check_actions, sign(r.late, 5), sign(r.stress, 5)]),
+   )}</details>`;
+  }
+  return content;
+}
+function readingList(d) {
+  return d.project?.sources?.length
+    ? `<details id="review"><summary>${t("Methods for the next run", "Методы для следующей проверки")} · ${d.project.sources.length}</summary><p class="fine">${t("Retrieved locally after selection.", "Найдены в локальном каталоге после выбора.")}</p>${d.project.sources.map((s) => `<p><button class="text" data-method="${esc(s.id)}">${esc(s.title)} ${icon("arrow-right")}</button></p>`).join("")}</details>`
+    : "";
 }

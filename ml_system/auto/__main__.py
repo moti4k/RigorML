@@ -1,0 +1,56 @@
+"""Plan, run and replay a private research project. No hosted model or data service."""
+
+import argparse
+import json
+from pathlib import Path
+
+from . import project
+
+
+def main():
+    cli = argparse.ArgumentParser(prog="python -m rigorml auto", description=__doc__)
+    cmds = cli.add_subparsers(dest="action", required=True)
+    cmds.add_parser("coverage", help="Verify the notebook archive and count evidence by type")
+    spec = cmds.add_parser("plan", help="Review a task and identify data requirements")
+    spec.add_argument("card", type=Path)
+    spec.add_argument("--data", choices=("ready", "thin", "missing"), default="ready")
+    run = cmds.add_parser("run", help="Use a new private directory and print the frozen receipt")
+    verify = cmds.add_parser("verify", help="Refit and audit a frozen run, or verify its report")
+    for p in (run, verify):
+        p.add_argument("root", type=Path)
+        p.add_argument("data", type=Path)
+        p.add_argument("card", type=Path)
+    run.add_argument("--policy", choices=project.POLICIES, default="adaptive")
+    run.add_argument("--stop-after-freeze", action="store_true")
+    run.add_argument("--skip-review", action="store_true", help="Skip post-selection catalog retrieval")
+    verify.add_argument("--expect", required=True)
+    a = cli.parse_args()
+    try:
+        if a.action == "coverage":
+            from .coverage import inventory
+
+            print(json.dumps(inventory(), indent=2, sort_keys=True))
+            return
+        card = json.loads(a.card.read_bytes())
+        if a.action == "plan":
+            print(json.dumps(project.plan(card, a.data), indent=2, ensure_ascii=False))
+            return
+        if a.action == "run":
+            ticket = project.freeze(a.root, a.data, card, policy=a.policy, review=not a.skip_review)
+            print(json.dumps(dict(stage="frozen", receipt=ticket)), flush=True)
+            if a.stop_after_freeze:
+                return
+        else:
+            ticket = a.expect
+        result = project.verify(a.root, a.data, card, ticket)
+        print(
+            json.dumps(
+                {k: result[k] for k in ("receipt", "selected", "check", "metric", "score")}, allow_nan=False
+            )
+        )
+    except (OSError, ValueError, TypeError, KeyError) as e:
+        cli.error(str(e))
+
+
+if __name__ == "__main__":
+    main()

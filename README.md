@@ -70,6 +70,17 @@ Open `.rigorml-runs/demo/run/result.json`. In our run both models scored 53.2042
 
 [Use your CSV](GUIDE.md#your-first-dataset) · [Choose an adapter](GUIDE.md#choose-an-adapter) · [Protect the test set](GUIDE.md#data-boundaries)
 
+### Run your own project
+
+Start with a [task card](examples/arena/card.json). RigorML checks a group or time split, tries alternatives within the search budget, freezes forecasts and verifies them before scoring. The local report includes follow-up methods and a primary paper when available.
+
+```bash
+python examples/arena/make.py .rigorml-runs/batches
+python -m rigorml auto run .rigorml-runs/first .rigorml-runs/batches/train.csv examples/arena/card.json
+```
+
+Open `.rigorml-runs/first/report.md`. [Seven supported domains and the data checklist](AUTO.md) · [Measured results and limitations](benchmarks/system/auto/README.md) · [Evidence counts](benchmarks/system/auto/coverage.json)
+
 ## Watch an experiment
 
 [Studio](STUDIO.md) shows the current fit, its learning curves and memory use, and which job can start next. Open **Compare** to see how much quality each extra second bought on matching data splits. Start from the environment above.

@@ -20,6 +20,7 @@ def recording():
 
 def studies():
     from .budget import report
+    from ..auto.review import chart
 
     participation = json.loads((HERE / "participation.json").read_bytes())
     if digest(participation["choice"]) != participation["seal"]:
@@ -29,6 +30,7 @@ def studies():
         weeks=json.loads((HERE / "results.json").read_bytes()),
         budget=report(json.loads((HERE / "budget.json").read_bytes())),
         participation=participation,
+        depth=chart(),
     )
 
 

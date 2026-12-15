@@ -18,6 +18,7 @@ if __name__ == "__main__" and not find_spec("psutil"):
 from .probe import sample
 from .runtime import (
     MODES,
+    limits,
     arrange,
     ROOT,
     claim,
@@ -53,14 +54,23 @@ def main():
     one = subs.add_parser("worker", help="Run local Arena jobs without the UI")
     one.add_argument("--once", action="store_true")
     config = subs.add_parser("config", help="Set persistent worker limits")
-    config.add_argument("--mode", choices=MODES)
+    config.add_argument("--mode", choices=[*MODES, "custom"])
+    config.add_argument("--threads", type=int, help="Custom maximum total requested CPU threads")
+    config.add_argument("--ram", type=float, help="Custom maximum total requested GiB")
+    config.add_argument("--slots", type=int, default=1, help="Custom concurrent jobs, 1 to 4")
+    config.add_argument(
+        "--busy", type=float, default=85, help="Pause custom admissions above this CPU percentage"
+    )
     config.add_argument("--reserve-gib", type=float, help="Disk headroom after scratch reservation")
     for action in ("pause", "resume", "status", "demo"):
         subs.add_parser(action)
-    add = subs.add_parser("enqueue", help="Queue a labeled CSV and Arena card")
+    add = subs.add_parser("enqueue", help="Queue an experiment with a local dataset and card")
     add.add_argument("csv", type=Path)
     add.add_argument("card", type=Path)
     add.add_argument("--policy", choices=("adaptive", "strong", "random", "uniform"), default="adaptive")
+    add.add_argument(
+        "--auto", action="store_true", help="Run the full offline project with a verified report"
+    )
     add.add_argument("--library", action="store_true")
     add.add_argument("--memory", type=Path, help="Snapshot a local paired development ledger")
     add.add_argument("--experimental-transfer", action="store_true", help="Allow memory to reorder trials")
@@ -75,6 +85,7 @@ def main():
     run.add_argument("--wait", type=int, default=300)
     run.add_argument("program", nargs=argparse.REMAINDER)
     for p in (add, run):
+        p.add_argument("--hourly-usd", type=float, help="Optional per-job USD rate for active wall time")
         p.add_argument("--name", required=True)
         p.add_argument("--threads", type=int, default=1)
         p.add_argument("--ram", type=float, default=1, help="Estimated peak GiB")
@@ -100,7 +111,11 @@ def main():
     elif a.action in ("config", "pause", "resume"):
         kwargs = {}
         if a.action == "config":
-            if a.mode:
+            if a.mode == "custom":
+                kwargs["mode"] = limits(a.threads, a.ram, a.slots, a.busy)
+            elif any(x is not None for x in (a.threads, a.ram)) or a.slots != 1 or a.busy != 85:
+                parser.error("Use --mode custom with explicit scheduling limits")
+            elif a.mode:
                 kwargs["mode"] = a.mode
             if a.reserve_gib is not None:
                 if not math.isfinite(a.reserve_gib) or a.reserve_gib < 0:
@@ -132,6 +147,8 @@ def main():
                     csv=a.csv,
                     card=a.card,
                     policy=a.policy,
+                    automatic=a.auto,
+                    hourly_usd=a.hourly_usd,
                     library=a.library,
                     memory=a.memory,
                     transfer=a.experimental_transfer,
@@ -141,7 +158,7 @@ def main():
         program = a.program[1:] if a.program[:1] == ["--"] else a.program
         if not program or a.wait < 0:
             parser.error("Provide a command after -- and a nonnegative wait")
-        key = register(home, a.name, ask, steps=a.steps)
+        key = register(home, a.name, ask, steps=a.steps, hourly_usd=a.hourly_usd)
         print(key, flush=True)
         until = time.monotonic() + a.wait
         try:

@@ -54,18 +54,26 @@ def gpus():
 
 def linux():
     def ticks():
-        values = list(map(int, Path("/proc/stat").read_text().splitlines()[0].split()[1:9]))
-        return sum(values), sum(values[3:5])
+        rows = [
+            list(map(int, line.split()[1:9]))
+            for line in Path("/proc/stat").read_text().splitlines()
+            if line.startswith("cpu")
+        ]
+        return [(sum(v), sum(v[3:5])) for v in rows]
 
-    a, b = ticks()
+    start = ticks()
     ram = {
-        s.split(":")[0]: int(s.split()[1]) / 1024**2
-        for s in Path("/proc/meminfo").read_text().splitlines()
+        s.split(":")[0]: int(s.split()[1]) / 1024**2 for s in Path("/proc/meminfo").read_text().splitlines()
     }
     time.sleep(0.12)
-    c, d = ticks()
+    end = ticks()
+    load = [
+        round(100 * (1 - (d - b) / (c - a)), 1) if c > a and 0 <= d - b <= c - a else None
+        for (a, b), (c, d) in zip(start, end)
+    ]
     return dict(
-        cpu=round(100 * (1 - (d - b) / max(1, c - a)), 1),
+        cpu=load[0],
+        per_cpu=load[1:] if len(start) == len(end) else [],
         available=ram["MemAvailable"],
         ram=ram["MemTotal"],
         swap=ram["SwapTotal"] - ram["SwapFree"],
@@ -78,9 +86,12 @@ def sample(path, *, first=False):
     except ImportError:
         info = linux()
     else:
+        if first:
+            psutil.cpu_percent(percpu=True)
         ram = psutil.virtual_memory()
         info = dict(
             cpu=psutil.cpu_percent(0.1 if first else None),
+            per_cpu=psutil.cpu_percent(percpu=True),
             available=ram.available / GIB,
             ram=ram.total / GIB,
             swap=psutil.swap_memory().used / GIB,

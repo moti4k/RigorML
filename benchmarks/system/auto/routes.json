@@ -1,0 +1,187 @@
+{
+  "choices": "7e71de9df2fdf964434377efb6e42d2f032562bbe0c695c1cd8eda5b55df0683",
+  "rows": [
+    {
+      "audit": 0.24301793862776191,
+      "changed": 368,
+      "check": 0.2820590753452276,
+      "choice": "error-interaction+strong",
+      "data": "90e1d4185ac7dcd32dc9e45da0d62af6765c9b91474fc2d25ea36553e404ca20",
+      "domain": "table",
+      "metric": "log_loss",
+      "name": "factory",
+      "receipt": "be01355f341c287522e50a7b4ff276382c620a1abc5dfb78724b557209c81f65",
+      "seconds": 0.3663147361949086,
+      "sources": [
+        "temperature-calibration",
+        "shap",
+        "paper:2207.08815",
+        "model:catboost"
+      ],
+      "starter": 0.2626072082363646,
+      "trial_count": 5,
+      "unrestricted": [
+        "temperature-calibration",
+        "beir",
+        "wunderfund",
+        "imc-prosperity-4"
+      ]
+    },
+    {
+      "audit": 1.1256198905425463,
+      "changed": 0,
+      "check": 1.179820755053917,
+      "choice": "mean",
+      "data": "6aeb58346c9faf282fa30e64f8ecb79adf734c0f5a8bf036b706fc776cec382b",
+      "domain": "forecast",
+      "metric": "rmse",
+      "name": "season",
+      "receipt": "445d243d9138220d95cc10f6b299ec75ca47e55cf2c26cea2c65d36a68e00994",
+      "seconds": 0.3365292614325881,
+      "sources": [
+        "linear-horizon",
+        "skforecast",
+        "paper:2203.10716",
+        "trial:C70-season"
+      ],
+      "starter": 1.1256198905425463,
+      "trial_count": 3,
+      "unrestricted": [
+        "linear-horizon",
+        "skforecast",
+        "neuralforecast",
+        "optiver-realized-volatility-prediction"
+      ]
+    },
+    {
+      "audit": 0.48885995196619575,
+      "changed": 0,
+      "check": 0.5468348783869129,
+      "choice": "local",
+      "data": "1faffd055075d5c6db97cfbd887dc8bd17fb38995260ba0f3cb7ababa9616e1a",
+      "domain": "text",
+      "metric": "log_loss",
+      "name": "freight",
+      "receipt": "037b5fb7fbe5a9f738d42f1ac4db2c4cca834dd69a30e73662a9eb9dbe1495f4",
+      "seconds": 0.2651671729981899,
+      "sources": [
+        "temperature-calibration",
+        "shap",
+        "paper:1607.01759",
+        "idea:nb-log-ratios-for-text"
+      ],
+      "starter": 0.48885995196619575,
+      "trial_count": 3,
+      "unrestricted": [
+        "open-clip",
+        "imc-prosperity-4",
+        "imbalance",
+        "skforecast"
+      ]
+    },
+    {
+      "audit": 0.2824762495629649,
+      "changed": 0,
+      "check": 0.23260229766020585,
+      "choice": "boost",
+      "data": "3a0521706e95a8b86924de61c3c80e4d46ef547286a2b6f0beaec14920316657",
+      "domain": "waveform",
+      "metric": "log_loss",
+      "name": "sensor",
+      "receipt": "6e7ada241864c0b0da6c968e0a4dd970ebaa0980fffe6dd7beb21b5c0b814215",
+      "seconds": 0.47101156413555145,
+      "sources": [
+        "tsai",
+        "temperature-calibration",
+        "paper:2012.08791",
+        "idea:matched-crossing-supervision-for-trace-digitization"
+      ],
+      "starter": 0.2824762495629649,
+      "trial_count": 3,
+      "unrestricted": [
+        "tsai",
+        "queue-reactive",
+        "optiver-realized-volatility-prediction",
+        "imbalance"
+      ]
+    },
+    {
+      "audit": 0.8737250990066694,
+      "changed": 0,
+      "check": 0.8442414642570034,
+      "choice": "linear",
+      "data": "5d8eff4be6c8abe3bb68afc3358d1b3230234ab62fc5a4c872219de380bb98d9",
+      "domain": "ranking",
+      "metric": "ndcg10",
+      "name": "slates",
+      "receipt": "307019900a1192d5b89de002da2e89495e46b2edaf30bba4df5d3a91e5adeab6",
+      "seconds": 0.28893821500241756,
+      "sources": [
+        "beir",
+        "faiss",
+        "paper:2307.03172",
+        "idea:matched-slate-ranking-for-observable-candidates"
+      ],
+      "starter": 0.8737250990066694,
+      "trial_count": 3,
+      "unrestricted": [
+        "beir",
+        "mle-bench",
+        "linear-horizon",
+        "numerai"
+      ]
+    },
+    {
+      "audit": 0.05458561055592927,
+      "changed": 0,
+      "check": 0.06316358839779164,
+      "choice": "linear",
+      "data": "63660df2b742174c676b66c4a4be195323a80d5975f05035e14742ed09e1fb70",
+      "domain": "table",
+      "metric": "log_loss",
+      "name": "wisconsin",
+      "receipt": "33af7d7beae696a569281cd7051eb129220bad2d7652f656365d1eeeafa8e88f",
+      "seconds": 0.32358478009700775,
+      "sources": [
+        "temperature-calibration",
+        "shap",
+        "paper:2207.08815",
+        "idea:small-data-in-context-tabular"
+      ],
+      "starter": 0.05458561055592927,
+      "trial_count": 3,
+      "unrestricted": [
+        "imbalance",
+        "temperature-calibration",
+        "linear-horizon",
+        "polymarket"
+      ]
+    },
+    {
+      "audit": 0.12323188506690887,
+      "changed": 0,
+      "check": 0.0799851455385002,
+      "choice": "local",
+      "data": "28ccc4a9cb89ca80190e8f8818868102497b74f80f82edc95b1e408e27f8aada",
+      "domain": "image",
+      "metric": "log_loss",
+      "name": "digits",
+      "receipt": "5c28324e1bd1ec7e2ada3b56cc7786362cdcc89b29664b8965c3d56875fe6efc",
+      "seconds": 2.8725220365449786,
+      "sources": [
+        "open-clip",
+        "temperature-calibration",
+        "paper:1710.09412",
+        "idea:compact-cnn-against-spatial-color-control"
+      ],
+      "starter": 0.12323188506690887,
+      "trial_count": 3,
+      "unrestricted": [
+        "imbalance",
+        "temperature-calibration",
+        "open-clip",
+        "polymarket"
+      ]
+    }
+  ]
+}

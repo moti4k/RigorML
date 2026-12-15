@@ -42,6 +42,22 @@ Only runs with matching dataset fingerprint, evaluation contract (including spli
 
 CPU, available RAM, swap and free space come from [psutil](https://psutil.readthedocs.io/en/latest/). The disk is the **queue volume**. External datasets or scratch volumes need their own checks. Rates use consecutive host samples. NVIDIA utilization, memory, temperature and power use [nvidia-smi](https://docs.nvidia.com/deploy/nvidia-smi/) where available. Apple Silicon shares system memory. A dash means no reading. The sparklines show recent changes on independent scales. The default sampling intervals are 3 seconds locally, 20 seconds over SSH and 0.5 seconds per supervised process tree. Brief peaks and exited children can be missed. Summed RSS can double count shared pages. Each new job stores up to 120 RSS peaks. The window starts at one second and doubles as needed, retaining the time and size of each peak. Old runs with only a maximum keep that single measurement.
 
+### Project reports and custom limits
+
+Use `--auto` to queue a [verified local project](AUTO.md). The worker writes `run/report.md` and `run/summary.json` in the private job directory. Keep the receipt printed in `output.log` separately. After a successful freeze, use `rigorml auto verify` with that run directory, the original input, the saved card and the receipt to recover the report. Leave the interrupted queue record intact.
+
+```bash
+python -m rigorml studio config --mode custom --threads 3 --ram 8 --slots 2 --busy 75 --reserve-gib 20
+python -m rigorml studio enqueue train.csv card.json --auto --name "Batch study" --threads 1 --ram 2
+python -m rigorml studio serve --work
+```
+
+Custom mode allows up to four concurrent jobs. Absolute caps apply across reservations. The example admits at most two jobs with a combined three threads and eight GiB of declared RAM. It waits at 75% host CPU or above and keeps a 20 GiB disk reserve. Switch back with `python -m rigorml studio config --mode background --reserve-gib 2`. Increasing concurrency can raise actual peak memory.
+
+**Resources** shows logical CPU readings on live hosts that provide them. **Runs** shows input bytes at registration and regular file sizes inside the managed job directory after completion. These measurements omit files elsewhere. The optional `--hourly-usd` flag on `enqueue` and `run` multiplies an explicit per-job rate by active wall hours. Leave it out for unknown pricing. Shared capacity, discounts and billing increments require a separate calculation.
+
+For a depth card, inspect the locked rule, matched opportunities, missing histories, unresolved decisions and fee and latency stresses. Market results stay out of paired Arena comparisons. Open **Studies** for the [four-instrument check](benchmarks/system/auto/README.md#five-second-order-book-check). The published v1.8.0 HTML contains the earlier four studies.
+
 ## Schedule local training
 
 ```bash

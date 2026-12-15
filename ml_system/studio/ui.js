@@ -18,11 +18,20 @@ let metrics = {},
   working = false;
 const hosts = () => state.hosts[$("host").value] || [];
 const mode = () =>
-  ({
-    background: t("Background", "Фоновый"),
-    balanced: t("Balanced", "Сбалансированный"),
-    maximum: t("Maximum", "Максимальный"),
-  })[state.settings.mode];
+  typeof state.settings.mode === "object"
+    ? t("Custom", "Свой режим") +
+      " · " +
+      state.settings.mode.threads +
+      " CPU · " +
+      gb(state.settings.mode.ram) +
+      " · " +
+      state.settings.mode.slots +
+      t(" slots", " сл.")
+    : {
+        background: t("Background", "Фоновый"),
+        balanced: t("Balanced", "Сбалансированный"),
+        maximum: t("Maximum", "Максимальный"),
+      }[state.settings.mode];
 const workerState = () =>
   state.settings.paused
     ? t("Paused", "Пауза")
@@ -177,7 +186,13 @@ function resources() {
       : "";
   html(
     "resources",
-    `<div class="lead"><article>${loadChart("hostLoad")}</article><article class="pad"><h2>${t("This host", "Оборудование")}</h2>${table([t("Device", "Устройство"), t("Current", "Сейчас")], stats)}<p class="fine">${t("The charts include all applications on this host.", "На графиках учтены все приложения на выбранной машине.")}</p></article></div>
+    `<div class="lead"><article>${loadChart("hostLoad")}</article><article class="pad"><h2>${t("This host", "Оборудование")}</h2><dl class="hardware">${stats.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl><p class="fine">${t("The charts include all applications on this host.", "На графиках учтены все приложения на выбранной машине.")}</p></article></div>
+ ${
+   last.per_cpu?.length
+     ? `<article class="pad"><div class="between"><h2>${t("Logical CPU load", "Загрузка логических ядер")}</h2><small>${time(last.ts, true)}</small></div>
+ <div class="cores">${last.per_cpu.map((v, i) => `<div><small>CPU ${i}</small><b>${f(v, 0)}%</b><meter min="0" max="100" aria-label="CPU ${i}" value="${Number.isFinite(v) ? v : 0}"></meter></div>`).join("")}</div></article>`
+     : ""
+ }
  <div class="columns">${io("disk_io_mbps", t("Disk throughput", "Диск"), [t("Read", "Чтение"), t("Write", "Запись")])}${io("net_mbps", t("Network throughput", "Сеть"), [t("Inbound", "Вход"), t("Outbound", "Выход")])}</div>
  ${$("host").value === "Local" ? `<article class="pad"><h2>${t("Local training processes", "Процессы обучения")}</h2>${proc.length ? table([t("Run", "Запуск"), "PID", "RSS MiB", "CPU s"], proc) : `<p>${state.recorded ? t("Process IDs omitted from the example.", "В записи идентификаторы процессов скрыты.") : t("No active process samples.", "Нет активных процессов под управлением Studio.")}</p>`}<small>${t("Shared pages can appear in more than one RSS.", "Общие страницы могут учитываться в RSS несколько раз.")}</small></article>` : ""}`,
   );
@@ -234,7 +249,7 @@ function rowsView() {
           : p
             ? stageName(p.stage) + " · " + p.step + (d.steps ? "/" + d.steps : "")
             : stageName(d.stage) || reason(j);
-      return `<tr data-row="${j.id}"><td>${linkRun(j)}<small>${time(j.started || j.created, true)} · ${esc(j.policy || t("Script", "Скрипт"))}</small></td><td>${badge(j)}</td><td>${esc(stage || "—")}</td><td>${esc(d.metric || p?.metric || "—")}</td><td>${f(d.audit?.selected ?? p?.value ?? d.selected, 5)}</td><td>${duration(elapsed(j))}</td><td>${j.peak ? f(j.peak * 1024, 0) + " MiB" : "—"}</td><td>${icon("chevron-right")}</td></tr>`;
+      return `<tr data-row="${j.id}"><td>${linkRun(j)}<small>${time(j.started || j.created, true)} · ${esc(j.policy || t("Script", "Скрипт"))}</small></td><td>${badge(j)}</td><td>${esc(stage || "—")}</td><td>${esc(d.metric || p?.metric || "—")}</td><td>${f(d.audit?.selected ?? d.project?.score ?? p?.value ?? d.selected, 5)}</td><td>${duration(elapsed(j))}</td><td>${j.peak ? f(j.peak * 1024, 0) + " MiB" : "—"}</td><td>${icon("chevron-right")}</td></tr>`;
     })
     .join("");
   html(
@@ -253,6 +268,7 @@ function inspection(j) {
   const title = `<div class="pad">${line(`<h2 id="jobTitle">${esc(j.label)}</h2>`, badge(j))}<small>${esc([d.domain, d.split, d.metric, j.policy, stageName(d.stage)].filter(Boolean).join(" · ") || j.id)}</small></div>`;
   let body = "";
   if (reason(j)) body += `<div class="notice">${icon("info")}${esc(reason(j))}${actions(j)}</div>`;
+  body += projectDetails(d);
   if (d.audit) {
     body += `<h3>${t("Held-out audit", "Отложенная проверка")} · ${d.layout.audit.units} ${t("units", "групп")}</h3>
  <div class="trio">${stat(t("Starter", "Контроль"), f(d.audit.strong))}${stat(t("Selected", "Выбрано"), f(d.audit.selected), d.gain > 0)}${stat(t("Gain", "Прирост"), sign(d.gain), d.gain > 0)}</div>
@@ -319,8 +335,9 @@ function inspection(j) {
     )
       .map(([k, v]) => `<p><b>${esc(k)}</b> · ${esc(v)}</p>`)
       .join("")}</details>`;
+  body += readingList(d);
   if (d.receipt)
-    body += `<details id="seal"><summary>SHA256 · decision.json</summary><code>${esc(d.receipt)}</code></details>`;
+    body += `<details id="seal"><summary>SHA256 · ${d.project ? "choice.json" : "decision.json"}</summary><code>${esc(d.receipt)}</code></details>`;
   const when = (k) => (k ? new Date(k * 1000).toLocaleString(ru ? "ru-RU" : "en-GB") : "—");
   body += `<h3>${t("Runtime", "Выполнение")}</h3>${table(
     [t("Measurement", "Показатель"), t("Value", "Значение")],
@@ -331,6 +348,20 @@ function inspection(j) {
       [t("Wall time", "Длительность"), duration(elapsed(j))],
       [t("Previous typical runtime", "По предыдущим запускам"), duration(j.estimate)],
       ["CPU", duration(j.cpu)],
+      ...[
+        ["Input file", "Файл данных", j.input_bytes],
+        ["Run files", "Файлы запуска", j.output_bytes],
+      ]
+        .filter((r) => Number.isFinite(r[2]))
+        .map(([en, ru, v]) => [t(en, ru), f(v / 1048576, 3) + " MiB"]),
+      ...(Number.isFinite(j.cost_usd)
+        ? [
+            [
+              t("Estimated cost", "Расчётная стоимость"),
+              "$" + f(j.cost_usd, 5) + " · $" + f(j.hourly_usd, 2) + t(" per job hour", " за час задачи"),
+            ],
+          ]
+        : []),
       [t("Peak RSS", "Пик RSS"), gb(j.peak, 3)],
       [
         t("Requested", "Запрошено"),
@@ -339,7 +370,21 @@ function inspection(j) {
       ...(d.budget
         ? [
             [t("Search budget", "Бюджет поиска"), duration(d.budget)],
-            [t("Trials", "Пробы"), (d.tests?.length || 0) + " / " + d.trials],
+            ...(Number.isFinite(d.elapsed)
+              ? [[t("Search used", "Затрачено на поиск"), duration(d.elapsed)]]
+              : j.status === "running" &&
+                  ["Screening", "Train", "Validation", "Predicting"].includes(d.stage)
+                ? [
+                    [
+                      t("Approx. search time left", "Примерно осталось на поиск"),
+                      duration(Math.max(0, d.budget - elapsed(j))),
+                    ],
+                  ]
+                : []),
+            [
+              t("Trials", "Пробы"),
+              (d.project?.rows ? d.project.rows.length - 1 : (d.tests?.length ?? 0)) + " / " + d.trials,
+            ],
           ]
         : []),
     ],
@@ -677,7 +722,7 @@ $("export").onclick = () => {
     j.status,
     j.data.metric || reported(j)?.metric,
     j.data.selected,
-    j.data.audit?.selected,
+    j.data.audit?.selected ?? j.data.project?.score,
     j.data.gain,
     j.data.group,
     j.policy,

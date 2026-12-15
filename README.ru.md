@@ -68,6 +68,21 @@ python -m rigorml audit .rigorml-runs/demo/run
 
 [Свой CSV](GUIDE.md#your-first-dataset) · [Форматы данных](GUIDE.md#choose-an-adapter) · [Изоляция тестовой выборки](GUIDE.md#data-boundaries)
 
+### Проект одной командой
+
+Скопируйте [карточку задачи](examples/arena/card.json) и задайте цель, доступные признаки, способ разбиения, метрику и бюджет. Пример ниже создаёт искусственные данные о браке на производстве.
+
+```bash
+python examples/arena/make.py .rigorml-runs/batches
+python -m rigorml auto run .rigorml-runs/first .rigorml-runs/batches/train.csv examples/arena/card.json
+```
+
+Откройте `.rigorml-runs/first/report.md`. Там есть сравнение с исходной моделью, проверенные гипотезы и материалы для следующего опыта. Прогнозы сохраняются до расчёта итоговой оценки. Для паузы на этом этапе добавьте `--stop-after-freeze` и сохраните выведенный хеш отдельно. Если данных пока нет, начните с `python -m rigorml auto plan examples/arena/card.json --data missing`.
+
+Для запуска в Studio используйте `python -m rigorml studio enqueue .rigorml-runs/batches/train.csv examples/arena/card.json --auto --name "Пример"` и запустите обработчик очереди из следующего раздела. Задать собственные лимиты можно командой `python -m rigorml studio config --mode custom --threads 2 --ram 4 --slots 1 --busy 75`. Значения задают условия старта работы. Операционная система может выделить процессу больше памяти.
+
+[Форматы и повторная проверка](AUTO.md) · [Семь запусков и разбор издержек на четырёх инструментах](benchmarks/system/auto/README.md) · [Проверка состава базы](benchmarks/system/auto/coverage.json)
+
 ## Следите за обучением
 
 В [Studio](STUDIO.md) видно, как меняются ошибка и расход памяти во время обучения, какая задача запустится следующей и что ей мешает. В разделе **Сравнение** можно проверить, стоило ли улучшение качества дополнительного времени. Для запуска в подготовленном окружении нужны три команды.

@@ -37,17 +37,43 @@ def request(threads=1, ram=1, scratch=0.1, vram=0):
     return dict(threads=threads, ram=ram, scratch=scratch, vram=vram)
 
 
+def limits(threads, ram, slots, busy):
+    """Absolute per-queue reservations for a user-defined scheduling mode."""
+    if (
+        type(threads) is not int
+        or threads < 1
+        or type(slots) is not int
+        or not 1 <= slots <= 4
+        or type(ram) not in (int, float)
+        or not math.isfinite(ram)
+        or ram <= 0
+        or type(busy) not in (int, float)
+        or not 0 < busy <= 100
+    ):
+        raise ValueError("Provide positive threads and RAM, 1–4 slots and a CPU threshold up to 100")
+    return dict(threads=threads, ram=ram, slots=slots, busy=busy)
+
+
 def admit(host, active, ask, mode, reserve):
     """Soft reservations. Allow for the entire outstanding request, even during startup."""
-    cpu, ram, slots = MODES[mode]
+    if isinstance(mode, dict):
+        slots = mode["slots"]
+        threads = min(host["cores"], mode["threads"])
+        memory = mode["ram"]
+        busy = mode["busy"]
+    else:
+        cpu, ram, slots = MODES[mode]
+        threads = max(1, int(host["cores"] * cpu))
+        memory = host["ram"] * ram
+        busy = 85 if mode == "balanced" else 70
     if len(active) >= slots:
         return "Worker slots occupied", None
-    if sum(a["threads"] for a in active) + ask["threads"] > max(1, int(host["cores"] * cpu)):
+    if sum(a["threads"] for a in active) + ask["threads"] > threads:
         return "CPU thread budget", None
-    if mode != "maximum" and host["cpu"] >= (85 if mode == "balanced" else 70):
+    if mode != "maximum" and host["cpu"] >= busy:
         return "Host CPU busy", None
     used = sum(a["ram"] for a in active)
-    if used + ask["ram"] > min(host["ram"] * ram, host["available"] - 0.5):
+    if used + ask["ram"] > min(memory, host["available"] - 0.5):
         return "Available RAM", None
     if sum(a["scratch"] for a in active) + ask["scratch"] + reserve > host["free"]:
         return "Free disk reserve", None
@@ -142,6 +168,8 @@ def register(
     memory=None,
     transfer=False,
     steps=None,
+    automatic=False,
+    hourly_usd=None,
 ):
     key = uuid.uuid4().hex[:12]
     folder = home / key
@@ -149,6 +177,12 @@ def register(
         raise ValueError("Supply a label of 1–96 characters")
     kind = "command" if csv is None else "arena"
     spec = dict(resources)
+    if hourly_usd is not None:
+        if type(hourly_usd) not in (int, float) or not math.isfinite(hourly_usd) or hourly_usd < 0:
+            raise ValueError("Use a finite nonnegative hourly rate per job")
+        spec["hourly_usd"] = hourly_usd
+    if automatic and (kind != "arena" or library or memory or transfer):
+        raise ValueError("Use --auto with data and a card, without memory or library switches")
     if steps is not None:
         if kind != "command" or type(steps) is not int or steps <= 0:
             raise ValueError("Total steps must be a positive integer for a custom trainer")
@@ -165,6 +199,13 @@ def register(
             or not 0 < config["seconds"] <= 86400
         ):
             raise ValueError("Check the offline policy and metric")
+        if automatic:
+            from ..auto.project import plan
+
+            plan(config, policy=policy)
+            spec["auto"] = True
+        elif config["domain"] == "market":
+            raise ValueError("Use --auto for a market card")
         if transfer and (not memory or policy not in ("adaptive", "uniform")):
             raise ValueError(
                 "Experimental transfer needs a development ledger and adaptive or uniform policy"
@@ -172,6 +213,7 @@ def register(
         spec.update(
             csv=str(csv), digest=fingerprint(csv), policy=policy, library=library, card=fingerprint(card)
         )
+        spec["input_bytes"] = csv.stat().st_size
         if memory:
             spec.update(history=fingerprint(memory), transfer=transfer)
         # A previous high-water mark can raise the request. Never reduce declared headroom.
@@ -185,7 +227,7 @@ def register(
             for r in prior
             if all(
                 json.loads(r["spec"]).get(k) == spec.get(k)
-                for k in ("digest", "card", "policy", "library", "history", "transfer", "threads")
+                for k in ("digest", "card", "policy", "library", "history", "transfer", "threads", "auto")
             )
         ]
         if matches:
@@ -269,13 +311,16 @@ def read(path):
         return {}
 
 
-def detail(folder):
+def detail(folder, automatic=False):
     """Project allowlisted numeric and recipe summaries only. Never return paths, raw rows or logs."""
     cfg = read(folder / "card.json")
-    profile = read(folder / "run/proposals.json").get("profile", {})
-    data = read(folder / "run/decision.json")
+    root = folder / "run"
+    automatic = automatic or (root / "progress.json").exists()
+    arena = root / "arena" if automatic else root
+    profile = read(arena / "proposals.json").get("profile", {})
+    data = read(arena / "decision.json")
     d = data.get("decision", {})
-    audit = read(folder / "run/audit.json")
+    audit = read(arena / "audit.json")
     result = dict(
         metric=cfg.get("contract", {}).get("metric"),
         domain=cfg.get("domain"),
@@ -315,7 +360,11 @@ def detail(folder):
             elapsed=data["elapsed_seconds"],
             over=data["over_budget"],
         )
-        if audit and audit.get("receipt") == fingerprint(folder / "run/decision.json"):
+        if (
+            audit
+            and (not automatic or (root / "complete.json").exists())
+            and audit.get("receipt") == fingerprint(arena / "decision.json")
+        ):
             result.update(
                 stage="Audited",
                 audit={k: audit["scores"][k] for k in ("strong", "selected", "backup")},
@@ -323,6 +372,10 @@ def detail(folder):
                 interval=audit["paired"]["strong"].get("ci95"),
             )
             result.update(insights.summarize(data, result, audit))
+    if automatic:
+        from .projects import inspect_run
+
+        inspect_run(root, cfg, result)
     return result
 
 
@@ -401,14 +454,22 @@ def snapshot(home, host=None):
         }
         row["ask"] = {k: spec[k] for k in ("threads", "ram", "scratch", "vram")}
         row["estimate"] = spec.get("estimate")
+        if "input_bytes" in spec:
+            row["input_bytes"] = spec["input_bytes"]
+        if "hourly_usd" in spec:
+            row["hourly_usd"] = spec["hourly_usd"]
+            if j["started"]:
+                row["cost_usd"] = max(0, (j["ended"] or now) - j["started"]) * spec["hourly_usd"] / 3600
         row["held"] = bool(j["held"])
         row["policy"] = spec.get("policy")
+        if spec.get("auto") and read(home / j["id"] / "card.json").get("domain") == "market":
+            row["policy"] = "fixed"
         row["_gpu"] = j["gpu"]
         if j["status"] == "running" and j["pid"]:
             row["processes"] = tree(j["pid"], j["child_born"]) or []
         try:
             row["data"] = (
-                detail(home / j["id"])
+                detail(home / j["id"], spec.get("auto", False))
                 if j["kind"] == "arena"
                 else insights.custom(points(home / j["id"]), spec.get("steps"))
             )
@@ -418,6 +479,8 @@ def snapshot(home, host=None):
             row["data"] = {}
         try:
             trace = json.loads(j["progress"])
+            if "output_bytes" in trace:
+                row["output_bytes"] = trace["output_bytes"]
             if trace.get("rss") and type(trace.get("width")) is int:
                 row["memory"] = {
                     "seconds": trace["width"],
@@ -443,6 +506,22 @@ def snapshot(home, host=None):
     )
 
 
+def output_bytes(folder):
+    """Size of regular files in Studio's run directory. Never follow links out of the run."""
+    from stat import S_ISREG
+
+    total = 0
+    for base, dirs, files in os.walk(folder, followlinks=False):
+        for name in files:
+            try:
+                info = (Path(base) / name).lstat()
+            except OSError:
+                continue
+            if S_ISREG(info.st_mode):
+                total += info.st_size
+    return total
+
+
 def execute(home, key, command=None):
     with connect(home) as db:
         j = db.execute("SELECT * FROM jobs WHERE id=?", (key,)).fetchone()
@@ -464,8 +543,7 @@ def execute(home, key, command=None):
                 sys.executable,
                 "-m",
                 "rigorml",
-                "lab",
-                "arena",
+                *(["auto"] if spec.get("auto") else ["lab", "arena"]),
                 "run",
                 str(folder / "run"),
                 spec["csv"],
@@ -509,16 +587,20 @@ def execute(home, key, command=None):
             except psutil.NoSuchProcess:
                 pass
             rc = proc.wait()
+        saved = json.loads(trace.dump())
+        saved["output_bytes"] = output_bytes(folder)
+        update(home, key, progress=json.dumps(saved))
         if rc:
             update(home, key, status="failed", note=f"Exit {rc} · see local output.log", ended=time.time())
             return rc
         if j["kind"] == "arena" and (
-            detail(folder)["stage"] != "Audited" or fingerprint(spec["csv"]) != spec["digest"]
+            detail(folder, spec.get("auto", False))["stage"] != "Audited"
+            or fingerprint(spec["csv"]) != spec["digest"]
         ):
             raise ValueError("Audit missing or data changed")
         update(home, key, status="done", ended=time.time())
         return 0
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, TypeError, KeyError) as exc:
         update(
             home,
             key,
