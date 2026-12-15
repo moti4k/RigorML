@@ -1,0 +1,56 @@
+{
+  "chain_check": {
+    "compared": 202,
+    "exact": 153,
+    "no_next": 0,
+    "reseed": 70,
+    "same_mid_or_status": 154
+  },
+  "predictions": "bce663437668cb611fc505c238f93aeb8e64e52aa634c472c644f25b445cf2c8",
+  "receipt": "b17db16faef186776dddcb8f0cd30fa415bab7891c48a47d3e84603d0853c581",
+  "results": {
+    "first": {
+      "brier": {
+        "blend": 0.15845652527345205,
+        "original": 0.1922378472222222,
+        "updated": 0.15602690972222222
+      },
+      "messages": 2138202,
+      "status": {
+        "crossed": 20,
+        "empty": 1,
+        "missing": 4,
+        "valid": 119
+      }
+    },
+    "last": {
+      "brier": {
+        "blend": 0.18384921022561307,
+        "original": 0.18991979166666667,
+        "updated": 0.1834265625
+      },
+      "messages": 1758240,
+      "status": {
+        "crossed": 27,
+        "empty": 1,
+        "missing": 12,
+        "valid": 104
+      }
+    }
+  },
+  "source": {
+    "anchor": {
+      "data": {
+        "markets": "5bc119e26a3184968a518b624fb639e4e15d0c0d5f0a9b9ea714c6a4cf76dfd1",
+        "snapshots": "df6614d7b958a2f0a7980c2547359c8ca5b5aa1b2986ba60ce9db46c5ac1a55d",
+        "trades": "33f677d62398c688f8594e25c63efc352d44c36571bc8629d054c3bffa4edff1"
+      },
+      "program": "e8c22d50d18d50287951f66b9ab0303e2366a63a5b1bb421b15dee6072bfc43f",
+      "protocol": "c1c12dabfb66dd6e01c58fa75bdf1f91fb0e8fd61946cfb1ae407cf7f600c48f"
+    },
+    "code": "cd2d12b83e6b9a8ec921882b033ebbc18d832d9660da07dc791f98c2d3fbe799",
+    "protocol": "f34879cc3ca8c4d07c7c25110cd57b9b18aa8fa1ff609706ff213ca550f95c1c",
+    "receipt": "08127d628542e850511dd5b01583d1aa86c8f204f008770b45bf7555f23b53c9",
+    "updates": "5796c8ceed13bc3021e141ae75e93be51f1fc385ef4ad0a05abedae9620ce6cf"
+  }
+}

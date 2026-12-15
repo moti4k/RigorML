@@ -1,0 +1,21 @@
+{
+  "rows": 41591670,
+  "earlier": 41399814,
+  "equal": 1053,
+  "later": 190803,
+  "receipt_minus_event_p01_p50_p99": [
+    -91743.0,
+    -23324.0,
+    -212.0
+  ],
+  "anchor": {
+    "matched": 41591670,
+    "same_time": 41591670
+  },
+  "issues": [
+    "Receipt precedes event. Verify time bases, units and upstream semantics.",
+    "All matched receipts repeat their parent clock. Request per-event arrival logs."
+  ],
+  "status": "investigate",
+  "limit": "No clock correction or latency certification. Quantiles omitted beyond 250,000 distinct gaps."
+}

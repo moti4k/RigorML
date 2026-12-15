@@ -34,6 +34,10 @@ Both comparisons use the same fixed ridge recipe. Intervals adjust for four cont
 
 Inputs use historical archives with assumed observation clocks. All studies are retrospective, with expanding refits and frozen predictions. Conditional intervals exclude training variation and future shifts. A small ridge comparison cannot establish the best possible model, causality or generality across tasks.
 
+## Can an apparent signal be a clock mismatch?
+
+[Read the Polymarket timing study](TAPE.md). The apparent gain from trades shrank at matched observation times. All 41,591,670 book changes shared the collection timestamp of their parent snapshot.
+
 ## Reproduce
 
 Use the repository root with Python 3.12 and [core dependencies](../../../../ml_system/requirements.txt). Obtain the archives only for permitted uses. We derived hourly panels from [Zhang et al., Beijing Multi-Site Air Quality](https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data) and [Fanaee-T, Bike Sharing](https://doi.org/10.24432/C5W894), UCI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Review [Coin Metrics snapshot terms](https://github.com/coinmetrics/data/tree/f1a36afb962731c387bb03982758ab0103063da5) separately. Raw inputs and model outputs stay local.

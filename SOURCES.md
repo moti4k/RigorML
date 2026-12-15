@@ -72,6 +72,17 @@ Built-in roles include `clock`, `vintage`, `book`, `depth`, `tape`, `fills`, `pe
 
 In blind mode the planner restricts suggestions to supplied roles and header hints and omits the open research prompt. Keep outside solution files and graphs closed. In open mode use the agent's permitted tools to verify a public lead. A query or a title alone supplies no evidence.
 
+## Audit the clocks
+
+For integer clocks in the same units, scan a CSV or Parquet file in batches. The optional parent file needs unique keys. Partition by source for more than 500,000 parents. The command reads the selected fields only. It reports exact counts and three gap quantiles, omitting the quantiles if distinct gaps exceed 250,000.
+
+```bash
+python -m rigorml auto clocks events.parquet --event event_ms --receipt received_ms
+python -m rigorml auto clocks events.parquet --event event_ms --receipt received_ms --anchor groups.parquet --key batch_id --anchor-time group_ms
+```
+
+[An archive of 41.6 million events](benchmarks/system/auto/acquisition/TAPE.md) illustrates how a parent timestamp can resemble an arrival field. Verify the source clock before fitting. Do not repair negative gaps by sorting, clipping or assuming a constant offset.
+
 ## Measure a source
 
 This pilot covers one regular time series with an RMSE target. For other tasks use the [open evaluator](OPEN.md) and the original metric. For trading, a forecast comparison alone cannot establish execution quality or profit.

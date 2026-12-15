@@ -1,0 +1,15 @@
+{
+  "rows": 680994,
+  "earlier": 0,
+  "equal": 0,
+  "later": 680994,
+  "receipt_minus_event_p01_p50_p99": [
+    25.0,
+    37.0,
+    2573.279999999795
+  ],
+  "anchor": null,
+  "issues": [],
+  "status": "order_consistent",
+  "limit": "No clock correction or latency certification. Quantiles omitted beyond 250,000 distinct gaps."
+}
