@@ -7,7 +7,7 @@
   <a href="STUDIO.md">Studio</a> ·
   <a href="GUIDE.md">Guide</a> ·
   <a href="BENCHMARKS.md">Results</a> ·
-  <a href="https://github.com/moti4k/RigorML/releases/tag/v1.7.0">v1.7.0</a> ·
+  <a href="https://github.com/moti4k/RigorML/releases/tag/v1.8.0">v1.8.0</a> ·
   <a href="README.ru.md">По-русски</a>
 </p>
 
@@ -19,6 +19,7 @@ Open a downloaded HTML file in your browser. No installation or account required
 
 | Download | What you can check |
 | --- | --- |
+| [Studio](https://github.com/moti4k/RigorML/releases/download/v1.8.0/RigorML-Studio.html) | Explore a recorded queue, learning curves and comparable runs |
 | [Prediction errors](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-model-diagnostics.html) | Why a model misses demand in a simulated store |
 | [Feature selection](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-feature-selection.html) | Which of three rules helped on 62 public datasets |
 | [Model comparison](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-model-comparison.html) | Which changes beat the starting model in four studies |
@@ -71,7 +72,7 @@ Open `.rigorml-runs/demo/run/result.json`. In our run both models scored 53.2042
 
 ## Watch an experiment
 
-[Studio](STUDIO.md) shows which models are training, what blocks the queue and how much memory each run uses. It keeps development metrics separate from held-out scores. Start it from the environment above.
+[Studio](STUDIO.md) shows the current fit, its learning curves and memory use, and which job can start next. Open **Compare** to see how much quality each extra second bought on matching data splits. Start from the environment above.
 
 ```bash
 python -m pip install -r ml_system/studio/requirements.txt
@@ -79,13 +80,17 @@ python -m rigorml studio demo
 python -m rigorml studio serve --work
 ```
 
-Open `http://127.0.0.1:8765/`. The example trains on synthetic manufacturing data. [Use a training script](STUDIO.md#follow-your-own-trainer) · [Browse methods](STUDIO.md#research-methods) · [Results on 18 datasets and two market weeks](benchmarks/system/studio/README.md)
+Open `http://127.0.0.1:8765/`. The demo trains on synthetic manufacturing data. **View example** switches to a separate recording with 16 jobs. To monitor an existing queue without starting work, use `python -m rigorml studio`.
 
-[Open the offline Studio example](https://github.com/moti4k/RigorML/releases/download/v1.7.0/RigorML-Studio.html) · Recorded data, no Python required
+[Use a training script](STUDIO.md#follow-your-own-trainer) · [Browse methods](STUDIO.md#research-methods) · [Results on 18 datasets and two market weeks](benchmarks/system/studio/README.md)
+
+[Open the offline Studio example](https://github.com/moti4k/RigorML/releases/download/v1.8.0/RigorML-Studio.html) · Recorded data, no Python required
 
 <details><summary>Preview Studio</summary>
 
-![RigorML Studio showing four local runs and the held-out log loss for a synthetic batch experiment](benchmarks/system/studio/desktop.png)
+![Studio shows a recorded training curve with its validation minimum, host usage and queued jobs](benchmarks/system/studio/desktop.png)
+
+In the recording, choose **Defects · adaptive** below the chart. Open **Details** to inspect the folds, compare matched runs or follow a proposed check to the method library.
 
 </details>
 

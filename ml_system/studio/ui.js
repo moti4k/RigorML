@@ -1,492 +1,733 @@
 "use strict";
-const $ = (id) => document.getElementById(id);
-let ru = localStorage.rigorLang ? localStorage.rigorLang === "ru" : navigator.language.startsWith("ru");
-const t = (en, rs) => (ru ? rs : en);
-const esc = (v) =>
-  String(v ?? "").replace(
-    /[&<>"']/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
-  );
-const f = (x, n = 4) => (Number.isFinite(x) ? x.toFixed(n) : "—");
-function options(id, rows) {
-  const el = $(id),
-    v = el.value;
-  const txt = rows.map(([k, label]) => `<option value="${esc(k)}">${esc(label)}</option>`).join("");
-  if (el.innerHTML !== txt) {
-    el.innerHTML = txt;
-    if (rows.some((r) => r[0] === v)) el.value = v;
-  }
-}
-function html(id, txt) {
-  const e = $(id);
-  if (e._content === txt) return;
-  const kept = [...e.querySelectorAll("details[open]")].map((d) => d.id);
-  const old = e.contains(document.activeElement) ? document.activeElement?.dataset.job : null;
-  e.innerHTML = txt;
-  e._content = txt;
-  kept.forEach((id) => {
-    if ($(id)) $(id).open = true;
-  });
-  if (old) e.querySelector('[data-job="' + CSS.escape(old) + '"]')?.focus({ preventScroll: true });
-}
-const nameStatus = (s) =>
-  ru
-    ? {
-        running: "В работе",
-        done: "Готово",
-        failed: "Ошибка",
-        interrupted: "Прервано",
-        queued: "В очереди",
-        expired: "Таймаут",
-      }[s] || s
-    : s.charAt(0).toUpperCase() + s.slice(1);
-const badge = (s) => `<span class="status ${esc(s)}">${esc(nameStatus(s))}</span>`;
-const line = (a, b) => `<div class="between">${a}${b}</div>`;
-const stat = (k, v, good = false) =>
-  `<div class="stat ${good ? "good" : ""}"><small>${esc(k)}</small><b>${esc(v)}</b></div>`;
-const table = (heads, rows) =>
-  `<div class="scroll"><table><thead><tr>${heads.map((k) => `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => "<tr>" + r.map((x) => `<td>${esc(x)}</td>`).join("") + "</tr>").join("")}</tbody></table></div>`;
-const duration = (x) =>
-  x == null ? "—" : x < 60 ? f(x, 1) + " s" : Math.floor(x / 60) + "m " + Math.floor(x % 60) + "s";
-const help = () =>
-  `<p>${t("Queue a small local training run from a second terminal.", "Поставьте учебный запуск в очередь из второго терминала.")}</p><code>python -m rigorml studio demo</code><p>${t("Start a worker if the dashboard is read-only.", "В режиме просмотра запустите обработчик очереди отдельно.")}</p><code>python -m rigorml studio worker</code>`;
+const archive = !!$("recording");
 let state = null,
-  current = "",
-  view = "experiments",
+  liveState = null,
+  sampleState = null,
+  view = "overview",
+  online = false,
+  focusID = "",
+  tracked = "",
   records = null,
-  online = false;
+  results = null,
+  requestNo = 0;
+let metrics = {},
+  period = 0,
+  expanded = false,
+  artifacts = null,
+  err = "",
+  working = false;
+const hosts = () => state.hosts[$("host").value] || [];
+const mode = () =>
+  ({
+    background: t("Background", "Фоновый"),
+    balanced: t("Balanced", "Сбалансированный"),
+    maximum: t("Maximum", "Максимальный"),
+  })[state.settings.mode];
+const workerState = () =>
+  state.settings.paused
+    ? t("Paused", "Пауза")
+    : state.worker
+      ? t("Worker online", "Обработчик активен")
+      : t("No worker", "Обработчик выключен");
+const help = () =>
+  `<article class="pad"><h2>${t("Run a first experiment", "Первый эксперимент")}</h2><p>${t("In another terminal using the same queue directory", "В другом терминале с тем же каталогом очереди")}</p><code>python -m rigorml studio demo</code><code>python -m rigorml studio worker</code></article>`;
+const tabDefs = () => ({
+  overview: ["layout-dashboard", t("Overview", "Обзор")],
+  experiments: ["layers", t("Runs", "Запуски")],
+  queue: ["list-ordered", t("Queue", "Очередь")],
+  compare: ["git-compare-arrows", t("Compare", "Сравнение")],
+  resources: ["activity", t("Resources", "Ресурсы")],
+  library: ["book-open", t("Methods", "Методы")],
+  studies: ["flask-conical", t("Studies", "Исследования")],
+});
+const label = (id, desc, ic) => {
+  const a = $(id);
+  a.setAttribute("aria-label", desc);
+  a.title = desc;
+  if (ic) html(id, icon(ic));
+};
 function labels() {
   document.documentElement.lang = ru ? "ru" : "en";
   $("lang").textContent = ru ? "EN" : "RU";
-  const nav = {
-    experiments: t("Experiments", "Запуски"),
-    resources: t("Resources", "Ресурсы"),
-    library: t("Methods", "Методы"),
-    studies: t("Studies", "Опыты"),
-  };
+  const tabs = tabDefs();
+  $("tabs").setAttribute("aria-label", t("Workspace", "Разделы"));
   html(
     "tabs",
-    Object.entries(nav)
+    Object.entries(tabs)
       .map(
-        ([k, v]) =>
-          `<button data-view="${k}" class="${k === view ? "active" : ""}" aria-pressed="${k === view}">${v}</button>`,
+        ([k, [ic, v]], i) =>
+          (i === 0
+            ? `<h4>${t("Workspace", "Рабочая область")}</h4>`
+            : i === 5
+              ? `<h4>${t("Knowledge", "База знаний")}</h4>`
+              : "") +
+          `<button data-focus="${k}" data-view="${k}" aria-current="${view === k ? "page" : "false"}">${icon(ic)}${v}${k === "queue" && state?.counts.queued ? `<em>${state.counts.queued}</em>` : ""}</button>`,
       )
       .join(""),
   );
-  for (const k in nav) $(k).hidden = k !== view;
-  $("machines").hidden = ["library", "studies"].includes(view);
-  $("host").hidden = ["library", "studies"].includes(view);
-  $("search").placeholder = t("Search by task, mechanism or source", "Задача, метод или источник");
-  $("kicker").textContent = t("Research workspace", "Исследования");
-  document.querySelector("h1").textContent = {
-    experiments: t("Experiment monitor", "Мониторинг запусков"),
-    resources: t("Compute & memory", "Нагрузка и память"),
-    library: t("Method library", "Библиотека методов"),
-    studies: t("Study results", "Результаты опытов"),
-  }[view];
+  document.querySelector("h1").textContent = tabs[view][1];
+  for (const k in tabs) $(k).hidden = k !== view && !(k === "experiments" && view === "overview");
+  $("sub").hidden = ["studies", "library"].includes(view);
+  $("machines").hidden = !["overview", "resources"].includes(view);
+  $("host").hidden = view !== "resources" || Object.keys(state?.hosts || {}).length < 2;
+  for (const a of document.querySelectorAll(".find span")) a.innerHTML = icon("search");
+  label("mobile", t("Navigation", "Навигация"), "menu");
+  label("close", t("Close details", "Закрыть"), "x");
+  label("export", t("Export filtered runs as CSV", "Скачать выборку в CSV"), "download");
+  label(
+    "theme",
+    t("Switch theme", "Сменить тему"),
+    document.documentElement.dataset.theme === "dark" ? "sun" : "moon",
+  );
+  label("query", t("Search runs", "Поиск запусков"));
+  label("filter", t("Status", "Статус"));
+  label("source", t("Source type", "Тип источника"));
+  label("cohort", t("Matching group", "Группа сравнения"));
+  label("domain", t("Domain", "Направление"));
+  $("query").placeholder = t("Search runs", "Найти запуск");
+  $("search").placeholder = t("Search methods and sources", "Метод, задача или источник");
+  $("compareTitle").textContent = t("Matched results", "Сопоставимые результаты");
   options("filter", [
     ["", t("All states", "Все статусы")],
-    ...["running", "queued", "done", "failed", "interrupted", "expired"].map((s) => [s, nameStatus(s)]),
+    ...["running", "queued", "done", "failed", "expired", "interrupted"].map((k) => [k, statusLabel(k)]),
   ]);
 }
-function plot(raw, mini = false, accent = "#00846f") {
-  const nums = raw.filter(Number.isFinite);
-  if (!nums.length || (mini && nums.length < 2)) return "";
-  const w = mini ? 120 : 460,
-    h = mini ? 36 : 158,
-    l = mini ? 1 : 64,
-    r = w - (mini ? 1 : 10),
-    b = h - (mini ? 2 : 24);
-  let min = Math.min(...nums),
-    max = Math.max(...nums);
-  const pad = mini
-    ? Math.max((max - min) * 0.3, 1)
-    : Math.max((max - min) * 0.15, Math.abs(min) * 0.01, 1e-5);
-  min -= pad;
-  max += pad;
-  const x = (i) => l + (r - l) * (raw.length === 1 ? 0.5 : i / (raw.length - 1)),
-    y = (v) => b - ((v - min) / (max - min)) * (b - 9);
-  let s = "",
-    path = "",
-    pts = "",
-    pen = false;
-  if (!mini)
-    for (let k = 0; k < 4; k++) {
-      const v = min + ((max - min) * k) / 3;
-      s += `<path d="M${l} ${y(v)}H${r}" stroke="#e1e9ed"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${Number(v.toPrecision(4))}</text>`;
-    }
-  raw.forEach((v, i) => {
-    if (!Number.isFinite(v)) {
-      pen = false;
-      return;
-    }
-    path += (pen ? "L" : "M") + x(i) + " " + y(v) + " ";
-    pen = true;
-    if (!mini)
-      pts +=
-        `<circle cx="${x(i)}" cy="${y(v)}" r="3.7" fill="${accent}" stroke="white" stroke-width="1.5"><title>${i + 1} · ${f(v, 6)}</title></circle>` +
-        (i % Math.ceil(raw.length / 10) === 0
-          ? `<text x="${x(i)}" y="${b + 18}" text-anchor="middle">${i + 1}</text>`
-          : "");
-  });
-  return `<svg class="${mini ? "spark" : "chart"}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="${mini ? "none" : "xMidYMid meet"}" aria-hidden="true">${s}<path d="${path}" fill="none" stroke="${accent}" stroke-width="2.25" stroke-linejoin="round"/>${pts}</svg>`;
+function hostHistory() {
+  const arr = hosts();
+  return period ? arr.filter((s) => s.ts >= arr.at(-1).ts - period) : arr;
 }
 function meters() {
-  const stream = state.hosts[$("host").value] || [],
-    last = stream.at(-1),
-    policy = state.settings;
+  const arr = hostHistory(),
+    h = arr.at(-1),
+    local = $("host").value === "Local";
+  if (!h || h.offline) {
+    html("machines", `<div class="notice">${t("No recent host sample", "Нет свежего замера")}</div>`);
+    return;
+  }
+  const a = h.gpus?.[0];
+  const card = (
+    ic,
+    name,
+    value,
+    hint,
+    fn,
+    cls,
+    warn = false,
+  ) => `<button class="meter" data-view="resources" data-focus="meter-${ic}"><span class="meterTitle">${icon(ic)}${name}</span><b class="${warn ? "warn" : ""}">${esc(value)}</b><small>${esc(hint)}</small>
+ ${spark(
+   arr.map((r) => (r.offline ? null : fn(r))),
+   cls,
+   ic,
+ )}</button>`;
+  html(
+    "machines",
+    `<div class="meters">${card("cpu", t("CPU usage", "Процессор"), f(h.cpu, 1) + "%", h.cores + t(" logical cores", " логич. ядер"), (x) => x.cpu, "sky")}${card("memory-stick", t("Memory", "Память"), gb(h.ram - h.available), gb(h.available) + t(" available", " доступно"), (x) => x.ram - x.available, "violet")}${a ? card("monitor", t("GPU usage", "Видеокарта"), a.busy == null ? "—" : f(a.busy, 0) + "%", gb(a.used) + " / " + gb(a.total), (x) => x.gpus[0]?.busy, "teal") : card("network", t("Network in", "Приём данных"), h.net_mbps ? f(h.net_mbps[0], 2) + " MB/s" : "—", t("All interfaces", "Все интерфейсы"), (x) => x.net_mbps?.[0], "teal")}${card("hard-drive", t("Free disk", "Свободно на диске"), gb(h.free), local ? t("Reserve ", "Резерв ") + gb(state.settings.reserve) : t("Capacity ", "Ёмкость ") + gb(h.disk), (x) => x.free, "orange", local && h.free < state.settings.reserve)}</div>`,
+  );
+}
+function loadChart(key) {
+  const arr = hostHistory(),
+    h = arr.at(-1);
+  if (!h || h.offline) return `<div class="empty">${t("Waiting for telemetry", "Ожидание данных")}</div>`;
+  const series = [
+    ["CPU", (s) => s.cpu, "sky"],
+    ["RAM", (s) => (100 * (s.ram - s.available)) / s.ram, "violet"],
+  ];
+  if (h.gpus.length) series.push(["GPU", (s) => s.gpus[0]?.busy, "teal"]);
+  return `<div class="chartBlock"><div class="chartHead"><div><h2>${t("Host activity", "Загрузка системы")}</h2><small>${esc(h.os)} · ${esc(h.arch)}</small></div>${windowButtons()}</div>${plot(
+    key,
+    series.map(([label, fn, color]) => ({
+      label,
+      color,
+      points: arr.map((s) => [s.ts, s.offline ? null : fn(s)]),
+    })),
+    { clock: true, units: "%", axis: t("Time", "Время"), fixed: true, precision: 1 },
+  )}<div class="bottom"><small>${t("All applications", "Все приложения")}</small><small>${time(h.ts, true)}</small></div></div>`;
+}
+const windowButtons = () =>
+  `<div class="segments">${[60, 300, 0].map((v) => `<button data-interval="${v}" data-focus="win${v}" aria-pressed="${v === period}">${v ? v / 60 + t("m", "м") : t("All", "Всё")}</button>`).join("")}</div>`;
+function resources() {
+  const arr = hostHistory(),
+    last = arr.at(-1);
   if (!last || last.offline) {
-    html("machines", `<p class="note">${t("Waiting for a host sample", "Ожидание данных с машины")}</p>`);
     html("resources", "");
     return;
   }
-  const mem = (x) => x.ram - x.available,
-    card = last.gpus[0],
-    local = $("host").value === "Local";
-  function meter(title, value, hint, fn, color, warn = false) {
-    return `<div class="meter"><h3>${esc(title)}</h3><b class="${warn ? "warn" : ""}">${esc(value)}</b>${plot(
-      stream.map((x) => (x.offline ? null : fn(x))),
-      true,
-      color,
-    )}<small>${esc(hint)}</small></div>`;
-  }
-  html(
-    "machines",
-    `<div class="meters">` +
-      meter(
-        "CPU",
-        f(last.cpu, 1) + "%",
-        last.cores + t(" logical CPUs", " логич. ядер"),
-        (x) => x.cpu,
-        "#1774ce",
-      ) +
-      meter(
-        t("Memory", "Память"),
-        f(mem(last), 1) + " GiB",
-        f(last.available, 1) + t(" GiB available", " ГиБ доступно"),
-        mem,
-        "#00846f",
-      ) +
-      meter(
-        card ? "GPU · NVIDIA" : "GPU",
-        card && card.busy != null ? f(card.busy, 0) + "%" : "—",
-        card
-          ? f(card.used, 1) + " / " + f(card.total, 1) + " GiB VRAM"
-          : last.arch === "arm64" && last.os === "Darwin"
-            ? t("Unified memory", "Общая память")
-            : t("No NVIDIA telemetry", "Нет данных NVIDIA"),
-        (x) => x.gpus[0]?.busy,
-        "#7060c0",
-      ) +
-      meter(
-        t("Free disk", "Место на диске"),
-        f(last.free, 1) + " GiB",
-        local
-          ? t("Reserve ", "Резерв ") + policy.reserve + " GiB"
-          : f(last.disk, 0) + " GiB " + t("total", "всего"),
-        (x) => x.free,
-        "#be722a",
-        local && last.free < policy.reserve,
-      ) +
-      "</div>",
-  );
-  const active = state.jobs.filter((j) => j.status === "running");
-  const childRows = active.flatMap((j) =>
-    (j.processes || []).map((p) => [j.label, p.pid, f(p.rss * 1024, 0), f(p.cpu_seconds, 1)]),
-  );
+  const proc = state.jobs
+    .filter((j) => j.status === "running")
+    .flatMap((j) =>
+      (j.processes || []).map((p) => [j.label, p.pid, f(p.rss * 1024, 0), f(p.cpu_seconds, 1)]),
+    );
   const stats = [
-    [t("Physical RAM", "ОЗУ"), f(last.ram, 1) + " GiB"],
-    [t("Swap used", "Использование swap"), f(last.swap, 1) + " GiB"],
-    [t("Disk read / write", "Диск, чтение / запись"), last.disk_io_mbps?.join(" / ") + " MB/s"],
-    [t("Network in / out", "Сеть, вход / выход"), last.net_mbps?.join(" / ") + " MB/s"],
-  ].filter((r) => !r[1].includes("undefined"));
-  for (const gpu of last.gpus)
-    stats.push([gpu.name, f(gpu.temp, 0) + " °C · " + f(gpu.watts, 0) + " W · " + f(gpu.used, 2) + " GiB"]);
+    [t("Physical RAM", "ОЗУ"), gb(last.ram)],
+    [t("Swap used", "Занято swap"), gb(last.swap)],
+    [t("Disk capacity", "Объём диска"), gb(last.disk)],
+  ];
+  for (const g of last.gpus)
+    stats.push([
+      g.name,
+      gb(g.used) + " / " + gb(g.total) + " · " + f(g.temp, 0) + " °C · " + f(g.watts, 0) + " W",
+    ]);
+  const io = (k, title, names) =>
+    last[k]
+      ? `<article class="pad"><h2>${title}</h2>${plot(
+          k,
+          names.map((name, i) => ({ label: name, points: arr.map((r) => [r.ts, r[k]?.[i]]) })),
+          { clock: true, precision: 2, compact: true, axis: "MB/s" },
+        )}</article>`
+      : "";
   html(
     "resources",
-    `<div class="columns"><article class="pad"><h2>${esc(last.os + " · " + last.arch)}</h2>${table([t("Resource", "Ресурс"), t("Current", "Сейчас")], stats)}
- <p class="fine">${t("Sample", "Замер")} ${new Date(last.ts * 1000).toLocaleTimeString()} · ${t("Host totals include other apps.", "Здесь учтены все приложения.")}</p></article>
- <article class="pad"><h2>${t("Local training processes", "Процессы локальных запусков")}</h2>${childRows.length ? table([t("Run", "Запуск"), "PID", "RSS MiB", "CPU s"], childRows) : `<p>${t("No managed training processes running.", "Нет активных процессов под управлением Studio.")}</p>`}
- <p class="fine">${t("RSS can count shared pages more than once. Reservations govern new starts.", "Общие страницы могут учитываться в RSS несколько раз. Резерв влияет на новые запуски.")}</p></article></div>`,
+    `<div class="lead"><article>${loadChart("hostLoad")}</article><article class="pad"><h2>${t("This host", "Оборудование")}</h2>${table([t("Device", "Устройство"), t("Current", "Сейчас")], stats)}<p class="fine">${t("The charts include all applications on this host.", "На графиках учтены все приложения на выбранной машине.")}</p></article></div>
+ <div class="columns">${io("disk_io_mbps", t("Disk throughput", "Диск"), [t("Read", "Чтение"), t("Write", "Запись")])}${io("net_mbps", t("Network throughput", "Сеть"), [t("Inbound", "Вход"), t("Outbound", "Выход")])}</div>
+ ${$("host").value === "Local" ? `<article class="pad"><h2>${t("Local training processes", "Процессы обучения")}</h2>${proc.length ? table([t("Run", "Запуск"), "PID", "RSS MiB", "CPU s"], proc) : `<p>${state.recorded ? t("Process IDs omitted from the example.", "В записи идентификаторы процессов скрыты.") : t("No active process samples.", "Нет активных процессов под управлением Studio.")}</p>`}<small>${t("Shared pages can appear in more than one RSS.", "Общие страницы могут учитываться в RSS несколько раз.")}</small></article>` : ""}`,
   );
 }
-function experiment(j) {
-  if (!j) return `<div class="pad"><h2>${t("Start a run", "Запустить обучение")}</h2>${help()}</div>`;
-  const d = j.data,
-    seconds = j.started ? (j.ended || state.now) - j.started : null;
-  const stage = {
-    Preparing: t("Preparing", "Подготовка"),
-    Screening: t("Screening", "Проверка"),
-    Frozen: t("Frozen", "Выбор зафиксирован"),
-    Audited: t("Audited", "Проверено"),
-  }[d.stage];
-  let h = `<div class="pad">${line(`<h2>${esc(j.label)}</h2>`, badge(j.status))}
-   <div class="meta">${esc([d.domain, d.split, d.metric, stage].filter(Boolean).join(" · ") || j.id)}</div>`;
-  if (j.note) h += `<div class="note warn">${esc(j.note)}</div>`;
-  if (d.audit) {
-    const improve =
-      (d.audit.strong - d.audit.selected) * (["accuracy", "ndcg10"].includes(d.metric) ? -1 : 1);
-    h += `<hr class="divider"><div class="cap">${t("Held-out audit", "Отложенная проверка")} · ${esc(d.metric)} · ${d.layout.audit.units} ${t("units", "групп")}</div>
-   <div class="trio">${stat(t("Starter", "Контроль"), f(d.audit.strong))}${stat(t("Selected", "Выбрано"), f(d.audit.selected), improve > 0)}${stat(t("Gain", "Выигрыш"), (improve > 0 ? "+" : "") + f(improve), improve > 0)}</div>`;
-  }
-  if (d.tests?.length) {
-    h +=
-      `<h3>${t("Development trials", "Подбор модели")}</h3>
-   <small>${esc(d.metric)} · ${["accuracy", "ndcg10"].includes(d.metric) ? t("higher is better", "выше лучше") : t("lower is better", "ниже лучше")} · ${t("trial order", "по порядку")}</small>` +
-      plot(d.tests.map((a) => a.value)) +
-      table(
-        ["#", t("Candidate", "Кандидат"), t("Score", "Метрика"), "s"],
-        d.tests.map((a, i) => [i + 1, a.id, f(a.value), f(a.seconds, 3)]),
-      );
-    h += `<div class="note">${t("Locked choice", "Зафиксирован выбор")} · <b>${esc(d.choice)}</b><br>${t("Development", "Подбор")} ${f(d.selected)} · ${esc(d.policy)}</div>`;
-  }
-  if (d.points?.length) {
-    const point = d.points.at(-1),
-      all = d.points.filter((p) => p[1] === point[1] && p[3] === point[3]);
-    h +=
-      `<h3>${esc(point[3])} · ${esc(point[1])} ${f(point[2])}</h3><small>${t("Trainer-reported · observation order", "Данные тренера · по порядку")}</small>` +
-      plot(all.map((p) => p[2])) +
-      table(
-        [t("Step", "Шаг"), t("Value", "Значение")],
-        all.slice(-4).map((p) => [p[0], f(p[2], 6)]),
-      );
-  }
-  h += `<div class="trio">${stat(t("Wall time", "Время"), duration(seconds))}${stat(t("Peak RSS", "Пик RSS"), j.peak ? f(j.peak * 1024, 0) + " MiB" : "—")}${stat(t("CPU time", "Время CPU"), j.cpu ? duration(j.cpu) : "—")}</div>`;
-  if (j.estimate)
-    h += `<p class="fine">${t("Previous typical runtime", "Обычная длительность")} · ${duration(j.estimate)}</p>`;
-  if (d.budget)
-    h += `<div class="fine">${t("Search budget", "Бюджет поиска")} ${d.budget} s · ${t("Used", "Затрачено")} ${duration(d.elapsed)} · ${d.trials} ${t("trials max", "проб макс.")}</div>`;
-  h += `<div class="fine">${t("Requested", "Запрошено")} · ${j.ask.threads} CPU · ${j.ask.ram} GiB RAM · ${j.ask.vram} GiB VRAM</div>`;
-  if (Object.keys(d.folds || {}).length)
-    h +=
-      `<details id="folds"><summary>${t("Search folds", "Фолды поиска")} · ${d.search_rows}</summary>` +
-      table(
-        [t("Model", "Модель"), t("Fold scores", "По фолдам")],
-        Object.entries(d.folds).map(([k, v]) => [k, v.map((x) => f(x, 3)).join(" / ")]),
-      ) +
-      "</details>";
-  if (d.menu && Object.keys(d.menu).length)
-    h +=
-      `<details id="hyp"><summary>${t("Hypotheses", "Гипотезы")} · ${Object.keys(d.menu).length}</summary>` +
-      Object.entries(d.menu)
-        .map(([k, v]) => `<p><b>${esc(k)}</b> · ${esc(v)}</p>`)
-        .join("") +
-      "</details>";
-  if (d.receipt)
-    h += `<details id="seal"><summary>SHA256 · decision.json</summary><code>${esc(d.receipt)}</code></details>`;
-  return h + `<p class="fine">${esc(j.id)} · ${new Date(j.created * 1000).toLocaleString()}</p></div>`;
+function reported(j) {
+  const series = j.data.series || [];
+  const name = metrics[j.id] || series.at(-1)?.metric;
+  const matching = series.filter((s) => s.metric === name);
+  return matching.find((s) => s.stage === "Validation") || matching.at(-1) || series.at(-1);
 }
-function runs() {
-  const jobs = state.jobs.filter((j) => !$("filter").value || j.status === $("filter").value);
-  if (jobs.length && !jobs.some((j) => j.id === current)) current = jobs[0].id;
-  $("listTitle").textContent = t("Local runs", "Локальные запуски") + " · " + jobs.length;
+function filtered() {
+  const q = $("query").value.toLowerCase().trim();
+  return state.jobs.filter(
+    (j) =>
+      (!$("filter").value || $("filter").value === j.status) &&
+      [
+        j.label,
+        j.id,
+        j.data.metric,
+        j.data.choice,
+        j.policy,
+        ...(j.data.series || []).map((s) => s.metric),
+      ].some((v) =>
+        String(v || "")
+          .toLowerCase()
+          .includes(q),
+      ),
+  );
+}
+function rowsView() {
+  const all = filtered(),
+    list = view === "overview" && !expanded ? all.slice(0, 7) : all;
+  $("listTitle").textContent =
+    (view === "overview" ? t("Recent runs", "Последние запуски") : t("Run history", "История запусков")) +
+    " · " +
+    all.length;
+  const heads = [
+    t("Run", "Запуск"),
+    t("Status", "Статус"),
+    t("Stage", "Этап"),
+    t("Metric", "Метрика"),
+    t("Value", "Значение"),
+    t("Duration", "Длительность"),
+    t("Peak RAM", "Пик памяти"),
+    "",
+  ];
+  const rows = list
+    .map((j) => {
+      const d = j.data,
+        p = reported(j);
+      const stage =
+        j.status === "queued"
+          ? reason(j)
+          : p
+            ? stageName(p.stage) + " · " + p.step + (d.steps ? "/" + d.steps : "")
+            : stageName(d.stage) || reason(j);
+      return `<tr data-row="${j.id}"><td>${linkRun(j)}<small>${time(j.started || j.created, true)} · ${esc(j.policy || t("Script", "Скрипт"))}</small></td><td>${badge(j)}</td><td>${esc(stage || "—")}</td><td>${esc(d.metric || p?.metric || "—")}</td><td>${f(d.audit?.selected ?? p?.value ?? d.selected, 5)}</td><td>${duration(elapsed(j))}</td><td>${j.peak ? f(j.peak * 1024, 0) + " MiB" : "—"}</td><td>${icon("chevron-right")}</td></tr>`;
+    })
+    .join("");
   html(
     "runs",
-    jobs
-      .map(
-        (
-          j,
-        ) => `<button class="job ${j.id === current ? "chosen" : ""}" data-job="${esc(j.id)}" aria-pressed="${j.id === current}">${line("<b>" + esc(j.label) + "</b>", badge(j.status))}
-  <div class="meta"><span>${new Date(j.created * 1000).toLocaleTimeString()}</span><span>${esc(j.data.metric || j.kind)}</span>${j.data.audit ? `<span>${t("Audit", "Проверка")} ${f(j.data.audit.selected)}</span>` : ""}<span>${j.ask.ram} GiB RAM</span></div>${j.note ? `<small class="warn">${esc(j.note)}</small>` : ""}</button>`,
-      )
-      .join("") ||
-      `<div class="pad">${t("No runs in this view.", "В этом разделе пока нет запусков.")}</div>`,
+    !list.length
+      ? `<div class="empty">${t("No runs in this view.", "В этом разделе пока нет запусков.")}</div>`
+      : `<div class="scroll"><table class="jobtable"><thead><tr>${heads.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>${list.length < all.length ? `<button data-view="experiments" class="more text">${t("See all runs", "Все запуски")} ${icon("arrow-right")}</button>` : ""}`,
   );
-  html("detail", experiment(jobs.find((j) => j.id === current)));
 }
-function library() {
-  if (!records) return;
-  options("domain", [
-    ["", t("All domains", "Все направления")],
-    ...[...new Set(records.map((x) => x.domain))].sort().map((x) => [x, x]),
-  ]);
-  const words = $("search").value.toLowerCase().split(/\s+/);
-  const rows = records.filter(
-    (x) =>
-      (!$("domain").value || $("domain").value === x.domain) &&
-      words.every((w) => JSON.stringify(x).toLowerCase().includes(w)),
+function inspection(j) {
+  if (!j) {
+    $("drawer").close();
+    return;
+  }
+  const d = j.data;
+  const title = `<div class="pad">${line(`<h2 id="jobTitle">${esc(j.label)}</h2>`, badge(j))}<small>${esc([d.domain, d.split, d.metric, j.policy, stageName(d.stage)].filter(Boolean).join(" · ") || j.id)}</small></div>`;
+  let body = "";
+  if (reason(j)) body += `<div class="notice">${icon("info")}${esc(reason(j))}${actions(j)}</div>`;
+  if (d.audit) {
+    body += `<h3>${t("Held-out audit", "Отложенная проверка")} · ${d.layout.audit.units} ${t("units", "групп")}</h3>
+ <div class="trio">${stat(t("Starter", "Контроль"), f(d.audit.strong))}${stat(t("Selected", "Выбрано"), f(d.audit.selected), d.gain > 0)}${stat(t("Gain", "Прирост"), sign(d.gain), d.gain > 0)}</div>
+ <div class="note"><b>${verdict(d)}</b> · ${d.interval ? "95% [" + d.interval.map((x) => sign(x, 5)).join(", ") + "]" : t("No paired interval", "Нет парного интервала")}</div>
+ ${
+   d.slices?.length
+     ? `<details id="parts"><summary>${t("Stability by part of audit", "Прирост по частям проверки")}</summary>${table(
+         ["#", t("Units", "Группы"), t("Gain", "Прирост")],
+         d.slices.map((s, i) => [i + 1, s.units, sign(s.gain, 5)]),
+       )}</details>`
+     : ""
+ }
+ <button class="text" data-group="${d.group}">${t("Compare matched runs", "Сравнить запуски")} ${icon("arrow-right")}</button>`;
+  }
+  if (d.suggestions?.length) {
+    const advice = {
+      skforecast: t(
+        "Time split. Compare sliding and expanding histories at the same forecast dates.",
+        "Временной сплит. Сравните скользящее и расширяющееся окна на одинаковых датах прогноза.",
+      ),
+      "temperature-calibration": t(
+        "Log loss. If logits are available, fit a temperature inside each training fold and compare with unscaled logits.",
+        "Log loss. Если доступны логиты, подберите температуру внутри каждого обучающего фолда и сравните с исходными логитами.",
+      ),
+      "nested-eval": t(
+        "The leading model varies by fold. Repeat selection inside each training split against one fixed control.",
+        "На фолдах разные лидеры. Повторите выбор модели внутри каждой обучающей части и сравните с фиксированным контролем.",
+      ),
+      "learning-curves": t(
+        "No consistent gain over parents. Vary fit size while keeping the model and validation rows fixed.",
+        "Нет устойчивого прироста относительно родительских моделей. Меняйте объём обучения при фиксированной модели и валидации.",
+      ),
+    };
+    body += `<details id="suggestions"><summary>${t("Next checks", "Что проверить дальше")}</summary><small>${t("Based on development only. No jobs will be scheduled.", "Только по данным разработки. Автозапуска нет.")}</small>${d.suggestions.map((id) => `<p>${esc(advice[id])}</p><button class="text" data-method="${esc(id)}">${t("Open method", "Открыть методику")} ${icon("arrow-right")}</button>`).join("")}</details>`;
+  }
+  if (d.tests?.length)
+    body += `<div class="block">${trials(j, "details")}${table(
+      ["#", t("Candidate", "Кандидат"), t("Score", "Метрика"), t("Parent", "База"), t("Time", "Время")],
+      d.tests.map((a, i) => [i + 1, a.id, f(a.value), f(a.control), f(a.seconds, 3)]),
+    )}</div>`;
+  if (d.points?.length)
+    body += `<div class="block">${trainer(j, "training", metrics[j.id])}${table(
+      [
+        t("Stage", "Этап"),
+        t("Metric", "Метрика"),
+        t("Last", "Последнее"),
+        t("Min", "Мин."),
+        t("Max", "Макс."),
+      ],
+      d.series.map((p) => [stageName(p.stage), p.metric, f(p.value, 5), f(p.minimum, 5), f(p.maximum, 5)]),
+    )}<small>${t("Trainer-reported · last 200 observations", "Данные скрипта · последние 200 наблюдений")}</small></div>`;
+  if (Object.keys(d.folds || {}).length)
+    body += `<details id="folds"><summary>${t("Search folds", "Фолды поиска")} · ${d.search_rows}</summary>${table(
+      [t("Model", "Модель"), t("Fold scores", "По фолдам"), t("Range", "Размах")],
+      Object.entries(d.folds).map(([k, v]) => [
+        k,
+        v.map((x) => f(x, 4)).join(" / "),
+        f(Math.max(...v) - Math.min(...v), 4),
+      ]),
+    )}</details>`;
+  if (Object.keys(d.menu || {}).length)
+    body += `<details id="hyp"><summary>${t("Hypotheses", "Гипотезы")} · ${Object.keys(d.menu).length}</summary>${Object.entries(
+      d.menu,
+    )
+      .map(([k, v]) => `<p><b>${esc(k)}</b> · ${esc(v)}</p>`)
+      .join("")}</details>`;
+  if (d.receipt)
+    body += `<details id="seal"><summary>SHA256 · decision.json</summary><code>${esc(d.receipt)}</code></details>`;
+  const when = (k) => (k ? new Date(k * 1000).toLocaleString(ru ? "ru-RU" : "en-GB") : "—");
+  body += `<h3>${t("Runtime", "Выполнение")}</h3>${table(
+    [t("Measurement", "Показатель"), t("Value", "Значение")],
+    [
+      [t("Created", "Создан"), when(j.created)],
+      [t("Started", "Начало"), when(j.started)],
+      [t("Finished", "Конец"), when(j.ended)],
+      [t("Wall time", "Длительность"), duration(elapsed(j))],
+      [t("Previous typical runtime", "По предыдущим запускам"), duration(j.estimate)],
+      ["CPU", duration(j.cpu)],
+      [t("Peak RSS", "Пик RSS"), gb(j.peak, 3)],
+      [
+        t("Requested", "Запрошено"),
+        j.ask.threads + " CPU · " + gb(j.ask.ram) + " RAM · " + gb(j.ask.vram) + " VRAM",
+      ],
+      ...(d.budget
+        ? [
+            [t("Search budget", "Бюджет поиска"), duration(d.budget)],
+            [t("Trials", "Пробы"), (d.tests?.length || 0) + " / " + d.trials],
+          ]
+        : []),
+    ],
+  )}`;
+  if (j.memory?.points?.length > 1) {
+    const n = j.memory.seconds;
+    body += `<div class="block"><h3>${t("Memory over time", "Память во время запуска")}</h3>
+    <small>${t("Peak RSS per interval, including subprocesses", "Пики RSS с учётом дочерних процессов")} · ${n} ${t("s", "с")}</small>
+    ${plot("rss", [{ label: "RSS", points: j.memory.points }], { axis: t("Elapsed seconds", "Секунд с начала"), units: t(" GiB", " ГиБ"), compact: true, precision: 3 })}</div>`;
+  }
+  $("drawerTag").textContent = t("Run details", "Детали запуска") + " · " + j.id;
+  html("detail", title + `<div class="pad">${body}</div>`);
+}
+function activeProgress(j) {
+  const series = reported(j),
+    steps = j.data.steps,
+    value = series?.step;
+  if (!steps || value == null) return "";
+  return `<span class="step"><progress aria-label="${t("Training steps", "Шаги обучения")}" value="${value}" max="${steps}"></progress> ${value} / ${steps}</span>`;
+}
+function notices() {
+  const q = waiting(),
+    counts = state.counts;
+  const active = state.jobs.filter((j) => j.status === "running");
+  const disk = q.find((j) => j.shortfall);
+  const reasons = [];
+  if (state.settings.paused) reasons.push(t("Queue paused", "Очередь на паузе"));
+  if (q.some((j) => j.kind === "arena" && !j.held) && !state.worker && !state.recorded)
+    reasons.push(t("No active queue worker", "Обработчик очереди выключен"));
+  if (disk) reasons.push(reason(disk));
+  if (!reasons.length && q[0] && !q[0].dispatch && !active.length) reasons.push(reason(q[0]));
+  let content = "";
+  if (reasons.length)
+    content = `<div class="notice">${icon("triangle-alert")}<span>${esc(reasons.join(" · "))}</span><button class="text" data-view="queue">${t("Inspect", "Подробнее")}${icon("chevron-right")}</button></div>`;
+  if (active.length)
+    content += `<div class="activeStrip">${icon("activity")}<b>${t("Running", "В работе")}</b>${active.map((j) => linkRun(j) + activeProgress(j) + `<small>${esc(stageName(j.data.stage) || stageName(reported(j)?.stage) || j.kind)} · ${duration(elapsed(j))}</small>`).join("")}</div>`;
+  if (!state.jobs.length) content += help();
+  html("summary", content);
+}
+function notify(txt = "") {
+  $("fail").hidden = !txt;
+  $("fail").textContent = txt;
+}
+function render() {
+  if (!state) return;
+  labels();
+  const research = ["library", "studies"].includes(view),
+    c = state.counts;
+  const local = view !== "resources";
+  const log = state.recorded;
+  document.body.classList.toggle("recorded", Boolean(log));
+  $("live").className = log ? "demo" : online ? "live" : "down";
+  $("live").textContent = log
+    ? t("Recorded", "Запись")
+    : online
+      ? t("Live", "Онлайн")
+      : t("Stale", "Нет связи");
+  $("tick").textContent = time(state.now, true);
+  $("demo").hidden = archive;
+  html(
+    "demo",
+    icon(log ? "radio" : "play") + (log ? t("Back to live", "К мониторингу") : t("View example", "Пример")),
   );
   html(
-    "cards",
-    rows
-      .map(
-        (c) =>
-          `<article class="pad"><div class="eyebrow">${esc(c.domain)}</div><h2>${esc(c.title)}</h2><p>${esc(c.mechanism)}</p><p><b>${t("Compare", "Сравнить")}</b> · ${esc(c.control)}</p><p><b>${t("Reject if", "Отвергнуть, если")}</b> · ${esc(c.reject)}</p><a target="_blank" rel="noopener noreferrer" href="${esc(c.url)}">${esc(c.repo || c.id)} ↗</a><p class="fine">${esc(c.evidence)}</p></article>`,
-      )
-      .join("") || t("No matches", "Ничего не найдено"),
+    "agent",
+    `<div>${icon("server")}<b>${log ? t("Sample session", "Пример сессии") : t("Local queue", "Своя очередь")}</b></div><small>${esc(workerState())} · ${esc(mode())}</small>`,
   );
-}
-function paint() {
-  if (!state) return;
-  $("live").className = online ? "on" : "";
-  $("live").textContent = state.recorded ? t("Recorded", "Запись") : online ? t("Live", "Онлайн") : t("Stale", "Нет связи");
+  const broken = (c.failed || 0) + (c.expired || 0) + (c.interrupted || 0);
+  html(
+    "counter",
+    [
+      "running",
+      "queued",
+      "done",
+      ...(broken ? ["failed", "interrupted", "expired"].filter((k) => c[k]) : []),
+    ]
+      .map(
+        (k) =>
+          `<button data-status="${k}" class="count ${k}">${statusLabel(k)} <b>${c[k] || 0}</b></button>`,
+      )
+      .join(""),
+  );
   options(
     "host",
     Object.keys(state.hosts).map((k) => [k, k === "Local" ? t("This computer", "Этот компьютер") : k]),
   );
-  $("pause").hidden = !state.control || ["library", "studies"].includes(view);
-  $("pause").disabled = !online;
-  $("pause").textContent = state.settings.paused
-    ? t("Resume queue", "Продолжить очередь")
-    : t("Pause queue", "Пауза очереди");
-  $("foot").textContent =
-    view === "library"
+  if (local) $("host").value = "Local";
+  $("pause").hidden =
+    log || !state.control || research || !["overview", "queue", "experiments"].includes(view);
+  $("pause").disabled = !online || working;
+  html(
+    "pause",
+    icon(state.settings.paused ? "play" : "pause") +
+      (state.settings.paused ? t("Resume queue", "Продолжить очередь") : t("Pause queue", "Пауза очереди")),
+  );
+  const s = state.summary;
+  $("foot").textContent = research
+    ? view === "studies"
       ? t(
-          "Source inspection does not establish profitability.",
-          "Проверка исходника не подтверждает прибыльность.",
+          "Published experiments · separate from your local runs",
+          "Опубликованные опыты · отдельно от ваших запусков",
         )
-      : [
-          state.settings.mode,
-          state.settings.paused
-            ? t("Queue paused", "Очередь на паузе")
-            : state.control
-              ? t("Worker enabled", "Обработчик включён")
-              : t("Read only", "Только просмотр"),
-          t("Up to 100 local runs", "До 100 локальных запусков"),
-          new Date(state.now * 1000).toLocaleTimeString(),
-        ].join(" · ");
-  if (view === "studies")
-    $("foot").textContent = t(
-      "Published replays · separate from your local run history",
-      "Опубликованные проверки · хранятся отдельно от ваших запусков",
-    );
-  if (!["library", "studies"].includes(view)) meters();
-  if (view === "experiments") runs();
+      : t("Source mentions do not prove a gain.", "Упоминание метода не доказывает прирост.")
+    : [
+        log
+          ? t("Recorded example", "Запись примера")
+          : state.control
+            ? t("Queue controls on", "Управление включено")
+            : t("Read only", "Только просмотр"),
+        t("Shown", "Показано") +
+          " " +
+          state.jobs.length +
+          " / " +
+          Object.values(c).reduce((a, b) => a + b, 0),
+        s?.median_seconds ? t("Median duration ", "Медиана времени ") + duration(s.median_seconds) : "",
+        s?.cpu_seconds ? "CPU " + duration(s.cpu_seconds) : "",
+      ]
+        .filter(Boolean)
+        .join("   ·   ");
+  if (view === "overview" || view === "resources") meters();
+  if (view === "overview") {
+    notices();
+    html("track", headline());
+    html("later", queueList(true));
+  }
+  if (view === "overview" || view === "experiments") rowsView();
+  if (view === "queue") html("queue", queueView());
+  if (view === "resources") resources();
+  if (view === "compare") comparison();
+  if ($("drawer").open) inspection(job(focusID));
+}
+async function get(path, ms = 7000) {
+  const res = await fetch(path, { signal: AbortSignal.timeout(ms) });
+  if (!res.ok) throw Error(res.status);
+  return res.json();
 }
 async function refresh() {
+  if (archive || state?.recorded) return;
+  const token = ++requestNo;
   try {
-    const res = await fetch("/api/state", { signal: AbortSignal.timeout(6000) });
-    if (!res.ok) throw Error();
-    state = await res.json();
+    const result = await get("/api/state");
+    if (token !== requestNo || state?.recorded) return;
+    liveState = result;
+    state = result;
     online = true;
+    if (err === "offline") {
+      notify();
+      err = "";
+    }
   } catch {
+    if (token !== requestNo || state?.recorded) return;
     online = false;
-    $("live").textContent = t("Disconnected", "Нет связи");
+    err = "offline";
+    notify(
+      t(
+        "Connection lost. Showing the last snapshot.",
+        "Связь потеряна. На экране последний доступный снимок.",
+      ),
+    );
   }
-  paint();
+  render();
 }
-$("pause").onclick = async () => {
-  if (!online || !state.control) return;
-  await fetch(state.settings.paused ? "/api/resume" : "/api/pause", {
-    method: "POST",
-    headers: { "X-Studio-Token": state.control },
-  });
-  await refresh();
+async function control(path) {
+  if (!state.control || state.recorded || !online || working) return;
+  working = true;
+  notify();
+  try {
+    const r = await fetch("/api/" + path, {
+      method: "POST",
+      headers: { "X-Studio-Token": state.control },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!r.ok) throw Error();
+  } catch {
+    notify(
+      t(
+        "The queue changed or could not be updated. Check the latest state.",
+        "Очередь изменилась или недоступна. Проверьте текущее состояние.",
+      ),
+    );
+  } finally {
+    working = false;
+    await refresh();
+  }
+}
+function menu(on) {
+  document.body.classList.toggle("open", on);
+  $("mobile").setAttribute("aria-expanded", String(on));
+}
+async function go(k, keep = false) {
+  menu(false);
+  if ($("drawer").open) $("drawer").close();
+  if (!keep) {
+    $("query").value = "";
+    $("filter").value = "";
+  }
+  view = k;
+  render();
+  window.scrollTo(0, 0);
+  try {
+    if (k === "studies") {
+      if (!results)
+        html(
+          "studies",
+          `<article class="empty">${t("Loading study results…", "Загружаю результаты…")}</article>`,
+        );
+      results ??= await get("/api/studies", 25000);
+      studies();
+    }
+    if (k === "library") {
+      records ??= await get("/api/library");
+      library();
+    }
+  } catch {
+    notify(
+      t(
+        "Research data unavailable. Check your installation.",
+        "Данные исследований недоступны. Проверьте установку.",
+      ),
+    );
+  }
+}
+$("demo").onclick = async () => {
+  if (archive) return;
+  if (state.recorded) {
+    state = liveState;
+    online = false;
+    tracked = "";
+    await go("overview");
+    await refresh();
+    return;
+  }
+  try {
+    sampleState ??= await get("/api/example");
+    requestNo++;
+    notify();
+    state = sampleState;
+    tracked = "";
+    await go("overview");
+  } catch {
+    notify(t("Example unavailable", "Пример недоступен"));
+  }
 };
 $("lang").onclick = () => {
   ru = !ru;
-  localStorage.rigorLang = ru ? "ru" : "en";
-  labels();
+  pref("rigorLang", ru ? "ru" : "en");
+  render();
   library();
   studies();
-  paint();
 };
-$("tabs").onclick = async (e) => {
-  if (!e.target.dataset.view) return;
-  view = e.target.dataset.view;
+$("theme").onclick = () => {
+  const v = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = v;
+  pref("rigorTheme", v);
   labels();
-  paint();
-  if (view === "studies") {
-    if (!results) {
-      try {
-        results = await (await fetch("/api/studies")).json();
-      } catch {
-        html("studies", t("Results unavailable", "Результаты недоступны"));
-        return;
-      }
-    }
-    studies();
+};
+$("mobile").onclick = () => menu(!document.body.classList.contains("open"));
+$("pause").onclick = () => control(state.settings.paused ? "resume" : "pause");
+$("filter").onchange = rowsView;
+$("query").oninput = rowsView;
+$("cohort").onchange = comparison;
+$("host").onchange = render;
+for (const id of ["search", "source", "domain"])
+  $(id).oninput = () => {
+    limit = 24;
+    library();
+  };
+$("drawer").addEventListener("click", (e) => {
+  if (e.target === $("drawer") && e.clientX < $("drawer").getBoundingClientRect().left) $("drawer").close();
+});
+$("close").onclick = () => $("drawer").close();
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") menu(false);
+});
+document.addEventListener("click", (e) => {
+  if (document.body.classList.contains("open") && !e.target.closest("#mobile,#rail")) {
+    menu(false);
+    return;
   }
-  if (view === "library") {
-    if (!records) {
-      try {
-        records = await (await fetch("/api/library")).json();
-      } catch {
-        html("cards", t("Library unavailable", "Библиотека недоступна"));
-        return;
-      }
-    }
+  const a = e.target.closest("button,[data-row]");
+  if (!a) return;
+  const m = a.dataset;
+  if (m.view) return go(m.view, m.view === "experiments" && view === "overview");
+  if (m.interval != null) {
+    period = Number(m.interval);
+    render();
+  }
+  if (m.status) {
+    $("filter").value = m.status;
+    $("query").value = "";
+    go("experiments", true);
+  }
+  if (m.job || m.row) {
+    focusID = m.job || m.row;
+    inspection(job(focusID));
+    $("drawer").showModal();
+    $("drawer").scrollTop = 0;
+  }
+  if (m.method) {
+    $("search").value = m.method;
+    $("domain").value = $("source").value = "";
+    limit = 24;
+    wide = false;
+    return go("library");
+  }
+  if (m.group) {
+    go("compare");
+    $("cohort").value = m.group;
+    comparison();
+  }
+  if (m.index != null) toggleIndex();
+  if (m.more != null) {
+    limit += 24;
     library();
   }
-};
-$("runs").onclick = (e) => {
-  const el = e.target.closest("[data-job]");
-  if (el) {
-    current = el.dataset.job;
-    runs();
+  if (m.action) {
+    $("drawer").close();
+    control("queue/" + m.id + "/" + m.action);
   }
+});
+document.addEventListener("change", (e) => {
+  if (e.target.id === "trackSelect") {
+    tracked = e.target.value;
+    render();
+  }
+  if (e.target.dataset.metric) {
+    metrics[e.target.dataset.metric] = e.target.value;
+    render();
+  }
+});
+$("export").onclick = () => {
+  const rows = filtered().map((j) => [
+    j.id,
+    j.label,
+    j.status,
+    j.data.metric || reported(j)?.metric,
+    j.data.selected,
+    j.data.audit?.selected,
+    j.data.gain,
+    j.data.group,
+    j.policy,
+    elapsed(j),
+    j.peak,
+    j.position,
+    j.reason,
+    reported(j)?.stage,
+    reported(j)?.step,
+    reported(j)?.value,
+  ]);
+  const quote = (x) =>
+    '"' +
+    (typeof x === "string" && /^[\s]*[-=+@]/.test(x) ? "'" : "") +
+    String(x ?? "").replaceAll('"', '""') +
+    '"';
+  const csv = [
+    "id,label,status,metric,development,audit,gain,comparison_group,policy,seconds,peak_gib,queue_priority,reason,trainer_stage,trainer_step,trainer_value",
+    ...rows.map((r) => r.map(quote).join(",")),
+  ].join("\r\n");
+  const url = URL.createObjectURL(new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = state.recorded ? "rigorml-example.csv" : "rigorml-runs.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
 };
-$("filter").onchange = runs;
-$("host").onchange = meters;
-$("domain").onchange = library;
-$("search").oninput = library;
-let results = null;
+document.documentElement.dataset.theme = pref("rigorTheme") || "light";
+let resizing;
+window.addEventListener("resize", () => {
+  clearTimeout(resizing);
+  resizing = setTimeout(() => {
+    render();
+    studies();
+  }, 150);
+});
 labels();
-if ($("recording")) {
+if (archive) {
   const saved = JSON.parse($("recording").textContent);
   state = saved.state;
   results = saved.results;
   records = saved.methods;
-  current = state.jobs.find(j=>j.data.tests?.length)?.id;
-  paint();
+  artifacts = saved.catalogue;
+  render();
 } else {
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refresh();
+  });
   (async function loop() {
-    if (!document.hidden) await refresh();
+    if (!document.hidden || !state) await refresh();
     setTimeout(loop, 3000);
   })();
-}
-
-function studies() {
-  if (!results) return;
-  const { panel, weeks: w } = results;
-  const labels = {
-    adaptive_vs_single: t("Four trials vs one", "4 пробы против одной"),
-    transfer_vs_adaptive: t("History vs no history", "С памятью и без"),
-    adaptive_vs_starter: t("Four trials vs starter", "4 пробы против базовой модели"),
-  };
-  const v = panel.contrasts;
-  const stats = Object.keys(labels).map((k) => [
-    labels[k],
-    v[k].count.win || 0,
-    v[k].count.tie || 0,
-    v[k].count.loss || 0,
-  ]);
-  const rows = Object.keys(v.adaptive_vs_single.points).map((name) => [
-    name,
-    ...Object.keys(labels).map((k) => f(v[k].points[name], 2)),
-  ]);
-  const models = Object.keys(w.audit).sort(
-    (a, b) => w.choice.development[a].log_loss - w.choice.development[b].log_loss,
-  );
-  const chosen = w.choice.selected;
-  const intro = t(
-    "Decisions were locked before audit. One vote per dataset. All three arms used the same splits.",
-    "Решения зафиксированы до итоговой проверки. У каждой задачи один голос. Все варианты получили одинаковые разбиения.",
-  );
-  html(
-    "studies",
-    `<div class="columns"><article class="pad"><div class="eyebrow">01 · ${t("Public datasets", "Открытые датасеты")}</div>
- <h2>${t("Did more trials help?", "Помогли ли дополнительные пробы?")}</h2><p>${intro}</p>
- <div class="trio">${stat(t("Tasks", "Задач"), rows.length)}${stat(t("Splits", "Разбиений"), panel.splits)}${stat(t("Runs", "Запусков"), panel.records)}</div>
- ${table([t("Comparison", "Сравнение"), t("Wins", "Победы"), t("Ties", "Ничьи"), t("Losses", "Поражения")], stats)}
- <div class="note">${t("History changed trial order on ", "Память изменила порядок проб в ")}${panel.reordered} / ${panel.splits} ${t("splits. All final losses stayed the same.", "разбиениях. Все итоговые ошибки совпали.")}</div>
- <details id="tasks"><summary>${t("Results by task", "Результаты по задачам")}</summary><p class="fine">${t("Symmetric gain in points. Changes within ±0.5 count as ties. Columns follow comparison order.", "Симметричный выигрыш в пунктах. Изменения в пределах ±0,5 считаются ничьей. Столбцы идут в порядке сравнений.")}</p>${table([t("Task", "Задача"), "1", "2", "3"], rows)}</details>
- </article><article class="pad"><div class="eyebrow">02 · Polymarket</div><h2>${t("Direction of the next trade", "Сторона следующей сделки")}</h2>
- <p>${t("Conditional on an observed trade within 15 minutes. A probability forecast cannot establish profitability.", "При условии сделки в ближайшие 15 минут. По прогнозу вероятности нельзя судить о доходности.")}</p>
- <div class="trio">${stat(t("Fit + check", "Подбор"), w.choice.rows)}${stat(t("Later week", "Проверка"), w.held_rows)}${stat(t("Selected", "Выбрано"), chosen)}</div>
- ${table(
-   [t("Model", "Модель"), t("Check", "Подбор"), t("Audit", "Проверка"), "Brier"],
-   models.map((k) => [
-     k,
-     f(w.choice.development[k].log_loss, 5),
-     f(w.audit[k].log_loss, 5),
-     f(w.audit[k].brier, 5),
-   ]),
- )}
- <p class="fine">${t("Log loss on both periods. Brier on the later period. Lower is better for both.", "Log loss на двух периодах. Brier на втором. Обе метрики нужно минимизировать.")}</p>
- <details id="days"><summary>${t("Daily log loss", "Log loss по дням")}</summary>${table(
-   [t("Day", "День"), ...models],
-   w.held_days.map((day, i) => [day, ...models.map((k) => f(w.audit[k].by_day[i], 5))]),
- )}</details></article></div>`,
-  );
 }

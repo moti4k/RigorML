@@ -1,76 +1,166 @@
-"""Run against a disposable Studio --work instance with at least one completed demo."""
+"""Responsive, keyboard and queue tests. Use only a disposable --work server."""
 
 import argparse
 from pathlib import Path
+import re
 from playwright.sync_api import sync_playwright, expect
+
+
+def check(page, base, out, width, offline):
+    page.set_default_timeout(5000)
+    page.goto(base)
+    button = lambda name: page.get_by_role("button", name=name, exact=True)
+
+    def nav(name):
+        if width <= 1030:
+            page.locator("#mobile").click()
+        page.get_by_role("navigation").get_by_role("button", name=re.compile("^" + name)).click()
+
+    def layout(tag):
+        dims = page.evaluate("() => [document.documentElement.scrollWidth,innerWidth]")
+        assert dims[0] <= dims[1], (tag, dims, width)
+        if out and (tag == "overview" or width in (390, 1440)):
+            page.screenshot(path=out / f"{tag}-{width}.png")
+
+    if not offline:
+        expect(button("Pause queue")).to_be_visible()
+        button("Pause queue").click()
+        expect(button("Resume queue")).to_be_visible()
+        if page.locator("[data-action='release']").count() and width == 1440:
+            nav("Queue")
+            page.locator("[data-action='release']").first.click()
+            page.locator("[data-action='first']").first.click()
+            page.locator("[data-action='hold']").first.click()
+            expect(page.locator("[data-action='release']").first).to_be_visible()
+        button("Resume queue").click()
+        expect(button("Pause queue")).to_be_visible()
+        if width == 1440 and page.locator("#trackSelect option").filter(has_text="Digits").count():
+            nav("Overview")
+            page.get_by_label("Chart run", exact=True).select_option(label="Digits")
+            page.get_by_label("Metric", exact=True).select_option("accuracy")
+            expect(page.locator("[data-plot='hero']")).to_be_visible()
+            page.get_by_label("Search runs", exact=True).fill("Digits")
+            with page.expect_download() as save:
+                button("Export filtered runs as CSV").click()
+            import csv
+
+            with save.value.path().open(encoding="utf-8-sig") as file:
+                record = next(csv.DictReader(file))
+                assert record["metric"] == "accuracy" and record["trainer_stage"] == "Validation"
+                assert record["trainer_step"] == "48" and 0 <= float(record["trainer_value"]) <= 1
+                assert not record["audit"] and not record["development"]
+        button("View example").click()
+        expect(button("Back to live")).to_be_visible()
+    expect(page.get_by_text("Learning curves", exact=True)).to_be_visible()
+    layout("overview")
+    chart = page.locator("[data-plot='hero']")
+    chart.focus()
+    chart.press("ArrowLeft")
+    expect(chart.locator(".tip")).to_contain_text("Step")
+    chart.press("Escape")
+    expect(chart.locator(".tip")).to_be_hidden()
+    page.get_by_label("Chart run", exact=True).select_option(label="Defects · adaptive")
+    button("Details").click()
+    expect(page.get_by_role("dialog")).to_contain_text("0.2430")
+    page.get_by_text("Search folds", exact=False).first.click()
+    expect(page.get_by_text("Fold scores", exact=True)).to_be_visible()
+    layout("detail")
+    page.get_by_text("Next checks", exact=True).click()
+    button("Open method").click()
+    expect(page.get_by_role("heading", name="One-parameter logit scaling")).to_be_visible()
+    nav("Overview")
+    button("Details").click()
+    button("Compare matched runs").click()
+    expect(page.get_by_text("Cost frontier", exact=True)).to_be_visible()
+    layout("compare")
+    nav("Queue")
+    expect(page.get_by_text("Execution timeline", exact=True)).to_be_visible()
+    layout("queue")
+    nav("Runs")
+    page.get_by_label("Status", exact=True).select_option("queued")
+    expect(page.locator("tbody tr:visible")).to_have_count(4)
+    page.get_by_label("Search runs", exact=True).fill("unmatched")
+    expect(page.get_by_text("No runs in this view.")).to_be_visible()
+    page.get_by_label("Search runs", exact=True).fill("UKgas")
+    with page.expect_download() as save:
+        button("Export filtered runs as CSV").click()
+    with save.value.path().open(encoding="utf-8-sig") as file:
+        body = file.read()
+        assert "UKgas" in body and "xd6" not in body
+    nav("Resources")
+    expect(page.get_by_text("Physical RAM")).to_be_visible()
+    layout("resources")
+    nav("Methods")
+    page.get_by_label("Find a method").fill("constructor")
+    page.get_by_label("Find a method").fill("queue position")
+    expect(page.get_by_role("heading", name="Queue position sensitivity")).to_be_visible()
+    page.get_by_label("Domain", exact=True).select_option("Causal")
+    expect(page.get_by_text("No matches")).to_be_visible()
+    page.get_by_label("Find a method").fill("")
+    if button("Open full index").count():
+        button("Open full index").click()
+        expect(button("Curated only")).to_be_visible(timeout=65000)
+        page.get_by_label("Source type").select_option("notebook")
+        expect(page.get_by_text("414 / 7270", exact=False)).to_be_visible()
+    layout("methods")
+    nav("Studies")
+    expect(page.get_by_text("0.38639", exact=True)).to_be_visible(timeout=20000)
+    expect(page.get_by_text("0.31343", exact=True)).to_be_visible()
+    page.get_by_text("Results by task").click()
+    expect(page.get_by_text("calendarDOW", exact=True).last).to_be_visible()
+    layout("studies")
+    button("Language").click()
+    expect(page.get_by_role("heading", name="Исследования", exact=True)).to_be_visible()
+    nav("Обзор")
+    page.get_by_label("Запуск на графике", exact=True).select_option(label="Polymarket · activity")
+    expect(page.get_by_text("Кривые обучения", exact=True)).to_be_visible()
+    layout("ru")
+    button("Сменить тему").click()
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    layout("dark")
+    if not offline:
+        button("К мониторингу").click()
+        expect(button("Пауза очереди")).to_be_visible()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", type=Path)
+    parser.add_argument("--engine", choices=["chromium", "firefox", "webkit"], default="chromium")
     parser.add_argument("--port", default=8765, type=int)
     parser.add_argument("--out", type=Path)
-    a = parser.parse_args()
-    base = f"http://127.0.0.1:{a.port}"
+    parser.add_argument("--file", type=Path)
+    args = parser.parse_args()
+    base = args.file.resolve().as_uri() if args.file else f"http://127.0.0.1:{args.port}"
     errors = []
+    if args.out:
+        args.out.mkdir(exist_ok=True, parents=True)
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=a.browser)
-        for width in (1280, 768, 390, 320):
-            page = browser.new_page(viewport=dict(width=width, height=906), locale="en-US")
+        browser = getattr(pw, args.engine).launch(executable_path=args.browser)
+        for width in (1440, 1280, 1024, 768, 390, 320):
+            page = browser.new_page(
+                viewport=dict(width=width, height=1000), locale="en-US", offline=bool(args.file)
+            )
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.on(
                 "request",
-                lambda req: (
-                    errors.append("Unexpected request") if not req.url.startswith(base + "/") else None
+                lambda r: (
+                    errors.append("Unexpected request")
+                    if not (r.url == base or r.url.startswith(base + "/") or r.url.startswith("blob:"))
+                    else None
                 ),
             )
-            button = lambda label: page.get_by_role("button", name=label, exact=True)
-
-            def layout():
-                assert page.evaluate("document.body.scrollWidth <= window.innerWidth"), width
-
-            page.goto(base)
-            expect(page.get_by_text("Live", exact=True)).to_be_visible()
-            page.get_by_role("button", name="Manufacturing · synthetic").first.click()
-            expect(page.get_by_text("0.2430", exact=True).first).to_be_visible()
-            layout()
-            button("Pause queue").click()
-            expect(button("Resume queue")).to_be_visible()
-            button("Resume queue").click()
-            expect(button("Pause queue")).to_be_visible()
-            if a.out:
-                page.screenshot(path=a.out / f"studio-{width}.png")
-            page.get_by_label("Status", exact=True).select_option("queued")
-            expect(page.get_by_text("No runs in this view.")).to_be_visible()
-            page.get_by_label("Status", exact=True).select_option("")
-            page.get_by_text("Search folds", exact=False).first.click()
-            expect(page.get_by_text("Fold scores")).to_be_visible()
-            button("Resources").click()
-            expect(page.get_by_text("Physical RAM")).to_be_visible()
-            layout()
-            button("Methods").click()
-            page.get_by_role("searchbox").fill("queue position")
-            expect(page.get_by_role("heading", name="Queue position sensitivity")).to_be_visible()
-            layout()
-            page.get_by_label("Domain", exact=True).select_option("Causal")
-            expect(page.get_by_text("No matches")).to_be_visible()
-            button("Studies").click()
-            expect(page.get_by_text("0.31343", exact=True)).to_be_visible()
-            page.get_by_text("Results by task").click()
-            expect(page.get_by_text("calendarDOW", exact=True)).to_be_visible()
-            layout()
-            button("Language").click()
-            expect(page.get_by_role("heading", name="Результаты опытов")).to_be_visible()
-            layout()
-            button("Запуски").click()
-            expect(page.get_by_role("heading", name="Мониторинг запусков")).to_be_visible()
-            layout()
-            if a.out:
-                page.screenshot(path=a.out / f"studio-ru-{width}.png")
+            try:
+                check(page, base, args.out, width, bool(args.file))
+            except Exception:
+                if args.out:
+                    page.screenshot(path=args.out / "error.png")
+                print(errors[:3], width, flush=True)
+                raise
             page.close()
             print(f"{width} px OK", flush=True)
         browser.close()
-    assert not errors, errors
+    assert not errors, errors[:5]
 
 
 if __name__ == "__main__":

@@ -844,5 +844,155 @@
     "kind": "documentation",
     "evidence": "Protocol derived from documentation. Proposed transfer test.",
     "url": "https://docs.polymarket.com/trading/fees"
+  },
+  {
+    "id": "hyperband",
+    "domain": "Selection",
+    "title": "Successive resource brackets",
+    "tags": "Hyperband бюджет поиск",
+    "mechanism": "Allocate geometrically increasing training budgets. Compare only checkpoints at the same fidelity.",
+    "control": "Uniform allocation with the same total steps and candidate sampler.",
+    "reject": "Winners are slow starters or the time saved vanishes at equal final quality.",
+    "requires": [
+      "checkpoints"
+    ],
+    "kind": "paper",
+    "evidence": "Paper-inspired experiment. Transfer needs a matched replay.",
+    "url": "https://www.jmlr.org/papers/v18/16-558.html"
+  },
+  {
+    "id": "asha",
+    "domain": "Selection",
+    "title": "Asynchronous promotion",
+    "tags": "ASHA параллельная очередь",
+    "mechanism": "Promote a trial once there are comparable observations at the same rung. Record late arrivals.",
+    "control": "Synchronous halving on the same initial slate, with timed repeats.",
+    "reject": "Slow configurations disappear despite better final losses on replay.",
+    "requires": [
+      "checkpoints"
+    ],
+    "kind": "paper",
+    "evidence": "Paper-inspired experiment. Transfer needs a matched replay.",
+    "url": "https://arxiv.org/abs/1810.05934"
+  },
+  {
+    "id": "bohb",
+    "domain": "Selection",
+    "title": "Model-based configuration sampling",
+    "tags": "BOHB оптимизация",
+    "mechanism": "Learn a proposal density at the highest resource level with sufficient trials. Retain random exploration.",
+    "control": "Hyperband with uniform proposals on matched hardware and splits.",
+    "reject": "Prior observations add cost without reducing held-out loss across tasks.",
+    "requires": [
+      "multiple-budgets"
+    ],
+    "kind": "paper",
+    "evidence": "Paper-inspired experiment. Transfer needs a matched replay.",
+    "url": "https://proceedings.mlr.press/v80/falkner18a.html"
+  },
+  {
+    "id": "nested-eval",
+    "domain": "Evaluation",
+    "title": "Selection bias audit",
+    "tags": "валидация переобучение отбор",
+    "mechanism": "Re-run the entire selection rule inside each outer split. Compare search and outer gains by family.",
+    "control": "Freeze one control before seeing inner scores and refit on identical folds.",
+    "reject": "Improvements come from reusing outer scores as feedback.",
+    "requires": [
+      "independent-units"
+    ],
+    "kind": "paper",
+    "evidence": "Paper-inspired experiment. Transfer needs a matched replay.",
+    "url": "https://www.jmlr.org/papers/v11/cawley10a.html"
+  },
+  {
+    "id": "temperature-calibration",
+    "domain": "Calibration",
+    "title": "One-parameter logit scaling",
+    "tags": "температура калибровка",
+    "mechanism": "Fit a positive temperature on development logits. Check reliability and log loss by time and group.",
+    "control": "Unscaled logits from the same model.",
+    "reject": "Confidence changes without repeatable improvement in the chosen probability loss.",
+    "requires": [
+      "logits"
+    ],
+    "kind": "paper",
+    "evidence": "Paper-inspired experiment. Transfer needs a matched replay.",
+    "url": "https://proceedings.mlr.press/v70/guo17a.html"
+  },
+  {
+    "id": "adaptive-intervals",
+    "domain": "Forecast",
+    "title": "Coverage under drift",
+    "tags": "временной ряд интервалы прогноз",
+    "mechanism": "Update interval width from matured past coverage errors and report misses by horizon and regime.",
+    "control": "Fixed window residual quantiles with the same delay.",
+    "reject": "Wider intervals alone explain better coverage or unattended subgroups still fail.",
+    "requires": [
+      "time-order"
+    ],
+    "kind": "paper",
+    "evidence": "Paper-inspired experiment. Transfer needs a matched replay.",
+    "url": "https://proceedings.mlr.press/v162/zaffran22a.html"
+  },
+  {
+    "id": "tree-inductive-bias",
+    "domain": "Diagnostics",
+    "title": "Uninformative columns stress test",
+    "tags": "деревья табличные признаки",
+    "mechanism": "Inject nuisance columns inside a fold and measure how a tree and a dense model respond.",
+    "control": "Identical train splits and budgets without nuisance columns.",
+    "reject": "Sensitivity reverses across seeds or comes from a preprocessing mismatch.",
+    "requires": [
+      "numeric"
+    ],
+    "kind": "paper",
+    "evidence": "Paper-inspired experiment. Transfer needs a matched replay.",
+    "url": "https://arxiv.org/abs/2207.08815"
+  },
+  {
+    "id": "coverage-missing",
+    "domain": "Calibration",
+    "title": "Coverage by missingness pattern",
+    "tags": "пропуски интервалы",
+    "mechanism": "Stratify empirical interval coverage by observable missingness. Keep imputation inside training.",
+    "control": "Marginal coverage and interval length for the same predictions.",
+    "reject": "Rare patterns have too few examples or require observing future features.",
+    "requires": [
+      "missing-values"
+    ],
+    "kind": "paper",
+    "evidence": "Paper-inspired experiment. Transfer needs a matched replay.",
+    "url": "https://proceedings.mlr.press/v202/zaffran23a.html"
+  },
+  {
+    "id": "learning-curves",
+    "domain": "Diagnostics",
+    "title": "Fit size versus validation gap",
+    "tags": "кривые обучения размер выборки",
+    "mechanism": "Vary nested training sizes and evaluate on fixed validation units. Plot error against sample count.",
+    "control": "Same architecture and matched training schedule at each size.",
+    "reject": "An apparent data effect disappears after matching optimizer updates.",
+    "requires": [
+      "nested-samples"
+    ],
+    "kind": "paper",
+    "evidence": "Paper-inspired experiment. Transfer needs a matched replay.",
+    "url": "https://proceedings.mlr.press/v139/hoiem21a.html"
+  },
+  {
+    "id": "order-sim",
+    "domain": "Execution",
+    "title": "Execution policy simulator sensitivity",
+    "tags": "исполнение очередь market impact",
+    "mechanism": "Test a candidate policy in a state-dependent book simulator, then vary queue and latency assumptions.",
+    "control": "Fixed schedule with matched risk, order size, fees and horizon.",
+    "reject": "Improvement depends on one simulator or unseen fills. Simulation cannot verify live returns.",
+    "requires": [
+      "book-events"
+    ],
+    "kind": "paper",
+    "evidence": "Paper-inspired experiment. Transfer needs a matched replay.",
+    "url": "https://arxiv.org/abs/2511.15262"
   }
 ]

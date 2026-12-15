@@ -1,0 +1,220 @@
+"use strict";
+let wide = false,
+  limit = 24,
+  loading = false;
+function sourceLabel(k) {
+  return (
+    {
+      source: t("Code review", "Разбор кода"),
+      stub: t("Incomplete", "Заглушка"),
+      documentation: t("Documentation", "Документация"),
+      paper: t("Paper", "Статья"),
+      reviewed: t("Reviewed", "Разбор"),
+      notebook: t("Notebook", "Ноутбук"),
+      organizer: t("Organizer", "Организатор"),
+      "author-report": t("Author report", "Отчёт автора"),
+      mention: t("Mention", "Упоминание"),
+    }[k] || k
+  );
+}
+function library() {
+  if (!records) return;
+  const pool = wide && artifacts ? records.concat(artifacts) : records;
+  const opts = (k, id, all, format) =>
+    options(id, [["", all], ...[...new Set(pool.map((r) => r[k]))].sort().map((v) => [v, format(v)])]);
+  opts("domain", "domain", t("All domains", "Все направления"), (v) => v);
+  opts("kind", "source", t("All sources", "Все источники"), sourceLabel);
+  const words = $("search")
+    .value.toLowerCase()
+    .split(/[\s,./]+/)
+    .filter(Boolean);
+  const aliases = {
+    очередь: ["queue", "scheduling"],
+    стакан: ["order book", "microstructure"],
+    время: ["temporal", "time series"],
+    временные: ["forecast", "time series"],
+    торговля: ["trading", "execution"],
+    валидация: ["validation", "holdout"],
+    утечка: ["leakage", "leak"],
+    деревья: ["trees", "boosting"],
+    калибровка: ["calibration"],
+    ансамбль: ["ensemble", "blending"],
+    признаки: ["feature"],
+    исполнение: ["execution", "fill"],
+    внимание: ["attention"],
+    прогноз: ["forecast", "prediction"],
+  };
+  const terms = words.map((w) => [w, ...(Object.hasOwn(aliases, w) ? aliases[w] : [])]);
+  const val = $("domain").value,
+    kind = $("source").value;
+  const list = [];
+  for (const c of pool) {
+    if ((val && val !== c.domain) || (kind && kind !== c.kind)) continue;
+    if (!c._query)
+      c._query = [c.id, c.title, c.tags, c.mechanism, c.domain, c.control, c.url].join(" ").toLowerCase();
+    const hits = terms.map((group) => group.some((w) => c._query.includes(w)));
+    if (hits.includes(false)) continue;
+    list.push(c);
+  }
+  const card = (
+    c,
+  ) => `<article class="pad method"><div class="between"><span class="tag">${esc(c.domain)}</span><small class="${c.caution || c.kind === "stub" ? "warn" : ""}">${esc(sourceLabel(c.kind))}</small></div>
+ <h2>${esc(c.title)}</h2>${c.kind === "mention" || c.kind === "notebook" || c.kind === "author-report" ? `<small>${esc(c.tags)}</small>` : ""}
+ <p>${esc(c.mechanism)}</p><details><summary>${t("How to test", "Как проверить")}</summary>
+ <p>${esc(c.control)}</p>${c.reject ? `<p><b>${t("Reject if", "Отвергнуть, если")}</b> · ${esc(c.reject)}</p>` : ""}
+ ${c.requires ? `<p class="fine">${esc(c.requires.join(" · "))}</p>` : ""}</details><p class="fine">${esc(c.evidence)}</p>
+ ${c.url?.startsWith("https://") ? `<a href="${esc(c.url)}" rel="noopener noreferrer" target="_blank">${esc(c.repo || new URL(c.url).hostname)} ${icon("arrow-up-right")}</a>` : ""}</article>`;
+  const btn =
+    archive && !artifacts
+      ? ""
+      : `<button data-index ${loading ? "disabled" : ""}>${icon("database")}${loading ? t("Loading…", "Загрузка…") : wide ? t("Curated only", "Только карточки") : t("Open full index", "Открыть весь индекс")}</button>`;
+  html(
+    "cards",
+    `<div class="bar"><span>${list.length} / ${pool.length} · ${t("Evidence records", "Источники и методы")}</span>${btn}</div><div class="cards">${list.slice(0, limit).map(card).join("") || t("No matches", "Ничего не найдено")}</div>${list.length > limit ? `<button class="more" data-more>${t("Show more", "Показать ещё")}</button>` : ""}`,
+  );
+}
+async function toggleIndex() {
+  if (loading) return;
+  if (!artifacts) {
+    loading = true;
+    library();
+    try {
+      artifacts = await get("/api/catalogue", 65000);
+    } catch {
+      notify(
+        t(
+          "Check core dependencies for the extended index.",
+          "Для полного индекса проверьте зависимости RigorML.",
+        ),
+      );
+      return;
+    } finally {
+      loading = false;
+      library();
+    }
+  }
+  wide = !wide;
+  limit = 24;
+  $("source").value = $("domain").value = "";
+  library();
+}
+function studies() {
+  if (!results) return;
+  const { budget: b, participation: p } = results;
+  const ordered = Object.keys(p.audit).sort(
+    (a, b) => p.choice.development[a].loss - p.choice.development[b].loss,
+  );
+  const labels = {
+    boost: t("Boosting", "Бустинг"),
+    prior: t("Class prior", "Частоты классов"),
+    persistence: t("3 features", "3 признака"),
+    logit: t("Full logit", "Все признаки"),
+  };
+  const overview = `<div class="columns"><article class="pad"><div class="eyebrow">01 · Arena</div><h2>${t("What did extra trials buy?", "Что дали дополнительные пробы?")}</h2><p>${t("96 new searches on 18 familiar public tasks. Each cap is compared with one trial. A tie means a change within ±0.5 points.", "96 новых запусков на 18 знакомых открытых задачах. Каждый лимит сравнивается с одной пробой. Разница в пределах ±0,5 пункта считается ничьей.")}</p>
+ <div class="trio">${stat(t("Tasks", "Задач"), 18)}${stat(t("Layouts", "Разбиений"), 32)}${stat(
+   t("Actual trials", "Фактических проб"),
+   b.reduce((n, x) => n + x.tested, 0),
+ )}</div>
+ ${table(
+   [
+     t("Cap", "Лимит"),
+     t("Wins", "Победы"),
+     t("Ties", "Ничьи"),
+     t("Losses", "Поражения"),
+     t("Median s", "Медиана, с"),
+   ],
+   b.map((a) => [a.cap, a.wins, a.ties, a.losses, f(a.seconds, 3)]),
+ )}
+ <div class="note">${t("Only calendarDOW improved beyond the threshold. Compare the development change with the audit for each task.", "Только calendarDOW превысила порог улучшения. Ниже можно сравнить прирост на подборе и проверке.")}</div>
+ <details id="budgets"><summary>${t("Development vs audit", "Подбор и проверка")}</summary>
+ ${table(
+   [
+     t("Task", "Задача"),
+     t("4 dev", "4 подб."),
+     t("4 audit", "4 пров."),
+     t("8 dev", "8 подб."),
+     t("8 audit", "8 пров."),
+   ],
+   Object.keys(b[0].tasks).map((k) => [
+     k,
+     ...b.slice(1).flatMap((a) => [sign(a.tasks[k].check, 2), sign(a.tasks[k].loss, 2)]),
+   ]),
+ )}</details></article>
+ <article class="pad"><div class="eyebrow">02 · Polymarket</div><h2>${t("Include quiet intervals", "Интервалы без сделок")}</h2>
+ <p>${t("11,520 time windows. Predict no clear event, sell or buy. The simple model beat the locked model on all four later days.", "11 520 интервалов. Прогноз трёх исходов — нет однозначной сделки, продажа, покупка. Простая модель обошла выбранную на всех четырёх днях проверки.")}</p>
+ ${plot(
+   "market",
+   ["boost", "persistence", "logit"].map((k) => ({
+     label: labels[k],
+     points: p.audit[k].days.map((v, i) => [13 + i, v]),
+   })),
+   { axis: t("November 2025", "Ноябрь 2025"), compact: true },
+ )}
+ ${table(
+   [t("Model", "Модель"), t("Validation", "Подбор"), t("Audit", "Проверка"), t("Activity", "Активность")],
+   ordered.map((k) => [
+     labels[k] + (k === p.choice.selected ? " *" : ""),
+     f(p.choice.development[k].loss, 5),
+     f(p.audit[k].loss, 5),
+     f(p.audit[k].activity, 5),
+   ]),
+ )}
+ <p class="fine">${t("* Fixed before audit. Log loss, lower is better. Activity collapses buys and sells into one class. No returns were measured.", "* Выбор до проверки. Меньший log loss лучше. Для активности покупки и продажи объединены. Доходность не измерялась.")}</p></article></div>`;
+  priorStudies(overview);
+}
+
+function priorStudies(overview) {
+  if (!results) return;
+  const { panel, weeks: w } = results;
+  const labels = {
+    adaptive_vs_single: t("Four trials vs one", "4 пробы против одной"),
+    transfer_vs_adaptive: t("History vs no history", "С памятью и без"),
+    adaptive_vs_starter: t("Four trials vs starter", "4 пробы против базовой модели"),
+  };
+  const v = panel.contrasts;
+  const stats = Object.keys(labels).map((k) => [
+    labels[k],
+    v[k].count.win || 0,
+    v[k].count.tie || 0,
+    v[k].count.loss || 0,
+  ]);
+  const rows = Object.keys(v.adaptive_vs_single.points).map((name) => [
+    name,
+    ...Object.keys(labels).map((k) => f(v[k].points[name], 2)),
+  ]);
+  const models = Object.keys(w.audit).sort(
+    (a, b) => w.choice.development[a].log_loss - w.choice.development[b].log_loss,
+  );
+  const chosen = w.choice.selected;
+  const intro = t(
+    "Decisions were locked before audit. One vote per dataset. All three arms used the same splits.",
+    "Решения зафиксированы до итоговой проверки. У каждой задачи один голос. Все варианты получили одинаковые разбиения.",
+  );
+  html(
+    "studies",
+    overview +
+      `<div class="columns"><article class="pad"><div class="eyebrow">03 · ${t("Public datasets", "Открытые датасеты")}</div>
+ <h2>${t("Did more trials help?", "Помогли ли дополнительные пробы?")}</h2><p>${intro}</p>
+ <div class="trio">${stat(t("Tasks", "Задач"), rows.length)}${stat(t("Splits", "Разбиений"), panel.splits)}${stat(t("Runs", "Запусков"), panel.records)}</div>
+ ${table([t("Comparison", "Сравнение"), t("Wins", "Победы"), t("Ties", "Ничьи"), t("Losses", "Поражения")], stats)}
+ <div class="note">${t("History changed trial order on ", "Память изменила порядок проб в ")}${panel.reordered} / ${panel.splits} ${t("splits. All final losses stayed the same.", "разбиениях. Все итоговые ошибки совпали.")}</div>
+ <details id="tasks"><summary>${t("Results by task", "Результаты по задачам")}</summary><p class="fine">${t("Symmetric gain in points. Changes within ±0.5 count as ties. Columns follow comparison order.", "Симметричный выигрыш в пунктах. Изменения в пределах ±0,5 считаются ничьей. Столбцы идут в порядке сравнений.")}</p>${table([t("Task", "Задача"), "1", "2", "3"], rows)}</details>
+ </article><article class="pad"><div class="eyebrow">04 · Polymarket</div><h2>${t("Direction of the next trade", "Сторона следующей сделки")}</h2>
+ <p>${t("Conditional on an observed trade within 15 minutes. A probability forecast cannot establish profitability.", "При условии сделки в ближайшие 15 минут. По прогнозу вероятности нельзя судить о доходности.")}</p>
+ <div class="trio">${stat(t("Fit + check", "Подбор"), w.choice.rows)}${stat(t("Later week", "Проверка"), w.held_rows)}${stat(t("Selected", "Выбрано"), chosen)}</div>
+ ${table(
+   [t("Model", "Модель"), t("Check", "Подбор"), t("Audit", "Проверка"), "Brier"],
+   models.map((k) => [
+     k,
+     f(w.choice.development[k].log_loss, 5),
+     f(w.audit[k].log_loss, 5),
+     f(w.audit[k].brier, 5),
+   ]),
+ )}
+ <p class="fine">${t("Log loss on both periods. Brier on the later period. Lower is better for both.", "Log loss на двух периодах. Brier на втором. Обе метрики нужно минимизировать.")}</p>
+ <details id="days"><summary>${t("Daily log loss", "Log loss по дням")}</summary>${table(
+   [t("Day", "День"), ...models],
+   w.held_days.map((day, i) => [day, ...models.map((k) => f(w.audit[k].by_day[i], 5))]),
+ )}</details></article></div>`,
+  );
+}

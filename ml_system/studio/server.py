@@ -3,6 +3,10 @@
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import copy
+from functools import lru_cache
+import sys
+import os
 from pathlib import Path
 import re
 import secrets
@@ -12,14 +16,31 @@ import time
 from urllib.parse import urlsplit
 
 from . import probe
-from .runtime import settings, snapshot, worker
+from .runtime import arrange, settings, snapshot, worker
 
 HERE = Path(__file__).parent
 FILES = {
     "/": ("index.html", "text/html"),
     "/ui.css": ("ui.css", "text/css"),
+    "/charts.js": ("charts.js", "text/javascript"),
+    "/inspector.js": ("inspector.js", "text/javascript"),
+    "/research.js": ("research.js", "text/javascript"),
     "/ui.js": ("ui.js", "text/javascript"),
 }
+
+
+@lru_cache(maxsize=1)
+def catalogue_bytes():
+    # Keep numerical dependencies out of the resident dashboard process.
+    proc = subprocess.run(
+        [sys.executable, "-m", "ml_system.studio.catalogue"],
+        cwd=HERE.parents[1],
+        env=dict(os.environ, OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", OMP_NUM_THREADS="1"),
+        capture_output=True,
+        timeout=60,
+        check=True,
+    )
+    return proc.stdout
 
 
 def peer_sample(host):
@@ -61,8 +82,6 @@ def monitor(history, collect, interval, stop):
                             round(max(0, (a - b) / max(0.01, s["ts"] - prev["ts"])) / 1e6, 2)
                             for a, b in zip(s[k], prev[k])
                         ]
-            for gpu in s["gpus"]:
-                gpu.pop("uuid", None)
             history.append(s)
         except (OSError, ValueError, KeyError, subprocess.SubprocessError):
             history.append(dict(ts=time.time(), offline=True))
@@ -107,24 +126,39 @@ def make_server(home, port, hosts, manage):
                 name, kind = FILES[route]
                 return self.send((HERE / name).read_bytes(), kind)
             if route == "/api/state":
+                streams = {k: list(v.copy()) for k, v in hosts.items()}
+                local = streams.get("Local")
+                state = snapshot(home, local[-1] if local else None)
+                public = copy.deepcopy(streams)
+                for stream in public.values():
+                    for sample in stream:
+                        for gpu in sample.get("gpus", []):
+                            gpu.pop("uuid", None)
                 return self.send(
                     dict(
-                        **snapshot(home),
-                        hosts={k: list(v.copy()) for k, v in hosts.items()},
+                        **state,
+                        hosts=public,
                         now=time.time(),
                         control=token if manage else None,
                     )
                 )
+            if route == "/api/catalogue":
+                try:
+                    return self.send(catalogue_bytes())
+                except (OSError, subprocess.SubprocessError):
+                    return self.send({}, status=503)
+            if route == "/api/example":
+                from benchmarks.system.studio.preview import recording
+
+                return self.send(recording())
             if route == "/api/library":
                 from ..methods import cards
 
                 return self.send(cards())
             if route == "/api/studies":
-                from benchmarks.system.studio.review import HERE as results, summary
+                from benchmarks.system.studio.preview import studies
 
-                panel = summary(json.loads((results / "rounds.json").read_bytes()))
-                weeks = json.loads((results / "results.json").read_bytes())
-                return self.send(dict(panel=panel, weeks=weeks))
+                return self.send(studies())
             self.send({}, status=404)
 
         def do_POST(self):
@@ -135,6 +169,13 @@ def make_server(home, port, hosts, manage):
                 or not secrets.compare_digest(self.headers.get("X-Studio-Token", ""), token)
             ):
                 return self.send({}, status=403)
+            match = re.fullmatch(r"/api/queue/([a-f0-9]{12})/(first|hold|release)", self.path)
+            if match:
+                try:
+                    arrange(home, *match.groups())
+                except ValueError:
+                    return self.send({}, status=409)
+                return self.send({"ok": True})
             if self.path not in ("/api/pause", "/api/resume"):
                 return self.send({}, status=404)
             self.send(settings(home, paused=self.path == "/api/pause"))
@@ -144,10 +185,10 @@ def make_server(home, port, hosts, manage):
 
 def serve(home, port, peers, manage):
     stop = threading.Event()
-    histories = {"Local": deque(maxlen=120)}
+    histories = {"Local": deque(maxlen=240)}
     jobs = [(monitor, (histories["Local"], lambda: probe.sample(home, first=True), 3, stop))]
     for n, peer in enumerate(peers, 1):
-        history = histories[f"SSH {n}"] = deque(maxlen=30)
+        history = histories[f"SSH {n}"] = deque(maxlen=40)
         jobs.append((monitor, (history, lambda h=peer: peer_sample(h), 20, stop)))
     if manage:
         jobs.append((worker, (home, stop)))

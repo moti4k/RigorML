@@ -7,7 +7,7 @@
   <a href="STUDIO.md">Studio</a> ·
   <a href="GUIDE.md">Гид</a> ·
   <a href="BENCHMARKS.md">Результаты</a> ·
-  <a href="https://github.com/moti4k/RigorML/releases/tag/v1.7.0">v1.7.0</a> ·
+  <a href="https://github.com/moti4k/RigorML/releases/tag/v1.8.0">v1.8.0</a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -19,6 +19,7 @@
 
 | Скачать отчёт | Что внутри |
 | --- | --- |
+| [Studio](https://github.com/moti4k/RigorML/releases/download/v1.8.0/RigorML-Studio.html) | Запись сессии из 16 запусков с очередью, графиками и сравнением моделей |
 | [Ошибки модели](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-model-diagnostics.html) | Почему модель ошибается в прогнозе спроса на искусственных данных |
 | [Отбор признаков](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-feature-selection.html) | Сравнение трёх правил на 62 открытых датасетах |
 | [Сравнение моделей](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-model-comparison.html) | Какие изменения помогли в четырёх исследованиях |
@@ -69,7 +70,7 @@ python -m rigorml audit .rigorml-runs/demo/run
 
 ## Следите за обучением
 
-[Studio](STUDIO.md) показывает, какие модели обучаются, сколько памяти они занимают и почему очередь может ждать. Метрики подбора и итоговой проверки показываются отдельно. В подготовленном окружении выполните
+В [Studio](STUDIO.md) видно, как меняются ошибка и расход памяти во время обучения, какая задача запустится следующей и что ей мешает. В разделе **Сравнение** можно проверить, стоило ли улучшение качества дополнительного времени. Для запуска в подготовленном окружении нужны три команды.
 
 ```bash
 python -m pip install -r ml_system/studio/requirements.txt
@@ -77,13 +78,17 @@ python -m rigorml studio demo
 python -m rigorml studio serve --work
 ```
 
-Откройте `http://127.0.0.1:8765/`. В примере модель ищет дефекты на синтетических данных. [Свой скрипт обучения](STUDIO.md#follow-your-own-trainer) · [Поиск методов](STUDIO.md#research-methods) · [Результаты на 18 задачах и двух неделях рыночных данных](benchmarks/system/studio/README.md)
+Откройте `http://127.0.0.1:8765/`. Модель начнёт искать дефекты на синтетических данных. Кнопка **Пример** открывает отдельную запись сессии. Для просмотра своей очереди без запуска задач достаточно команды `python -m rigorml studio`.
 
-[Скачать интерактивный пример Studio](https://github.com/moti4k/RigorML/releases/download/v1.7.0/RigorML-Studio.html) · Записанные данные, Python не нужен
+[Свой скрипт обучения](STUDIO.md#follow-your-own-trainer) · [Поиск методов](STUDIO.md#research-methods) · [Результаты на 18 задачах и двух неделях рыночных данных](benchmarks/system/studio/README.md)
+
+[Скачать интерактивный пример Studio](https://github.com/moti4k/RigorML/releases/download/v1.8.0/RigorML-Studio.html) · Записанные данные, Python не нужен
 
 <details><summary>Посмотреть панель</summary>
 
-![Четыре запуска и отложенная проверка модели на искусственных производственных данных](benchmarks/system/studio/desktop.png)
+![В тёмной теме видны кривые обучения и валидации, загрузка компьютера и порядок запуска задач](benchmarks/system/studio/dark.png)
+
+В примере выберите под графиком **Defects · adaptive** и нажмите **Подробнее**. Откройте фолды поиска, сравните запуски на одинаковых данных или перейдите к методике из раздела **Что проверить дальше**.
 
 </details>
 

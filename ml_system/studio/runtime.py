@@ -15,6 +15,7 @@ import uuid
 import psutil
 
 from .probe import sample, tree
+from . import insights, schedule
 
 MODES = {"background": (0.25, 0.35, 1), "balanced": (0.60, 0.65, 2), "maximum": (0.95, 0.85, 4)}
 ROOT = Path(__file__).resolve().parents[2]
@@ -71,12 +72,39 @@ def dbdir(home):
     if os.name == "posix" and (home.stat().st_uid != os.getuid() or home.stat().st_mode & 0o077):
         raise ValueError("Choose a private Studio directory owned by you and accessible only to you")
     with connect(home) as db:
-        db.execute("""CREATE TABLE IF NOT EXISTS jobs (
+        db.execute("BEGIN IMMEDIATE")
+        db.execute(
+            """CREATE TABLE IF NOT EXISTS jobs (
              id TEXT PRIMARY KEY, label TEXT, kind TEXT, status TEXT, created REAL, started REAL, ended REAL,
              owner INTEGER, born REAL, pid INTEGER, child_born REAL, note TEXT DEFAULT '',
-             spec TEXT, gpu TEXT, peak REAL DEFAULT 0, cpu REAL DEFAULT 0, progress TEXT DEFAULT '{}')""")
+             spec TEXT, gpu TEXT, peak REAL DEFAULT 0, cpu REAL DEFAULT 0, progress TEXT DEFAULT '{}')"""
+        )
         db.execute("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)")
+        columns = {r[1] for r in db.execute("PRAGMA table_info(jobs)")}
+        for name in ("priority", "held"):
+            if name not in columns:
+                db.execute(f"ALTER TABLE jobs ADD COLUMN {name} INTEGER NOT NULL DEFAULT 0")
+        db.execute("CREATE TABLE IF NOT EXISTS workers (id TEXT PRIMARY KEY, ts REAL)")
     return home
+
+
+def arrange(home, key, action):
+    """Only queued Arena runs can move. A simultaneous claim takes precedence."""
+    with connect(home) as db:
+        db.execute("BEGIN IMMEDIATE")
+        change = {
+            "first": "priority=(SELECT COALESCE(MAX(priority),0)+1 FROM jobs WHERE status='queued')",
+            "hold": "held=1",
+            "release": "held=0",
+        }.get(action)
+        if not change:
+            raise ValueError("Invalid queue action")
+        row = db.execute(
+            "UPDATE jobs SET " + change + ", note='' WHERE id=? AND status='queued' AND kind='arena'",
+            (key,),
+        )
+        if not row.rowcount:
+            raise ValueError("Only queued Arena runs can be changed")
 
 
 @contextmanager
@@ -113,6 +141,7 @@ def register(
     library=False,
     memory=None,
     transfer=False,
+    steps=None,
 ):
     key = uuid.uuid4().hex[:12]
     folder = home / key
@@ -120,6 +149,10 @@ def register(
         raise ValueError("Supply a label of 1–96 characters")
     kind = "command" if csv is None else "arena"
     spec = dict(resources)
+    if steps is not None:
+        if kind != "command" or type(steps) is not int or steps <= 0:
+            raise ValueError("Total steps must be a positive integer for a custom trainer")
+        spec["steps"] = steps
     if kind == "arena":
         csv, card = Path(csv).resolve(strict=True), Path(card).resolve(strict=True)
         config = json.loads(card.read_bytes())
@@ -188,7 +221,7 @@ def claim(home, host, target=None):
         if policy.get("paused"):
             return None
         jobs = db.execute(
-            "SELECT * FROM jobs WHERE status IN ('queued','running') ORDER BY created"
+            "SELECT * FROM jobs WHERE status IN ('queued','running') ORDER BY priority DESC,created,id"
         ).fetchall()
         active = []
         for j in jobs:
@@ -203,7 +236,11 @@ def claim(home, host, target=None):
             if j["status"] == "running":
                 active.append(dict(json.loads(j["spec"]), gpu=j["gpu"]))
         for j in jobs:
-            if j["status"] != "queued" or (j["id"] != target if target else j["kind"] != "arena"):
+            if (
+                j["held"]
+                or j["status"] != "queued"
+                or (j["id"] != target if target else j["kind"] != "arena")
+            ):
                 continue
             reason, gpu = admit(
                 host,
@@ -259,6 +296,9 @@ def detail(folder):
                 "gain": t["gain_vs_parent"],
                 "seconds": t["seconds"],
                 "branch": t["branch"],
+                "stable": t["paired"]["stable"],
+                "control": t["paired"]["control"],
+                "different": t["different"],
             }
             for t in d["trials"]
         ]
@@ -269,6 +309,7 @@ def detail(folder):
             selected=d["check_score"],
             starter=d["strong"],
             tests=trials,
+            suggestions=insights.suggestions(result["metric"], result["split"], result["folds"], trials),
             layout=data["layout"],
             policy=d["policy"],
             elapsed=data["elapsed_seconds"],
@@ -281,6 +322,7 @@ def detail(folder):
                 receipt=audit["receipt"],
                 interval=audit["paired"]["strong"].get("ci95"),
             )
+            result.update(insights.summarize(data, result, audit))
     return result
 
 
@@ -307,6 +349,7 @@ def points(folder):
                 i, name, value, stage = json.loads(line)
                 if (
                     type(i) is int
+                    and i >= 0
                     and isinstance(name, str)
                     and isinstance(stage, str)
                     and isinstance(value, (int, float))
@@ -318,10 +361,25 @@ def points(folder):
         return rows[-200:]
 
 
-def snapshot(home):
+def snapshot(home, host=None):
     with connect(home) as db:
-        jobs = db.execute("""SELECT * FROM jobs ORDER BY CASE status WHEN 'running' THEN 0
-                      WHEN 'queued' THEN 1 ELSE 2 END, created DESC LIMIT 100""").fetchall()
+        db.execute("BEGIN")
+        now = time.time()
+        ready = bool(db.execute("SELECT COUNT(*) FROM workers WHERE ts>?", (now - 12,)).fetchone()[0])
+        cfg = {
+            "paused": False,
+            "mode": "background",
+            "reserve": 2.0,
+            **{k: json.loads(v) for k, v in db.execute("SELECT * FROM settings")},
+        }
+        jobs = db.execute(
+            """SELECT * FROM jobs ORDER BY CASE status WHEN 'running' THEN 0
+                      WHEN 'queued' THEN 1 ELSE 2 END,
+                      CASE WHEN status='queued' THEN held END ASC,
+                      CASE WHEN status='queued' THEN priority END DESC,
+                      CASE WHEN status='queued' THEN created END ASC,
+                      CASE WHEN status<>'queued' THEN COALESCE(ended,started,created) END DESC, id LIMIT 100"""
+        ).fetchall()
         counts = dict(db.execute("SELECT status,count(*) FROM jobs GROUP BY status"))
     result = []
     for j in jobs:
@@ -343,18 +401,46 @@ def snapshot(home):
         }
         row["ask"] = {k: spec[k] for k in ("threads", "ram", "scratch", "vram")}
         row["estimate"] = spec.get("estimate")
+        row["held"] = bool(j["held"])
+        row["policy"] = spec.get("policy")
+        row["_gpu"] = j["gpu"]
         if j["status"] == "running" and j["pid"]:
             row["processes"] = tree(j["pid"], j["child_born"]) or []
         try:
             row["data"] = (
-                detail(home / j["id"]) if j["kind"] == "arena" else {"points": points(home / j["id"])}
+                detail(home / j["id"])
+                if j["kind"] == "arena"
+                else insights.custom(points(home / j["id"]), spec.get("steps"))
             )
             json.dumps(row["data"], allow_nan=False)
         except (ValueError, TypeError, KeyError, AttributeError, OSError):
             row["note"] = "Incomplete report"
             row["data"] = {}
+        try:
+            trace = json.loads(j["progress"])
+            if trace.get("rss") and type(trace.get("width")) is int:
+                row["memory"] = {
+                    "seconds": trace["width"],
+                    "points": [
+                        [float(t), float(v)]
+                        for t, v in trace["rss"][:120]
+                        if math.isfinite(t) and math.isfinite(v)
+                    ],
+                }
+        except (ValueError, KeyError, TypeError, AttributeError):
+            pass
         result.append(row)
-    return dict(jobs=result, counts=counts, settings=settings(home))
+    schedule.plan(host, result, cfg, now, admit, ready)
+    for j in result:
+        j.pop("_gpu", None)
+    return dict(
+        jobs=result,
+        counts=counts,
+        settings=cfg,
+        worker=ready,
+        groups=insights.compare(result),
+        summary=insights.distribution(result),
+    )
 
 
 def execute(home, key, command=None):
@@ -403,14 +489,19 @@ def execute(home, key, command=None):
                 command, env=env, cwd=cwd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT
             )
             peak = cpu = 0.0
+            trace = insights.MemoryTrace()
+            start = time.monotonic()
             try:
                 born = psutil.Process(proc.pid).create_time()
                 update(home, key, pid=proc.pid, child_born=born)
                 while proc.poll() is None:
                     rows = tree(proc.pid, born) or []
-                    peak = max(peak, sum(x["rss"] for x in rows))
-                    cpu = max(cpu, sum(x["cpu_seconds"] for x in rows))
-                    update(home, key, peak=peak, cpu=cpu)
+                    if rows:
+                        rss = sum(x["rss"] for x in rows)
+                        trace.add(time.monotonic() - start, rss)
+                        peak = max(peak, rss)
+                        cpu = max(cpu, sum(x["cpu_seconds"] for x in rows))
+                        update(home, key, peak=peak, cpu=cpu, progress=trace.dump())
                     try:
                         proc.wait(timeout=0.5)
                     except subprocess.TimeoutExpired:
@@ -419,9 +510,7 @@ def execute(home, key, command=None):
                 pass
             rc = proc.wait()
         if rc:
-            update(
-                home, key, status="failed", note=f"Exit {rc} · see local output.log", ended=time.time()
-            )
+            update(home, key, status="failed", note=f"Exit {rc} · see local output.log", ended=time.time())
             return rc
         if j["kind"] == "arena" and (
             detail(folder)["stage"] != "Audited" or fingerprint(spec["csv"]) != spec["digest"]
@@ -444,8 +533,21 @@ def worker(home, stop, once=False):
     from concurrent.futures import ThreadPoolExecutor
 
     active = []
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    worker_id = uuid.uuid4().hex
+    try:
+        return _consume(home, stop, once, worker_id, active, ThreadPoolExecutor)
+    finally:
+        with connect(home) as db:
+            db.execute("DELETE FROM workers WHERE id=?", (worker_id,))
+
+
+def _consume(home, stop, once, worker_id, active, pool_factory):
+    with pool_factory(max_workers=4) as pool:
         while not stop.is_set():
+            if not once:
+                with connect(home) as db:
+                    db.execute("DELETE FROM workers WHERE ts<?", (time.time() - 30,))
+                    db.execute("INSERT OR REPLACE INTO workers VALUES (?,?)", (worker_id, time.time()))
             for task in list(active):
                 if task.done():
                     task.result()

@@ -18,6 +18,7 @@ if __name__ == "__main__" and not find_spec("psutil"):
 from .probe import sample
 from .runtime import (
     MODES,
+    arrange,
     ROOT,
     claim,
     dbdir,
@@ -62,12 +63,14 @@ def main():
     add.add_argument("--policy", choices=("adaptive", "strong", "random", "uniform"), default="adaptive")
     add.add_argument("--library", action="store_true")
     add.add_argument("--memory", type=Path, help="Snapshot a local paired development ledger")
-    add.add_argument(
-        "--experimental-transfer", action="store_true", help="Allow memory to reorder trials"
-    )
+    add.add_argument("--experimental-transfer", action="store_true", help="Allow memory to reorder trials")
     run = subs.add_parser(
         "run", help="Run a trusted foreground script after admission. Put -- before the program"
     )
+    action = subs.add_parser("queue", help="Reorder or hold a queued Arena run")
+    action.add_argument("change", choices=["first", "hold", "release"])
+    action.add_argument("id")
+    run.add_argument("--steps", type=int, help="Last planned training step")
     run.add_argument("--vram", type=float, default=0, help="GiB of NVIDIA VRAM. Zero hides CUDA")
     run.add_argument("--wait", type=int, default=300)
     run.add_argument("program", nargs=argparse.REMAINDER)
@@ -90,7 +93,10 @@ def main():
             stop.set()
             return 130
     if a.action == "status":
-        print(json.dumps(dict(**snapshot(home), host=sample(home, first=True)), indent=2))
+        host = sample(home, first=True)
+        print(json.dumps(dict(**snapshot(home, host), host=host), indent=2))
+    elif a.action == "queue":
+        arrange(home, a.id, a.change)
     elif a.action in ("config", "pause", "resume"):
         kwargs = {}
         if a.action == "config":
@@ -135,7 +141,7 @@ def main():
         program = a.program[1:] if a.program[:1] == ["--"] else a.program
         if not program or a.wait < 0:
             parser.error("Provide a command after -- and a nonnegative wait")
-        key = register(home, a.name, ask)
+        key = register(home, a.name, ask, steps=a.steps)
         print(key, flush=True)
         until = time.monotonic() + a.wait
         try:
