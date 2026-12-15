@@ -1,5 +1,7 @@
 # RigorML benchmarks
 
+[Continuing an experiment](benchmarks/system/auto/horizon/README.md) · Four policies on 16 additional time-series tasks and a [feedback study](benchmarks/system/auto/horizon/lcbench/README.md) on 35 OpenML datasets. Compare current rank, a frozen history and updates after each completed task. Both policies remain experimental.
+
 [Context, selection and time shift](benchmarks/system/auto/STUDIES.md) · Four Codex programs on 30 archive datasets, nine independent approaches to weekly risk and a controlled transfer to three more assets. See the negative results and grouped intervals alongside the improvements.
 
 [Studio studies](benchmarks/system/studio/README.md) · [Search budgets](benchmarks/system/studio/budget.json) · [Transfer](benchmarks/system/studio/rounds.json) · [Market windows](benchmarks/system/studio/participation.json) · [Conditional direction](benchmarks/system/studio/results.json)

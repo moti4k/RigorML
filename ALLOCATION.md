@@ -21,6 +21,8 @@ Use `python -m rigorml auto brief "Your goal" --purpose competition`. The respon
 
 For [early ranking checks](FIDELITY.md), pin development scores with `--screen` and `--screen-sha`. Only opt in after measuring how well the small experiment represents the large one. Use one transition type per dependency. A conditional job can compete for remaining time once unlocked. Price an essential comparison as one required job if its whole budget must be available from the start.
 
+Compare a [continuation forecast](HORIZON.md) with the simple validation order in a separate log. Price any deliberate collection of complete trajectories. Only previously unseen tasks can test a change to the allocation strategy.
+
 ## Inspect an allocation
 
 ```bash

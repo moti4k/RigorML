@@ -27,7 +27,7 @@ For a costly competition, production rollout or market study, retrieve existing 
 
 Use [campaign allocation](../../ALLOCATION.md) to price independent pilots, a prior-art branch and an original mechanism. Budget research, diagnostics and data work as well as model fits. Measure the final replay and refit early, protect that reserve and revise duration estimates from observed throughput. Show the largest proposal displaced by a costly experiment. Flag an infeasible mandatory set before committing compute. Preserve an alternative outside the library and allow slow starters a real training horizon.
 
-Choose the [minimum informative experiment](../../FIDELITY.md) per mechanism. Separate the cheap correctness check from the quality decision. Preserve rare groups, causal context, and schedule transitions. Price the whole comparison as required if stopping early would make it meaningless. Precommit some representative full curves including weak starters to test any proposed ranking shortcut.
+Choose the [minimum informative experiment](../../FIDELITY.md) per mechanism. Separate the cheap correctness check from the quality decision. Preserve rare groups, causal context, and schedule transitions. Price the whole comparison as required if stopping early would make it meaningless. Precommit some representative full curves including weak starters to test any proposed ranking shortcut. When [testing a continuation forecast](../../HORIZON.md), estimate the cost of obtaining complete feedback and specify the simpler decision it must improve upon.
 
 ## Value of extra compute
 
