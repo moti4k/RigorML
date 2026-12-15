@@ -1,0 +1,999 @@
+{
+  "files": [
+    "8f9fdc24e74977d6451fa1cc6f04f96e83a489dd535dc166daffa310aa433114",
+    "205135f4ad471854324a35b86506070dc0fa3cabcde46267a48a96d57bc37da7",
+    "1967abc42d7f97ba00c82dd73b985190b45920c9138f618e0ff6a2abd295bdc6"
+  ],
+  "runs": [
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 2.3834180110561323,
+        "custom_0": 2.1896487550893697,
+        "custom_1": 2.2283405910892533,
+        "custom_3": 2.273900610047982,
+        "mean": 2.2749839069850584,
+        "shared_0": 2.1950729205434034,
+        "shared_1": 2.1885644675494493,
+        "shared_3": 2.2035084988338824,
+        "trees": 2.4367622222988925
+      },
+      "cpu": {
+        "custom_0": 0.0008219819999999434,
+        "custom_1": 0.0008520379999998884,
+        "custom_3": 0.0022827530000000262,
+        "shared_0": 0.0003660659999999982,
+        "shared_1": 0.00040322599999997877,
+        "shared_3": 0.0013834770000000773,
+        "simple": 0.22847197699999988
+      },
+      "fold": 0,
+      "models": "880d5f4be02ddde5c1c8d5c1feb29630f191d9aeb969cf0d4d8005675f22963b",
+      "name": "airfoil",
+      "outputs": "783dad81ca792e46efde33c23da29cabdefc1e2f6e8c75c0ec70d0b4408f1faf",
+      "rows": [
+        602,
+        200,
+        200,
+        501
+      ],
+      "selected": {
+        "deep": "shared_1",
+        "generic": "shared_1",
+        "linear": "custom_0",
+        "short": "shared_1",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "product(relative_thickness, relative_thickness)",
+        "custom_3": "product(contrast(product(relative_thickness, relative_thickness), relative_thickness), reduced)",
+        "shared_0": "linear only",
+        "shared_1": "gate(spread, delta)",
+        "shared_3": "gate(gate(product(delta, delta), mean), mean)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 2.0913931993572104,
+        "custom_0": 1.7794333650456913,
+        "custom_1": 1.777541266076694,
+        "custom_3": 2.0054628535291608,
+        "mean": 1.8731436448272503,
+        "shared_0": 1.7871942069364484,
+        "shared_1": 1.8246294428024905,
+        "shared_3": 1.766037226175884,
+        "trees": 1.9332540596359524
+      },
+      "cpu": {
+        "custom_0": 0.0006400709999998533,
+        "custom_1": 0.0008282840000002345,
+        "custom_3": 0.0022545389999999443,
+        "shared_0": 0.00022983099999995815,
+        "shared_1": 0.0003612479999999252,
+        "shared_3": 0.0013643499999997921,
+        "simple": 0.22331951100000014
+      },
+      "fold": 1,
+      "models": "df64e798b840925b663d8301c9624452910e04723f3076234d5271266ecc7399",
+      "name": "airfoil",
+      "outputs": "8825e77404c1d487b60489165552ea9c5bda32af154032d5e09121a2c1266469",
+      "rows": [
+        602,
+        200,
+        200,
+        501
+      ],
+      "selected": {
+        "deep": "shared_3",
+        "generic": "shared_3",
+        "linear": "custom_0",
+        "short": "custom_1",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "contrast(mean, reduced)",
+        "custom_3": "gate(product(product(delta, relative_thickness), relative_thickness), delta)",
+        "shared_0": "linear only",
+        "shared_1": "gate(mean, delta)",
+        "shared_3": "contrast(product(gate(mean, delta), mean), mean)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 2.627622650469031,
+        "custom_0": 2.4569368538778917,
+        "custom_1": 2.4847908693825924,
+        "custom_3": 2.4188875610574927,
+        "mean": 2.3995263104440925,
+        "shared_0": 2.465203681374689,
+        "shared_1": 2.4863521887970466,
+        "shared_3": 2.627065862511826,
+        "trees": 2.499577211039747
+      },
+      "cpu": {
+        "custom_0": 0.0006610090000003233,
+        "custom_1": 0.0008311989999998382,
+        "custom_3": 0.0022874500000003017,
+        "shared_0": 0.0002600569999997582,
+        "shared_1": 0.00036271000000009934,
+        "shared_3": 0.0013719230000002192,
+        "simple": 0.22129987500000015
+      },
+      "fold": 2,
+      "models": "46416fc2be87dccbbe551d765012b5e737d842e3b1cb2e51bbc0b7e29997e0df",
+      "name": "airfoil",
+      "outputs": "9f035ffb30eba8e3bf002c1e0a3730d490200eb20c1096adc15d883ccc073f48",
+      "rows": [
+        602,
+        200,
+        200,
+        501
+      ],
+      "selected": {
+        "deep": "mean",
+        "generic": "mean",
+        "linear": "mean",
+        "short": "mean",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "contrast(delta, spread)",
+        "custom_3": "gate(gate(contrast(delta, spread), mean), reduced)",
+        "shared_0": "linear only",
+        "shared_1": "contrast(delta, spread)",
+        "shared_3": "consensus(gate(product(delta, spread), mean), delta)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 741.9365579508143,
+        "custom_0": 737.5224438349175,
+        "custom_1": 719.5258033651517,
+        "custom_3": 742.1333481019066,
+        "mean": 710.0064052791312,
+        "shared_0": 735.8915723202109,
+        "shared_1": 759.9784311974967,
+        "shared_3": 733.5542010395956,
+        "trees": 717.9299280509216
+      },
+      "cpu": {
+        "custom_0": 0.0008607129999997909,
+        "custom_1": 0.0008174040000001881,
+        "custom_3": 0.002269005000000046,
+        "shared_0": 0.0002677119999998645,
+        "shared_1": 0.00036798099999968414,
+        "shared_3": 0.001341846000000313,
+        "simple": 0.1812358679999999
+      },
+      "fold": 0,
+      "models": "a9ddc01c49662ae9e493f935174f2e7ef91ee67aa5fe7303082950c088babf6c",
+      "name": "fiat",
+      "outputs": "3b189bcd955d16145ed359440dd586900173790b24ad99daff9a3548d90bc28b",
+      "rows": [
+        615,
+        205,
+        205,
+        513
+      ],
+      "selected": {
+        "deep": "mean",
+        "generic": "mean",
+        "linear": "mean",
+        "short": "mean",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "consensus(daily_use, daily_use)",
+        "custom_3": "contrast(consensus(consensus(mean, daily_use), daily_use), daily_use)",
+        "shared_0": "linear only",
+        "shared_1": "contrast(delta, spread)",
+        "shared_3": "gate(gate(product(delta, spread), mean), mean)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 920.9143914208204,
+        "custom_0": 859.9776405667048,
+        "custom_1": 909.7610367952897,
+        "custom_3": 893.4243537519036,
+        "mean": 904.6101921665163,
+        "shared_0": 892.0517774623165,
+        "shared_1": 940.6805128201414,
+        "shared_3": 888.3576046518647,
+        "trees": 931.4589351246254
+      },
+      "cpu": {
+        "custom_0": 0.0008365089999999853,
+        "custom_1": 0.0008205590000001095,
+        "custom_3": 0.0023027399999997478,
+        "shared_0": 0.00027581799999998324,
+        "shared_1": 0.0003676900000000316,
+        "shared_3": 0.0013819919999997765,
+        "simple": 0.1792188819999998
+      },
+      "fold": 1,
+      "models": "de7c27571dbb62b129e9597c7df863600316997711e10596b6a1bf1659dfaa19",
+      "name": "fiat",
+      "outputs": "7efaf941fe5bfdcf0faeab9f0c1d7aea1df30509748aca39a5e0587dbfe837d9",
+      "rows": [
+        615,
+        205,
+        205,
+        513
+      ],
+      "selected": {
+        "deep": "custom_0",
+        "generic": "shared_3",
+        "linear": "custom_0",
+        "short": "custom_0",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "gate(delta, spread)",
+        "custom_3": "contrast(contrast(product(spread, spread), depreciation), daily_use)",
+        "shared_0": "linear only",
+        "shared_1": "gate(delta, spread)",
+        "shared_3": "consensus(gate(mean, spread), spread)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 728.1928461795591,
+        "custom_0": 723.9880378156845,
+        "custom_1": 735.7566138592725,
+        "custom_3": 752.5159542933685,
+        "mean": 726.6890770292667,
+        "shared_0": 728.4877288613282,
+        "shared_1": 731.9813369042088,
+        "shared_3": 757.046746871813,
+        "trees": 759.0574679450024
+      },
+      "cpu": {
+        "custom_0": 0.0008236139999997505,
+        "custom_1": 0.0009690780000002341,
+        "custom_3": 0.002299304000000113,
+        "shared_0": 0.00026874399999998744,
+        "shared_1": 0.00037353100000014905,
+        "shared_3": 0.0015032000000001489,
+        "simple": 0.18099275799999992
+      },
+      "fold": 2,
+      "models": "aa65c3ec6c46580110edb1bf0299b95297ad65ef8f045cc32acddbf33da3cca6",
+      "name": "fiat",
+      "outputs": "93737e6bfa5d9092ca53655b8c9b74e005212776daa210bb3f0d03b3aa1c55d2",
+      "rows": [
+        616,
+        205,
+        205,
+        512
+      ],
+      "selected": {
+        "deep": "custom_0",
+        "generic": "mean",
+        "linear": "custom_0",
+        "short": "custom_0",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "gate(delta, depreciation)",
+        "custom_3": "gate(consensus(gate(delta, mean), delta), spread)",
+        "shared_0": "linear only",
+        "shared_1": "product(delta, delta)",
+        "shared_3": "gate(consensus(gate(delta, mean), delta), spread)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 4.833706041272602,
+        "custom_0": 4.609460503989881,
+        "custom_1": 4.650215568678546,
+        "custom_3": 4.576704429163683,
+        "mean": 4.527042638368817,
+        "shared_0": 4.628679257588469,
+        "shared_1": 4.668168860513581,
+        "shared_3": 4.640654359639637,
+        "trees": 5.027774468144439
+      },
+      "cpu": {
+        "custom_0": 0.0006674320000001899,
+        "custom_1": 0.0007795420000000775,
+        "custom_3": 0.002169922000000213,
+        "shared_0": 0.0002576930000000033,
+        "shared_1": 0.0003463899999998077,
+        "shared_3": 0.001316318000000205,
+        "simple": 0.1311625059999999
+      },
+      "fold": 0,
+      "models": "de56a05026686a746f6d2e1aa060e20888b8a5445d3db80863dfe36f80b4d034",
+      "name": "concrete",
+      "outputs": "7f7066e8e1ef57819a2e0b4d2feaccd6a24f4fe095bff189e4d1f15fc2bd9cf9",
+      "rows": [
+        412,
+        137,
+        137,
+        344
+      ],
+      "selected": {
+        "deep": "mean",
+        "generic": "mean",
+        "linear": "mean",
+        "short": "mean",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "product(mean, spread)",
+        "custom_3": "gate(product(mean, spread), delta)",
+        "shared_0": "linear only",
+        "shared_1": "product(mean, spread)",
+        "shared_3": "consensus(product(mean, spread), spread)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 5.60200705584287,
+        "custom_0": 5.550730384454158,
+        "custom_1": 5.5141765647682055,
+        "custom_3": 5.533165083408689,
+        "mean": 5.427446330838746,
+        "shared_0": 5.563949806937577,
+        "shared_1": 5.498566881177588,
+        "shared_3": 5.607986983888725,
+        "trees": 5.667026676085417
+      },
+      "cpu": {
+        "custom_0": 0.000630903000000238,
+        "custom_1": 0.0007801739999999668,
+        "custom_3": 0.002152036000000024,
+        "shared_0": 0.000224181000000101,
+        "shared_1": 0.00034536800000006806,
+        "shared_3": 0.0013140250000001075,
+        "simple": 0.13067886900000003
+      },
+      "fold": 1,
+      "models": "8eba7403ec056b453f46633332dd6f0eef76eaba19f435aab63067596da53fd0",
+      "name": "concrete",
+      "outputs": "939229f8adf317eea8d91f7d5192587da83145e7c7f251fd17e9404155943105",
+      "rows": [
+        413,
+        137,
+        137,
+        343
+      ],
+      "selected": {
+        "deep": "mean",
+        "generic": "mean",
+        "linear": "mean",
+        "short": "mean",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "contrast(mean, curing)",
+        "custom_3": "gate(gate(contrast(mean, curing), hydration), hydration)",
+        "shared_0": "linear only",
+        "shared_1": "gate(mean, mean)",
+        "shared_3": "consensus(product(gate(mean, mean), spread), mean)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 5.645200098836917,
+        "custom_0": 5.930310314183275,
+        "custom_1": 6.760432400415815,
+        "custom_3": 6.589169201449041,
+        "mean": 6.121057961177683,
+        "shared_0": 5.968424621919362,
+        "shared_1": 6.757245617717434,
+        "shared_3": 6.636551093503169,
+        "trees": 7.048200152740211
+      },
+      "cpu": {
+        "custom_0": 0.0005772530000003329,
+        "custom_1": 0.0007909439999997936,
+        "custom_3": 0.002171672999999874,
+        "shared_0": 0.00017841400000007113,
+        "shared_1": 0.00033844499999968747,
+        "shared_3": 0.0013230719999999252,
+        "simple": 0.12919892999999982
+      },
+      "fold": 2,
+      "models": "f819f6e4c159fe0e3f9e2e86dd9d6119e7fd5ccc7a9e58fff40787aeacb0956c",
+      "name": "concrete",
+      "outputs": "718a2b8e461f5758acf1c18b72c4ed80ce0a664837fec27cc234fb61d231b3fb",
+      "rows": [
+        413,
+        137,
+        137,
+        343
+      ],
+      "selected": {
+        "deep": "boost",
+        "generic": "boost",
+        "linear": "boost",
+        "short": "boost",
+        "simple": "boost"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "gate(spread, delta)",
+        "custom_3": "consensus(gate(spread, delta), spread)",
+        "shared_0": "linear only",
+        "shared_1": "gate(spread, delta)",
+        "shared_3": "gate(spread, product(product(delta, delta), spread))"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 581.0850973679305,
+        "custom_0": 556.7551953346571,
+        "custom_1": 557.7637134123333,
+        "custom_3": 557.7637134123333,
+        "mean": 558.6138177201726,
+        "shared_0": 558.0671680852831,
+        "shared_1": 558.3736078480553,
+        "shared_3": 558.3736078480553,
+        "trees": 581.4673802494381
+      },
+      "cpu": {
+        "custom_0": 0.002533663999999547,
+        "custom_1": 0.004102575000000996,
+        "custom_3": 0.011590792999999877,
+        "shared_0": 0.0007435240000006615,
+        "shared_1": 0.0015724199999986865,
+        "shared_3": 0.00643885999999938,
+        "simple": 6.256446468000001
+      },
+      "fold": 0,
+      "models": "617f402742152e9e50c824eff50c847f9b0f1cfd238b8e10c6710554f80fd80a",
+      "name": "diamonds",
+      "outputs": "945f9b3f3263fd23e50efefa0052fc7df42eacffdb90b4a3cfdd4700359ded4b",
+      "rows": [
+        21576,
+        7192,
+        7192,
+        17980
+      ],
+      "selected": {
+        "deep": "custom_0",
+        "generic": "shared_0",
+        "linear": "custom_0",
+        "short": "custom_0",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "consensus(spread, spread)",
+        "custom_3": "consensus(spread, spread)",
+        "shared_0": "linear only",
+        "shared_1": "consensus(spread, spread)",
+        "shared_3": "consensus(spread, spread)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 573.7864391395357,
+        "custom_0": 558.2506565071525,
+        "custom_1": 559.1219621511665,
+        "custom_3": 561.250692944174,
+        "mean": 556.6094627116441,
+        "shared_0": 559.2201837946254,
+        "shared_1": 560.2652835540883,
+        "shared_3": 560.2652835540883,
+        "trees": 576.3387187800165
+      },
+      "cpu": {
+        "custom_0": 0.002433785999999216,
+        "custom_1": 0.004094901000000206,
+        "custom_3": 0.011650205000000469,
+        "shared_0": 0.0007049519999995368,
+        "shared_1": 0.0015829000000007198,
+        "shared_3": 0.006474876999998713,
+        "simple": 6.2294865349999995
+      },
+      "fold": 1,
+      "models": "ee46bc3bec296ed0af0b7000b5f7e2f11fa8aa18bb60e1c663aef631d2be216b",
+      "name": "diamonds",
+      "outputs": "614a75fd2b5f0d4c3365a279d87739c556a8ef20b91c2bfc72ca2db0b0412b5d",
+      "rows": [
+        21576,
+        7192,
+        7192,
+        17980
+      ],
+      "selected": {
+        "deep": "mean",
+        "generic": "mean",
+        "linear": "mean",
+        "short": "mean",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "gate(spread, mass_per_box)",
+        "custom_3": "gate(spread, contrast(gate(spread, mass_per_box), spread))",
+        "shared_0": "linear only",
+        "shared_1": "consensus(spread, spread)",
+        "shared_3": "consensus(spread, spread)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 572.4970904606804,
+        "custom_0": 544.3555121973561,
+        "custom_1": 547.3936454251977,
+        "custom_3": 547.3936454251977,
+        "mean": 545.1803719227115,
+        "shared_0": 545.4109174719617,
+        "shared_1": 548.3512851614109,
+        "shared_3": 549.5646701520008,
+        "trees": 568.4002682208788
+      },
+      "cpu": {
+        "custom_0": 0.0024283740000008436,
+        "custom_1": 0.0041233170000012365,
+        "custom_3": 0.01153069399999751,
+        "shared_0": 0.000704793000000592,
+        "shared_1": 0.0016840389999970284,
+        "shared_3": 0.00648748999999782,
+        "simple": 6.240409799999998
+      },
+      "fold": 2,
+      "models": "313c207cfd7b1e87fffee0f16f5345e7a6babf81b876a8f3d4dd4bc909925c64",
+      "name": "diamonds",
+      "outputs": "b56c67d8fe711b33ffd8e0e59c412af849af611d29329aeefb10704f1a67152f",
+      "rows": [
+        21576,
+        7192,
+        7192,
+        17980
+      ],
+      "selected": {
+        "deep": "custom_0",
+        "generic": "mean",
+        "linear": "custom_0",
+        "short": "custom_0",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "consensus(delta, spread)",
+        "custom_3": "consensus(delta, spread)",
+        "shared_0": "linear only",
+        "shared_1": "consensus(delta, spread)",
+        "shared_3": "consensus(contrast(consensus(delta, delta), delta), spread)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 10.817600333040042,
+        "custom_0": 10.253158753970688,
+        "custom_1": 10.215699794443282,
+        "custom_3": 10.198088673353432,
+        "mean": 10.287357411882713,
+        "shared_0": 10.250150869032922,
+        "shared_1": 10.211403912115072,
+        "shared_3": 10.201074196129092,
+        "trees": 10.38594222144352
+      },
+      "cpu": {
+        "custom_0": 0.004913614999999538,
+        "custom_1": 0.0020954489999986947,
+        "custom_3": 0.00572247600000253,
+        "shared_0": 0.00046326900000082105,
+        "shared_1": 0.0008256989999999576,
+        "shared_3": 0.0033335040000004312,
+        "simple": 8.728855925000001
+      },
+      "fold": 0,
+      "models": "98b5f96cbb51f181c994bf56007ee3c9e767e7d0ae5c6fb2d6738df883992b98",
+      "name": "superconductivity",
+      "outputs": "13f3d6fc693f204ee34fd3ff6c32d23a5d0961c2967463abf5ecee80a474ec1d",
+      "rows": [
+        8505,
+        2835,
+        2835,
+        7088
+      ],
+      "selected": {
+        "deep": "custom_3",
+        "generic": "shared_3",
+        "linear": "shared_0",
+        "short": "shared_1",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "contrast(delta, spread)",
+        "custom_3": "gate(gate(product(delta, spread), spread), dispersion)",
+        "shared_0": "linear only",
+        "shared_1": "contrast(delta, spread)",
+        "shared_3": "gate(product(delta, spread), spread)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 10.33383963628612,
+        "custom_0": 9.626155135674422,
+        "custom_1": 9.59950392942219,
+        "custom_3": 9.624248290587682,
+        "mean": 9.690319770600365,
+        "shared_0": 9.625072396663365,
+        "shared_1": 9.59938566550884,
+        "shared_3": 9.623634274567225,
+        "trees": 9.77725633334161
+      },
+      "cpu": {
+        "custom_0": 0.005594343999995033,
+        "custom_1": 0.002127530999999294,
+        "custom_3": 0.00587738799999471,
+        "shared_0": 0.00047736599999836926,
+        "shared_1": 0.000825108000000796,
+        "shared_3": 0.003372116000001313,
+        "simple": 8.70537337
+      },
+      "fold": 1,
+      "models": "1063afd6d3a8bf2ca16efd613be86fd7ef5da0050a9e3b4b2fce200c91ac360f",
+      "name": "superconductivity",
+      "outputs": "99e6e8bc57cae700de2ffaace36cf30488cba58a48e47909db83f4be6ce193ee",
+      "rows": [
+        8505,
+        2835,
+        2835,
+        7088
+      ],
+      "selected": {
+        "deep": "shared_1",
+        "generic": "shared_1",
+        "linear": "shared_0",
+        "short": "shared_1",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "product(mean, spread)",
+        "custom_3": "product(gate(product(mean, spread), mean), spread)",
+        "shared_0": "linear only",
+        "shared_1": "product(mean, spread)",
+        "shared_3": "product(gate(product(mean, spread), mean), spread)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 10.629695950782322,
+        "custom_0": 10.166633265444696,
+        "custom_1": 10.113450592798714,
+        "custom_3": 10.092272344384188,
+        "mean": 10.16428954269757,
+        "shared_0": 10.165968587098762,
+        "shared_1": 10.112114344812081,
+        "shared_3": 10.091341114025528,
+        "trees": 10.479579654263288
+      },
+      "cpu": {
+        "custom_0": 0.004653580999999463,
+        "custom_1": 0.0020440850000014166,
+        "custom_3": 0.005736611000003222,
+        "shared_0": 0.00045073599999767566,
+        "shared_1": 0.0008326620000005391,
+        "shared_3": 0.003268431000002181,
+        "simple": 8.741754582999995
+      },
+      "fold": 2,
+      "models": "36838a309e7fd0664f5d69cfae78dbb5a90cbeeaa5a72ad1fb57cc2576172b80",
+      "name": "superconductivity",
+      "outputs": "c7b44710364206a058e2174707cc8447e65ae6da2d314b3d1b53a2592e8627a9",
+      "rows": [
+        8506,
+        2835,
+        2835,
+        7087
+      ],
+      "selected": {
+        "deep": "shared_3",
+        "generic": "shared_3",
+        "linear": "mean",
+        "short": "shared_1",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "contrast(delta, spread)",
+        "custom_3": "product(contrast(delta, spread), mean)",
+        "shared_0": "linear only",
+        "shared_1": "contrast(delta, spread)",
+        "shared_3": "product(contrast(delta, spread), mean)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 0.6833311002304862,
+        "custom_0": 0.6704033837209051,
+        "custom_1": 0.6659093055802593,
+        "custom_3": 0.6718685224589398,
+        "mean": 0.6686937342800539,
+        "shared_0": 0.6730178620304095,
+        "shared_1": 0.6686196226686123,
+        "shared_3": 0.6743055072092213,
+        "trees": 0.6789939529497454
+      },
+      "cpu": {
+        "custom_0": 0.0007757859999983907,
+        "custom_1": 0.0011321039999998561,
+        "custom_3": 0.003142893999999785,
+        "shared_0": 0.00030858899999941514,
+        "shared_1": 0.000500048000006359,
+        "shared_3": 0.0018524749999997425,
+        "simple": 0.5564630100000016
+      },
+      "fold": 0,
+      "models": "d3f2d5e6868cc133858bff8706be5a4651a359b935be2de2be6652cec3dd27a5",
+      "name": "wine",
+      "outputs": "1c847fb19a802263f4c31fa8f683ee92adb90157c84bfc14c050299ef58e4d6b",
+      "rows": [
+        2599,
+        866,
+        866,
+        2166
+      ],
+      "selected": {
+        "deep": "custom_1",
+        "generic": "shared_1",
+        "linear": "mean",
+        "short": "custom_1",
+        "simple": "mean"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "contrast(delta, spread)",
+        "custom_3": "contrast(contrast(contrast(delta, spread), mean), delta)",
+        "shared_0": "linear only",
+        "shared_1": "contrast(delta, spread)",
+        "shared_3": "contrast(contrast(contrast(delta, spread), mean), delta)"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 0.6583632969541574,
+        "custom_0": 0.6265153602491175,
+        "custom_1": 0.6300056864330184,
+        "custom_3": 0.630945456658353,
+        "mean": 0.6306720352409745,
+        "shared_0": 0.6267903820188426,
+        "shared_1": 0.6285591770827607,
+        "shared_3": 0.62775741352134,
+        "trees": 0.6298944335162706
+      },
+      "cpu": {
+        "custom_0": 0.0007815459999989116,
+        "custom_1": 0.001128696999998624,
+        "custom_3": 0.0031207150000014394,
+        "shared_0": 0.0003065450000008241,
+        "shared_1": 0.00048115300000262096,
+        "shared_3": 0.0018780730000003132,
+        "simple": 0.5571614760000045
+      },
+      "fold": 1,
+      "models": "39d10c66768c9e34868b24730b2a01062f6fde8a4fb03513ffc5fc85f5e23580",
+      "name": "wine",
+      "outputs": "9ce43d0e6aa98204799c3e4a24c6bfe6d2aefced05303a1d06d7a93a04cf64a7",
+      "rows": [
+        2599,
+        866,
+        866,
+        2166
+      ],
+      "selected": {
+        "deep": "custom_0",
+        "generic": "shared_0",
+        "linear": "custom_0",
+        "short": "custom_0",
+        "simple": "trees"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "product(delta, bound)",
+        "custom_3": "gate(gate(product(delta, bound), spread), acid)",
+        "shared_0": "linear only",
+        "shared_1": "gate(spread, spread)",
+        "shared_3": "gate(spread, consensus(gate(spread, spread), spread))"
+      }
+    },
+    {
+      "attempted": {
+        "custom_0": 0,
+        "custom_1": 70,
+        "custom_3": 270,
+        "shared_0": 0,
+        "shared_1": 27,
+        "shared_3": 147
+      },
+      "check": {
+        "boost": 0.6627007011136233,
+        "custom_0": 0.6309173483404988,
+        "custom_1": 0.6295573686593979,
+        "custom_3": 0.6295573686593979,
+        "mean": 0.6326640356632289,
+        "shared_0": 0.6277057416624158,
+        "shared_1": 0.6291648086133502,
+        "shared_3": 0.6294967037373833,
+        "trees": 0.6262729711010188
+      },
+      "cpu": {
+        "custom_0": 0.0007697449999994888,
+        "custom_1": 0.0011511290000001395,
+        "custom_3": 0.0031441789999959724,
+        "shared_0": 0.00030010300000071766,
+        "shared_1": 0.0004890379999977768,
+        "shared_3": 0.0018514049999964755,
+        "simple": 0.5587202829999995
+      },
+      "fold": 2,
+      "models": "c23ab5f16301075b8d6cc7f77a5c80a72b45004e6a857dd64c76e87d8bf1e56d",
+      "name": "wine",
+      "outputs": "06a0a065473925f72e266cde64acc7b31295292cdb55919249fcaf09d81fa5d7",
+      "rows": [
+        2600,
+        866,
+        866,
+        2165
+      ],
+      "selected": {
+        "deep": "trees",
+        "generic": "trees",
+        "linear": "trees",
+        "short": "trees",
+        "simple": "trees"
+      },
+      "terms": {
+        "custom_0": "linear only",
+        "custom_1": "consensus(bound, bound)",
+        "custom_3": "consensus(bound, bound)",
+        "shared_0": "linear only",
+        "shared_1": "gate(mean, spread)",
+        "shared_3": "contrast(contrast(delta, spread), mean)"
+      }
+    }
+  ]
+}

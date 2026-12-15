@@ -45,6 +45,7 @@ def main():
         project,
         research,
         seasonal,
+        synthesis,
     )
 
     actions = dict(
@@ -56,6 +57,7 @@ def main():
         mix=mix,
         pilot=pilot,
         seasonal=seasonal,
+        synthesize=synthesis,
         open=open_search,
         research=research,
         math=information,
