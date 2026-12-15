@@ -15,6 +15,25 @@ The agent chooses the modeling approach. Keep the project's evaluator, original 
 
 `auto brief` writes a research plan to stdout. It does not browse. Use `--mode open` to generate search terms from a public description. Have a separate reader follow primary links and record the actual methods, evidence, dates and limitations. For blind comparisons, use `--mode blind` and withhold source material until the independent design is locked. When additional data would change the experiment, identify the observation, coverage gap and access cost. Ask for user input only on consequential unknowns or actions that require approval.
 
+### Pick a decision and grader
+
+`auto brief` writes a plan. The optional `--track` directory keeps its tests, dependencies and next action across sessions. Start one project for each decision.
+
+```bash
+python -m rigorml auto brief "Rank candidates per query" --purpose competition --domain retrieval --metric ndcg10 --mode blind
+python -m rigorml auto brief "Forecast weekly demand" --purpose production --domain series --metric rmse --track .rigorml-runs/demand
+python -m rigorml auto brief "Segment unseen scenes" --purpose research --domain vision --metric Dice --native
+python -m rigorml auto brief "Replay passive fills" --purpose research --domain market --metric "net outcome" --mode offline
+```
+
+| Purpose | First decision | Evidence to keep |
+| --- | --- | --- |
+| Competition | Reproduce the official scorer and cutoff | Held predictions, fold reversals and replay of the deliverable |
+| Production | Specify the incumbent, error costs and resource limits | Drift, subgroup errors, tail latency and a rollback test |
+| Research | Define the falsifier and replication unit | Matched ablation, failed trials and independent repeat |
+
+Look at `decision.path` and `decision.contract`. For supported aligned metrics `decision.card_fields` contains partial fields to merge into [a project card](examples/auto/open.json). Complete the split, inputs, target and cost budget from the actual task. A name match alone cannot establish metric equivalence. Custom metrics keep their original evaluator, and `--native` keeps one even for a known metric. Market briefs stay in historical simulation. Use [the tracker](PROGRESS.md) with any trainer.
+
 ## Review and revise your model
 
 Use the [research workflow](RESEARCH.md) to lock an independent forecast, collect evidence, check a challenger, respond to its errors and close the study. Try the [real volatility example](RESEARCH.md#run-an-actual-experiment) or [compare the measured results](benchmarks/system/auto/STUDIES.md).
@@ -42,6 +61,10 @@ python -m rigorml auto mix freeze "$r/run" "$r/input.csv" --expect CHOICE
 python -m rigorml auto mix audit "$r/run" "$r/input.csv" --expect ALLOCATION \
   --entry kernel examples/auto/kernel.py "$r/kernel.csv"
 ```
+
+The default `--rule vote` uses bootstrap selection frequencies. For log loss, Brier score and RMSE, `--rule stack` on `mix freeze` learns nonnegative weights summing to one on the checking sample. RMSE uses scaled squared error. The penalty shrinks with the number of checking units. Equal checking predictions share a coefficient.
+
+Use `--rule reserved-stack` if an external learner needs a separate tuning set. Give that learner only the first side returned by [partition](ml_system/auto/stacking.py) inside development. The second side supplies weights. The flag cannot undo earlier access to its labels. The [executable example](RESEARCH.md#combine-models) shows the boundary. The audit replays the saved rule.
 
 Inspect `choice.json` for the formula, fit-only scaling, assumptions and each checking score. `audit.json` contains the fixed comparison and exploratory contrasts. For the mixture, read `allocation.json` and `mix-audit.json`. Positive gains mean lower error. The paired interval is in **absolute** metric units. It is conditional on the fitted models and cannot establish generalization across tasks.
 

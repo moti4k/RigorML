@@ -1,0 +1,169 @@
+{
+  "Hill_Valley_with_noise": {
+    "classes": 2,
+    "drop": [],
+    "rows": 1212,
+    "sha256": "519d15a29a75c6449b8492b38f7f626865da61a392c1b69a1aa51ce2cf5a802a",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/Hill_Valley_with_noise/Hill_Valley_with_noise.tsv.gz",
+    "width": 100
+  },
+  "analcatdata_authorship": {
+    "classes": 4,
+    "drop": [],
+    "rows": 841,
+    "sha256": "1b26db950ef47fb34fb31958dd18912e279e6a668b0b88834182d303d616b88d",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/analcatdata_authorship/analcatdata_authorship.tsv.gz",
+    "width": 70
+  },
+  "analcatdata_germangss": {
+    "classes": 4,
+    "drop": [],
+    "rows": 400,
+    "sha256": "4addd55e891f926323ea9563b70754607f9ea0e14862a18bde1aa385ed27bfdb",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/analcatdata_germangss/analcatdata_germangss.tsv.gz",
+    "width": 5
+  },
+  "banana": {
+    "classes": 2,
+    "drop": [],
+    "rows": 5300,
+    "sha256": "546c047502ad902c099a627f831f338bc77e824d2e7cadcc2733bd3d6a0a949e",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/banana/banana.tsv.gz",
+    "width": 2
+  },
+  "congressional_voting_records": {
+    "classes": 2,
+    "drop": [],
+    "rows": 435,
+    "sha256": "fbee2fea90f1e1ce3251869a84b87723e37ab6a512c515a4fb6b9f9d72e5ee0c",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/congressional_voting_records/congressional_voting_records.tsv.gz",
+    "width": 16
+  },
+  "credit_approval_germany": {
+    "classes": 2,
+    "drop": [],
+    "rows": 1000,
+    "sha256": "93e819f4b2d26df1cd5eb9805bd2fe15767941c6c8d66c58eba86d9249cb8ce1",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/credit_approval_germany/credit_approval_germany.tsv.gz",
+    "width": 20
+  },
+  "heart_disease_cleveland": {
+    "classes": 2,
+    "drop": [],
+    "rows": 303,
+    "sha256": "f901a05ccbd6bd1701b83ea8baa1c454be72cb8c41b00e2cec1bb09d6154e691",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/heart_disease_cleveland/heart_disease_cleveland.tsv.gz",
+    "width": 13
+  },
+  "kr_vs_kp": {
+    "classes": 2,
+    "drop": [],
+    "rows": 3196,
+    "sha256": "f1004d98e1ca1fcfd9809627e4a751c7acd821743a75e49c6f2a8853f32fb24f",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/kr_vs_kp/kr_vs_kp.tsv.gz",
+    "width": 36
+  },
+  "led24": {
+    "classes": 10,
+    "drop": [],
+    "rows": 3200,
+    "sha256": "cc1015b08f7b19dbf2c32637d62d9da821ff6bd48a0778f7bf7e71e043a5c26c",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/led24/led24.tsv.gz",
+    "width": 24
+  },
+  "monk2": {
+    "classes": 2,
+    "drop": [],
+    "rows": 601,
+    "sha256": "34fd665457403f66db49a4d012c59d7c387f99a35597c8f0f0e31d40ada255f8",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/monk2/monk2.tsv.gz",
+    "width": 6
+  },
+  "parity5+5": {
+    "classes": 2,
+    "drop": [],
+    "rows": 1124,
+    "sha256": "3b201e85b9080716b4af02cbf662c8a73d190eba6eb1e75eac7d3d9e645ae893",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/parity5+5/parity5+5.tsv.gz",
+    "width": 10
+  },
+  "profb": {
+    "classes": 2,
+    "drop": [
+      "Overtime",
+      "Favorite_Points",
+      "Underdog_Points"
+    ],
+    "rows": 672,
+    "sha256": "dee348826f188c8aaa54cb4537f9dc27afd14b077d8484f451f92f46ee255675",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/profb/profb.tsv.gz",
+    "width": 9
+  },
+  "ring": {
+    "classes": 2,
+    "drop": [],
+    "rows": 7400,
+    "sha256": "a5fff4a8241312d53818c146ca0b132dc760a6848e7b89ec2e3271fc6454e7da",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/ring/ring.tsv.gz",
+    "width": 20
+  },
+  "spectf": {
+    "classes": 2,
+    "drop": [],
+    "rows": 349,
+    "sha256": "664081130aa48fc189b2e1d3c44332f0b3eb1ee6d31b79af1643c137697677e4",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/spectf/spectf.tsv.gz",
+    "width": 44
+  },
+  "tokyo1": {
+    "classes": 2,
+    "drop": [],
+    "rows": 959,
+    "sha256": "cc56489ff84d05337006dd509c1c5cf3a531a408d4e7e4432f73e797fe06face",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/tokyo1/tokyo1.tsv.gz",
+    "width": 44
+  },
+  "twonorm": {
+    "classes": 2,
+    "drop": [],
+    "rows": 7400,
+    "sha256": "00e254e3cc6879b3c08cfc5a96ad882a6b1b0a232afcff4934bc1555e05f7168",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/twonorm/twonorm.tsv.gz",
+    "width": 20
+  },
+  "vowel": {
+    "classes": 11,
+    "drop": [
+      "Train or Test",
+      "Speaker Number"
+    ],
+    "rows": 990,
+    "sha256": "98d0239c98afa3d94847cd792ce07a316e67927b5e7a178a521fea6a14914eea",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/vowel/vowel.tsv.gz",
+    "width": 13
+  },
+  "waveform_21": {
+    "classes": 3,
+    "drop": [],
+    "rows": 5000,
+    "sha256": "7c2cc6b218c3c4868ccc2edcf6a637c796f4e6bf4ad9f0994e95a260bfe3aabc",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/waveform_21/waveform_21.tsv.gz",
+    "width": 21
+  },
+  "xd6": {
+    "classes": 2,
+    "drop": [],
+    "rows": 973,
+    "sha256": "104e99890ea7e473e56d29c38452e79f173cbd5078cc30e1702eb45b42600585",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/xd6/xd6.tsv.gz",
+    "width": 9
+  },
+  "yeast": {
+    "classes": 9,
+    "drop": [],
+    "rows": 1479,
+    "sha256": "705c335a0d7edb3edf247ea313f2ae334086ce3e6bf4e1b64a8b306befd1c816",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/yeast/yeast.tsv.gz",
+    "width": 8
+  }
+}

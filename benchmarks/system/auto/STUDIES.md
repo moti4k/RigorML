@@ -111,6 +111,10 @@ The 43 outcomes outside the fit target deciles had RMSE 0.91786 for the selected
 
 [Eight other tables and FLAML](history/comparator/README.md) · Four iterations gave a very cheap baseline. With forty iterations the comparison reversed. Inspect both budgets and the per-task losses.
 
+## 8 · Should AutoML join an ensemble?
+
+[Twenty more tables under one CPU cap](compute/README.md) · The hybrid beat FLAML on 15 of 20 tasks, then on eight after changing the split seed. Both intervals include zero. Inspect time spent, the matched single-model control and the influence of one almost perfectly classified dataset.
+
 ## Reproduce
 
 From the repository root, recompute the comparisons in the core environment without running any candidate code.

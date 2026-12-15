@@ -40,6 +40,25 @@ python -m examples.research.weekly "$r/raw" "$r/run"
 
 The input hashes must match the pinned snapshot. Timing, environment, retrieved material and revisions can change receipts. Compare selected model, forecasts, cutoff and scores, retaining each new receipt separately.
 
+## Combine models
+
+Start with two local classifiers. This [example](examples/research/combine.py) writes a decision first. Keep its receipt and then open the audit. Pick one procedure before using the audit for a real project.
+
+```bash
+d=.rigorml-runs/combine
+python examples/research/digits.py "$d/images.csv"
+receipt=$(python -m examples.research.combine freeze "$d/images.csv" "$d/experiment")
+python -m examples.research.combine audit "$d/images.csv" "$d/experiment" --expect "$receipt"
+```
+
+For an optional third candidate, install the [benchmark dependencies](ml_system/requirements-benchmark.txt) and add `--flaml-seconds 3` to `freeze` in a fresh run. The argument controls the requested FLAML search time. The example records training cost separately and applies the card’s time budget to forecast selection. For a strict CPU cap use the [Linux comparison](benchmarks/system/auto/compute/README.md).
+
+- The two-model version fits logistic regression and Extra Trees, then learns weights on the checking rows.
+- The three-model version splits checking units before search. FLAML sees labels from the first side. Only the second side determines combination weights. The time split honors its purge gap. Each side needs at least 12 units.
+- Use `--card path/to/task.json` with `freeze` for your own numeric features and a `log_loss` classification [contract](examples/research/digits.json). Reserve one trial per forecast. Adapt the fit code for other features. This is a trusted local example. The grader rechecks submitted files and decisions without refitting external models.
+
+Inspect `decision.json` for time, `run/allocation.json` for weights and `run/mix-audit.json` for the paired comparison. The [20-table evaluation](benchmarks/system/auto/compute/README.md) includes two more local candidates and a separate standalone FLAML control.
+
 ## Adapt it to your project
 
 1. Set the goal, unit, verification split, family, exclusions, known inputs, unavailable features, metric, time and trial budget. Start with [a classification card](examples/research/digits.json) or [a forecasting card](examples/research/weekly.py). The time gap counts distinct time steps. Group all assets with the same decision time together.

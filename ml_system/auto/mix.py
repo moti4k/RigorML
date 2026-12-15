@@ -8,7 +8,7 @@ from ..arena.discovery import value
 from ..arena.models import evaluate
 from ..deep_eda.checks import interval
 from ..deep_eda.encoding import relative_gain
-from . import open_search, portfolio
+from . import open_search, portfolio, stacking
 from .seal import encode, load, save, sha
 
 
@@ -27,31 +27,50 @@ def read(root, data, expected):
     return choice, d, bank
 
 
-def freeze(root, data, expected):
+RULES = ("vote", "stack", "reserved-stack")
+LEGACY_VOTE = "4d00b43e88f258404d0200a551a679da9edfb4e0ab3441cfd3a547f433c802c3"
+
+
+def allocate(d, card, bank, rule):
+    if rule not in RULES:
+        raise ValueError("Unknown combination rule")
+    check = {k: x[: len(d.check)] for k, x in bank.items()}
+    if rule == "vote":
+        return dict(weights=portfolio.weights(d, card, check), draws=512)
+    result = stacking.allocate(d, card, check, reserve=rule == "reserved-stack")
+    return dict(**result, stacker=sha(stacking.__file__))
+
+
+def freeze(root, data, expected, *, rule="vote"):
     if (root / "audit.json").exists():
         raise ValueError("Already scored. Use a fresh evaluation for the new rule")
     choice, d, bank = read(root, data, expected)
-    alloc = portfolio.weights(d, choice["card"], {k: x[: len(d.check)] for k, x in bank.items()})
+    alloc = allocate(d, choice["card"], bank, rule)
     return save(
         root / "allocation.json",
         dict(
             choice=expected,
-            weights=alloc,
+            rule=rule,
+            **alloc,
             selector=sha(Path(portfolio.__file__)),
             mix=sha(Path(__file__)),
-            draws=512,
         ),
     )
 
 
 def audit(root, data, expected, entries=()):
     recipe = load(root / "allocation.json", expected)
-    if recipe["selector"] != sha(Path(portfolio.__file__)) or recipe["mix"] != sha(Path(__file__)):
+    legacy = "rule" not in recipe and recipe["mix"] == LEGACY_VOTE
+    if recipe["selector"] != sha(Path(portfolio.__file__)) or (
+        not legacy and recipe["mix"] != sha(Path(__file__))
+    ):
         raise ValueError("Allocation source changed")
     c, d, bank = read(root, data, recipe["choice"])
     n = len(d.check)
-    w = portfolio.weights(d, c["card"], {k: x[:n] for k, x in bank.items()})
-    if w != recipe["weights"]:
+    rule = "vote" if legacy else recipe["rule"]
+    actual = allocate(d, c["card"], bank, rule)
+    w = actual["weights"]
+    if any(recipe.get(k) != v for k, v in actual.items()):
         raise ValueError("Allocation does not replay")
     primary = open_search.audit(root, data, recipe["choice"], entries)
     domain = c["card"]["domain"]
@@ -69,6 +88,8 @@ def audit(root, data, expected, entries=()):
         paired=interval(d, old, new),
         external=primary["external"],
     )
+    if not legacy:
+        report["rule"] = rule
     f = root / "mix-audit.json"
     if f.exists():
         if f.read_bytes() != encode(report):
@@ -79,19 +100,32 @@ def audit(root, data, expected, entries=()):
 
 
 def bind(cmds):
-    t = cmds.add_parser("mix", help="Freeze a resampled forecast mixture before opening scores")
+    t = cmds.add_parser("mix", help="Freeze a forecast mixture before opening scores")
     t.add_argument("step", choices=("freeze", "audit"))
     t.add_argument("root", type=Path)
     t.add_argument("data", type=Path)
     t.add_argument("--expect", required=True)
-    t.add_argument("--entry", nargs=3, action="append", default=[], metavar=("NAME", "CODE", "PREDICTIONS"))
+    t.add_argument(
+        "--rule",
+        choices=RULES,
+        help="Freeze only. Reserve the second half for learning weights with reserved-stack.",
+    )
+    t.add_argument(
+        "--entry",
+        nargs=3,
+        action="append",
+        default=[],
+        metavar=("NAME", "CODE", "PREDICTIONS"),
+    )
 
 
 def main(a):
     if a.step == "freeze":
         if a.entry:
             raise ValueError("Entries are already frozen in the parent choice")
-        result = dict(receipt=freeze(a.root, a.data, a.expect))
+        result = dict(receipt=freeze(a.root, a.data, a.expect, rule=a.rule or "vote"))
     else:
+        if a.rule:
+            raise ValueError("The combination rule is already frozen")
         result = audit(a.root, a.data, a.expect, a.entry)
     print(json.dumps(result, allow_nan=False, indent=2))

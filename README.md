@@ -19,7 +19,7 @@
 
 **Use your own models.** [Start with an open research brief](OPEN.md), bring independent predictions and test a discovery rule. [Compare six selection policies](benchmarks/system/auto/OPEN.md) on 16 datasets, or open study 07 in Studio from the checkout. The [remote worker](STUDIO.md#remote-handoff) supports resumable collection over an existing SSH connection.
 
-**Before spending another training run**, see [when history changed a model choice](benchmarks/system/auto/history/README.md) or [resume a checkpointed trainer](STUDIO.md#checkpointed-training). For market research, [compare trade volume with displayed depth](benchmarks/system/auto/passive/README.md).
+**Before spending another training run**, see [when history changed a model choice](benchmarks/system/auto/history/README.md), [compare an ensemble against FLAML on 20 tables](benchmarks/system/auto/compute/README.md) or [resume a checkpointed trainer](STUDIO.md#checkpointed-training). For market research, [compare trade volume with displayed depth](benchmarks/system/auto/passive/README.md).
 
 ## Explore the reports
 

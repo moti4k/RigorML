@@ -2,12 +2,14 @@
 
 import json
 from pathlib import Path
-from . import tracker
+from . import routes, tracker
 from .. import fieldwork
 
 
-def start(goal, data, domain, mode):
+def start(goal, data, domain, mode, *, purpose="general", metric=None, native=False):
     job = fieldwork.plan(goal, data, domain, mode)
+    route = routes.decide(domain, purpose, metric, native)
+    job["decision"] = route
     plan = dict(
         independent="Keep the solver's own code or existing production model. Record assumptions and a prediction before retrieving solutions when blindness matters.",
         evidence="Research the data source, best known baselines, failure reports and analogous mechanisms. Record what you actually checked.",
@@ -18,6 +20,17 @@ def start(goal, data, domain, mode):
         plan["evidence"] = (
             "Use only allowed task materials. Keep research on prior solutions outside the blind run."
         )
+    if mode == "offline":
+        plan["evidence"] = (
+            "Review permitted local materials only. Record gaps and competing explanations."
+        )
+    plan["decision"] = route["audit"] + " " + plan["decision"]
+    if mode != "open" and data != "ready":
+        job["acquisition"] = [
+            "Inspect only permitted local materials. Record missing observations and access restrictions.",
+            fieldwork.DOMAINS[domain],
+            "Keep external acquisition outside this run.",
+        ]
     job["research"] = plan
     job["routes"] = [
         dict(
@@ -45,6 +58,10 @@ def start(goal, data, domain, mode):
                 action="Compare to no action. Stress observed prices, fees and delays. Keep execution and prediction evidence separate.",
             ),
         ]
+    if native or (metric is not None and route["path"] == "native"):
+        job["routes"] = job["routes"][:1]
+    elif route["path"] == "auto open":
+        job["routes"] = [job["routes"][1], job["routes"][0]]
     job["questions"] = []
     if data != "ready":
         job["questions"] = [
@@ -53,11 +70,11 @@ def start(goal, data, domain, mode):
         ]
         job["next"] = (
             "Use allowed catalogues and local files first. Ask only for gaps that affect feasibility."
+            if mode == "open"
+            else job["acquisition"][0]
         )
     else:
-        job["next"] = (
-            "Read the existing evaluator, split rules and resource envelope before choosing a route."
-        )
+        job["next"] = route["contract"] + " " + route["reason"]
     return job
 
 
@@ -71,11 +88,23 @@ def scaffold(job, root, limit=None, head_file=None):
             "Specify the user metric, evaluation unit, budget and forbidden information",
         ),
         ("inputs", "Data", "Check availability, rights and an independent evaluation boundary"),
-        ("native", "Independent solution", "Preserve an executable control and one original prediction"),
+        (
+            "native",
+            "Independent solution",
+            "Preserve an executable control and one original prediction",
+        ),
         ("mechanism", "Mathematics", "Find an assumption that matters, then try to disprove it"),
         ("sources", "Research", "Review allowed evidence, counterevidence and transfer conditions"),
-        ("trial", "Experiments", "Measure a change against the control on matching development units"),
-        ("audit", "Confirmation", "Evaluate a frozen decision once and record uncertainty and cost"),
+        (
+            "trial",
+            "Experiments",
+            "Measure a change against the control on matching development units",
+        ),
+        (
+            "audit",
+            "Confirmation",
+            "Evaluate a frozen decision once and record uncertainty and cost",
+        ),
         (
             "delivery",
             "Delivery",
@@ -91,13 +120,16 @@ def scaffold(job, root, limit=None, head_file=None):
         audit=["trial"],
         delivery=["audit"],
     )
+    decision = job["decision"]
     actions = dict(
-        contract="Identify the strongest existing evaluator and run a minimal example.",
+        contract=decision["contract"] + " " + decision["reason"],
+        mechanism=decision["mechanism"],
+        delivery=decision["delivery"],
         inputs=job["acquisition"][-2],
         native=job["research"]["independent"],
         sources=job["research"]["evidence"],
         trial=job["research"]["experiment"],
-        audit=job["research"]["decision"],
+        audit=decision["audit"],
     )
     if job["data"] != "ready":
         actions["inputs"] = job["acquisition"][0] + " " + actions["inputs"]
@@ -106,9 +138,13 @@ def scaffold(job, root, limit=None, head_file=None):
             "Check allowed task materials only. Record exclusions without opening outside solutions."
         )
     if job["mode"] == "offline":
-        actions["sources"] = "Use local, permitted material only. Record gaps and competing explanations."
+        actions["sources"] = (
+            "Use local, permitted material only. Record gaps and competing explanations."
+        )
     patch = dict(
-        requires=edges, actions=actions, context={k: job[k] for k in ("topic", "domain", "mode", "data")}
+        requires=edges,
+        actions=actions,
+        context={k: job[k] for k in ("topic", "domain", "mode", "data")},
     )
     if limit is not None:
         if limit <= 0:
@@ -126,7 +162,12 @@ def bind(cmds):
         "brief", help="Start with any ML goal, including tasks outside the bundled evaluators"
     )
     t.add_argument("goal")
-    t.add_argument("--track", type=Path, help="Create a resumable project in a new private directory")
+    t.add_argument("--purpose", choices=tuple(routes.PURPOSES), default="general")
+    t.add_argument("--metric", help="Exact score name. Unrecognized metrics keep their own grader.")
+    t.add_argument("--native", action="store_true", help="Keep a custom evaluator, output or split")
+    t.add_argument(
+        "--track", type=Path, help="Create a resumable project in a new private directory"
+    )
     t.add_argument("--head-file", type=Path, help="Save the initial receipt outside the tracker")
     t.add_argument("--budget-minutes", type=int)
     t.add_argument("--data", choices=tuple(fieldwork.DATA), default="ready")
@@ -135,7 +176,9 @@ def bind(cmds):
 
 
 def main(a):
-    job = start(a.goal, a.data, a.domain, a.mode)
+    job = start(
+        a.goal, a.data, a.domain, a.mode, purpose=a.purpose, metric=a.metric, native=a.native
+    )
     if a.track:
         job["progress"] = scaffold(job, a.track, a.budget_minutes, a.head_file)
     elif a.head_file or a.budget_minutes is not None:
