@@ -1,0 +1,75 @@
+{
+  "files": {
+    "first": {
+      "hash": "50a45980f0dcb3f6e251831e4fe895e443dfe196fdf79cba3ba193377c5f6084",
+      "hours": 2208,
+      "train": 4367
+    },
+    "last": {
+      "hash": "79a4e35ddbf81185fd9ab066ed77d608aeb4bfe8dcc3543caa647eb44cf272c5",
+      "hours": 2184,
+      "train": 6575
+    }
+  },
+  "panel": "0bb69f39fec07f706d6c02280daf3f2eb376ebebcf5b54864cc672bc0f4ac3dc",
+  "results": {
+    "first": {
+      "rmse": {
+        "ab": 191.5025313441009,
+        "abc": 178.4617154451298,
+        "local": 228.00051566404272
+      },
+      "transport": {
+        "block": 168,
+        "comparisons": 2,
+        "draws": 5000,
+        "gain": 13.040815898970976,
+        "interval": [
+          4.85000484655642,
+          20.735871802213378
+        ],
+        "rows": 2208
+      }
+    },
+    "last": {
+      "rmse": {
+        "ab": 212.44147609115868,
+        "abc": 196.86872475284466,
+        "local": 199.96441243659416
+      },
+      "transport": {
+        "block": 168,
+        "comparisons": 2,
+        "draws": 5000,
+        "gain": 15.572751338314305,
+        "interval": [
+          -9.368107847885932,
+          37.06799530276977
+        ],
+        "rows": 2184
+      }
+    }
+  },
+  "source": {
+    "code": "a3030a7c05cf2da635ac85d49581baf0313b0eaf1fe705d9180bf0f8a8208a33",
+    "data": "139e9908f0a3544bb222386855c9ce107e96467306bb8e4ce936aab59e7baac4",
+    "engine": {
+      "files": {
+        "book.py": "42c6c0d9a1ed60a70b25c6d4b332e35faf90b5eb50b32af57495b4b10c423cfd",
+        "market.py": "4b5bb2e8360d3818b1cd0cb21021b75f6ab3622002221e5f893e400acd15497a",
+        "seal.py": "9cb8974a6af0cd4deec789499017758d5eb31ab51d55d49369243af3df376563"
+      },
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0"
+      }
+    },
+    "features": "d83f8e5dae6b686d6458ea43cb7ca6f15a0ec6fd35dbadad6de18db0f690ffed",
+    "methods": "016a375e2f79f200e03d05d8b6ac3d29416fbc6f96283c94f3d33530b304f7c9",
+    "plan": "0fd164bcaf9f94795db5305cbac88737d3aa5f8dd9e7b94d9fe51bc114913de4"
+  }
+}

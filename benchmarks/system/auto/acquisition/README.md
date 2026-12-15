@@ -34,6 +34,31 @@ Both comparisons use the same fixed ridge recipe. Intervals adjust for four cont
 
 Inputs use historical archives with assumed observation clocks. All studies are retrospective, with expanding refits and frozen predictions. Conditional intervals exclude training variation and future shifts. A small ridge comparison cannot establish the best possible model, causality or generality across tasks.
 
+## Does the seasonal correction travel to Seoul?
+
+The [geographic replication](SEOUL.md) uses [Seoul Bike Sharing Demand, UCI](https://doi.org/10.24432/C5F62R), a new location chosen after seeing Washington's scores. We kept the formula and refit the coefficients. [Full results](seoul.json) include 4,392 subsequent hours.
+
+| Period in 2018 | Basic lags and calendar | Add level and last deviation | Also rescale the deviation | Gain interval for rescaling |
+|---|---:|---:|---:|---:|
+| June–August | 228.00 | 191.50 | 178.46 | 4.85 to 20.74 |
+| September–November | 199.96 | 212.44 | 196.87 | −9.37 to 37.07 |
+
+Both point estimates favored rescaling over the intermediate model. The second interval includes zero, failing the locked criterion. The simple baseline is competitive there.
+
+A [post-hoc breakdown](seoul-slices.json) found that 247 of the last 2,184 hours were marked as nonfunctioning. Those hours account for 90.57% of the reduction in **summed squared error** versus the intermediate model. On the other 1,937 hours, the simplest model scored 184.41 and the corrected model 187.30. The realized service flag entered analysis only after prediction. For a new location request schedules as announced, cancellation times and an independent period containing both types of operation. Compare their availability alone and allow unannounced downtime.
+
+Run from the root with a new directory and the core environment. The [replication code](seoul.py) accepts only date, hour and counts. Keep both receipts to verify the [follow-up analysis](seoul_audit.py).
+
+```bash
+out=.rigorml-runs/geography
+mkdir -p "$out"
+curl -fsSL https://archive.ics.uci.edu/static/public/560/seoul+bike+sharing+demand.zip -o "$out/seoul.zip"
+module=benchmarks.system.auto.acquisition
+ticket=$(python -m "$module.seoul" freeze "$out/seoul.zip" "$out/run")
+result=$(python -m "$module.seoul" assess "$out/seoul.zip" "$out/run" --expect "$ticket")
+python -m "$module.seoul_audit" "$out/seoul.zip" "$out/run" --expect "$result"
+```
+
 ## Can an apparent signal be a clock mismatch?
 
 [Read the Polymarket timing study](TAPE.md). The apparent gain from trades shrank at matched observation times. All 41,591,670 book changes shared the collection timestamp of their parent snapshot.
