@@ -1,0 +1,5 @@
+# Longer training, registered after the first two panels
+
+Reuse the 19 TRAIN splits as exploratory evidence. Test whether any architecture, specifically LSTM, only becomes competitive after the original 256 updates. Keep the two rates, two seeds and training path unchanged. Reproduce the 256-step loss before examining 512 or 1,024. The first experiment stored final weights without Adam state, so charge and repeat the prefix. Stop if the prefix fails to reproduce within 1e-6 absolute log loss. No test file is opened for this extension. Prior test scores exist, so a new independent study would be needed to confirm any revised decision.
+
+Report separately (a) the leader at each new endpoint, (b) the best checkpoint *including* earlier ones, (c) how frequently a 256-step top two drops the 1,024-step winner, and (d) whether each architecture improves beyond its best 256-step endpoint using the better of its two rates. Include harms. These use the fixed check split and describe curves, not out-of-sample benefit. No model-specific exceptions or post-hoc search changes.

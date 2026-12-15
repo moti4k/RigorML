@@ -1,0 +1,3122 @@
+{
+  "cases": [
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 1.330980175000004,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "lstm-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 5.275528272000002,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "lstm-fast",
+            "gru-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "gru-fast",
+            "conv-fast",
+            "lstm-fast",
+            "gru-slow",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.5464008860000025,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "gru-fast",
+            "conv-fast",
+            "lstm-fast",
+            "gru-slow",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.0352170030000032,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "gru-fast",
+            "conv-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "ECG200",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 1.3273047989999966,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "lstm-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 5.177398620999995,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "lstm-fast",
+            "gru-fast",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast",
+            "gru-fast",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.4910861949999976,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast",
+            "gru-fast",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 0.7122555379999973,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "ECG200",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.445042687999999,
+          "finalists": [
+            "mlp-fast",
+            "gru-fast",
+            "lstm-fast"
+          ],
+          "selected": "lstm-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.767193166000002,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "conv-fast",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "gru-fast",
+            "gru-slow",
+            "lstm-fast",
+            "conv-fast",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.8094896709999997,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "gru-fast",
+            "gru-slow",
+            "lstm-fast",
+            "conv-fast",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 3.5258105630000003,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "gru-fast"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "gru-fast",
+            "gru-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Ham",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 1.5585547170000016,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "lstm-slow"
+          ],
+          "selected": "lstm-slow",
+          "through64": [
+            "conv-fast",
+            "gru-slow",
+            "lstm-slow",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.372445279000003,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast",
+            "lstm-slow",
+            "conv-slow",
+            "gru-slow",
+            "gru-fast"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-slow",
+            "conv-slow",
+            "gru-slow",
+            "gru-fast",
+            "lstm-fast"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.7909690360000035,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-slow",
+            "conv-slow",
+            "gru-slow",
+            "gru-fast",
+            "lstm-fast"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 0.8376562780000025,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Ham",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 1.3079739009999996,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "lstm-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 5.335417674999998,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow",
+            "lstm-fast",
+            "gru-fast",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.461120965,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.3079739009999996,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "lstm-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "MedicalImages",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 2.600631250999995,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 5.382214633999998,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "lstm-fast",
+            "gru-fast",
+            "mlp-slow",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.4630742059999982,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "lstm-fast",
+            "gru-fast",
+            "mlp-slow",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 2.600631250999995,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "lstm-fast",
+            "gru-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "MedicalImages",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 1.6095983599999961,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "lstm-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.932036354999996,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow",
+            "lstm-fast",
+            "gru-fast",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast",
+            "gru-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.8397058999999967,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast",
+            "gru-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 0.8484358659999973,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Strawberry",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.362306379999998,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.951098406999996,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast",
+            "conv-slow",
+            "gru-fast",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.8319719859999974,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast",
+            "conv-slow",
+            "gru-fast",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 0.8519041669999972,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Strawberry",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.290854073000002,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "conv-fast",
+            "gru-slow",
+            "lstm-slow",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.835421374000006,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "gru-slow",
+            "lstm-slow",
+            "conv-slow",
+            "lstm-fast",
+            "gru-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-slow",
+            "gru-slow",
+            "conv-slow",
+            "lstm-fast",
+            "gru-fast"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.830176980000008,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-slow",
+            "gru-slow",
+            "conv-slow",
+            "lstm-fast",
+            "gru-fast"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 0.8531717980000053,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Fish",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 1.5425387280000002,
+          "finalists": [
+            "mlp-fast",
+            "lstm-slow",
+            "conv-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.46335539999999,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "gru-fast",
+            "lstm-slow",
+            "conv-slow",
+            "gru-slow",
+            "lstm-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow",
+            "lstm-fast",
+            "gru-fast",
+            "conv-fast"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.7623998779999894,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow",
+            "lstm-fast",
+            "gru-fast",
+            "conv-fast"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 0.9600936229999988,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "lstm-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Fish",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.1799806940000046,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.6206828180000095,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "conv-slow",
+            "lstm-fast",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast",
+            "gru-fast",
+            "lstm-slow",
+            "gru-slow",
+            "conv-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.8701977630000073,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast",
+            "gru-fast",
+            "lstm-slow",
+            "gru-slow",
+            "conv-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 0.8286120160000046,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "CricketX",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 1.5574594699999977,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "lstm-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.738000592999999,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "lstm-fast",
+            "gru-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.8731712129999991,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.2483762819999988,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "CricketX",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 2.1605583479999986,
+          "finalists": [
+            "mlp-slow",
+            "conv-slow",
+            "gru-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "conv-slow",
+            "gru-slow",
+            "lstm-fast",
+            "mlp-slow"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 4.409058917999996,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "gru-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-fast",
+            "lstm-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "conv-slow",
+            "gru-slow",
+            "mlp-slow",
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast",
+            "lstm-fast",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.2019351249999985,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "conv-slow",
+            "gru-slow",
+            "mlp-slow",
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast",
+            "lstm-fast",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.003464504,
+          "finalists": [
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-slow",
+            "gru-slow",
+            "mlp-slow",
+            "conv-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "DistalPhalanxOutlineCorrect",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 1.100189997000001,
+          "finalists": [
+            "mlp-slow",
+            "conv-slow",
+            "lstm-fast"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "conv-slow",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 4.337576907999999,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow",
+            "conv-fast",
+            "lstm-fast",
+            "gru-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-slow",
+            "mlp-fast",
+            "lstm-fast",
+            "gru-fast",
+            "conv-slow",
+            "conv-fast",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.1895435560000003,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-slow",
+            "mlp-fast",
+            "lstm-fast",
+            "gru-fast",
+            "conv-slow",
+            "conv-fast",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 0.9884173749999974,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "lstm-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-slow",
+            "mlp-fast",
+            "lstm-fast",
+            "gru-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "DistalPhalanxOutlineCorrect",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 1.6493978679999977,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 3.487634982000003,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.0608046550000019,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.6493978679999977,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "SyntheticControl",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 0.9055233139999999,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "lstm-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 3.4886046170000036,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "lstm-fast",
+            "gru-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast",
+            "mlp-slow",
+            "lstm-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.0644199960000051,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast",
+            "mlp-slow",
+            "lstm-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.605531597999999,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast",
+            "mlp-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "SyntheticControl",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 1.6034789239999938,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "lstm-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.950085196999996,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow",
+            "lstm-fast",
+            "gru-fast",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "lstm-fast",
+            "gru-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.8357624539999975,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "lstm-fast",
+            "gru-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.4596879909999885,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "lstm-fast"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "lstm-fast",
+            "gru-fast",
+            "mlp-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Wafer",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 1.6330934110000186,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "lstm-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 7.047287906000015,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow",
+            "lstm-fast",
+            "gru-fast",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "gru-fast",
+            "conv-fast",
+            "lstm-fast",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.844192444000015,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "gru-fast",
+            "conv-fast",
+            "lstm-fast",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.2956288540000145,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "gru-fast",
+            "conv-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Wafer",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.443438706999995,
+          "finalists": [
+            "mlp-fast",
+            "gru-fast",
+            "lstm-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-slow",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.868901611999998,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-fast",
+            "gru-slow",
+            "lstm-fast",
+            "lstm-slow",
+            "conv-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-slow",
+            "conv-slow",
+            "lstm-fast",
+            "gru-slow",
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.802855494999985,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-slow",
+            "conv-slow",
+            "lstm-fast",
+            "gru-slow",
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 3.590168072999983,
+          "finalists": [
+            "conv-slow",
+            "gru-fast",
+            "lstm-slow"
+          ],
+          "selected": "conv-slow",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-slow",
+            "conv-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "FordA",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.3871014819999914,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-slow",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.813326428999979,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-fast",
+            "gru-fast",
+            "lstm-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "gru-slow",
+            "conv-slow",
+            "lstm-fast",
+            "gru-fast",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.8043143369999868,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "gru-slow",
+            "conv-slow",
+            "lstm-fast",
+            "gru-fast",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.2984566219999891,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "gru-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "FordA",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.419740035999993,
+          "finalists": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.651794318999983,
+          "finalists": [
+            "conv-slow",
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "lstm-slow",
+            "mlp-slow",
+            "gru-slow",
+            "mlp-fast"
+          ],
+          "selected": "gru-slow",
+          "through64": [
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow",
+            "mlp-fast",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.9676483569999874,
+          "finalists": [
+            "conv-slow",
+            "conv-fast"
+          ],
+          "selected": "conv-slow",
+          "through64": [
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow",
+            "mlp-fast",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 3.419740035999993,
+          "finalists": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow",
+            "conv-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "ChlorineConcentration",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.2827350639999864,
+          "finalists": [
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.694371953999976,
+          "finalists": [
+            "conv-slow",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "mlp-fast",
+            "lstm-slow"
+          ],
+          "selected": "gru-slow",
+          "through64": [
+            "lstm-fast",
+            "conv-fast",
+            "gru-fast",
+            "mlp-slow",
+            "mlp-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 2.034287438999989,
+          "finalists": [
+            "conv-slow",
+            "conv-fast"
+          ],
+          "selected": "conv-slow",
+          "through64": [
+            "lstm-fast",
+            "conv-fast",
+            "gru-fast",
+            "mlp-slow",
+            "mlp-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 3.2827350639999864,
+          "finalists": [
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "lstm-fast",
+            "conv-fast",
+            "gru-fast",
+            "mlp-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "ChlorineConcentration",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 1.5653140669999956,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "lstm-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.825896138999994,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "mlp-slow",
+            "conv-slow",
+            "lstm-fast",
+            "gru-fast",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.9407757599999869,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 0.8228649669999939,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "conv-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Trace",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.342975639999999,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.865045578000007,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-fast",
+            "gru-slow",
+            "lstm-fast",
+            "lstm-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.9431280069999985,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 0.826146332999997,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "mlp-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "conv-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Trace",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 2.5939978080000117,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 5.33251085000002,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast",
+            "mlp-slow",
+            "lstm-fast",
+            "gru-slow",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.5212398510000185,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast",
+            "mlp-slow",
+            "lstm-fast",
+            "gru-slow",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 2.5489633180000126,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast",
+            "mlp-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "ElectricDevices",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 2.613621741999985,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 5.394969305999986,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast",
+            "lstm-fast",
+            "conv-slow",
+            "mlp-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.549132618999984,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 2.613621741999985,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast",
+            "lstm-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "ElectricDevices",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.4823089429999925,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "selected": "lstm-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.853962282999987,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "lstm-slow",
+            "conv-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 4.075685118999992,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast"
+          ],
+          "selected": "lstm-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "lstm-slow",
+            "conv-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 3.2851554979999946,
+          "finalists": [
+            "gru-fast",
+            "mlp-fast",
+            "conv-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "TwoPatterns",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.3921467060000055,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.67887037700001,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "lstm-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 3.9762317480000036,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "mlp-fast",
+            "lstm-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.1065399770000042,
+          "finalists": [
+            "lstm-fast",
+            "mlp-fast",
+            "conv-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "lstm-fast",
+            "conv-fast",
+            "mlp-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "TwoPatterns",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.605360399999988,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast",
+            "conv-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.887936116999981,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast",
+            "lstm-slow",
+            "conv-fast",
+            "mlp-slow",
+            "conv-slow",
+            "gru-slow",
+            "mlp-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "gru-fast",
+            "mlp-fast",
+            "lstm-fast",
+            "conv-fast",
+            "conv-slow",
+            "lstm-slow",
+            "mlp-slow",
+            "gru-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 4.094625642999979,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "gru-fast",
+            "mlp-fast",
+            "lstm-fast",
+            "conv-fast",
+            "conv-slow",
+            "lstm-slow",
+            "mlp-slow",
+            "gru-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 3.605360399999988,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast",
+            "conv-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "gru-fast",
+            "mlp-fast",
+            "lstm-fast",
+            "conv-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Earthquakes",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.6773340630000106,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast",
+            "conv-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.947803904000018,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast",
+            "conv-slow",
+            "conv-fast",
+            "gru-slow",
+            "mlp-slow",
+            "lstm-slow",
+            "mlp-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "mlp-fast",
+            "lstm-fast",
+            "gru-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-slow",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 4.146649344000004,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "mlp-fast",
+            "lstm-fast",
+            "gru-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-slow",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 3.6773340630000106,
+          "finalists": [
+            "gru-fast",
+            "lstm-fast",
+            "conv-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "mlp-fast",
+            "lstm-fast",
+            "gru-fast",
+            "conv-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Earthquakes",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.336190619999975,
+          "finalists": [
+            "conv-fast",
+            "mlp-fast",
+            "gru-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.803238635999968,
+          "finalists": [
+            "conv-fast",
+            "mlp-slow",
+            "mlp-fast",
+            "gru-fast",
+            "lstm-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.9173019439999734,
+          "finalists": [
+            "conv-fast",
+            "mlp-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "gru-slow",
+            "conv-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.2756220389999768,
+          "finalists": [
+            "conv-fast",
+            "mlp-slow",
+            "mlp-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "gru-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "OSULeaf",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.5046186290000065,
+          "finalists": [
+            "mlp-fast",
+            "lstm-fast",
+            "gru-fast"
+          ],
+          "selected": "gru-fast",
+          "through64": [
+            "conv-slow",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.863971741000007,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "lstm-fast",
+            "gru-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "lstm-fast",
+            "gru-fast",
+            "conv-slow",
+            "gru-slow",
+            "conv-fast",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.9314358310000088,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "lstm-fast",
+            "gru-fast",
+            "conv-slow",
+            "gru-slow",
+            "conv-fast",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.439664608000001,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "lstm-fast"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "lstm-fast",
+            "gru-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "OSULeaf",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 1.5259294359999913,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "lstm-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "conv-fast",
+            "gru-slow",
+            "lstm-slow",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.5288300399999954,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "lstm-fast",
+            "lstm-slow",
+            "gru-slow",
+            "conv-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "lstm-slow",
+            "gru-slow",
+            "lstm-fast",
+            "conv-fast",
+            "conv-slow",
+            "gru-fast"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.8728589579999806,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "lstm-slow",
+            "gru-slow",
+            "lstm-fast",
+            "conv-fast",
+            "conv-slow",
+            "gru-fast"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.3848246389999943,
+          "finalists": [
+            "mlp-fast",
+            "mlp-slow",
+            "lstm-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "SwedishLeaf",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.210588745000017,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.5937558990000085,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "lstm-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow",
+            "lstm-fast",
+            "lstm-slow",
+            "gru-fast",
+            "gru-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.8583936450000138,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow",
+            "lstm-fast",
+            "lstm-slow",
+            "gru-fast",
+            "gru-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 0.7936545320000192,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "conv-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "SwedishLeaf",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.0413015210000083,
+          "finalists": [
+            "mlp-slow",
+            "conv-slow",
+            "gru-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "conv-slow",
+            "gru-slow",
+            "lstm-fast",
+            "mlp-slow"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.188906503999995,
+          "finalists": [
+            "mlp-slow",
+            "lstm-slow",
+            "conv-slow",
+            "gru-slow",
+            "conv-fast",
+            "lstm-fast",
+            "gru-fast",
+            "mlp-fast"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-slow",
+            "conv-slow",
+            "conv-fast",
+            "lstm-fast",
+            "lstm-slow",
+            "gru-slow",
+            "gru-fast",
+            "mlp-fast"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.8624209849999858,
+          "finalists": [
+            "mlp-slow",
+            "lstm-slow"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-slow",
+            "conv-slow",
+            "conv-fast",
+            "lstm-fast",
+            "lstm-slow",
+            "gru-slow",
+            "gru-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 0.9082434790000065,
+          "finalists": [
+            "mlp-slow",
+            "conv-slow",
+            "conv-fast"
+          ],
+          "selected": "mlp-slow",
+          "through64": [
+            "mlp-slow",
+            "conv-slow",
+            "conv-fast",
+            "lstm-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Yoga",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.2290977209999667,
+          "finalists": [
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "conv-slow",
+          "through64": [
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow",
+            "mlp-slow"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.305070849999957,
+          "finalists": [
+            "mlp-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow",
+            "mlp-slow",
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "gru-slow",
+            "lstm-slow",
+            "conv-slow",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast",
+            "gru-fast",
+            "mlp-fast"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.8401435269999666,
+          "finalists": [
+            "mlp-fast",
+            "conv-slow"
+          ],
+          "selected": "mlp-fast",
+          "through64": [
+            "gru-slow",
+            "lstm-slow",
+            "conv-slow",
+            "mlp-slow",
+            "conv-fast",
+            "lstm-fast",
+            "gru-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 3.2290977209999667,
+          "finalists": [
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "conv-slow",
+          "through64": [
+            "gru-slow",
+            "lstm-slow",
+            "conv-slow",
+            "mlp-slow"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "Yoga",
+      "seed": 3002
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.0940027770000142,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.256062743999998,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "lstm-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "conv-slow",
+            "lstm-fast",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.7935140580000066,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "conv-slow",
+            "lstm-fast",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.1930660400000193,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "UWaveGestureLibraryX",
+      "seed": 3001
+    },
+    {
+      "choices": {
+        "diverse": {
+          "estimated_fit_cpu": 3.091221834999999,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "gru-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "mlp-fast"
+          ],
+          "updates": 896
+        },
+        "exhaustive": {
+          "estimated_fit_cpu": 6.042643164999994,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow",
+            "gru-fast",
+            "lstm-fast",
+            "conv-slow",
+            "gru-slow",
+            "lstm-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 2048
+        },
+        "late": {
+          "estimated_fit_cpu": 1.7252234039999976,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "gru-fast",
+            "lstm-fast",
+            "conv-slow",
+            "lstm-slow",
+            "gru-slow"
+          ],
+          "updates": 896
+        },
+        "successive": {
+          "estimated_fit_cpu": 1.1772609450000076,
+          "finalists": [
+            "mlp-fast",
+            "conv-fast",
+            "mlp-slow"
+          ],
+          "selected": "conv-fast",
+          "through64": [
+            "mlp-fast",
+            "mlp-slow",
+            "conv-fast",
+            "gru-fast"
+          ],
+          "updates": 896
+        }
+      },
+      "name": "UWaveGestureLibraryX",
+      "seed": 3002
+    }
+  ],
+  "code": "54d74df71d29df500de21d1582c8c628010ff2bac7b84ef45c00cf16eb01d6e5",
+  "curves": "43b2a443dae88355c93f60b4eb6574657cf11ffa860a82edfa69ca51e90ec7f9"
+}

@@ -17,6 +17,8 @@ For independent classification rows evaluated by accuracy, [test an error-driven
 
 ## Reallocate after each result
 
+Check [pilot reliability](../../FIDELITY.md) before eliminating a method for a poor early score. Compare progress with a matched control at the same budget. Undertraining calls for more steps, unstable ordering for new independent units, missing regimes for additional coverage. Use `after_pilot` for a continuation that needs no early win. Record budget deferrals separately from negative results.
+
 For a [time-limited campaign](../../ALLOCATION.md), take the first feasible item, log actual elapsed time even on failure, and replan against the deadline. Keep empirical estimates, supplied assumptions and uncertain outcomes distinct. Check similar-task support and compare the selected portfolio with a fixed order and cheapest-first. Run historical prioritization as a separately measured challenger until its transfer is supported. Preserve an independent option when priors disagree. Never use final labels to reorder the same study.
 
 When improving RigorML itself, separate model quality, choice of experiments and implementation speed. Freeze the proposed policy before seeing results on disjoint families. Review failed promotions as well as gains and record the next falsifier in the project tracker. See [the two allocator trials](../../benchmarks/system/auto/allocation/README.md).

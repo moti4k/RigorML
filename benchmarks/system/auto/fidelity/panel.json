@@ -1,0 +1,78 @@
+{
+  "ECG200": {
+    "sha256": "755937ea37849346ea20033666b19d17345bb039971e8fa33458b16b62c09380",
+    "subset": "development"
+  },
+  "Ham": {
+    "sha256": "2f0f001691e414c11725fde43e07994173bd5840b6c289eb59ccc69afb1555a4",
+    "subset": "development"
+  },
+  "MedicalImages": {
+    "sha256": "dd58761619a92eabffc2691f22aa7639040f74a1840238a8512f766a05e2ead4",
+    "subset": "development"
+  },
+  "Strawberry": {
+    "sha256": "1293ba770d15817be769958f077cab6f76d65a66465aff80ed393d1e80a71e00",
+    "subset": "development"
+  },
+  "Fish": {
+    "sha256": "5bd72f74fc6f4fc591df3138fc8d09cd0be899401d1464fe0392a9ab4648a56f",
+    "subset": "development"
+  },
+  "CricketX": {
+    "sha256": "aec1f7f8b3598f3dcdfce853e7f6eaa5d02f42ea89c7eca588821335b2b4e920",
+    "subset": "development"
+  },
+  "DistalPhalanxOutlineCorrect": {
+    "sha256": "27925994c8a21cd4699519cdc07128f8cef8c8f3615088ecf6467ae55499f0a4",
+    "subset": "development"
+  },
+  "SyntheticControl": {
+    "sha256": "cebfae7548078e1de26292fd3b12222a3f63812e03a88cdf48ff5e7cca3511e5",
+    "subset": "development"
+  },
+  "Wafer": {
+    "sha256": "06032db83b3f6f3f39ef4b65433061dde9b2593b956caa1ad1ae9ad260a36be4",
+    "subset": "development"
+  },
+  "FordA": {
+    "sha256": "4d78a72e5165e8da40c51115a8219c9d01978aafac6334ed8dfabd29da359ffb",
+    "subset": "replication"
+  },
+  "ChlorineConcentration": {
+    "sha256": "185d0239049dc138d0917fa8faea19084cf4e0c31cd963833c659714d113a129",
+    "subset": "replication"
+  },
+  "Trace": {
+    "sha256": "46fdce1d24e8a1b823c8461b2b9f2b2333c01d4eb55af33e6a8bfd04e41c6a0f",
+    "subset": "replication"
+  },
+  "ElectricDevices": {
+    "sha256": "0d63e83f7b49e90c7d0bd4bb20320e2b26719da596e0d96de6581bbeecca58d5",
+    "subset": "replication"
+  },
+  "TwoPatterns": {
+    "sha256": "86e59d0d1bfb917335f54c13b5a9632ba8765b8ce3f06ac481de67778516f960",
+    "subset": "replication"
+  },
+  "Earthquakes": {
+    "sha256": "927cfb732988055850a74efa169dfd633bc7f578095c35319bebb83453501bf1",
+    "subset": "replication"
+  },
+  "OSULeaf": {
+    "sha256": "9950d9e17d32bd457cf16ad1347d1031e0e0d4d4a205a38ef67beda6f9d66388",
+    "subset": "replication"
+  },
+  "SwedishLeaf": {
+    "sha256": "4b088db4c24c909dfc24ddb9bdaca45a16be1ae7883b1f25bb254567db3d0287",
+    "subset": "replication"
+  },
+  "Yoga": {
+    "sha256": "0d60db1d03c16e469b80a32705d9bbcadeddbb032d3b728ff2f55827207a2f29",
+    "subset": "replication"
+  },
+  "UWaveGestureLibraryX": {
+    "sha256": "10f1896bc32a2010778b71ceb1f1451e479fb711dd95bbc5eba820ef04b74133",
+    "subset": "replication"
+  }
+}

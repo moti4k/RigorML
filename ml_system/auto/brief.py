@@ -14,7 +14,7 @@ def start(goal, data, domain, mode, *, purpose="general", metric=None, native=Fa
     plan = dict(
         independent="Keep the solver's own code or existing production model. Record assumptions and a prediction before retrieving solutions when blindness matters.",
         evidence="Research the data source, best known baselines, failure reports and analogous mechanisms. Record what you actually checked.",
-        experiment="Compare at equal cost on matched units. Predeclare an outcome that would change the design.",
+        experiment="Compare at equal cost on matched units. Predeclare an outcome that would change the design. Separate feasibility checks from quality. State the minimum data coverage, context and training duration each mechanism needs. Test early rankings against complete curves before eliminating slow starters (FIDELITY.md).",
         decision="Report the user metric, per-unit failures, total cost, uncertainty and deployment constraints.",
     )
     if mode == "blind":

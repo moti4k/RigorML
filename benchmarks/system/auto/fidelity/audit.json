@@ -1,0 +1,462 @@
+{
+  "cases": [
+    {
+      "n": 100,
+      "name": "ECG200",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.48661544919013977,
+        "exhaustive": 0.33493149280548096,
+        "late": 0.48661544919013977,
+        "successive": 0.33493149280548096
+      }
+    },
+    {
+      "n": 100,
+      "name": "ECG200",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.42383041977882385,
+        "exhaustive": 0.3629911541938782,
+        "late": 0.42383041977882385,
+        "successive": 0.3629911541938782
+      }
+    },
+    {
+      "n": 105,
+      "name": "Ham",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.7674687504768372,
+        "exhaustive": 0.5490966439247131,
+        "late": 0.5490966439247131,
+        "successive": 0.5490966439247131
+      }
+    },
+    {
+      "n": 105,
+      "name": "Ham",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.6853951811790466,
+        "exhaustive": 0.5750357508659363,
+        "late": 0.5750357508659363,
+        "successive": 0.5750357508659363
+      }
+    },
+    {
+      "n": 760,
+      "name": "MedicalImages",
+      "overlap": 1,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 1.0064613819122314,
+        "exhaustive": 1.0064613819122314,
+        "late": 1.0064613819122314,
+        "successive": 1.0064613819122314
+      }
+    },
+    {
+      "n": 760,
+      "name": "MedicalImages",
+      "overlap": 1,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.9829513430595398,
+        "exhaustive": 0.9829513430595398,
+        "late": 0.9829513430595398,
+        "successive": 0.9829513430595398
+      }
+    },
+    {
+      "n": 370,
+      "name": "Strawberry",
+      "overlap": 1,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.49259164929389954,
+        "exhaustive": 0.49259164929389954,
+        "late": 0.49259164929389954,
+        "successive": 0.49259164929389954
+      }
+    },
+    {
+      "n": 370,
+      "name": "Strawberry",
+      "overlap": 1,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.5029550790786743,
+        "exhaustive": 0.5029550790786743,
+        "late": 0.5432097315788269,
+        "successive": 0.5029550790786743
+      }
+    },
+    {
+      "n": 175,
+      "name": "Fish",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.8891215920448303,
+        "exhaustive": 0.8891215920448303,
+        "late": 0.8891215920448303,
+        "successive": 0.8891215920448303
+      }
+    },
+    {
+      "n": 175,
+      "name": "Fish",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.9917151927947998,
+        "exhaustive": 0.9917151927947998,
+        "late": 0.9917151927947998,
+        "successive": 0.9917151927947998
+      }
+    },
+    {
+      "n": 390,
+      "name": "CricketX",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 1.4364289045333862,
+        "exhaustive": 1.4364289045333862,
+        "late": 1.4364289045333862,
+        "successive": 1.4364289045333862
+      }
+    },
+    {
+      "n": 390,
+      "name": "CricketX",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 1.368789792060852,
+        "exhaustive": 1.368789792060852,
+        "late": 1.368789792060852,
+        "successive": 1.368789792060852
+      }
+    },
+    {
+      "n": 276,
+      "name": "DistalPhalanxOutlineCorrect",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.619979977607727,
+        "exhaustive": 0.6027381420135498,
+        "late": 0.6027381420135498,
+        "successive": 0.6523265838623047
+      }
+    },
+    {
+      "n": 276,
+      "name": "DistalPhalanxOutlineCorrect",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.6090196371078491,
+        "exhaustive": 0.6640274524688721,
+        "late": 0.6640274524688721,
+        "successive": 0.6640274524688721
+      }
+    },
+    {
+      "n": 300,
+      "name": "SyntheticControl",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.044408828020095825,
+        "exhaustive": 0.044408828020095825,
+        "late": 0.044408828020095825,
+        "successive": 0.044408828020095825
+      }
+    },
+    {
+      "n": 300,
+      "name": "SyntheticControl",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.02001381479203701,
+        "exhaustive": 0.02001381479203701,
+        "late": 0.02001381479203701,
+        "successive": 0.02001381479203701
+      }
+    },
+    {
+      "n": 6164,
+      "name": "Wafer",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.06159192696213722,
+        "exhaustive": 0.04449564218521118,
+        "late": 0.04449564218521118,
+        "successive": 0.04449564218521118
+      }
+    },
+    {
+      "n": 6164,
+      "name": "Wafer",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.0673663318157196,
+        "exhaustive": 0.04504728317260742,
+        "late": 0.04504728317260742,
+        "successive": 0.04504728317260742
+      }
+    },
+    {
+      "n": 1320,
+      "name": "FordA",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.6032767295837402,
+        "exhaustive": 0.22033147513866425,
+        "late": 0.6032767295837402,
+        "successive": 0.6631718277931213
+      }
+    },
+    {
+      "n": 1320,
+      "name": "FordA",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.24099089205265045,
+        "exhaustive": 0.24099089205265045,
+        "late": 0.6088579893112183,
+        "successive": 0.24099089205265045
+      }
+    },
+    {
+      "n": 3840,
+      "name": "ChlorineConcentration",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 1.0505443811416626,
+        "exhaustive": 1.0316532850265503,
+        "late": 1.0380938053131104,
+        "successive": 1.0505443811416626
+      }
+    },
+    {
+      "n": 3840,
+      "name": "ChlorineConcentration",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 1.022992730140686,
+        "exhaustive": 1.0187565088272095,
+        "late": 1.0179530382156372,
+        "successive": 1.022992730140686
+      }
+    },
+    {
+      "n": 100,
+      "name": "Trace",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.09733600914478302,
+        "exhaustive": 0.09733600914478302,
+        "late": 0.09733600914478302,
+        "successive": 0.09733600914478302
+      }
+    },
+    {
+      "n": 100,
+      "name": "Trace",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.07732357829809189,
+        "exhaustive": 0.07732357829809189,
+        "late": 0.07732357829809189,
+        "successive": 0.07732357829809189
+      }
+    },
+    {
+      "n": 7711,
+      "name": "ElectricDevices",
+      "overlap": 208,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 1.28934645652771,
+        "exhaustive": 1.28934645652771,
+        "late": 1.28934645652771,
+        "successive": 1.28934645652771
+      }
+    },
+    {
+      "n": 7711,
+      "name": "ElectricDevices",
+      "overlap": 208,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 1.3683478832244873,
+        "exhaustive": 1.3683478832244873,
+        "late": 1.3683478832244873,
+        "successive": 1.3683478832244873
+      }
+    },
+    {
+      "n": 4000,
+      "name": "TwoPatterns",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.20034393668174744,
+        "exhaustive": 0.17693325877189636,
+        "late": 0.20034393668174744,
+        "successive": 0.17693325877189636
+      }
+    },
+    {
+      "n": 4000,
+      "name": "TwoPatterns",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.3281528353691101,
+        "exhaustive": 0.07476252317428589,
+        "late": 0.3281528353691101,
+        "successive": 0.07476252317428589
+      }
+    },
+    {
+      "n": 139,
+      "name": "Earthquakes",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.5202205777168274,
+        "exhaustive": 0.5202205777168274,
+        "late": 0.5202205777168274,
+        "successive": 0.5202205777168274
+      }
+    },
+    {
+      "n": 139,
+      "name": "Earthquakes",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.566463828086853,
+        "exhaustive": 0.566463828086853,
+        "late": 0.566463828086853,
+        "successive": 0.566463828086853
+      }
+    },
+    {
+      "n": 242,
+      "name": "OSULeaf",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 1.1754776239395142,
+        "exhaustive": 1.1754776239395142,
+        "late": 1.4300050735473633,
+        "successive": 1.4300050735473633
+      }
+    },
+    {
+      "n": 242,
+      "name": "OSULeaf",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 1.4674592018127441,
+        "exhaustive": 1.4467498064041138,
+        "late": 1.4467498064041138,
+        "successive": 1.385878086090088
+      }
+    },
+    {
+      "n": 625,
+      "name": "SwedishLeaf",
+      "overlap": 2,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.8473155498504639,
+        "exhaustive": 0.8473155498504639,
+        "late": 0.8473155498504639,
+        "successive": 0.8473155498504639
+      }
+    },
+    {
+      "n": 625,
+      "name": "SwedishLeaf",
+      "overlap": 2,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.891157329082489,
+        "exhaustive": 0.891157329082489,
+        "late": 0.891157329082489,
+        "successive": 0.891157329082489
+      }
+    },
+    {
+      "n": 3000,
+      "name": "Yoga",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.6436620950698853,
+        "exhaustive": 0.6436620950698853,
+        "late": 0.6436620950698853,
+        "successive": 0.6436620950698853
+      }
+    },
+    {
+      "n": 3000,
+      "name": "Yoga",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.6858874559402466,
+        "exhaustive": 0.5934092402458191,
+        "late": 0.5934092402458191,
+        "successive": 0.6858874559402466
+      }
+    },
+    {
+      "n": 3582,
+      "name": "UWaveGestureLibraryX",
+      "overlap": 0,
+      "seed": 3001,
+      "test_log_loss": {
+        "diverse": 0.8834825158119202,
+        "exhaustive": 0.8834825158119202,
+        "late": 0.8834825158119202,
+        "successive": 0.8834825158119202
+      }
+    },
+    {
+      "n": 3582,
+      "name": "UWaveGestureLibraryX",
+      "overlap": 0,
+      "seed": 3002,
+      "test_log_loss": {
+        "diverse": 0.9617003202438354,
+        "exhaustive": 0.9617003202438354,
+        "late": 0.9617003202438354,
+        "successive": 0.9617003202438354
+      }
+    }
+  ],
+  "choices": "36662b25c03ab696e0ca819e9f6e829827cd9fb712a991c828be10596d5846e3",
+  "code": "1b056ebd1c810d803df57b68424be27afeede8ece200d1821aa3feae55694431"
+}

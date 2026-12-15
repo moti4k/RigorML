@@ -16,7 +16,10 @@ Use `python -m rigorml auto brief "Your goal" --purpose competition`. The respon
 | Early answer | `mode: fast` schedules one short positive-value fit. Required work has priority. |
 | Manual | `mode: manual` includes only required experiments. Set per-branch ceilings with `branch_caps` in seconds. |
 | Non-negotiable pilot | Mark `required: true`. Give each mandatory comparison a distinct branch. A conflict returns `resolve-required` or a contract error. |
-| Continue a pilot | Set `after_win` to the pilot ID. A clear paired development win unlocks this item. Failure, uncertainty and mere completion do not. |
+| Continue through a slow start | Set `after_pilot` to a preceding job ID. A completed or measured job unlocks the continuation, even on a loss. A stopped or failed job keeps it closed. |
+| Require a pilot win | Set `after_win` to the pilot ID. A clear paired development win unlocks this item. Failure, uncertainty and mere completion do not. |
+
+For [early ranking checks](FIDELITY.md), pin development scores with `--screen` and `--screen-sha`. Only opt in after measuring how well the small experiment represents the large one. Use one transition type per dependency. A conditional job can compete for remaining time once unlocked. Price an essential comparison as one required job if its whole budget must be available from the start.
 
 ## Inspect an allocation
 

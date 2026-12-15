@@ -22,6 +22,7 @@ FIELDS = {
     "required",
     "baseline",
     "after_win",
+    "after_pilot",
     "question",
     "runner",
     *RESOURCES,
@@ -162,7 +163,7 @@ def _progress(previous, result, plan, history, now):
     ]
 
 
-def allocate(plan, rows, *, previous=None, result=None, now=None):
+def allocate(plan, rows, *, previous=None, result=None, now=None, screen=None):
     """Use only the first entry. Replan with actual costs after each attempt."""
     _only(
         plan,
@@ -232,7 +233,20 @@ def allocate(plan, rows, *, previous=None, result=None, now=None):
         raise ValueError("Duplicate candidate or unknown branch cap")
     db = odds.index(rows)
     available, skipped, unmet = [], {}, []
-    edges = {x["id"]: x["after_win"] for x in items if "after_win" in x}
+    report = None
+    if screen is not None:
+        from .fidelity import for_plan
+
+        report = for_plan(plan, screen)
+    if previous and previous.get("screen") and previous.get("screen") != report:
+        raise ValueError(
+            "Keep the pinned screen for this version or start a new one with the remaining budget"
+        )
+    if any("after_win" in x and "after_pilot" in x for x in items):
+        raise ValueError("Choose one pilot transition")
+    edges = {
+        x["id"]: x[k] for x in items for k in ("after_win", "after_pilot") if k in x
+    }
     for key in edges:
         path = set()
         while key in edges:
@@ -273,6 +287,17 @@ def allocate(plan, rows, *, previous=None, result=None, now=None):
             raise ValueError("Probability outside [0,1]")
         if key in prior:
             continue
+        if report and key in report["defer_ids"]:
+            skipped[key] = "paused-by-screen"
+            continue
+        if "after_pilot" in item:
+            pilot = item["after_pilot"]
+            if pilot not in prior:
+                skipped[key] = "awaiting-pilot"
+                continue
+            if prior[pilot]["status"] not in ("measured", "completed"):
+                skipped[key] = "pilot-incomplete"
+                continue
         parent = item.get("after_win")
         if parent is not None:
             if parent not in branches or parent == key:
@@ -344,6 +369,7 @@ def allocate(plan, rows, *, previous=None, result=None, now=None):
     )
     return dict(
         schema=1,
+        **({"screen": report} if report is not None else {}),
         context=ctx,
         history=plan.get("history", "bundled"),
         mode=mode,
@@ -372,6 +398,10 @@ def bind(cmds):
     p.add_argument("--previous", type=Path)
     p.add_argument("--expect")
     p.add_argument("--result", type=Path)
+    p.add_argument(
+        "--screen", type=Path, help="Optional calibrated development race input"
+    )
+    p.add_argument("--screen-sha", help="SHA256 printed by auto fidelity")
     p.add_argument("--ledger", type=Path)
     p.add_argument("--head")
 
@@ -383,12 +413,17 @@ def main(a):
         raise ValueError("Pin a permitted local ledger with --ledger and --head")
     if bool(a.previous) != bool(a.expect):
         raise ValueError("Pin the previous wave with --previous and --expect")
+    if bool(a.screen) != bool(a.screen_sha) or (a.screen and policy == "blind"):
+        raise ValueError(
+            "Pin a permitted fidelity input with --screen and --screen-sha"
+        )
     rows = odds.corpus() if policy == "bundled" else []
     if a.ledger:
         rows.extend(memory.ledger(a.ledger, expected=a.head)[0])
     report = allocate(
         plan,
         rows,
+        screen=seal.load(a.screen, a.screen_sha) if a.screen else None,
         previous=seal.load(a.previous, a.expect) if a.previous else None,
         result=json.loads(a.result.read_bytes()) if a.result else None,
     )
