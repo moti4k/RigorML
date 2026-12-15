@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from ..arena.budget import flags
-from . import allocate, brief, fidelity, horizon, identity, launch, meter, omissions, sources, tracker
+from . import allocate, brief, fidelity, horizon, horizon_review, identity, launch, meter, omissions, sources, tracker
 
 
 def main():
@@ -17,6 +17,7 @@ def main():
         "allocate": allocate,
         "fidelity": fidelity,
         "horizon": horizon,
+        "horizon-review": horizon_review,
         "launch": launch,
         "brief": brief,
         "identity": identity,

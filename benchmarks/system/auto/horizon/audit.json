@@ -1,0 +1,2438 @@
+{
+  "audit_cpu": 5.854455348,
+  "cases": [
+    {
+      "name": "AconityMINIPrinterSmall",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 0.20606638389688994,
+            "loss": 0.20606638389688994,
+            "prediction_sha256": "ad74e13bc76845b3e7b49931cd616fa8aa6828ff21f73c6651a4ffdebbb306de"
+          },
+          "cut": {
+            "clean": 0.11759004973855679,
+            "loss": 0.11759004973855679,
+            "prediction_sha256": "14209601e94f919bb07d05c8f806d9d014ed6ac86176dcd9efd4237fb87a0832"
+          },
+          "forecast": {
+            "clean": 0.15128005107106043,
+            "loss": 0.15128005107106043,
+            "prediction_sha256": "459359f346bf53a5fe57d5ee7f7bc089ab94eaeaf8a5905ef2405270b57abfe6"
+          },
+          "rank": {
+            "clean": 0.15128005107106043,
+            "loss": 0.15128005107106043,
+            "prediction_sha256": "459359f346bf53a5fe57d5ee7f7bc089ab94eaeaf8a5905ef2405270b57abfe6"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 0.258427719631446,
+            "loss": 0.258427719631446,
+            "prediction_sha256": "ea9da79fcfadaa9cedd9a5e8927ad70eb78d87aaab600ee2047586e73a825860"
+          },
+          "cut": {
+            "clean": 0.11759004973855679,
+            "loss": 0.11759004973855679,
+            "prediction_sha256": "14209601e94f919bb07d05c8f806d9d014ed6ac86176dcd9efd4237fb87a0832"
+          },
+          "forecast": {
+            "clean": 0.11759004973855679,
+            "loss": 0.11759004973855679,
+            "prediction_sha256": "14209601e94f919bb07d05c8f806d9d014ed6ac86176dcd9efd4237fb87a0832"
+          },
+          "rank": {
+            "clean": 0.11759004973855679,
+            "loss": 0.11759004973855679,
+            "prediction_sha256": "14209601e94f919bb07d05c8f806d9d014ed6ac86176dcd9efd4237fb87a0832"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 0.20606638389688994,
+            "loss": 0.20606638389688994,
+            "prediction_sha256": "ad74e13bc76845b3e7b49931cd616fa8aa6828ff21f73c6651a4ffdebbb306de"
+          },
+          "cut": {
+            "clean": 0.11759004973855679,
+            "loss": 0.11759004973855679,
+            "prediction_sha256": "14209601e94f919bb07d05c8f806d9d014ed6ac86176dcd9efd4237fb87a0832"
+          },
+          "forecast": {
+            "clean": 0.15128005107106043,
+            "loss": 0.15128005107106043,
+            "prediction_sha256": "459359f346bf53a5fe57d5ee7f7bc089ab94eaeaf8a5905ef2405270b57abfe6"
+          },
+          "rank": {
+            "clean": 0.11759004973855679,
+            "loss": 0.11759004973855679,
+            "prediction_sha256": "14209601e94f919bb07d05c8f806d9d014ed6ac86176dcd9efd4237fb87a0832"
+          }
+        }
+      },
+      "rows": 292,
+      "seed": 3101,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "AconityMINIPrinterSmall",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 0.18947902278398954,
+            "loss": 0.18947902278398954,
+            "prediction_sha256": "af38a905ed062b003fb104d9e9976f36dadf5eb210059a748c128ef2eec6aa38"
+          },
+          "cut": {
+            "clean": 0.1763834083585981,
+            "loss": 0.1763834083585981,
+            "prediction_sha256": "50afacaa0ccffc4835cf9b226cab860225e0b8d79e15d74d8d508ff8b02c8a50"
+          },
+          "forecast": {
+            "clean": 0.10579586388430222,
+            "loss": 0.10579586388430222,
+            "prediction_sha256": "40bf95d1d596a81d9bf989c15e455e8ee124cf3efd71dd6a2de818f295d41c29"
+          },
+          "rank": {
+            "clean": 0.10579586388430222,
+            "loss": 0.10579586388430222,
+            "prediction_sha256": "40bf95d1d596a81d9bf989c15e455e8ee124cf3efd71dd6a2de818f295d41c29"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 0.36303803672589846,
+            "loss": 0.36303803672589846,
+            "prediction_sha256": "ae0945b6a38c996bd0a02fe8eb4ce26423cbe982bdcc394b3413bfa24dc94b33"
+          },
+          "cut": {
+            "clean": 0.1763834083585981,
+            "loss": 0.1763834083585981,
+            "prediction_sha256": "50afacaa0ccffc4835cf9b226cab860225e0b8d79e15d74d8d508ff8b02c8a50"
+          },
+          "forecast": {
+            "clean": 0.10579586388430222,
+            "loss": 0.10579586388430222,
+            "prediction_sha256": "40bf95d1d596a81d9bf989c15e455e8ee124cf3efd71dd6a2de818f295d41c29"
+          },
+          "rank": {
+            "clean": 0.10579586388430222,
+            "loss": 0.10579586388430222,
+            "prediction_sha256": "40bf95d1d596a81d9bf989c15e455e8ee124cf3efd71dd6a2de818f295d41c29"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 0.18947902278398954,
+            "loss": 0.18947902278398954,
+            "prediction_sha256": "af38a905ed062b003fb104d9e9976f36dadf5eb210059a748c128ef2eec6aa38"
+          },
+          "cut": {
+            "clean": 0.1763834083585981,
+            "loss": 0.1763834083585981,
+            "prediction_sha256": "50afacaa0ccffc4835cf9b226cab860225e0b8d79e15d74d8d508ff8b02c8a50"
+          },
+          "forecast": {
+            "clean": 0.10579586388430222,
+            "loss": 0.10579586388430222,
+            "prediction_sha256": "40bf95d1d596a81d9bf989c15e455e8ee124cf3efd71dd6a2de818f295d41c29"
+          },
+          "rank": {
+            "clean": 0.10579586388430222,
+            "loss": 0.10579586388430222,
+            "prediction_sha256": "40bf95d1d596a81d9bf989c15e455e8ee124cf3efd71dd6a2de818f295d41c29"
+          }
+        }
+      },
+      "rows": 292,
+      "seed": 3102,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "AllGestureWiimoteX",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 2.0299518430233,
+            "loss": 2.0299518430233,
+            "prediction_sha256": "c96dadc7fd3ad03ad28d836cd142f7347a45b613ad76db27409787047ba9e146"
+          },
+          "cut": {
+            "clean": 1.858040003074067,
+            "loss": 1.858040003074067,
+            "prediction_sha256": "3fbe83474c2e610b6149a034ea59f72beed91a3eee5a2e24b52deab0f0a85436"
+          },
+          "forecast": {
+            "clean": 1.755440552126217,
+            "loss": 1.755440552126217,
+            "prediction_sha256": "67ceb79519f328157a5550f4f3cf4ef9c8b99833309fc0a19d80870e28af169e"
+          },
+          "rank": {
+            "clean": 1.858040003074067,
+            "loss": 1.858040003074067,
+            "prediction_sha256": "3fbe83474c2e610b6149a034ea59f72beed91a3eee5a2e24b52deab0f0a85436"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.858040003074067,
+            "loss": 1.858040003074067,
+            "prediction_sha256": "3fbe83474c2e610b6149a034ea59f72beed91a3eee5a2e24b52deab0f0a85436"
+          },
+          "cut": {
+            "clean": 1.858040003074067,
+            "loss": 1.858040003074067,
+            "prediction_sha256": "3fbe83474c2e610b6149a034ea59f72beed91a3eee5a2e24b52deab0f0a85436"
+          },
+          "forecast": {
+            "clean": 1.858040003074067,
+            "loss": 1.858040003074067,
+            "prediction_sha256": "3fbe83474c2e610b6149a034ea59f72beed91a3eee5a2e24b52deab0f0a85436"
+          },
+          "rank": {
+            "clean": 1.858040003074067,
+            "loss": 1.858040003074067,
+            "prediction_sha256": "3fbe83474c2e610b6149a034ea59f72beed91a3eee5a2e24b52deab0f0a85436"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 2.0299518430233,
+            "loss": 2.0299518430233,
+            "prediction_sha256": "c96dadc7fd3ad03ad28d836cd142f7347a45b613ad76db27409787047ba9e146"
+          },
+          "cut": {
+            "clean": 1.858040003074067,
+            "loss": 1.858040003074067,
+            "prediction_sha256": "3fbe83474c2e610b6149a034ea59f72beed91a3eee5a2e24b52deab0f0a85436"
+          },
+          "forecast": {
+            "clean": 2.0299518430233,
+            "loss": 2.0299518430233,
+            "prediction_sha256": "c96dadc7fd3ad03ad28d836cd142f7347a45b613ad76db27409787047ba9e146"
+          },
+          "rank": {
+            "clean": 1.858040003074067,
+            "loss": 1.858040003074067,
+            "prediction_sha256": "3fbe83474c2e610b6149a034ea59f72beed91a3eee5a2e24b52deab0f0a85436"
+          }
+        }
+      },
+      "rows": 700,
+      "seed": 3101,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "AllGestureWiimoteX",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.7862086882867982,
+            "loss": 1.7862086882867982,
+            "prediction_sha256": "a9b1bee36d30ad24c5474fd6f8c0e263efccddad69a57f7aa402940c5ef27a14"
+          },
+          "cut": {
+            "clean": 1.999253070144241,
+            "loss": 1.999253070144241,
+            "prediction_sha256": "e9b014ae2b6c8612b3fbaf35514ab27fe1c4830a29fc81f576a8955448591ac6"
+          },
+          "forecast": {
+            "clean": 1.6449121562152036,
+            "loss": 1.6449121562152036,
+            "prediction_sha256": "7a22cc905c3ec5b79d5ae3ce019c71ce359243102fea6df7092a15298434a83d"
+          },
+          "rank": {
+            "clean": 1.6449121562152036,
+            "loss": 1.6449121562152036,
+            "prediction_sha256": "7a22cc905c3ec5b79d5ae3ce019c71ce359243102fea6df7092a15298434a83d"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 2.1256182926893232,
+            "loss": 2.1256182926893232,
+            "prediction_sha256": "34ffb9f610539227e5982c29e93ba816ad436b2700c8bbd3d86b264a7f7d42db"
+          },
+          "cut": {
+            "clean": 1.999253070144241,
+            "loss": 1.999253070144241,
+            "prediction_sha256": "e9b014ae2b6c8612b3fbaf35514ab27fe1c4830a29fc81f576a8955448591ac6"
+          },
+          "forecast": {
+            "clean": 1.999253070144241,
+            "loss": 1.999253070144241,
+            "prediction_sha256": "e9b014ae2b6c8612b3fbaf35514ab27fe1c4830a29fc81f576a8955448591ac6"
+          },
+          "rank": {
+            "clean": 1.999253070144241,
+            "loss": 1.999253070144241,
+            "prediction_sha256": "e9b014ae2b6c8612b3fbaf35514ab27fe1c4830a29fc81f576a8955448591ac6"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 2.1256182926893232,
+            "loss": 2.1256182926893232,
+            "prediction_sha256": "34ffb9f610539227e5982c29e93ba816ad436b2700c8bbd3d86b264a7f7d42db"
+          },
+          "cut": {
+            "clean": 1.999253070144241,
+            "loss": 1.999253070144241,
+            "prediction_sha256": "e9b014ae2b6c8612b3fbaf35514ab27fe1c4830a29fc81f576a8955448591ac6"
+          },
+          "forecast": {
+            "clean": 1.999253070144241,
+            "loss": 1.999253070144241,
+            "prediction_sha256": "e9b014ae2b6c8612b3fbaf35514ab27fe1c4830a29fc81f576a8955448591ac6"
+          },
+          "rank": {
+            "clean": 1.999253070144241,
+            "loss": 1.999253070144241,
+            "prediction_sha256": "e9b014ae2b6c8612b3fbaf35514ab27fe1c4830a29fc81f576a8955448591ac6"
+          }
+        }
+      },
+      "rows": 700,
+      "seed": 3102,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "Colposcopy",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.7023488421841424,
+            "loss": 1.7023488421841424,
+            "prediction_sha256": "b1315fbf5d2e44b785049b293d9c6694bb691f5562409903ff1a9c5f5a29d6d2"
+          },
+          "cut": {
+            "clean": 1.63054819714905,
+            "loss": 1.63054819714905,
+            "prediction_sha256": "c2806702a128c3eddf0f853d5fa6da4a15091b1c262affbaf9ac82c6d8ecd946"
+          },
+          "forecast": {
+            "clean": 1.7023488421841424,
+            "loss": 1.7023488421841424,
+            "prediction_sha256": "b1315fbf5d2e44b785049b293d9c6694bb691f5562409903ff1a9c5f5a29d6d2"
+          },
+          "rank": {
+            "clean": 1.7023488421841424,
+            "loss": 1.7023488421841424,
+            "prediction_sha256": "b1315fbf5d2e44b785049b293d9c6694bb691f5562409903ff1a9c5f5a29d6d2"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.63054819714905,
+            "loss": 1.63054819714905,
+            "prediction_sha256": "c2806702a128c3eddf0f853d5fa6da4a15091b1c262affbaf9ac82c6d8ecd946"
+          },
+          "cut": {
+            "clean": 1.63054819714905,
+            "loss": 1.63054819714905,
+            "prediction_sha256": "c2806702a128c3eddf0f853d5fa6da4a15091b1c262affbaf9ac82c6d8ecd946"
+          },
+          "forecast": {
+            "clean": 1.7023488421841424,
+            "loss": 1.7023488421841424,
+            "prediction_sha256": "b1315fbf5d2e44b785049b293d9c6694bb691f5562409903ff1a9c5f5a29d6d2"
+          },
+          "rank": {
+            "clean": 1.7023488421841424,
+            "loss": 1.7023488421841424,
+            "prediction_sha256": "b1315fbf5d2e44b785049b293d9c6694bb691f5562409903ff1a9c5f5a29d6d2"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.7023488421841424,
+            "loss": 1.7023488421841424,
+            "prediction_sha256": "b1315fbf5d2e44b785049b293d9c6694bb691f5562409903ff1a9c5f5a29d6d2"
+          },
+          "cut": {
+            "clean": 1.63054819714905,
+            "loss": 1.63054819714905,
+            "prediction_sha256": "c2806702a128c3eddf0f853d5fa6da4a15091b1c262affbaf9ac82c6d8ecd946"
+          },
+          "forecast": {
+            "clean": 1.7023488421841424,
+            "loss": 1.7023488421841424,
+            "prediction_sha256": "b1315fbf5d2e44b785049b293d9c6694bb691f5562409903ff1a9c5f5a29d6d2"
+          },
+          "rank": {
+            "clean": 1.7023488421841424,
+            "loss": 1.7023488421841424,
+            "prediction_sha256": "b1315fbf5d2e44b785049b293d9c6694bb691f5562409903ff1a9c5f5a29d6d2"
+          }
+        }
+      },
+      "rows": 101,
+      "seed": 3101,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "Colposcopy",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.663900774599302,
+            "loss": 1.663900774599302,
+            "prediction_sha256": "c8334d952ba46bbe2ad410fe485ead3053f0095ca52b7fc828673a3f43c44bb5"
+          },
+          "cut": {
+            "clean": 1.663900774599302,
+            "loss": 1.663900774599302,
+            "prediction_sha256": "c8334d952ba46bbe2ad410fe485ead3053f0095ca52b7fc828673a3f43c44bb5"
+          },
+          "forecast": {
+            "clean": 1.663900774599302,
+            "loss": 1.663900774599302,
+            "prediction_sha256": "c8334d952ba46bbe2ad410fe485ead3053f0095ca52b7fc828673a3f43c44bb5"
+          },
+          "rank": {
+            "clean": 1.663900774599302,
+            "loss": 1.663900774599302,
+            "prediction_sha256": "c8334d952ba46bbe2ad410fe485ead3053f0095ca52b7fc828673a3f43c44bb5"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.663900774599302,
+            "loss": 1.663900774599302,
+            "prediction_sha256": "c8334d952ba46bbe2ad410fe485ead3053f0095ca52b7fc828673a3f43c44bb5"
+          },
+          "cut": {
+            "clean": 1.663900774599302,
+            "loss": 1.663900774599302,
+            "prediction_sha256": "c8334d952ba46bbe2ad410fe485ead3053f0095ca52b7fc828673a3f43c44bb5"
+          },
+          "forecast": {
+            "clean": 1.663900774599302,
+            "loss": 1.663900774599302,
+            "prediction_sha256": "c8334d952ba46bbe2ad410fe485ead3053f0095ca52b7fc828673a3f43c44bb5"
+          },
+          "rank": {
+            "clean": 1.663900774599302,
+            "loss": 1.663900774599302,
+            "prediction_sha256": "c8334d952ba46bbe2ad410fe485ead3053f0095ca52b7fc828673a3f43c44bb5"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.663900774599302,
+            "loss": 1.663900774599302,
+            "prediction_sha256": "c8334d952ba46bbe2ad410fe485ead3053f0095ca52b7fc828673a3f43c44bb5"
+          },
+          "cut": {
+            "clean": 1.663900774599302,
+            "loss": 1.663900774599302,
+            "prediction_sha256": "c8334d952ba46bbe2ad410fe485ead3053f0095ca52b7fc828673a3f43c44bb5"
+          },
+          "forecast": {
+            "clean": 1.663900774599302,
+            "loss": 1.663900774599302,
+            "prediction_sha256": "c8334d952ba46bbe2ad410fe485ead3053f0095ca52b7fc828673a3f43c44bb5"
+          },
+          "rank": {
+            "clean": 1.663900774599302,
+            "loss": 1.663900774599302,
+            "prediction_sha256": "c8334d952ba46bbe2ad410fe485ead3053f0095ca52b7fc828673a3f43c44bb5"
+          }
+        }
+      },
+      "rows": 101,
+      "seed": 3102,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "EthanolLevel",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.3839624705314637,
+            "loss": 1.3839624705314637,
+            "prediction_sha256": "d52f287b0b8e32fc8aed31547c3f68f08bedf66c5f357513b178707151b391c7"
+          },
+          "cut": {
+            "clean": 1.3797762830257416,
+            "loss": 1.3797762830257416,
+            "prediction_sha256": "f30f277fd0eccfaf6f4b38dd66c29e3cc78940f2f3b5552b9780835ee181bf7d"
+          },
+          "forecast": {
+            "clean": 1.3797762830257416,
+            "loss": 1.3797762830257416,
+            "prediction_sha256": "f30f277fd0eccfaf6f4b38dd66c29e3cc78940f2f3b5552b9780835ee181bf7d"
+          },
+          "rank": {
+            "clean": 1.3797762830257416,
+            "loss": 1.3797762830257416,
+            "prediction_sha256": "f30f277fd0eccfaf6f4b38dd66c29e3cc78940f2f3b5552b9780835ee181bf7d"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.3865844552516937,
+            "loss": 1.3865844552516937,
+            "prediction_sha256": "6b1ab8988ac359b1134e6433ce6ae29178213e98159fdac2a8bd25a35618f139"
+          },
+          "cut": {
+            "clean": 1.3797762830257416,
+            "loss": 1.3797762830257416,
+            "prediction_sha256": "f30f277fd0eccfaf6f4b38dd66c29e3cc78940f2f3b5552b9780835ee181bf7d"
+          },
+          "forecast": {
+            "clean": 1.3797762830257416,
+            "loss": 1.3797762830257416,
+            "prediction_sha256": "f30f277fd0eccfaf6f4b38dd66c29e3cc78940f2f3b5552b9780835ee181bf7d"
+          },
+          "rank": {
+            "clean": 1.3797762830257416,
+            "loss": 1.3797762830257416,
+            "prediction_sha256": "f30f277fd0eccfaf6f4b38dd66c29e3cc78940f2f3b5552b9780835ee181bf7d"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.3839624705314637,
+            "loss": 1.3839624705314637,
+            "prediction_sha256": "d52f287b0b8e32fc8aed31547c3f68f08bedf66c5f357513b178707151b391c7"
+          },
+          "cut": {
+            "clean": 1.3797762830257416,
+            "loss": 1.3797762830257416,
+            "prediction_sha256": "f30f277fd0eccfaf6f4b38dd66c29e3cc78940f2f3b5552b9780835ee181bf7d"
+          },
+          "forecast": {
+            "clean": 1.3797762830257416,
+            "loss": 1.3797762830257416,
+            "prediction_sha256": "f30f277fd0eccfaf6f4b38dd66c29e3cc78940f2f3b5552b9780835ee181bf7d"
+          },
+          "rank": {
+            "clean": 1.3797762830257416,
+            "loss": 1.3797762830257416,
+            "prediction_sha256": "f30f277fd0eccfaf6f4b38dd66c29e3cc78940f2f3b5552b9780835ee181bf7d"
+          }
+        }
+      },
+      "rows": 500,
+      "seed": 3101,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "EthanolLevel",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.389129011631012,
+            "loss": 1.389129011631012,
+            "prediction_sha256": "c3dd0165c7da65dcabd876bed52b1b95cf745fb9dfb97d252ca8040fafa8535b"
+          },
+          "cut": {
+            "clean": 1.389129011631012,
+            "loss": 1.389129011631012,
+            "prediction_sha256": "c3dd0165c7da65dcabd876bed52b1b95cf745fb9dfb97d252ca8040fafa8535b"
+          },
+          "forecast": {
+            "clean": 1.3827408649921418,
+            "loss": 1.3827408649921418,
+            "prediction_sha256": "b741a01f1ddba6d39f5752d71b3e3f67d2e9834f2849459a1a7c283509678ae7"
+          },
+          "rank": {
+            "clean": 1.389129011631012,
+            "loss": 1.389129011631012,
+            "prediction_sha256": "c3dd0165c7da65dcabd876bed52b1b95cf745fb9dfb97d252ca8040fafa8535b"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.389129011631012,
+            "loss": 1.389129011631012,
+            "prediction_sha256": "c3dd0165c7da65dcabd876bed52b1b95cf745fb9dfb97d252ca8040fafa8535b"
+          },
+          "cut": {
+            "clean": 1.389129011631012,
+            "loss": 1.389129011631012,
+            "prediction_sha256": "c3dd0165c7da65dcabd876bed52b1b95cf745fb9dfb97d252ca8040fafa8535b"
+          },
+          "forecast": {
+            "clean": 1.3827408649921418,
+            "loss": 1.3827408649921418,
+            "prediction_sha256": "b741a01f1ddba6d39f5752d71b3e3f67d2e9834f2849459a1a7c283509678ae7"
+          },
+          "rank": {
+            "clean": 1.389129011631012,
+            "loss": 1.389129011631012,
+            "prediction_sha256": "c3dd0165c7da65dcabd876bed52b1b95cf745fb9dfb97d252ca8040fafa8535b"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.389129011631012,
+            "loss": 1.389129011631012,
+            "prediction_sha256": "c3dd0165c7da65dcabd876bed52b1b95cf745fb9dfb97d252ca8040fafa8535b"
+          },
+          "cut": {
+            "clean": 1.389129011631012,
+            "loss": 1.389129011631012,
+            "prediction_sha256": "c3dd0165c7da65dcabd876bed52b1b95cf745fb9dfb97d252ca8040fafa8535b"
+          },
+          "forecast": {
+            "clean": 1.3827408649921418,
+            "loss": 1.3827408649921418,
+            "prediction_sha256": "b741a01f1ddba6d39f5752d71b3e3f67d2e9834f2849459a1a7c283509678ae7"
+          },
+          "rank": {
+            "clean": 1.389129011631012,
+            "loss": 1.389129011631012,
+            "prediction_sha256": "c3dd0165c7da65dcabd876bed52b1b95cf745fb9dfb97d252ca8040fafa8535b"
+          }
+        }
+      },
+      "rows": 500,
+      "seed": 3102,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "GestureMidAirD1",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 2.0139912952597325,
+            "loss": 2.0139912952597325,
+            "prediction_sha256": "1fcbd7bcc062127f1e442fd47da9459cfa59ee34d05271df11f5d8edf9ac9fc4"
+          },
+          "cut": {
+            "clean": 1.9765422821618044,
+            "loss": 1.9765422821618044,
+            "prediction_sha256": "bd8d82df4bfcbc9f2594942ffcbfbef80912b0eaf60e75b63a45f833c9a10dbe"
+          },
+          "forecast": {
+            "clean": 1.4971939963503527,
+            "loss": 1.4971939963503527,
+            "prediction_sha256": "f34c0ecf6850821861af94063a512c075ce411ca9fa45014322b95639fb80966"
+          },
+          "rank": {
+            "clean": 1.4971939963503527,
+            "loss": 1.4971939963503527,
+            "prediction_sha256": "f34c0ecf6850821861af94063a512c075ce411ca9fa45014322b95639fb80966"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.9765422821618044,
+            "loss": 1.9765422821618044,
+            "prediction_sha256": "bd8d82df4bfcbc9f2594942ffcbfbef80912b0eaf60e75b63a45f833c9a10dbe"
+          },
+          "cut": {
+            "clean": 1.9765422821618044,
+            "loss": 1.9765422821618044,
+            "prediction_sha256": "bd8d82df4bfcbc9f2594942ffcbfbef80912b0eaf60e75b63a45f833c9a10dbe"
+          },
+          "forecast": {
+            "clean": 1.9446392341301992,
+            "loss": 1.9446392341301992,
+            "prediction_sha256": "df57b80b7b0b68ca3d9354e9afebc9a81c03c5d36463b8b09115f1a8305aef74"
+          },
+          "rank": {
+            "clean": 1.9765422821618044,
+            "loss": 1.9765422821618044,
+            "prediction_sha256": "bd8d82df4bfcbc9f2594942ffcbfbef80912b0eaf60e75b63a45f833c9a10dbe"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 2.0139912952597325,
+            "loss": 2.0139912952597325,
+            "prediction_sha256": "1fcbd7bcc062127f1e442fd47da9459cfa59ee34d05271df11f5d8edf9ac9fc4"
+          },
+          "cut": {
+            "clean": 1.9765422821618044,
+            "loss": 1.9765422821618044,
+            "prediction_sha256": "bd8d82df4bfcbc9f2594942ffcbfbef80912b0eaf60e75b63a45f833c9a10dbe"
+          },
+          "forecast": {
+            "clean": 1.4971939963503527,
+            "loss": 1.4971939963503527,
+            "prediction_sha256": "f34c0ecf6850821861af94063a512c075ce411ca9fa45014322b95639fb80966"
+          },
+          "rank": {
+            "clean": 2.0139912952597325,
+            "loss": 2.0139912952597325,
+            "prediction_sha256": "1fcbd7bcc062127f1e442fd47da9459cfa59ee34d05271df11f5d8edf9ac9fc4"
+          }
+        }
+      },
+      "rows": 130,
+      "seed": 3101,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "GestureMidAirD1",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.5461124125868082,
+            "loss": 1.5461124125868082,
+            "prediction_sha256": "dd2a5ec7201f57312ef2b9450c96662706c705a0ff9aab0cc1f8581d36b2c117"
+          },
+          "cut": {
+            "clean": 1.9258446887565346,
+            "loss": 1.9258446887565346,
+            "prediction_sha256": "f64ef754ed304eb99b8f00b5b274331c249feaf2e798b787c02512eecb9a3652"
+          },
+          "forecast": {
+            "clean": 1.5461124125868082,
+            "loss": 1.5461124125868082,
+            "prediction_sha256": "dd2a5ec7201f57312ef2b9450c96662706c705a0ff9aab0cc1f8581d36b2c117"
+          },
+          "rank": {
+            "clean": 1.5461124125868082,
+            "loss": 1.5461124125868082,
+            "prediction_sha256": "dd2a5ec7201f57312ef2b9450c96662706c705a0ff9aab0cc1f8581d36b2c117"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 2.0191994644128357,
+            "loss": 2.0191994644128357,
+            "prediction_sha256": "55a804ed51056ebd276c08d9f78193aa84f5229e11174e88fdf933b3f894c528"
+          },
+          "cut": {
+            "clean": 1.9258446887565346,
+            "loss": 1.9258446887565346,
+            "prediction_sha256": "f64ef754ed304eb99b8f00b5b274331c249feaf2e798b787c02512eecb9a3652"
+          },
+          "forecast": {
+            "clean": 1.864527834378756,
+            "loss": 1.864527834378756,
+            "prediction_sha256": "bd6749cb273e42e6e2734404bcae1af4d6e99075db72f929777a71d2821cf7da"
+          },
+          "rank": {
+            "clean": 2.0191994644128357,
+            "loss": 2.0191994644128357,
+            "prediction_sha256": "55a804ed51056ebd276c08d9f78193aa84f5229e11174e88fdf933b3f894c528"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.5461124125868082,
+            "loss": 1.5461124125868082,
+            "prediction_sha256": "dd2a5ec7201f57312ef2b9450c96662706c705a0ff9aab0cc1f8581d36b2c117"
+          },
+          "cut": {
+            "clean": 1.9258446887565346,
+            "loss": 1.9258446887565346,
+            "prediction_sha256": "f64ef754ed304eb99b8f00b5b274331c249feaf2e798b787c02512eecb9a3652"
+          },
+          "forecast": {
+            "clean": 1.5461124125868082,
+            "loss": 1.5461124125868082,
+            "prediction_sha256": "dd2a5ec7201f57312ef2b9450c96662706c705a0ff9aab0cc1f8581d36b2c117"
+          },
+          "rank": {
+            "clean": 2.0191994644128357,
+            "loss": 2.0191994644128357,
+            "prediction_sha256": "55a804ed51056ebd276c08d9f78193aa84f5229e11174e88fdf933b3f894c528"
+          }
+        }
+      },
+      "rows": 130,
+      "seed": 3102,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "InlineSkate",
+      "raw_overlap": 6,
+      "removed": 6,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.9755169568473803,
+            "loss": 1.9690147953683679,
+            "prediction_sha256": "30bb50aeceffd0d951a1c14048446837cafa4a51085700c846bebe96ef7180a4"
+          },
+          "cut": {
+            "clean": 1.9283643196172573,
+            "loss": 1.9290999754992397,
+            "prediction_sha256": "12e24dd33d5b34a64a5e87ded9bc8d76c21def3b4046797c4c7612f233b972df"
+          },
+          "forecast": {
+            "clean": 1.9755169568473803,
+            "loss": 1.9690147953683679,
+            "prediction_sha256": "30bb50aeceffd0d951a1c14048446837cafa4a51085700c846bebe96ef7180a4"
+          },
+          "rank": {
+            "clean": 1.9755169568473803,
+            "loss": 1.9690147953683679,
+            "prediction_sha256": "30bb50aeceffd0d951a1c14048446837cafa4a51085700c846bebe96ef7180a4"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.9755169568473803,
+            "loss": 1.9690147953683679,
+            "prediction_sha256": "30bb50aeceffd0d951a1c14048446837cafa4a51085700c846bebe96ef7180a4"
+          },
+          "cut": {
+            "clean": 1.9283643196172573,
+            "loss": 1.9290999754992397,
+            "prediction_sha256": "12e24dd33d5b34a64a5e87ded9bc8d76c21def3b4046797c4c7612f233b972df"
+          },
+          "forecast": {
+            "clean": 1.9283643196172573,
+            "loss": 1.9290999754992397,
+            "prediction_sha256": "12e24dd33d5b34a64a5e87ded9bc8d76c21def3b4046797c4c7612f233b972df"
+          },
+          "rank": {
+            "clean": 1.9283643196172573,
+            "loss": 1.9290999754992397,
+            "prediction_sha256": "12e24dd33d5b34a64a5e87ded9bc8d76c21def3b4046797c4c7612f233b972df"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.9755169568473803,
+            "loss": 1.9690147953683679,
+            "prediction_sha256": "30bb50aeceffd0d951a1c14048446837cafa4a51085700c846bebe96ef7180a4"
+          },
+          "cut": {
+            "clean": 1.9283643196172573,
+            "loss": 1.9290999754992397,
+            "prediction_sha256": "12e24dd33d5b34a64a5e87ded9bc8d76c21def3b4046797c4c7612f233b972df"
+          },
+          "forecast": {
+            "clean": 1.9755169568473803,
+            "loss": 1.9690147953683679,
+            "prediction_sha256": "30bb50aeceffd0d951a1c14048446837cafa4a51085700c846bebe96ef7180a4"
+          },
+          "rank": {
+            "clean": 1.9283643196172573,
+            "loss": 1.9290999754992397,
+            "prediction_sha256": "12e24dd33d5b34a64a5e87ded9bc8d76c21def3b4046797c4c7612f233b972df"
+          }
+        }
+      },
+      "rows": 550,
+      "seed": 3101,
+      "transformed_overlap": 6
+    },
+    {
+      "name": "InlineSkate",
+      "raw_overlap": 6,
+      "removed": 6,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.9305635535103434,
+            "loss": 1.9303984019973062,
+            "prediction_sha256": "f1879234671b085df847b568f8cf1465f20b9fca898ec01a9f407cdb58b34015"
+          },
+          "cut": {
+            "clean": 1.9305635535103434,
+            "loss": 1.9303984019973062,
+            "prediction_sha256": "f1879234671b085df847b568f8cf1465f20b9fca898ec01a9f407cdb58b34015"
+          },
+          "forecast": {
+            "clean": 1.9305635535103434,
+            "loss": 1.9303984019973062,
+            "prediction_sha256": "f1879234671b085df847b568f8cf1465f20b9fca898ec01a9f407cdb58b34015"
+          },
+          "rank": {
+            "clean": 1.9305635535103434,
+            "loss": 1.9303984019973062,
+            "prediction_sha256": "f1879234671b085df847b568f8cf1465f20b9fca898ec01a9f407cdb58b34015"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.9305635535103434,
+            "loss": 1.9303984019973062,
+            "prediction_sha256": "f1879234671b085df847b568f8cf1465f20b9fca898ec01a9f407cdb58b34015"
+          },
+          "cut": {
+            "clean": 1.9305635535103434,
+            "loss": 1.9303984019973062,
+            "prediction_sha256": "f1879234671b085df847b568f8cf1465f20b9fca898ec01a9f407cdb58b34015"
+          },
+          "forecast": {
+            "clean": 1.9305635535103434,
+            "loss": 1.9303984019973062,
+            "prediction_sha256": "f1879234671b085df847b568f8cf1465f20b9fca898ec01a9f407cdb58b34015"
+          },
+          "rank": {
+            "clean": 1.9305635535103434,
+            "loss": 1.9303984019973062,
+            "prediction_sha256": "f1879234671b085df847b568f8cf1465f20b9fca898ec01a9f407cdb58b34015"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.9305635535103434,
+            "loss": 1.9303984019973062,
+            "prediction_sha256": "f1879234671b085df847b568f8cf1465f20b9fca898ec01a9f407cdb58b34015"
+          },
+          "cut": {
+            "clean": 1.9305635535103434,
+            "loss": 1.9303984019973062,
+            "prediction_sha256": "f1879234671b085df847b568f8cf1465f20b9fca898ec01a9f407cdb58b34015"
+          },
+          "forecast": {
+            "clean": 1.9305635535103434,
+            "loss": 1.9303984019973062,
+            "prediction_sha256": "f1879234671b085df847b568f8cf1465f20b9fca898ec01a9f407cdb58b34015"
+          },
+          "rank": {
+            "clean": 1.9305635535103434,
+            "loss": 1.9303984019973062,
+            "prediction_sha256": "f1879234671b085df847b568f8cf1465f20b9fca898ec01a9f407cdb58b34015"
+          }
+        }
+      },
+      "rows": 550,
+      "seed": 3102,
+      "transformed_overlap": 6
+    },
+    {
+      "name": "InsectEPGRegularTrain",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 0.3081559802284022,
+            "loss": 0.3081559802284022,
+            "prediction_sha256": "19169bcd6819ed6aa91a1886a75170799fbe434c0e753883f8f1baa67853be47"
+          },
+          "cut": {
+            "clean": 0.46787559012766483,
+            "loss": 0.46787559012766483,
+            "prediction_sha256": "8022221a48709635cdb1530d71da2cb528246dce8b3a19784ae25dcbe5f53042"
+          },
+          "forecast": {
+            "clean": 0.46787559012766483,
+            "loss": 0.46787559012766483,
+            "prediction_sha256": "8022221a48709635cdb1530d71da2cb528246dce8b3a19784ae25dcbe5f53042"
+          },
+          "rank": {
+            "clean": 0.46787559012766483,
+            "loss": 0.46787559012766483,
+            "prediction_sha256": "8022221a48709635cdb1530d71da2cb528246dce8b3a19784ae25dcbe5f53042"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 0.8953370801715487,
+            "loss": 0.8953370801715487,
+            "prediction_sha256": "8b6ae27c80d29ce27add681019b36afe5612257597074670eb14bd47c7a8c33e"
+          },
+          "cut": {
+            "clean": 0.46787559012766483,
+            "loss": 0.46787559012766483,
+            "prediction_sha256": "8022221a48709635cdb1530d71da2cb528246dce8b3a19784ae25dcbe5f53042"
+          },
+          "forecast": {
+            "clean": 0.46787559012766483,
+            "loss": 0.46787559012766483,
+            "prediction_sha256": "8022221a48709635cdb1530d71da2cb528246dce8b3a19784ae25dcbe5f53042"
+          },
+          "rank": {
+            "clean": 0.46787559012766483,
+            "loss": 0.46787559012766483,
+            "prediction_sha256": "8022221a48709635cdb1530d71da2cb528246dce8b3a19784ae25dcbe5f53042"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 0.3081559802284022,
+            "loss": 0.3081559802284022,
+            "prediction_sha256": "19169bcd6819ed6aa91a1886a75170799fbe434c0e753883f8f1baa67853be47"
+          },
+          "cut": {
+            "clean": 0.46787559012766483,
+            "loss": 0.46787559012766483,
+            "prediction_sha256": "8022221a48709635cdb1530d71da2cb528246dce8b3a19784ae25dcbe5f53042"
+          },
+          "forecast": {
+            "clean": 0.46787559012766483,
+            "loss": 0.46787559012766483,
+            "prediction_sha256": "8022221a48709635cdb1530d71da2cb528246dce8b3a19784ae25dcbe5f53042"
+          },
+          "rank": {
+            "clean": 0.46787559012766483,
+            "loss": 0.46787559012766483,
+            "prediction_sha256": "8022221a48709635cdb1530d71da2cb528246dce8b3a19784ae25dcbe5f53042"
+          }
+        }
+      },
+      "rows": 249,
+      "seed": 3101,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "InsectEPGRegularTrain",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 0.6818345361445324,
+            "loss": 0.6818345361445324,
+            "prediction_sha256": "c4df3f9a21c3d6ff23522831454d96f569a8e7bec8a312bf20a4647e99effe0e"
+          },
+          "cut": {
+            "clean": 0.9210479016729956,
+            "loss": 0.9210479016729956,
+            "prediction_sha256": "6e12fa633a22e41cfe6084f4407fbe48aaf0099f3375bb30232421625706aec5"
+          },
+          "forecast": {
+            "clean": 0.6818345361445324,
+            "loss": 0.6818345361445324,
+            "prediction_sha256": "c4df3f9a21c3d6ff23522831454d96f569a8e7bec8a312bf20a4647e99effe0e"
+          },
+          "rank": {
+            "clean": 0.6818345361445324,
+            "loss": 0.6818345361445324,
+            "prediction_sha256": "c4df3f9a21c3d6ff23522831454d96f569a8e7bec8a312bf20a4647e99effe0e"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 0.9210479016729956,
+            "loss": 0.9210479016729956,
+            "prediction_sha256": "6e12fa633a22e41cfe6084f4407fbe48aaf0099f3375bb30232421625706aec5"
+          },
+          "cut": {
+            "clean": 0.9210479016729956,
+            "loss": 0.9210479016729956,
+            "prediction_sha256": "6e12fa633a22e41cfe6084f4407fbe48aaf0099f3375bb30232421625706aec5"
+          },
+          "forecast": {
+            "clean": 0.9210479016729956,
+            "loss": 0.9210479016729956,
+            "prediction_sha256": "6e12fa633a22e41cfe6084f4407fbe48aaf0099f3375bb30232421625706aec5"
+          },
+          "rank": {
+            "clean": 0.6818345361445324,
+            "loss": 0.6818345361445324,
+            "prediction_sha256": "c4df3f9a21c3d6ff23522831454d96f569a8e7bec8a312bf20a4647e99effe0e"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 0.6818345361445324,
+            "loss": 0.6818345361445324,
+            "prediction_sha256": "c4df3f9a21c3d6ff23522831454d96f569a8e7bec8a312bf20a4647e99effe0e"
+          },
+          "cut": {
+            "clean": 0.9210479016729956,
+            "loss": 0.9210479016729956,
+            "prediction_sha256": "6e12fa633a22e41cfe6084f4407fbe48aaf0099f3375bb30232421625706aec5"
+          },
+          "forecast": {
+            "clean": 0.6818345361445324,
+            "loss": 0.6818345361445324,
+            "prediction_sha256": "c4df3f9a21c3d6ff23522831454d96f569a8e7bec8a312bf20a4647e99effe0e"
+          },
+          "rank": {
+            "clean": 0.6818345361445324,
+            "loss": 0.6818345361445324,
+            "prediction_sha256": "c4df3f9a21c3d6ff23522831454d96f569a8e7bec8a312bf20a4647e99effe0e"
+          }
+        }
+      },
+      "rows": 249,
+      "seed": 3102,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "Mallat",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 0.19666898968204585,
+            "loss": 0.19666898968204585,
+            "prediction_sha256": "d83b8643794185c92d180ae285a90b33715023a58556a92030bcee9efdce87e1"
+          },
+          "cut": {
+            "clean": 0.1812294093679681,
+            "loss": 0.1812294093679681,
+            "prediction_sha256": "7e73b53a25e0b1e5d93f3e97d21e65b834daea9c58cef6b577558b7a7ef3957a"
+          },
+          "forecast": {
+            "clean": 0.1812294093679681,
+            "loss": 0.1812294093679681,
+            "prediction_sha256": "7e73b53a25e0b1e5d93f3e97d21e65b834daea9c58cef6b577558b7a7ef3957a"
+          },
+          "rank": {
+            "clean": 0.1812294093679681,
+            "loss": 0.1812294093679681,
+            "prediction_sha256": "7e73b53a25e0b1e5d93f3e97d21e65b834daea9c58cef6b577558b7a7ef3957a"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 0.9028647287949316,
+            "loss": 0.9028647287949316,
+            "prediction_sha256": "88641ce512e88c2e4f897beb5dee6d1617fb50c356e0c5f03ee689397f2f9bda"
+          },
+          "cut": {
+            "clean": 0.1812294093679681,
+            "loss": 0.1812294093679681,
+            "prediction_sha256": "7e73b53a25e0b1e5d93f3e97d21e65b834daea9c58cef6b577558b7a7ef3957a"
+          },
+          "forecast": {
+            "clean": 0.1812294093679681,
+            "loss": 0.1812294093679681,
+            "prediction_sha256": "7e73b53a25e0b1e5d93f3e97d21e65b834daea9c58cef6b577558b7a7ef3957a"
+          },
+          "rank": {
+            "clean": 0.1812294093679681,
+            "loss": 0.1812294093679681,
+            "prediction_sha256": "7e73b53a25e0b1e5d93f3e97d21e65b834daea9c58cef6b577558b7a7ef3957a"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 0.19666898968204585,
+            "loss": 0.19666898968204585,
+            "prediction_sha256": "d83b8643794185c92d180ae285a90b33715023a58556a92030bcee9efdce87e1"
+          },
+          "cut": {
+            "clean": 0.1812294093679681,
+            "loss": 0.1812294093679681,
+            "prediction_sha256": "7e73b53a25e0b1e5d93f3e97d21e65b834daea9c58cef6b577558b7a7ef3957a"
+          },
+          "forecast": {
+            "clean": 0.1812294093679681,
+            "loss": 0.1812294093679681,
+            "prediction_sha256": "7e73b53a25e0b1e5d93f3e97d21e65b834daea9c58cef6b577558b7a7ef3957a"
+          },
+          "rank": {
+            "clean": 0.1812294093679681,
+            "loss": 0.1812294093679681,
+            "prediction_sha256": "7e73b53a25e0b1e5d93f3e97d21e65b834daea9c58cef6b577558b7a7ef3957a"
+          }
+        }
+      },
+      "rows": 2345,
+      "seed": 3101,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "Mallat",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 0.21439958019757957,
+            "loss": 0.21439958019757957,
+            "prediction_sha256": "52c2535c9ff036dced489bb7294ed8bf573d982f1f5e984c61739b7fb512f817"
+          },
+          "cut": {
+            "clean": 0.15192721395328576,
+            "loss": 0.15192721395328576,
+            "prediction_sha256": "699f4d4a278e4d185ae86b02e689b07ed07b2316915fd9fbb8858a2782078eb7"
+          },
+          "forecast": {
+            "clean": 0.15192721395328576,
+            "loss": 0.15192721395328576,
+            "prediction_sha256": "699f4d4a278e4d185ae86b02e689b07ed07b2316915fd9fbb8858a2782078eb7"
+          },
+          "rank": {
+            "clean": 0.15192721395328576,
+            "loss": 0.15192721395328576,
+            "prediction_sha256": "699f4d4a278e4d185ae86b02e689b07ed07b2316915fd9fbb8858a2782078eb7"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 0.7400643998784805,
+            "loss": 0.7400643998784805,
+            "prediction_sha256": "9f9bfe67eb4ee915937140022108cb44ac905308eccccd3bee5cfe0026457e39"
+          },
+          "cut": {
+            "clean": 0.15192721395328576,
+            "loss": 0.15192721395328576,
+            "prediction_sha256": "699f4d4a278e4d185ae86b02e689b07ed07b2316915fd9fbb8858a2782078eb7"
+          },
+          "forecast": {
+            "clean": 0.15192721395328576,
+            "loss": 0.15192721395328576,
+            "prediction_sha256": "699f4d4a278e4d185ae86b02e689b07ed07b2316915fd9fbb8858a2782078eb7"
+          },
+          "rank": {
+            "clean": 0.15192721395328576,
+            "loss": 0.15192721395328576,
+            "prediction_sha256": "699f4d4a278e4d185ae86b02e689b07ed07b2316915fd9fbb8858a2782078eb7"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 0.21439958019757957,
+            "loss": 0.21439958019757957,
+            "prediction_sha256": "52c2535c9ff036dced489bb7294ed8bf573d982f1f5e984c61739b7fb512f817"
+          },
+          "cut": {
+            "clean": 0.15192721395328576,
+            "loss": 0.15192721395328576,
+            "prediction_sha256": "699f4d4a278e4d185ae86b02e689b07ed07b2316915fd9fbb8858a2782078eb7"
+          },
+          "forecast": {
+            "clean": 0.15192721395328576,
+            "loss": 0.15192721395328576,
+            "prediction_sha256": "699f4d4a278e4d185ae86b02e689b07ed07b2316915fd9fbb8858a2782078eb7"
+          },
+          "rank": {
+            "clean": 0.15192721395328576,
+            "loss": 0.15192721395328576,
+            "prediction_sha256": "699f4d4a278e4d185ae86b02e689b07ed07b2316915fd9fbb8858a2782078eb7"
+          }
+        }
+      },
+      "rows": 2345,
+      "seed": 3102,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "MixedShapesSmallTrain",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 0.6750000117093171,
+            "loss": 0.6750000117093171,
+            "prediction_sha256": "5f594d2b72107d16741dca02b7123f188798733abfb4ca5710d17a0248c8badb"
+          },
+          "cut": {
+            "clean": 0.6750000117093171,
+            "loss": 0.6750000117093171,
+            "prediction_sha256": "5f594d2b72107d16741dca02b7123f188798733abfb4ca5710d17a0248c8badb"
+          },
+          "forecast": {
+            "clean": 0.6750000117093171,
+            "loss": 0.6750000117093171,
+            "prediction_sha256": "5f594d2b72107d16741dca02b7123f188798733abfb4ca5710d17a0248c8badb"
+          },
+          "rank": {
+            "clean": 0.6750000117093171,
+            "loss": 0.6750000117093171,
+            "prediction_sha256": "5f594d2b72107d16741dca02b7123f188798733abfb4ca5710d17a0248c8badb"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 0.6750000117093171,
+            "loss": 0.6750000117093171,
+            "prediction_sha256": "5f594d2b72107d16741dca02b7123f188798733abfb4ca5710d17a0248c8badb"
+          },
+          "cut": {
+            "clean": 0.6750000117093171,
+            "loss": 0.6750000117093171,
+            "prediction_sha256": "5f594d2b72107d16741dca02b7123f188798733abfb4ca5710d17a0248c8badb"
+          },
+          "forecast": {
+            "clean": 0.6750000117093171,
+            "loss": 0.6750000117093171,
+            "prediction_sha256": "5f594d2b72107d16741dca02b7123f188798733abfb4ca5710d17a0248c8badb"
+          },
+          "rank": {
+            "clean": 0.6750000117093171,
+            "loss": 0.6750000117093171,
+            "prediction_sha256": "5f594d2b72107d16741dca02b7123f188798733abfb4ca5710d17a0248c8badb"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 0.6750000117093171,
+            "loss": 0.6750000117093171,
+            "prediction_sha256": "5f594d2b72107d16741dca02b7123f188798733abfb4ca5710d17a0248c8badb"
+          },
+          "cut": {
+            "clean": 0.6750000117093171,
+            "loss": 0.6750000117093171,
+            "prediction_sha256": "5f594d2b72107d16741dca02b7123f188798733abfb4ca5710d17a0248c8badb"
+          },
+          "forecast": {
+            "clean": 0.6750000117093171,
+            "loss": 0.6750000117093171,
+            "prediction_sha256": "5f594d2b72107d16741dca02b7123f188798733abfb4ca5710d17a0248c8badb"
+          },
+          "rank": {
+            "clean": 0.6750000117093171,
+            "loss": 0.6750000117093171,
+            "prediction_sha256": "5f594d2b72107d16741dca02b7123f188798733abfb4ca5710d17a0248c8badb"
+          }
+        }
+      },
+      "rows": 2425,
+      "seed": 3101,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "MixedShapesSmallTrain",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 0.5820590501527312,
+            "loss": 0.5820590501527312,
+            "prediction_sha256": "b8d24accde78ffd8c24644437726a71e9ee721ed84d1affe482e10d1007a76dc"
+          },
+          "cut": {
+            "clean": 0.5820590501527312,
+            "loss": 0.5820590501527312,
+            "prediction_sha256": "b8d24accde78ffd8c24644437726a71e9ee721ed84d1affe482e10d1007a76dc"
+          },
+          "forecast": {
+            "clean": 0.5820590501527312,
+            "loss": 0.5820590501527312,
+            "prediction_sha256": "b8d24accde78ffd8c24644437726a71e9ee721ed84d1affe482e10d1007a76dc"
+          },
+          "rank": {
+            "clean": 0.5820590501527312,
+            "loss": 0.5820590501527312,
+            "prediction_sha256": "b8d24accde78ffd8c24644437726a71e9ee721ed84d1affe482e10d1007a76dc"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 0.7116317522163542,
+            "loss": 0.7116317522163542,
+            "prediction_sha256": "d39b4ead8c7ab74046a1b223900324a0014951971869fd579fd80b3e877bef67"
+          },
+          "cut": {
+            "clean": 0.5820590501527312,
+            "loss": 0.5820590501527312,
+            "prediction_sha256": "b8d24accde78ffd8c24644437726a71e9ee721ed84d1affe482e10d1007a76dc"
+          },
+          "forecast": {
+            "clean": 0.5820590501527312,
+            "loss": 0.5820590501527312,
+            "prediction_sha256": "b8d24accde78ffd8c24644437726a71e9ee721ed84d1affe482e10d1007a76dc"
+          },
+          "rank": {
+            "clean": 0.5820590501527312,
+            "loss": 0.5820590501527312,
+            "prediction_sha256": "b8d24accde78ffd8c24644437726a71e9ee721ed84d1affe482e10d1007a76dc"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 0.5820590501527312,
+            "loss": 0.5820590501527312,
+            "prediction_sha256": "b8d24accde78ffd8c24644437726a71e9ee721ed84d1affe482e10d1007a76dc"
+          },
+          "cut": {
+            "clean": 0.5820590501527312,
+            "loss": 0.5820590501527312,
+            "prediction_sha256": "b8d24accde78ffd8c24644437726a71e9ee721ed84d1affe482e10d1007a76dc"
+          },
+          "forecast": {
+            "clean": 0.5820590501527312,
+            "loss": 0.5820590501527312,
+            "prediction_sha256": "b8d24accde78ffd8c24644437726a71e9ee721ed84d1affe482e10d1007a76dc"
+          },
+          "rank": {
+            "clean": 0.5820590501527312,
+            "loss": 0.5820590501527312,
+            "prediction_sha256": "b8d24accde78ffd8c24644437726a71e9ee721ed84d1affe482e10d1007a76dc"
+          }
+        }
+      },
+      "rows": 2425,
+      "seed": 3102,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "NonInvasiveFetalECGThorax1",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 0.7290773153683977,
+            "loss": 0.7290773153683977,
+            "prediction_sha256": "1c8c6169523faf9ee0766c74049a0913745347d1d2cc4672c5b8384f1d24e0c1"
+          },
+          "cut": {
+            "clean": 0.7290773153683977,
+            "loss": 0.7290773153683977,
+            "prediction_sha256": "1c8c6169523faf9ee0766c74049a0913745347d1d2cc4672c5b8384f1d24e0c1"
+          },
+          "forecast": {
+            "clean": 0.7290773153683977,
+            "loss": 0.7290773153683977,
+            "prediction_sha256": "1c8c6169523faf9ee0766c74049a0913745347d1d2cc4672c5b8384f1d24e0c1"
+          },
+          "rank": {
+            "clean": 0.7290773153683977,
+            "loss": 0.7290773153683977,
+            "prediction_sha256": "1c8c6169523faf9ee0766c74049a0913745347d1d2cc4672c5b8384f1d24e0c1"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.7340025835743993,
+            "loss": 1.7340025835743993,
+            "prediction_sha256": "75aa5e23e5bf3de6f471daaa960bc6f9033dbd4d6904518a9f38125d5e4cd6aa"
+          },
+          "cut": {
+            "clean": 0.7290773153683977,
+            "loss": 0.7290773153683977,
+            "prediction_sha256": "1c8c6169523faf9ee0766c74049a0913745347d1d2cc4672c5b8384f1d24e0c1"
+          },
+          "forecast": {
+            "clean": 0.7290773153683977,
+            "loss": 0.7290773153683977,
+            "prediction_sha256": "1c8c6169523faf9ee0766c74049a0913745347d1d2cc4672c5b8384f1d24e0c1"
+          },
+          "rank": {
+            "clean": 0.7290773153683977,
+            "loss": 0.7290773153683977,
+            "prediction_sha256": "1c8c6169523faf9ee0766c74049a0913745347d1d2cc4672c5b8384f1d24e0c1"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.7340025835743993,
+            "loss": 1.7340025835743993,
+            "prediction_sha256": "75aa5e23e5bf3de6f471daaa960bc6f9033dbd4d6904518a9f38125d5e4cd6aa"
+          },
+          "cut": {
+            "clean": 0.7290773153683977,
+            "loss": 0.7290773153683977,
+            "prediction_sha256": "1c8c6169523faf9ee0766c74049a0913745347d1d2cc4672c5b8384f1d24e0c1"
+          },
+          "forecast": {
+            "clean": 0.7290773153683977,
+            "loss": 0.7290773153683977,
+            "prediction_sha256": "1c8c6169523faf9ee0766c74049a0913745347d1d2cc4672c5b8384f1d24e0c1"
+          },
+          "rank": {
+            "clean": 0.7290773153683977,
+            "loss": 0.7290773153683977,
+            "prediction_sha256": "1c8c6169523faf9ee0766c74049a0913745347d1d2cc4672c5b8384f1d24e0c1"
+          }
+        }
+      },
+      "rows": 1965,
+      "seed": 3101,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "NonInvasiveFetalECGThorax1",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.9461937546388794,
+            "loss": 1.9461937546388794,
+            "prediction_sha256": "190750650e680419ff2970769ad394f7ba537378add9f3973054ca2327a0fb0b"
+          },
+          "cut": {
+            "clean": 0.8489486797365127,
+            "loss": 0.8489486797365127,
+            "prediction_sha256": "05316be6597f783f0ce8648affadc30c2b5a8352e57e92347bfa9619df5f4c18"
+          },
+          "forecast": {
+            "clean": 0.8489486797365127,
+            "loss": 0.8489486797365127,
+            "prediction_sha256": "05316be6597f783f0ce8648affadc30c2b5a8352e57e92347bfa9619df5f4c18"
+          },
+          "rank": {
+            "clean": 0.8489486797365127,
+            "loss": 0.8489486797365127,
+            "prediction_sha256": "05316be6597f783f0ce8648affadc30c2b5a8352e57e92347bfa9619df5f4c18"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 3.1867455825854196,
+            "loss": 3.1867455825854196,
+            "prediction_sha256": "48f752ef0f98330f59cbdf0d8a5a9abb5e2fd4357edf0eacf56de1d9ca6793e1"
+          },
+          "cut": {
+            "clean": 0.8489486797365127,
+            "loss": 0.8489486797365127,
+            "prediction_sha256": "05316be6597f783f0ce8648affadc30c2b5a8352e57e92347bfa9619df5f4c18"
+          },
+          "forecast": {
+            "clean": 0.8489486797365127,
+            "loss": 0.8489486797365127,
+            "prediction_sha256": "05316be6597f783f0ce8648affadc30c2b5a8352e57e92347bfa9619df5f4c18"
+          },
+          "rank": {
+            "clean": 0.8489486797365127,
+            "loss": 0.8489486797365127,
+            "prediction_sha256": "05316be6597f783f0ce8648affadc30c2b5a8352e57e92347bfa9619df5f4c18"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.9461937546388794,
+            "loss": 1.9461937546388794,
+            "prediction_sha256": "190750650e680419ff2970769ad394f7ba537378add9f3973054ca2327a0fb0b"
+          },
+          "cut": {
+            "clean": 0.8489486797365127,
+            "loss": 0.8489486797365127,
+            "prediction_sha256": "05316be6597f783f0ce8648affadc30c2b5a8352e57e92347bfa9619df5f4c18"
+          },
+          "forecast": {
+            "clean": 0.8489486797365127,
+            "loss": 0.8489486797365127,
+            "prediction_sha256": "05316be6597f783f0ce8648affadc30c2b5a8352e57e92347bfa9619df5f4c18"
+          },
+          "rank": {
+            "clean": 0.8489486797365127,
+            "loss": 0.8489486797365127,
+            "prediction_sha256": "05316be6597f783f0ce8648affadc30c2b5a8352e57e92347bfa9619df5f4c18"
+          }
+        }
+      },
+      "rows": 1965,
+      "seed": 3102,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "PLAID",
+      "raw_overlap": 5,
+      "removed": 5,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 0.9951849408531771,
+            "loss": 0.9889366432635922,
+            "prediction_sha256": "d41aab673c85accb68130c3535ceb47719d825a8cf9433a74a9d61a481583b89"
+          },
+          "cut": {
+            "clean": 1.0437934415530798,
+            "loss": 1.0369866280447413,
+            "prediction_sha256": "aa7a69a850bec7512d9bb8261a15b2bb02e8b13c76700487f0a84f7a3caaf7f0"
+          },
+          "forecast": {
+            "clean": 0.9951849408531771,
+            "loss": 0.9889366432635922,
+            "prediction_sha256": "d41aab673c85accb68130c3535ceb47719d825a8cf9433a74a9d61a481583b89"
+          },
+          "rank": {
+            "clean": 0.9951849408531771,
+            "loss": 0.9889366432635922,
+            "prediction_sha256": "d41aab673c85accb68130c3535ceb47719d825a8cf9433a74a9d61a481583b89"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.4711637277072085,
+            "loss": 1.466317138497612,
+            "prediction_sha256": "2b02d7c2c185802ee2107f0763f486d79dd4e9a8884b393175f44c085b103848"
+          },
+          "cut": {
+            "clean": 1.0437934415530798,
+            "loss": 1.0369866280447413,
+            "prediction_sha256": "aa7a69a850bec7512d9bb8261a15b2bb02e8b13c76700487f0a84f7a3caaf7f0"
+          },
+          "forecast": {
+            "clean": 1.0437934415530798,
+            "loss": 1.0369866280447413,
+            "prediction_sha256": "aa7a69a850bec7512d9bb8261a15b2bb02e8b13c76700487f0a84f7a3caaf7f0"
+          },
+          "rank": {
+            "clean": 1.0437934415530798,
+            "loss": 1.0369866280447413,
+            "prediction_sha256": "aa7a69a850bec7512d9bb8261a15b2bb02e8b13c76700487f0a84f7a3caaf7f0"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.3369537335995556,
+            "loss": 1.328633685136696,
+            "prediction_sha256": "356227be92327a8a1d484020394820e997b768faeedf1b10c37974b2f27daf6c"
+          },
+          "cut": {
+            "clean": 1.0437934415530798,
+            "loss": 1.0369866280447413,
+            "prediction_sha256": "aa7a69a850bec7512d9bb8261a15b2bb02e8b13c76700487f0a84f7a3caaf7f0"
+          },
+          "forecast": {
+            "clean": 1.0437934415530798,
+            "loss": 1.0369866280447413,
+            "prediction_sha256": "aa7a69a850bec7512d9bb8261a15b2bb02e8b13c76700487f0a84f7a3caaf7f0"
+          },
+          "rank": {
+            "clean": 1.0437934415530798,
+            "loss": 1.0369866280447413,
+            "prediction_sha256": "aa7a69a850bec7512d9bb8261a15b2bb02e8b13c76700487f0a84f7a3caaf7f0"
+          }
+        }
+      },
+      "rows": 537,
+      "seed": 3101,
+      "transformed_overlap": 5
+    },
+    {
+      "name": "PLAID",
+      "raw_overlap": 5,
+      "removed": 5,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.2128507891786722,
+            "loss": 1.2022164825875108,
+            "prediction_sha256": "687a33014be616bfa76c9fc3d492c13ceb865ed785c7fde17e4a818eaa28214d"
+          },
+          "cut": {
+            "clean": 1.2128507891786722,
+            "loss": 1.2022164825875108,
+            "prediction_sha256": "687a33014be616bfa76c9fc3d492c13ceb865ed785c7fde17e4a818eaa28214d"
+          },
+          "forecast": {
+            "clean": 1.072517278761764,
+            "loss": 1.0646444580013026,
+            "prediction_sha256": "ea7c3b5d15af696bf05df8ffcc75b7b21d22b8a72eb61e566cb99cc17e22e1b2"
+          },
+          "rank": {
+            "clean": 1.072517278761764,
+            "loss": 1.0646444580013026,
+            "prediction_sha256": "ea7c3b5d15af696bf05df8ffcc75b7b21d22b8a72eb61e566cb99cc17e22e1b2"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.3266108630809765,
+            "loss": 1.3195341589463463,
+            "prediction_sha256": "9b41794940a68f4cba32b36793cc7d101350d684d411a77afddf80604b304a1e"
+          },
+          "cut": {
+            "clean": 1.2128507891786722,
+            "loss": 1.2022164825875108,
+            "prediction_sha256": "687a33014be616bfa76c9fc3d492c13ceb865ed785c7fde17e4a818eaa28214d"
+          },
+          "forecast": {
+            "clean": 1.2128507891786722,
+            "loss": 1.2022164825875108,
+            "prediction_sha256": "687a33014be616bfa76c9fc3d492c13ceb865ed785c7fde17e4a818eaa28214d"
+          },
+          "rank": {
+            "clean": 1.2128507891786722,
+            "loss": 1.2022164825875108,
+            "prediction_sha256": "687a33014be616bfa76c9fc3d492c13ceb865ed785c7fde17e4a818eaa28214d"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.2128507891786722,
+            "loss": 1.2022164825875108,
+            "prediction_sha256": "687a33014be616bfa76c9fc3d492c13ceb865ed785c7fde17e4a818eaa28214d"
+          },
+          "cut": {
+            "clean": 1.2128507891786722,
+            "loss": 1.2022164825875108,
+            "prediction_sha256": "687a33014be616bfa76c9fc3d492c13ceb865ed785c7fde17e4a818eaa28214d"
+          },
+          "forecast": {
+            "clean": 1.2128507891786722,
+            "loss": 1.2022164825875108,
+            "prediction_sha256": "687a33014be616bfa76c9fc3d492c13ceb865ed785c7fde17e4a818eaa28214d"
+          },
+          "rank": {
+            "clean": 1.2128507891786722,
+            "loss": 1.2022164825875108,
+            "prediction_sha256": "687a33014be616bfa76c9fc3d492c13ceb865ed785c7fde17e4a818eaa28214d"
+          }
+        }
+      },
+      "rows": 537,
+      "seed": 3102,
+      "transformed_overlap": 5
+    },
+    {
+      "name": "PhoneHeartbeatSound",
+      "raw_overlap": 4,
+      "removed": 4,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.1857232181878572,
+            "loss": 1.2028293490082353,
+            "prediction_sha256": "9e23e5456398c344c581b4a42b5213277b61916d26177c48542187c8d2e2686c"
+          },
+          "cut": {
+            "clean": 1.1857232181878572,
+            "loss": 1.2028293490082353,
+            "prediction_sha256": "9e23e5456398c344c581b4a42b5213277b61916d26177c48542187c8d2e2686c"
+          },
+          "forecast": {
+            "clean": 1.0267074636780145,
+            "loss": 1.0393417339649174,
+            "prediction_sha256": "ba9ece7828c7b730e9c7537e92a7dfaa4f63e6d3ac5b1e25eae38a78f4c465ec"
+          },
+          "rank": {
+            "clean": 1.0267074636780145,
+            "loss": 1.0393417339649174,
+            "prediction_sha256": "ba9ece7828c7b730e9c7537e92a7dfaa4f63e6d3ac5b1e25eae38a78f4c465ec"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.166433609770925,
+            "loss": 1.201257431408861,
+            "prediction_sha256": "cb942e26a58b508924bf7281bc78a35d41d6c21c38fa3588a8d2e8d5c127b82a"
+          },
+          "cut": {
+            "clean": 1.0401266481978504,
+            "loss": 1.0501710766169068,
+            "prediction_sha256": "0683871a924e788cb79a18ef5699f2bea27a5133094b24762c78c867c7b86e7d"
+          },
+          "forecast": {
+            "clean": 1.0401266481978504,
+            "loss": 1.0501710766169068,
+            "prediction_sha256": "0683871a924e788cb79a18ef5699f2bea27a5133094b24762c78c867c7b86e7d"
+          },
+          "rank": {
+            "clean": 1.0401266481978504,
+            "loss": 1.0501710766169068,
+            "prediction_sha256": "0683871a924e788cb79a18ef5699f2bea27a5133094b24762c78c867c7b86e7d"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.1857232181878572,
+            "loss": 1.2028293490082353,
+            "prediction_sha256": "9e23e5456398c344c581b4a42b5213277b61916d26177c48542187c8d2e2686c"
+          },
+          "cut": {
+            "clean": 1.1857232181878572,
+            "loss": 1.2028293490082353,
+            "prediction_sha256": "9e23e5456398c344c581b4a42b5213277b61916d26177c48542187c8d2e2686c"
+          },
+          "forecast": {
+            "clean": 1.0267074636780145,
+            "loss": 1.0393417339649174,
+            "prediction_sha256": "ba9ece7828c7b730e9c7537e92a7dfaa4f63e6d3ac5b1e25eae38a78f4c465ec"
+          },
+          "rank": {
+            "clean": 1.1857232181878572,
+            "loss": 1.2028293490082353,
+            "prediction_sha256": "9e23e5456398c344c581b4a42b5213277b61916d26177c48542187c8d2e2686c"
+          }
+        }
+      },
+      "rows": 182,
+      "seed": 3101,
+      "transformed_overlap": 4
+    },
+    {
+      "name": "PhoneHeartbeatSound",
+      "raw_overlap": 4,
+      "removed": 4,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 0.9901258876819289,
+            "loss": 1.0047701189478675,
+            "prediction_sha256": "ab2d95206b74663a09e621664f05c04b8fa1bf79c9ac535f10793ef21cf15316"
+          },
+          "cut": {
+            "clean": 0.9901258876819289,
+            "loss": 1.0047701189478675,
+            "prediction_sha256": "ab2d95206b74663a09e621664f05c04b8fa1bf79c9ac535f10793ef21cf15316"
+          },
+          "forecast": {
+            "clean": 1.0332628500679235,
+            "loss": 1.0425841312568922,
+            "prediction_sha256": "817b1c3b060f33e2477f6da522413ad740af8df2ffedeeaed108120c7f1132a3"
+          },
+          "rank": {
+            "clean": 1.0332628500679235,
+            "loss": 1.0425841312568922,
+            "prediction_sha256": "817b1c3b060f33e2477f6da522413ad740af8df2ffedeeaed108120c7f1132a3"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.1595939387766163,
+            "loss": 1.1895709853250902,
+            "prediction_sha256": "3ce102a60d5bf9e14ddcc5a5e1e4ab22b3f208bc31a3f2b00fcbfefe5e1942a2"
+          },
+          "cut": {
+            "clean": 0.9901258876819289,
+            "loss": 1.0047701189478675,
+            "prediction_sha256": "ab2d95206b74663a09e621664f05c04b8fa1bf79c9ac535f10793ef21cf15316"
+          },
+          "forecast": {
+            "clean": 0.9901258876819289,
+            "loss": 1.0047701189478675,
+            "prediction_sha256": "ab2d95206b74663a09e621664f05c04b8fa1bf79c9ac535f10793ef21cf15316"
+          },
+          "rank": {
+            "clean": 0.9901258876819289,
+            "loss": 1.0047701189478675,
+            "prediction_sha256": "ab2d95206b74663a09e621664f05c04b8fa1bf79c9ac535f10793ef21cf15316"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 0.9901258876819289,
+            "loss": 1.0047701189478675,
+            "prediction_sha256": "ab2d95206b74663a09e621664f05c04b8fa1bf79c9ac535f10793ef21cf15316"
+          },
+          "cut": {
+            "clean": 0.9901258876819289,
+            "loss": 1.0047701189478675,
+            "prediction_sha256": "ab2d95206b74663a09e621664f05c04b8fa1bf79c9ac535f10793ef21cf15316"
+          },
+          "forecast": {
+            "clean": 1.0332628500679235,
+            "loss": 1.0425841312568922,
+            "prediction_sha256": "817b1c3b060f33e2477f6da522413ad740af8df2ffedeeaed108120c7f1132a3"
+          },
+          "rank": {
+            "clean": 0.9901258876819289,
+            "loss": 1.0047701189478675,
+            "prediction_sha256": "ab2d95206b74663a09e621664f05c04b8fa1bf79c9ac535f10793ef21cf15316"
+          }
+        }
+      },
+      "rows": 182,
+      "seed": 3102,
+      "transformed_overlap": 4
+    },
+    {
+      "name": "SemgHandMovementCh2",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.1714670330772383,
+            "loss": 1.1714670330772383,
+            "prediction_sha256": "2eb0228eeff7ce1e2d698e10183654cf014addb935ba960d3598a9fd9b308fed"
+          },
+          "cut": {
+            "clean": 1.1714670330772383,
+            "loss": 1.1714670330772383,
+            "prediction_sha256": "2eb0228eeff7ce1e2d698e10183654cf014addb935ba960d3598a9fd9b308fed"
+          },
+          "forecast": {
+            "clean": 1.1714670330772383,
+            "loss": 1.1714670330772383,
+            "prediction_sha256": "2eb0228eeff7ce1e2d698e10183654cf014addb935ba960d3598a9fd9b308fed"
+          },
+          "rank": {
+            "clean": 1.1714670330772383,
+            "loss": 1.1714670330772383,
+            "prediction_sha256": "2eb0228eeff7ce1e2d698e10183654cf014addb935ba960d3598a9fd9b308fed"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.4094110023809805,
+            "loss": 1.4094110023809805,
+            "prediction_sha256": "4f0cb4c3e48182a3c98c8dec3d13809e5adcabdafb354c91346e43aa7ea2c225"
+          },
+          "cut": {
+            "clean": 1.1714670330772383,
+            "loss": 1.1714670330772383,
+            "prediction_sha256": "2eb0228eeff7ce1e2d698e10183654cf014addb935ba960d3598a9fd9b308fed"
+          },
+          "forecast": {
+            "clean": 1.1714670330772383,
+            "loss": 1.1714670330772383,
+            "prediction_sha256": "2eb0228eeff7ce1e2d698e10183654cf014addb935ba960d3598a9fd9b308fed"
+          },
+          "rank": {
+            "clean": 1.1714670330772383,
+            "loss": 1.1714670330772383,
+            "prediction_sha256": "2eb0228eeff7ce1e2d698e10183654cf014addb935ba960d3598a9fd9b308fed"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.1714670330772383,
+            "loss": 1.1714670330772383,
+            "prediction_sha256": "2eb0228eeff7ce1e2d698e10183654cf014addb935ba960d3598a9fd9b308fed"
+          },
+          "cut": {
+            "clean": 1.1714670330772383,
+            "loss": 1.1714670330772383,
+            "prediction_sha256": "2eb0228eeff7ce1e2d698e10183654cf014addb935ba960d3598a9fd9b308fed"
+          },
+          "forecast": {
+            "clean": 1.1714670330772383,
+            "loss": 1.1714670330772383,
+            "prediction_sha256": "2eb0228eeff7ce1e2d698e10183654cf014addb935ba960d3598a9fd9b308fed"
+          },
+          "rank": {
+            "clean": 1.1714670330772383,
+            "loss": 1.1714670330772383,
+            "prediction_sha256": "2eb0228eeff7ce1e2d698e10183654cf014addb935ba960d3598a9fd9b308fed"
+          }
+        }
+      },
+      "rows": 450,
+      "seed": 3101,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "SemgHandMovementCh2",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.1844530002984943,
+            "loss": 1.1844530002984943,
+            "prediction_sha256": "3dc38c081a5e9bff0a2e0185a80b8990a396ca085a6339577985b248c80643f6"
+          },
+          "cut": {
+            "clean": 1.1844530002984943,
+            "loss": 1.1844530002984943,
+            "prediction_sha256": "3dc38c081a5e9bff0a2e0185a80b8990a396ca085a6339577985b248c80643f6"
+          },
+          "forecast": {
+            "clean": 1.1844530002984943,
+            "loss": 1.1844530002984943,
+            "prediction_sha256": "3dc38c081a5e9bff0a2e0185a80b8990a396ca085a6339577985b248c80643f6"
+          },
+          "rank": {
+            "clean": 1.1844530002984943,
+            "loss": 1.1844530002984943,
+            "prediction_sha256": "3dc38c081a5e9bff0a2e0185a80b8990a396ca085a6339577985b248c80643f6"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.474356999264823,
+            "loss": 1.474356999264823,
+            "prediction_sha256": "80c77e668343d2207174e40c207151c64852beffb401c8097f8afe013feb017c"
+          },
+          "cut": {
+            "clean": 1.1844530002984943,
+            "loss": 1.1844530002984943,
+            "prediction_sha256": "3dc38c081a5e9bff0a2e0185a80b8990a396ca085a6339577985b248c80643f6"
+          },
+          "forecast": {
+            "clean": 1.1844530002984943,
+            "loss": 1.1844530002984943,
+            "prediction_sha256": "3dc38c081a5e9bff0a2e0185a80b8990a396ca085a6339577985b248c80643f6"
+          },
+          "rank": {
+            "clean": 1.1844530002984943,
+            "loss": 1.1844530002984943,
+            "prediction_sha256": "3dc38c081a5e9bff0a2e0185a80b8990a396ca085a6339577985b248c80643f6"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.1844530002984943,
+            "loss": 1.1844530002984943,
+            "prediction_sha256": "3dc38c081a5e9bff0a2e0185a80b8990a396ca085a6339577985b248c80643f6"
+          },
+          "cut": {
+            "clean": 1.1844530002984943,
+            "loss": 1.1844530002984943,
+            "prediction_sha256": "3dc38c081a5e9bff0a2e0185a80b8990a396ca085a6339577985b248c80643f6"
+          },
+          "forecast": {
+            "clean": 1.1844530002984943,
+            "loss": 1.1844530002984943,
+            "prediction_sha256": "3dc38c081a5e9bff0a2e0185a80b8990a396ca085a6339577985b248c80643f6"
+          },
+          "rank": {
+            "clean": 1.1844530002984943,
+            "loss": 1.1844530002984943,
+            "prediction_sha256": "3dc38c081a5e9bff0a2e0185a80b8990a396ca085a6339577985b248c80643f6"
+          }
+        }
+      },
+      "rows": 450,
+      "seed": 3102,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "ShapesAll",
+      "raw_overlap": 2,
+      "removed": 2,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.809012385742446,
+            "loss": 1.8082614856244374,
+            "prediction_sha256": "078b9ac3f78126f0e551d2e80c2205b1ce1d5b73741ed71e395139265263e41b"
+          },
+          "cut": {
+            "clean": 1.9498789909692484,
+            "loss": 1.95389140121697,
+            "prediction_sha256": "5e10b9278f9c23e31b675ccc7307cd7ee20d76555503aaba7ac27e1bfed66c8d"
+          },
+          "forecast": {
+            "clean": 1.809012385742446,
+            "loss": 1.8082614856244374,
+            "prediction_sha256": "078b9ac3f78126f0e551d2e80c2205b1ce1d5b73741ed71e395139265263e41b"
+          },
+          "rank": {
+            "clean": 1.809012385742446,
+            "loss": 1.8082614856244374,
+            "prediction_sha256": "078b9ac3f78126f0e551d2e80c2205b1ce1d5b73741ed71e395139265263e41b"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 2.56113447464012,
+            "loss": 2.565234291809611,
+            "prediction_sha256": "9316bd40f74295a2f0f06fcb521c312ce5ddf49656be2076a40faea5598ba9aa"
+          },
+          "cut": {
+            "clean": 1.9498789909692484,
+            "loss": 1.95389140121697,
+            "prediction_sha256": "5e10b9278f9c23e31b675ccc7307cd7ee20d76555503aaba7ac27e1bfed66c8d"
+          },
+          "forecast": {
+            "clean": 1.809012385742446,
+            "loss": 1.8082614856244374,
+            "prediction_sha256": "078b9ac3f78126f0e551d2e80c2205b1ce1d5b73741ed71e395139265263e41b"
+          },
+          "rank": {
+            "clean": 1.809012385742446,
+            "loss": 1.8082614856244374,
+            "prediction_sha256": "078b9ac3f78126f0e551d2e80c2205b1ce1d5b73741ed71e395139265263e41b"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.9498789909692484,
+            "loss": 1.95389140121697,
+            "prediction_sha256": "5e10b9278f9c23e31b675ccc7307cd7ee20d76555503aaba7ac27e1bfed66c8d"
+          },
+          "cut": {
+            "clean": 1.9498789909692484,
+            "loss": 1.95389140121697,
+            "prediction_sha256": "5e10b9278f9c23e31b675ccc7307cd7ee20d76555503aaba7ac27e1bfed66c8d"
+          },
+          "forecast": {
+            "clean": 1.809012385742446,
+            "loss": 1.8082614856244374,
+            "prediction_sha256": "078b9ac3f78126f0e551d2e80c2205b1ce1d5b73741ed71e395139265263e41b"
+          },
+          "rank": {
+            "clean": 1.809012385742446,
+            "loss": 1.8082614856244374,
+            "prediction_sha256": "078b9ac3f78126f0e551d2e80c2205b1ce1d5b73741ed71e395139265263e41b"
+          }
+        }
+      },
+      "rows": 600,
+      "seed": 3101,
+      "transformed_overlap": 2
+    },
+    {
+      "name": "ShapesAll",
+      "raw_overlap": 2,
+      "removed": 2,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.891088644574267,
+            "loss": 1.885689125022812,
+            "prediction_sha256": "ec219ffaee2685536431a740331de67dbea2d1245db4cb67b9ef46412a802955"
+          },
+          "cut": {
+            "clean": 1.891088644574267,
+            "loss": 1.885689125022812,
+            "prediction_sha256": "ec219ffaee2685536431a740331de67dbea2d1245db4cb67b9ef46412a802955"
+          },
+          "forecast": {
+            "clean": 1.8296302839565437,
+            "loss": 1.826752789778014,
+            "prediction_sha256": "41bf074ef9c94dc433baa043de7d4e7814cee017b33ae17a0d8465fa531147fc"
+          },
+          "rank": {
+            "clean": 1.8296302839565437,
+            "loss": 1.826752789778014,
+            "prediction_sha256": "41bf074ef9c94dc433baa043de7d4e7814cee017b33ae17a0d8465fa531147fc"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 2.433161685336693,
+            "loss": 2.433516354995469,
+            "prediction_sha256": "31a880530e7fa2fd59e01261608f416b5755419868cefa9eaa17e5548d86df3a"
+          },
+          "cut": {
+            "clean": 1.891088644574267,
+            "loss": 1.885689125022812,
+            "prediction_sha256": "ec219ffaee2685536431a740331de67dbea2d1245db4cb67b9ef46412a802955"
+          },
+          "forecast": {
+            "clean": 1.8296302839565437,
+            "loss": 1.826752789778014,
+            "prediction_sha256": "41bf074ef9c94dc433baa043de7d4e7814cee017b33ae17a0d8465fa531147fc"
+          },
+          "rank": {
+            "clean": 1.8296302839565437,
+            "loss": 1.826752789778014,
+            "prediction_sha256": "41bf074ef9c94dc433baa043de7d4e7814cee017b33ae17a0d8465fa531147fc"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.891088644574267,
+            "loss": 1.885689125022812,
+            "prediction_sha256": "ec219ffaee2685536431a740331de67dbea2d1245db4cb67b9ef46412a802955"
+          },
+          "cut": {
+            "clean": 1.891088644574267,
+            "loss": 1.885689125022812,
+            "prediction_sha256": "ec219ffaee2685536431a740331de67dbea2d1245db4cb67b9ef46412a802955"
+          },
+          "forecast": {
+            "clean": 1.8296302839565437,
+            "loss": 1.826752789778014,
+            "prediction_sha256": "41bf074ef9c94dc433baa043de7d4e7814cee017b33ae17a0d8465fa531147fc"
+          },
+          "rank": {
+            "clean": 1.8296302839565437,
+            "loss": 1.826752789778014,
+            "prediction_sha256": "41bf074ef9c94dc433baa043de7d4e7814cee017b33ae17a0d8465fa531147fc"
+          }
+        }
+      },
+      "rows": 600,
+      "seed": 3102,
+      "transformed_overlap": 2
+    },
+    {
+      "name": "SharePriceIncrease",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 0.6087847012586846,
+            "loss": 0.6087847012586846,
+            "prediction_sha256": "056223e1551458eaceacd9a393ba7d20e8d34aa839b15609a98c7fbb4b54e1c5"
+          },
+          "cut": {
+            "clean": 0.6087847012586846,
+            "loss": 0.6087847012586846,
+            "prediction_sha256": "056223e1551458eaceacd9a393ba7d20e8d34aa839b15609a98c7fbb4b54e1c5"
+          },
+          "forecast": {
+            "clean": 0.6087847012586846,
+            "loss": 0.6087847012586846,
+            "prediction_sha256": "056223e1551458eaceacd9a393ba7d20e8d34aa839b15609a98c7fbb4b54e1c5"
+          },
+          "rank": {
+            "clean": 0.6087847012586846,
+            "loss": 0.6087847012586846,
+            "prediction_sha256": "056223e1551458eaceacd9a393ba7d20e8d34aa839b15609a98c7fbb4b54e1c5"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 0.6087847012586846,
+            "loss": 0.6087847012586846,
+            "prediction_sha256": "056223e1551458eaceacd9a393ba7d20e8d34aa839b15609a98c7fbb4b54e1c5"
+          },
+          "cut": {
+            "clean": 0.6087847012586846,
+            "loss": 0.6087847012586846,
+            "prediction_sha256": "056223e1551458eaceacd9a393ba7d20e8d34aa839b15609a98c7fbb4b54e1c5"
+          },
+          "forecast": {
+            "clean": 0.6087847012586846,
+            "loss": 0.6087847012586846,
+            "prediction_sha256": "056223e1551458eaceacd9a393ba7d20e8d34aa839b15609a98c7fbb4b54e1c5"
+          },
+          "rank": {
+            "clean": 0.6087847012586846,
+            "loss": 0.6087847012586846,
+            "prediction_sha256": "056223e1551458eaceacd9a393ba7d20e8d34aa839b15609a98c7fbb4b54e1c5"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 0.6087847012586846,
+            "loss": 0.6087847012586846,
+            "prediction_sha256": "056223e1551458eaceacd9a393ba7d20e8d34aa839b15609a98c7fbb4b54e1c5"
+          },
+          "cut": {
+            "clean": 0.6087847012586846,
+            "loss": 0.6087847012586846,
+            "prediction_sha256": "056223e1551458eaceacd9a393ba7d20e8d34aa839b15609a98c7fbb4b54e1c5"
+          },
+          "forecast": {
+            "clean": 0.6087847012586846,
+            "loss": 0.6087847012586846,
+            "prediction_sha256": "056223e1551458eaceacd9a393ba7d20e8d34aa839b15609a98c7fbb4b54e1c5"
+          },
+          "rank": {
+            "clean": 0.6087847012586846,
+            "loss": 0.6087847012586846,
+            "prediction_sha256": "056223e1551458eaceacd9a393ba7d20e8d34aa839b15609a98c7fbb4b54e1c5"
+          }
+        }
+      },
+      "rows": 966,
+      "seed": 3101,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "SharePriceIncrease",
+      "raw_overlap": 0,
+      "removed": 0,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 0.6109222679343036,
+            "loss": 0.6109222679343036,
+            "prediction_sha256": "a67ff673403473705113f834759fd661e7c004ee6427108f56248f1413d5e706"
+          },
+          "cut": {
+            "clean": 0.6109222679343036,
+            "loss": 0.6109222679343036,
+            "prediction_sha256": "a67ff673403473705113f834759fd661e7c004ee6427108f56248f1413d5e706"
+          },
+          "forecast": {
+            "clean": 0.6109222679343036,
+            "loss": 0.6109222679343036,
+            "prediction_sha256": "a67ff673403473705113f834759fd661e7c004ee6427108f56248f1413d5e706"
+          },
+          "rank": {
+            "clean": 0.6109222679343036,
+            "loss": 0.6109222679343036,
+            "prediction_sha256": "a67ff673403473705113f834759fd661e7c004ee6427108f56248f1413d5e706"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 0.6109222679343036,
+            "loss": 0.6109222679343036,
+            "prediction_sha256": "a67ff673403473705113f834759fd661e7c004ee6427108f56248f1413d5e706"
+          },
+          "cut": {
+            "clean": 0.6109222679343036,
+            "loss": 0.6109222679343036,
+            "prediction_sha256": "a67ff673403473705113f834759fd661e7c004ee6427108f56248f1413d5e706"
+          },
+          "forecast": {
+            "clean": 0.6109222679343036,
+            "loss": 0.6109222679343036,
+            "prediction_sha256": "a67ff673403473705113f834759fd661e7c004ee6427108f56248f1413d5e706"
+          },
+          "rank": {
+            "clean": 0.6111991823521706,
+            "loss": 0.6111991823521706,
+            "prediction_sha256": "51a57ad822c69972898d946af3cb08af38bd073a0bddfc6e0c93faeb70bf50ec"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 0.6109222679343036,
+            "loss": 0.6109222679343036,
+            "prediction_sha256": "a67ff673403473705113f834759fd661e7c004ee6427108f56248f1413d5e706"
+          },
+          "cut": {
+            "clean": 0.6109222679343036,
+            "loss": 0.6109222679343036,
+            "prediction_sha256": "a67ff673403473705113f834759fd661e7c004ee6427108f56248f1413d5e706"
+          },
+          "forecast": {
+            "clean": 0.6109222679343036,
+            "loss": 0.6109222679343036,
+            "prediction_sha256": "a67ff673403473705113f834759fd661e7c004ee6427108f56248f1413d5e706"
+          },
+          "rank": {
+            "clean": 0.6109222679343036,
+            "loss": 0.6109222679343036,
+            "prediction_sha256": "a67ff673403473705113f834759fd661e7c004ee6427108f56248f1413d5e706"
+          }
+        }
+      },
+      "rows": 966,
+      "seed": 3102,
+      "transformed_overlap": 0
+    },
+    {
+      "name": "Tools",
+      "raw_overlap": 3,
+      "removed": 3,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.3617037086683603,
+            "loss": 1.349842641349715,
+            "prediction_sha256": "76ce83013a2812f10d2d276b281f3958c5797d5662ea7185aedfe76f7ee0d7c0"
+          },
+          "cut": {
+            "clean": 1.3664706621048999,
+            "loss": 1.345100021517303,
+            "prediction_sha256": "e464d3925839d470f8c0aea5abb754b96711fabae288c12652ec77827c47ecf4"
+          },
+          "forecast": {
+            "clean": 1.3617037086683603,
+            "loss": 1.349842641349715,
+            "prediction_sha256": "76ce83013a2812f10d2d276b281f3958c5797d5662ea7185aedfe76f7ee0d7c0"
+          },
+          "rank": {
+            "clean": 1.3617037086683603,
+            "loss": 1.349842641349715,
+            "prediction_sha256": "76ce83013a2812f10d2d276b281f3958c5797d5662ea7185aedfe76f7ee0d7c0"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.4850385263562202,
+            "loss": 1.4725720483754108,
+            "prediction_sha256": "63c3bf92dafcaa458410ababf02d95f7b5c5c29e13622d6038a3a885a2467069"
+          },
+          "cut": {
+            "clean": 1.3664706621048999,
+            "loss": 1.345100021517303,
+            "prediction_sha256": "e464d3925839d470f8c0aea5abb754b96711fabae288c12652ec77827c47ecf4"
+          },
+          "forecast": {
+            "clean": 1.4152179621322767,
+            "loss": 1.3950956524300338,
+            "prediction_sha256": "444029c7e3a8319fc09ceb0dc16de523e1d58973cedc9e62108e46386a35f224"
+          },
+          "rank": {
+            "clean": 1.4152179621322767,
+            "loss": 1.3950956524300338,
+            "prediction_sha256": "444029c7e3a8319fc09ceb0dc16de523e1d58973cedc9e62108e46386a35f224"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.3664706621048999,
+            "loss": 1.345100021517303,
+            "prediction_sha256": "e464d3925839d470f8c0aea5abb754b96711fabae288c12652ec77827c47ecf4"
+          },
+          "cut": {
+            "clean": 1.3664706621048999,
+            "loss": 1.345100021517303,
+            "prediction_sha256": "e464d3925839d470f8c0aea5abb754b96711fabae288c12652ec77827c47ecf4"
+          },
+          "forecast": {
+            "clean": 1.4152179621322767,
+            "loss": 1.3950956524300338,
+            "prediction_sha256": "444029c7e3a8319fc09ceb0dc16de523e1d58973cedc9e62108e46386a35f224"
+          },
+          "rank": {
+            "clean": 1.4152179621322767,
+            "loss": 1.3950956524300338,
+            "prediction_sha256": "444029c7e3a8319fc09ceb0dc16de523e1d58973cedc9e62108e46386a35f224"
+          }
+        }
+      },
+      "rows": 134,
+      "seed": 3101,
+      "transformed_overlap": 3
+    },
+    {
+      "name": "Tools",
+      "raw_overlap": 3,
+      "removed": 3,
+      "results": {
+        "16": {
+          "breadth": {
+            "clean": 1.3432579812140288,
+            "loss": 1.3250086314025535,
+            "prediction_sha256": "7316e5ed4cd7fd83ff69c3e26406c339669a1523f6bae25512c179e79017678a"
+          },
+          "cut": {
+            "clean": 1.3432579812140288,
+            "loss": 1.3250086314025535,
+            "prediction_sha256": "7316e5ed4cd7fd83ff69c3e26406c339669a1523f6bae25512c179e79017678a"
+          },
+          "forecast": {
+            "clean": 1.3408935492136693,
+            "loss": 1.3230470433125774,
+            "prediction_sha256": "ec10af46a339c452981a504cfb83f136efdd96b0d40ee58af609423eec8988f0"
+          },
+          "rank": {
+            "clean": 1.3408935492136693,
+            "loss": 1.3230470433125774,
+            "prediction_sha256": "ec10af46a339c452981a504cfb83f136efdd96b0d40ee58af609423eec8988f0"
+          }
+        },
+        "4": {
+          "breadth": {
+            "clean": 1.47703300934029,
+            "loss": 1.4659344276496724,
+            "prediction_sha256": "6487d4066019cd2af6ca13b47511fe12744fbddde2425bda02417e8215aa125e"
+          },
+          "cut": {
+            "clean": 1.3432579812140288,
+            "loss": 1.3250086314025535,
+            "prediction_sha256": "7316e5ed4cd7fd83ff69c3e26406c339669a1523f6bae25512c179e79017678a"
+          },
+          "forecast": {
+            "clean": 1.3432579812140288,
+            "loss": 1.3250086314025535,
+            "prediction_sha256": "7316e5ed4cd7fd83ff69c3e26406c339669a1523f6bae25512c179e79017678a"
+          },
+          "rank": {
+            "clean": 1.3432579812140288,
+            "loss": 1.3250086314025535,
+            "prediction_sha256": "7316e5ed4cd7fd83ff69c3e26406c339669a1523f6bae25512c179e79017678a"
+          }
+        },
+        "8": {
+          "breadth": {
+            "clean": 1.3432579812140288,
+            "loss": 1.3250086314025535,
+            "prediction_sha256": "7316e5ed4cd7fd83ff69c3e26406c339669a1523f6bae25512c179e79017678a"
+          },
+          "cut": {
+            "clean": 1.3432579812140288,
+            "loss": 1.3250086314025535,
+            "prediction_sha256": "7316e5ed4cd7fd83ff69c3e26406c339669a1523f6bae25512c179e79017678a"
+          },
+          "forecast": {
+            "clean": 1.3432579812140288,
+            "loss": 1.3250086314025535,
+            "prediction_sha256": "7316e5ed4cd7fd83ff69c3e26406c339669a1523f6bae25512c179e79017678a"
+          },
+          "rank": {
+            "clean": 1.3432579812140288,
+            "loss": 1.3250086314025535,
+            "prediction_sha256": "7316e5ed4cd7fd83ff69c3e26406c339669a1523f6bae25512c179e79017678a"
+          }
+        }
+      },
+      "rows": 134,
+      "seed": 3102,
+      "transformed_overlap": 3
+    }
+  ],
+  "selected": "ac091f6217d75a81402430179704cf3959dc9020e3f839e94839f8de91da23b5"
+}
