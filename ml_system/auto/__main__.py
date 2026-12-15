@@ -5,13 +5,20 @@ import json
 from pathlib import Path
 import sys
 
-from . import brief, identity, meter, tracker
+from . import brief, identity, meter, omissions, sources, tracker
 
 
 def main():
     cli = argparse.ArgumentParser(prog="python -m rigorml auto", description=__doc__)
     cmds = cli.add_subparsers(dest="action", required=True)
-    light = {"track": tracker, "brief": brief, "identity": identity, "meter": meter}
+    light = {
+        "track": tracker,
+        "brief": brief,
+        "identity": identity,
+        "meter": meter,
+        "sources": sources,
+        "review-code": omissions,
+    }
     # These commands also work in a bare Python checkout.
     if len(sys.argv) > 1 and sys.argv[1] in light:
         module = light[sys.argv[1]]
@@ -20,7 +27,18 @@ def main():
             return module.main(cli.parse_args())
         except (OSError, ValueError, TypeError, KeyError, TimeoutError) as e:
             cli.error(str(e))
-    from . import friction, information, knowledge, memory, mix, open_search, project, research
+    from . import (
+        friction,
+        information,
+        knowledge,
+        memory,
+        mix,
+        open_search,
+        pilot,
+        project,
+        research,
+        seasonal,
+    )
 
     actions = dict(
         **light,
@@ -28,6 +46,8 @@ def main():
         graph=knowledge,
         memory=memory,
         mix=mix,
+        pilot=pilot,
+        seasonal=seasonal,
         open=open_search,
         research=research,
         math=information,
@@ -51,7 +71,9 @@ def main():
         p.add_argument("card", type=Path)
     run.add_argument("--policy", choices=project.POLICIES, default="adaptive")
     run.add_argument("--stop-after-freeze", action="store_true")
-    run.add_argument("--skip-review", action="store_true", help="Skip post-selection catalog retrieval")
+    run.add_argument(
+        "--skip-review", action="store_true", help="Skip post-selection catalog retrieval"
+    )
     verify.add_argument("--expect", required=True)
     a = cli.parse_args()
     try:
@@ -65,7 +87,9 @@ def main():
         if a.action == "join":
             from .join import join
 
-            digest = join(a.book, a.tape, a.output, lag_ms=a.lag_ms, start_ms=a.start_ms, stop_ms=a.stop_ms)
+            digest = join(
+                a.book, a.tape, a.output, lag_ms=a.lag_ms, start_ms=a.start_ms, stop_ms=a.stop_ms
+            )
             print(json.dumps(dict(receipt=digest)))
             return
         card = json.loads(a.card.read_bytes())
@@ -82,7 +106,8 @@ def main():
         result = project.verify(a.root, a.data, card, ticket)
         print(
             json.dumps(
-                {k: result[k] for k in ("receipt", "selected", "check", "metric", "score")}, allow_nan=False
+                {k: result[k] for k in ("receipt", "selected", "check", "metric", "score")},
+                allow_nan=False,
             )
         )
     except (OSError, ValueError, TypeError, KeyError, TimeoutError) as e:

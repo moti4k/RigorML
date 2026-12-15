@@ -15,6 +15,8 @@ Start the independent and [research](../ml-research/references/fieldwork.md) bra
 
 Write a policy comparison into the plan. Besides the original and the selected recipe, include a strong fixed alternative. If studying transfer, reserve new source families and commit the exact mapping from observations to choices before viewing their grades. See the [two-wave study](../../benchmarks/system/REPAIR.md).
 
+[Review missing data](../../SOURCES.md) after error analysis. Propose a local explanation and a small permitted sample, check receipt time, then compare on the same eligible cases. Ask before spending or disclosing data.
+
 ## Budget for diagnosis
 
 For tabular tasks choose `iid`, `group` or `time` from the deployment unit. Budget three discovery fits, a reference, one trial per available family, an additive comparison for interactions and up to three post-selection checks. If the scoring rule is unsupported, use [Deep EDA](../../benchmarks/system/DEEP-EDA.md) as a source of hypotheses and keep the original evaluator decisive.

@@ -90,6 +90,25 @@ def render(root, card, choice, result):
                 else "Reserve new independent units. Repeat the weakest development slice against the same starter."
             ),
         ]
+    if review := result.get("data_review"):
+        rows += [
+            "",
+            "## What additional data would change the decision?",
+            "",
+            "Planned before scoring. " + review["caveat"],
+            "",
+            "| Source | Inventory | Next action | Matched check |",
+            "|---|---|---|---|",
+        ]
+        for item in review["proposals"]:
+            action = item["action"]
+            control = item["control"] if item["sample"] else "Excluded"
+            cells = (item["role"], item["match"], action.replace("_", " "), control)
+            rows.append("| " + " | ".join(map(text, cells)) + " |")
+        if hypothesis := review["hypothesis"]:
+            first = next(p for p in review["proposals"] if p["role"] == hypothesis["role"])
+            rows += ["", "**First sample.** " + text(first["sample"])]
+        rows += ["", review["permissions"]]
     rows += [
         "",
         "## Local reading list",

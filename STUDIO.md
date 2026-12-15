@@ -186,6 +186,8 @@ To test feedback, pass `--context context.json --memory history.jsonl` using the
 
 The interface groups runs around common evaluation settings, informed by [MLflow tracking](https://www.mlflow.org/docs/latest/ml/tracking) and [Ray task monitoring](https://docs.ray.io/en/latest/ray-observability/getting-started.html). It separates host saturation from job outcomes following [Grafana's monitoring guidance](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/) and treats [resource requests](https://docs.ray.io/en/latest/ray-core/scheduling/resources.html) as scheduling decisions. When testing strategies, compare actual executions with simulated fills and costs before interpreting returns. [QuantConnect reconciliation](https://www.quantconnect.com/docs/v2/cloud-platform/live-trading/reconciliation) describes a separate verification step.
 
+To test keyboard navigation, queue controls, responsive layouts and a read-only restart with a disposable workspace, install Playwright and its Chromium browser, then run `python -m benchmarks.system.studio.portable`. The command starts its own loopback server and leaves your active queue alone.
+
 ## Remote handoff
 
 The SSH probe above stays read-only. To release a specific project on another computer, first register its data and card **on that computer**. Install the same checkout and dependencies there. The receiving Studio worker enforces its own resource settings. Keep the queue on a private volume with enough headroom.

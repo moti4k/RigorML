@@ -7,7 +7,7 @@ from . import lessons, memory
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import numpy as np
-from . import inquiry, open_search as engine, strategies
+from . import inquiry, open_search as engine, sources, strategies
 from .seal import encode, load, save, sha
 
 
@@ -34,6 +34,7 @@ def version():
         lessons=sha(lessons.__file__),
         scheduling=sha(memory.__file__),
         inquiry=sha(inquiry.__file__),
+        sources=sha(sources.__file__),
         lenses=sha(strategies.__file__),
         grader=engine.sources(),
     )
@@ -89,6 +90,7 @@ def start(
             else []
         )
         context = inquiry.evidence(card, d, mode, topic, exclude, field)
+        context["data_review"] = sources.plan(card, sources.names(data), mode=mode)
         context["advisory_history"] = priorities
         context["schedule"] = memory.schedule(
             card,
@@ -114,6 +116,7 @@ def start(
         control=name,
         mode=mode,
         experiments=context["experiments"],
+        data_review=context["data_review"],
         schedule=context["schedule"],
         library=[r["id"] for r in context["library"]],
         lookups={k: v["status"] for k, v in context["leads"].items()},
@@ -206,6 +209,9 @@ def develop(root, data, expected, entries, ideas, *, field=None, topic=None):
         winner = choice["selected"]
         with np.load(folder / "grader" / "predictions.npz", allow_pickle=False) as bank:
             feedback = inquiry.errors(d, card, bank, winner)
+            feedback["data_review"] = sources.plan(
+                card, sources.names(data), mode=ctx["mode"], error=feedback
+            )
         if sha(data) != task["data"] or (root / "final.json").exists():
             raise ValueError("Changed input or closed study")
         item = dict(

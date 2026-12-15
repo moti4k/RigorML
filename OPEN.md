@@ -34,6 +34,8 @@ python -m rigorml auto brief "Replay passive fills" --purpose research --domain 
 
 Look at `decision.path` and `decision.contract`. For supported aligned metrics `decision.card_fields` contains partial fields to merge into [a project card](examples/auto/open.json). Complete the split, inputs, target and cost budget from the actual task. A name match alone cannot establish metric equivalence. Custom metrics keep their original evaluator, and `--native` keeps one even for a known metric. Market briefs stay in historical simulation. Use [the tracker](PROGRESS.md) with any trainer.
 
+[Review source gaps](SOURCES.md) from the brief or after inspecting development errors. Add a custom measurement with a mechanism, sample and control.
+
 ## Review and revise your model
 
 Use the [research workflow](RESEARCH.md) to lock an independent forecast, collect evidence, check a challenger, respond to its errors and close the study. Try the [real volatility example](RESEARCH.md#run-an-actual-experiment) or [compare the measured results](benchmarks/system/auto/STUDIES.md).

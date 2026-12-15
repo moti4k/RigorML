@@ -1,0 +1,537 @@
+{
+  "contest": "m5-forecasting-accuracy",
+  "files": [
+    {
+      "candidates": [
+        {
+          "comparison": "review_gap",
+          "mechanism": "group-transform",
+          "sites": [
+            {
+              "cell": 15,
+              "column": 25,
+              "end_line": 6,
+              "line": 6
+            },
+            {
+              "cell": 15,
+              "column": 25,
+              "end_line": 7,
+              "line": 7
+            },
+            {
+              "cell": 15,
+              "column": 25,
+              "end_line": 8,
+              "line": 8
+            },
+            {
+              "cell": 15,
+              "column": 26,
+              "end_line": 9,
+              "line": 9
+            },
+            {
+              "cell": 15,
+              "column": 29,
+              "end_line": 17,
+              "line": 17
+            },
+            {
+              "cell": 15,
+              "column": 28,
+              "end_line": 18,
+              "line": 18
+            },
+            {
+              "cell": 15,
+              "column": 54,
+              "end_line": 31,
+              "line": 31
+            },
+            {
+              "cell": 15,
+              "column": 56,
+              "end_line": 32,
+              "line": 32
+            },
+            {
+              "cell": 15,
+              "column": 56,
+              "end_line": 33,
+              "line": 33
+            },
+            {
+              "cell": 23,
+              "column": 36,
+              "end_line": 15,
+              "line": 15
+            },
+            {
+              "cell": 23,
+              "column": 38,
+              "end_line": 34,
+              "line": 34
+            },
+            {
+              "cell": 23,
+              "column": 38,
+              "end_line": 35,
+              "line": 35
+            },
+            {
+              "cell": 23,
+              "column": 28,
+              "end_line": 43,
+              "line": 43
+            },
+            {
+              "cell": 26,
+              "column": 37,
+              "end_line": 27,
+              "line": 27
+            },
+            {
+              "cell": 26,
+              "column": 36,
+              "end_line": 28,
+              "line": 28
+            }
+          ],
+          "test": "Check group boundaries and future leakage. Remove group features while preserving past-only inputs."
+        },
+        {
+          "comparison": "term_found",
+          "mechanism": "lagged-window",
+          "sites": [
+            {
+              "cell": 23,
+              "column": 90,
+              "end_line": 34,
+              "line": 34
+            },
+            {
+              "cell": 23,
+              "column": 90,
+              "end_line": 35,
+              "line": 35
+            },
+            {
+              "cell": 23,
+              "column": 80,
+              "end_line": 43,
+              "line": 43
+            }
+          ],
+          "test": "Compare a lag alone, a shifted rolling summary, and both at a known horizon. Check grouping and cutoff."
+        }
+      ],
+      "description": "notebook_markdown",
+      "file": 0,
+      "parsed": 22,
+      "prose_hash": "db15f6a5d18579fe955375c6497f34c9c7f1fee9d7ba036ab8781c1dd5a71676",
+      "rank": 1,
+      "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+      "sha256": "1cb75053374d17f19d5973827cc90c38c56d14f9be60c64457e3afbd000969a8",
+      "skipped": 0,
+      "source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A1/3.%20code/1.%20preprocessing/1.%20preprocessing.ipynb",
+      "status": "Static clues only. Review surrounding code and synonyms before claiming an omission or effect.",
+      "unparsed": []
+    },
+    {
+      "candidates": [
+        {
+          "comparison": "review_gap",
+          "mechanism": "group-transform",
+          "sites": [
+            {
+              "cell": 9,
+              "column": 23,
+              "end_line": 61,
+              "line": 61
+            },
+            {
+              "cell": 9,
+              "column": 23,
+              "end_line": 52,
+              "line": 52
+            }
+          ],
+          "test": "Check group boundaries and future leakage. Remove group features while preserving past-only inputs."
+        },
+        {
+          "comparison": "review_gap",
+          "mechanism": "lagged-window",
+          "sites": [
+            {
+              "cell": 9,
+              "column": 74,
+              "end_line": 61,
+              "line": 61
+            }
+          ],
+          "test": "Compare a lag alone, a shifted rolling summary, and both at a known horizon. Check grouping and cutoff."
+        },
+        {
+          "comparison": "review_gap",
+          "mechanism": "tweedie-objective",
+          "sites": [
+            {
+              "cell": 10,
+              "column": 33,
+              "end_line": 6,
+              "line": 6
+            }
+          ],
+          "test": "Keep rows and features fixed. Compare this loss against a squared-error model. Check target support and zeros."
+        }
+      ],
+      "description": "notebook_markdown",
+      "file": 1,
+      "parsed": 13,
+      "prose_hash": "d226f3de4ad1e4d7b5a51cdad0929276da92b6ff99d442d30860b6ca923f0513",
+      "rank": 1,
+      "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+      "sha256": "d46cf72b3c91a57e3d2b4e01d475f4f93cf2edcc3cdae5f4c946f6fc6ef2377a",
+      "skipped": 0,
+      "source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A1/3.%20code/3.%20predict/1-1.%20recursive_store_PREDICT.ipynb",
+      "status": "Static clues only. Review surrounding code and synonyms before claiming an omission or effect.",
+      "unparsed": []
+    },
+    {
+      "candidates": [
+        {
+          "comparison": "review_gap",
+          "mechanism": "tweedie-objective",
+          "sites": [
+            {
+              "cell": 15,
+              "column": 33,
+              "end_line": 5,
+              "line": 5
+            }
+          ],
+          "test": "Keep rows and features fixed. Compare this loss against a squared-error model. Check target support and zeros."
+        }
+      ],
+      "description": "notebook_markdown",
+      "file": 2,
+      "parsed": 13,
+      "prose_hash": "4c47ee1c50a156e9ae0f3cee3dc8c44d390fe181042c7545158287fd29fcc365",
+      "rank": 1,
+      "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+      "sha256": "83a91d3eabd6ad9b9d15f9d3be965d380dafaadcc0f18563a455213e3cbdef6e",
+      "skipped": 0,
+      "source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A1/3.%20code/2.%20train/2-1.%20nonrecursive_store_TRAIN.ipynb",
+      "status": "Static clues only. Review surrounding code and synonyms before claiming an omission or effect.",
+      "unparsed": []
+    },
+    {
+      "candidates": [],
+      "description": "notebook_markdown",
+      "file": 3,
+      "parsed": 9,
+      "prose_hash": "d226f3de4ad1e4d7b5a51cdad0929276da92b6ff99d442d30860b6ca923f0513",
+      "rank": 1,
+      "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+      "sha256": "5886a75db8a45db862aba79bf1d8f8e0804a1ab33f497550962e9439a3c3104a",
+      "skipped": 0,
+      "source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A1/3.%20code/3.%20predict/3-1.%20Final%20ensemble.ipynb",
+      "status": "Static clues only. Review surrounding code and synonyms before claiming an omission or effect.",
+      "unparsed": []
+    },
+    {
+      "candidates": [],
+      "description": "notebook_markdown",
+      "file": 4,
+      "parsed": 24,
+      "prose_hash": "d6df75b0291a980847468f02ce9cf53f4de9c1650b3de1002317da9ec307132d",
+      "rank": 2,
+      "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+      "sha256": "770f1392eaabec04659e0b194cd36e22cb7321aa48c56b2bb0e7c12488090117",
+      "skipped": 0,
+      "source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A2/m5-alignandsubmit.ipynb",
+      "status": "Static clues only. Review surrounding code and synonyms before claiming an omission or effect.",
+      "unparsed": []
+    },
+    {
+      "candidates": [
+        {
+          "comparison": "term_found",
+          "mechanism": "nbeats-ensemble",
+          "sites": [
+            {
+              "cell": 48,
+              "column": 14,
+              "end_line": 21,
+              "line": 3
+            }
+          ],
+          "test": "Compare the multi-model forecast to its individual members under a common compute cap."
+        }
+      ],
+      "description": "notebook_markdown",
+      "file": 5,
+      "parsed": 50,
+      "prose_hash": "6e3d4e737886038ed285301a7e18cfa9680564c8d3e783f6adf874f1e3dc5213",
+      "rank": 2,
+      "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+      "sha256": "a91bc5d86a7f0001ac54cda3bbfa26f167e063dc7e3ee45ce4e72237f73093aa",
+      "skipped": 11,
+      "source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A2/M5_NBEATS_TopLevel.ipynb",
+      "status": "Static clues only. Review surrounding code and synonyms before claiming an omission or effect.",
+      "unparsed": [
+        51
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "comparison": "review_gap",
+          "mechanism": "early-stopping",
+          "sites": [
+            {
+              "cell": 9,
+              "column": 50,
+              "end_line": 47,
+              "line": 47
+            }
+          ],
+          "test": "Use an inner validation window for stopping. Compare against a fixed training length on an outer split."
+        },
+        {
+          "comparison": "review_gap",
+          "mechanism": "tweedie-objective",
+          "sites": [
+            {
+              "cell": 7,
+              "column": 21,
+              "end_line": 6,
+              "line": 6
+            }
+          ],
+          "test": "Keep rows and features fixed. Compare this loss against a squared-error model. Check target support and zeros."
+        }
+      ],
+      "description": "notebook_markdown",
+      "file": 6,
+      "parsed": 10,
+      "prose_hash": "c3b77be8333169651cf22d7f9df50aca1e983b6eb49777384ae23d2844f36631",
+      "rank": 2,
+      "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+      "sha256": "5de5c9fe6f3e4aa36235143df76cccfa535faa23ba40575aba0ba71debfeead7",
+      "skipped": 0,
+      "source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A2/m5-final-XX.ipynb",
+      "status": "Static clues only. Review surrounding code and synonyms before claiming an omission or effect.",
+      "unparsed": []
+    },
+    {
+      "candidates": [
+        {
+          "comparison": "no_description",
+          "mechanism": "group-transform",
+          "sites": [
+            {
+              "cell": null,
+              "column": 33,
+              "end_line": 151,
+              "line": 151
+            },
+            {
+              "cell": null,
+              "column": 33,
+              "end_line": 152,
+              "line": 152
+            },
+            {
+              "cell": null,
+              "column": 33,
+              "end_line": 153,
+              "line": 153
+            },
+            {
+              "cell": null,
+              "column": 34,
+              "end_line": 154,
+              "line": 154
+            },
+            {
+              "cell": null,
+              "column": 37,
+              "end_line": 156,
+              "line": 156
+            },
+            {
+              "cell": null,
+              "column": 36,
+              "end_line": 157,
+              "line": 157
+            },
+            {
+              "cell": null,
+              "column": 64,
+              "end_line": 165,
+              "line": 164
+            },
+            {
+              "cell": null,
+              "column": 66,
+              "end_line": 167,
+              "line": 166
+            },
+            {
+              "cell": null,
+              "column": 66,
+              "end_line": 169,
+              "line": 168
+            },
+            {
+              "cell": null,
+              "column": 40,
+              "end_line": 289,
+              "line": 289
+            },
+            {
+              "cell": null,
+              "column": 62,
+              "end_line": 304,
+              "line": 303
+            },
+            {
+              "cell": null,
+              "column": 61,
+              "end_line": 306,
+              "line": 305
+            },
+            {
+              "cell": null,
+              "column": 49,
+              "end_line": 346,
+              "line": 346
+            },
+            {
+              "cell": null,
+              "column": 48,
+              "end_line": 348,
+              "line": 348
+            },
+            {
+              "cell": null,
+              "column": 39,
+              "end_line": 537,
+              "line": 536
+            },
+            {
+              "cell": null,
+              "column": 36,
+              "end_line": 314,
+              "line": 313
+            }
+          ],
+          "test": "Check group boundaries and future leakage. Remove group features while preserving past-only inputs."
+        },
+        {
+          "comparison": "no_description",
+          "mechanism": "lagged-window",
+          "sites": [
+            {
+              "cell": null,
+              "column": 26,
+              "end_line": 304,
+              "line": 304
+            },
+            {
+              "cell": null,
+              "column": 26,
+              "end_line": 306,
+              "line": 306
+            },
+            {
+              "cell": null,
+              "column": 34,
+              "end_line": 537,
+              "line": 537
+            },
+            {
+              "cell": null,
+              "column": 30,
+              "end_line": 314,
+              "line": 314
+            }
+          ],
+          "test": "Compare a lag alone, a shifted rolling summary, and both at a known horizon. Check grouping and cutoff."
+        },
+        {
+          "comparison": "no_description",
+          "mechanism": "tweedie-objective",
+          "sites": [
+            {
+              "cell": null,
+              "column": 25,
+              "end_line": 396,
+              "line": 396
+            }
+          ],
+          "test": "Keep rows and features fixed. Compare this loss against a squared-error model. Check target support and zeros."
+        }
+      ],
+      "description": "module_docstring",
+      "file": 7,
+      "parsed": 1,
+      "prose_hash": null,
+      "rank": 4,
+      "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+      "sha256": "2c4618c5394c4b6381e16fc9580e47b328801a4e8a9a9c12655b92541368b310",
+      "skipped": 0,
+      "source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A4/kaggle-m5a-4th/m5a_main.py",
+      "status": "Static clues only. Review surrounding code and synonyms before claiming an omission or effect.",
+      "unparsed": []
+    },
+    {
+      "candidates": [
+        {
+          "comparison": "no_description",
+          "mechanism": "mean-ratio",
+          "sites": [
+            {
+              "cell": 8,
+              "column": 13,
+              "end_line": 10,
+              "line": 10
+            }
+          ],
+          "test": "Check whether a ratio of means calibrates predictions. Fit on held development predictions, guard near zero and preserve an unscaled control."
+        }
+      ],
+      "description": "notebook_markdown",
+      "file": 8,
+      "parsed": 10,
+      "prose_hash": null,
+      "rank": 5,
+      "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+      "sha256": "8b82dc635ea03696fb5ac9dce4e92b1bce75a1e304640b2bf42ebc9588cbf8ff",
+      "skipped": 0,
+      "source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A5/4-compute-mean-error-factors.ipynb",
+      "status": "Static clues only. Review surrounding code and synonyms before claiming an omission or effect.",
+      "unparsed": []
+    },
+    {
+      "candidates": [],
+      "description": "notebook_markdown",
+      "file": 9,
+      "parsed": 11,
+      "prose_hash": null,
+      "rank": 5,
+      "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+      "sha256": "26ffb92e5c7adcd61f77e0be60dc1a2fec2658e4562c979865780182724f802c",
+      "skipped": 0,
+      "source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A5/5-apply-factors-m5.ipynb",
+      "status": "Static clues only. Review surrounding code and synonyms before claiming an omission or effect.",
+      "unparsed": []
+    }
+  ],
+  "roster": "8827c9d36e99c7a11802fa7006947233f5c04c126e93cdc3bf4ebbcaac9383ce",
+  "scanner": "e5d98af7d7a4de794d7bdd6c1be39e0feeaf8051e2d53722a1d0820442406ea5",
+  "schema": 1,
+  "scope": "Stored code compared with notebook Markdown or module docstring only."
+}

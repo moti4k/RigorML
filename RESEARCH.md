@@ -105,6 +105,8 @@ python -m rigorml auto research audit study data.csv --expect ROUND \
 
 Replace ROUND with the latest development receipt and repeat the same entries. The production and research policies use a paired lower bound and minimum relative gain on check data. Competition mode uses the margin. Selection is adaptive, so interpret the check bound as a screen. Repeated check access can overfit. Only the frozen comparison is primary. Outcome-conditioned slices diagnose failures after selection and cannot be used as live features. Replaying a completed audit verifies supplied predictions. For a refit, run the original trainer independently. After an audit opens, the workflow rejects new rounds. Preserve the result and obtain a fresh evaluation population.
 
+Inspect `errors.data_review` after each development round. [Test a proposed source](SOURCES.md) against its availability, realistic delay and the strongest local explanation on common units.
+
 ## Inspect evidence
 
 ```bash

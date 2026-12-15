@@ -6,7 +6,7 @@ from pathlib import Path
 from time import monotonic
 
 from .. import fieldwork
-from . import book, market
+from . import book, market, sources
 from .seal import encode, load, publish, save, sha, source
 
 DOMAINS = dict(
@@ -62,6 +62,7 @@ def plan(card, data="ready", *, policy="adaptive", review=True):
         domain=domain,
         policy=policy,
         review=review,
+        data_review=sources.plan(card),
         unit=card["unit"],
         known_at=card["known_at"],
         family=card["family"],
@@ -96,6 +97,7 @@ def implementation():
     return dict(
         core=source(),
         runner=sha(Path(__file__)),
+        sources=sha(sources.__file__),
         report=sha(here / "report.py"),
         reading=sha(here / "reading.py"),
     )
@@ -107,6 +109,7 @@ def progress(root, stage, index=0):
 
 def freeze(root, path, card, *, policy="adaptive", review=True):
     spec = plan(card, policy=policy, review=review)
+    spec["data_review"] = sources.plan(card, sources.names(path))
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     progress(root, "prepare")
     data = sha(path)
@@ -228,6 +231,7 @@ def verify(root, path, card, expect):
             check=choice["check"],
             score=score,
             sources=refs,
+            data_review=spec["data_review"],
             audit=audit,
         )
         files = {"summary.json": encode(report), "report.md": render(root, card, choice, report).encode()}

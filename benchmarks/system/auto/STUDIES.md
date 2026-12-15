@@ -115,6 +115,10 @@ The 43 outcomes outside the fit target deciles had RMSE 0.91786 for the selected
 
 [Twenty more tables under one CPU cap](compute/README.md) · The hybrid beat FLAML on 15 of 20 tasks, then on eight after changing the split seed. Both intervals include zero. Inspect time spent, the matched single-model control and the influence of one almost perfectly classified dataset.
 
+## 9 · Would more data help?
+
+[Air, weekly risk and rental demand](acquisition/README.md) · A peer signal depended on the observation delay. A seasonal correction helped in both rental periods. The risk comparison remained inconclusive.
+
 ## Reproduce
 
 From the repository root, recompute the comparisons in the core environment without running any candidate code.

@@ -2,7 +2,7 @@
 
 import json
 from pathlib import Path
-from . import routes, tracker
+from . import routes, sources, tracker
 from .. import fieldwork
 
 
@@ -10,6 +10,7 @@ def start(goal, data, domain, mode, *, purpose="general", metric=None, native=Fa
     job = fieldwork.plan(goal, data, domain, mode)
     route = routes.decide(domain, purpose, metric, native)
     job["decision"] = route
+    job["data_review"] = sources.plan(dict(domain=domain, goal=goal), mode=mode)
     plan = dict(
         independent="Keep the solver's own code or existing production model. Record assumptions and a prediction before retrieving solutions when blindness matters.",
         evidence="Research the data source, best known baselines, failure reports and analogous mechanisms. Record what you actually checked.",
@@ -133,6 +134,8 @@ def scaffold(job, root, limit=None, head_file=None):
     )
     if job["data"] != "ready":
         actions["inputs"] = job["acquisition"][0] + " " + actions["inputs"]
+    if (proposal := job.get("data_review", {}).get("hypothesis")):
+        actions["inputs"] += " " + proposal["test"]
     if job["mode"] == "blind":
         actions["sources"] = (
             "Check allowed task materials only. Record exclusions without opening outside solutions."

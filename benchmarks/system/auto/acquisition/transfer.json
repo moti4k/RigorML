@@ -1,0 +1,111 @@
+{
+  "files": {
+    "audit": {
+      "hash": "3cffb0877a462f7e6e38d895bcf6c82ab65cbf5f8ad4cc5fec3205bd3df9a1bc",
+      "hours": 4416,
+      "train": 13002
+    },
+    "check": {
+      "hash": "b03d7da597c54504a8bf7175b289f06dc42a191e63e163560215b7669bd242c8",
+      "hours": 4368,
+      "train": 8644
+    }
+  },
+  "panel": "cdec0bdecade8609418c4dc953520434f2ed0b3bdb2e8bb72fc49a2bb3775c8d",
+  "results": {
+    "audit": {
+      "rmse": {
+        "ab": 54.35359404675919,
+        "abc": 49.252983872902796,
+        "joint": 49.11729907271961,
+        "level": 61.0731030888158,
+        "local": 62.91769783608046,
+        "mask": 54.35761575630683,
+        "residual": 61.52150710091669,
+        "stale": 54.293627478605686,
+        "transport": 59.721852173087484,
+        "weather": 54.071006420435374
+      },
+      "transport": {
+        "block": 168,
+        "comparisons": 4,
+        "draws": 5000,
+        "gain": 5.100610173856417,
+        "interval": [
+          2.2186716592917683,
+          9.508062534976977
+        ],
+        "rows": 4376
+      },
+      "weather": {
+        "block": 168,
+        "comparisons": 4,
+        "draws": 5000,
+        "gain": 0.28660933587143944,
+        "interval": [
+          0.10443523341969674,
+          0.464738015433512
+        ],
+        "rows": 4376
+      }
+    },
+    "check": {
+      "rmse": {
+        "ab": 50.38891896612843,
+        "abc": 47.19007557602661,
+        "joint": 46.853526029522314,
+        "level": 53.63087840630615,
+        "local": 54.92780876429268,
+        "mask": 49.98533113899561,
+        "residual": 53.830636972709776,
+        "stale": 50.25103242583462,
+        "transport": 51.71518204995096,
+        "weather": 50.26536108595513
+      },
+      "transport": {
+        "block": 168,
+        "comparisons": 4,
+        "draws": 5000,
+        "gain": 3.1988433901017927,
+        "interval": [
+          1.931704787729443,
+          4.596205341166077
+        ],
+        "rows": 4358
+      },
+      "weather": {
+        "block": 168,
+        "comparisons": 4,
+        "draws": 5000,
+        "gain": -0.28002994695947336,
+        "interval": [
+          -0.5709238131480694,
+          -0.05857271475596014
+        ],
+        "rows": 4358
+      }
+    }
+  },
+  "source": {
+    "data": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+    "design": "0bc7040bb53c9d6bae06234f15e2f1a96e289de28c11f2b64fefcba4098158b4",
+    "engine": {
+      "files": {
+        "book.py": "42c6c0d9a1ed60a70b25c6d4b332e35faf90b5eb50b32af57495b4b10c423cfd",
+        "market.py": "4b5bb2e8360d3818b1cd0cb21021b75f6ab3622002221e5f893e400acd15497a",
+        "seal.py": "9cb8974a6af0cd4deec789499017758d5eb31ab51d55d49369243af3df376563"
+      },
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0"
+      }
+    },
+    "inventory": "e61f3bbc064679e56f764d1cfa7a6af4f4d77579b26fec4ceffc76230100509d",
+    "methods": "016a375e2f79f200e03d05d8b6ac3d29416fbc6f96283c94f3d33530b304f7c9",
+    "program": "6eda6edf7738b97ffcf5c2bafe7879f3b08ce9c52124901c5a34dce275efb438"
+  }
+}

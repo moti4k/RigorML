@@ -237,6 +237,18 @@ def errors(d, card, bank, winner):
         dict(units=len(part), score=value(d, card["domain"], loss[np.isin(ix, part)]))
         for part in np.array_split(np.arange(len(units)), min(4, len(units)))
     ]
+    # Descriptive, not a significance test. These rows already contributed to selection.
+    incomplete = d.x.iloc[d.check].isna().any(axis=1).to_numpy()
+    missing = None
+    if (card["domain"] != "ranking" and min(incomplete.sum(), (~incomplete).sum()) >= 12
+            and loss[incomplete].mean() > 1.25 * loss[~incomplete].mean()):
+        missing = dict(rows=int(incomplete.sum()), mean_loss=float(loss[incomplete].mean()),
+                       complete_mean_loss=float(loss[~incomplete].mean()))
+    late_decay = False
+    if d.timed and len(units) >= 48:
+        first = loss[np.isin(ix, np.arange(len(units) // 4))]
+        last = loss[ix >= len(units) - len(units) // 4]
+        late_decay = bool(last.mean() > 1.25 * first.mean())
     # Construct possible data tests from actual error concentration. No uploads or automatic purchase.
     if fraction > 0.5:
         need = "Check high-loss units for label revisions, rare regimes and missing sources. Compare targeted collection against equal-cost random collection."
@@ -249,6 +261,8 @@ def errors(d, card, bank, winner):
         order="time" if d.timed else "shuffled units",
         blocks=rows,
         top_unit_count=count,
+        missing=missing,
+        late_decay=late_decay,
         loss_share=fraction,
         acquisition_test=need,
         rights="Verify provenance, observation time, training rights and retention. Obtain permission before payment or disclosure.",

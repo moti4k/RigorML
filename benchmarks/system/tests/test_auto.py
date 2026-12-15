@@ -167,7 +167,10 @@ class Route(unittest.TestCase):
             summary = project.verify(self.root, self.path, CARD, ticket)
             self.assertEqual(summary, project.verify(self.root, self.path, CARD, ticket))
         self.assertEqual(summary["sources"], [])
-        self.assertIn("Quote simulation", (self.root / "report.md").read_text())
+        report = (self.root / "report.md").read_text()
+        self.assertIn("Quote simulation", report)
+        self.assertIn("What additional data", report)
+        self.assertIn("| book | hint | verify existing |", report)
         with (self.root / "actions.npz").open("ab") as f:
             f.write(b"x")
         with self.assertRaisesRegex(ValueError, "actions"):

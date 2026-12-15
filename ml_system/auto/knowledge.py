@@ -96,7 +96,9 @@ def graph(metric=None, exclude=(), panel=PANEL):
             relation,
             delta=avg,
             observations=len(values),
-            consistent=all(abs(v) <= 1e-10 if relation == "unchanged" else v * avg > 0 for v in values),
+            consistent=all(
+                abs(v) <= 1e-10 if relation == "unchanged" else v * avg > 0 for v in values
+            ),
         )
     return dict(
         schema=1,
@@ -112,8 +114,141 @@ def graph(metric=None, exclude=(), panel=PANEL):
     )
 
 
+def implementation(exclude=(), panel=PANEL):
+    """Trace implementation leads separately from measurements on new populations."""
+    from hashlib import sha256
+    from .seal import encode
+
+    base = panel / "acquisition"
+    reports, nodes, edges = {}, {}, []
+    skip = {item.casefold() for item in exclude}
+
+    def report(name):
+        path = base / name
+        raw = path.read_bytes()
+        reports[name] = sha256(raw).hexdigest()
+        doc = json.loads(raw)
+        if "panel" in doc:
+            payload = dict(source=doc["source"], files=doc["files"])
+            if sha256(encode(payload)).hexdigest() != doc["panel"]:
+                raise ValueError("Invalid acquisition receipt")
+        return doc
+
+    def add(key, kind, **props):
+        nodes[key] = dict(id=key, kind=kind, **props)
+        return key
+
+    def link(a, b, relation, **props):
+        edges.append(dict(source=a, target=b, relation=relation, **props))
+
+    if not skip.intersection({"m5", "m5-forecasting-accuracy", "m5-methods"}):
+        data = report("m5.json")
+        for f in data["files"]:
+            src = add(
+                f["sha256"],
+                "implementation",
+                contest=data["contest"],
+                url=f["source"],
+                rank=f["rank"],
+                provenance=f["rank_source"],
+                unparsed=f["unparsed"],
+            )
+            for c in f["candidates"]:
+                dest = add(c["mechanism"], "clue", test=c["test"])
+                link(
+                    src,
+                    dest,
+                    "static_clue",
+                    description=f["description"],
+                    comparison=c["comparison"],
+                    sites=c["sites"],
+                )
+
+        if not skip.intersection({"bike", "bike-sharing", "bike-sharing-dataset", "uci-275"}):
+            bike = report("transfer.json")
+            if bike["source"]["inventory"] != reports["m5.json"]:
+                raise ValueError("Implementation inventory changed")
+            key = add(
+                "seasonal-transport",
+                "hypothesis",
+                command="auto seasonal",
+                assumption="Nonnegative counts observed on a regular seasonal grid",
+                control="Seasonal median and lagged residual without rescaling",
+            )
+            link(key, "lagged-window", "inspired_by")
+            for phase, d in bike["results"].items():
+                task = add(
+                    "bike/" + phase,
+                    "task",
+                    family="bike",
+                    period=phase,
+                    metric="rmse",
+                    receipt=bike["panel"],
+                )
+                link(
+                    key,
+                    task,
+                    "measured",
+                    control=d["rmse"]["ab"],
+                    candidate=d["rmse"]["abc"],
+                    **d["transport"],
+                )
+                link(
+                    add(
+                        "past-weather",
+                        "hypothesis",
+                        control="Availability only above the lagged residual model",
+                    ),
+                    task,
+                    "measured",
+                    control=d["rmse"]["mask"],
+                    candidate=d["rmse"]["weather"],
+                    **d["weather"],
+                )
+
+    hidden = {
+        "air": {"air", "beijing", "uci-501"},
+        "risk": {"risk", "btc", "eth", "coinmetrics", "coin-metrics"},
+    }
+    allowed = {k for k, v in hidden.items() if not skip.intersection(v)}
+    if allowed:
+        runs = report("results.json")
+        for label, d in runs["results"].items():
+            family, phase = label.split("_")
+            if family not in allowed:
+                continue
+            task = add(
+                label, "task", family=family, period=phase, metric="rmse", receipt=runs["panel"]
+            )
+            key = add("peer", "hypothesis", control="Availability without the peer measurement")
+            s = d["scores"]
+            link(
+                key,
+                task,
+                "measured",
+                control=s["mask"],
+                candidate=s["peer"],
+                delayed=s["delayed"],
+                **d["primary"],
+            )
+    return dict(
+        schema=1,
+        nodes=list(nodes.values()),
+        edges=edges,
+        reports=reports,
+        scope="Historical development only. No blind use. Code clues are not effects. Positive gain means lower RMSE within the named population.",
+    )
+
+
 def bind(cmds):
-    t = cmds.add_parser("graph", help="Trace measured compositions to sources, controls and failures")
+    t = cmds.add_parser(
+        "graph", help="Trace measured compositions to sources, controls and failures"
+    )
+    t.add_argument(
+        "--implementation",
+        action="store_true",
+        help="Trace code clues to separate, matched experiments",
+    )
     t.add_argument("--exclude", action="append", default=[])
     t.add_argument(
         "--sources",
@@ -125,7 +260,11 @@ def bind(cmds):
 
 
 def main(a):
-    if a.sources or a.id:
+    if a.implementation:
+        if a.sources or a.id or a.metric:
+            raise ValueError("Use --implementation with optional --exclude only")
+        output = implementation(a.exclude)
+    elif a.sources or a.id:
         if a.metric:
             raise ValueError("Metric filtering applies to the composition graph only")
         from .trace import graph as provenance

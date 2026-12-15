@@ -96,6 +96,10 @@ class Research(unittest.TestCase):
             first = self.first(ticket)
         self.assertEqual(first["selected"], "second")
         self.assertNotIn("audit", first)
+        review = first["errors"]["data_review"]
+        self.assertEqual(review["boundary"], "blind")
+        self.assertIsNone(review["hypothesis"])
+        self.assertIsNone(review["follow_up"])
         with self.assertRaises(ValueError):
             self.first(ticket)
         with self.assertRaisesRegex(ValueError, "earlier"):
