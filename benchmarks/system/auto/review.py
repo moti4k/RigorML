@@ -14,7 +14,28 @@ def chart():
     data = path.read_bytes()
     if sha256(data).hexdigest() != RESULT:
         raise ValueError("Unexpected depth audit")
-    return summarize(json.loads(data))
+    result = summarize(json.loads(data))
+    file = path.with_name("prints.json").read_bytes()
+    if sha256(file).hexdigest() != "31430278823f7d3365b3a59841044d6f924418db453755b2a6f36a7de4bf611b":
+        raise ValueError("Unexpected trade study")
+    record = json.loads(file)
+    if (
+        record["lock"]["control"] != RESULT
+        or sha256(encode(record["lock"])).hexdigest() != record["receipt"]
+    ):
+        raise ValueError("Trade comparison receipt mismatch")
+    paired = record["paired"]
+    result["prints"] = dict(
+        joined=sum(r["joined"] for r in record["lock"]["statistics"]),
+        selected=record["selected"],
+        before=paired["control"],
+        after=paired["treatment"],
+        delta=paired["delta"],
+        late=paired["late_delta"],
+        wins=paired["positive_files"],
+        daily=[[s[k]["net_bps"] for k in ("before", "after")] for s in paired["sessions"]],
+    )
+    return result
 
 
 def summarize(row):

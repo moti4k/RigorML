@@ -142,6 +142,38 @@ function depthStudy(d) {
  <p class="fine">${t("Gaps and stale quotes remove clocks from the comparison. The four dates are shared across assets. Treat this as a descriptive result.", "Пробелы и устаревшие котировки исключают моменты из сравнения. Даты у активов общие. Это описательный результат.")}</p>
  </article></div>`;
 }
+function tradeStudy(r) {
+  if (!r) return "";
+  const base = t("Depth", "Стакан"),
+    extra = t("Depth + trades", "Стакан и сделки");
+  return `<div class="columns"><article class="pad"><div class="eyebrow">06 · ETH · ${t("Paired check", "Парная проверка")}</div>
+ <h2>${t("Did trade direction help?", "Помогло ли направление сделок?")}</h2>
+ <p>${t("Same tree settings and clocks. We added one feature, the past second of signed volume. The assumed feed delay was 250 ms.", "Тот же алгоритм, параметры и моменты решений. Добавили один признак — объём покупок за вычетом продаж за последнюю секунду. Задержка ленты принята равной 250 мс.")}</p>
+ <div id="tradeCosts">${table(
+   [t("Measure", "Условие"), base, t("+ Trades", "+ Сделки")],
+   [
+     [t("Actions", "Действия"), r.before.actions, r.after.actions],
+     ...[
+       ["net_bps", t("Net bp", "Итог, б. п.")],
+       ["late_net_bps", "750 " + t("ms", "мс")],
+       ["stress_fee_bps", t("Fee 2 bp", "Сбор 2 б. п.")],
+     ].map(([key, title]) => [title, sign(r.before[key], 6), sign(r.after[key], 6)]),
+   ],
+ )}</div>
+ <div class="note">${t("Loss fell on three of four files. The higher fee reversed the advantage. Both models lost on every file at the base fee, so the decision remains to abstain.", "Убыток снизился на трёх из четырёх файлов. При повышенной комиссии преимущество исчезло. С исходной комиссией обе модели убыточны на каждом файле. Система выбрала пропуск сделок.")}</div>
+ </article><article class="pad"><div class="eyebrow">${t("Cost sensitivity", "Чувствительность к издержкам")}</div><h2>${t("Net bp per matched clock", "Итог на сопоставимый момент, б. п.")}</h2>
+ ${plot(
+   "signed",
+   [base, extra].map((label, i) => ({ label, points: r.daily.map((v, k) => [k + 1, v[i]]) })),
+   {
+     axis: t("File · Mar 29, Apr 4, 5, 7", "Файл · 29 марта, 4, 5, 7 апреля"),
+     precision: 6,
+     compact: true,
+   },
+ )}
+ <p class="fine">${t("Reused periods. Same spread and fees. Signed volume uses", "Повторная проверка на тех же периодах с прежними издержками. Для расчёта использовано")} ${r.joined.toLocaleString(ru ? "ru-RU" : "en-US")} ${t("aggregate trade records across all nine files.", "агрегированных записей о сделках из девяти файлов.")}</p>
+ </article></div>`;
+}
 function studies() {
   if (!results) return;
   const { budget: b, participation: p } = results;
@@ -260,6 +292,7 @@ function priorStudies(overview) {
    [t("Day", "День"), ...models],
    w.held_days.map((day, i) => [day, ...models.map((k) => f(w.audit[k].by_day[i], 5))]),
  )}</details></article></div>` +
-      depthStudy(results.depth),
+      depthStudy(results.depth) +
+      tradeStudy(results.depth?.prints),
   );
 }

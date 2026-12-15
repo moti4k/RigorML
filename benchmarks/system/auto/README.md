@@ -59,6 +59,30 @@ python -m benchmarks.system.auto.panel grade .rigorml-runs/quotes --expect RECEI
 
 Only the first command needs network access. Remove `--download` to verify a local copy. Allow several GiB for original files and derived snapshots. Use the final hash from `freeze` on your machine. The published panel receipt starts with `a33c62b2c984`. `grade` checks the code and library versions, input hashes, all four stored decisions and a cold refit before grading. The public file contains aggregate measurements and hashes. The data and predictions stay local.
 
+## Adding trade volume
+
+[Follow-up design](TRADES.md) · [Binance public data](https://github.com/binance/binance-public-data#futures) · [Daily hashes](trades.sha256) · [Paired result](prints.json)
+
+We reused the ETH periods and the earlier tree because ETH had the most development actions. The archive contained 15,521,446 aggregate records. After aligning to the observed depth intervals, 11,971,830 records contributed to the signed increments. Every file passed its SHA-256 and within-file ID checks. The 250 ms trade-reporting lag is assumed. The base execution delay is independently set to 250 ms.
+
+| Same 32,287 matched clocks | Depth | Depth plus signed quantity | Difference |
+| --- | ---: | ---: | ---: |
+| Matched actions | 96 | 132 | +36 |
+| Net bp per clock | −0.006055 | −0.004742 | +0.001313 |
+| With 750 ms entry delay | −0.005632 | −0.004451 | +0.001181 |
+| With 2 bp per side | −0.015310 | −0.017034 | −0.001724 |
+
+The paired change was positive on three of four files. The first file deteriorated. At higher fees the mean change reversed. Both trees lost on every file at the base fee. The frozen policy abstained. The feature met the exploratory filter and needs confirmation on new dates with observed receipt times. These observations were previously inspected. A different number of actions also changes fee exposure, so the increment alone cannot be attributed to improved direction estimates.
+
+After preparing the panel above, use identical package versions and the same prepared ETH stream. Save the hash from the first command for the second.
+
+```bash
+python -m benchmarks.system.auto.prints freeze .rigorml-runs/quotes/ETHUSDT.parquet .rigorml-runs/tape .rigorml-runs/prints --download
+python -m benchmarks.system.auto.prints grade .rigorml-runs/prints --expect RECEIPT
+```
+
+The optional download reads the nine checksummed public futures archives. The run stops if the control input hash, the training populations, the evaluation clocks or a feature-independent control changes. [Adapt the join to your own data](../../../AUTO.md#join-your-own-trade-tape).
+
 ## Source census
 
 `python -m rigorml auto coverage` rechecks both the base archive and its supplement. It validates graph endpoints, notebook hashes, claims, cards and the paired ten-task development records. The [snapshot](coverage.json) separates 85,295 distinct normalized programs, 39,614 programs with a static dependency graph and 146 explicitly annotated solution graphs across 40 contests. The idea index exposes 414 notebook-derived entries. It does not expose every code graph as a reviewed idea.

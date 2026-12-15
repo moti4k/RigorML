@@ -1,0 +1,281 @@
+{
+  "lock": {
+    "control": "fd4023acb689a0baa1733975fcb414eddf5309ee582b28d56624a837533879a5",
+    "receipt": "82ff47170b51fe22acbb42521cc6f7cd444256ba35ce95d024fa4138c64c4d0f",
+    "source": {
+      "TRADES.md": "e2d0e023f4d9315901e165057bce4dd9f0d38dfb232bd30c78b2c2c590ed8d87",
+      "market.json": "9046683c3357569cd0389a6bbd0d4d549fe2ae6b670db9d095d260c06de00330",
+      "prints.py": "0ca16b9edc730b71a31b37f54b7f187237bbb1054f91739722147078ef8ff089",
+      "trades.py": "0142f081d5a574622aa7a2a488d7f47fc7f910a83dfc9d288e7b2e6466a1d69f",
+      "trades.sha256": "242595b63c07ed8a076c0714673e2f450c7d6ed609449e27b9b042f30a730182"
+    },
+    "statistics": [
+      {
+        "archive": 2504603,
+        "date": "2026-03-05",
+        "joined": 1537394,
+        "nonzero": 245234,
+        "quote_rows": 454151
+      },
+      {
+        "archive": 2135112,
+        "date": "2026-03-06",
+        "joined": 660965,
+        "nonzero": 155407,
+        "quote_rows": 353000
+      },
+      {
+        "archive": 2945725,
+        "date": "2026-03-16",
+        "joined": 2869025,
+        "nonzero": 516882,
+        "quote_rows": 816761
+      },
+      {
+        "archive": 2234911,
+        "date": "2026-03-19",
+        "joined": 2207509,
+        "nonzero": 426151,
+        "quote_rows": 813418
+      },
+      {
+        "archive": 1517062,
+        "date": "2026-03-27",
+        "joined": 1496335,
+        "nonzero": 360116,
+        "quote_rows": 817906
+      },
+      {
+        "archive": 840815,
+        "date": "2026-03-29",
+        "joined": 839254,
+        "nonzero": 253315,
+        "quote_rows": 824480
+      },
+      {
+        "archive": 363948,
+        "date": "2026-04-04",
+        "joined": 363287,
+        "nonzero": 185642,
+        "quote_rows": 776593
+      },
+      {
+        "archive": 831778,
+        "date": "2026-04-05",
+        "joined": 831243,
+        "nonzero": 274410,
+        "quote_rows": 805448
+      },
+      {
+        "archive": 2147492,
+        "date": "2026-04-07",
+        "joined": 1166818,
+        "nonzero": 300251,
+        "quote_rows": 655000
+      }
+    ]
+  },
+  "paired": {
+    "control": {
+      "actions": 96,
+      "gross_bps": -0.0029699284293992234,
+      "late_net_bps": -0.0056317664015503015,
+      "midpoint_bps": -0.0028198915348437085,
+      "net_bps": -0.006054915241598013,
+      "positive_sessions": 0,
+      "stress_fee_bps": -0.015309875678194383,
+      "unresolved": 0
+    },
+    "delta": 0.0013132366795954946,
+    "keep": true,
+    "late_delta": 0.0011811350238646414,
+    "positive_files": 3,
+    "sessions": [
+      {
+        "after": {
+          "actions": 57,
+          "break_even_fee_bps": 0.020254748053432456,
+          "gross_bps": 0.0002683809198429039,
+          "late_net_bps": -0.004676411637839119,
+          "midpoint_bps": 0.0006034140803859001,
+          "net_bps": -0.006356755051607083,
+          "stress_fee_bps": -0.02623216296595704,
+          "unresolved": 0
+        },
+        "before": {
+          "actions": 30,
+          "break_even_fee_bps": -0.274088832444696,
+          "gross_bps": -0.001911499985636112,
+          "late_net_bps": -0.004462310313919677,
+          "midpoint_bps": -0.0017362517662458511,
+          "net_bps": -0.005398508136582581,
+          "stress_fee_bps": -0.01585953258942199,
+          "unresolved": 0
+        },
+        "delta": -0.0009582469150245018,
+        "late_delta": -0.000214101323919442,
+        "matched": 8604
+      },
+      {
+        "after": {
+          "actions": 8,
+          "break_even_fee_bps": 0.34315982884344454,
+          "gross_bps": 0.0006576055913861621,
+          "late_net_bps": -0.001129811065482772,
+          "midpoint_bps": 0.0007040914265339487,
+          "net_bps": -0.0003005566643803388,
+          "stress_fee_bps": -0.0031750434316798405,
+          "unresolved": 0
+        },
+        "before": {
+          "actions": 6,
+          "break_even_fee_bps": -0.42226846193066875,
+          "gross_bps": -0.0006069497243642579,
+          "late_net_bps": -0.0025736375883101043,
+          "midpoint_bps": -0.0005721300237699252,
+          "net_bps": -0.0013256272708582599,
+          "stress_fee_bps": -0.003481659910340266,
+          "unresolved": 0
+        },
+        "delta": 0.0010250706064779212,
+        "late_delta": 0.0014438265228273323,
+        "matched": 8349
+      },
+      {
+        "after": {
+          "actions": 35,
+          "break_even_fee_bps": 0.20359451622306404,
+          "gross_bps": 0.0016709412592098769,
+          "late_net_bps": -0.002878204073565619,
+          "midpoint_bps": 0.0018705562103853008,
+          "net_bps": -0.002432659589693011,
+          "stress_fee_bps": -0.014743462136401677,
+          "unresolved": 0
+        },
+        "before": {
+          "actions": 23,
+          "break_even_fee_bps": -0.264859099959841,
+          "gross_bps": -0.0014285054977964254,
+          "late_net_bps": -0.002678319530138765,
+          "midpoint_bps": -0.00129792040131677,
+          "net_bps": -0.004125232735057711,
+          "stress_fee_bps": -0.012215414446841568,
+          "unresolved": 0
+        },
+        "delta": 0.0016925731453647,
+        "late_delta": -0.00019988454342685386,
+        "matched": 8529
+      },
+      {
+        "after": {
+          "actions": 32,
+          "break_even_fee_bps": -0.5501278760039491,
+          "gross_bps": -0.0051741047360601335,
+          "late_net_bps": -0.009118098733855133,
+          "midpoint_bps": -0.00494993122404609,
+          "net_bps": -0.009876742942329644,
+          "stress_fee_bps": -0.023984657561138174,
+          "unresolved": 0
+        },
+        "before": {
+          "actions": 37,
+          "break_even_fee_bps": -0.7294444551126222,
+          "gross_bps": -0.007932758509800098,
+          "late_net_bps": -0.012812798173832662,
+          "midpoint_bps": -0.007673263948042288,
+          "net_bps": -0.013370292823893503,
+          "stress_fee_bps": -0.029682895766173712,
+          "unresolved": 0
+        },
+        "delta": 0.0034935498815638587,
+        "late_delta": 0.0036946994399775293,
+        "matched": 6805
+      }
+    ],
+    "treatment": {
+      "actions": 132,
+      "gross_bps": -0.0006442942414052977,
+      "late_net_bps": -0.0044506313776856606,
+      "midpoint_bps": -0.00044296737668523514,
+      "net_bps": -0.004741678562002519,
+      "positive_sessions": 0,
+      "stress_fee_bps": -0.01703383152379418,
+      "unresolved": 0
+    }
+  },
+  "receipt": "0c2b72f5714fc355b3b750efe26d683cbdc4c30c5d41851d61fda2679b34c3c5",
+  "score": 0.0,
+  "scores": {
+    "average": {
+      "actions": 9,
+      "gross_bps": -0.00015689768382800922,
+      "late_net_bps": -0.000239642814475593,
+      "midpoint_bps": -0.0001421444222535275,
+      "net_bps": -0.0004649951398019536,
+      "positive_sessions": 0,
+      "stress_fee_bps": -0.001389287507723787,
+      "unresolved": 0
+    },
+    "flat": {
+      "actions": 0,
+      "gross_bps": 0.0,
+      "late_net_bps": 0.0,
+      "midpoint_bps": 0.0,
+      "net_bps": 0.0,
+      "positive_sessions": 0,
+      "stress_fee_bps": 0.0,
+      "unresolved": 0
+    },
+    "flow": {
+      "actions": 0,
+      "gross_bps": 0.0,
+      "late_net_bps": 0.0,
+      "midpoint_bps": 0.0,
+      "net_bps": 0.0,
+      "positive_sessions": 0,
+      "stress_fee_bps": 0.0,
+      "unresolved": 0
+    },
+    "linear": {
+      "actions": 0,
+      "gross_bps": 0.0,
+      "late_net_bps": 0.0,
+      "midpoint_bps": 0.0,
+      "net_bps": 0.0,
+      "positive_sessions": 0,
+      "stress_fee_bps": 0.0,
+      "unresolved": 0
+    },
+    "opposite": {
+      "actions": 13043,
+      "gross_bps": -0.13250532221493583,
+      "late_net_bps": -0.5051707653866822,
+      "midpoint_bps": -0.1126595011066164,
+      "net_bps": -0.5356706332259129,
+      "positive_sessions": 0,
+      "stress_fee_bps": -1.745166566258844,
+      "unresolved": 39
+    },
+    "queue": {
+      "actions": 13043,
+      "gross_bps": 0.09281367999829392,
+      "late_net_bps": -0.3406838946739211,
+      "midpoint_bps": 0.1126595011066164,
+      "net_bps": -0.31035164117747505,
+      "positive_sessions": 0,
+      "stress_fee_bps": -1.519847604704782,
+      "unresolved": 39
+    },
+    "tree": {
+      "actions": 132,
+      "gross_bps": -0.0006442942414052977,
+      "late_net_bps": -0.0044506313776856606,
+      "midpoint_bps": -0.00044296737668523514,
+      "net_bps": -0.004741678562002519,
+      "positive_sessions": 0,
+      "stress_fee_bps": -0.01703383152379418,
+      "unresolved": 0
+    }
+  },
+  "selected": "flat"
+}

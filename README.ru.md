@@ -81,7 +81,7 @@ python -m rigorml auto run .rigorml-runs/first .rigorml-runs/batches/train.csv e
 
 Для запуска в Studio используйте `python -m rigorml studio enqueue .rigorml-runs/batches/train.csv examples/arena/card.json --auto --name "Пример"` и запустите обработчик очереди из следующего раздела. Задать собственные лимиты можно командой `python -m rigorml studio config --mode custom --threads 2 --ram 4 --slots 1 --busy 75`. Значения задают условия старта работы. Операционная система может выделить процессу больше памяти.
 
-[Форматы и повторная проверка](AUTO.md) · [Семь запусков и разбор издержек на четырёх инструментах](benchmarks/system/auto/README.md) · [Проверка состава базы](benchmarks/system/auto/coverage.json)
+[Форматы и повторная проверка](AUTO.md) · [Как совместить стакан и сделки](AUTO.md#join-your-own-trade-tape) · [Семь запусков и разбор издержек на четырёх инструментах](benchmarks/system/auto/README.md) · [Проверка состава базы](benchmarks/system/auto/coverage.json)
 
 ## Следите за обучением
 

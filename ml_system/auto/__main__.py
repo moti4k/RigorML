@@ -14,6 +14,11 @@ def main():
     spec = cmds.add_parser("plan", help="Review a task and identify data requirements")
     spec.add_argument("card", type=Path)
     spec.add_argument("--data", choices=("ready", "thin", "missing"), default="ready")
+    merge = cmds.add_parser("join", help="Align signed trade volume with book clocks offline")
+    for key in ("book", "tape", "output"):
+        merge.add_argument(key, type=Path)
+    for key in ("lag-ms", "start-ms", "stop-ms"):
+        merge.add_argument("--" + key, type=int, required=True)
     run = cmds.add_parser("run", help="Use a new private directory and print the frozen receipt")
     verify = cmds.add_parser("verify", help="Refit and audit a frozen run, or verify its report")
     for p in (run, verify):
@@ -30,6 +35,12 @@ def main():
             from .coverage import inventory
 
             print(json.dumps(inventory(), indent=2, sort_keys=True))
+            return
+        if a.action == "join":
+            from .join import join
+
+            digest = join(a.book, a.tape, a.output, lag_ms=a.lag_ms, start_ms=a.start_ms, stop_ms=a.stop_ms)
+            print(json.dumps(dict(receipt=digest)))
             return
         card = json.loads(a.card.read_bytes())
         if a.action == "plan":

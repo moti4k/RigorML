@@ -56,7 +56,7 @@ Custom mode allows up to four concurrent jobs. Absolute caps apply across reserv
 
 **Resources** shows logical CPU readings on live hosts that provide them. **Runs** shows input bytes at registration and regular file sizes inside the managed job directory after completion. These measurements omit files elsewhere. The optional `--hourly-usd` flag on `enqueue` and `run` multiplies an explicit per-job rate by active wall hours. Leave it out for unknown pricing. Shared capacity, discounts and billing increments require a separate calculation.
 
-For a depth card, inspect the locked rule, matched opportunities, missing histories, unresolved decisions and fee and latency stresses. Market results stay out of paired Arena comparisons. Open **Studies** for the [four-instrument check](benchmarks/system/auto/README.md#five-second-order-book-check). The published v1.8.0 HTML contains the earlier four studies.
+For a depth card, inspect the locked rule, matched opportunities, missing histories, unresolved decisions and fee and latency stresses. Market results stay out of paired Arena comparisons. Open **Studies** for the [four-instrument check](benchmarks/system/auto/README.md#five-second-order-book-check). The [paired ETH study](benchmarks/system/auto/README.md#adding-trade-volume) shows how the conclusion changes under higher fees. The published v1.8.0 HTML contains the earlier four studies.
 
 ## Schedule local training
 
