@@ -1,0 +1,74 @@
+[
+  {
+    "name": "airfoil",
+    "task": 363612,
+    "dataset": 46904,
+    "target": "scaled-sound-pressure",
+    "source": "https://doi.org/10.24432/C5VW2C",
+    "label": "CC BY 4.0",
+    "sha256": {
+      "pq": "d98c8cf8b64d81cbd43aabd76222f4b54ae02f4cb2b67d4fb1c4ee9f309509d8",
+      "arff": "266eb71df63f999f5eb67967aa347932d51dba412e2a7930f09c1233829a450a"
+    }
+  },
+  {
+    "name": "fiat",
+    "task": 363615,
+    "dataset": 46907,
+    "target": "price",
+    "source": "https://www.kaggle.com/datasets/paolocons/another-fiat-500-dataset-1538-rows",
+    "label": "CC0: Public Domain",
+    "sha256": {
+      "pq": "fdef3ec544a9bf6c4c877afaa182af308a9e48ecbea9b37d22d9dc8fd6c1249e",
+      "arff": "b32663476ec1c81af3acd74ca0a7da597d660ad28cbabb14a12dbaeeeed86539"
+    }
+  },
+  {
+    "name": "concrete",
+    "task": 363625,
+    "dataset": 46917,
+    "target": "ConcreteCompressiveStrength",
+    "source": "https://doi.org/10.24432/C5PK67",
+    "label": "CC BY 4.0",
+    "sha256": {
+      "pq": "c5853f3c8e7e10524d81878cd2b0d61d8129242467a814187f4d015b4895df21",
+      "arff": "3f3a17de4d19bade7466313cd803f7a0f6c750dc9d54e4e77d183846b4b70a0f"
+    }
+  },
+  {
+    "name": "diamonds",
+    "task": 363631,
+    "dataset": 46923,
+    "target": "price",
+    "source": "https://github.com/tidyverse/ggplot2/blob/main/data-raw/diamonds.csv",
+    "label": "MIT License",
+    "sha256": {
+      "pq": "e0a0bbe26b698317d32f299c6df5a1042a915eb216483c6571dd99b8557e126a",
+      "arff": "1c6787392a313464d7715581f6edf94457b631cca24d37e7188edcf66f424853"
+    }
+  },
+  {
+    "name": "superconductivity",
+    "task": 363705,
+    "dataset": 46961,
+    "target": "critical_temp",
+    "source": "https://doi.org/10.24432/C53P47",
+    "label": "CC BY 4.0",
+    "sha256": {
+      "pq": "5dd5598eb8039c9ad2c485202769a7840b7f06babcbfc700aa2e0d4712d12426",
+      "arff": "6999c31011f7044479c4aae7c386f1ea42cd08936a85ca217aaae53a03ab8491"
+    }
+  },
+  {
+    "name": "wine",
+    "task": 363708,
+    "dataset": 46964,
+    "target": "median_wine_quality",
+    "source": "https://doi.org/10.24432/C56S3T",
+    "label": "CC BY 4.0",
+    "sha256": {
+      "pq": "d34509cc5ecaca4dfe35ea0eb72211f20aed8b88b6f727ab4a5d4bf4943277ee",
+      "arff": "a8d15a50fd2a7cfaf13bbe54ee2f91211a3a1406d9afb4e6642df68243250c15"
+    }
+  }
+]
