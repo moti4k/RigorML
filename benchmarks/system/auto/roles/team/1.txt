@@ -1,0 +1,31 @@
+import numpy as np
+from sklearn.preprocessing import StandardScaler, PolynomialFeatures
+from sklearn.linear_model import LassoCV, LogisticRegression
+from sklearn.model_selection import KFold
+
+def solve(task, X, y, Q):
+    if task == 'A':
+        def features(x):
+            a,b,c,d,u,v=x.T
+            t=np.arctan2(b,a); s=np.arctan2(d,c)
+            h=np.array([f(k*(s-t)) for k in range(1,7) for f in (np.sin,np.cos)]).T
+            z=np.column_stack((u,v,u*v,u*u,v*v,u**3,v**3))
+            w=np.array([f(i*t+j*s) for i in range(1,4) for j in range(-3,4) if i!=-j for f in (np.sin,np.cos)]).T
+            return np.column_stack((h,z,w,np.sin(s),np.cos(s),(h[:,:6,None]*z[:,None,:5]).reshape(len(x),-1)))
+        F,G=features(X),features(Q)
+        sc=StandardScaler().fit(F)
+        model=LassoCV(alphas=np.logspace(-3,-1,24),cv=KFold(5,shuffle=True,random_state=42),max_iter=4000)
+        return model.fit(sc.transform(F),y).predict(sc.transform(G))
+    def thermal(x):
+        a,b,c,d,e,f=x.T
+        return np.column_stack((a,b,d-c,e,f,c))
+    F,G=thermal(X),thermal(Q)
+    out=np.zeros(len(Q))
+    for degree,C,penalty,weight in [(1,1,'l2',.35),(2,.045,'l1',.4),(3,.035,'l1',.25)]:
+        poly=PolynomialFeatures(degree,include_bias=False)
+        H=poly.fit_transform(F)
+        sc=StandardScaler().fit(H)
+        m=LogisticRegression(C=C,penalty=penalty,solver='liblinear',max_iter=500,random_state=42)
+        m.fit(sc.transform(H),y)
+        out+=weight*m.predict_proba(sc.transform(poly.transform(G)))[:,1]
+    return np.clip(out,1e-6,1-1e-6)

@@ -6,6 +6,8 @@
 
 [Study 07](OPEN.md) compares a conservative choice, direct selection, original kernel models and mixtures. Its 16 datasets and 48 splits are separate from the seven workflow checks below. [Bring a custom forecast](../../../OPEN.md) or inspect the experiments with `python -m rigorml auto graph`.
 
+[One researcher or a team?](roles/README.md) compares a continuing Codex session with two independent specialists and a lead under matched caps. [The shorter entry skill](forward/README.md) has a separate three-task pilot.
+
 ## Seven workflow checks
 
 We froze all seven choices before scoring the batch. Four steps were common to every run. Declare the unit and split, screen alternatives, save the selected forecasts, then retrain and compare the predictions before reporting. A repeat verification produced the same result file. The cap was three trials per task except five for the factory case, for a total of 23. The starter can itself be a selected model or blend. These are engineering checks on familiar inputs.

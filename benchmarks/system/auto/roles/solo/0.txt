@@ -1,0 +1,22 @@
+import numpy as np
+from sklearn.linear_model import Ridge, LogisticRegression
+from sklearn.preprocessing import PolynomialFeatures
+
+def solve(task, X, y, Q):
+    if task == 'A':
+        def features(Z):
+            a,b,c,d,u,v = Z.T
+            t = np.arctan2(a*d-b*c,a*c+b*d)
+            h = np.column_stack([f(k*t) for k in range(1,7) for f in (np.sin,np.cos)])
+            p = PolynomialFeatures(3,include_bias=False).fit_transform(Z[:,4:])
+            r,s = np.hypot(a,b)-1,np.hypot(c,d)-1
+            return np.column_stack([h,p,h[:,:6]*u[:,None],h[:,:6]*v[:,None],r,s,h[:,:4]*r[:,None],h[:,:4]*s[:,None]])
+        return Ridge(alpha=4).fit(features(X),y).predict(features(Q))
+    def features(Z):
+        a,b,c,d,e,f = Z.T
+        z = np.column_stack([a,b,d-c,e])
+        cross = np.column_stack([z[:,i]*z[:,j] for i in range(4) for j in range(i)])
+        hinges = np.column_stack([np.maximum(z-t,0) for t in (-1,0,1)])
+        return np.column_stack([z,0.45*cross,0.55*hinges,0.2*c,0.2*f])
+    model = LogisticRegression(C=0.25,max_iter=400,tol=1e-8,random_state=42)
+    return model.fit(features(X),y).predict_proba(features(Q))[:,1]

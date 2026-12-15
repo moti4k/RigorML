@@ -1,0 +1,290 @@
+{
+  "registration": "6e2f22cfe5758da8e55f697f449bc6d52b8331f049056e7acd3b86eb65a78a5d",
+  "arms": {
+    "plain": [
+      {
+        "thread": "d6f4f7790c02270e25c10af9afd95ac89b3d301d7e51e6089c5e9ca08846ace0",
+        "usage": {
+          "input_tokens": 10472,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 399,
+          "reasoning_output_tokens": 16
+        },
+        "seconds": 13.4971,
+        "prompt": "240eab069602f5b0f6d065b594a7b675b7b7bc8ea1969b59580e15408dde3539",
+        "source": "b72435e3ca7ed6e974baef3e690b9d1ed94e40721bee278dd9e4cdf5afc9478e",
+        "round": 0,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "profile": "ca63ec10aaf020c0d83141c9a3a6d2d110d28f515bf39da25f5f00ea7a79e9e1",
+        "evaluation": {
+          "source": "b72435e3ca7ed6e974baef3e690b9d1ed94e40721bee278dd9e4cdf5afc9478e",
+          "stage": "check",
+          "A": {
+            "elapsed_s": 1.52328,
+            "cpu_s": 1.48369,
+            "score": 0.23146129166397544
+          },
+          "B": {
+            "elapsed_s": 1.52372,
+            "cpu_s": 1.48848,
+            "score": 0.4429627999663001
+          }
+        }
+      },
+      {
+        "thread": "d6f4f7790c02270e25c10af9afd95ac89b3d301d7e51e6089c5e9ca08846ace0",
+        "usage": {
+          "input_tokens": 21407,
+          "cached_input_tokens": 10469,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 880,
+          "reasoning_output_tokens": 49
+        },
+        "seconds": 14.6914,
+        "prompt": "d333238334fe60ddd436935c006c8dee3f8406035efa89b716d91ed2b976f691",
+        "source": "3eb0f7cb98cfee6a8beb0cf9a2bd5693a3043b8b2ee176d27059f40a7505b151",
+        "round": 1,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "profile": "ca63ec10aaf020c0d83141c9a3a6d2d110d28f515bf39da25f5f00ea7a79e9e1",
+        "evaluation": {
+          "source": "3eb0f7cb98cfee6a8beb0cf9a2bd5693a3043b8b2ee176d27059f40a7505b151",
+          "stage": "check",
+          "A": {
+            "elapsed_s": 1.52362,
+            "cpu_s": 1.49189,
+            "score": 0.2494383916058974
+          },
+          "B": {
+            "elapsed_s": 1.52383,
+            "cpu_s": 1.47852,
+            "score": 0.43965258920833666
+          }
+        }
+      },
+      {
+        "thread": "d6f4f7790c02270e25c10af9afd95ac89b3d301d7e51e6089c5e9ca08846ace0",
+        "usage": {
+          "input_tokens": 32889,
+          "cached_input_tokens": 21401,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1331,
+          "reasoning_output_tokens": 70
+        },
+        "seconds": 14.1309,
+        "prompt": "01691774a5f7fafbb196f47654e105841f5c44aebfd41e0f27733068685dcf33",
+        "source": "4b3f518b94c3bb09302b7efdf1c127746331f35870b29aa4437c0bcd02e81abf",
+        "round": 2,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "profile": "ca63ec10aaf020c0d83141c9a3a6d2d110d28f515bf39da25f5f00ea7a79e9e1",
+        "evaluation": {
+          "source": "4b3f518b94c3bb09302b7efdf1c127746331f35870b29aa4437c0bcd02e81abf",
+          "stage": "audit",
+          "A": {
+            "elapsed_s": 1.5237,
+            "cpu_s": 1.47662,
+            "score": 0.24737137078309282
+          },
+          "B": {
+            "elapsed_s": 1.52376,
+            "cpu_s": 1.49291,
+            "score": 0.4701059240859067
+          }
+        }
+      }
+    ],
+    "solo": [
+      {
+        "thread": "66915ea514324c45d15c3d43fcd6c8f1d3c926907add0b622258f54868cb490e",
+        "usage": {
+          "input_tokens": 10941,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 471,
+          "reasoning_output_tokens": 56
+        },
+        "seconds": 14.715,
+        "prompt": "1070247799be439780525113740d7e9ed01d860cd1e840d84d1e89ab65992994",
+        "source": "22c5bb976859c6148c9146831a812999a4e6c1b8012859e8f672f3297f8c7f33",
+        "round": 0,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "profile": "ca63ec10aaf020c0d83141c9a3a6d2d110d28f515bf39da25f5f00ea7a79e9e1",
+        "evaluation": {
+          "source": "22c5bb976859c6148c9146831a812999a4e6c1b8012859e8f672f3297f8c7f33",
+          "stage": "check",
+          "A": {
+            "elapsed_s": 1.57396,
+            "cpu_s": 1.52619,
+            "score": 0.22884226808823807
+          },
+          "B": {
+            "elapsed_s": 1.52365,
+            "cpu_s": 1.47784,
+            "score": 0.43881607000712214
+          }
+        }
+      },
+      {
+        "thread": "66915ea514324c45d15c3d43fcd6c8f1d3c926907add0b622258f54868cb490e",
+        "usage": {
+          "input_tokens": 22417,
+          "cached_input_tokens": 10938,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1049,
+          "reasoning_output_tokens": 97
+        },
+        "seconds": 16.9348,
+        "prompt": "e7cb7de143577fac206805fd6238a6531dedff2d4d8d60b1407ac5b35787f912",
+        "source": "88a550addad0c3868f16f3fe29c63b0051f8f25a6df4762a3c24df5a4baf4ddb",
+        "round": 1,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "profile": "ca63ec10aaf020c0d83141c9a3a6d2d110d28f515bf39da25f5f00ea7a79e9e1",
+        "evaluation": {
+          "source": "88a550addad0c3868f16f3fe29c63b0051f8f25a6df4762a3c24df5a4baf4ddb",
+          "stage": "check",
+          "A": {
+            "elapsed_s": 1.52346,
+            "cpu_s": 1.48714,
+            "score": 0.22585488505557338
+          },
+          "B": {
+            "elapsed_s": 1.52385,
+            "cpu_s": 1.48487,
+            "score": 0.4398906184444556
+          }
+        }
+      },
+      {
+        "thread": "66915ea514324c45d15c3d43fcd6c8f1d3c926907add0b622258f54868cb490e",
+        "usage": {
+          "input_tokens": 34537,
+          "cached_input_tokens": 22411,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1534,
+          "reasoning_output_tokens": 115
+        },
+        "seconds": 15.3639,
+        "prompt": "b224b144182eb18a68629c77dbd2cc71fcc84f222a6315971c409e3935e034f2",
+        "source": "a01918ae3712f9a4f74b00e939324ca68af3ccdc445c12b891e769e5436dd642",
+        "round": 2,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "profile": "ca63ec10aaf020c0d83141c9a3a6d2d110d28f515bf39da25f5f00ea7a79e9e1",
+        "evaluation": {
+          "source": "a01918ae3712f9a4f74b00e939324ca68af3ccdc445c12b891e769e5436dd642",
+          "stage": "audit",
+          "A": {
+            "elapsed_s": 1.5236,
+            "cpu_s": 1.48189,
+            "score": 0.2634128723684106
+          },
+          "B": {
+            "elapsed_s": 1.52384,
+            "cpu_s": 1.48291,
+            "score": 0.4704396960491944
+          }
+        }
+      }
+    ],
+    "team": [
+      {
+        "thread": "2e73df26da900f6f761f8c0ab9801a824d3c49613c6dffeb1ba857fe9e849b19",
+        "usage": {
+          "input_tokens": 10941,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 564,
+          "reasoning_output_tokens": 58
+        },
+        "seconds": 16.0981,
+        "prompt": "01da1f35a78a8c028b234d53308e926abfd18d17bfbc2e5cbcc5dcdcc5acb9e3",
+        "source": "88e68fa391d51a54b998eb027de9f5dd7e0c8f8409f88a2d35011535caf4d245",
+        "round": 0,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "profile": "ca63ec10aaf020c0d83141c9a3a6d2d110d28f515bf39da25f5f00ea7a79e9e1",
+        "evaluation": {
+          "source": "88e68fa391d51a54b998eb027de9f5dd7e0c8f8409f88a2d35011535caf4d245",
+          "stage": "check",
+          "A": {
+            "elapsed_s": 1.57393,
+            "cpu_s": 1.55119,
+            "score": 0.22648000799387283
+          },
+          "B": {
+            "elapsed_s": 1.67477,
+            "cpu_s": 1.65093,
+            "score": 0.44416687513418
+          }
+        }
+      },
+      {
+        "thread": "bbe4261e72e22325cdee48fcb49b2a152e058309b0f4118977581c440288df2f",
+        "usage": {
+          "input_tokens": 10945,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 585,
+          "reasoning_output_tokens": 43
+        },
+        "seconds": 17.6027,
+        "prompt": "3706ddde1cf6dff3ec1b8c15631cfed3fdb88f79761c7b050114d153b4e1fab3",
+        "source": "dd29f63f48533caba2dfedb4d8cfcec384f46027dd3ebb41e5e223f143fc71b9",
+        "round": 1,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "profile": "ca63ec10aaf020c0d83141c9a3a6d2d110d28f515bf39da25f5f00ea7a79e9e1",
+        "evaluation": {
+          "source": "dd29f63f48533caba2dfedb4d8cfcec384f46027dd3ebb41e5e223f143fc71b9",
+          "stage": "check",
+          "A": {
+            "elapsed_s": 1.52368,
+            "cpu_s": 1.49249,
+            "score": 0.24983462749647908
+          },
+          "B": {
+            "elapsed_s": 1.52364,
+            "cpu_s": 1.48323,
+            "score": 0.44129068325354365
+          }
+        }
+      },
+      {
+        "thread": "65e7dbd844873cb563e73501c7a4ecdd744695ee0b291b9d0fbc35724f251480",
+        "usage": {
+          "input_tokens": 12055,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 494,
+          "reasoning_output_tokens": 0
+        },
+        "seconds": 15.1055,
+        "prompt": "199ea454a322f4f6c1fbff8e7dedcfe8e0c230523e98e966607a5a7ae7dd80c8",
+        "source": "a27c0b9b5878e30247afb8928d2c3aef6d10cfb382afea5790bb12f41eff275a",
+        "round": 2,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "profile": "ca63ec10aaf020c0d83141c9a3a6d2d110d28f515bf39da25f5f00ea7a79e9e1",
+        "evaluation": {
+          "source": "a27c0b9b5878e30247afb8928d2c3aef6d10cfb382afea5790bb12f41eff275a",
+          "stage": "audit",
+          "A": {
+            "elapsed_s": 1.52357,
+            "cpu_s": 1.48212,
+            "score": 0.26089149880993523
+          },
+          "B": {
+            "elapsed_s": 1.52427,
+            "cpu_s": 1.48955,
+            "score": 0.4776110846739829
+          }
+        }
+      }
+    ]
+  }
+}

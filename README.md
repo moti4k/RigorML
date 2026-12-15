@@ -126,6 +126,8 @@ Open `.rigorml-runs/eda/report.html`. Use **Error groups** to find repeated fail
 
 ## Compare models
 
+For research teams, [audit solo and specialist budgets](benchmarks/system/auto/roles/README.md) before comparing scores. The offline meter counts resumed context, separate sessions, failed evaluations and CPU time.
+
 [Lab Arena](benchmarks/system/ARENA.md) trains several starting models, tries changes and locks its choice before scoring. The [task card](examples/arena/card.json) sets the target, available features, metric and budget.
 
 ```bash

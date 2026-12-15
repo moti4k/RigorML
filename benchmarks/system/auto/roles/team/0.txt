@@ -1,0 +1,25 @@
+import numpy as np
+from sklearn.linear_model import RidgeCV, LogisticRegressionCV
+from sklearn.preprocessing import SplineTransformer
+
+def solve(task, X, y, Q):
+    n = len(X)
+    a,b,c,d,u,v = np.vstack((X,Q)).T
+    if task == 'A':
+        t = np.arctan2(a*d-b*c,a*c+b*d)
+        H = np.column_stack([f(k*t) for k in range(1,9) for f in (np.sin,np.cos)])
+        U = np.column_stack((u,v,u*v,u*u-1,v*v-1,np.tanh(u),np.tanh(v)))
+        R = np.column_stack((np.hypot(a,b),np.hypot(c,d)))
+        R = R-R[:n].mean(0)
+        Z = np.column_stack((H/np.repeat(np.arange(1,9)**1.5,2),U,.2*R))
+        Z = np.column_stack((Z,*[H[:,:6]*w[:,None]*.35 for w in (u,v,u*v)]))
+        model = RidgeCV(alphas=np.logspace(-3,2,16))
+        return model.fit(Z[:n],y).predict(Z[n:])
+    W = np.column_stack((a,b,d-c,u,v,c))
+    S = SplineTransformer(n_knots=6,degree=3,knots='quantile',extrapolation='linear',include_bias=False)
+    S.fit(W[:n])
+    P = S.transform(W)
+    I = np.column_stack([W[:,i]*W[:,j] for i in range(5) for j in range(i)])
+    Z = np.column_stack((W[:,:4],.4*W[:,4:],1.5*P,.35*I))
+    model = LogisticRegressionCV(Cs=np.logspace(-2,1.5,9),cv=5,scoring='neg_log_loss',max_iter=400,random_state=42)
+    return model.fit(Z[:n],y).predict_proba(Z[n:])[:,1]

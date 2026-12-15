@@ -1,0 +1,21 @@
+{
+  "registration": "092592ef1f9337334e6858ce80046c28bb57082426a8598ec95778ffb2b997f1",
+  "status": "incomplete",
+  "effort": "high",
+  "eligibility": false,
+  "plain": {
+    "reason": "timeout",
+    "seconds": 240.02002995800012,
+    "tokens": null
+  },
+  "solo": {
+    "reason": "timeout",
+    "seconds": 240.02097112499996,
+    "tokens": null
+  },
+  "team": {
+    "seconds": 140.1271,
+    "tokens": 15210,
+    "source": "6f78df24779562b0a3e2326698e1e1ceda29a645a6ac801da526b8422275be99"
+  }
+}

@@ -1,0 +1,26 @@
+import numpy as np
+from sklearn.linear_model import Ridge, LogisticRegression
+from sklearn.preprocessing import StandardScaler
+
+def solve(task, X, y, Q):
+    def features(M):
+        a,b,c,d,e,f=M.T
+        if task=='A':
+            t=np.arctan2(a*d-b*c,a*c+b*d)
+            h=[g(k*t) for k in range(1,7) for g in (np.sin,np.cos)]
+            u=[e,f,e*f,e**2,f**2,e**3,f**3,np.tanh(e),np.tanh(f)]
+            r=np.hypot(a,b)
+            s=np.hypot(c,d)
+            return np.column_stack(h+u+[v*w for v in h[:6] for w in u[:5]]+[r,s,r*s,r-s])
+        z=d-c
+        v=[a,b,z,e,f]
+        h=[np.maximum(x-k,0) for x in v for k in (-1,0,1)]
+        p=[x*w for i,x in enumerate(v) for w in v[i+1:]]
+        return np.column_stack(v+[c]+h+p)
+    scaler=StandardScaler()
+    A=scaler.fit_transform(features(X))
+    B=scaler.transform(features(Q))
+    if task=='A':
+        return Ridge(alpha=2).fit(A,y).predict(B)
+    model=LogisticRegression(C=0.15,max_iter=500,random_state=42)
+    return model.fit(A,y).predict_proba(B)[:,1]

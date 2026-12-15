@@ -1,0 +1,59 @@
+{
+  "arms": [
+    "plain",
+    "solo",
+    "team"
+  ],
+  "order": [
+    [
+      "solo",
+      "team",
+      "plain"
+    ],
+    [
+      "team",
+      "plain",
+      "solo"
+    ],
+    [
+      "plain",
+      "solo",
+      "team"
+    ]
+  ],
+  "limits": {
+    "calls": 3,
+    "tokens": 72000,
+    "output_tokens": 18000,
+    "wall_seconds_per_call": 240,
+    "validation_panels": 4,
+    "audit_panels": 2,
+    "cpu_seconds_per_panel": 15,
+    "wall_seconds_per_panel": 25
+  },
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "skill": "157f38348539730dba18efaca2fa6c650261a806b2ab69b8881374b05c7eafde",
+  "files": {
+    "design.py": "7bd7490dd9eb4aee41c0b494a74456387f17f47d439ebcbc9881d058ae0fad82",
+    "tasks.py": "fdf44df6c632bdd48d09b103a80c50095e20d2ad1115d538a3b7bd9a9cc43e29",
+    "runner.py": "ee4770cc959432576dcf10758d7ee04ac8d826361b4c399fffcca1569c33c23f"
+  },
+  "metrics": {
+    "A": "rmse",
+    "B": "log_loss"
+  },
+  "primary": [
+    "solo",
+    "team"
+  ],
+  "draws": 2000,
+  "seed": 81,
+  "tolerance": 1e-08,
+  "resample_unit": "lot",
+  "cohort": "Fresh lots, low effort after a timeout in the high-effort feasibility round",
+  "policy": "No retries. Count failed arms. Freeze every final before any grading. No pooled task score. Token eligibility is checked after each call, including cached inputs. Require all calls to comply and both valid final predictions. Keep unsuccessful checks.",
+  "profile": "ca63ec10aaf020c0d83141c9a3a6d2d110d28f515bf39da25f5f00ea7a79e9e1",
+  "cli": "codex-cli 0.177.4",
+  "collector": "5a2d6def156182cd3883933ad76802d36f3b1d2ad460a7762273e30b918fef3d"
+}

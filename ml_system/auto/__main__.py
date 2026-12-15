@@ -5,14 +5,14 @@ import json
 from pathlib import Path
 import sys
 
-from . import brief, identity, tracker
+from . import brief, identity, meter, tracker
 
 
 def main():
     cli = argparse.ArgumentParser(prog="python -m rigorml auto", description=__doc__)
     cmds = cli.add_subparsers(dest="action", required=True)
-    light = {"track": tracker, "brief": brief, "identity": identity}
-    # These three commands also work in a bare Python checkout.
+    light = {"track": tracker, "brief": brief, "identity": identity, "meter": meter}
+    # These commands also work in a bare Python checkout.
     if len(sys.argv) > 1 and sys.argv[1] in light:
         module = light[sys.argv[1]]
         module.bind(cmds)

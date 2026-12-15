@@ -25,6 +25,7 @@ To measure the contribution of memory, freeze a native idea, then let an indepen
 | Custom model or specialized output | Native loop or [forecast exchange](../../OPEN.md) |
 | Supported local task card | [Automatic projects](../../AUTO.md) with a frozen decision before verification |
 | Independent proposals for a single target | [Lab](../../benchmarks/system/LAB.md) or [Arena](../../benchmarks/system/ARENA.md) |
+| Decide whether multiple researchers merit their cost | [Compare independent specialists and a solo revision](../../benchmarks/system/auto/roles/README.md) with `auto meter` |
 | Run a protected CSV challenge | [Challenge](../../benchmarks/system/CHALLENGE.md) |
 | Combine predictions | [Selector study](../../benchmarks/system/auto/OPEN.md), [metric policy](../../benchmarks/system/METRIC-POLICY.md), [calibration](../../benchmarks/system/CALIBRATION.md) |
 | Check binary classification fixes | [Repair study](../../benchmarks/system/REPAIR.md) |
