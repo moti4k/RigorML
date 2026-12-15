@@ -52,3 +52,7 @@ For a normalized loss, use `unit=1`. In the time-series study `unit=log(number o
 The full-history experiment had access to expensive feedback. In live use, preselect representative tasks or complete menus independently of their early outcomes. Charge all additional work. Keep partial observations outside calibration. Use `auto fidelity` to evaluate **elimination** and `auto allocate` for the **actual queue**. A low `priority` alone cannot disprove a hypothesis.
 
 The motivation comes from [budget-limited algorithm selection with learning curves](https://arxiv.org/abs/2410.07696) and [LC-PFN](https://arxiv.org/abs/2310.20447). This estimator uses historical neighbors and simple averaging. No pretrained network or remote inference is involved.
+
+## Should I buy more feedback?
+
+On [ten classification tasks](benchmarks/system/auto/horizon/cost/README.md), historical guidance helped on later tasks only when the comparison treated earlier feedback as already available. Reinvesting the savings reversed that result. If your trials already produced complete curves, keep them and compare advice with the current leader. Before deliberately finishing weak trials just to grow a library, estimate how many genuinely similar future decisions can benefit. Include the alternative value of those hours on the current objective. Keep a separate account of any immediate benefit on the history-building tasks.
