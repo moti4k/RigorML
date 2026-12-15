@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from ..arena.budget import flags
-from . import brief, identity, meter, omissions, sources, tracker
+from . import allocate, brief, identity, meter, omissions, sources, tracker
 
 
 def main():
@@ -14,6 +14,7 @@ def main():
     cmds = cli.add_subparsers(dest="action", required=True)
     light = {
         "track": tracker,
+        "allocate": allocate,
         "brief": brief,
         "identity": identity,
         "meter": meter,

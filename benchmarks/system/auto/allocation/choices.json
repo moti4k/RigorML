@@ -1,0 +1,307 @@
+{
+  "bids": [
+    {
+      "branch": "1028_SWD-2901",
+      "id": "1028_SWD-2901",
+      "seconds": 1156,
+      "support": 4.791794,
+      "utility": 0.17786311297188148
+    },
+    {
+      "branch": "1028_SWD-2902",
+      "id": "1028_SWD-2902",
+      "seconds": 1069,
+      "support": 4.769613,
+      "utility": 0.17950115095517707
+    },
+    {
+      "branch": "1029_LEV-2901",
+      "id": "1029_LEV-2901",
+      "seconds": 821,
+      "support": 4.781121,
+      "utility": 0.1948003416313311
+    },
+    {
+      "branch": "1029_LEV-2902",
+      "id": "1029_LEV-2902",
+      "seconds": 793,
+      "support": 4.808243,
+      "utility": 0.19016186748971278
+    },
+    {
+      "branch": "1030_ERA-2901",
+      "id": "1030_ERA-2901",
+      "seconds": 873,
+      "support": 0,
+      "utility": 0.1
+    },
+    {
+      "branch": "1030_ERA-2902",
+      "id": "1030_ERA-2902",
+      "seconds": 736,
+      "support": 0,
+      "utility": 0.1
+    },
+    {
+      "branch": "4544_GeographicalOriginalofMusic-2901",
+      "id": "4544_GeographicalOriginalofMusic-2901",
+      "seconds": 6598,
+      "support": 4.174586,
+      "utility": 0.20088138049377113
+    },
+    {
+      "branch": "4544_GeographicalOriginalofMusic-2902",
+      "id": "4544_GeographicalOriginalofMusic-2902",
+      "seconds": 7294,
+      "support": 3.975679,
+      "utility": 0.20309357694881575
+    },
+    {
+      "branch": "balance_scale-2901",
+      "id": "balance_scale-2901",
+      "seconds": 1278,
+      "support": 12.745365,
+      "utility": 0.08339612221270255
+    },
+    {
+      "branch": "balance_scale-2902",
+      "id": "balance_scale-2902",
+      "seconds": 1290,
+      "support": 12.722615,
+      "utility": 0.08332531164462165
+    },
+    {
+      "branch": "car_evaluation-2901",
+      "id": "car_evaluation-2901",
+      "seconds": 3036,
+      "support": 12.095964,
+      "utility": 0.08973759592879854
+    },
+    {
+      "branch": "car_evaluation-2902",
+      "id": "car_evaluation-2902",
+      "seconds": 3271,
+      "support": 11.964351,
+      "utility": 0.08955411119618041
+    },
+    {
+      "branch": "contraceptive_method-2901",
+      "id": "contraceptive_method-2901",
+      "seconds": 3102,
+      "support": 12.114753,
+      "utility": 0.07079251679291786
+    },
+    {
+      "branch": "contraceptive_method-2902",
+      "id": "contraceptive_method-2902",
+      "seconds": 3093,
+      "support": 12.12646,
+      "utility": 0.07096429669133167
+    },
+    {
+      "branch": "credit_approval_australia-2901",
+      "id": "credit_approval_australia-2901",
+      "seconds": 1469,
+      "support": 13.32025,
+      "utility": 0.07863441180524844
+    },
+    {
+      "branch": "credit_approval_australia-2902",
+      "id": "credit_approval_australia-2902",
+      "seconds": 1215,
+      "support": 13.294232,
+      "utility": 0.07825981119937421
+    },
+    {
+      "branch": "ionosphere-2901",
+      "id": "ionosphere-2901",
+      "seconds": 1158,
+      "support": 10.667129,
+      "utility": 0.0852027276582133
+    },
+    {
+      "branch": "ionosphere-2902",
+      "id": "ionosphere-2902",
+      "seconds": 1247,
+      "support": 10.256261,
+      "utility": 0.08608757347132352
+    },
+    {
+      "branch": "phoneme-2901",
+      "id": "phoneme-2901",
+      "seconds": 6939,
+      "support": 12.785447,
+      "utility": 0.08390989388889043
+    },
+    {
+      "branch": "phoneme-2902",
+      "id": "phoneme-2902",
+      "seconds": 6946,
+      "support": 12.796718,
+      "utility": 0.08396395992981097
+    },
+    {
+      "branch": "saheart-2901",
+      "id": "saheart-2901",
+      "seconds": 971,
+      "support": 12.792226,
+      "utility": 0.07222936120243686
+    },
+    {
+      "branch": "saheart-2902",
+      "id": "saheart-2902",
+      "seconds": 1024,
+      "support": 12.722216,
+      "utility": 0.072808970546261
+    },
+    {
+      "branch": "spambase-2901",
+      "id": "spambase-2901",
+      "seconds": 9209,
+      "support": 10.311661,
+      "utility": 0.09247215751656197
+    },
+    {
+      "branch": "spambase-2902",
+      "id": "spambase-2902",
+      "seconds": 11115,
+      "support": 10.326908,
+      "utility": 0.09269067541267047
+    },
+    {
+      "branch": "tic_tac_toe-2901",
+      "id": "tic_tac_toe-2901",
+      "seconds": 1354,
+      "support": 13.444438,
+      "utility": 0.07575055266198746
+    },
+    {
+      "branch": "tic_tac_toe-2902",
+      "id": "tic_tac_toe-2902",
+      "seconds": 1516,
+      "support": 13.447693,
+      "utility": 0.0745087214023745
+    },
+    {
+      "branch": "vehicle-2901",
+      "id": "vehicle-2901",
+      "seconds": 2964,
+      "support": 10.217601,
+      "utility": 0.07469949079648919
+    },
+    {
+      "branch": "vehicle-2902",
+      "id": "vehicle-2902",
+      "seconds": 2629,
+      "support": 10.213317,
+      "utility": 0.07453594630357453
+    }
+  ],
+  "budget_ms": 42083,
+  "lock": "759be1c2a5adeb8ba62ee187d76c3ccc8640dc4394e834c45b697ce48d174e1c",
+  "picks": {
+    "card": [],
+    "cheapest": [
+      "1030_ERA-2902",
+      "1029_LEV-2902",
+      "1029_LEV-2901",
+      "1030_ERA-2901",
+      "saheart-2901",
+      "saheart-2902",
+      "1028_SWD-2902",
+      "1028_SWD-2901",
+      "ionosphere-2901",
+      "credit_approval_australia-2902",
+      "ionosphere-2902",
+      "balance_scale-2901",
+      "balance_scale-2902",
+      "tic_tac_toe-2901",
+      "credit_approval_australia-2901",
+      "tic_tac_toe-2902",
+      "vehicle-2902",
+      "vehicle-2901",
+      "car_evaluation-2901",
+      "contraceptive_method-2902",
+      "contraceptive_method-2901",
+      "car_evaluation-2902"
+    ],
+    "fixed": [
+      "vehicle-2901",
+      "tic_tac_toe-2901",
+      "phoneme-2901",
+      "car_evaluation-2902",
+      "credit_approval_australia-2901",
+      "saheart-2902",
+      "1029_LEV-2902",
+      "ionosphere-2902",
+      "vehicle-2902",
+      "ionosphere-2901",
+      "car_evaluation-2901",
+      "1028_SWD-2902",
+      "4544_GeographicalOriginalofMusic-2902",
+      "credit_approval_australia-2902",
+      "tic_tac_toe-2902",
+      "contraceptive_method-2901",
+      "balance_scale-2902"
+    ],
+    "history": [
+      "1028_SWD-2901",
+      "1028_SWD-2902",
+      "1029_LEV-2901",
+      "1029_LEV-2902",
+      "1030_ERA-2901",
+      "1030_ERA-2902",
+      "4544_GeographicalOriginalofMusic-2901",
+      "4544_GeographicalOriginalofMusic-2902",
+      "balance_scale-2901",
+      "balance_scale-2902",
+      "car_evaluation-2901",
+      "car_evaluation-2902",
+      "credit_approval_australia-2901",
+      "credit_approval_australia-2902",
+      "ionosphere-2901",
+      "ionosphere-2902",
+      "saheart-2901",
+      "saheart-2902",
+      "tic_tac_toe-2901",
+      "tic_tac_toe-2902",
+      "vehicle-2901"
+    ],
+    "unlimited": [
+      "1028_SWD-2901",
+      "1028_SWD-2902",
+      "1029_LEV-2901",
+      "1029_LEV-2902",
+      "1030_ERA-2901",
+      "1030_ERA-2902",
+      "4544_GeographicalOriginalofMusic-2901",
+      "4544_GeographicalOriginalofMusic-2902",
+      "balance_scale-2901",
+      "balance_scale-2902",
+      "car_evaluation-2901",
+      "car_evaluation-2902",
+      "contraceptive_method-2901",
+      "contraceptive_method-2902",
+      "credit_approval_australia-2901",
+      "credit_approval_australia-2902",
+      "ionosphere-2901",
+      "ionosphere-2902",
+      "phoneme-2901",
+      "phoneme-2902",
+      "saheart-2901",
+      "saheart-2902",
+      "spambase-2901",
+      "spambase-2902",
+      "tic_tac_toe-2901",
+      "tic_tac_toe-2902",
+      "vehicle-2901",
+      "vehicle-2902"
+    ]
+  },
+  "source": {
+    "code": "61d4dafc45ca67bb232ded9bc719dcfc875efd17460b12a0a1d3b499b8a85ca3",
+    "history": "c1383085a57370536f4beada9532fe10c1f6b9be039c9b4c834db8fcf46e22d8",
+    "odds": "cca924f479b20284f9c454a7e8107076c5d06f8a5b13ff6f982d716b73fd0fb3",
+    "optimizer": "4bc85da79699b3525f94c1fa5e97b17139bdebf8c827097c25bcf93d6e2d5638"
+  }
+}

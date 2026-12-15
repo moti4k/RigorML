@@ -2,7 +2,7 @@
 
 import json
 from pathlib import Path
-from . import routes, sources, tracker
+from . import allocate, routes, sources, tracker
 from .. import fieldwork
 
 
@@ -33,6 +33,9 @@ def start(goal, data, domain, mode, *, purpose="general", metric=None, native=Fa
             "Keep external acquisition outside this run.",
         ]
     job["research"] = plan
+    job["budget_questions"] = allocate.questions(domain, purpose)
+    job["allocation"] = dict(command="auto allocate", history="blind" if mode == "blind" else "bundled",
+                             when="For costly campaigns, ask only about unresolved constraints before scheduling.")
     job["routes"] = [
         dict(
             path="native",

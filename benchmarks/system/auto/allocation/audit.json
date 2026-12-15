@@ -1,0 +1,322 @@
+{
+  "choices": "9ed0598b086c301bfbb5e718af110ba02d8be79097e646c41952751353c44cb0",
+  "evaluation": "c9d6dd8d011b9d5f11f2b2640182a5fa75a749fa8cc69aba7552c7db87b8deae",
+  "results": {
+    "brier": 0.11022975815453592,
+    "contrasts": {
+      "cheapest": {
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "fixed": {
+        "interval": [
+          -0.014197347629181897,
+          0.0
+        ],
+        "mean": -0.004732449209727299
+      }
+    },
+    "decision": "hold",
+    "fixed_p10": 0.10230769230769231,
+    "gradable": 26,
+    "policies": {
+      "card": {
+        "extra_ms": 0,
+        "losses": 0,
+        "mean": 0.0,
+        "repeats": 0,
+        "ties": 14,
+        "wins": 0
+      },
+      "cheapest": {
+        "extra_ms": 36065,
+        "losses": 0,
+        "mean": 0.01714498489395201,
+        "repeats": 22,
+        "ties": 11,
+        "wins": 3
+      },
+      "fixed": {
+        "extra_ms": 41370,
+        "losses": 0,
+        "mean": 0.02187743410367931,
+        "repeats": 17,
+        "ties": 10,
+        "wins": 4
+      },
+      "history": {
+        "extra_ms": 41133,
+        "losses": 0,
+        "mean": 0.01714498489395201,
+        "repeats": 21,
+        "ties": 11,
+        "wins": 3
+      },
+      "unlimited": {
+        "extra_ms": 84166,
+        "losses": 0,
+        "mean": 0.02844893054627037,
+        "repeats": 28,
+        "ties": 9,
+        "wins": 5
+      }
+    }
+  },
+  "rows": [
+    {
+      "brier": 0.031635286956048274,
+      "card": 0.6528650094372518,
+      "event": false,
+      "id": "1028_SWD-2901",
+      "quality": 0.6528650094372518,
+      "seed": 2901,
+      "task": "1028_SWD"
+    },
+    {
+      "brier": 0.032220663194233265,
+      "card": 0.6965301733031884,
+      "event": false,
+      "id": "1028_SWD-2902",
+      "quality": 0.6965301733031884,
+      "seed": 2902,
+      "task": "1028_SWD"
+    },
+    {
+      "brier": 0.037947173099683304,
+      "card": 0.6581860858596701,
+      "event": false,
+      "id": "1029_LEV-2901",
+      "quality": 0.6581860858596701,
+      "seed": 2901,
+      "task": "1029_LEV"
+    },
+    {
+      "brier": 0.03616153584717508,
+      "card": 0.6188122325607833,
+      "event": false,
+      "id": "1029_LEV-2902",
+      "quality": 0.6188122325607833,
+      "seed": 2902,
+      "task": "1029_LEV"
+    },
+    {
+      "brier": null,
+      "card": 1.7117355004671153,
+      "event": null,
+      "id": "1030_ERA-2901",
+      "quality": 1.7117355004671153,
+      "seed": 2901,
+      "task": "1030_ERA"
+    },
+    {
+      "brier": null,
+      "card": 1.5615316118875877,
+      "event": null,
+      "id": "1030_ERA-2902",
+      "quality": 1.5615316118875877,
+      "seed": 2902,
+      "task": "1030_ERA"
+    },
+    {
+      "brier": 0.04035332902908326,
+      "card": 0.4583892103917133,
+      "event": false,
+      "id": "4544_GeographicalOriginalofMusic-2901",
+      "quality": 0.4583892103917133,
+      "seed": 2901,
+      "task": "4544_GeographicalOriginalofMusic"
+    },
+    {
+      "brier": 0.04124700099786454,
+      "card": 0.5005573060583101,
+      "event": false,
+      "id": "4544_GeographicalOriginalofMusic-2902",
+      "quality": 0.5005573060583101,
+      "seed": 2902,
+      "task": "4544_GeographicalOriginalofMusic"
+    },
+    {
+      "brier": 0.00695491320011602,
+      "card": 0.36290249860025564,
+      "event": false,
+      "id": "balance_scale-2901",
+      "quality": 0.36290249860025564,
+      "seed": 2901,
+      "task": "balance_scale"
+    },
+    {
+      "brier": 0.00694310756067332,
+      "card": 0.3413603535623956,
+      "event": false,
+      "id": "balance_scale-2902",
+      "quality": 0.3413603535623956,
+      "seed": 2902,
+      "task": "balance_scale"
+    },
+    {
+      "brier": 0.008052836123080321,
+      "card": 0.06760060492108626,
+      "event": false,
+      "id": "car_evaluation-2901",
+      "quality": 0.06760060492108626,
+      "seed": 2901,
+      "task": "car_evaluation"
+    },
+    {
+      "brier": 0.008019938832137846,
+      "card": 0.05195628864334618,
+      "event": false,
+      "id": "car_evaluation-2902",
+      "quality": 0.05195628864334618,
+      "seed": 2902,
+      "task": "car_evaluation"
+    },
+    {
+      "brier": 0.005011580433875557,
+      "card": 0.9248883889199121,
+      "event": false,
+      "id": "contraceptive_method-2901",
+      "quality": 0.9248883889199121,
+      "seed": 2901,
+      "task": "contraceptive_method"
+    },
+    {
+      "brier": 0.005035931404895347,
+      "card": 0.9125113830119916,
+      "event": false,
+      "id": "contraceptive_method-2902",
+      "quality": 0.9125113830119916,
+      "seed": 2902,
+      "task": "contraceptive_method"
+    },
+    {
+      "brier": 0.006183370719957395,
+      "card": 0.4083898977867205,
+      "event": false,
+      "id": "credit_approval_australia-2901",
+      "quality": 0.35743847404297135,
+      "seed": 2901,
+      "task": "credit_approval_australia"
+    },
+    {
+      "brier": 0.006124598048961697,
+      "card": 0.31234241052124967,
+      "event": false,
+      "id": "credit_approval_australia-2902",
+      "quality": 0.31234241052124967,
+      "seed": 2902,
+      "task": "credit_approval_australia"
+    },
+    {
+      "brier": 0.007259504800399665,
+      "card": 0.24883008651406238,
+      "event": false,
+      "id": "ionosphere-2901",
+      "quality": 0.24883008651406238,
+      "seed": 2901,
+      "task": "ionosphere"
+    },
+    {
+      "brier": 0.007411070306180526,
+      "card": 0.34755892213579653,
+      "event": false,
+      "id": "ionosphere-2902",
+      "quality": 0.255204237382521,
+      "seed": 2902,
+      "task": "ionosphere"
+    },
+    {
+      "brier": 0.8392210825146639,
+      "card": 0.26674314562779194,
+      "event": true,
+      "id": "phoneme-2901",
+      "quality": 0.22895455520902433,
+      "seed": 2901,
+      "task": "phoneme"
+    },
+    {
+      "brier": 0.8391220267074729,
+      "card": 0.3036137478733446,
+      "event": true,
+      "id": "phoneme-2902",
+      "quality": 0.2580258504654036,
+      "seed": 2902,
+      "task": "phoneme"
+    },
+    {
+      "brier": 0.005217080619712092,
+      "card": 0.462429741120606,
+      "event": false,
+      "id": "saheart-2901",
+      "quality": 0.462429741120606,
+      "seed": 2901,
+      "task": "saheart"
+    },
+    {
+      "brier": 0.005301146192006301,
+      "card": 0.5883034351470326,
+      "event": false,
+      "id": "saheart-2902",
+      "quality": 0.5883034351470326,
+      "seed": 2902,
+      "task": "saheart"
+    },
+    {
+      "brier": 0.008551099915767848,
+      "card": 0.12420695527209241,
+      "event": false,
+      "id": "spambase-2901",
+      "quality": 0.12420695527209241,
+      "seed": 2901,
+      "task": "spambase"
+    },
+    {
+      "brier": 0.008591561308457034,
+      "card": 0.15484246678354732,
+      "event": false,
+      "id": "spambase-2902",
+      "quality": 0.15147371839756996,
+      "seed": 2902,
+      "task": "spambase"
+    },
+    {
+      "brier": 0.005738146228596536,
+      "card": 0.1333841594724534,
+      "event": false,
+      "id": "tic_tac_toe-2901",
+      "quality": 0.1333841594724534,
+      "seed": 2901,
+      "task": "tic_tac_toe"
+    },
+    {
+      "brier": 0.8565341067602676,
+      "card": 0.12550097206111566,
+      "event": true,
+      "id": "tic_tac_toe-2902",
+      "quality": 0.12175247726821557,
+      "seed": 2902,
+      "task": "tic_tac_toe"
+    },
+    {
+      "brier": 0.005580013925254773,
+      "card": 0.41294660745706974,
+      "event": false,
+      "id": "vehicle-2901",
+      "quality": 0.41294660745706974,
+      "seed": 2901,
+      "task": "vehicle"
+    },
+    {
+      "brier": 0.005555607291369346,
+      "card": 0.48353889130831096,
+      "event": false,
+      "id": "vehicle-2902",
+      "quality": 0.48353889130831096,
+      "seed": 2902,
+      "task": "vehicle"
+    }
+  ]
+}

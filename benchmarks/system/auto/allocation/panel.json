@@ -1,0 +1,72 @@
+{
+  "1028_SWD": {
+    "sha256": "b0526495039ad62169c52a9cf34a957f16b1d02cab995746d3098bbdbfa951cc",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/1028_SWD/1028_SWD.tsv.gz",
+    "task": "regression"
+  },
+  "1029_LEV": {
+    "sha256": "3964b6b6cff54dc436705f70389b6adb12f28c2af43cba666498fda2daf2a1eb",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/1029_LEV/1029_LEV.tsv.gz",
+    "task": "regression"
+  },
+  "1030_ERA": {
+    "sha256": "cc5b7c9f04e56da7063b1162ec057f6e777634b73d4cd0e3a4b253ba330bce91",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/1030_ERA/1030_ERA.tsv.gz",
+    "task": "regression"
+  },
+  "4544_GeographicalOriginalofMusic": {
+    "sha256": "5b20048751e68b6dd76a7b66ada790fb90f9dd41bd8c82d448fe439f8d038969",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/4544_GeographicalOriginalofMusic/4544_GeographicalOriginalofMusic.tsv.gz",
+    "task": "regression"
+  },
+  "balance_scale": {
+    "sha256": "8c87be0e86f362154b34bd608caf8c5804e357e437b7db91b14974b6afaffe32",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/balance_scale/balance_scale.tsv.gz",
+    "task": "classification"
+  },
+  "car_evaluation": {
+    "sha256": "9c18fe91ba5401cab754456a9bfbfe54a6c307b0d4b880259fb4218edef77998",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/car_evaluation/car_evaluation.tsv.gz",
+    "task": "classification"
+  },
+  "contraceptive_method": {
+    "sha256": "713cf4ebab2cc2c3ebbc31fa42159f16df41a345eb8588e11b680dafc46b3103",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/contraceptive_method/contraceptive_method.tsv.gz",
+    "task": "classification"
+  },
+  "credit_approval_australia": {
+    "sha256": "1f69f25b0168c39018c214ae39f2bb8fe6da97e1df389c2cb88cf9bde2f08ace",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/credit_approval_australia/credit_approval_australia.tsv.gz",
+    "task": "classification"
+  },
+  "ionosphere": {
+    "sha256": "adb6fc877404f2b55f6d59fc7322265c733f5cf0ae6d7c2e52c3468733630023",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/ionosphere/ionosphere.tsv.gz",
+    "task": "classification"
+  },
+  "phoneme": {
+    "sha256": "2e1c31a2c560f3539be5bda1084939765c80ddd814bd6919fd8a3465f9b8aee6",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/phoneme/phoneme.tsv.gz",
+    "task": "classification"
+  },
+  "saheart": {
+    "sha256": "bd0e747cb0a16d9f68843ccd6fa0b0d382bb21f2c83ccbc222712426ee42274b",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/saheart/saheart.tsv.gz",
+    "task": "classification"
+  },
+  "spambase": {
+    "sha256": "735e8d43f7ee78ac54ca17404510e95f4c8b364a721e4d9532a1b3221ed70961",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/spambase/spambase.tsv.gz",
+    "task": "classification"
+  },
+  "tic_tac_toe": {
+    "sha256": "d00d1522a06b5b67a0aea355c268ffe575e4a28651fa4fbf0e204705be3ce47b",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/tic_tac_toe/tic_tac_toe.tsv.gz",
+    "task": "classification"
+  },
+  "vehicle": {
+    "sha256": "dad03273414ae7127e30b6e4e66df90319a148b37ead5dd376dd140be5baedc4",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/vehicle/vehicle.tsv.gz",
+    "task": "classification"
+  }
+}

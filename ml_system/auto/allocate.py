@@ -1,0 +1,366 @@
+"""Make a serial research queue under an active-time cap and an absolute release deadline."""
+
+from datetime import datetime, timezone, timedelta
+from math import floor, ceil
+from pathlib import Path
+import json
+
+from .. import idea_memory as memory
+from . import odds, seal
+
+RESOURCES = ("threads", "ram_gib", "gpus", "vram_gib")
+FIELDS = {
+    "id",
+    "method",
+    "branch",
+    "seconds",
+    "upside",
+    "downside",
+    "prior_win",
+    "host",
+    "required",
+    "baseline",
+    "after_win",
+    "question",
+    *RESOURCES,
+}
+
+
+def questions(domain, purpose):
+    delivery = (
+        "stress delays, costs and fills on later dates"
+        if domain == "market"
+        else "refit, replay and submit before the quota closes"
+        if purpose == "competition"
+        else "refit, validate, package and roll back"
+    )
+    return [
+        "When is delivery due, in which time zone, and how much active compute is available?",
+        "Which metric and minimum gain matter? Choose maximum quality, a fast first answer or fixed branch limits.",
+        "Which hosts, CPU threads, RAM, GPUs and VRAM are available? Which time or cost limits are hard?",
+        f"How much time must remain to {delivery}? Which branches need a guaranteed pilot?",
+    ]
+
+
+def _num(v, label, low=0, integer=False):
+    if not memory.number(v) or v < low or (integer and type(v) is not int):
+        raise ValueError(f"Invalid {label}")
+    return v
+
+
+def _id(key):
+    if not isinstance(key, str) or not memory.TOKEN.fullmatch(key):
+        raise ValueError("Use short nonempty identifiers without spaces")
+    return key
+
+
+def _only(obj, allowed):
+    if not isinstance(obj, dict) or set(obj) - set(allowed):
+        raise ValueError(
+            "Unknown fields or invalid object. Check the allocation contract."
+        )
+
+
+def _resources(obj):
+    for k in RESOURCES:
+        _num(obj[k], k, int(k in ("threads", "ram_gib")), k in ("threads", "gpus"))
+    if bool(obj["gpus"]) != bool(obj["vram_gib"]):
+        raise ValueError("Specify GPU count and per-device VRAM together")
+
+
+def _stamp(value):
+    stamp = datetime.fromisoformat(value)
+    if stamp.tzinfo is None:
+        raise ValueError("Deadline requires an explicit UTC offset")
+    return stamp.astimezone(timezone.utc)
+
+
+def select(items, seconds):
+    """Multiple-choice knapsack, one alternative per experiment branch in this wave."""
+    groups = {}
+    for item in items:
+        groups.setdefault(item["branch"], []).append(item)
+    fixed, free = [], []
+    for group in groups.values():
+        pins = [i for i in group if i.get("required")]
+        if len(pins) > 1:
+            raise ValueError("Pin at most one option per branch")
+        if pins:
+            fixed.extend(pins)
+        else:
+            free.append(group)
+    room = seconds - sum(i["seconds"] for i in fixed)
+    if room < 0:
+        return None
+    # Round up optional costs only, so large campaigns never overspend from binning.
+    tick = max(1, ceil(room / 4096))
+    states = {0: (0.0, 0, ())}
+    for group in free:
+        updated = states.copy()
+        for item in group:
+            charge = ceil(item["seconds"] / tick)
+            for spent, (score, credit, ids) in states.items():
+                key = spent + charge
+                if key * tick <= room:
+                    trial = (
+                        score + item["utility"],
+                        credit - item["seconds"],
+                        ids + (item["id"],),
+                    )
+                    if trial > updated.get(key, (-1.0, 0, ())):
+                        updated[key] = trial
+        states = updated
+    ids = set(max(states.values())[2])
+    return fixed + [item for item in items if item["id"] in ids]
+
+
+def _progress(previous, result, plan, history, now):
+    if previous is None:
+        if result is not None:
+            raise ValueError("A result needs a pinned previous wave")
+        return []
+    if (
+        previous["plan_sha256"] != memory.fingerprint(plan)
+        or previous["history_sha256"] != history
+    ):
+        raise ValueError(
+            "Changed inputs. Start a new version with the remaining budget."
+        )
+    if now < _stamp(previous["as_of"]):
+        raise ValueError("Cannot rewind the campaign clock")
+    if result is None:
+        return previous["completed"]
+    _only(result, ("id", "seconds", "status", "comparison"))
+    if not previous["queue"] or result["id"] != previous["queue"][0]["id"]:
+        raise ValueError("Record the first scheduled attempt only")
+    task = previous["queue"][0]
+    _num(result["seconds"], "actual seconds", 1, True)
+    if (
+        result.get("status") in ("failed", "stopped", "completed")
+        and "comparison" not in result
+    ):
+        return previous["completed"] + [dict(result, outcome="unknown")]
+    if result.get("status") != "measured":
+        raise ValueError(
+            "Use failed, stopped, completed or measured with a paired comparison"
+        )
+    row = result["comparison"]
+    outcome = memory.verdict(row)
+    query = dict(plan["context"], baseline=task["baseline"])
+    if (
+        memory.context(query) != memory.context(row)
+        or row["family"] != query["family"]
+        or row["method"] != task["method"]
+    ):
+        raise ValueError("Unmatched pilot result")
+    return previous["completed"] + [
+        dict(result, outcome=("inconclusive", "win", "loss")[outcome])
+    ]
+
+
+def allocate(plan, rows, *, previous=None, result=None, now=None):
+    """Use only the first entry. Replan with actual costs after each attempt."""
+    _only(
+        plan,
+        (
+            "context",
+            "deadline",
+            "active_seconds",
+            "reserve_seconds",
+            "hosts",
+            "candidates",
+            "exclude",
+            "mode",
+            "branch_caps",
+            "history",
+        ),
+    )
+    ctx = plan["context"]
+    memory.context(ctx)
+    if plan.get("history", "bundled") not in ("bundled", "local", "blind"):
+        raise ValueError("Choose bundled, local or blind history")
+    if plan.get("history") == "blind" and rows:
+        raise ValueError("Blind planning cannot read prior measurements")
+    if not isinstance(plan.get("exclude", []), list):
+        raise ValueError("Use a list of excluded families and reports")
+    mode = plan.get("mode", "quality")
+    if mode not in ("quality", "fast", "manual"):
+        raise ValueError("Unknown allocation objective")
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        raise ValueError("Clock needs a time zone")
+    now = now.astimezone(timezone.utc)
+    cap = _num(plan["active_seconds"], "active seconds", 1, True)
+    reserve = _num(plan["reserve_seconds"], "delivery reserve", 1, True)
+    deadline = _stamp(plan["deadline"]) if "deadline" in plan else None
+    hosts = plan["hosts"]
+    if not isinstance(hosts, dict) or not hosts:
+        raise ValueError("Supply the available hosts")
+    for host, limits in hosts.items():
+        _id(host)
+        _only(limits, RESOURCES)
+        _resources(limits)
+    caps = plan.get("branch_caps", {})
+    if not isinstance(caps, dict):
+        raise ValueError("Branch caps must be an object")
+    for branch, v in caps.items():
+        _num(v, _id(branch), 0, True)
+    hist = memory.fingerprint(rows)
+    done = _progress(previous, result, plan, hist, now)
+    prior = {d["id"]: d for d in done}
+    spent = sum(d["seconds"] for d in done)
+    remaining = cap - spent
+    if deadline:
+        remaining = min(remaining, floor((deadline - now).total_seconds()))
+    room = max(0, remaining - reserve)
+    items = plan["candidates"]
+    if not isinstance(items, list) or not 1 <= len(items) <= 256:
+        raise ValueError("Supply 1 to 256 alternatives for one wave")
+    branches = {_id(x["id"]): _id(x["branch"]) for x in items}
+    if len(branches) != len(items) or set(caps) - set(branches.values()):
+        raise ValueError("Duplicate candidate or unknown branch cap")
+    db = odds.index(rows)
+    available, skipped, unmet = [], {}, []
+    for item in items:
+        _only(item, FIELDS)
+        _resources(item)
+        key, branch = item["id"], item["branch"]
+        seconds = _num(item["seconds"], "requested seconds", 1, True)
+        required = item.get("required", False)
+        if type(required) is not bool:
+            raise ValueError("required must be boolean")
+        host = hosts[item["host"]]
+        base = _id(item.get("baseline", ctx["baseline"]))
+        method = _id(item["method"])
+        upside = _num(item["upside"], "potential improvement")
+        downside = _num(item.get("downside", 0), "potential loss")
+        assumed = _num(item["prior_win"], "fallback win probability")
+        if assumed > 1:
+            raise ValueError("Probability outside [0,1]")
+        if key in prior:
+            continue
+        parent = item.get("after_win")
+        if parent is not None:
+            if parent not in branches or parent == key:
+                raise ValueError("Invalid pilot dependency")
+            if prior.get(parent, {}).get("outcome") != "win":
+                skipped[key] = (
+                    "awaiting-positive-pilot"
+                    if parent not in prior
+                    else "pilot-not-positive"
+                )
+                continue
+        used = sum(d["seconds"] for d in done if branches[d["id"]] == branch)
+        why = None
+        if any(item[k] > host[k] for k in RESOURCES):
+            why = "host-capacity"
+        elif seconds > room:
+            why = "delivery-reserve"
+        elif branch in caps and seconds + used > caps[branch]:
+            why = "branch-cap"
+        elif mode == "manual" and not required:
+            why = "not-requested"
+        if why:
+            skipped[key] = why
+            if required:
+                unmet.append(key)
+            continue
+        evidence = odds.estimate(
+            db, dict(ctx, baseline=base), method, plan.get("exclude", [])
+        )
+        p = evidence["probability"]
+        win, loss = (p["win"], p["loss"]) if p else (assumed, 1 - assumed)
+        utility = win * upside - loss * downside
+        available.append(
+            dict(
+                item,
+                baseline=base,
+                evidence=evidence,
+                utility=utility,
+                basis="development" if p else "assumption",
+            )
+        )
+    chosen = None if unmet else select(available, room)
+    if chosen is None:
+        unmet = sorted(set(unmet) | {i["id"] for i in available if i.get("required")})
+        chosen = []
+    order = (
+        (lambda x: (x["seconds"], -x["utility"]))
+        if mode == "fast"
+        else (lambda x: (-x["utility"], x["seconds"]))
+    )
+    chosen.sort(key=lambda i: (not i.get("required"), *order(i), i["id"]))
+    if mode == "fast":
+        chosen = chosen[:1]
+    for i in available:
+        if i not in chosen:
+            skipped[i["id"]] = "deferred"
+    cutoff = (
+        deadline - timedelta(seconds=reserve)
+        if deadline and remaining >= reserve
+        else None
+    )
+    return dict(
+        schema=1,
+        mode=mode,
+        plan_sha256=memory.fingerprint(plan),
+        history_sha256=hist,
+        as_of=now.isoformat(),
+        completed=done,
+        spent_seconds=spent,
+        search_seconds=room,
+        reserve_seconds=reserve,
+        stop_search_at=cutoff.isoformat() if cutoff else None,
+        remaining_seconds=max(0, remaining),
+        planned_seconds=sum(i["seconds"] for i in chosen),
+        status="resolve-required" if unmet else "ready" if chosen else "hold",
+        unmet=unmet,
+        queue=chosen,
+        skipped=skipped,
+        alternatives=available,
+    )
+
+
+def bind(cmds):
+    p = cmds.add_parser("allocate", help=__doc__)
+    p.add_argument("plan", type=Path)
+    p.add_argument("--save", type=Path)
+    p.add_argument("--previous", type=Path)
+    p.add_argument("--expect")
+    p.add_argument("--result", type=Path)
+    p.add_argument("--ledger", type=Path)
+    p.add_argument("--head")
+
+
+def main(a):
+    plan = json.loads(a.plan.read_bytes())
+    policy = plan.get("history", "bundled")
+    if bool(a.ledger) != bool(a.head) or (a.ledger and policy == "blind"):
+        raise ValueError("Pin a permitted local ledger with --ledger and --head")
+    if bool(a.previous) != bool(a.expect):
+        raise ValueError("Pin the previous wave with --previous and --expect")
+    rows = odds.corpus() if policy == "bundled" else []
+    if a.ledger:
+        rows.extend(memory.ledger(a.ledger, expected=a.head)[0])
+    report = allocate(
+        plan,
+        rows,
+        previous=seal.load(a.previous, a.expect) if a.previous else None,
+        result=json.loads(a.result.read_bytes()) if a.result else None,
+    )
+    if a.save:
+        ticket = seal.save(a.save, report)
+        print(
+            json.dumps(
+                dict(
+                    receipt=ticket,
+                    status=report["status"],
+                    next=report["queue"][:1],
+                    unmet=report["unmet"],
+                    search_seconds=report["search_seconds"],
+                ),
+                indent=2,
+            )
+        )
+    else:
+        print(json.dumps(report, indent=2))

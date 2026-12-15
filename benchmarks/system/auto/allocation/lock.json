@@ -1,0 +1,522 @@
+{
+  "cases": [
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.3724401789999998,
+          "receipt": "1b952d754b200f7ad5e0c1b9e992d3a81a142afe3a74d8ee1d5414ef1dc5afa9"
+        },
+        "quality": {
+          "cpu": 1.1551237859999999,
+          "receipt": "123c7e55e7a66f4d108ced93ae4665bf396df32e146506494ec098bea593d3b4"
+        }
+      },
+      "data": "8e88f30efcfa101f2f0755ed741fcee80351dd1eb4ea8e6861cb0e2a81ed7706",
+      "task": [
+        "1028_SWD",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.37031926800000003,
+          "receipt": "7fde7964bcf443ec37c95ad0d2b1fe01e986243c0d0fd2fbdca3ca3e8854e1fe"
+        },
+        "quality": {
+          "cpu": 1.068989027,
+          "receipt": "3f40b900bc19bd5472dff8966e9c73dd6bd66446059d7a8c3e10955d71804206"
+        }
+      },
+      "data": "8e88f30efcfa101f2f0755ed741fcee80351dd1eb4ea8e6861cb0e2a81ed7706",
+      "task": [
+        "1028_SWD",
+        2902
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.23326757300000012,
+          "receipt": "61e85bcc9f9fd97463159aa863cc5022676d2cc624aa4ce35a9a455acb51aa45"
+        },
+        "quality": {
+          "cpu": 0.820548292,
+          "receipt": "3bdedc2828a23e7b31455f1af01ea196faf7c78c86fbf68ce1cd0ad33eba53bd"
+        }
+      },
+      "data": "0c6547e7addb0bb673db3e7598ee02eea0fff3d22e9484ec0710f03fba56bcb0",
+      "task": [
+        "1029_LEV",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.239446631,
+          "receipt": "8075330aafbea14597f55bfefeb2027a0bfd7d02b31c5becc99b670c456c2e1c"
+        },
+        "quality": {
+          "cpu": 0.792336803,
+          "receipt": "7aeed6e18398b6ba74991122a94ca48f5386b723cf86c650f9ad5a8bb2d2bcc0"
+        }
+      },
+      "data": "0c6547e7addb0bb673db3e7598ee02eea0fff3d22e9484ec0710f03fba56bcb0",
+      "task": [
+        "1029_LEV",
+        2902
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.25712484999999996,
+          "receipt": "c7457165c3ceb896335a35e029a9ae0425a182cffff7206f550128d4f645a828"
+        },
+        "quality": {
+          "cpu": 0.872227108,
+          "receipt": "085b281ca14c217727a309ac27dd58b447282e497feb3e182a72a528663d0d0d"
+        }
+      },
+      "data": "62b36eac96f51cd8e913839f68d25d12ae0873abdef2cc6d39b530b0f0d7fd1b",
+      "task": [
+        "1030_ERA",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.219491065,
+          "receipt": "3adc546935a5e786d64ffd4b50fccd6a682330c0b8f5b672a43965d854d1cb11"
+        },
+        "quality": {
+          "cpu": 0.735761935,
+          "receipt": "ed1320dfe85b50e4e7e9450d7a5814dc45ebc999a8d29817e9a25a5db9e2c89f"
+        }
+      },
+      "data": "62b36eac96f51cd8e913839f68d25d12ae0873abdef2cc6d39b530b0f0d7fd1b",
+      "task": [
+        "1030_ERA",
+        2902
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 2.979675275,
+          "receipt": "fb0fe06950db858ee35d66ccfce3a1d6a4833471652b164f9f90e3e002358ad5"
+        },
+        "quality": {
+          "cpu": 6.59754629,
+          "receipt": "6a01398a708b8f499b193f9e78e5c4288532900a028a94df968234cca3133cbc"
+        }
+      },
+      "data": "b4eb937ffd469caf8b9008dc19b921034f8cb937358d303e10d476fc9671fee7",
+      "task": [
+        "4544_GeographicalOriginalofMusic",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 3.290299742,
+          "receipt": "b2607548745006b574b754769bce26e3319b8bb56e0f05691cd6e9295ebe746f"
+        },
+        "quality": {
+          "cpu": 7.293221047,
+          "receipt": "41ed9dc439a3b334a94f4306b39ec3b8da068b21ea301fbe7dfaa7a8475d2c40"
+        }
+      },
+      "data": "b4eb937ffd469caf8b9008dc19b921034f8cb937358d303e10d476fc9671fee7",
+      "task": [
+        "4544_GeographicalOriginalofMusic",
+        2902
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.4650382900000003,
+          "receipt": "fdaab22ce7b9212f763d39aed40b1149a34325eef8f40a2a6bcb11a946ef5f60"
+        },
+        "quality": {
+          "cpu": 1.2773299510000002,
+          "receipt": "9607b5ce6253461831b65566e1db194342e7c36863575c12c18e9b24c4fbf9fa"
+        }
+      },
+      "data": "234710931717e5b99d1c48889bae284f4ff99ec6292af5e53e20d72a4f1039bc",
+      "task": [
+        "balance_scale",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.4753166590000002,
+          "receipt": "540857d55ae4a5fd0ebd69b412c5f89ada48841aa734188ef190b32a0552e71f"
+        },
+        "quality": {
+          "cpu": 1.2895575940000001,
+          "receipt": "00de8f53dd8ebf831df0826ae8513fc0352308f71d8a1cbccc9eb8522df8f720"
+        }
+      },
+      "data": "234710931717e5b99d1c48889bae284f4ff99ec6292af5e53e20d72a4f1039bc",
+      "task": [
+        "balance_scale",
+        2902
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.5733943439999996,
+          "receipt": "2cbfc9ada4ea14a2ebccd9910c8e3a6d1eca9498f705a198d4161079cd418ca7"
+        },
+        "quality": {
+          "cpu": 3.035511897,
+          "receipt": "fae4efdd6ac3255a32e167cbfb6d321aadf705fecc4efd9cf8e96211e1017584"
+        }
+      },
+      "data": "e38be95e23cc03568d675e6eed412aeea3a9cf40e4e22deecb6837c18ce1abaa",
+      "task": [
+        "car_evaluation",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.6095572859999998,
+          "receipt": "22b3fd9849ae48e4a41e369c4b606fef05f54774f609ba642b67b4a802203ce7"
+        },
+        "quality": {
+          "cpu": 3.2706466410000004,
+          "receipt": "9b00488266927e459e6e1799442b2d9709cae859cede3478041fbdc20d477878"
+        }
+      },
+      "data": "e38be95e23cc03568d675e6eed412aeea3a9cf40e4e22deecb6837c18ce1abaa",
+      "task": [
+        "car_evaluation",
+        2902
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.9407287529999993,
+          "receipt": "c6fb67e740c067304194fbe097c7b51dfe4faad07438ecaaeb8378c9bc83c02e"
+        },
+        "quality": {
+          "cpu": 3.101736339,
+          "receipt": "f9eec05a73cc22e8ef92e2a848606ba81d18de3788033c0ec8eb6cfd7485d463"
+        }
+      },
+      "data": "d78dba6089a5ce4514bb68db9bc940f2b5a885bc718cdca79757073564cd31ce",
+      "task": [
+        "contraceptive_method",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.9443075759999999,
+          "receipt": "95088bf4da3ebd4c0026eb2ad990de7e3e477b515c567c6418c765b44654335d"
+        },
+        "quality": {
+          "cpu": 3.092349579,
+          "receipt": "61043b3532911a139898d170a170ca468a6765e56fc731f0c051a84de7816f3f"
+        }
+      },
+      "data": "d78dba6089a5ce4514bb68db9bc940f2b5a885bc718cdca79757073564cd31ce",
+      "task": [
+        "contraceptive_method",
+        2902
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.4693454510000006,
+          "receipt": "5220cf512ac543652782faa2410b0afdcb1d945de0720fe881ca4c351f51f950"
+        },
+        "quality": {
+          "cpu": 1.4680354390000003,
+          "receipt": "969723078ffbd0f778374d9dfc3b20e2597f463a405c02b1161e63c74dd3f33b"
+        }
+      },
+      "data": "54058b3d87e48897b63eb13b692adab5070a9e880c2a8312706bdc52eedb8ad9",
+      "task": [
+        "credit_approval_australia",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.4773697099999996,
+          "receipt": "1a862b5e430d88ad906620d19172161ddba1e3921fdca1017ce37e3e7575b146"
+        },
+        "quality": {
+          "cpu": 1.2142616890000006,
+          "receipt": "4f9f5d74309adbf74fd2abc4f307e1647a05bcb76ecac13c71d616db21b8e2ea"
+        }
+      },
+      "data": "54058b3d87e48897b63eb13b692adab5070a9e880c2a8312706bdc52eedb8ad9",
+      "task": [
+        "credit_approval_australia",
+        2902
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.5617422340000005,
+          "receipt": "af12be19a60355ab823a09fdfee30afcb4502af4cd6c0c7b28dec0be91776308"
+        },
+        "quality": {
+          "cpu": 1.1574799010000012,
+          "receipt": "6f2f3fcc193316d5a6c640cd006a59b18d642a5a716bd1096d2ac734a842c4bb"
+        }
+      },
+      "data": "e5b10c6946b1ad575c17e9c0e20cfcf3fe87fe3d0c0a203b5956b4301b3ce514",
+      "task": [
+        "ionosphere",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.5481116910000008,
+          "receipt": "c8bfd1166ea6795d6cdbcc6e6263ff97a2538fa8ae51acdb5e054a3534b5b10f"
+        },
+        "quality": {
+          "cpu": 1.2461398380000004,
+          "receipt": "5086f1f3f98d0925a2ad957535eda1a081089c8a64d8b9d5a5b68e15f0b49adc"
+        }
+      },
+      "data": "e5b10c6946b1ad575c17e9c0e20cfcf3fe87fe3d0c0a203b5956b4301b3ce514",
+      "task": [
+        "ionosphere",
+        2902
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 2.1624508810000016,
+          "receipt": "35e8c246344af42882df1bddd3c818532b5fb7a6b8641758b0f88df886bf5edf"
+        },
+        "quality": {
+          "cpu": 6.938089484999999,
+          "receipt": "37087a26fd1ffb73e2254aa00be0bc31ad2aa26fe135a5919425abd1f25ddf4b"
+        }
+      },
+      "data": "ea848f1a989ee6d9d2afe3355f6bee15a6309873b0ebdcfe1b9bad2572245c22",
+      "task": [
+        "phoneme",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 2.2054389519999997,
+          "receipt": "2294f068ca66eb8edbf70316a543e99190bbd3377805c1eddd5d3c3347f9786c"
+        },
+        "quality": {
+          "cpu": 6.945223818999999,
+          "receipt": "48a880b7b072052b67d871396a5a9afe9bada7365513d4b677f6ae627181daa5"
+        }
+      },
+      "data": "ea848f1a989ee6d9d2afe3355f6bee15a6309873b0ebdcfe1b9bad2572245c22",
+      "task": [
+        "phoneme",
+        2902
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.33014041600000077,
+          "receipt": "33e517aaa53ef3cf36a99c33b20844312a8e672a18d15c3b68308de08630dc9b"
+        },
+        "quality": {
+          "cpu": 0.9706915390000006,
+          "receipt": "dc9db379d6fcc41b466ce2c2dcfee79ac34c648d8e01e78fd8536f7dc98ece5c"
+        }
+      },
+      "data": "a5f331c3ba378771a70c03adeaf2848f8e5f31ace3a0b5f1a7ad94cf69889bd5",
+      "task": [
+        "saheart",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.31836460799999955,
+          "receipt": "3ba3bfb32fd5901efcefc50eaf3f1c78a3524ea0a86d1cceb3d77d70a0d0f531"
+        },
+        "quality": {
+          "cpu": 1.0236740270000002,
+          "receipt": "120a1f58ae72a92b839d1a25651bec12041c62b683906e114ddbe147b3fce384"
+        }
+      },
+      "data": "a5f331c3ba378771a70c03adeaf2848f8e5f31ace3a0b5f1a7ad94cf69889bd5",
+      "task": [
+        "saheart",
+        2902
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 2.8898743929999995,
+          "receipt": "88e7bf4dbe62d0c94d1c72df2125e49c8d498be39a745748d878cf406a5f43f2"
+        },
+        "quality": {
+          "cpu": 9.208952496,
+          "receipt": "a468fa3d698ff67855dde77338827d2a5396cc15dd610eabb3a00aa71aa411f8"
+        }
+      },
+      "data": "fdb8367b12911bf4946ca50f384d1a6da846c5a3032e717f2b4ca7d75320ceea",
+      "task": [
+        "spambase",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 3.010190662000001,
+          "receipt": "50b6575af6ba740b8b84cb36442d21a8533d76252cc378a187f9fa89679bee65"
+        },
+        "quality": {
+          "cpu": 11.114107462000002,
+          "receipt": "27275af393cb50c25bf5e25dd6a4e73ee29b61bad432539d59b02e172759bb40"
+        }
+      },
+      "data": "fdb8367b12911bf4946ca50f384d1a6da846c5a3032e717f2b4ca7d75320ceea",
+      "task": [
+        "spambase",
+        2902
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.6368130269999988,
+          "receipt": "f22fff9130875e5e91dc1e4c33f94aa4f7965402593a50ded97490c50c4a3abb"
+        },
+        "quality": {
+          "cpu": 1.3535038869999987,
+          "receipt": "81bdd1a95d1303328a0a17c6c91ab76194a119edeb344e0006bf55ccee52961b"
+        }
+      },
+      "data": "b65ea9733d9888cb89be9236e3a39d24ae271e5f4b3c8978ca705011bbdb00a1",
+      "task": [
+        "tic_tac_toe",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.6277501080000008,
+          "receipt": "290e7443101ecfb4d1133cfcaeb8128599738d4b1561c0e2bc4aedd413800956"
+        },
+        "quality": {
+          "cpu": 1.5155833600000008,
+          "receipt": "65c5011076b8be7041f02818ee4619a5dfd1bca75a4e0440fdc0f63736a15fba"
+        }
+      },
+      "data": "b65ea9733d9888cb89be9236e3a39d24ae271e5f4b3c8978ca705011bbdb00a1",
+      "task": [
+        "tic_tac_toe",
+        2902
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.1127346419999995,
+          "receipt": "751f59209995ad893ac07f869657ead4b4ba3379aea37661ba43686d518a7d4f"
+        },
+        "quality": {
+          "cpu": 2.963940912,
+          "receipt": "072a3c29f646f15e8b0c1ae5fbd177a3f3c04bd78d8d9e8931135de6e563674d"
+        }
+      },
+      "data": "3ea849ae477d6821f07aa45b2b111a31896475e20939752b0002e5f98daeca6c",
+      "task": [
+        "vehicle",
+        2901
+      ]
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.076168990000001,
+          "receipt": "8d15f14eb7c26fe367f06d3225a979a459d69ca8a34195dd89993fabaefe1ffa"
+        },
+        "quality": {
+          "cpu": 2.6284507680000004,
+          "receipt": "ab58d3a0d00630df7e18e783431fce6d3f41fab699f73fdd246c5efb84cc4770"
+        }
+      },
+      "data": "3ea849ae477d6821f07aa45b2b111a31896475e20939752b0002e5f98daeca6c",
+      "task": [
+        "vehicle",
+        2902
+      ]
+    }
+  ],
+  "source": {
+    "code": "8464702e1c656392c58e527522905387be6df28a0374500d237f7f91260609fe",
+    "data": "c86b7500e4bb5555503d76183242d26385c410fc4691d77bdde751e779d378fb",
+    "source": {
+      "files": {
+        "arena/__init__.py": "293430b3dcfe2a6833cc2c81df1e37722b08073c8e8ad3dec2aaf34578b0ca31",
+        "arena/__main__.py": "a73b1c1d7b869b7337f9fe7a8a75d91f90581c56cf9082a6a64e3f5284db6438",
+        "arena/agents.py": "1d922d79d323c89a7b04d2f3dc4636d75d4e7c5d95644945c03fb624ca0d8ae2",
+        "arena/budget.py": "b8f50763337de75b698e7cd36070a6eac0cd4c3bac21f565199ac4663ba2580b",
+        "arena/bundle.py": "96a4c8a0f613a6b7ff57fd024e2ae51336143a005fa70cb61cf29efddb0f8467",
+        "arena/decision.py": "dbb67b3216358d2f89efb4b5e0baa7f6d9499604d3d65f225bc6c512b1197993",
+        "arena/discovery.py": "030739526aad45b5c99902cf9319212f1c86bb3f4c971635aeda57b4e6a377ce",
+        "arena/effort.py": "d5f63c886001d0b0b3a6292406817a44a5cd0b5022deca67e821f658ab5d291c",
+        "arena/models.py": "fa8c5a6a378c0f8decf08e93e6bc9f15e45e2fe099203c046e82cd9248b25a27",
+        "arena/report.html": "0e174e40726fe86f0fae3e021563987ecde2f32ea4f3ef5d728baac0cf543da1",
+        "arena/specialist.py": "826063ac2732a1c0eca0fa18722a7bdb0a9758b8c1c6f50778b0f6a49ad6b2e4",
+        "arena/workflow.py": "335a0534e6698dff7b3d2f875af52665c9dd01f04e34029bd30debfaaf5c3f69",
+        "auto/stacking.py": "e85737d8e948a79b10c16e254c0f071e3877ec641d50fdfeed93e4ca7e969770",
+        "deep_eda/__init__.py": "7efb68c4343564ff157302c69f81142103fd141533dc6214e3b9c0ad9c61e66e",
+        "deep_eda/checks.py": "83f2a8437c076dc5c46b74c71884fcc77216b3bb38de8da2acba75a8aecac497",
+        "deep_eda/design.py": "85489de7222e77c20ce7722e47746a0d2a5e07aa51f61a34e61f3dfa5e819a79",
+        "deep_eda/encoding.py": "0970f06459b31ca49493cf9c4e651c39163c9f709e1ec4f21a9955866b30995d",
+        "deep_eda/engine.py": "fcbc002000020b75a90ddb123d6564e76e4d93158bf439824de2337cfcc75b06",
+        "deep_eda/report.css": "ed16b519f2031cc202e9287cfebb1011a6ce8b0083bd1ded615576f0d862ef74",
+        "deep_eda/search.py": "631eb9be55a6811d27bf5f23600c397d472c77528eb44aec29a3f95cd160d446",
+        "deep_eda/signals.py": "c649fd4f5fba8d2ccfe49c3a08272be5082f3b883765f9a5116650e3c8a2efc4",
+        "deep_eda/view.py": "4417efbcc7326a89e8446f04d24c232c1797dc8aee88771195f2736495e972d2",
+        "exploration.py": "1d24a3295c6da167dc0194af11bfc3a98d2b0c1d2df3c93a18dd821f91fbd7c5",
+        "idea_memory.py": "1e3a2987e5fc8866f9cbdd412a7b90a4fbb9632d5cdd3e142098476bfedde386",
+        "lab_agents.py": "354cd722f9644789b19a8c6aa8e1f77ff284881f8322bc8adb52e9b035e7c966",
+        "structure.py": "ad6540bc74727150140625d40254f0d1ad1c025143332bfa719a8446ab2beebc"
+      },
+      "versions": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0"
+      }
+    }
+  }
+}
