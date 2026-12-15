@@ -31,6 +31,15 @@ flowchart TD
     V --> D[Retain control, repair evidence or lock a forward test]
 ```
 
+## Would a different column order change the result?
+
+[Run a ranking audit](auto/factor/README.md) on any top-k score table. In a retrospective experiment, one factor produced a constant signal for all 2,724 decisions. Reversing the assets changed an apparent loss against equal allocation into a win. [Compare 15 implementation choices](auto/factor/SOURCES.md) across competitions, research libraries and venues, including cases where a transfer fails.
+
+```bash
+python -m rigorml trading research "worldquant" --paired
+python -m rigorml trading rank-audit scores.csv --k 3
+```
+
 ## What we took from the public desk
 
 We reviewed [51bodila's awesome-chatgpt-trading at 7e7beae](https://github.com/51bodila/awesome-chatgpt-trading/tree/7e7beaeffc283f8b3f93e5bc888138cc217ea233). Credit to [@51bodila](https://github.com/51bodila) for the original strategy guides and desk. [Their notice](https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/NOTICE.md) covers the written materials under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and code under MIT. This project links all 44 guides and the 13 corresponding programs. The test designs, counterexamples and Python implementations here are independent. We did not execute the third-party agents or import their trading interfaces.
@@ -118,7 +127,7 @@ Each period required a positive one-sided lower bound, no larger drawdown and po
 
 ## How to triage the evidence
 
-The [110-card library](../../skills/ml-trading/references/library.json) has 44 strategy examples, 16 code reviews, 19 preprints, seven other research sources, 11 documentation entries, four reports, five unverified accounts and four local studies. A single repository can contribute several cards. The categories describe provenance. They do not measure replication or count independent positive results. The notes draw on public abstracts, methods, documentation and specific code locations. We have not reproduced every cited paper or run every platform.
+The [125-card library](../../skills/ml-trading/references/library.json) has 44 strategy examples, 31 code reviews, 19 preprints, seven other research sources, 11 documentation entries, four reports, five unverified accounts and four local studies. A single repository can contribute several cards. The categories describe provenance. They do not measure replication or count independent positive results. The notes draw on public abstracts, methods, documentation and specific code locations. We have not reproduced every cited paper or run every platform.
 
 | Question | Evidence and design consequence |
 | --- | --- |

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-16",
   "sources": [
     {
       "id": "commodity-momentum",
@@ -1475,6 +1475,780 @@
       "mechanism": "An exposure schedule that looked promising on a second basket lost to static allocation in the later window.",
       "control": "Compare to fixed two-thirds and report the retrospective mean-exposure diagnostic separately.",
       "reject_if": "A later window reverses growth and drawdown advantages."
+    },
+    {
+      "id": "contrast-jane-street",
+      "kind": "code",
+      "tags": [
+        "jane",
+        "street",
+        "janestreet",
+        "джейн",
+        "стрит",
+        "recurrence",
+        "history",
+        "reset",
+        "intraday"
+      ],
+      "url": "https://github.com/evgeniavolkova/kagglejanestreet/blob/8598feb3ae28e470d1ed65661261f6f035a6e002/janestreet/models/nn.py#L196-L211",
+      "mechanism": "Does learned memory beat decayed intraday history after a session reset?",
+      "control": "Use identical lag availability, symbols and held days. Compare raw inputs, explicit daily moments and a gated state.",
+      "reject_if": "Carrying unavailable previous-session labels explains the gain.",
+      "contrast": {
+        "scope": "Different Jane Street tasks. Reproduce the target and scoring rules of one task before comparing.",
+        "files": [
+          {
+            "url": "https://github.com/evgeniavolkova/kagglejanestreet/blob/8598feb3ae28e470d1ed65661261f6f035a6e002/janestreet/models/nn.py#L196-L211",
+            "sha256": "34b4bd49b2da73f8899dfa718c0536cc918c59e401bdaca97c10560f34dd7667",
+            "span": [
+              196,
+              211
+            ],
+            "view": "file",
+            "observation": "The model constructs GRU or LSTM layers. State boundaries need to be checked in the caller."
+          },
+          {
+            "url": "https://github.com/scaomath/kaggle-jane-street/blob/982828de70c538f32920aff3b2a7839ee6d67c23/README.md#L78-L84",
+            "sha256": "7ab69555662c42a446a04c9ea8a091e551974d627086253b7cf5a79feccabbd4",
+            "span": [
+              78,
+              84
+            ],
+            "view": "file",
+            "observation": "The write-up specifies a date gap. Recompute it from actual label availability for any new task."
+          },
+          {
+            "url": "https://github.com/scaomath/kaggle-jane-street/blob/982828de70c538f32920aff3b2a7839ee6d67c23/data/data_rolling.py#L104-L121",
+            "sha256": "0edc177216fdf474ce8d64a3bb7ebe2ce37d38506a55af530bb9e5c28a0af124",
+            "span": [
+              104,
+              121
+            ],
+            "view": "file",
+            "observation": "The running mean resets on date change. The missing-value fill reads the prior value before that reset."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-optiver",
+      "kind": "code",
+      "tags": [
+        "optiver",
+        "оптивер",
+        "auction",
+        "spread",
+        "imbalance",
+        "time",
+        "weighted"
+      ],
+      "url": "https://github.com/Null-ice/Kaggle-Gold-14th-Place-Optiver_Trading_at_the_Close/blob/63077892b5e1646b9228ad9fb22795e470fec1c3/14th-place-gold-cat-lgb-refit.ipynb",
+      "mechanism": "Does quote duration add information to an auction snapshot?",
+      "control": "On one prediction horizon use the same event cutoff and compare the latest spread, an event mean and a duration-weighted mean.",
+      "reject_if": "An extra quote with the same price changes the time integral, or the feature uses the bucket end before it is known.",
+      "contrast": {
+        "scope": "These are separate closing-auction and realized-volatility tasks. Rank and target cannot transfer.",
+        "files": [
+          {
+            "url": "https://github.com/Null-ice/Kaggle-Gold-14th-Place-Optiver_Trading_at_the_Close/blob/63077892b5e1646b9228ad9fb22795e470fec1c3/14th-place-gold-cat-lgb-refit.ipynb",
+            "sha256": "d127af1675360ac80c7a1359752e0fadfea02518f5439de485379cf11cc89b46",
+            "span": [
+              227,
+              239
+            ],
+            "view": "code cells",
+            "observation": "Matched size and imbalance enter a ratio near the close. Audit zero matched sizes."
+          },
+          {
+            "url": "https://github.com/scottgrew/optiver-volatility/blob/89df187ef947e5afee576dadfa319f03caba7cac/volatility/book_shape.py#L161-L173",
+            "sha256": "37167581e293a8fd713cb7e36739b51156a34689d75ea753de9d16f0e2f2f35d",
+            "span": [
+              161,
+              173
+            ],
+            "view": "file",
+            "observation": "Spread is aggregated by elapsed time and over a late bucket."
+          },
+          {
+            "url": "https://github.com/Null-ice/Kaggle-Gold-14th-Place-Optiver_Trading_at_the_Close/blob/63077892b5e1646b9228ad9fb22795e470fec1c3/README.md#L7-L9",
+            "sha256": "37af66a2bf63414c618ab22aca9cd85083ddb7ecefec648c2ccaa87b2e123030",
+            "span": [
+              7,
+              9
+            ],
+            "view": "file",
+            "observation": "The authors report 14th place for their ensemble. This does not isolate a feature."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-ubiquant",
+      "kind": "code",
+      "tags": [
+        "ubiquant",
+        "юбиквант",
+        "time_id",
+        "panel",
+        "peers",
+        "rank",
+        "investments"
+      ],
+      "url": "https://github.com/pinouche/ubiquant-kaggle-competition/blob/2a275c7af0cda02d830c0facbac237d2ffa29568/ubiquant_kaggle_competition.ipynb",
+      "mechanism": "Compare contemporaneous peer ranks, deviations and own history.",
+      "control": "Replay complete time groups and increasingly incomplete prefixes using the same scorer. Preserve original row keys.",
+      "reject_if": "Peer membership is unknown at prediction or concatenating sorted groups misaligns predictions.",
+      "contrast": {
+        "scope": "The contest may supply a complete batch. A streaming deployment needs its own availability proof.",
+        "files": [
+          {
+            "url": "https://github.com/pinouche/ubiquant-kaggle-competition/blob/2a275c7af0cda02d830c0facbac237d2ffa29568/ubiquant_kaggle_competition.ipynb",
+            "sha256": "89407c9c003e065da2b2cf06fd6dd2ca5b729d49dfc2f599ce55c0ba5e90d6ef",
+            "span": [
+              19,
+              42
+            ],
+            "view": "code cells",
+            "observation": "The notebook transforms whole time groups and concatenates results."
+          },
+          {
+            "url": "https://github.com/IMOKURI/ubiquant-market-prediction/blob/ea857492ed20618eefd08b075b97e97b91ab71af/src/features/f100_vs_same_time.py#L7-L11",
+            "sha256": "49c4683d05bb9117a501fed980adc61edcf47a28b286cd1db87ee727813a0000",
+            "span": [
+              7,
+              11
+            ],
+            "view": "file",
+            "observation": "A feature subtracts the mean of the available array from the latest vector."
+          },
+          {
+            "url": "https://github.com/IMOKURI/ubiquant-market-prediction/blob/ea857492ed20618eefd08b075b97e97b91ab71af/src/features/f200_lag.py#L6-L16",
+            "sha256": "29b54a6c769e1d5fbae3ee34497f8dd8112b471a8f23f0a3f9ec507715908656",
+            "span": [
+              6,
+              16
+            ],
+            "view": "file",
+            "observation": "The alternative uses changes within the available history."
+          },
+          {
+            "url": "https://github.com/pinouche/ubiquant-kaggle-competition/blob/2a275c7af0cda02d830c0facbac237d2ffa29568/README.md#L1-L3",
+            "sha256": "bb146d4aef13f0bd7b0a14796ca05bdf1bd58ccf8dcb5f85186ae13fb04672df",
+            "span": [
+              1,
+              3
+            ],
+            "view": "file",
+            "observation": "Team reports 20th of 2,893. No independent reproduction of this placement."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-g-research",
+      "kind": "code",
+      "tags": [
+        "gresearch",
+        "research",
+        "crypto",
+        "крипта",
+        "lag",
+        "target",
+        "scaling",
+        "leakage"
+      ],
+      "url": "https://github.com/qAp/gresearch_crypto_forecasting_kaggle/blob/1e92eb1906dfb340e3eefcfca3d7896e1414a33e/README.md#L2-L11",
+      "mechanism": "Check that every feature, label and scaling statistic exists at the prediction clock.",
+      "control": "Preserve time order, prepare statistics on the fitting interval only and perturb unavailable residual targets.",
+      "reject_if": "Changing later labels or quotes changes any earlier transformed vector or prediction.",
+      "contrast": {
+        "scope": "The close-price demo uses a different target. Treat it as a failure probe for real-time transfer.",
+        "files": [
+          {
+            "url": "https://github.com/qAp/gresearch_crypto_forecasting_kaggle/blob/1e92eb1906dfb340e3eefcfca3d7896e1414a33e/README.md#L2-L11",
+            "sha256": "2d050c46c49674ffe4eb9af8b81f255ba7a5882e88238a17194b26489deb2b9c",
+            "span": [
+              2,
+              11
+            ],
+            "view": "file",
+            "observation": "A transformer-based solution has a separate preprocessing step. This is a description, not a held-out result."
+          },
+          {
+            "url": "https://github.com/qAp/gresearch_crypto_forecasting_kaggle/blob/1e92eb1906dfb340e3eefcfca3d7896e1414a33e/spacetimeformer/data/crypto/preprocess.py#L19-L35",
+            "sha256": "e9d4368da1f60db64ee64aac52c7f0db8f3339184ab5964f016f528a90141197",
+            "span": [
+              19,
+              35
+            ],
+            "view": "file",
+            "observation": "The multi-asset pipeline defines a split before estimating feature statistics and repairs an infinite VWAP series."
+          },
+          {
+            "url": "https://github.com/SanchitAjmera/G-Research-Crypto-Forecasting/blob/5999505027db4a26e7b8eb3fb4afcfdaf088f937/model.py#L28-L49",
+            "sha256": "d3a9b118e4bead275ad898c60f113999824dcff8032426776b9323e4bc5b5982",
+            "span": [
+              28,
+              49
+            ],
+            "view": "file",
+            "observation": "The demo predicts Close using Target and scales before the time splits. This is invalid for predicting an undisclosed future residual."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-wunder",
+      "kind": "code",
+      "tags": [
+        "wunderfund",
+        "вундер",
+        "wunder",
+        "gru",
+        "ssm",
+        "connectome",
+        "inference"
+      ],
+      "url": "https://github.com/mnemonik-dev/wunder/blob/006cfcb4c43ff282bf3518530d8076057d7fa58a/scripts/train_ssm.py#L75-L89",
+      "mechanism": "When does a learned gate repay its CPU cost over fixed time scales?",
+      "control": "Reset per sequence and replay every warm-up row. Compare a diagonal state with an input projection plus GRU, using the same mask and deployment budget.",
+      "reject_if": "The improvement depends on state leakage, a different row mask or an infeasible callback.",
+      "contrast": {
+        "scope": "Check challenge edition, evaluator and input order. The reported ablation concerns a different task from Connectome.",
+        "files": [
+          {
+            "url": "https://github.com/mnemonik-dev/wunder/blob/006cfcb4c43ff282bf3518530d8076057d7fa58a/scripts/train_ssm.py#L75-L89",
+            "sha256": "c4b7b33be906ee425b150827c09f4c9385e7e6a3cfd97babf86815600e9e2b5a",
+            "span": [
+              75,
+              89
+            ],
+            "view": "file",
+            "observation": "State timescales are spaced on a log grid and the readout also sees raw inputs."
+          },
+          {
+            "url": "https://github.com/mnemonik-dev/wunder/blob/006cfcb4c43ff282bf3518530d8076057d7fa58a/README.md#L134-L146",
+            "sha256": "f1fc9bc56efb408b5b569f2b8961c79c682bbc339e9a0672bf2bc960bb1c4690",
+            "span": [
+              134,
+              146
+            ],
+            "view": "file",
+            "observation": "The authors report local WP 0.6171 for a GRU and 0.6663 for its blend with a linear readout. The table does not test the state-space script or provide public scores."
+          },
+          {
+            "url": "https://github.com/londrwus/solution_wunderfund/blob/ec13ffb7f9d7ba38d6211b74923a8bbc9f7307e3/training/train_gru.py#L37-L51",
+            "sha256": "bbd572d31a9fc0237ef0e18eac3d78a64862180f3154500e3974535b9d0c48e1",
+            "span": [
+              37,
+              51
+            ],
+            "view": "file",
+            "observation": "An input projection feeds a GRU with recurrent state."
+          },
+          {
+            "url": "https://github.com/londrwus/solution_wunderfund/blob/ec13ffb7f9d7ba38d6211b74923a8bbc9f7307e3/README.md#L163-L170",
+            "sha256": "fc30b6a122558146c1ecc723ca579fd82ff5d5cb55e93ec21f38f201763a994f",
+            "span": [
+              163,
+              170
+            ],
+            "view": "file",
+            "observation": "One author table reports 0.2958 for a blend and 0.2887 after a wider-model substitution. This is a lead about regression risk."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-imc",
+      "kind": "code",
+      "tags": [
+        "imc",
+        "prosperity",
+        "inventory",
+        "options",
+        "hedge",
+        "position",
+        "limits"
+      ],
+      "url": "https://github.com/jimmylim0823/IMC-Prosperity-2/blob/f211349c403cbab9f499872b84a8e874292a76de/round_5.py#L133-L146",
+      "mechanism": "Can a portfolio hedge reduce joint tail risk within instrument limits?",
+      "control": "Compare per-product caps alone with caps plus net exposure accounting on identical simulated fills and expiry paths.",
+      "reject_if": "One-sided fills breach limits or hedge turnover dominates the tail reduction.",
+      "contrast": {
+        "scope": "Competition mechanics vary by round and year. Keep the two case rules separate.",
+        "files": [
+          {
+            "url": "https://github.com/jimmylim0823/IMC-Prosperity-2/blob/f211349c403cbab9f499872b84a8e874292a76de/round_5.py#L133-L146",
+            "sha256": "2471d7139c9219d6b2f1f4e05d5429646d4c5e44b4035812296844ea272f861b",
+            "span": [
+              133,
+              146
+            ],
+            "view": "file",
+            "observation": "Order sizing considers outstanding buys and sells as well as current position."
+          },
+          {
+            "url": "https://github.com/JamesCole809/IMC-Prosperity-3/blob/ec791f149231d75da62804ace0639b257d1482c8/autotrader.py#L696-L733",
+            "sha256": "396d696fa2d26cc150169fa39cf0b5d6ed300b8ad6c88a07ff8a7be5e9e71fcb",
+            "span": [
+              696,
+              733
+            ],
+            "view": "file",
+            "observation": "The hedge computes net delta across the underlying and vouchers."
+          },
+          {
+            "url": "https://github.com/JamesCole809/IMC-Prosperity-3/blob/ec791f149231d75da62804ace0639b257d1482c8/README.md#L95-L98",
+            "sha256": "a94388c0e0efa4e9febb3d4d2329881e7869ed24d9bf62936a297395e8d5e72e",
+            "span": [
+              95,
+              98
+            ],
+            "view": "file",
+            "observation": "The team describes a failure to transfer a basket method to another basket."
+          },
+          {
+            "url": "https://github.com/jimmylim0823/IMC-Prosperity-2/blob/f211349c403cbab9f499872b84a8e874292a76de/README.md#L19-L21",
+            "sha256": "f28893b1efbe18cbb5e1bf3f77d515f4e836d1ffb8bd1c11c0003ec29cec25e6",
+            "span": [
+              19,
+              21
+            ],
+            "view": "file",
+            "observation": "The authors report 189th overall. No algorithm-only ranking inferred."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-numerai",
+      "kind": "code",
+      "tags": [
+        "numerai",
+        "нумерай",
+        "factor",
+        "contribution",
+        "era",
+        "neutralization"
+      ],
+      "url": "https://github.com/numerai/example-scripts/blob/f0e3f66a00af7f640c1458d311bc6b473164f18e/numerai/example_model.ipynb",
+      "mechanism": "Does a feature add information beyond known exposures?",
+      "control": "Score raw predictions, neutral correlation and marginal contribution on the same mature eras. Keep neutralization inputs point in time.",
+      "reject_if": "The apparent advantage disappears after exposure removal or depends on future benchmark predictions.",
+      "contrast": {
+        "scope": "Tournament and Signals use different contracts. These are reference implementations.",
+        "files": [
+          {
+            "url": "https://github.com/numerai/example-scripts/blob/f0e3f66a00af7f640c1458d311bc6b473164f18e/numerai/example_model.ipynb",
+            "sha256": "1946fd12b7b765b53477cc5dc30d99e7faabaa6f32697b0467c06c4e29e417ac",
+            "span": [
+              36,
+              55
+            ],
+            "view": "code cells",
+            "observation": "The tournament example trains a tree predictor. A commented expensive configuration is not measured evidence."
+          },
+          {
+            "url": "https://github.com/numerai/example-scripts/blob/f0e3f66a00af7f640c1458d311bc6b473164f18e/signals/example_model.ipynb",
+            "sha256": "42a7f827b54942f01f8ff462dea1ba577d62972d4893086be80eddba8300eda1",
+            "span": [
+              158,
+              173
+            ],
+            "view": "code cells",
+            "observation": "Signals evaluates neutral correlation and contribution to a benchmark by date."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-worldquant",
+      "kind": "code",
+      "tags": [
+        "worldquant",
+        "world",
+        "quant",
+        "101",
+        "alpha002",
+        "alpha003",
+        "factors",
+        "rank",
+        "axis",
+        "ворлдквант"
+      ],
+      "url": "https://github.com/yli188/WorldQuant_alpha101_code/blob/3bb9918dd7b62039f41a585a9e37bfd67ce3719f/101Alpha_code_1.py#L125-L132",
+      "mechanism": "Check the axis and information set of a percentile rank before using it as a factor.",
+      "control": "Freeze time × instrument layout. Compare same-time ranks, trailing ranks and an intentionally invalid full-time control. Test a reversed column order.",
+      "reject_if": "Unreleased rows alter the prefix, or constant ranks leave only an arbitrary tie rule.",
+      "contrast": {
+        "scope": "Independent translations of the formula collection. Matrix orientation determines whether an axis is valid.",
+        "files": [
+          {
+            "url": "https://github.com/yli188/WorldQuant_alpha101_code/blob/3bb9918dd7b62039f41a585a9e37bfd67ce3719f/101Alpha_code_1.py#L125-L132",
+            "sha256": "e78cf3b39198a9999e127b977697aa13057a59aba8a6ad5b6b9080433ba6ac3e",
+            "span": [
+              125,
+              132
+            ],
+            "view": "file",
+            "observation": "The helper uses the default pandas rank axis. With dates in rows, it includes future dates if applied to the full panel."
+          },
+          {
+            "url": "https://github.com/yli188/WorldQuant_alpha101_code/blob/3bb9918dd7b62039f41a585a9e37bfd67ce3719f/101Alpha_code_1.py#L290-L298",
+            "sha256": "e78cf3b39198a9999e127b977697aa13057a59aba8a6ad5b6b9080433ba6ac3e",
+            "span": [
+              290,
+              298
+            ],
+            "view": "file",
+            "observation": "Formulas 2 and 3 correlate ranks over rolling windows."
+          },
+          {
+            "url": "https://github.com/lansetaowa/alpha101-crypto/blob/bd7ae3551d1066dc55c7675d638c678699afe4e5/alpha_utils.py#L5-L14",
+            "sha256": "57e3434398a85a1f444fdd25fe38ca4a89f53e25faccac9211afef59653e1fa6",
+            "span": [
+              5,
+              14
+            ],
+            "view": "file",
+            "observation": "The other helper explicitly ranks across tickers within a date."
+          },
+          {
+            "url": "https://github.com/lansetaowa/alpha101-crypto/blob/bd7ae3551d1066dc55c7675d638c678699afe4e5/alpha_functions.py#L11-L24",
+            "sha256": "025d2d26332fe3977cec5bab9f63bc8b25544fa59b655ebfb1a5906b24a9dde8",
+            "span": [
+              11,
+              24
+            ],
+            "view": "file",
+            "observation": "The crypto translation applies this operation to price and volume signals."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-two-sigma",
+      "kind": "code",
+      "tags": [
+        "two",
+        "sigma",
+        "twosigma",
+        "entity",
+        "missingness",
+        "shrinkage",
+        "shrink"
+      ],
+      "url": "https://github.com/fehiepsi/two-sigma-financial-modeling/blob/f8bc6ef748cfedc596c2c199da55b61abf9da072/develop/am-i-over-fitting.ipynb",
+      "mechanism": "Separate entity shrinkage from model complexity.",
+      "control": "Compare the same linear forecast with and without training-only entity means. Then add a tree with missingness features. Report unseen entities separately.",
+      "reject_if": "A gain requires later target means or vanishes after entities turn over.",
+      "contrast": {
+        "scope": "Observed notebook code alone cannot establish official private performance.",
+        "files": [
+          {
+            "url": "https://github.com/fehiepsi/two-sigma-financial-modeling/blob/f8bc6ef748cfedc596c2c199da55b61abf9da072/develop/am-i-over-fitting.ipynb",
+            "sha256": "bca498ee2c49da11fca195cf35ccc64e814d4dee49527a0b41a8e23fddd3a7e7",
+            "span": [
+              45,
+              59
+            ],
+            "view": "code cells",
+            "observation": "A clipped-training Ridge model blends predictions with per-ID means."
+          },
+          {
+            "url": "https://github.com/WayneDW/two_sigma_financial_modeling/blob/2a00e063b965e3a534836cba81d6f1c9e1d21fda/code/initial.py#L29-L44",
+            "sha256": "d39806b6a4b2e17fd9d00c4be298c40d61408e516e026f6c4b8d17d434bd70c9",
+            "span": [
+              29,
+              44
+            ],
+            "view": "file",
+            "observation": "The script counts nulls and fits shallow trees plus a linear component."
+          },
+          {
+            "url": "https://github.com/WayneDW/two_sigma_financial_modeling/blob/2a00e063b965e3a534836cba81d6f1c9e1d21fda/code/initial.py#L58-L61",
+            "sha256": "d39806b6a4b2e17fd9d00c4be298c40d61408e516e026f6c4b8d17d434bd70c9",
+            "span": [
+              58,
+              61
+            ],
+            "view": "file",
+            "observation": "The two clipped predictions are blended before applying the ID adjustment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-rotman",
+      "kind": "code",
+      "tags": [
+        "rotman",
+        "ritc",
+        "ротман",
+        "etf",
+        "arbitrage",
+        "fx",
+        "liability"
+      ],
+      "url": "https://github.com/m23jung/ritc-2023-algo-trading/blob/855987689087162d5c86599d4fb59089af8e3595/README.md#L62-L71",
+      "mechanism": "Does an apparent ETF deviation survive the cost of trading every leg?",
+      "control": "Replay a bands-only diagnostic and fee-aware basket parity under the same depth, FX marks, position caps and failed-leg scenarios.",
+      "reject_if": "The apparent spread disappears at executable size or exposure cannot be unwound before the round ends.",
+      "contrast": {
+        "scope": "One competition simulator and a separate educational trading script. No common scoreboard.",
+        "files": [
+          {
+            "url": "https://github.com/m23jung/ritc-2023-algo-trading/blob/855987689087162d5c86599d4fb59089af8e3595/README.md#L62-L71",
+            "sha256": "7e29d82675d9a22ed5863fc76716bf91efdc94b1e3e03abc752f7619271663d7",
+            "span": [
+              62,
+              71
+            ],
+            "view": "file",
+            "observation": "The team reports post-contest repairs to rejected orders, split remainders and currency conversion. Do not equate cleaned code with the submitted bot."
+          },
+          {
+            "url": "https://github.com/m23jung/ritc-2023-algo-trading/blob/855987689087162d5c86599d4fb59089af8e3595/strategy.py#L240-L265",
+            "sha256": "f69cb97622097f4a6a479cfb518da9421a0df54249a420f028d36482251369fc",
+            "span": [
+              240,
+              265
+            ],
+            "view": "file",
+            "observation": "The ETF strategy checks both constituent books and the conversion route."
+          },
+          {
+            "url": "https://github.com/rithums/Rotman-Algorithmic-Trading-Competition-Strategies/blob/6eedce0a3ccdb9fe973cb61944912c5a034c0626/Bollinger%20Band%20Trading%20Strategy.py#L73-L84",
+            "sha256": "d7c58924a8052bb9eb8abaf7943b630be560dad176d02857fe735fec5110a723",
+            "span": [
+              73,
+              84
+            ],
+            "view": "file",
+            "observation": "The separate script forms Bollinger bands from a window of prices. This alone does not measure parity."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-quantconnect",
+      "kind": "code",
+      "tags": [
+        "quantconnect",
+        "lean",
+        "futures",
+        "momentum",
+        "expiry",
+        "gap",
+        "volatility"
+      ],
+      "url": "https://github.com/QuantConnect/Lean/blob/8d37eb82315f2c806a82cf467a72e335c78bdda8/Algorithm.Python/FuturesMomentumAlgorithm.py#L41-L60",
+      "mechanism": "Stress expiry selection and price-unit sensitivity in example strategies.",
+      "control": "Check selected symbols on a fixed chain, then rescale all price fields by ten and compare standardized signals.",
+      "reject_if": "The actual expiry differs from the intended roll, or a pure unit change flips the signal.",
+      "contrast": {
+        "scope": "Examples illustrate implementation risks. Test each instrument universe separately.",
+        "files": [
+          {
+            "url": "https://github.com/QuantConnect/Lean/blob/8d37eb82315f2c806a82cf467a72e335c78bdda8/Algorithm.Python/FuturesMomentumAlgorithm.py#L41-L60",
+            "sha256": "8b2f49ec11dc6f816e266f30c8da6411fb90e77ef54f958b56e78316daa866d3",
+            "span": [
+              41,
+              60
+            ],
+            "view": "file",
+            "observation": "The trend input uses SPY. Contracts beyond 90 days are sorted in descending expiry order before taking the first, despite a front-contract comment."
+          },
+          {
+            "url": "https://github.com/QuantConnect/Lean/blob/8d37eb82315f2c806a82cf467a72e335c78bdda8/Algorithm.Python/Alphas/PriceGapMeanReversionAlpha.py#L119-L139",
+            "sha256": "d9e24b536190cb86d2aecf81538c4ea383768d01a7c9b94f125a751ac5404f16",
+            "span": [
+              119,
+              139
+            ],
+            "view": "file",
+            "observation": "The gap check compares a percentage move to a price-level standard deviation. Verify units before transfer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-quantopian",
+      "kind": "code",
+      "tags": [
+        "quantopian",
+        "pyfolio",
+        "alphalens",
+        "spearman",
+        "turnover",
+        "slippage"
+      ],
+      "url": "https://github.com/quantopian/alphalens/blob/77084f1e4c2c0be407e032d444fb19e4be4b0f37/alphalens/performance.py#L56-L68",
+      "mechanism": "How much of a factor ranking survives realistic turnover?",
+      "control": "Compare date-wise rank correlation with realized exposure-matched returns and a cost sweep on the same dates.",
+      "reject_if": "Returns rely on an untradeable timestamp, dropped delistings or ignoring the value traded.",
+      "contrast": {
+        "scope": "A predictive diagnostic and an accounting routine serve different questions.",
+        "files": [
+          {
+            "url": "https://github.com/quantopian/alphalens/blob/77084f1e4c2c0be407e032d444fb19e4be4b0f37/alphalens/performance.py#L56-L68",
+            "sha256": "b4e4d72d0f1fa8da6de5699136c5e1ca47b611cabcfd25ef50d6196e56d10b5f",
+            "span": [
+              56,
+              68
+            ],
+            "view": "file",
+            "observation": "The information coefficient is a Spearman correlation with forward returns grouped by date."
+          },
+          {
+            "url": "https://github.com/quantopian/pyfolio/blob/4b901f6d73aa02ceb6d04b7d83502e5c6f2e81aa/pyfolio/txn.py#L137-L146",
+            "sha256": "4f00cd330aeeb8b4746ed125d414841b21dc036d533a7e9311ce2245ce6c6f08",
+            "span": [
+              137,
+              146
+            ],
+            "view": "file",
+            "observation": "Slippage is subtracted using traded value. This approximation cannot recover queue fills."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-polymarket",
+      "kind": "code",
+      "tags": [
+        "polymarket",
+        "полимаркет",
+        "binary",
+        "book",
+        "midpoint",
+        "depth"
+      ],
+      "url": "https://github.com/Polymarket/py-clob-client/blob/b076b04d61135657e25dccc1bbd6866a96bd8c6e/examples/get_orderbook.py#L12-L18",
+      "mechanism": "Distinguish a visible quote, the marginal price for a size and the volume-weighted fill price.",
+      "control": "Rebuild depth for a fixed order size. Check receipt time, tick size, settlement, partial fills and explicit fees.",
+      "reject_if": "The requested size is unavailable or profit depends on treating a marginal price as a guaranteed average.",
+      "contrast": {
+        "scope": "Historical client examples. Check current contracts and rules before interpreting any data.",
+        "files": [
+          {
+            "url": "https://github.com/Polymarket/py-clob-client/blob/b076b04d61135657e25dccc1bbd6866a96bd8c6e/examples/get_orderbook.py#L12-L18",
+            "sha256": "1054357afe397ec81da0075df5509fbbe1dd2e2adbb4c1de0fc1bf0e2025f1b7",
+            "span": [
+              12,
+              18
+            ],
+            "view": "file",
+            "observation": "The example reads a snapshot and its hash. It has no evidence of a fill."
+          },
+          {
+            "url": "https://github.com/Polymarket/py-clob-client/blob/b076b04d61135657e25dccc1bbd6866a96bd8c6e/py_clob_client/order_builder/builder.py#L217-L235",
+            "sha256": "7d48d7fc0b1e7e5881ca85f0c8f5d9cb2e1be699e09248009676a7aad44e185b",
+            "span": [
+              217,
+              235
+            ],
+            "view": "file",
+            "observation": "Sell-side depth traversal returns a price level and handles insufficient fill-or-kill size. It does not report realized proceeds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-kalshi",
+      "kind": "code",
+      "tags": [
+        "kalshi",
+        "калши",
+        "binary",
+        "ticker",
+        "trades",
+        "pagination",
+        "receipt"
+      ],
+      "url": "https://github.com/Kalshi/kalshi-starter-code-python/blob/08fd693c0ff0080179d97126536436f0498df036/clients.py#L155-L175",
+      "mechanism": "Can ticker snapshots and trade prints explain the same events?",
+      "control": "Match unique trades across cursor pages, log arrival times and compare last print with contemporaneous two-sided quotes under the event rules.",
+      "reject_if": "Duplicate pages change the result, trades are stale or the two sides have different resolution terms.",
+      "contrast": {
+        "scope": "Both examples are from the same starter client. Neither establishes historical depth or fill priority.",
+        "files": [
+          {
+            "url": "https://github.com/Kalshi/kalshi-starter-code-python/blob/08fd693c0ff0080179d97126536436f0498df036/clients.py#L155-L175",
+            "sha256": "de35344af496cb26690af83dcb84defb9cd762392308ca6e3b42275f46306a18",
+            "span": [
+              155,
+              175
+            ],
+            "view": "file",
+            "observation": "The trade query allows a ticker, cursor, limits and timestamp bounds."
+          },
+          {
+            "url": "https://github.com/Kalshi/kalshi-starter-code-python/blob/08fd693c0ff0080179d97126536436f0498df036/clients.py#L200-L216",
+            "sha256": "de35344af496cb26690af83dcb84defb9cd762392308ca6e3b42275f46306a18",
+            "span": [
+              200,
+              216
+            ],
+            "view": "file",
+            "observation": "A WebSocket subscription requests ticker updates. This is a different observation process."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast-defi",
+      "kind": "code",
+      "tags": [
+        "defi",
+        "amm",
+        "uniswap",
+        "ethglobal",
+        "hook",
+        "fees",
+        "oracle",
+        "hackathon"
+      ],
+      "url": "https://github.com/MarcusWentz/eth-new-york-2025/blob/2b225b569fe253e427d4a7db0f77a999f3e5f82b/src/EthRealizedVolatility.sol#L14-L30",
+      "mechanism": "Compare an external volatility input with a size-dependent fee curve.",
+      "control": "Replay fixed fees and dynamic fees with identical inventory, delayed oracle updates, consistent token decimals and inclusion costs.",
+      "reject_if": "The result needs a future oracle round, unchanged demand at higher fees, or perfect transaction ordering.",
+      "contrast": {
+        "scope": "ETHGlobal prototypes. Replaying a fixed swap path does not estimate how routing would change.",
+        "files": [
+          {
+            "url": "https://github.com/MarcusWentz/eth-new-york-2025/blob/2b225b569fe253e427d4a7db0f77a999f3e5f82b/src/EthRealizedVolatility.sol#L14-L30",
+            "sha256": "46f07947ff93f0eeb3eedc78fd44cf88a9311ad1ed4844e8cfb5fcc55b6ec22b",
+            "span": [
+              14,
+              30
+            ],
+            "view": "file",
+            "observation": "The example reads a volatility feed answer without returning its update time to this caller."
+          },
+          {
+            "url": "https://github.com/jpw993/ethlondon_dynamicfeehook/blob/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7/Uniswap/src/VolBasedDynamicFee.sol#L43-L51",
+            "sha256": "97850e6d32c69fd37f27c373841c47e7bbffa84942950afee4b27a59cca533d9",
+            "span": [
+              43,
+              51
+            ],
+            "view": "file",
+            "observation": "The fee function combines scaled volume and squared volatility using integer arithmetic."
+          },
+          {
+            "url": "https://github.com/jpw993/ethlondon_dynamicfeehook/blob/e4d75517e2cc3e0e4f474a14d4132d31e8c745c7/Uniswap/src/VolBasedDynamicFee.sol#L61-L71",
+            "sha256": "97850e6d32c69fd37f27c373841c47e7bbffa84942950afee4b27a59cca533d9",
+            "span": [
+              61,
+              71
+            ],
+            "view": "file",
+            "observation": "The hook updates fees from current inputs before a swap."
+          }
+        ]
+      }
     }
   ]
 }

@@ -75,6 +75,30 @@ def load(raw):
     return obj
 
 
+def validate_contrast(item):
+    comparison = item["contrast"]
+    files = comparison["files"]
+    if (item["kind"] != "code" or len(files) < 2 or not comparison["scope"].strip()
+            or item["url"] != files[0]["url"]):
+        raise ValueError("A comparison needs two code observations and a scope")
+    observations = set()
+    for ref in files:
+        start, end = ref["span"]
+        url = ref["url"]
+        if (type(start) is not int or type(end) is not int or not 1 <= start <= end
+                or not re.fullmatch(r"https://github[.]com/[^/]+/[^/]+/blob/[0-9a-f]{40}/[^?#]+(?:#L[0-9]+-L[0-9]+)?", url)
+                or not re.fullmatch(r"[a-f0-9]{64}", ref["sha256"])
+                or not ref["observation"].strip()):
+            raise ValueError("Invalid source location or digest")
+        notebook = url.endswith(".ipynb")
+        if (ref["view"] != ("code cells" if notebook else "file")
+                or (not notebook and not url.endswith(f"#L{start}-L{end}"))):
+            raise ValueError("Source span does not match the cited view")
+        observations.add((ref["sha256"], start, end))
+    if len(observations) != len(files):
+        raise ValueError("Duplicate observation in comparison")
+
+
 def library():
     raw = LIBRARY.read_bytes()
     records = load(raw)["sources"]
@@ -83,6 +107,8 @@ def library():
         if item["kind"] not in KINDS or item["id"] in seen or not item["tags"]:
             raise ValueError(f"Bad catalog entry {item['id']}")
         seen.add(item["id"])
+        if "contrast" in item:
+            validate_contrast(item)
         for url in (item["url"], item.get("implementation", item["url"])):
             parsed = urlparse(url)
             if parsed.scheme != "https" or not parsed.hostname or parsed.username:
@@ -110,6 +136,8 @@ def search(records, query, kinds=(), claims=False, limit=5):
             continue
         direct = tokens(item["id"]) | tokens(" ".join(item["tags"]))
         body = tokens(" ".join(item[x] for x in ("mechanism", "control", "reject_if")))
+        if "contrast" in item:
+            body |= tokens(" ".join(ref["observation"] for ref in item["contrast"]["files"]))
         matched = q & (direct | body)
         if q and not matched:
             continue
@@ -192,6 +220,8 @@ def verify():
 def run(opt):
     if opt.action == "research":
         records, checksum = library()
+        if opt.paired:
+            records = [r for r in records if "contrast" in r]
         cards = search(records, opt.query, opt.kind, opt.include_claims, opt.limit)
         if opt.json:
             return dict(catalog_sha256=checksum, results=cards)
@@ -202,6 +232,11 @@ def run(opt):
             if "implementation" in card:
                 print("  Code  " + card["implementation"])
             print("  " + card["mechanism"])
+            if "contrast" in card:
+                for ref in card["contrast"]["files"]:
+                    start, end = ref["span"]
+                    print(f"  {ref['view']} {start}–{end}  {ref['observation']}  {ref['url']}")
+                print("  Scope  " + card["contrast"]["scope"])
             print("  Control  " + card["control"])
             print("  Reject if  " + card["reject_if"])
         return None
@@ -210,7 +245,10 @@ def run(opt):
     if opt.action == "verify":
         return verify()
     raw = opt.file.read_bytes()
-    if opt.action == "barriers":
+    if opt.action == "rank-audit":
+        from . import rank_audit
+        result = rank_audit.from_csv(raw, opt.k)
+    elif opt.action == "barriers":
         from .trading_barriers import evaluate
         result = evaluate(load(raw))
     elif opt.action == "panel":
@@ -231,6 +269,10 @@ def main():
     research.add_argument("--kind", choices=KINDS, action="append", default=[])
     research.add_argument("--include-claims", action="store_true", help="Include unverified community accounts")
     research.add_argument("--json", action="store_true")
+    research.add_argument("--paired", action="store_true", help="Compare pinned source excerpts and controls")
+    audit = sub.add_parser("rank-audit", help="Test whether input order determines top-k membership")
+    audit.add_argument("file", type=Path, help="CSV with decision,item,score")
+    audit.add_argument("--k", required=True, type=int)
     route = sub.add_parser("plan", help="Map a brief to inputs, relevant studies and checks")
     route.add_argument("query")
     route.add_argument("--track", choices=sorted(TRACKS), action="append", default=[])

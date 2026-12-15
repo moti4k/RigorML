@@ -1,0 +1,429 @@
+{
+  "2023": {
+    "2_cross": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 0,
+        "cutoff_ties": 0,
+        "disjoint_on_reversal": 0,
+        "changed_slots": 0,
+        "total_slots": 2043,
+        "examples": [],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "No exact cutoff ties. Check score precision, clocks and universe membership."
+      },
+      "net5": [
+        -2.8188983039389752,
+        -2.8188983039389752
+      ]
+    },
+    "2_trailing": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 0,
+        "cutoff_ties": 0,
+        "disjoint_on_reversal": 0,
+        "changed_slots": 0,
+        "total_slots": 2043,
+        "examples": [],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "No exact cutoff ties. Check score precision, clocks and universe membership."
+      },
+      "net5": [
+        -2.5640013282580334,
+        -2.5640013282580334
+      ]
+    },
+    "3_cross": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 681,
+        "cutoff_ties": 681,
+        "disjoint_on_reversal": 681,
+        "changed_slots": 2043,
+        "total_slots": 2043,
+        "examples": [
+          {
+            "decision": "36",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "37",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "38",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "39",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "40",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          }
+        ],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "Replay reversed order and a prespecified tie policy against a neutral control."
+      },
+      "net5": [
+        0.36497447930477905,
+        0.483821285255426
+      ]
+    },
+    "3_trailing": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 0,
+        "cutoff_ties": 0,
+        "disjoint_on_reversal": 0,
+        "changed_slots": 0,
+        "total_slots": 2043,
+        "examples": [],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "No exact cutoff ties. Check score precision, clocks and universe membership."
+      },
+      "net5": [
+        -1.6846914357488347,
+        -1.6846914357488347
+      ]
+    }
+  },
+  "2024": {
+    "2_cross": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 0,
+        "cutoff_ties": 1,
+        "disjoint_on_reversal": 0,
+        "changed_slots": 1,
+        "total_slots": 2043,
+        "examples": [
+          {
+            "decision": "484",
+            "tied": 2,
+            "slots": 1,
+            "changed": 1
+          }
+        ],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "Replay reversed order and a prespecified tie policy against a neutral control."
+      },
+      "net5": [
+        -3.0291456337769307,
+        -3.032650973510277
+      ]
+    },
+    "2_trailing": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 0,
+        "cutoff_ties": 0,
+        "disjoint_on_reversal": 0,
+        "changed_slots": 0,
+        "total_slots": 2043,
+        "examples": [],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "No exact cutoff ties. Check score precision, clocks and universe membership."
+      },
+      "net5": [
+        -1.830594180603978,
+        -1.830594180603978
+      ]
+    },
+    "3_cross": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 681,
+        "cutoff_ties": 681,
+        "disjoint_on_reversal": 681,
+        "changed_slots": 2043,
+        "total_slots": 2043,
+        "examples": [
+          {
+            "decision": "36",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "37",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "38",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "39",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "40",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          }
+        ],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "Replay reversed order and a prespecified tie policy against a neutral control."
+      },
+      "net5": [
+        1.1890224822494408,
+        1.3830455471879226
+      ]
+    },
+    "3_trailing": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 0,
+        "cutoff_ties": 0,
+        "disjoint_on_reversal": 0,
+        "changed_slots": 0,
+        "total_slots": 2043,
+        "examples": [],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "No exact cutoff ties. Check score precision, clocks and universe membership."
+      },
+      "net5": [
+        -1.6076275236062119,
+        -1.6076275236062119
+      ]
+    }
+  },
+  "2025": {
+    "2_cross": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 0,
+        "cutoff_ties": 0,
+        "disjoint_on_reversal": 0,
+        "changed_slots": 0,
+        "total_slots": 2043,
+        "examples": [],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "No exact cutoff ties. Check score precision, clocks and universe membership."
+      },
+      "net5": [
+        -1.954991493180826,
+        -1.954991493180826
+      ]
+    },
+    "2_trailing": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 0,
+        "cutoff_ties": 0,
+        "disjoint_on_reversal": 0,
+        "changed_slots": 0,
+        "total_slots": 2043,
+        "examples": [],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "No exact cutoff ties. Check score precision, clocks and universe membership."
+      },
+      "net5": [
+        -3.245215018948296,
+        -3.245215018948296
+      ]
+    },
+    "3_cross": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 681,
+        "cutoff_ties": 681,
+        "disjoint_on_reversal": 681,
+        "changed_slots": 2043,
+        "total_slots": 2043,
+        "examples": [
+          {
+            "decision": "36",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "37",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "38",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "39",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "40",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          }
+        ],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "Replay reversed order and a prespecified tie policy against a neutral control."
+      },
+      "net5": [
+        0.7207069273213164,
+        0.615339691799562
+      ]
+    },
+    "3_trailing": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 0,
+        "cutoff_ties": 0,
+        "disjoint_on_reversal": 0,
+        "changed_slots": 0,
+        "total_slots": 2043,
+        "examples": [],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "No exact cutoff ties. Check score precision, clocks and universe membership."
+      },
+      "net5": [
+        -1.8139983040980918,
+        -1.8139983040980918
+      ]
+    }
+  },
+  "2026": {
+    "2_cross": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 0,
+        "cutoff_ties": 0,
+        "disjoint_on_reversal": 0,
+        "changed_slots": 0,
+        "total_slots": 2043,
+        "examples": [],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "No exact cutoff ties. Check score precision, clocks and universe membership."
+      },
+      "net5": [
+        -0.528164820969605,
+        -0.528164820969605
+      ]
+    },
+    "2_trailing": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 0,
+        "cutoff_ties": 0,
+        "disjoint_on_reversal": 0,
+        "changed_slots": 0,
+        "total_slots": 2043,
+        "examples": [],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "No exact cutoff ties. Check score precision, clocks and universe membership."
+      },
+      "net5": [
+        -0.39248196704128935,
+        -0.39248196704128935
+      ]
+    },
+    "3_cross": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 681,
+        "cutoff_ties": 681,
+        "disjoint_on_reversal": 681,
+        "changed_slots": 2043,
+        "total_slots": 2043,
+        "examples": [
+          {
+            "decision": "36",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "37",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "38",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "39",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          },
+          {
+            "decision": "40",
+            "tied": 10,
+            "slots": 3,
+            "changed": 3
+          }
+        ],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "Replay reversed order and a prespecified tie policy against a neutral control."
+      },
+      "net5": [
+        1.568074498281774,
+        2.9728943723693826
+      ]
+    },
+    "3_trailing": {
+      "audit": {
+        "decisions": 681,
+        "k": 3,
+        "constant": 0,
+        "cutoff_ties": 0,
+        "disjoint_on_reversal": 0,
+        "changed_slots": 0,
+        "total_slots": 2043,
+        "examples": [],
+        "scope": "Descending scores, stable sort, exact ties. No labels, execution or return evidence.",
+        "next_test": "No exact cutoff ties. Check score precision, clocks and universe membership."
+      },
+      "net5": [
+        0.34442883296217675,
+        0.34442883296217675
+      ]
+    }
+  }
+}

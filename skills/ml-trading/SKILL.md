@@ -13,6 +13,10 @@ For substantial research, [budget the decision](../../ALLOCATION.md) from the in
 
 Check [what a small replay can establish](../../FIDELITY.md). Sample contiguous sessions, retain the warm-up path and count executable opportunities by regime. A cheap replay that omits the regime behind the hypothesis cannot eliminate it. Set an explicit coverage blocker and estimate the missing sessions or feeds.
 
+For a ranked decision, check which items were eligible at the cutoff and which axis the code ranks. Perturb future data and reverse item order. On a table with columns `decision,item,score`, `python -m rigorml trading rank-audit scores.csv --k 3` measures top-three changes due to exact cutoff ties. A positive replay can come entirely from input order. Keep the tie rule fixed for the primary comparison.
+
+Use `trading research --paired` to compare pinned code locations, controls and failure cases. Keep different contests and editions separate. Verify current venue rules before applying a historical example. Treat author-reported placements separately from independently verified results.
+
 ## Select the shortest valid path
 
 Use the [implementation cards](../../ml_system/methods.json) and `python -m rigorml methods "queue position and latency" --available book-events` for source-level controls. A versioned public file, a reproduced simulation, independently observed fills and verified net returns are separate claims. Record which evidence exists, exclude same-family material on blind tasks, and keep unavailable evidence unknown. See the [two-week conditional direction experiment](../../benchmarks/system/studio/README.md) for a case where an added feature helped a tree but a simpler alternative scored better.
@@ -27,6 +31,7 @@ When the RigorML checkout is available, run these offline commands from its root
 ```bash
 python -m rigorml trading plan "crypto volatility" --have daily_closes
 python -m rigorml trading research "queue latency" --limit 4
+python -m rigorml trading research "two sigma" --paired
 python -m rigorml trading verify
 ```
 
