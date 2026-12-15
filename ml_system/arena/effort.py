@@ -1,10 +1,11 @@
 """One check comparison for an ensemble designed entirely on inner search folds."""
 
+from contextlib import nullcontext
 from dataclasses import asdict
 from time import monotonic
 
 import numpy as np
-from joblib import Parallel, delayed, parallel_config
+from joblib.externals.loky import ProcessPoolExecutor
 from threadpoolctl import threadpool_limits
 
 from ..auto.stacking import solve
@@ -60,19 +61,27 @@ def extend(bank, result, outputs, before):
         result["allocation"].update(seconds=elapsed, over_budget=elapsed > limit)
         result["trajectory"].append(dict(step="quality", seconds=elapsed, incumbent=result["chosen"]))
 
-    for recipe in (Recipe("deep_forest", operator), Recipe("slow_boost", operator)):
-        estimate = s["costs"].get("boost", 0) * (4 if recipe.model == "slow_boost" else 1)
-        if monotonic() - before + estimate >= limit * .60:
-            return finish("search-reserve")
-        t = monotonic()
-        with parallel_config(backend="loky", inner_max_num_threads=1):
-            parts = Parallel(n_jobs=min(report["workers"], len(folds)), max_nbytes=None)(
-                delayed(_fit)(d, fit, rows, domain, s["period"], recipe) for fit, rows in folds
-            )
-        p = np.concatenate(parts)
-        candidates[recipe] = p
-        report["fold_fits"] += len(parts)
-        report["stages"].append(dict(recipe=recipe.key, seconds=monotonic() - t, oof=signature(p)))
+    # Own one pool for both recipes. Release it before refits, including on an
+    # early return. A reusable global executor keeps nested launchers alive.
+    workers = min(report["workers"], len(folds))
+    env = {k + "_NUM_THREADS": "1" for k in ("OMP", "MKL", "OPENBLAS", "NUMEXPR")}
+    manager = ProcessPoolExecutor(max_workers=workers, env=env) if workers > 1 else nullcontext()
+    with manager as pool:
+        for recipe in (Recipe("deep_forest", operator), Recipe("slow_boost", operator)):
+            estimate = s["costs"].get("boost", 0) * (4 if recipe.model == "slow_boost" else 1)
+            if monotonic() - before + estimate >= limit * .60:
+                return finish("search-reserve")
+            t = monotonic()
+            jobs = [(d, fit, rows, domain, s["period"], recipe) for fit, rows in folds]
+            if pool:
+                futures = [pool.submit(_fit, *args) for args in jobs]
+                parts = [f.result() for f in futures]
+            else:
+                parts = [_fit(*args) for args in jobs]
+            p = np.concatenate(parts)
+            candidates[recipe] = p
+            report["fold_fits"] += len(parts)
+            report["stages"].append(dict(recipe=recipe.key, seconds=monotonic() - t, oof=signature(p)))
     with threadpool_limits(1):
         weights, objective, gap = _weights(d, domain, candidates)
     bundle = [dict(weight=w, **asdict(k)) for k, w in weights.items()]

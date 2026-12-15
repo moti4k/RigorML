@@ -232,3 +232,20 @@ class ArchiveTests(unittest.TestCase):
             frozen = json.loads(path.read_bytes())
             self.assertEqual(row["batch"], frozen["report"]["batch"])
             self.assertEqual(row["actual_vram_gib"], frozen["report"]["actual_vram_gib"])
+
+    def test_followup_receipts(self):
+        from hashlib import sha256
+        from benchmarks.system.auto.effort import transfer
+
+        folder = transfer.HERE
+        original = json.loads((folder / "transfer-results.json").read_bytes())
+        replay = json.loads((folder / "parallel-results.json").read_bytes())
+        for data, key in [(original, "transfer"), (replay, "parallel")]:
+            frozen = (folder / f"locks/{key}.json").read_bytes()
+            self.assertEqual(data["receipt"], sha256(frozen).hexdigest())
+            self.assertEqual(len(data["results"]), 23)
+            self.assertEqual(transfer.compare(data["results"]), (8, 4, 0))
+            for lock, item in zip(json.loads(frozen)["cases"], data["results"], strict=True):
+                self.assertEqual(lock["task"], [item["task"], item["seed"]])
+                self.assertEqual(set(lock["arms"]), set(item) - {"task", "seed"})
+        self.assertEqual(original["results"], replay["results"])

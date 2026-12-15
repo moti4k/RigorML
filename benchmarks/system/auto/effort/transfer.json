@@ -1,0 +1,98 @@
+{
+  "197_cpu_act": {
+    "rows": 8192,
+    "sha256": "d00fd6bac2eda0821a04ff10277663d211127745a19a474c0feee41a16914fdc",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/197_cpu_act/197_cpu_act.tsv.gz",
+    "target_levels": 56,
+    "task": "regression",
+    "width": 21
+  },
+  "225_puma8NH": {
+    "rows": 8192,
+    "sha256": "0be6203e167cc5e7b038368dbfe0a7790d5dc423c9d7e42887907c5c03f81c27",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/225_puma8NH/225_puma8NH.tsv.gz",
+    "target_levels": 8192,
+    "task": "regression",
+    "width": 8
+  },
+  "503_wind": {
+    "rows": 6574,
+    "sha256": "2cc1e040bdc20737674a00039cd80e16758c511e697e524ed17e4335ec93e9a6",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/503_wind/503_wind.tsv.gz",
+    "target_levels": 779,
+    "task": "regression",
+    "width": 14
+  },
+  "690_visualizing_galaxy": {
+    "rows": 323,
+    "sha256": "5fe909e08a622224135a2dcfd409bbe10abab4919f917a07b771c3fb00580852",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/690_visualizing_galaxy/690_visualizing_galaxy.tsv.gz",
+    "target_levels": 208,
+    "task": "regression",
+    "width": 4
+  },
+  "GAMETES_Epistasis_3_Way_20atts_0.2H_EDM_1_1": {
+    "rows": 1600,
+    "sha256": "4a3c14c493429b459a6f760532828083d836b6de9c930d3d0befaa4353753f65",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/GAMETES_Epistasis_3_Way_20atts_0.2H_EDM_1_1/GAMETES_Epistasis_3_Way_20atts_0.2H_EDM_1_1.tsv.gz",
+    "target_levels": 2,
+    "task": "classification",
+    "width": 20
+  },
+  "breast_cancer_wisconsin_original": {
+    "rows": 699,
+    "sha256": "63b8bf529647b3ffaa062a0f8ee7d9cb05e7c8c5423d11c1f3e907a39224a39b",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/breast_cancer_wisconsin_original/breast_cancer_wisconsin_original.tsv.gz",
+    "target_levels": 2,
+    "task": "classification",
+    "width": 9
+  },
+  "first_principles_supernovae_zg": {
+    "rows": 243,
+    "sha256": "9f946159fb4fa4d6351952d89148572682de6c062f14b6c0f401b9479ad277de",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/first_principles_supernovae_zg/first_principles_supernovae_zg.tsv.gz",
+    "target_levels": 243,
+    "task": "regression",
+    "width": 1
+  },
+  "nikuradse_1": {
+    "rows": 362,
+    "sha256": "be6942e13096c21f10496a24056b01ff791e24d6172f5b7a09013c3307d38f28",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/nikuradse_1/nikuradse_1.tsv.gz",
+    "target_levels": 186,
+    "task": "regression",
+    "width": 2
+  },
+  "splice": {
+    "rows": 3188,
+    "sha256": "30f7c126059de9f5962c41bbfbdee2926ea9432e4d620930ce6db79a43885510",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/splice/splice.tsv.gz",
+    "target_levels": 3,
+    "task": "classification",
+    "width": 60
+  },
+  "strogatz_glider1": {
+    "rows": 400,
+    "sha256": "7c4569a2a96861c3cd072b0914286c14a22057f81d1c2ff158a29e5dbc06e749",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/strogatz_glider1/strogatz_glider1.tsv.gz",
+    "target_levels": 400,
+    "task": "regression",
+    "width": 2
+  },
+  "strogatz_vdp1": {
+    "rows": 400,
+    "sha256": "fe71082adec0b48fe905dfc0d34b92e1d5560ad5ed9da80f9f6edd3ab924ff88",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/strogatz_vdp1/strogatz_vdp1.tsv.gz",
+    "target_levels": 400,
+    "task": "regression",
+    "width": 2
+  },
+  "wine_quality_red": {
+    "rows": 1599,
+    "sha256": "6402396156d04f7269074f4e58fa40ad1147f9298179bf388962d6ef9f916824",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/wine_quality_red/wine_quality_red.tsv.gz",
+    "target_levels": 6,
+    "task": "classification",
+    "width": 11
+  }
+}
