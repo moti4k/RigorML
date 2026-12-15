@@ -1,0 +1,3 @@
+# Boundary correction
+
+The original 24-step run made valid lagged features, but used 23 unavailable labels immediately before validation for fitting and immediately before test for model choice. Discard its secondary scores. Before rerunning, cut both label ranges by delay minus one. For a block beginning at b include target indices up to and including b − delay. Keep test rows, training start, shift, models and criterion fixed. Repeat the one-step primary without any numerical change. This fixes a protocol error discovered after seeing results. The rerun on the same series is a correction, not an independent replication.
