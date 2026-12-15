@@ -14,6 +14,12 @@ python -m rigorml papers --pdf-dir private-pdfs --audit
 
 The default audit checks structure and linked readings. Add `--pdf-dir` to match each local `ID.pdf` against its SHA-256 digest and check two brief locators on the specified PDF pages with Poppler's `pdftotext -layout`. The original audit covered 22 PDFs and 44 locators. The [scientific extension](../../SCIENCE.md) separately checked 12 more PDFs and 24 locators, with page-level checks for each new topic. A digest verifies the file. A locator verifies that the passage is present. Neither verifies the interpretation. The readings are human-readable summaries, not scores for RigorML. Papers are linked and not redistributed.
 
+## Choosing experiments under constraints
+
+The new group adds 24 PDFs with 48 verified page locators. Start with `budget-search` for variable costs, `multi-fidelity` for partial fits, `search-proposals` for configuration generation and `selection-risk` for repeated validation. [Hyperband](https://arxiv.org/abs/1603.06560) and [freeze-thaw](https://arxiv.org/abs/1406.3896) motivate different checks for slow learners. [Budgeted Bayesian optimization](https://arxiv.org/abs/2111.06537) raises the cost prediction question left open by our [allocation replay](auto/allocation/README.md).
+
+For market data compare [multi-level order flow](https://arxiv.org/abs/1907.06230) with [DeepLOB](https://arxiv.org/abs/1808.03668) using `microstructure`. Check time alignment first. These publications and implementation cards are hypotheses for transfer. They do not contribute wins to the scheduling estimator.
+
 ## Four passes
 
 1. **Recover the precise claim.** Identify observation time, population, outcome, independent unit, subject of comparison and selection budget. Read the protocol, tables and appendices. Check if claims apply to deployment, interpolation or a proxy.

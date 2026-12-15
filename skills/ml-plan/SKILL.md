@@ -21,6 +21,12 @@ Write a policy comparison into the plan. Besides the original and the selected r
 
 For tabular tasks choose `iid`, `group` or `time` from the deployment unit. Budget three discovery fits, a reference, one trial per available family, an additive comparison for interactions and up to three post-selection checks. If the scoring rule is unsupported, use [Deep EDA](../../benchmarks/system/DEEP-EDA.md) as a source of hypotheses and keep the original evaluator decisive.
 
+## Work back from delivery
+
+For a costly competition, production rollout or market study, retrieve existing constraints and ask only about material gaps. Get the cutoff with timezone, active hours, allowed machines and spending, latency target, minimum gain worth pursuing, mandatory comparisons and preferred degree of control. Offer quality within limits as the recommendation for high-stakes optimization. Give the user a fast or manual option. Avoid treating available hardware as an instruction to fill every slot.
+
+Use [campaign allocation](../../ALLOCATION.md) to price independent pilots, a prior-art branch and an original mechanism. Budget research, diagnostics and data work as well as model fits. Measure the final replay and refit early, protect that reserve and revise duration estimates from observed throughput. Show the largest proposal displaced by a costly experiment. Flag an infeasible mandatory set before committing compute. Preserve an alternative outside the library and allow slow starters a real training horizon.
+
 ## Value of extra compute
 
 If the user prioritizes quality, keep the strongest baseline and assess higher-cost mechanisms on matched folds. Estimate the additional time, memory, optimizer steps and minimum improvement that matters. Separate deployment latency from training cost. A slow fit can be worthwhile even when inference must stay fast. Before allocating more, check which cheaper trial would be displaced. For built-in [search depth](../../AUTO.md#choose-the-search-depth), budget three additional proposal slots for the ensemble when capacity allows. Preserve a final independent assessment. Another split or seed can be worth more than a wider model. For a custom trainer compare feasible settings on validation quality, use throughput to break close ties, and include the probe cost.

@@ -24,9 +24,11 @@ on different metrics separate and evaluate adaptations on the current deployment
 
 ## Expanded index
 
-The [current replay](semantic-results.json) includes 26 matched observations, 34 paper records and 63 comparisons reported by solution authors. The source graph has 627 cards. Removing 16 duplicate guide IDs leaves 611. The 488-card [archived run](semantic-results-v1.json) remains available for checking the original reader ballots.
+The [current replay](semantic-results.json) includes 28 matched observations, 58 paper records, 15 additional implementation reviews and 63 comparisons reported by solution authors. The source graph has 668 cards. Removing 16 duplicate guide IDs leaves 652. The earlier [611-card replay](semantic-results-v2.json) and [488-card run](semantic-results-v1.json) are preserved.
 
-On the same development questions, the expanded hybrid found 50/50 direct targets, 27/50 paraphrased targets and 20/50 Russian targets in five slots. That is a loss of four paraphrase hits and a gain of one Russian hit. The research workflow uses `complementary` to preserve the original shortlist alongside the expanded one. It can return up to twice the limit. Evaluate the extra reading cost and downstream quality separately. The historical numbers below apply to the original inventory.
+The current hybrid found 50/50 direct targets, 27/50 paraphrased targets and 18/50 Russian targets in five slots. The 611-card version had 50, 27 and 20. The research workflow uses `complementary` to keep all three shortlists after exclusions. The union can contain up to three times the requested limit. The historical numbers below apply to the original inventory.
+
+On [12 development prompts](auto/allocation/queries.json) for the new sources, adding Russian keywords changed top-five hits from 0 to 12. These prompts informed the tags. On other wordings of the same topics the count rose from 4 to 6. This is a local vocabulary check with narrow target IDs. Other useful answers can count as misses. Run `python -m benchmarks.system.auto.allocation.retrieval` to see the failures. No downstream performance claim follows.
 
 ## Search
 

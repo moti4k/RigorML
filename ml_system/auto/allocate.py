@@ -1,6 +1,7 @@
 """Make a serial research queue under an active-time cap and an absolute release deadline."""
 
 from datetime import datetime, timezone, timedelta
+from hashlib import sha256
 from math import floor, ceil
 from pathlib import Path
 import json
@@ -22,6 +23,7 @@ FIELDS = {
     "baseline",
     "after_win",
     "question",
+    "runner",
     *RESOURCES,
 }
 
@@ -130,7 +132,9 @@ def _progress(previous, result, plan, history, now):
         raise ValueError("Cannot rewind the campaign clock")
     if result is None:
         return previous["completed"]
-    _only(result, ("id", "seconds", "status", "comparison"))
+    _only(result, ("id", "seconds", "status", "comparison", "wave"))
+    if result.get("wave") != sha256(seal.encode(previous)).hexdigest():
+        raise ValueError("Result does not belong to this wave")
     if not previous["queue"] or result["id"] != previous["queue"][0]["id"]:
         raise ValueError("Record the first scheduled attempt only")
     task = previous["queue"][0]
@@ -178,6 +182,8 @@ def allocate(plan, rows, *, previous=None, result=None, now=None):
     )
     ctx = plan["context"]
     memory.context(ctx)
+    if not isinstance(ctx.get("family"), str) or not ctx["family"].strip():
+        raise ValueError("Provide a target family")
     if type(plan.get("use_estimates", False)) is not bool:
         raise ValueError("use_estimates must be boolean")
     if plan.get("use_estimates") and plan.get("history") == "blind":
@@ -237,6 +243,21 @@ def allocate(plan, rows, *, previous=None, result=None, now=None):
     for item in items:
         _only(item, FIELDS)
         _resources(item)
+        if "runner" in item:
+            runner = item["runner"]
+            _only(runner, ("card_sha256", "data_sha256", "effort", "workers"))
+            if runner["effort"] not in ("card", "fast", "quality") or item["gpus"]:
+                raise ValueError("Bundled launch supports CPU Fast, Card or Quality")
+            w = _num(runner["workers"], "workers", 1, True)
+            if w > min(item["threads"], 3 if runner["effort"] == "quality" else 1):
+                raise ValueError("Worker count exceeds the runner limit")
+            for digest in (runner["card_sha256"], runner["data_sha256"]):
+                if (
+                    not isinstance(digest, str)
+                    or len(digest) != 64
+                    or set(digest) - set("0123456789abcdef")
+                ):
+                    raise ValueError("Pin the card and data with SHA256")
         key, branch = item["id"], item["branch"]
         seconds = _num(item["seconds"], "requested seconds", 1, True)
         required = item.get("required", False)
@@ -284,6 +305,8 @@ def allocate(plan, rows, *, previous=None, result=None, now=None):
         p = evidence["probability"] if plan.get("use_estimates") else None
         win, loss = (p["win"], p["loss"]) if p else (assumed, 1 - assumed)
         utility = win * upside - loss * downside
+        if not memory.number(utility):
+            raise ValueError("Non-finite utility")
         available.append(
             dict(
                 item,
@@ -321,6 +344,8 @@ def allocate(plan, rows, *, previous=None, result=None, now=None):
     )
     return dict(
         schema=1,
+        context=ctx,
+        history=plan.get("history", "bundled"),
         mode=mode,
         plan_sha256=memory.fingerprint(plan),
         history_sha256=hist,

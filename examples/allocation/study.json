@@ -1,0 +1,45 @@
+{
+  "context": {
+    "family": "unseen-demand",
+    "metric": "rmse",
+    "direction": "min",
+    "domain": "table",
+    "baseline": "arena16-linear"
+  },
+  "history": "bundled",
+  "use_estimates": false,
+  "active_seconds": 10800,
+  "reserve_seconds": 2400,
+  "mode": "quality",
+  "hosts": {
+    "laptop": {"threads": 2, "ram_gib": 4, "gpus": 0, "vram_gib": 0},
+    "worker": {"threads": 12, "ram_gib": 32, "gpus": 1, "vram_gib": 14}
+  },
+  "branch_caps": {"original": 6000},
+  "candidates": [
+    {
+      "id": "tree", "branch": "reference", "method": "forest.raw", "host": "worker",
+      "threads": 6, "ram_gib": 12, "gpus": 0, "vram_gib": 0,
+      "seconds": 900, "required": true, "upside": 0.02, "prior_win": 0.25,
+      "question": "Can randomized partitions beat the linear control on new groups?"
+    },
+    {
+      "id": "conservation", "branch": "original", "method": "conserving-demand", "host": "worker",
+      "threads": 4, "ram_gib": 12, "gpus": 1, "vram_gib": 8,
+      "seconds": 1200, "required": true, "upside": 0.04, "prior_win": 0.10,
+      "question": "Does constraining predicted shares to a separately forecast total reduce held-region error?"
+    },
+    {
+      "id": "scale", "branch": "original", "method": "conserving-demand-large", "host": "worker",
+      "threads": 8, "ram_gib": 20, "gpus": 1, "vram_gib": 12,
+      "seconds": 4500, "after_win": "conservation", "upside": 0.016, "prior_win": 0.30,
+      "question": "Does the constraint still help when trained at full resolution?"
+    },
+    {
+      "id": "signed", "branch": "scaling", "method": "linear.signed", "host": "laptop",
+      "threads": 1, "ram_gib": 2, "gpus": 0, "vram_gib": 0,
+      "seconds": 300, "upside": 0.006, "prior_win": 0.25,
+      "question": "Do heavy tails explain scale-dependent errors?"
+    }
+  ]
+}

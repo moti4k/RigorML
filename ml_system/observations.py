@@ -413,7 +413,7 @@ def extend(record):
             p["title"],
             p["reported"],
             p["test"],
-            p["topic"] + " " + p["scope"],
+            (p["topic"] + " " + p["scope"] + " " + p.get("keywords_ru", "")).strip(),
             p["limit"],
             ["arxiv-" + k],
             [(url, p["sha256"])],

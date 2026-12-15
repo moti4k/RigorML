@@ -91,6 +91,17 @@ class SemanticTests(unittest.TestCase):
         self.assertNotIn("trial:C72-annual", remaining(rows["trial:C71-annual"]["source"]))
         self.assertIn("trial:C72-annual", remaining("unrelated-contest"))
 
+    def test_previous_inventory_and_implementation_exclusions(self):
+        from hashlib import sha256
+        from ml_system.semantic import complementary
+        rows = _index((), archive="v2")[0]
+        old = json.loads(semantic_pilot.REPORT.with_name("semantic-results-v2.json").read_bytes())
+        self.assertEqual(sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest(), old["catalog_sha256"])
+        self.assertNotIn("implementation:async-rungs", remaining("ray-project/ray"))
+        hits = complementary("последовательное сокращение числа кандидатов")
+        self.assertTrue(any("expanded" in h["positions"] for h in hits))
+        self.assertEqual(len(hits), len({h["id"] for h in hits}))
+
     def test_reproduce_frozen_pilot(self):
         self.assertEqual(semantic_pilot.evaluate(), json.loads(semantic_pilot.REPORT.read_bytes()))
 

@@ -91,6 +91,10 @@ python -m rigorml auto run .rigorml-runs/first .rigorml-runs/digits.csv examples
 
 Open `.rigorml-runs/first/report.md`. [Seven supported domains and the data checklist](AUTO.md) · [Measured results and limitations](benchmarks/system/auto/README.md) · [Evidence counts](benchmarks/system/auto/coverage.json)
 
+## Plan a long search
+
+Give the agent a deadline, available machines and the smallest gain worth pursuing. [Allocate a campaign](ALLOCATION.md) to protect the release window, reserve a new idea and choose the next fit. [Two studies on 28 additional tables](benchmarks/system/auto/allocation/README.md) kept historical priority experimental.
+
 ## Watch an experiment
 
 **Choose the search depth.** [Fast, Card and Quality](AUTO.md#choose-the-search-depth) share the same evaluation split. Add `--hold` when enqueuing to pick a mode in Studio before starting. On [27 development tasks](benchmarks/system/auto/effort/README.md), Quality used 2.76× the CPU time of Card at eight slots. It won on six tasks, tied on 17 and lost on four. On a [second set of 12 tables](benchmarks/system/auto/effort/README.md#transfer-to-twelve-other-tables) with 11 slots, it won on eight and tied on four.

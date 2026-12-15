@@ -9,6 +9,8 @@ Audit [passive fills and delayed venue joins](../../benchmarks/system/LOOPS.md#e
 
 Start with the exact decision the user needs to make. Keep this workflow offline. No credentials, account changes, orders or capital allocation are required. If asked only for a review, return the relevant findings without launching experiments.
 
+For substantial research, [budget the decision](../../ALLOCATION.md) from the intended deployment date. Ask which clock, latency, market access, historical feeds, independent sessions and execution constraints are fixed. Price clock integrity, forward replay, queue and cost stress before increasing model depth. Keep capacity for an independent replication, a no-action comparison and later-session failures. A historical frequency of beating a control cannot establish a probability of profitable execution.
+
 ## Select the shortest valid path
 
 Use the [implementation cards](../../ml_system/methods.json) and `python -m rigorml methods "queue position and latency" --available book-events` for source-level controls. A versioned public file, a reproduced simulation, independently observed fills and verified net returns are separate claims. Record which evidence exists, exclude same-family material on blind tasks, and keep unavailable evidence unknown. See the [two-week conditional direction experiment](../../benchmarks/system/studio/README.md) for a case where an added feature helped a tree but a simpler alternative scored better.

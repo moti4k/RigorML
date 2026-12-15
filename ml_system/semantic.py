@@ -2,6 +2,8 @@
 
 from collections.abc import Mapping
 from functools import lru_cache
+import json
+from pathlib import Path
 
 import numpy as np
 from sklearn.decomposition import TruncatedSVD
@@ -52,7 +54,10 @@ def _fit(documents):
 def _index(keys, archive=False):
     records = allowed_rows(keys)
     if archive:
-        records = [r for r in records if not r["id"].startswith(("observed:", "paper:", "claim:"))]
+        # Keep old snapshots reproducible after exclusions and before fitting IDF or SVD.
+        extras = set(json.loads(Path(__file__).with_name("reading-v2.json").read_bytes())) if archive == "v2" else set()
+        records = [r for r in records if r["id"] in extras or not r["id"].startswith(
+            ("observed:", "paper:", "claim:", "implementation:"))]
     # Prefer the synthesis if a terse graph node has exactly the same method.
     curated = {row["method"] for row in records if row["id"].startswith("idea:")}
     rows = [r for r in records if r["id"].startswith("idea:") or r["method"] not in curated]
@@ -187,7 +192,7 @@ def complementary(text, *, profile=None, exclude=(), limit=5):
     """Retain the original shortlist even if new material shifts IDF or latent dimensions."""
     with threadpool_limits(limits=1):
         lanes = {}
-        for name, old in [("core", True), ("expanded", False)]:
+        for name, old in [("core", True), ("expanded", False), ("v2", "v2")]:
             for rank, row in enumerate(_rank(text, profile, exclude, limit, True, archive=old), 1):
                 hit = lanes.setdefault(row["id"], dict(row, positions={}))
                 hit["positions"][name] = rank

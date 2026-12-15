@@ -6,6 +6,8 @@ Start with the [core environment](README.md#run-a-real-experiment) in a trusted 
 
 Working outside the seven built-in routes? [Start from a free-form task](OPEN.md), submit an independently developed model, run a scientific ablation or use the progress ledger without changing the project's evaluator.
 
+For a longer study, [plan a campaign](ALLOCATION.md) before choosing a single run. Supply a deadline with a time zone and cost the final verification separately.
+
 ## First project
 
 ```bash

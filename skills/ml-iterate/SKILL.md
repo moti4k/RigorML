@@ -15,6 +15,12 @@ Use paired comparisons at the independent unit where appropriate, inspect advers
 
 For independent classification rows evaluated by accuracy, [test an error-driven correction](../../benchmarks/system/REPAIR.md). Count fixes and newly broken cases on the same rows. Always compare the selection procedure against a strong fixed recipe as well as the first attempt. Test lessons on disjoint sources before specializing. A gain caused by a better candidate alone gives weak evidence for the selector.
 
+## Reallocate after each result
+
+For a [time-limited campaign](../../ALLOCATION.md), take the first feasible item, log actual elapsed time even on failure, and replan against the deadline. Keep empirical estimates, supplied assumptions and uncertain outcomes distinct. Check similar-task support and compare the selected portfolio with a fixed order and cheapest-first. Run historical prioritization as a separately measured challenger until its transfer is supported. Preserve an independent option when priors disagree. Never use final labels to reorder the same study.
+
+When improving RigorML itself, separate model quality, choice of experiments and implementation speed. Freeze the proposed policy before seeing results on disjoint families. Review failed promotions as well as gains and record the next falsifier in the project tracker. See [the two allocator trials](../../benchmarks/system/auto/allocation/README.md).
+
 ## Update priorities from paired results
 
 Use the [idea queue](../../benchmarks/system/IDEAS.md) with the actual domain, oriented metric, baseline version and fit-only descriptors. Call `ideas record` after a paired development comparison. Keep the receipt head, then run `ideas rank --memory … --context …` with the same brief and exclusions. Compare with `--no-prior` if the lead relies on reputation. Preserve mixed and inconclusive results at zero movement. Keep the incumbent until a matched local challenge passes the task-specific replacement rule.

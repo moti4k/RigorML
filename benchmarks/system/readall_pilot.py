@@ -12,8 +12,9 @@ from .semantic_pilot import CASES, FORMS, REPORT
 def grading(ballot):
     cases = json.loads(CASES.read_bytes())
     form = ballot["form"]
-    archive = ballot["count"] == 488
-    known = json.loads((REPORT.with_name("semantic-results-v1.json") if archive else REPORT).read_bytes())
+    archive = {488: True, 611: "v2"}.get(ballot["count"], False)
+    name = "semantic-results-v2.json" if archive == "v2" else "semantic-results-v1.json"
+    known = json.loads((REPORT.with_name(name) if archive else REPORT).read_bytes())
     catalogue = sha256(json.dumps(_index((), archive=archive)[0], sort_keys=True).encode()).hexdigest()
     if sha256(CASES.read_bytes()).hexdigest() != known["cases_sha256"] or catalogue != known["catalog_sha256"]:
         raise ValueError("Changed benchmark")
