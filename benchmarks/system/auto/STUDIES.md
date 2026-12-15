@@ -21,6 +21,21 @@ The [article notes](archive30/hints.json) concern [ROCKET](https://arxiv.org/abs
 
 [Prompt registry](archive30/registry.json) · [Source hashes and session costs](archive30/authors.json) · [Dataset hashes](archive30/hashes.txt) · [Grader](archive30/evaluate.py)
 
+### What contributed to the 84.25% result?
+
+We ran [four controlled changes](archive30/components.py) to the same [program](archive30/analogy.txt) after examining its results. Each row compares the full program against one alternative. Every comparison uses the original labels again. Treat these 120 fits as exploratory.
+
+| Alternative | Accuracy | Full minus alternative, points | Full wins / ties / losses | 95% interval by family, points |
+| --- | ---: | ---: | ---: | ---: |
+| Drop the first-difference bank | 83.65% | +0.59 | 10 / 10 / 10 | [−0.19, +2.35] |
+| Replace differences with levels of matched length | 83.56% | +0.68 | 13 / 8 / 9 | [−0.52, +2.64] |
+| Remove the separate raw waveform kernel | 84.33% | −0.08 | 7 / 14 / 9 | [−0.22, +0.24] |
+| Give the kernel scores equal weights | 83.73% | +0.52 | 14 / 10 / 6 | [−0.38, +1.49] |
+
+The second row preserves the filter draws, quantile levels and feature count by using the series from the second sample onward instead of adjacent differences. This isolates the representation more closely than deleting half the feature banks. For a new task, test differences if local change should matter. Compare against levels alone and inspect tasks with strong measurement noise. The waveform kernel had little average impact. These effects overlap and cannot be added.
+
+The point differences give equal weight to each dataset. The intervals resample 23 groups with equal weight per group, 10,000 draws and no multiplicity correction. All include zero. Inspect [individual scores and prediction digests](archive30/controls.json) and [both averages](archive30/deltas.json). The index records the four contrasts with their shared parent and excludes all four when any constituent dataset is named as a holdout.
+
 ## 2 · Nine strategies and one revision decision
 
 Target the logarithm of the root mean square of the next seven daily percentage log returns. The inputs are 56 past returns of BTC and ETH in each direction. The [data contract](risk/design.py) uses disjoint weekly targets from daily PriceUSD observations of the [Coin Metrics snapshot](https://github.com/coinmetrics/data/tree/f1a36afb962731c387bb03982758ab0103063da5). Each strategy received one independent call. We used the poorest of the first nine development averages as the starting point for two matched follow-ups. The development set had 105 weeks in 2023–24. The 72 later target weeks were scored after the programs were fixed and the models were refit through development.
@@ -67,6 +82,7 @@ From the repository root, recompute the comparisons in the core environment with
 
 ```bash
 python -m benchmarks.system.auto.archive30.evaluate
+python -m benchmarks.system.auto.archive30.components
 python -m benchmarks.system.auto.risk.evaluate
 ```
 
@@ -76,6 +92,7 @@ For refitting, inspect the text programs before use. The [runner](roles/runner.p
 r=.rigorml-runs/replay
 python -m benchmarks.system.auto.archive30.fetch "$r/raw"
 python -m benchmarks.system.auto.archive30.evaluate "$r/raw" "$r/results"
+python -m benchmarks.system.auto.archive30.components "$r/raw" "$r/controls"
 for asset in btc eth; do
   curl -fsSL "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/$asset.csv" -o "$r/raw/$asset.csv"
 done

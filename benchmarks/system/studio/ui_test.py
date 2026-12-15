@@ -136,8 +136,12 @@ def check(page, base, out, width, offline):
     if button("Open full index").count():
         button("Open full index").click()
         expect(button("Curated only")).to_be_visible(timeout=65000)
+        # A catalogue refresh can add other evidence without adding notebooks.
+        counter = page.get_by_text(re.compile(r"^\d+ / \d+ · Evidence records"))
+        total = int(counter.inner_text().split()[2])
+        assert total >= 7000
         page.get_by_label("Source type").select_option("notebook")
-        expect(page.get_by_text("414 / 7326", exact=False)).to_be_visible()
+        expect(counter).to_have_text(f"414 / {total} · Evidence records")
     layout("methods")
     nav("Studies")
     expect(page.get_by_text("0.38639", exact=True)).to_be_visible(timeout=20000)

@@ -74,8 +74,11 @@ def compare(result):
 
 
 def grade(folder, out):
+    return _grade(folder, out, recipes())
+
+
+def _grade(folder, out, scripts):
     expected = dict(r.split() for r in (ROOT / "hashes.txt").read_text().splitlines())
-    scripts = recipes()
     result = {}
     for i, name in enumerate(NAMES):
         file = folder / (name + ".zip")

@@ -1,6 +1,7 @@
 """A native control, a source trail, two revisions and strictly one audit."""
 
 from pathlib import Path
+import json
 import sqlite3
 import tempfile
 import unittest
@@ -13,7 +14,7 @@ from ml_system.auto.seal import save, sha
 from ml_system.semantic import complementary
 from benchmarks.system.auto import research_review
 from benchmarks.system.auto.risk import evaluate as risk
-from benchmarks.system.auto.archive30 import evaluate as archive
+from benchmarks.system.auto.archive30 import components, evaluate as archive
 
 
 class Research(unittest.TestCase):
@@ -247,6 +248,29 @@ class Evidence(unittest.TestCase):
             self.assertEqual(sum(arm[k] for k in ("wins", "ties", "losses")), 30)
         self.assertEqual(result["evidence"]["wins"], 16)
         self.assertGreater(panel["weekly"]["asymmetric"][1], panel["weekly"]["multi"][1])
+
+    def test_component_controls(self):
+        rows = research_review.read("archive30/controls")
+        actual = components.compare(rows)
+        expected = json.loads((archive.ROOT / "deltas.json").read_bytes())
+        self.assertEqual(len(actual), 4)
+        for key, arm in actual.items():
+            for field, value in arm.items():
+                np.testing.assert_allclose(value, expected[key][field], atol=1e-12, rtol=0)
+            self.assertEqual(arm["wins"] + arm["ties"] + arm["losses"], 30)
+        self.assertEqual(actual["repeat_levels"]["wins"], 13)
+        self.assertEqual(actual["repeat_levels"]["losses"], 9)
+        self.assertLess(actual["no_raw_kernel"]["full_minus_control"], 0)
+        rows.pop("Herring")
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            components.compare(rows)
+        with self.assertRaisesRegex(ValueError, "Unexpected"):
+            components.variants("unreviewed")
+        key = "observed:waveform-levels-vs-increments"
+        self.assertEqual(trace.graph(keys=[key])["counts"]["methods"], 1)
+        for alias in ("ucr", "Herring", "CricketY", "MiddlePhalanxTW"):
+            with self.assertRaisesRegex(ValueError, "excluded"):
+                trace.graph([alias], [key])
 
     def test_signed_comparisons_and_exclusion(self):
         g = trace.graph()

@@ -7,6 +7,7 @@ from statistics import mean
 
 ROOT = Path(__file__).parent
 FILES = {
+    "archive30/controls": "bd5edc60e3db9c8bd344180e66a4b9fc36444b9b00ba917f15bbed54e6817ec3",
     "receipt/results": "67a6eb4056c8ebb22036d094b5d72f83ecf65e698d338149aba250e0e929a74c",
     "risk/freeze": "b31e3962800552855bc0fa58187dc9cb904d7dd4c1a477a155ff7746f37b6e27",
     "risk/audit": "342672c066b20be2008877cf2ada3a3d806776744db3dc33670e6e9edcd9e27d",

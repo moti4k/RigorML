@@ -256,6 +256,50 @@ def comparisons():
             "Diagnostic pair, three assets over 97 later weeks. Daily closes cannot identify intraday jumps or executions.",
         )
 
+    # Exclude the entire pooled comparison when even one constituent task is held out.
+    archive = (REPORTS / "auto/archive30/tasks.txt").read_text().split()
+    aliases = "ucr ucr-archive ucr2018 archive30 cricket phalanx " + " ".join(archive)
+    for arm, key, change, test in [
+        (
+            "repeat_levels",
+            "waveform-levels-vs-increments",
+            "Keep the number and width of dilated filters fixed. Use first differences in the second bank.",
+            "Replace differences with levels excluding the first position. Retain all kernel draws and thresholds by quantile level.",
+        ),
+        (
+            "no_changes",
+            "waveform-add-increments",
+            "Append responses to first differences alongside filters on the levels.",
+            "Remove the entire difference bank and measure accuracy and inference cost separately.",
+        ),
+        (
+            "no_raw_kernel",
+            "waveform-kernel-bypass",
+            "Add a kernel on the normalized raw waveform to kernels on pooled filter responses.",
+            "Drop the separate waveform kernel. Check timing sensitivity on phase-shifted series.",
+        ),
+        (
+            "equal_votes",
+            "waveform-kernel-weighting",
+            "Exponentially weight kernel votes by fit-only estimates of classification accuracy.",
+            "Compare equal votes with fixed exponential weighting on identical kernel scores.",
+        ),
+    ]:
+        yield pair(
+            "auto/archive30/deltas.json",
+            arm,
+            "control_accuracy",
+            "full_accuracy",
+            "accuracy",
+            True,
+            aliases,
+            key,
+            "time series classification waveform dilated filters kernel ridge временные ряды свертки разности",
+            change,
+            test,
+            "Exploratory removal on the same 30 UCR tasks after inspecting results. All four comparisons share one parent. Each 23-group interval includes zero.",
+        )
+
     yield pair(
         "auto/receipt/results.json",
         "summary/means",

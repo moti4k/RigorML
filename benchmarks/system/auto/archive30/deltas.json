@@ -1,0 +1,62 @@
+{
+  "no_changes": {
+    "full_accuracy": 0.8424520787781229,
+    "control_accuracy": 0.8365376280528114,
+    "control_cpu": 10.301,
+    "full_minus_control": 0.005914450725311426,
+    "families": 23,
+    "family_delta": 0.009485760348323267,
+    "family_interval": [
+      -0.0019461672525636796,
+      0.023491960089313986
+    ],
+    "wins": 10,
+    "ties": 10,
+    "losses": 10
+  },
+  "repeat_levels": {
+    "full_accuracy": 0.8424520787781229,
+    "control_accuracy": 0.8356470724932328,
+    "control_cpu": 11.643,
+    "full_minus_control": 0.006805006284889962,
+    "families": 23,
+    "family_delta": 0.00946087454737112,
+    "family_interval": [
+      -0.0052262734994861,
+      0.02638849533563911
+    ],
+    "wins": 13,
+    "ties": 8,
+    "losses": 9
+  },
+  "no_raw_kernel": {
+    "full_accuracy": 0.8424520787781229,
+    "control_accuracy": 0.8432799843689456,
+    "control_cpu": 11.509,
+    "full_minus_control": -0.0008279055908227862,
+    "families": 23,
+    "family_delta": 0.00010712475813742357,
+    "family_interval": [
+      -0.0021787100690199112,
+      0.0024122282884290556
+    ],
+    "wins": 7,
+    "ties": 14,
+    "losses": 9
+  },
+  "equal_votes": {
+    "full_accuracy": 0.8424520787781229,
+    "control_accuracy": 0.8372774403656656,
+    "control_cpu": 11.699,
+    "full_minus_control": 0.0051746384124571965,
+    "families": 23,
+    "family_delta": 0.005942857073315461,
+    "family_interval": [
+      -0.0037708372021669195,
+      0.014903336300939285
+    ],
+    "wins": 14,
+    "ties": 10,
+    "losses": 6
+  }
+}
