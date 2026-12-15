@@ -13,6 +13,8 @@ For a consequential or long-running project, [plan back from delivery](../../ALL
 
 For an independent first attempt, [give the solver one decision](../../DISCOVERY.md) with `auto brief --focus`. Supply constraints and the observed failure. Let the solver design its method. Preserve a separate evidence review for a new research task and return only material findings. A bundled recipe or generated formula is optional.
 
+Treat the current task as the only one this user may ever bring. A budget can travel with a brief via `--budget-minutes` without creating a tracker. Reserve time for confirmation and delivery. Keep searching while a further test could materially change the answer and fits the budget. Do not spend the user's time building history for hypothetical later tasks.
+
 ## Pick the resource that changes the next decision
 
 - **Research** · Consult [fieldwork](../ml-research/references/fieldwork.md) for a new problem. Seek contrary evidence and primary implementations. Revisit sources after inspecting errors. If data are missing, specify a minimum useful sample, access options and what an additional sample would resolve.

@@ -29,7 +29,7 @@ FIELDS = {
 }
 
 
-def questions(domain, purpose):
+def questions(domain, purpose, *, time_known=False):
     delivery = (
         "stress delays, costs and fills on later dates"
         if domain == "market"
@@ -38,7 +38,9 @@ def questions(domain, purpose):
         else "refit, validate, package and roll back"
     )
     return [
-        "When is delivery due, in which time zone, and how much active compute is available?",
+        "When is delivery due, in which time zone?"
+        if time_known
+        else "When is delivery due, in which time zone, and how much active compute is available?",
         "Which metric and minimum gain matter? Choose maximum quality, a fast first answer or fixed branch limits.",
         "Which hosts, CPU threads, RAM, GPUs and VRAM are available? Which time or cost limits are hard?",
         f"How much time must remain to {delivery}? Which branches need a guaranteed pilot?",

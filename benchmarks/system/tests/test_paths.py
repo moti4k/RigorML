@@ -1,11 +1,15 @@
 """Focus, protected commitments and deadline stress across independent waves."""
 
+from argparse import ArgumentParser
+from contextlib import redirect_stdout
 from copy import deepcopy
 from datetime import timedelta
+from io import StringIO
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from benchmarks.system.tests.test_allocation import CLOCK, job, plan, result, trial
 from benchmarks.system.tests.test_fidelity import race
@@ -135,6 +139,76 @@ class Protected(unittest.TestCase):
 
 
 class Focus(unittest.TestCase):
+    def run_brief(self, *args):
+        parser = ArgumentParser()
+        brief.bind(parser.add_subparsers())
+        out = StringIO()
+        with redirect_stdout(out):
+            brief.main(
+                parser.parse_args(["brief", "Predict component lifetime", *args])
+            )
+        return json.loads(out.getvalue())
+
+    def test_one_task_budget_without_project_or_catalog(self):
+        with (
+            patch.object(brief.sources, "plan", side_effect=AssertionError),
+            patch.object(brief.tracker, "init", side_effect=AssertionError),
+        ):
+            out = self.run_brief(
+                "--focus",
+                "--native",
+                "--mode",
+                "blind",
+                "--budget-minutes",
+                "90",
+                "--metric",
+                "Custom censoring score",
+                "--probe",
+                "Compare factories",
+                "--minimum",
+                "Two full recovery windows",
+            )
+        self.assertEqual(out["budget_minutes"], 90)
+        self.assertEqual(out["next"], "Compare factories")
+        self.assertEqual(out["check"], "Two full recovery windows")
+        self.assertIn("Custom censoring score", out["contract"])
+        self.assertNotIn("possible_falsifier", out)
+        self.assertNotIn("progress", out)
+
+    def test_budget_and_receipt_are_independent(self):
+        for val in ("0", "-1"):
+            with self.assertRaisesRegex(ValueError, "positive"):
+                self.run_brief("--budget-minutes", val)
+        with self.assertRaisesRegex(ValueError, "--track"):
+            self.run_brief("--head-file", "receipt", "--budget-minutes", "10")
+        out = self.run_brief("--budget-minutes", "2880")
+        self.assertNotIn("how much active compute", " ".join(out["budget_questions"]))
+        self.assertIn("data_review", out)
+        with tempfile.TemporaryDirectory() as dest:
+            path = Path(dest) / "plan"
+            with self.assertRaisesRegex(ValueError, "differs"):
+                brief.scaffold(out, path, 2881)
+            self.assertFalse(path.exists())
+            receipt = Path(dest) / "head"
+            out = self.run_brief(
+                "--budget-minutes",
+                "2880",
+                "--track",
+                str(path),
+                "--head-file",
+                str(receipt),
+                "--focus",
+                "--data",
+                "missing",
+                "--probe",
+                "Compare factories",
+            )
+            self.assertEqual(out["deferred"]["test"], "Compare factories")
+            self.assertEqual(
+                out["budget_minutes"], out["progress"]["remaining_minutes"]
+            )
+            self.assertEqual(receipt.read_text().strip(), out["progress"]["receipt"])
+
     def test_independent_question_survives_restart(self):
         job = brief.start(
             "Detect objects", "ready", "vision", "blind", native=True, metric="IoU"

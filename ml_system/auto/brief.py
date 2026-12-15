@@ -6,11 +6,29 @@ from . import allocate, routes, sources, tracker
 from .. import fieldwork
 
 
-def start(goal, data, domain, mode, *, purpose="general", metric=None, native=False):
+def start(
+    goal,
+    data,
+    domain,
+    mode,
+    *,
+    purpose="general",
+    metric=None,
+    native=False,
+    focused=False,
+    budget_minutes=None,
+):
+    if budget_minutes is not None and (
+        type(budget_minutes) is not int or budget_minutes <= 0
+    ):
+        raise ValueError("Specify a positive budget in minutes")
     job = fieldwork.plan(goal, data, domain, mode)
+    if budget_minutes is not None:
+        job["budget_minutes"] = budget_minutes
     route = routes.decide(domain, purpose, metric, native)
     job["decision"] = route
-    job["data_review"] = sources.plan(dict(domain=domain, goal=goal), mode=mode)
+    if not focused:
+        job["data_review"] = sources.plan(dict(domain=domain, goal=goal), mode=mode)
     plan = dict(
         independent="Keep the solver's own code or existing production model. Record assumptions and a prediction before retrieving solutions when blindness matters.",
         evidence="Research the data source, best known baselines, failure reports and analogous mechanisms. Record what you actually checked.",
@@ -33,7 +51,9 @@ def start(goal, data, domain, mode, *, purpose="general", metric=None, native=Fa
             "Keep external acquisition outside this run.",
         ]
     job["research"] = plan
-    job["budget_questions"] = allocate.questions(domain, purpose)
+    job["budget_questions"] = allocate.questions(
+        domain, purpose, time_known=budget_minutes is not None
+    )
     job["allocation"] = dict(
         command="auto allocate",
         history="blind" if mode == "blind" else "bundled",
@@ -102,6 +122,8 @@ def focus(job, probe=None, minimum=None):
         "open": "Research the deciding uncertainty and a counterexample. Respect data and contest terms.",
     }[job["mode"]]
     result = dict(goal=job["topic"], contract=decision["contract"], boundary=boundary)
+    if "budget_minutes" in job:
+        result["budget_minutes"] = job["budget_minutes"]
     if job["data"] != "ready":
         result.update(
             next=job["acquisition"][0],
@@ -125,6 +147,10 @@ def focus(job, probe=None, minimum=None):
 
 def scaffold(job, root, limit=None, head_file=None):
     """Offer one starting graph. Native models and alternative checks remain first-class."""
+    if "budget_minutes" in job:
+        if limit is not None and limit != job["budget_minutes"]:
+            raise ValueError("Tracking budget differs from the task budget")
+        limit = job["budget_minutes"]
     tracker.head_check(root, head_file, None, create=True)
     spec = [
         (
@@ -256,13 +282,19 @@ def bind(cmds):
     t.add_argument(
         "--head-file", type=Path, help="Save the initial receipt outside the tracker"
     )
-    t.add_argument("--budget-minutes", type=int)
+    t.add_argument(
+        "--budget-minutes",
+        type=int,
+        help="Active time available for this task. Works with or without a tracker.",
+    )
     t.add_argument("--data", choices=tuple(fieldwork.DATA), default="ready")
     t.add_argument("--domain", choices=tuple(fieldwork.DOMAINS), default="general")
     t.add_argument("--mode", choices=("open", "blind", "offline"), default="offline")
 
 
 def main(a):
+    if a.head_file and not a.track:
+        raise ValueError("Use --track with a receipt")
     job = start(
         a.goal,
         a.data,
@@ -271,6 +303,8 @@ def main(a):
         purpose=a.purpose,
         metric=a.metric,
         native=a.native,
+        focused=a.focus,
+        budget_minutes=a.budget_minutes,
     )
     view = job
     if a.focus or a.probe is not None or a.minimum is not None:
@@ -278,7 +312,5 @@ def main(a):
         if a.focus:
             view = short
     if a.track:
-        view["progress"] = scaffold(job, a.track, a.budget_minutes, a.head_file)
-    elif a.head_file or a.budget_minutes is not None:
-        raise ValueError("Use --track with a receipt or budget")
+        view["progress"] = scaffold(job, a.track, head_file=a.head_file)
     print(json.dumps(view, ensure_ascii=False, indent=2))

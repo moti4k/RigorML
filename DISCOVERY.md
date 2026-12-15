@@ -5,10 +5,12 @@ A useful handoff gives the solver a decision, a constraint and a way to discover
 ```bash
 python -m rigorml auto brief "Predict failures on a previously unseen line" \
   --purpose production --domain vision --metric "recall at 1% false alarms" \
-  --mode blind --native --focus
+  --mode blind --native --focus --budget-minutes 90
 ```
 
-For a known failure, replace the suggested test. Add `--track NEW_FOLDER --head-file NEW_FILE --budget-minutes 2880` to persist a two-day project if those minutes have been authorized. The tracker records time. Use [allocation](ALLOCATION.md#protect-the-first-meaningful-result) for actual stage estimates and a wall-clock deadline.
+The brief above carries a 90-minute active budget. It creates no project files, starts no training and needs no previous experiments. A brief alone does not enforce a time limit. Finish earlier if the result already meets the user's needs. Keep enough time to check and deliver the result.
+
+For a known failure, supply your own test and the earliest meaningful observation. Add `--track NEW_FOLDER --head-file NEW_FILE --budget-minutes 2880` to the next example to persist a two-day project if those minutes have been authorized. The tracker records time. Use [allocation](ALLOCATION.md#protect-the-first-meaningful-result) for actual stage estimates and a wall-clock deadline.
 
 ```bash
 python -m rigorml auto brief "Forecast outages after restarts" \
