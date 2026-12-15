@@ -64,4 +64,6 @@ python -m rigorml auto track record .rigorml-runs/plan data.1 passed "No group c
 python -m rigorml auto track status .rigorml-runs/plan --expect LATEST_HEAD --full
 ```
 
+For a staged project try the [versioned tracker](PROGRESS.md). It can start directly from a brief, account for attempts, propose a next experiment and attach to Studio. [Scientific checks](SCIENCE.md) support native predictions and exact algebraic counterexamples.
+
 Use a fresh private directory and a list of concrete tests. Preserve each new receipt separately. Read `PROGRESS.md` on restart. Checks can be open, active, blocked or passed. A changed or missing proof becomes stale. Keep immutable copies of the logs. Inspect the result before marking a check passed. A checksum can detect a change but cannot decide whether a test is meaningful. Use only a trusted local tracker. The event chain stores private file locations and should stay out of public repositories. A stale writer or a truncated history fails verification against the last independently saved receipt.

@@ -20,5 +20,5 @@ each recommendation and record failed experiments as well as improvements.
   Source · `skills/ml-trading/SKILL.md`
 - **ml-verify** — Verify ML code, loss math, configurations, evaluation, and inference before expensive runs.
   Source · `skills/ml-verify/SKILL.md`
-- **using-rigorml** — Choose the next step for an ML task, from data inspection and research to training, evaluation and deployment.
+- **using-rigorml** — Start or resume ML research with a native evaluator, matched experiments and a verifiable handoff.
   Source · `skills/using-rigorml/SKILL.md`

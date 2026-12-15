@@ -1,0 +1,5 @@
+One independent session for each condition. All use inherited model, no conversation context, balanced work caps. Same brief except the skill and work directory. Every agent receives identical training and query CSV files. Each private session works only in its directory. No grading feedback. Skill snapshots include the appropriate local docs, skills and ML code. No network. Record any instruction deviations. Comparisons are exploratory.
+ridge plain
+stream b0aff7c8b1
+grove working tree
+Collect once, hash all output before grading, no retries after viewing labels. Primary metric A multiclass natural log loss (columns p0,p1,p2, each row sums to one). B and C RMSE. Scores per task, no combined arbitrary mean. Lower wins with tolerance 1e-8. Also compare reproducibility, constraint compliance and cost. One synthetic shift and two public teaching benchmarks. Not proof of a universal advantage or of model identity.

@@ -460,5 +460,257 @@
       }
     ],
     "sha256": "9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8"
+  },
+  {
+    "id": "2305.01582",
+    "title": "PySR and SymbolicRegression.jl",
+    "topic": "symbolic",
+    "read_with": "1509.03580",
+    "scope": "Symbolic regression with a configurable expression grammar and a cost for complexity.",
+    "reported": "A search can retain multiple error and complexity tradeoffs for inspection.",
+    "limit": "An expressive grammar can fit shortcuts and dimensional inconsistencies.",
+    "test": "Freeze a grammar derived from units and compare the short formula with a native fit on a held physical regime. Include search cost.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "prediction error and model complexity"
+      },
+      {
+        "page": 10,
+        "find": "Pareto front"
+      }
+    ],
+    "sha256": "231a9e250e879938a5119d1269764b34101de743181351fe77f4507a62b835b9"
+  },
+  {
+    "id": "1509.03580",
+    "title": "SINDy",
+    "topic": "symbolic",
+    "read_with": "2305.01582",
+    "scope": "Sparse identification of continuous dynamics using candidate functions of observed state.",
+    "reported": "An appropriate basis can express a governing equation with only a few terms.",
+    "limit": "Derivatives amplify noise. A sparse representation can disappear in the wrong coordinates.",
+    "test": "Compare a fixed sparse library and a persistence baseline on disjoint trajectories. Perturb sampling and estimate derivatives only within trajectories.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "candidate models"
+      },
+      {
+        "page": 15,
+        "find": "reduced coordinates"
+      }
+    ],
+    "sha256": "018edd169c3057304a5a09e5b42622ef6e5eeb350c8e912730e5bc7e5a507255"
+  },
+  {
+    "id": "2306.15626",
+    "title": "LeanDojo",
+    "topic": "formal",
+    "read_with": "2508.03613",
+    "scope": "Retrieval of usable premises with feedback from Lean.",
+    "reported": "Restricting to available premises permits stronger hard negatives and a test of transfer to unseen premises.",
+    "limit": "Retrieval overlap can inflate apparent success. Formalization can encode the wrong question.",
+    "test": "Withhold statement families. Compare retrieval on and off at equal verification cost and independently check the theorem statement.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "accessible premises"
+      },
+      {
+        "page": 3,
+        "find": "in-file negatives"
+      }
+    ],
+    "sha256": "8eb0b3e351150d330202e30af528c9eb548a79905f52bdb0db04686a75b02649"
+  },
+  {
+    "id": "2508.03613",
+    "title": "Goedel-Prover-V2",
+    "topic": "formal",
+    "read_with": "2306.15626",
+    "scope": "Proof generation with training on progressively harder tasks and verifier feedback.",
+    "reported": "The authors report a benefit from revising proofs with the verifier on MiniF2F.",
+    "limit": "More retries or a different sampling budget can explain part of a gap. Informal claims need separate checking.",
+    "test": "Compare resampling with error-directed revision under identical generation and verifier caps. Include timeout and proof-check failures.",
+    "anchors": [
+      {
+        "page": 3,
+        "find": "verifier’s error messages"
+      },
+      {
+        "page": 9,
+        "find": "specific compiler error messages"
+      }
+    ],
+    "sha256": "dcf36c21de4833bfec609bdb0412f64df21dfc9e2711bc66201aac927f72e417"
+  },
+  {
+    "id": "2504.11524",
+    "title": "HypoBench",
+    "topic": "scientific-evaluation",
+    "read_with": "2410.05080",
+    "scope": "Evaluating generated hypotheses through explanation and prediction across distributions.",
+    "reported": "The study distinguishes predictive behavior and interestingness and tests generalization across splits.",
+    "limit": "Interesting text can be uninformative. A downstream interpreter can add or lose predictive information.",
+    "test": "Record the proposed observation before evaluation. Compare new and standard hypotheses on shifted examples using the same interpreter.",
+    "anchors": [
+      {
+        "page": 7,
+        "find": "classification accuracy"
+      },
+      {
+        "page": 22,
+        "find": "out-of-distribution"
+      }
+    ],
+    "sha256": "2d861f71ceb0aee81955fcafc57035430eb0a13a39b1ccdc6576da8ddc49038f"
+  },
+  {
+    "id": "2410.05080",
+    "title": "ScienceAgentBench",
+    "topic": "scientific-evaluation",
+    "read_with": "2504.11524",
+    "scope": "Scientific workflows translated into executable tasks with outcome checks.",
+    "reported": "The evaluation distinguishes producing an output from satisfying the scientific requirement.",
+    "limit": "A syntactically valid artifact can fail the scientific test. A partial benchmark covers only part of discovery.",
+    "test": "Measure executable delivery, independently recomputed result and resources separately. Perturb a valid-looking but wrong output to test the grader.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "subject matter experts"
+      },
+      {
+        "page": 5,
+        "find": "Success Rate"
+      }
+    ],
+    "sha256": "da5b44b1d7ff4992127ce32daf5343031a109b7104d743bb18f0803fc904da7b"
+  },
+  {
+    "id": "2502.18864",
+    "title": "Co-Scientist",
+    "topic": "hypothesis-search",
+    "read_with": "2506.13131",
+    "scope": "Generation, critique and ranking of research proposals.",
+    "reported": "The system uses tournaments and iterative evolution to prioritize hypotheses.",
+    "limit": "Preference scores are vulnerable to presentation and model bias. Ranking alone is not experimental evidence.",
+    "test": "Compare a ranked queue with diverse independent proposals at equal cost. Blind the assessor and measure the resulting experiments.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "tournament evolution"
+      },
+      {
+        "page": 24,
+        "find": "intrinsic limitations"
+      }
+    ],
+    "sha256": "e603a77c9d2bdfb528313e4cf35405b72261e018a70da724fcebca94c96e4716"
+  },
+  {
+    "id": "2506.13131",
+    "title": "AlphaEvolve",
+    "topic": "hypothesis-search",
+    "read_with": "2502.18864",
+    "scope": "Program search driven by automated evaluators and an archive of solutions.",
+    "reported": "A feedback loop mutates programs and retains measured candidates across iterations.",
+    "limit": "A weak proxy rewards exploiting the evaluator. Warm starts and additional evaluations can drive gains.",
+    "test": "Lock an independent checker and hidden cases. Compare direct sampling with archive-guided changes under equal calls and time.",
+    "anchors": [
+      {
+        "page": 4,
+        "find": "Evaluators pool"
+      },
+      {
+        "page": 17,
+        "find": "ablations on two tasks"
+      }
+    ],
+    "sha256": "eae1f3c56d13ebc4966e4efc57d40ee27cbb4af55329770c113dedf14460970b"
+  },
+  {
+    "id": "2504.08066",
+    "title": "AI Scientist-v2",
+    "topic": "research-controls",
+    "read_with": "1611.03530",
+    "scope": "Branching experiment manager with staged runs and ablation studies.",
+    "reported": "Search is organized around stages with node selection and follow-up checks.",
+    "limit": "A report or reviewer preference does not establish an effect. Stage templates can discard unconventional proposals.",
+    "test": "Compare a staged search against a free solution at fixed cost. Keep a negative control and independently verify the ablation.",
+    "anchors": [
+      {
+        "page": 4,
+        "find": "ablation analyses"
+      },
+      {
+        "page": 5,
+        "find": "experiment manager"
+      }
+    ],
+    "sha256": "53bafd3028e3f8829a3d85220e84dcf0d18934f9b75c092a60de303ff3644bd2"
+  },
+  {
+    "id": "1611.03530",
+    "title": "Rethinking generalization",
+    "topic": "research-controls",
+    "read_with": "2504.08066",
+    "scope": "Fit capacity and generalization under label and input randomization.",
+    "reported": "The tested deep networks can fit random labels, so training performance alone is uninformative about transfer.",
+    "limit": "A random-label control may break dependence or change optimization difficulty.",
+    "test": "Repeat the entire selection procedure under a unit-preserving label shuffle and report held performance and failures.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "fit random labels"
+      },
+      {
+        "page": 2,
+        "find": "explicit regularization"
+      }
+    ],
+    "sha256": "a71f1294a021cebc6939ec977fc073b6d7b4f183950eba761ec55364d30b729f"
+  },
+  {
+    "id": "1603.05766",
+    "title": "Permutation p-values",
+    "topic": "conditional",
+    "read_with": "1711.11560",
+    "scope": "Inference from a finite number of random permutations.",
+    "reported": "Counting randomly drawn exceedances alone can give misleading zero tail probabilities.",
+    "limit": "A finite-sample correction cannot repair invalid exchangeability or a reused test set.",
+    "test": "Use independent draws within valid strata. Include the observed arrangement, check resolution, then repeat under the null.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "genuine probabilities"
+      },
+      {
+        "page": 7,
+        "find": "drawn without replacement"
+      }
+    ],
+    "sha256": "127e1c2433e0ac0c310858254bc5b5de7dac2fef8fb28f17a5458d2235649973"
+  },
+  {
+    "id": "1711.11560",
+    "title": "Testing conditional independence",
+    "topic": "conditional",
+    "read_with": "1603.05766",
+    "scope": "Sample requirements for testing conditional independence of discrete variables.",
+    "reported": "The authors derive resource bounds that depend on the domain and testing formulation.",
+    "limit": "Information estimates can be unstable for sparse strata. Coarsening can change the null being tested.",
+    "test": "Test on an independent partition with a fixed discrete conditioning variable. Compare conditional association with held improvement over the native control.",
+    "anchors": [
+      {
+        "page": 2,
+        "find": "discrete domains"
+      },
+      {
+        "page": 3,
+        "find": "sublinear sample complexity"
+      }
+    ],
+    "sha256": "91d79561dc846aa76daaf538de8290660e82f21a7b410d15bc4c4fd658abb8a0"
   }
 ]

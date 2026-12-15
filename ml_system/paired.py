@@ -93,7 +93,24 @@ def summarize(base, proposed, groups, metric, seed=81, margin=0., draws=2000):
     else:
         outcome = "uncertain"
     by_unit = direction * (aggregate(b, counts)-aggregate(a, counts))
+    # Prefix/suffix sums avoid catastrophic cancellation when one unit dominates.
+    def without_each(values):
+        prefix = np.r_[0., np.cumsum(values[:-1])]
+        suffix = np.r_[np.cumsum(values[:0:-1])[::-1], 0.]
+        return aggregate(prefix + suffix, len(base) - counts)
+
+    def share(values):
+        loss = counts - values if metric == "accuracy" else values
+        return float(loss.max()/loss.sum()) if loss.sum() > 0 else None
+
+    leave_one = direction * (without_each(b) - without_each(a))
+    reversal = (leave_one < -tol) if difference > tol else (
+        leave_one > tol if difference < -tol else np.zeros(len(counts), dtype=bool))
+    sensitivity = dict(largest_baseline_loss_share=share(a), largest_candidate_loss_share=share(b),
+                       leave_one_gain_range=[float(leave_one.min()), float(leave_one.max())],
+                       sign_reversals=int(reversal.sum()))
     return dict(metric=metric, rows=len(base), units=len(counts), baseline=control, candidate=candidate,
+                sensitivity=sensitivity,
                 gain=difference, interval95=[low, high], margin=margin, decision=outcome,
                 units_improved=int(np.sum(by_unit > tol)), units_worse=int(np.sum(by_unit < -tol)),
                 worst_unit_gain=float(by_unit.min()), seed=seed, draws=draws)

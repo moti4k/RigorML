@@ -13,6 +13,8 @@
 
 **Run machine learning experiments with Codex or Claude Code.** Train a baseline, compare changes on the same data and verify the exported predictions. RigorML records which changes helped, which failed and how to repeat each test.
 
+**Resume an experiment** with a [versioned project plan](PROGRESS.md) in Studio. [Scientific checks](SCIENCE.md) can disprove a proposed invariance or test extra signal against your own forecasts. See the [three-session pilot](benchmarks/system/auto/forward/README.md) and [16-task comparison](benchmarks/system/auto/MATH.md), including regressions. These additions are in the current checkout.
+
 **Use your own models.** [Start with an open research brief](OPEN.md), bring independent predictions and test a discovery rule. [Compare six selection policies](benchmarks/system/auto/OPEN.md) on 16 datasets, or open study 07 in Studio from the checkout. The [remote worker](STUDIO.md#remote-handoff) supports resumable collection over an existing SSH connection.
 
 ## Explore the reports
@@ -205,7 +207,7 @@ python3.12 -m rigorml solutions --contest kelp-wanted
 
 The [catalog](benchmarks/campaign/SOLUTIONS.md) includes 36 organizer summaries, 2,478 ranked Kaggle writeups and 804 community links. The [code index](benchmarks/campaign/NOTEBOOKS.md) covers 85,295 programs and 39,614 code graphs. These collections overlap. Mentioning a technique can mean that it failed. Read the original passage and compare a matched control before transferring a claim.
 
-[22 paper reviews](benchmarks/system/PAPERS.md) · [Search by meaning](benchmarks/system/SEMANTIC.md) · [MLE-bench pilot results](BENCHMARKS.md#mle-bench) · [Run the checks](CONTRIBUTING.md#verify-locally)
+[34 paper reviews](benchmarks/system/PAPERS.md) · [Search by meaning](benchmarks/system/SEMANTIC.md) · [MLE-bench pilot results](BENCHMARKS.md#mle-bench) · [Run the checks](CONTRIBUTING.md#verify-locally)
 
 ## Agent skills
 
@@ -223,7 +225,7 @@ The [catalog](benchmarks/campaign/SOLUTIONS.md) includes 36 organizer summaries,
 | [ml-research](skills/ml-research/SKILL.md) | Research ML techniques and compare approaches using primary sources and project evidence. |
 | [ml-trading](skills/ml-trading/SKILL.md) | Research and test trading signals, forecast probabilities, portfolio rules and execution in HFT, crypto, prediction markets and other financial markets. Use for an offline backtest, signal audit or paper ledger. |
 | [ml-verify](skills/ml-verify/SKILL.md) | Verify ML code, loss math, configurations, evaluation, and inference before expensive runs. |
-| [using-rigorml](skills/using-rigorml/SKILL.md) | Choose the next step for an ML task, from data inspection and research to training, evaluation and deployment. |
+| [using-rigorml](skills/using-rigorml/SKILL.md) | Start or resume ML research with a native evaluator, matched experiments and a verifiable handoff. |
 <!-- END_SKILLS_TABLE -->
 
 </details>

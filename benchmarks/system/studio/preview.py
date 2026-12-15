@@ -15,7 +15,53 @@ def recording():
         or any("processes" in j for j in saved["jobs"])
     ):
         raise ValueError("Expected the public recording")
+    saved["plan"] = example_plan()
     return saved
+
+
+def example_plan():
+    """A synthetic teaching example. It never consults a workstation or its ledger."""
+    from ml_system.auto.sequence import Plan
+    from ml_system.auto.tracker import snapshot
+
+    plan = Plan(
+        [
+            dict(id=i, area=a, check=c)
+            for i, a, c in [
+                ("01", "Study design", "Separate production batches before fitting"),
+                ("02", "Study design", "Lock a native control and a scoring rule"),
+                ("03", "Mechanisms", "Check a voltage and current interaction"),
+                ("04", "Mechanisms", "Investigate calibration on rare failures"),
+                ("05", "Replication", "Replay on a second production line"),
+                ("06", "Replication", "Measure latency on the target device"),
+                ("07", "Final review", "Verify the frozen export on new batches"),
+            ]
+        ]
+    )
+    plan.apply(
+        dict(patch=dict(budget_minutes=120, requires={"07": ["03", "04", "05", "06"]}), note="example"), 1
+    )
+    for n, (k, status, minutes) in enumerate(
+        [("01", "passed", 9), ("02", "passed", 12), ("05", "blocked", 5), ("03", "progress", 17)], 2
+    ):
+        plan.apply(
+            dict(
+                id=k,
+                status="active" if status == "progress" else status,
+                note="example",
+                evidence=[dict(sha256=k)] if status != "blocked" else [],
+                trial=dict(
+                    version="example",
+                    minutes=minutes,
+                    outcome=status,
+                    next_test="Compare the interaction against each sensor alone on new batches",
+                ),
+            ),
+            n,
+        )
+    data = snapshot(dict(receipt="example", events=5, **plan.report(lambda e: True)))
+    data.update(verified_at=None)
+    return data
 
 
 def studies():

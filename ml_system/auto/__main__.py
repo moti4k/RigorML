@@ -3,15 +3,32 @@
 import argparse
 import json
 from pathlib import Path
+import sys
 
-from . import brief, friction, knowledge, mix, open_search, project, tracker
+from . import brief, identity, tracker
 
 
 def main():
     cli = argparse.ArgumentParser(prog="python -m rigorml auto", description=__doc__)
     cmds = cli.add_subparsers(dest="action", required=True)
+    light = {"track": tracker, "brief": brief, "identity": identity}
+    # These three commands also work in a bare Python checkout.
+    if len(sys.argv) > 1 and sys.argv[1] in light:
+        module = light[sys.argv[1]]
+        module.bind(cmds)
+        try:
+            return module.main(cli.parse_args())
+        except (OSError, ValueError, TypeError, KeyError, TimeoutError) as e:
+            cli.error(str(e))
+    from . import friction, information, knowledge, mix, open_search, project
+
     actions = dict(
-        brief=brief, friction=friction, graph=knowledge, mix=mix, open=open_search, track=tracker
+        **light,
+        friction=friction,
+        graph=knowledge,
+        mix=mix,
+        open=open_search,
+        math=information,
     )
     for module in actions.values():
         module.bind(cmds)

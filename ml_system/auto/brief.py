@@ -1,6 +1,8 @@
 """Route a free-form task without imposing a fixed model, trainer or metric."""
 
 import json
+from pathlib import Path
+from . import tracker
 from .. import fieldwork
 
 
@@ -59,15 +61,83 @@ def start(goal, data, domain, mode):
     return job
 
 
+def scaffold(job, root, limit=None, head_file=None):
+    """Offer one starting graph. Native models and alternative checks remain first-class."""
+    tracker.head_check(root, head_file, None, create=True)
+    spec = [
+        (
+            "contract",
+            "Objective",
+            "Specify the user metric, evaluation unit, budget and forbidden information",
+        ),
+        ("inputs", "Data", "Check availability, rights and an independent evaluation boundary"),
+        ("native", "Independent solution", "Preserve an executable control and one original prediction"),
+        ("mechanism", "Mathematics", "Find an assumption that matters, then try to disprove it"),
+        ("sources", "Research", "Review allowed evidence, counterevidence and transfer conditions"),
+        ("trial", "Experiments", "Measure a change against the control on matching development units"),
+        ("audit", "Confirmation", "Evaluate a frozen decision once and record uncertainty and cost"),
+        (
+            "delivery",
+            "Delivery",
+            "Reproduce the result, failure cases and limitations in the target environment",
+        ),
+    ]
+    edges = dict(
+        inputs=["contract"],
+        native=["inputs"],
+        mechanism=["inputs"],
+        sources=["native"],
+        trial=["native"],
+        audit=["trial"],
+        delivery=["audit"],
+    )
+    actions = dict(
+        contract="Identify the strongest existing evaluator and run a minimal example.",
+        inputs=job["acquisition"][-2],
+        native=job["research"]["independent"],
+        sources=job["research"]["evidence"],
+        trial=job["research"]["experiment"],
+        audit=job["research"]["decision"],
+    )
+    if job["data"] != "ready":
+        actions["inputs"] = job["acquisition"][0] + " " + actions["inputs"]
+    if job["mode"] == "blind":
+        actions["sources"] = (
+            "Check allowed task materials only. Record exclusions without opening outside solutions."
+        )
+    if job["mode"] == "offline":
+        actions["sources"] = "Use local, permitted material only. Record gaps and competing explanations."
+    patch = dict(
+        requires=edges, actions=actions, context={k: job[k] for k in ("topic", "domain", "mode", "data")}
+    )
+    if limit is not None:
+        if limit <= 0:
+            raise ValueError("Specify a positive tracking budget in minutes")
+        patch["budget_minutes"] = limit
+    rows = [dict(id=k, area=a, check=c) for k, a, c in spec]
+    first = tracker.init(root, rows)
+    result = tracker.revise(root, first["receipt"], patch, "Initialize checks from the task brief")
+    tracker.checkpoint(root, result, head_file)
+    return {k: result[k] for k in ("receipt", "revision", "handoff", "remaining_minutes")}
+
+
 def bind(cmds):
     t = cmds.add_parser(
         "brief", help="Start with any ML goal, including tasks outside the bundled evaluators"
     )
     t.add_argument("goal")
+    t.add_argument("--track", type=Path, help="Create a resumable project in a new private directory")
+    t.add_argument("--head-file", type=Path, help="Save the initial receipt outside the tracker")
+    t.add_argument("--budget-minutes", type=int)
     t.add_argument("--data", choices=tuple(fieldwork.DATA), default="ready")
     t.add_argument("--domain", choices=tuple(fieldwork.DOMAINS), default="general")
     t.add_argument("--mode", choices=("open", "blind", "offline"), default="offline")
 
 
 def main(a):
-    print(json.dumps(start(a.goal, a.data, a.domain, a.mode), ensure_ascii=False, indent=2))
+    job = start(a.goal, a.data, a.domain, a.mode)
+    if a.track:
+        job["progress"] = scaffold(job, a.track, a.budget_minutes, a.head_file)
+    elif a.head_file or a.budget_minutes is not None:
+        raise ValueError("Use --track with a receipt or budget")
+    print(json.dumps(job, ensure_ascii=False, indent=2))

@@ -88,7 +88,55 @@ def monitor(history, collect, interval, stop):
         stop.wait(interval)
 
 
-def make_server(home, port, hosts, manage):
+def plan_snapshot(root):
+    """Read only the small private projection last published by the local tracker."""
+    if root is None:
+        return None
+    try:
+        path = root / "overview.json"
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 1048576:
+            raise ValueError
+        data = json.loads(path.read_bytes())
+        keep = (
+            "revision",
+            "events",
+            "reason",
+            "minutes",
+            "remaining_minutes",
+            "verified_at",
+            "receipt",
+            "waiting",
+            "reframe",
+            "focus",
+            "test",
+        )
+        panel = {k: data[k] for k in keep}
+        if (
+            any(type(v) not in (str, int, type(None)) for v in panel.values())
+            or type(panel["events"]) is not int
+            or len(list((root / "events").glob("*.json"))) != panel["events"]
+            or not isinstance(data["tasks"], list)
+            or not data["tasks"]
+        ):
+            raise ValueError
+        for field, names in [
+            ("tasks", ("id", "area", "status", "check", "attempts", "minutes", "needs", "reframe")),
+            ("recent", ("event", "revision", "id", "minutes", "outcome")),
+        ]:
+            panel[field] = [{k: row[k] for k in names} for row in data[field]]
+            for row in panel[field]:
+                for k, v in row.items():
+                    if k == "needs":
+                        if not isinstance(v, list) or not all(isinstance(s, str) for s in v):
+                            raise ValueError
+                    elif type(v) not in (str, int, bool, type(None)):
+                        raise ValueError
+        return panel
+    except (OSError, ValueError, TypeError, KeyError, RecursionError):
+        return {"error": True}
+
+
+def make_server(home, port, hosts, manage, plan=None):
     token = secrets.token_urlsafe(32)
 
     class Handler(BaseHTTPRequestHandler):
@@ -141,6 +189,7 @@ def make_server(home, port, hosts, manage):
                     dict(
                         **state,
                         hosts=public,
+                        plan=plan_snapshot(plan),
                         now=time.time(),
                         control=token if manage else None,
                     )
@@ -186,7 +235,7 @@ def make_server(home, port, hosts, manage):
     return ThreadingHTTPServer(("127.0.0.1", port), Handler)
 
 
-def serve(home, port, peers, manage):
+def serve(home, port, peers, manage, plan=None):
     stop = threading.Event()
     histories = {"Local": deque(maxlen=240)}
     jobs = [(monitor, (histories["Local"], lambda: probe.sample(home, first=True), 3, stop))]
@@ -195,7 +244,7 @@ def serve(home, port, peers, manage):
         jobs.append((monitor, (history, lambda h=peer: peer_sample(h), 20, stop)))
     if manage:
         jobs.append((worker, (home, stop)))
-    with make_server(home, port, histories, manage) as httpd:
+    with make_server(home, port, histories, manage, plan) as httpd:
         threads = [threading.Thread(target=f, args=a, daemon=f != worker) for f, a in jobs]
         for t in threads:
             t.start()

@@ -27,10 +27,15 @@ For an offline tour without Python, download the [Studio example](https://github
 | What starts next? | **Queue** shows priority, eligibility, wait estimates, missing resources and an execution timeline. With `serve --work`, promote, hold or release a queued Arena run. |
 | Which result is better? | **Compare** lists completed Arena audits in matched groups and plots the trade-off between score and wall time. Open a row for its control, uncertainty and slices. |
 | Which process owns the memory? | **Resources** lists live local PIDs belonging to registered trainers. Machine totals cover all programs. The host switch changes resource telemetry only. |
+| Where should I resume? | **Project plan** shows the next experiment, checks, versions, recorded costs and dependencies. |
 | What can I try? | **Methods** shows implementation details, controls, rejection criteria and sources. **Next checks** in run details links to relevant tests based on development folds, metric, split and trial stability. It never schedules a job. |
 | What has already been measured? | **Studies** contains the [published experiments](benchmarks/system/studio/README.md), separate from this machine’s results. |
 
 The browser shows up to 100 jobs with active jobs first, then waiting jobs, then recent history. Counts cover the entire queue. Filters, charts, comparisons, schedule projections and CSV exports cover the displayed set. The underlying per-job files remain in the private home.
+
+### Resume a project
+
+Use the [versioned tracker](PROGRESS.md) and start `python -m rigorml studio serve --plan PLAN_DIRECTORY`. Open **Project plan** for the suggested experiment, checks by area, prerequisites, recheck status, recorded minutes and recent trials. The example uses simulated plan events. Live attachment is optional and read-only, even with queue controls enabled. The last tracker command writes `overview.json`. Its timestamp identifies that snapshot. Run `auto track next` to recheck evidence. Studio reads this summary only and never follows evidence paths. Check titles, IDs, areas and next-test text are visible on this computer. Keep secrets out of those fields. Raw notes, run versions, the private goal and evidence files stay outside this view.
 
 ### Reading a comparison
 

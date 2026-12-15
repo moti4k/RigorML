@@ -66,3 +66,15 @@ class PairedTests(unittest.TestCase):
                 b.write_text(a.read_text().replace("-1", bad))
                 with self.assertRaises(ValueError):
                     compare(y, a, b, "id", "y", "rmse")
+
+    def test_one_group_can_reverse_the_ranking(self):
+        a = np.array([4., 4., 0., 0.])
+        b = np.array([0., 0., 1., 1.])
+        s = summarize(a, b, [1, 1, 2, 3], "rmse")["sensitivity"]
+        self.assertAlmostEqual(s["largest_baseline_loss_share"], 1.)
+        self.assertAlmostEqual(s["largest_candidate_loss_share"], .5)
+        self.assertEqual(s["sign_reversals"], 1)
+        np.testing.assert_allclose(s["leave_one_gain_range"], [-1., np.sqrt(8/3)-np.sqrt(1/3)])
+        s = summarize(np.ones(3), np.array([1., 0., 1.]), [1, 1, 2], "accuracy")["sensitivity"]
+        self.assertIsNone(s["largest_baseline_loss_share"])
+        self.assertEqual(s["largest_candidate_loss_share"], 1.)

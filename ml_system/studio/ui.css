@@ -1676,3 +1676,159 @@ footer {
     font-size: 11px;
   }
 }
+/* A plan tracks decisions. A queue tracks running processes. */
+#plan .decision {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(194px, 24%);
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 16px;
+  background: linear-gradient(110deg, var(--surface) 36%, var(--accentBg));
+}
+#plan .decision > div:first-child {
+  border-inline-start: 3px solid var(--teal);
+  padding-inline-start: 16px;
+}
+#plan h2 {
+  overflow-wrap: anywhere;
+}
+#plan .decision h2 {
+  font-size: clamp(18px, 1.55vw, 23px);
+  max-width: 46em;
+  margin: 6px 0;
+}
+#plan .decision b {
+  font-size: 24px;
+  letter-spacing: -0.035em;
+}
+#plan progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--line);
+  accent-color: var(--teal);
+}
+#plan progress::-webkit-progress-bar {
+  background: var(--line);
+}
+#plan progress::-webkit-progress-value {
+  background: var(--teal);
+}
+#plan .decision progress {
+  margin: 6px 0;
+}
+#plan .decision div:first-child small {
+  color: var(--accent);
+  font-weight: 650;
+}
+#plan p,
+#plan small {
+  display: block;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+#plan .milestones p {
+  margin: 9px 0 16px;
+}
+#plan .lead {
+  align-items: start;
+}
+#plan details {
+  margin: 0;
+  padding: 0;
+}
+#plan summary {
+  display: grid;
+  grid-template-columns: auto 1fr 20% minmax(40px, auto);
+  align-items: center;
+  font-size: 14px;
+  gap: 12px;
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+}
+#plan summary::before {
+  content: "›";
+  font-size: 20px;
+  line-height: 1;
+  color: var(--sub);
+}
+#plan details[open] summary::before {
+  transform: rotate(90deg);
+}
+#plan summary b {
+  text-align: end;
+  font-size: 13px;
+}
+#plan ul {
+  margin: 0 0 10px;
+  padding: 0;
+}
+#plan li {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(34px, auto) minmax(0, 1fr) fit-content(38%);
+  gap: 10px;
+  font-size: 13px;
+  align-items: baseline;
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+#plan li b,
+#plan li span {
+  color: var(--muted);
+  font-size: 12px;
+}
+#plan li b {
+  max-width: 80px;
+}
+#plan li span {
+  text-align: end;
+}
+#plan [data-stage="passed"] span {
+  color: var(--accent);
+}
+#plan [data-stage="active"] span {
+  color: var(--blue);
+}
+#plan [data-stage="blocked"] span,
+#plan [data-stage="stale"] span {
+  color: var(--gold);
+}
+#plan .ledger ul {
+  margin: 10px 0 13px;
+  border-bottom: 1px solid var(--line);
+}
+#plan .ledger li + li {
+  border-top: 1px solid var(--line);
+}
+#plan .ledger small,
+#plan li small {
+  font-size: 12px;
+  margin-top: 4px;
+}
+@media (max-width: 670px) {
+  #plan .decision {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #plan summary {
+    gap: 8px;
+  }
+  #plan .milestones li {
+    grid-template-columns: minmax(30px, auto) minmax(0, 1fr);
+    gap: 4px 8px;
+  }
+  #plan .milestones li span {
+    grid-column: 2;
+    text-align: start;
+  }
+}
+@media (max-width: 460px) {
+  #plan {
+    padding-top: 14px;
+  }
+}

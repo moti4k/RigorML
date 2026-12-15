@@ -46,6 +46,11 @@ def main():
     subs = parser.add_subparsers(dest="action")
     relay.bind(subs)
     web = subs.add_parser("serve", help="Local dashboard. Read only unless --work is set")
+    web.add_argument(
+        "--plan",
+        type=Path,
+        help="Local tracker directory. Show check titles and the next test on this computer",
+    )
     web.add_argument("--port", type=int, default=8765)
     web.add_argument(
         "--peer", action="append", default=[], help="Existing trusted SSH destination for host telemetry"
@@ -104,7 +109,13 @@ def main():
         return relay.main(a)
     home = dbdir(a.home)
     if a.action is None or a.action == "serve":
-        return serve(home, getattr(a, "port", 8765), getattr(a, "peer", []), getattr(a, "work", False))
+        return serve(
+            home,
+            getattr(a, "port", 8765),
+            getattr(a, "peer", []),
+            getattr(a, "work", False),
+            getattr(a, "plan", None),
+        )
     if a.action == "worker":
         stop = threading.Event()
         try:

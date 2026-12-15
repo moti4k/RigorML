@@ -46,6 +46,7 @@ const tabDefs = () => ({
   queue: ["list-ordered", t("Queue", "Очередь")],
   compare: ["git-compare-arrows", t("Compare", "Сравнение")],
   resources: ["activity", t("Resources", "Ресурсы")],
+  plan: ["circle-check", t("Project plan", "План проекта")],
   library: ["book-open", t("Methods", "Методы")],
   studies: ["flask-conical", t("Studies", "Исследования")],
 });
@@ -67,7 +68,7 @@ function labels() {
         ([k, [ic, v]], i) =>
           (i === 0
             ? `<h4>${t("Workspace", "Рабочая область")}</h4>`
-            : i === 5
+            : i === 6
               ? `<h4>${t("Knowledge", "База знаний")}</h4>`
               : "") +
           `<button data-focus="${k}" data-view="${k}" aria-current="${view === k ? "page" : "false"}">${icon(ic)}${v}${k === "queue" && state?.counts.queued ? `<em>${state.counts.queued}</em>` : ""}</button>`,
@@ -76,7 +77,7 @@ function labels() {
   );
   document.querySelector("h1").textContent = tabs[view][1];
   for (const k in tabs) $(k).hidden = k !== view && !(k === "experiments" && view === "overview");
-  $("sub").hidden = ["studies", "library"].includes(view);
+  $("sub").hidden = ["studies", "library", "plan"].includes(view);
   $("machines").hidden = !["overview", "resources"].includes(view);
   $("host").hidden = view !== "resources" || Object.keys(state?.hosts || {}).length < 2;
   for (const a of document.querySelectorAll(".find span")) a.innerHTML = icon("search");
@@ -372,8 +373,7 @@ function inspection(j) {
             [t("Search budget", "Бюджет поиска"), duration(d.budget)],
             ...(Number.isFinite(d.elapsed)
               ? [[t("Search used", "Затрачено на поиск"), duration(d.elapsed)]]
-              : j.status === "running" &&
-                  ["Screening", "Train", "Validation", "Predicting"].includes(d.stage)
+              : j.status === "running" && ["Screening", "Train", "Validation", "Predicting"].includes(d.stage)
                 ? [
                     [
                       t("Approx. search time left", "Примерно осталось на поиск"),
@@ -428,6 +428,101 @@ function notify(txt = "") {
   $("fail").hidden = !txt;
   $("fail").textContent = txt;
 }
+function planView(p) {
+  const title = t("Project plan", "План проекта");
+  if (!p || p.error)
+    return `<article class="pad"><h2>${title}</h2><p>${p?.error ? t("Refresh the tracker and verify its receipt. This snapshot is unavailable.", "Обновите план и сверьте квитанцию. Сводка недоступна.") : t("Follow a local project alongside its runs. Attach the directory when starting Studio.", "Чтобы следить за проектом и запусками, укажите папку плана при запуске Studio.")}</p><code>python -m rigorml auto track next PLAN --expect RECEIPT</code><code>python -m rigorml studio serve --plan PLAN</code></article>`;
+  if (ru && state.recorded && p.receipt === "example") {
+    const cases = [
+      ["План проверки", "Разделить производственные партии до обучения"],
+      ["План проверки", "Зафиксировать контрольную модель и метрику"],
+      ["Гипотезы", "Проверить взаимодействие напряжения и силы тока"],
+      ["Гипотезы", "Проверить калибровку при редких отказах"],
+      ["Повторная проверка", "Повторить опыт на второй линии"],
+      ["Повторная проверка", "Измерить задержку на целевом устройстве"],
+      ["Итоговая проверка", "Проверить экспорт модели на новых партиях"],
+    ];
+    p = {
+      ...p,
+      test: "Сравнить оба датчика вместе и по отдельности на новых партиях",
+      tasks: p.tasks.map((r, i) => ({ ...r, area: cases[i][0], check: cases[i][1] })),
+    };
+  }
+  const why = new Map([
+    ["deepen", t("Follow the evidence", "Углубить проверку")],
+    ["rotate", t("Next available check", "Следующая доступная проверка")],
+    ["recheck", t("Verify changed evidence", "Перепроверить результат")],
+    ["budget", t("Time budget spent", "Время исчерпано")],
+    ["complete", t("All checks passed", "Все проверки пройдены")],
+    ["blocked", t("Waiting for missing inputs", "Нужны дополнительные данные")],
+    ["reframe", t("Try a different experiment", "Изменить эксперимент")],
+  ]);
+  const labels = new Map([
+    ["passed", t("Passed", "Пройдено")],
+    ["open", t("Open", "В плане")],
+    ["active", t("In progress", "В работе")],
+    ["blocked", t("Blocked", "Заблокировано")],
+    ["stale", t("Recheck", "Перепроверить")],
+    ["progress", t("New evidence", "Новые данные")],
+    ["flat", t("No gain", "Без улучшения")],
+    ["refuted", t("Refuted", "Опровергнуто")],
+    ["revise", t("Plan updated", "План обновлён")],
+  ]);
+  const areas = new Map();
+  for (const task of p.tasks) {
+    if (!areas.has(task.area)) areas.set(task.area, []);
+    areas.get(task.area).push(task);
+  }
+  const done = (rows) => rows.filter((r) => r.status === "passed").length,
+    main = p.tasks.find((r) => r.id === p.focus),
+    n = done(p.tasks),
+    dur = (n) => esc(n) + t(" min", " мин"),
+    when = p.verified_at
+      ? new Date(p.verified_at * 1000).toLocaleString(ru ? "ru-RU" : "en-GB")
+      : t("Illustrative plan", "Демонстрационный план"),
+    bar = (rows) =>
+      `<progress aria-label="${t("Checks passed", "Пройдено проверок")}" max="${rows.length}" value="${done(rows)}"></progress>`;
+  const groups = [...areas]
+    .map(([area, rows], i) => {
+      const selected = rows.includes(main);
+      const list = rows
+        .map((r) => {
+          const hint = r.reframe
+            ? t("Change the test", "Сменить проверку")
+            : r.needs.length
+              ? t("Needs ", "Ждёт ") + r.needs.join(", ")
+              : labels.get(r.status);
+          const state = r.reframe ? "blocked" : r.needs.length ? "waiting" : r.status;
+          return `<li data-stage="${esc(state)}"><b>${esc(r.id)}</b><div>${esc(r.check)}${r.attempts ? `<small>${t("Attempts", "Попытки")} · ${esc(r.attempts)} · ${dur(r.minutes)}</small>` : ""}</div><span>${esc(hint)}</span></li>`;
+        })
+        .join("");
+      return `<details id="area-${i}" ${selected || areas.size < 4 ? "open" : ""}><summary data-focus="area-${i}"><span>${esc(area)}</span>${bar(rows)}<b>${done(rows)} / ${rows.length}</b></summary><ul>${list}</ul></details>`;
+    })
+    .join("");
+  const recent = p.recent
+    .map(
+      (r) =>
+        `<li><b>#${esc(r.event)}</b><div>${r.id ? esc(r.id) + " · " : ""}${esc(labels.get(r.outcome))}</div><small>${r.minutes ? dur(r.minutes) : "v" + esc(r.revision)}</small></li>`,
+    )
+    .join("");
+  return `<article class="decision pad">
+    <div><small>${esc(why.get(p.reason))}${main ? " · " + esc(main.id) : ""}</small>
+    <h2>${esc(p.test || why.get(p.reason))}</h2>
+    <p>${main && p.test !== main.check ? esc(main.check) : t("The plan recommends a check. You choose the method.", "План предлагает проверку. Метод выбираете вы.")}</p></div>
+    <div><b>${n} / ${p.tasks.length}</b> ${t("passed", "пройдено")}${bar(p.tasks)}
+    <small>${dur(p.minutes)} ${t("logged", "учтено")}${p.remaining_minutes != null ? " · " + dur(p.remaining_minutes) + t(" left", " осталось") : ""}</small></div>
+  </article>
+  <div class="lead">
+   <article class="pad milestones"><h2>${t("Checks by area", "Проверки по направлениям")} <em>v${esc(p.revision)}</em></h2>
+   <p>${t("Waiting", "Ждут")} · ${esc(p.waiting)}　${t("Blocked", "Заблокировано")} · ${p.tasks.filter((r) => r.status === "blocked").length}　${t("Revisit", "Сменить подход")} · ${esc(p.reframe)}</p>${groups}</article>
+   <article class="pad ledger"><h2>${t("Recent trials and revisions", "Опыты и версии")}</h2>
+    <ul>${recent || `<li>${t("No trials recorded yet", "Опытов пока нет")}</li>`}</ul>
+    <small>${t("Events", "События")} · ${esc(p.events)}　${esc(p.receipt)}</small>
+    <small>${esc(when)}</small>
+   </article>
+  </div>`;
+}
+
 function render() {
   if (!state) return;
   labels();
@@ -455,15 +550,9 @@ function render() {
   const broken = (c.failed || 0) + (c.expired || 0) + (c.interrupted || 0);
   html(
     "counter",
-    [
-      "running",
-      "queued",
-      "done",
-      ...(broken ? ["failed", "interrupted", "expired"].filter((k) => c[k]) : []),
-    ]
+    ["running", "queued", "done", ...(broken ? ["failed", "interrupted", "expired"].filter((k) => c[k]) : [])]
       .map(
-        (k) =>
-          `<button data-status="${k}" class="count ${k}">${statusLabel(k)} <b>${c[k] || 0}</b></button>`,
+        (k) => `<button data-status="${k}" class="count ${k}">${statusLabel(k)} <b>${c[k] || 0}</b></button>`,
       )
       .join(""),
   );
@@ -511,6 +600,13 @@ function render() {
     html("later", queueList(true));
   }
   if (view === "overview" || view === "experiments") rowsView();
+  if (view === "plan") {
+    html("plan", planView(state.plan));
+    $("foot").textContent = t(
+      "Last tracker snapshot · read only",
+      "Последняя проверка плана · только чтение",
+    );
+  }
   if (view === "queue") html("queue", queueView());
   if (view === "resources") resources();
   if (view === "compare") comparison();

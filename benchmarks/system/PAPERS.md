@@ -1,17 +1,18 @@
 # Reading papers to make decisions
 
-[Home](../../README.md) · [22 paper records](../../ml_system/papers.json) · [Classification trial](REPAIR.md) · [Market study](CROSSING.md)
+[Home](../../README.md) · [34 paper records](../../ml_system/papers.json) · [Classification trial](REPAIR.md) · [Market study](CROSSING.md)
 
 A literature review has a concrete output here. It should tell the agent which **comparison would change the next decision**. A claim about contemporaneous explanatory power does not establish a predictive edge after a delay. A stronger transformer in one comparison may have received more tuning opportunities. Write down what can transfer and what needs another measurement.
 
 ```bash
 python -m rigorml papers --audit
 python -m rigorml papers series
+python -m rigorml papers symbolic
 python -m rigorml papers 1011.6402 --json
 python -m rigorml papers --pdf-dir private-pdfs --audit
 ```
 
-The default audit checks structure and linked readings. Add `--pdf-dir` to match each local `ID.pdf` against its SHA-256 digest and check two brief locators on the specified PDF pages with Poppler's `pdftotext -layout`. The release checked 22 PDFs and 44 locators. A digest verifies the file. A locator verifies that the passage is present. Neither verifies the interpretation. The readings are human-readable summaries, not scores for RigorML. Papers are linked and not redistributed.
+The default audit checks structure and linked readings. Add `--pdf-dir` to match each local `ID.pdf` against its SHA-256 digest and check two brief locators on the specified PDF pages with Poppler's `pdftotext -layout`. The original audit covered 22 PDFs and 44 locators. The [scientific extension](../../SCIENCE.md) separately checked 12 more PDFs and 24 locators, with page-level checks for each new topic. A digest verifies the file. A locator verifies that the passage is present. Neither verifies the interpretation. The readings are human-readable summaries, not scores for RigorML. Papers are linked and not redistributed.
 
 ## Four passes
 
