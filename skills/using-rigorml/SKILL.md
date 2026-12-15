@@ -26,6 +26,10 @@ Ground claims in primary sources, installed version information, and local measu
 
 ## Choose the experiment path
 
+For long jobs, use [Studio](../../STUDIO.md) to check disk headroom, worker capacity, actual memory and development scores. Label user-supplied metrics separately. Respect budgets, never attach to unrelated training, and reserve room for the final replay.
+
+Once an independent solution is locked, the research branch can run `python -m rigorml methods "public task description" --exclude TARGET_FAMILY --json`. Pass all aliases and check provenance manually. Trace the implementation, verify every prerequisite, and compare the smallest transferable mechanism with its matched control. Read the failure condition before scheduling a fit. Keep changes from prior results observational unless an independent comparison supports enabling transfer.
+
 When a labeled task fits the local evaluator, start with [Lab Arena](../../benchmarks/system/ARENA.md). Preserve any existing model. Compare a linear model, a boosted model and their mean before crediting search. Record a proposal each from observed errors, prior studies and a distinct representation. Use an agent council only if independent review is worth its added cost. For an unrestricted user script, use the protected [Lab](../../benchmarks/system/LAB.md) path.
 
 ## Start from failure evidence

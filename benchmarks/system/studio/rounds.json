@@ -1,0 +1,1543 @@
+{
+  "schema": "rigorml.rounds/1",
+  "ledger_rows": 68,
+  "receipt": "dd84507448f71b92e3b58dd6270529a0b086f2b225f53059c57fa8c994cb4379",
+  "results": [
+    {
+      "name": "irish",
+      "seed": 170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-curve"
+      ],
+      "choice": "mean",
+      "seconds": 0.17907365504652262,
+      "receipt": "3cd29b79aa580cd366a567a8ba97b83a214b63bd25b23376213e545655c0d21b",
+      "starter": 0.5102412750756001,
+      "loss": 0.5102412750756001
+    },
+    {
+      "name": "irish",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "error-regime"
+      ],
+      "choice": "mean",
+      "seconds": 0.25367190409451723,
+      "receipt": "4747e529164f5e0e392fbbd94e906ae1d1777ac15a8c66eb7dec96c1408f5ed2",
+      "starter": 0.5102412750756001,
+      "loss": 0.5102412750756001
+    },
+    {
+      "name": "irish",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "error-regime"
+      ],
+      "choice": "mean",
+      "seconds": 0.2564055984839797,
+      "receipt": "ea90cf39ace2e2e025c08a27449d3b75aa68b23e0e1c363c0d2dd1a3dab7c6b8",
+      "starter": 0.5102412750756001,
+      "loss": 0.5102412750756001
+    },
+    {
+      "name": "irish",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-curve"
+      ],
+      "choice": "boost",
+      "seconds": 0.17217830568552017,
+      "receipt": "eb0b44c7a6dd265bf27e3f8e2e4a19a0271788efe5338476114a7293cae55616",
+      "starter": 0.4827363778308338,
+      "loss": 0.4827363778308338
+    },
+    {
+      "name": "irish",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "error-regime"
+      ],
+      "choice": "boost",
+      "seconds": 0.2557526212185621,
+      "receipt": "30b80218a15b800df5afc5d65c3eb4c7bc3979c09ca71729d0efbfa98c5fa041",
+      "starter": 0.4827363778308338,
+      "loss": 0.4827363778308338
+    },
+    {
+      "name": "irish",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "error-regime"
+      ],
+      "choice": "boost",
+      "seconds": 0.2521874560043216,
+      "receipt": "f83c83ee74dc0bb22a77712fb93111a90fdda64bdbeb1619ec7b233f27fe30fd",
+      "starter": 0.4827363778308338,
+      "loss": 0.4827363778308338
+    },
+    {
+      "name": "1027_ESL",
+      "seed": 170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "linear",
+      "seconds": 0.12095489259809256,
+      "receipt": "cd4b8ac6565c1cad9fcd12bed0b5d1629c3411be36d0d735e5df0dd6e90b72e3",
+      "starter": 0.4864450460212481,
+      "loss": 0.4864450460212481
+    },
+    {
+      "name": "1027_ESL",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "error-curve"
+      ],
+      "choice": "linear",
+      "seconds": 0.17801351379603148,
+      "receipt": "ef334aa336d5e0dbd1bdb481ae3e210986c5e153add8907bb553510ad2db3b57",
+      "starter": 0.4864450460212481,
+      "loss": 0.4864450460212481
+    },
+    {
+      "name": "1027_ESL",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "error-curve"
+      ],
+      "choice": "linear",
+      "seconds": 0.18032770045101643,
+      "receipt": "ebfce3fe6cf850e9a7a7301bb06a72360ff71b8b74ae439c003f947a7ca888e5",
+      "starter": 0.4864450460212481,
+      "loss": 0.4864450460212481
+    },
+    {
+      "name": "1027_ESL",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "mean",
+      "seconds": 0.16218690294772387,
+      "receipt": "192c40d57f5db39c8ba76d3fd2883f81621039f751e13a2d0083396ce86796fe",
+      "starter": 0.5164015280278164,
+      "loss": 0.5164015280278164
+    },
+    {
+      "name": "1027_ESL",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "mean",
+      "seconds": 0.22303979936987162,
+      "receipt": "751d722616ea8a8d3be1b35b0cbf464dc5e6bbd4e0ce11fc33702ba885ba2086",
+      "starter": 0.5164015280278164,
+      "loss": 0.5164015280278164
+    },
+    {
+      "name": "1027_ESL",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "mean",
+      "seconds": 0.22522126510739326,
+      "receipt": "011e1e70458cbab0e5be6d09ebdb8a8aa87c9b789f2ce07af7c1ad683df51141",
+      "starter": 0.5164015280278164,
+      "loss": 0.5164015280278164
+    },
+    {
+      "name": "UKgas",
+      "seed": 170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-lag"
+      ],
+      "choice": "linear",
+      "seconds": 0.09981103613972664,
+      "receipt": "6bf6fa4230f224ee8c93091a2cac90a0a441b1e88a388437fb542926990373df",
+      "starter": 100.33570571768645,
+      "loss": 100.33570571768645
+    },
+    {
+      "name": "UKgas",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-lag",
+        "study-forest",
+        "invent-gain",
+        "error-interaction"
+      ],
+      "choice": "linear",
+      "seconds": 0.1437635850161314,
+      "receipt": "d8a46fd01c87febdb476aa1030d844caeff0bd1c3a5fa767f75dac0cf68a6e04",
+      "starter": 100.33570571768645,
+      "loss": 100.33570571768645
+    },
+    {
+      "name": "UKgas",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-lag",
+        "study-forest",
+        "invent-gain",
+        "error-interaction"
+      ],
+      "choice": "linear",
+      "seconds": 0.14178107306361198,
+      "receipt": "05addcef6bd2e18cf9eb491924571d93be243b36601e4c11d79c8409fcb5d2c7",
+      "starter": 100.33570571768645,
+      "loss": 100.33570571768645
+    },
+    {
+      "name": "prnn_synth",
+      "seed": 170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-regime"
+      ],
+      "choice": "linear",
+      "seconds": 0.08132253680378199,
+      "receipt": "bc49d46c10d9d28e26fb54780d8ed97e5dee7e0a641036b47109ae1bf4facf20",
+      "starter": 0.33885713485910046,
+      "loss": 0.33885713485910046
+    },
+    {
+      "name": "prnn_synth",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-regime",
+        "study-forest",
+        "invent-gain",
+        "error-curve"
+      ],
+      "choice": "error-curve",
+      "seconds": 0.13607559818774462,
+      "receipt": "4f9f97a37f7a05ecb75b0bed2010ea824039886e30785277f80d5392e3dc80b0",
+      "starter": 0.33885713485910046,
+      "loss": 0.3633489081853009
+    },
+    {
+      "name": "prnn_synth",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-regime",
+        "study-forest",
+        "invent-gain",
+        "error-curve"
+      ],
+      "choice": "error-curve",
+      "seconds": 0.13701642584055662,
+      "receipt": "1cd9ac844ce0dcbb18c8df4b44d964f34940290c83d7275813226311e6162acf",
+      "starter": 0.33885713485910046,
+      "loss": 0.3633489081853009
+    },
+    {
+      "name": "prnn_synth",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-curve"
+      ],
+      "choice": "mean",
+      "seconds": 0.10872769076377153,
+      "receipt": "f8e91f06e2e55666ae26654055b34ff1d3a509f824780077a5ace29507dc9b8f",
+      "starter": 0.2307453134197424,
+      "loss": 0.2307453134197424
+    },
+    {
+      "name": "prnn_synth",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "error-regime"
+      ],
+      "choice": "mean",
+      "seconds": 0.1640219185501337,
+      "receipt": "1d04188c3e0721eb230f97465e5330572ebcbf8ccd9ecaf6897279fbd5cecf6d",
+      "starter": 0.2307453134197424,
+      "loss": 0.2307453134197424
+    },
+    {
+      "name": "prnn_synth",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "error-regime"
+      ],
+      "choice": "mean",
+      "seconds": 0.16763888206332922,
+      "receipt": "ba2e97e5643dd143fca0abf79dcd0951bd2e8748f8b08dff02734c2f19bb5582",
+      "starter": 0.2307453134197424,
+      "loss": 0.2307453134197424
+    },
+    {
+      "name": "215_2dplanes",
+      "seed": 170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "boost",
+      "seconds": 0.32653110660612583,
+      "receipt": "6b60882f13d86065f6bf32e69534941ae80f5a08d27fb8c257aa8c248134fd44",
+      "starter": 1.0819832183875393,
+      "loss": 1.0819832183875393
+    },
+    {
+      "name": "215_2dplanes",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "boost",
+      "seconds": 0.5830983566120267,
+      "receipt": "7d9426621ccb81128ef3ddba1761941ae9a0a7f4b95046b579eb27d3dc1a1363",
+      "starter": 1.0819832183875393,
+      "loss": 1.0819832183875393
+    },
+    {
+      "name": "215_2dplanes",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "boost",
+      "seconds": 0.5886210892349482,
+      "receipt": "a4b44c2cb7ffb074bdf2b4291193034975cc8c4affea339c744d9a922785e600",
+      "starter": 1.0819832183875393,
+      "loss": 1.0819832183875393
+    },
+    {
+      "name": "215_2dplanes",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "boost",
+      "seconds": 0.318126373924315,
+      "receipt": "060d1226a0ba9d9133d62b087c9564fcfe0d15a5f90d9e07ded7c2a647f54e0f",
+      "starter": 1.0385491436934329,
+      "loss": 1.0385491436934329
+    },
+    {
+      "name": "215_2dplanes",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "boost",
+      "seconds": 0.5728664435446262,
+      "receipt": "792d7d87ad31bb9af507c0f4502b983abbccbfaec8a3ef6f2d53142bd7eda673",
+      "starter": 1.0385491436934329,
+      "loss": 1.0385491436934329
+    },
+    {
+      "name": "215_2dplanes",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "boost",
+      "seconds": 0.5846931328997016,
+      "receipt": "b8ffcc87a52e0ac921da75524d06bab29f57c0ce9aec413f9a9bd0f9000304cc",
+      "starter": 1.0385491436934329,
+      "loss": 1.0385491436934329
+    },
+    {
+      "name": "xd6",
+      "seed": 170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "boost",
+      "seconds": 0.28448009956628084,
+      "receipt": "8b0dd988ce93b841a9a4a7b60a241d3f791aa5bf70aca1e859f190c9ece83cf0",
+      "starter": 0.03442659169126466,
+      "loss": 0.03442659169126466
+    },
+    {
+      "name": "xd6",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "boost",
+      "seconds": 0.38595914747565985,
+      "receipt": "98342dff2b9e5c6dacedeac12f6372fac48830d5ac9bcf15d566ddf34495b67c",
+      "starter": 0.03442659169126466,
+      "loss": 0.03442659169126466
+    },
+    {
+      "name": "xd6",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "boost",
+      "seconds": 0.387600208632648,
+      "receipt": "09ea399ff2834042f4a20b320f00372234f97d379042c0bc4e0c8a11d89598a9",
+      "starter": 0.03442659169126466,
+      "loss": 0.03442659169126466
+    },
+    {
+      "name": "xd6",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "error-interaction",
+      "seconds": 0.29703565686941147,
+      "receipt": "2497653922d327f3394171114785d55a60c9a40c40366fe99f96c33dbb4afecd",
+      "starter": 0.03477899437676911,
+      "loss": 0.01778344659232386
+    },
+    {
+      "name": "xd6",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "error-interaction",
+      "seconds": 0.40253779105842113,
+      "receipt": "99812e4e1630fe24f3b33c7c286c02a4f08ee299448084db0204df6622b0c34d",
+      "starter": 0.03477899437676911,
+      "loss": 0.01778344659232386
+    },
+    {
+      "name": "xd6",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "error-interaction",
+      "seconds": 0.40389919839799404,
+      "receipt": "808798a0fd335ea312533fe880f7779624d4f40f62939fabce049fbeaa863190",
+      "starter": 0.03477899437676911,
+      "loss": 0.01778344659232386
+    },
+    {
+      "name": "519_vinnie",
+      "seed": 170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-curve"
+      ],
+      "choice": "linear",
+      "seconds": 0.0997261069715023,
+      "receipt": "06016e78da30986e3408858110a8eb0876f764b27086976d87df411f4971b901",
+      "starter": 1.6493317245623964,
+      "loss": 1.6493317245623964
+    },
+    {
+      "name": "519_vinnie",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "linear",
+      "seconds": 0.13604707550257444,
+      "receipt": "84291a15876737cc2aaeb1e05192d2da07b2ae3a743d546b1309eabff35ef01e",
+      "starter": 1.6493317245623964,
+      "loss": 1.6493317245623964
+    },
+    {
+      "name": "519_vinnie",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "linear",
+      "seconds": 0.13702588248997927,
+      "receipt": "49899f403209c329d46d9c23a8dac3bbf6443e831b870b35541938e98fb16716",
+      "starter": 1.6493317245623964,
+      "loss": 1.6493317245623964
+    },
+    {
+      "name": "519_vinnie",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-curve"
+      ],
+      "choice": "linear",
+      "seconds": 0.09120650682598352,
+      "receipt": "b5f0a3e1fa08c1f97abd4d75c75ec54abc2391cc0d46dead28699aed744ed607",
+      "starter": 1.567329403278847,
+      "loss": 1.567329403278847
+    },
+    {
+      "name": "519_vinnie",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "linear",
+      "seconds": 0.12864693626761436,
+      "receipt": "74b8b6140230b4df94f2c0bf198aa0f7084164846eac3665082d1920dc2c1979",
+      "starter": 1.567329403278847,
+      "loss": 1.567329403278847
+    },
+    {
+      "name": "519_vinnie",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "linear",
+      "seconds": 0.13020549435168505,
+      "receipt": "7b27a2052beaeccd0b56a115e52475f035dd0e00bbd93b33f611849429a33508",
+      "starter": 1.567329403278847,
+      "loss": 1.567329403278847
+    },
+    {
+      "name": "calendarDOW",
+      "seed": 170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "mean",
+      "seconds": 1.1483003282919526,
+      "receipt": "23a0f9cc4066fb90e28c53b5e28b168461fac7a90700754193acfbe92f73891c",
+      "starter": 2.182784502787539,
+      "loss": 2.182784502787539
+    },
+    {
+      "name": "calendarDOW",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "mean",
+      "seconds": 1.239076898433268,
+      "receipt": "498d92f542e52adfd68d96090384614719cee8848dc64781fd46069d48d2194f",
+      "starter": 2.182784502787539,
+      "loss": 2.182784502787539
+    },
+    {
+      "name": "calendarDOW",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "mean",
+      "seconds": 1.2298305351287127,
+      "receipt": "1b8930885b63187297b507604086c5dbe4dfe0888897c9e45609feb4f419faf6",
+      "starter": 2.182784502787539,
+      "loss": 2.182784502787539
+    },
+    {
+      "name": "calendarDOW",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "boost",
+      "seconds": 1.0933747934177518,
+      "receipt": "6a2a66ddebcf3872d11b5287ff18b8d5de89f2c20ff270a6a9fbb344b3292d6c",
+      "starter": 1.922310554294036,
+      "loss": 1.922310554294036
+    },
+    {
+      "name": "calendarDOW",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "study-forest",
+      "seconds": 1.1357561014592648,
+      "receipt": "43bd51e2ecedaa648e8b84311622dea747a20fc57a62bb3fb5d51586a77f74a5",
+      "starter": 1.922310554294036,
+      "loss": 1.7675463983454605
+    },
+    {
+      "name": "calendarDOW",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "study-forest",
+      "seconds": 1.1170133240520954,
+      "receipt": "f0f08f47fd7d939a57248a9b751518c730e37606d66b4b0b11f12277bfbb9c4d",
+      "starter": 1.922310554294036,
+      "loss": 1.7675463983454605
+    },
+    {
+      "name": "1030_ERA",
+      "seed": 170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "mean",
+      "seconds": 0.1691629234701395,
+      "receipt": "03797a0b32a81a2f06a200efaf33e4dd591ca895c08aff3d80909483f12f1db0",
+      "starter": 1.952677526640581,
+      "loss": 1.952677526640581
+    },
+    {
+      "name": "1030_ERA",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "error-curve"
+      ],
+      "choice": "mean",
+      "seconds": 0.2206958383321762,
+      "receipt": "04f2b0d09e2213f1fac110ae19a87259fa86e400277dd6306b7b0e1349034621",
+      "starter": 1.952677526640581,
+      "loss": 1.952677526640581
+    },
+    {
+      "name": "1030_ERA",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "error-curve"
+      ],
+      "choice": "mean",
+      "seconds": 0.2230787519365549,
+      "receipt": "ceb0a6d90f4f8baa909bb032cbf17cdbc7f47620faa89ec678663e92767de81f",
+      "starter": 1.952677526640581,
+      "loss": 1.952677526640581
+    },
+    {
+      "name": "1030_ERA",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "linear",
+      "seconds": 0.1282444717362523,
+      "receipt": "e32e4bcbf6a0a0a01ef3d6307d067fadd8c542b49568e9cbd0e14cccde6ff3d5",
+      "starter": 1.503255861812201,
+      "loss": 1.503255861812201
+    },
+    {
+      "name": "1030_ERA",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "linear",
+      "seconds": 0.18548776023089886,
+      "receipt": "5277d99c7d63612e9083a118375918f700e2b0ee01f1d88ad06683d83037701e",
+      "starter": 1.503255861812201,
+      "loss": 1.503255861812201
+    },
+    {
+      "name": "1030_ERA",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "linear",
+      "seconds": 0.18729473277926445,
+      "receipt": "3d47a3d79ee8e8437bf981e526598c30ca0a93bede03be167032182cf3193621",
+      "starter": 1.503255861812201,
+      "loss": 1.503255861812201
+    },
+    {
+      "name": "AirPassengers",
+      "seed": 170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-lag"
+      ],
+      "choice": "linear",
+      "seconds": 0.11984044034034014,
+      "receipt": "d8fb9cb37a244624b0c7cbf80fd208b8327729f6fa638c6917802053be159e6a",
+      "starter": 24.524397057322627,
+      "loss": 24.524397057322627
+    },
+    {
+      "name": "AirPassengers",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-lag",
+        "study-forest",
+        "invent-gain",
+        "error-regime"
+      ],
+      "choice": "linear",
+      "seconds": 0.16401554644107819,
+      "receipt": "89882617b0df9c295460a52d390706d3045a59e0621d04c268fb2fdd24cd8cb3",
+      "starter": 24.524397057322627,
+      "loss": 24.524397057322627
+    },
+    {
+      "name": "AirPassengers",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-lag",
+        "study-contrast",
+        "invent-gain",
+        "study-forest"
+      ],
+      "choice": "linear",
+      "seconds": 0.1823956724256277,
+      "receipt": "2884a2eb8bc0ab5a7b815ea7832238dd05d6d52d26bbbc938a18ecab225861ea",
+      "starter": 24.524397057322627,
+      "loss": 24.524397057322627
+    },
+    {
+      "name": "kr_vs_kp",
+      "seed": 170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "boost",
+      "seconds": 0.5088846012949944,
+      "receipt": "11a374f0a8b4817007809afb6fba429e41d730f086471e505760e93a5f2d5db9",
+      "starter": 0.08089654818609687,
+      "loss": 0.08089654818609687
+    },
+    {
+      "name": "kr_vs_kp",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "boost",
+      "seconds": 0.6804696526378393,
+      "receipt": "40c9b47cefa410bf91624ecd5bea8e2ab04d5333f2ba26777d9f32b05f73020f",
+      "starter": 0.08089654818609687,
+      "loss": 0.08089654818609687
+    },
+    {
+      "name": "kr_vs_kp",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "boost",
+      "seconds": 0.6780229778960347,
+      "receipt": "7b24b97680e1dc4c674812ba3a677710bca01be7f1dfacf71e10d53f376035af",
+      "starter": 0.08089654818609687,
+      "loss": 0.08089654818609687
+    },
+    {
+      "name": "kr_vs_kp",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "boost",
+      "seconds": 0.5196697153151035,
+      "receipt": "85519524f65113914093fe834740ca87982c333e6cf102988422dc970f06cbd0",
+      "starter": 0.04168500550857942,
+      "loss": 0.04168500550857942
+    },
+    {
+      "name": "kr_vs_kp",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "boost",
+      "seconds": 0.6928819417953491,
+      "receipt": "70db244009fef64a34802519111572a1694a17ddc9059e973e47dbe8a5e82006",
+      "starter": 0.04168500550857942,
+      "loss": 0.04168500550857942
+    },
+    {
+      "name": "kr_vs_kp",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "boost",
+      "seconds": 0.6979103749617934,
+      "receipt": "321ed854cdd4400b37a18acc5104d71be55ae5eeaeb44d96ae374d87a37c6358",
+      "starter": 0.04168500550857942,
+      "loss": 0.04168500550857942
+    },
+    {
+      "name": "201_pol",
+      "seed": 170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "boost",
+      "seconds": 0.49347403086721897,
+      "receipt": "edf5feb8dbdae330aa7a3d92b295c0d8bfb2aa07b76b1892229cc556b811fbb0",
+      "starter": 10.781730913877583,
+      "loss": 10.781730913877583
+    },
+    {
+      "name": "201_pol",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "boost",
+      "seconds": 0.7846347354352474,
+      "receipt": "1279dfb360899b372692e62c5e351039e0b4473d99c9d2b2dc52fb66e2bc11dd",
+      "starter": 10.781730913877583,
+      "loss": 10.781730913877583
+    },
+    {
+      "name": "201_pol",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "boost",
+      "seconds": 0.7863704254850745,
+      "receipt": "db1e291c85fdcf0d31b180f1808b236964d69ad2477e19ce60bf745e38a5c81c",
+      "starter": 10.781730913877583,
+      "loss": 10.781730913877583
+    },
+    {
+      "name": "201_pol",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "boost",
+      "seconds": 0.48028893023729324,
+      "receipt": "41c67f9c712e71ff7d9a467f725ff03ee8135ebb1efdc26b37bd31fd42e22b3e",
+      "starter": 9.312850208455453,
+      "loss": 9.312850208455453
+    },
+    {
+      "name": "201_pol",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "boost",
+      "seconds": 0.7801925241947174,
+      "receipt": "9b1633ccdb8cc8e478ddd760272d226803b242ac9927be19becc277274881c67",
+      "starter": 9.312850208455453,
+      "loss": 9.312850208455453
+    },
+    {
+      "name": "201_pol",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "boost",
+      "seconds": 0.781821833923459,
+      "receipt": "684e0b057e753c035514ce39a40d78b9506e3718e7c4ebedf1b5d7cc33e782fc",
+      "starter": 9.312850208455453,
+      "loss": 9.312850208455453
+    },
+    {
+      "name": "nottem",
+      "seed": 170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-lag"
+      ],
+      "choice": "local",
+      "seconds": 0.21218797098845243,
+      "receipt": "25b8614bad1a51266f1c7791faf80978a15eebe980f06370f3d34468d02f984c",
+      "starter": 2.504076510161012,
+      "loss": 2.504076510161012
+    },
+    {
+      "name": "nottem",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-lag",
+        "study-forest",
+        "invent-gain",
+        "study-contrast"
+      ],
+      "choice": "local",
+      "seconds": 0.29870458133518696,
+      "receipt": "95a143b26af8496624f7bae053bb0118893003ceeba5a4703981d68f2cfe5afe",
+      "starter": 2.504076510161012,
+      "loss": 2.504076510161012
+    },
+    {
+      "name": "nottem",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-curve",
+        "study-contrast",
+        "invent-wave",
+        "invent-gain"
+      ],
+      "choice": "local",
+      "seconds": 0.27334054931998253,
+      "receipt": "93209361bc18ad31d181e6be2b85cd4f3e9ad049b8d7110827cd3e9f80967b94",
+      "starter": 2.504076510161012,
+      "loss": 2.504076510161012
+    },
+    {
+      "name": "analcatdata_dmft",
+      "seed": 170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "linear",
+      "seconds": 0.5215655136853456,
+      "receipt": "93ed1fb435bcedeb6e1f9eb2213ce8b769d3095be9d813c7bb832ff3dd1e18be",
+      "starter": 1.7526784244528222,
+      "loss": 1.7526784244528222
+    },
+    {
+      "name": "analcatdata_dmft",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "linear",
+      "seconds": 0.6002876283600926,
+      "receipt": "7c2f47873463c46dc5978559e3f7924dced032a3cce5645212a34419428c943a",
+      "starter": 1.7526784244528222,
+      "loss": 1.7526784244528222
+    },
+    {
+      "name": "analcatdata_dmft",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "linear",
+      "seconds": 0.5964942434802651,
+      "receipt": "12857421575ba45aca7a04c41defcf167b7d0b776812873a321cd38c0924817a",
+      "starter": 1.7526784244528222,
+      "loss": 1.7526784244528222
+    },
+    {
+      "name": "analcatdata_dmft",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "linear",
+      "seconds": 0.5253387112170458,
+      "receipt": "932df0d747307bdabc61f0c26f38499c3425f9e321baf25f0be0f6d2c8055cbf",
+      "starter": 1.776013506391424,
+      "loss": 1.776013506391424
+    },
+    {
+      "name": "analcatdata_dmft",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "linear",
+      "seconds": 0.6028741747140884,
+      "receipt": "bf4ea706c6aeb71a8d6caf9c9be2494a65e21720d96ccef7ba4380daca92813c",
+      "starter": 1.776013506391424,
+      "loss": 1.776013506391424
+    },
+    {
+      "name": "analcatdata_dmft",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "error-interaction"
+      ],
+      "choice": "linear",
+      "seconds": 0.6086119404062629,
+      "receipt": "0caaa05c2b884a5b21105333d8aef7e325d7fe4306da9964a950a9742b65012e",
+      "starter": 1.776013506391424,
+      "loss": 1.776013506391424
+    },
+    {
+      "name": "547_no2",
+      "seed": 170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "boost",
+      "seconds": 0.2706595351919532,
+      "receipt": "0f0fa6a95c9e8ac7dedbd0cdfa45eb6b9e78a2ec8ae112689b05207ee9f9d415",
+      "starter": 0.473536470804833,
+      "loss": 0.473536470804833
+    },
+    {
+      "name": "547_no2",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "boost",
+      "seconds": 0.38094817847013474,
+      "receipt": "3dc0d279becad08b7f54be2496b989d5f7b3a8ae112460962a62cfb4dce60d10",
+      "starter": 0.473536470804833,
+      "loss": 0.473536470804833
+    },
+    {
+      "name": "547_no2",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "boost",
+      "seconds": 0.38420097529888153,
+      "receipt": "bcf02f194156728948cfa91f2809f6443c16b1d709427621e06d53430664af9a",
+      "starter": 0.473536470804833,
+      "loss": 0.473536470804833
+    },
+    {
+      "name": "547_no2",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "boost",
+      "seconds": 0.2713722437620163,
+      "receipt": "47d774903bbdce054f3236f99085b108bbba0d5b3427849b7f49876c01c140bf",
+      "starter": 0.4659707333119288,
+      "loss": 0.4659707333119288
+    },
+    {
+      "name": "547_no2",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "boost",
+      "seconds": 0.3816145593300462,
+      "receipt": "7bf642d9d8dc990911689ab29fcc4f68f5cc43733cd86ccf2cd38d6618640c66",
+      "starter": 0.4659707333119288,
+      "loss": 0.4659707333119288
+    },
+    {
+      "name": "547_no2",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "boost",
+      "seconds": 0.38360901549458504,
+      "receipt": "50f957b28b10512ddb110b8c854e610120ca1a55615131b81bbf1656dcd2afef",
+      "starter": 0.4659707333119288,
+      "loss": 0.4659707333119288
+    },
+    {
+      "name": "sunspot.month",
+      "seed": 170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-lag"
+      ],
+      "choice": "linear",
+      "seconds": 0.3562992690131068,
+      "receipt": "34ff0c98f059a97aafd7c91c9fe14c15622c41ea2f4111d97242a690adeb5c44",
+      "starter": 16.207359637997488,
+      "loss": 16.207359637997488
+    },
+    {
+      "name": "sunspot.month",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-lag",
+        "study-forest",
+        "invent-gain",
+        "error-interaction"
+      ],
+      "choice": "linear",
+      "seconds": 0.5781700136139989,
+      "receipt": "c6a8f7d232a5f788351685695fe50e630ac64f2164ab52411cd9db9c73d97292",
+      "starter": 16.207359637997488,
+      "loss": 16.207359637997488
+    },
+    {
+      "name": "sunspot.month",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-lag",
+        "study-contrast",
+        "invent-wave",
+        "error-interaction"
+      ],
+      "choice": "linear",
+      "seconds": 0.544553654268384,
+      "receipt": "54fbb0e55b36ef5380678e680fd088a3d762e40bd8371ac36ba854afdca2cd56",
+      "starter": 16.207359637997488,
+      "loss": 16.207359637997488
+    },
+    {
+      "name": "profb",
+      "seed": 170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "mean",
+      "seconds": 0.21881956420838833,
+      "receipt": "2ab5fcd4f4daf365e25fdaabd4f649215456ef1295fbaccf9061c7288dc860bb",
+      "starter": 0.5877811949831487,
+      "loss": 0.5877811949831487
+    },
+    {
+      "name": "profb",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "mean",
+      "seconds": 0.3385176667943597,
+      "receipt": "52edd10ed8ca00011c343bf225dd6070c2ac161d9f3c793988cba2348e88cfc6",
+      "starter": 0.5877811949831487,
+      "loss": 0.5877811949831487
+    },
+    {
+      "name": "profb",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "mean",
+      "seconds": 0.3381678694859147,
+      "receipt": "7d03d2d390d8fbf97d89d0b174c0d872ef6cbfdc87fe2dbc1c03a80b1486c211",
+      "starter": 0.5877811949831487,
+      "loss": 0.5877811949831487
+    },
+    {
+      "name": "profb",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "linear",
+      "seconds": 0.17445972003042698,
+      "receipt": "14752c1cf50bd92f4854bf915f9ad960ea87a57323e6f1eab3b8d5aab140f943",
+      "starter": 0.5951416740038393,
+      "loss": 0.5951416740038393
+    },
+    {
+      "name": "profb",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "log_loss",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "invent-root"
+      ],
+      "choice": "linear",
+      "seconds": 0.28661306388676167,
+      "receipt": "7fa2a13b8d660f7e9edc2372998a8807d962443ea7c774d301a331f95fc998eb",
+      "starter": 0.5951416740038393,
+      "loss": 0.5951416740038393
+    },
+    {
+      "name": "profb",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "log_loss",
+      "sequence": [
+        "error-curve",
+        "study-forest",
+        "invent-gain",
+        "error-interaction"
+      ],
+      "choice": "linear",
+      "seconds": 0.2908000675961375,
+      "receipt": "edce899e15a14a9bee8d18fe9be93e74b7c906eb4d984eb1d37d06e2454d10d8",
+      "starter": 0.5951416740038393,
+      "loss": 0.5951416740038393
+    },
+    {
+      "name": "564_fried",
+      "seed": 170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "boost",
+      "seconds": 0.41759967617690563,
+      "receipt": "8e98d283fa1591c4e5563fa0d1103e13405b0b9bb3aa1ae071c14a7e8a8f70de",
+      "starter": 1.458522591873115,
+      "loss": 1.458522591873115
+    },
+    {
+      "name": "564_fried",
+      "seed": 170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "boost",
+      "seconds": 0.7340233931317925,
+      "receipt": "250473b806eec8534783ee222e8a6d7bbe650c272ba21606d789ba833248b527",
+      "starter": 1.458522591873115,
+      "loss": 1.458522591873115
+    },
+    {
+      "name": "564_fried",
+      "seed": 170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-kernel",
+        "invent-gain",
+        "study-forest"
+      ],
+      "choice": "boost",
+      "seconds": 0.7402691310271621,
+      "receipt": "a0a9ec44b13da9dc2cb44bebaf150ca1b0f1aa6c540a4b106c132905b3bf3bb1",
+      "starter": 1.458522591873115,
+      "loss": 1.458522591873115
+    },
+    {
+      "name": "564_fried",
+      "seed": 1170,
+      "arm": "single",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction"
+      ],
+      "choice": "boost",
+      "seconds": 0.4231076193973422,
+      "receipt": "4012990b8a4b0af4e91591eebd9eabea3045645e62277c9ec613c87e915646bb",
+      "starter": 1.554877151087529,
+      "loss": 1.554877151087529
+    },
+    {
+      "name": "564_fried",
+      "seed": 1170,
+      "arm": "adaptive",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-forest",
+        "invent-gain",
+        "study-kernel"
+      ],
+      "choice": "boost",
+      "seconds": 0.7423177678138018,
+      "receipt": "c544e329ff0379ca95bd4697c6096a63a7cd0c090183b9c46aad5d14f4672a1e",
+      "starter": 1.554877151087529,
+      "loss": 1.554877151087529
+    },
+    {
+      "name": "564_fried",
+      "seed": 1170,
+      "arm": "transfer",
+      "metric": "rmse",
+      "sequence": [
+        "error-interaction",
+        "study-kernel",
+        "invent-gain",
+        "study-forest"
+      ],
+      "choice": "boost",
+      "seconds": 0.7368858885020018,
+      "receipt": "95edf92417272100fb7016cdc77a3dc624b2b8dfcfe9a36b36ecbe53e33325db",
+      "starter": 1.554877151087529,
+      "loss": 1.554877151087529
+    }
+  ]
+}

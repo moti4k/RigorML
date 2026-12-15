@@ -1,0 +1,157 @@
+"""Inspect resources, run a local queue or follow your own training script."""
+
+import argparse
+import json
+import math
+from pathlib import Path
+import subprocess
+import sys
+import threading
+import time
+import uuid
+
+from importlib.util import find_spec
+
+if __name__ == "__main__" and not find_spec("psutil"):
+    sys.exit("Install Studio with python -m pip install -r ml_system/studio/requirements.txt")
+
+from .probe import sample
+from .runtime import (
+    MODES,
+    ROOT,
+    claim,
+    dbdir,
+    execute,
+    register,
+    request,
+    settings,
+    snapshot,
+    update,
+    worker,
+)
+from .server import serve
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="python -m rigorml studio", description=__doc__)
+    parser.add_argument(
+        "--home",
+        type=Path,
+        default=Path.home() / ".rigorml" / "studio",
+        help="Private queue directory. Use the same one in every terminal",
+    )
+    subs = parser.add_subparsers(dest="action")
+    web = subs.add_parser("serve", help="Local dashboard. Read only unless --work is set")
+    web.add_argument("--port", type=int, default=8765)
+    web.add_argument(
+        "--peer", action="append", default=[], help="Existing trusted SSH destination for host telemetry"
+    )
+    web.add_argument(
+        "--work", action="store_true", help="Also consume the local Arena queue and enable pause"
+    )
+    one = subs.add_parser("worker", help="Run local Arena jobs without the UI")
+    one.add_argument("--once", action="store_true")
+    config = subs.add_parser("config", help="Set persistent worker limits")
+    config.add_argument("--mode", choices=MODES)
+    config.add_argument("--reserve-gib", type=float, help="Disk headroom after scratch reservation")
+    for action in ("pause", "resume", "status", "demo"):
+        subs.add_parser(action)
+    add = subs.add_parser("enqueue", help="Queue a labeled CSV and Arena card")
+    add.add_argument("csv", type=Path)
+    add.add_argument("card", type=Path)
+    add.add_argument("--policy", choices=("adaptive", "strong", "random", "uniform"), default="adaptive")
+    add.add_argument("--library", action="store_true")
+    add.add_argument("--memory", type=Path, help="Snapshot a local paired development ledger")
+    add.add_argument(
+        "--experimental-transfer", action="store_true", help="Allow memory to reorder trials"
+    )
+    run = subs.add_parser(
+        "run", help="Run a trusted foreground script after admission. Put -- before the program"
+    )
+    run.add_argument("--vram", type=float, default=0, help="GiB of NVIDIA VRAM. Zero hides CUDA")
+    run.add_argument("--wait", type=int, default=300)
+    run.add_argument("program", nargs=argparse.REMAINDER)
+    for p in (add, run):
+        p.add_argument("--name", required=True)
+        p.add_argument("--threads", type=int, default=1)
+        p.add_argument("--ram", type=float, default=1, help="Estimated peak GiB")
+        p.add_argument(
+            "--scratch", type=float, default=0.1, help="Estimated temporary GiB on the queue volume"
+        )
+    a = parser.parse_args()
+    home = dbdir(a.home)
+    if a.action is None or a.action == "serve":
+        return serve(home, getattr(a, "port", 8765), getattr(a, "peer", []), getattr(a, "work", False))
+    if a.action == "worker":
+        stop = threading.Event()
+        try:
+            return worker(home, stop, a.once)
+        except KeyboardInterrupt:
+            stop.set()
+            return 130
+    if a.action == "status":
+        print(json.dumps(dict(**snapshot(home), host=sample(home, first=True)), indent=2))
+    elif a.action in ("config", "pause", "resume"):
+        kwargs = {}
+        if a.action == "config":
+            if a.mode:
+                kwargs["mode"] = a.mode
+            if a.reserve_gib is not None:
+                if not math.isfinite(a.reserve_gib) or a.reserve_gib < 0:
+                    parser.error("Expected nonnegative disk reserve")
+                kwargs["reserve"] = a.reserve_gib
+        else:
+            kwargs["paused"] = a.action == "pause"
+        print(json.dumps(settings(home, **kwargs)))
+    elif a.action == "demo":
+        folder = home / ("input-" + uuid.uuid4().hex[:12])
+        subprocess.run([sys.executable, str(ROOT / "examples/arena/make.py"), str(folder)], check=True)
+        print(
+            register(
+                home,
+                "Manufacturing · synthetic",
+                request(ram=0.5, scratch=0.01),
+                csv=folder / "train.csv",
+                card=ROOT / "examples/arena/card.json",
+            )
+        )
+    else:
+        ask = request(a.threads, a.ram, a.scratch, getattr(a, "vram", 0))
+        if a.action == "enqueue":
+            print(
+                register(
+                    home,
+                    a.name,
+                    ask,
+                    csv=a.csv,
+                    card=a.card,
+                    policy=a.policy,
+                    library=a.library,
+                    memory=a.memory,
+                    transfer=a.experimental_transfer,
+                )
+            )
+            return
+        program = a.program[1:] if a.program[:1] == ["--"] else a.program
+        if not program or a.wait < 0:
+            parser.error("Provide a command after -- and a nonnegative wait")
+        key = register(home, a.name, ask)
+        print(key, flush=True)
+        until = time.monotonic() + a.wait
+        try:
+            while not claim(home, sample(home, first=True), key):
+                if time.monotonic() >= until:
+                    update(home, key, status="expired", ended=time.time())
+                    return 2
+                time.sleep(2)
+            return execute(home, key, program)
+        except KeyboardInterrupt:
+            update(home, key, status="interrupted", ended=time.time())
+            return 130
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError) as err:
+        sys.exit(str(err))

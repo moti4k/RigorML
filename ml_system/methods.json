@@ -1,0 +1,848 @@
+[
+  {
+    "id": "jane-street",
+    "domain": "Quant",
+    "title": "Recurrent depth by symbol",
+    "tags": "date symbol history",
+    "mechanism": "Sort by receipt time and reset GRU or LSTM states at the actual stream boundary.",
+    "control": "Same inputs and head with zero recurrent layers on the same future dates.",
+    "reject": "A date gap or symbol holdout removes the improvement.",
+    "requires": [
+      "time-order"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "evgeniavolkova/kagglejanestreet",
+    "path": "janestreet/models/nn.py",
+    "commit": "8598feb3ae28e470d1ed65661261f6f035a6e002",
+    "url": "https://github.com/evgeniavolkova/kagglejanestreet/blob/8598feb3ae28e470d1ed65661261f6f035a6e002/janestreet/models/nn.py",
+    "license": "unknown",
+    "sha256": "34b4bd49b2da73f8899dfa718c0536cc918c59e401bdaca97c10560f34dd7667",
+    "bytes": 29219
+  },
+  {
+    "id": "optiver-trading-at-the-close",
+    "domain": "Quant",
+    "title": "Auction residual projection",
+    "tags": "auction cross section basket",
+    "mechanism": "Project blended CatBoost and LightGBM forecasts toward a balanced cross-section at each timestamp.",
+    "control": "Freeze both models and compare raw predictions. Test periodic refitting separately.",
+    "reject": "The projection requires unavailable peers or fails on incomplete baskets.",
+    "requires": [
+      "simultaneous-basket"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "Null-ice/Kaggle-Gold-14th-Place-Optiver_Trading_at_the_Close",
+    "path": "14th-place-gold-cat-lgb-refit.ipynb",
+    "commit": "63077892b5e1646b9228ad9fb22795e470fec1c3",
+    "url": "https://github.com/Null-ice/Kaggle-Gold-14th-Place-Optiver_Trading_at_the_Close/blob/63077892b5e1646b9228ad9fb22795e470fec1c3/14th-place-gold-cat-lgb-refit.ipynb",
+    "license": "unknown",
+    "sha256": "d127af1675360ac80c7a1359752e0fadfea02518f5439de485379cf11cc89b46",
+    "bytes": 70858
+  },
+  {
+    "id": "numerai",
+    "domain": "Quant",
+    "title": "Era stability for narrow factors",
+    "tags": "era features rank",
+    "mechanism": "Start with a fixed small feature set and a low column fraction in LightGBM.",
+    "control": "An equally budgeted regularized linear model on identical eras.",
+    "reject": "Mean correlation depends on one era or unintended country exposure.",
+    "requires": [
+      "time-order"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "numerai/example-scripts",
+    "path": "numerai/example_model.ipynb",
+    "commit": "f0e3f66a00af7f640c1458d311bc6b473164f18e",
+    "url": "https://github.com/numerai/example-scripts/blob/f0e3f66a00af7f640c1458d311bc6b473164f18e/numerai/example_model.ipynb",
+    "license": "MIT",
+    "sha256": "1946fd12b7b765b53477cc5dc30d99e7faabaa6f32697b0467c06c4e29e417ac",
+    "bytes": 4098
+  },
+  {
+    "id": "hftbacktest",
+    "domain": "Execution",
+    "title": "Queue position sensitivity",
+    "tags": "HFT passive fills latency стакан очередь лимитки исполнение",
+    "mechanism": "Decrement queue ahead using observed trades. Vary how cancellations are assigned.",
+    "control": "Compare conservative and probability-based queue models with the same book feed and latency.",
+    "reject": "The sign of net markout flips under a plausible queue convention.",
+    "requires": [
+      "book-events"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "nkaz001/hftbacktest",
+    "path": "hftbacktest/src/backtest/models/queue.rs",
+    "commit": "5f3ec40b2afb764e0fea112f941ed85523ef4e88",
+    "url": "https://github.com/nkaz001/hftbacktest/blob/5f3ec40b2afb764e0fea112f941ed85523ef4e88/hftbacktest/src/backtest/models/queue.rs",
+    "license": "MIT",
+    "sha256": "2e1c26e4ec3cb3afeed6ca31eef7387f8b086a6520ca54834a4a9f9c53cffe1a",
+    "bytes": 47423
+  },
+  {
+    "id": "qlib",
+    "domain": "Quant",
+    "title": "Relative price and volume history",
+    "tags": "alpha features scale stocks",
+    "mechanism": "Normalize each historical bar against a decision-time reference. Contrast rolling operators with lags.",
+    "control": "Use raw returns at the same horizon and a point-in-time universe.",
+    "reject": "Survivor filtering, stale splits or rolling normalization explains the lift.",
+    "requires": [
+      "bars"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "microsoft/qlib",
+    "path": "qlib/contrib/data/loader.py",
+    "commit": "8a165037314818e6d6b93dc165841e5582063a74",
+    "url": "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/qlib/contrib/data/loader.py",
+    "license": "MIT",
+    "sha256": "814b7f7ab3d418ae3c87ce352220080b239eba2670eac9e38376b794be4075cb",
+    "bytes": 16080
+  },
+  {
+    "id": "imc-prosperity-2",
+    "domain": "Execution",
+    "title": "Inventory-limited quoting",
+    "tags": "IMC market making inventory bid ask",
+    "mechanism": "Separate fair value estimation, taking mispricing and passive inventory-limited quotes.",
+    "control": "Keep limits and the same fills model. Disable aggressive sweeps.",
+    "reject": "Inventory tails or closeout costs account for the difference.",
+    "requires": [
+      "book-events"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "jimmylim0823/IMC-Prosperity-2",
+    "path": "round_5.py",
+    "commit": "f211349c403cbab9f499872b84a8e874292a76de",
+    "url": "https://github.com/jimmylim0823/IMC-Prosperity-2/blob/f211349c403cbab9f499872b84a8e874292a76de/round_5.py",
+    "license": "unknown",
+    "sha256": "2471d7139c9219d6b2f1f4e05d5429646d4c5e44b4035812296844ea272f861b",
+    "bytes": 39325
+  },
+  {
+    "id": "imc-prosperity-3",
+    "domain": "Quant",
+    "title": "Delayed counterparty signals",
+    "tags": "IMC trader matching order flow imitation",
+    "mechanism": "Fix a mapping from observed participant activity to future actions using training days only.",
+    "control": "Shift visibility by a full decision interval and permute actors within activity bands.",
+    "reject": "The signal needs unavailable identities or vanishes after delay.",
+    "requires": [
+      "public-actors"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "JamesCole809/IMC-Prosperity-3",
+    "path": "autotrader.py",
+    "commit": "ec791f149231d75da62804ace0639b257d1482c8",
+    "url": "https://github.com/JamesCole809/IMC-Prosperity-3/blob/ec791f149231d75da62804ace0639b257d1482c8/autotrader.py",
+    "license": "unknown",
+    "sha256": "396d696fa2d26cc150169fa39cf0b5d6ed300b8ad6c88a07ff8a7be5e9e71fcb",
+    "bytes": 85222
+  },
+  {
+    "id": "imc-prosperity-4",
+    "domain": "Execution",
+    "title": "Slow anchor with local imbalance",
+    "tags": "IMC drift wall midpoint volatility",
+    "mechanism": "Maintain a warmed running anchor and a separate depth-sensitive quote estimate.",
+    "control": "Same risk caps and clock with a fixed anchor. Stress jumps and thin sides.",
+    "reject": "The result depends on warm-up leakage or excessive turnover.",
+    "requires": [
+      "book-events"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "Fisjo/imc-prosperity-4",
+    "path": "Round3/bots/V35_Delta_Split.py",
+    "commit": "1ad1de89c7b492ec2e206c2869dc874031f8c5fe",
+    "url": "https://github.com/Fisjo/imc-prosperity-4/blob/1ad1de89c7b492ec2e206c2869dc874031f8c5fe/Round3/bots/V35_Delta_Split.py",
+    "license": "unknown",
+    "sha256": "359c72aa1dcd4c1d513f92296f299ee596b82834d7027a470515900d60cdca1b",
+    "bytes": 17778
+  },
+  {
+    "id": "wunder",
+    "domain": "Sequences",
+    "title": "Diagonal memory bank",
+    "tags": "Wunder Connectome SSM long context memory память",
+    "mechanism": "Use exponentially decaying projections at several scales with a raw bypass. Compare sequential output to an FFT scan.",
+    "control": "Same head and input with fixed causal exponential averages and state resets.",
+    "reject": "Prefix tests, compute cost or unseen sequence performance fails.",
+    "requires": [
+      "time-order"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "mnemonik-dev/wunder",
+    "path": "scripts/train_ssm.py",
+    "commit": "006cfcb4c43ff282bf3518530d8076057d7fa58a",
+    "url": "https://github.com/mnemonik-dev/wunder/blob/006cfcb4c43ff282bf3518530d8076057d7fa58a/scripts/train_ssm.py",
+    "license": "unknown",
+    "sha256": "c4b7b33be906ee425b150827c09f4c9385e7e6a3cfd97babf86815600e9e2b5a",
+    "bytes": 11614
+  },
+  {
+    "id": "wunderfund",
+    "domain": "Sequences",
+    "title": "Book interaction ablation",
+    "tags": "Wunder GRU levels bid ask cross volume",
+    "mechanism": "Add one validated family of spread, depth or flow interactions before a projected GRU.",
+    "control": "Identical recurrent budget with raw inputs and a wider projection.",
+    "reject": "Feature semantics are anonymous, ratios are singular or the gain disappears by sequence.",
+    "requires": [
+      "known-book-layout"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "londrwus/solution_wunderfund",
+    "path": "training/train_gru.py",
+    "commit": "ec13ffb7f9d7ba38d6211b74923a8bbc9f7307e3",
+    "url": "https://github.com/londrwus/solution_wunderfund/blob/ec13ffb7f9d7ba38d6211b74923a8bbc9f7307e3/training/train_gru.py",
+    "license": "unknown",
+    "sha256": "bbd572d31a9fc0237ef0e18eac3d78a64862180f3154500e3974535b9d0c48e1",
+    "bytes": 15151
+  },
+  {
+    "id": "polymarket",
+    "domain": "Prediction markets",
+    "title": "Book snapshot consistency",
+    "tags": "probabilities CLOB hash quotes полимаркет",
+    "mechanism": "Persist snapshot hash, token identity and local receipt clock before joining publicly observable events.",
+    "control": "Replay delayed snapshots. Report gaps and separate both sides of the binary contract.",
+    "reject": "The same snapshot can imply different executable prices or has unknown age.",
+    "requires": [
+      "receipt-clock"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "Polymarket/py-clob-client",
+    "path": "examples/get_orderbook.py",
+    "commit": "b076b04d61135657e25dccc1bbd6866a96bd8c6e",
+    "url": "https://github.com/Polymarket/py-clob-client/blob/b076b04d61135657e25dccc1bbd6866a96bd8c6e/examples/get_orderbook.py",
+    "license": "MIT",
+    "sha256": "1054357afe397ec81da0075df5509fbbe1dd2e2adbb4c1de0fc1bf0e2025f1b7",
+    "bytes": 474
+  },
+  {
+    "id": "nautilus",
+    "domain": "Execution",
+    "title": "Fill and slippage stress",
+    "tags": "HFT slippage partial orders latency",
+    "mechanism": "Perturb fill probability separately from price movement, then stress available size.",
+    "control": "Same signal with conservative displayed depth and delayed placement.",
+    "reject": "Positive returns exist only at perfect fills or zero slippage.",
+    "requires": [
+      "book-events"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "nautechsystems/nautilus_trader",
+    "path": "crates/execution/src/models/fill.rs",
+    "commit": "8a3a391cb09f82ff784808b1db1bdc9bafdb93ad",
+    "url": "https://github.com/nautechsystems/nautilus_trader/blob/8a3a391cb09f82ff784808b1db1bdc9bafdb93ad/crates/execution/src/models/fill.rs",
+    "license": "LGPL-3.0",
+    "sha256": "5e094c8092bc752add58a01b56149060d525698a8a5e0da2351bc81a373c8630",
+    "bytes": 74732
+  },
+  {
+    "id": "rd-agent",
+    "domain": "Agents",
+    "title": "Factor implementation test cases",
+    "tags": "RD-Agent generated factor validator",
+    "mechanism": "Translate each factor definition into test inputs with an independently computed answer.",
+    "control": "Count executable proposals and correct outputs separately with equal retry budgets.",
+    "reject": "Fewer exceptions hide a worse numerical match.",
+    "requires": [
+      "reference-values"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "microsoft/RD-Agent",
+    "path": "rdagent/app/benchmark/factor/eval.py",
+    "commit": "484776c211e4fbbeef03e0ec00d6bbee7362a4f4",
+    "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/app/benchmark/factor/eval.py",
+    "license": "MIT",
+    "sha256": "6fdeff1cc9e8ae57cf494bff789839c8b9c66d1ffd285c98ecb6886c7eb1d75c",
+    "bytes": 1255
+  },
+  {
+    "id": "mle-bench",
+    "domain": "Evaluation",
+    "title": "Order evaluation by inversions",
+    "tags": "MLE bench AI4Code ordering ranking",
+    "mechanism": "Validate row IDs and permutations, then accumulate inversions across lists before normalizing.",
+    "control": "Tiny hand-graded permutations with unequal lengths, ties and malformed IDs.",
+    "reject": "A per-list average changes the order or invalid items survive.",
+    "requires": [
+      "ranked-lists"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "openai/mle-bench",
+    "path": "mlebench/competitions/AI4Code/grade.py",
+    "commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+    "url": "https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/competitions/AI4Code/grade.py",
+    "license": "NOASSERTION",
+    "sha256": "1c507bf8cf086424a6e8a8feb6b22a191e7b48c0ebee30764276b158306e5b87",
+    "bytes": 3070
+  },
+  {
+    "id": "tabarena",
+    "domain": "Selection",
+    "title": "Cost-constrained starting portfolio",
+    "tags": "TabArena greedy task transfer",
+    "mechanism": "Build a compact zero-shot starter list on earlier dataset families under a runtime limit.",
+    "control": "Same budget, shuffled order and the strongest fixed starter on new families.",
+    "reject": "Wins disappear after deduplicating related datasets or charging failed fits.",
+    "requires": [
+      "task-history"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "autogluon/tabarena",
+    "path": "packages/tabarena/src/tabarena/portfolio/greedy_portfolio_generator.py",
+    "commit": "b43f4990856110825842ad238f8f0274f456ef21",
+    "url": "https://github.com/autogluon/tabarena/blob/b43f4990856110825842ad238f8f0274f456ef21/packages/tabarena/src/tabarena/portfolio/greedy_portfolio_generator.py",
+    "license": "Apache-2.0",
+    "sha256": "586809d8f72c4ba0f431cb048169ded8abb513dbc943e0208bd7afdfcb133c6e",
+    "bytes": 15942
+  },
+  {
+    "id": "automlbenchmark",
+    "domain": "Agents",
+    "title": "Recoverable benchmark jobs",
+    "tags": "OpenML AutoML isolation failure resource",
+    "mechanism": "Record configuration, run identity and job outcome to resume an interrupted benchmark.",
+    "control": "Interrupt before and after the output write and compare a clean replay.",
+    "reject": "A resumed run double counts failures or silently changes its settings.",
+    "requires": [
+      "run-history"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "openml/automlbenchmark",
+    "path": "amlb/benchmark.py",
+    "commit": "dfe8d21871e2dec2b7cab6c9fbfe3575ce4dadc6",
+    "url": "https://github.com/openml/automlbenchmark/blob/dfe8d21871e2dec2b7cab6c9fbfe3575ce4dadc6/amlb/benchmark.py",
+    "license": "MIT",
+    "sha256": "a8869a794828b595a7cfecf54b8b3b0ff53606acdaf8535df5c757f5020bc35a",
+    "bytes": 28948
+  },
+  {
+    "id": "tsai",
+    "domain": "Sequences",
+    "title": "Multiple response summaries",
+    "tags": "waveform sensor signal MultiRocket",
+    "mechanism": "Pool random convolution responses by positive proportion, positive magnitude and position.",
+    "control": "Use only positive proportion with the same kernels and linear head.",
+    "reject": "Improvement relies on observing samples after prediction time.",
+    "requires": [
+      "complete-traces"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "timeseriesAI/tsai",
+    "path": "tsai/models/MultiRocketPlus.py",
+    "commit": "bbb61982741d466bfa81669edc0e17f1971980af",
+    "url": "https://github.com/timeseriesAI/tsai/blob/bbb61982741d466bfa81669edc0e17f1971980af/tsai/models/MultiRocketPlus.py",
+    "license": "Apache-2.0",
+    "sha256": "177ef0d94d29296004684ca0aa45e6539935143f3c0d27f94456c1d8f6f17d90",
+    "bytes": 13537
+  },
+  {
+    "id": "neuralforecast",
+    "domain": "Forecast",
+    "title": "Multi-rate interpolation",
+    "tags": "NHITS long horizon seasonality residual",
+    "mechanism": "Pool observed history at several rates and interpolate coarse forecast knots for each residual block.",
+    "control": "Seasonal naive, direct linear and a single-rate model on identical rolling origins.",
+    "reject": "Large-horizon averages hide systematic phase or short-horizon losses.",
+    "requires": [
+      "target-history"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "Nixtla/neuralforecast",
+    "path": "neuralforecast/models/nhits.py",
+    "commit": "c90d08ac34ae4cc0674088f59141babf24bbc4fb",
+    "url": "https://github.com/Nixtla/neuralforecast/blob/c90d08ac34ae4cc0674088f59141babf24bbc4fb/neuralforecast/models/nhits.py",
+    "license": "Apache-2.0",
+    "sha256": "24ed2ed1d85463d6cad588dd16541a4a899e377044c821d410374fd475e48ddb",
+    "bytes": 18808
+  },
+  {
+    "id": "freqtrade",
+    "domain": "Evaluation",
+    "title": "Prefix replay for indicators",
+    "tags": "trading lookahead leakage candles",
+    "mechanism": "Recompute indicators and decisions from truncated history at each sampled action.",
+    "control": "Compare to the full-table output including dates with no trades.",
+    "reject": "Any changed decision depends on future observations.",
+    "requires": [
+      "time-order"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "freqtrade/freqtrade",
+    "path": "freqtrade/optimize/analysis/lookahead.py",
+    "commit": "72b5ec0dd3396946d17b609daedd3ef407989d1d",
+    "url": "https://github.com/freqtrade/freqtrade/blob/72b5ec0dd3396946d17b609daedd3ef407989d1d/freqtrade/optimize/analysis/lookahead.py",
+    "license": "GPL-3.0",
+    "sha256": "25b02b2d4f6e4317d8855b01976a3fef112e56280b7a33954634ed4dc51e2cca",
+    "bytes": 12470
+  },
+  {
+    "id": "mlfinlab",
+    "domain": "Evaluation",
+    "title": "Interval purge specification",
+    "tags": "embargo labels temporal leakage",
+    "mechanism": "Use label intervals to exclude fit rows that overlap a test interval. The linked implementation has empty method bodies.",
+    "control": "Hand-check an overlapping toy timeline and compare expanding windows.",
+    "reject": "Any held label horizon crosses training or methods return empty outputs.",
+    "requires": [
+      "label-intervals"
+    ],
+    "kind": "stub",
+    "evidence": "Interface only. Empty method bodies.",
+    "repo": "hudson-and-thames/mlfinlab",
+    "path": "mlfinlab/cross_validation/combinatorial.py",
+    "commit": "79dcc7120ec84110578f75b025a75850eb72fc73",
+    "url": "https://github.com/hudson-and-thames/mlfinlab/blob/79dcc7120ec84110578f75b025a75850eb72fc73/mlfinlab/cross_validation/combinatorial.py",
+    "license": "NOASSERTION",
+    "sha256": "e8bc0ce85d4a68a66f6ebddbbe569ce89450ca98a07e082a5d9fc006d21c6816",
+    "bytes": 6162
+  },
+  {
+    "id": "finrl",
+    "domain": "Execution",
+    "title": "Environment accounting",
+    "tags": "RL portfolio transaction costs cash",
+    "mechanism": "Represent cash, inventory and buy and sell fees inside the transition.",
+    "control": "Replay fixed actions in an independent double-entry ledger and mark to liquidation.",
+    "reject": "Costs, quantities or terminal holdings fail reconciliation.",
+    "requires": [
+      "price-history"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "AI4Finance-Foundation/FinRL",
+    "path": "finrl/meta/env_stock_trading/env_stocktrading.py",
+    "commit": "18ac1ee242aaf69f6a3617e278208d990f47d6b7",
+    "url": "https://github.com/AI4Finance-Foundation/FinRL/blob/18ac1ee242aaf69f6a3617e278208d990f47d6b7/finrl/meta/env_stock_trading/env_stocktrading.py",
+    "license": "MIT",
+    "sha256": "6d2673a9c0b71f0228862c6986201621f1f53980efd79e27add9463e75e6da4a",
+    "bytes": 23748
+  },
+  {
+    "id": "hummingbot",
+    "domain": "Execution",
+    "title": "Volatility-scaled quotes",
+    "tags": "market making maker spread volatility",
+    "mechanism": "Set quote distance on trailing volatility and test a trend offset independently.",
+    "control": "Compare fixed spreads at matched exposure and identical cancellation delays.",
+    "reject": "Inventory or fill model explains the measured change.",
+    "requires": [
+      "book-events"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "hummingbot/hummingbot",
+    "path": "controllers/market_making/pmm_dynamic.py",
+    "commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+    "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/market_making/pmm_dynamic.py",
+    "license": "Apache-2.0",
+    "sha256": "158442713d132ade3adc9f217cfc3b3a28efa7b12780b0049aea05af07030f54",
+    "bytes": 5910
+  },
+  {
+    "id": "optiver-realized-volatility-prediction",
+    "domain": "Quant",
+    "title": "Trading clock versus wall clock",
+    "tags": "Optiver volatility quote time grid",
+    "mechanism": "Compare returns on fixed grids with event-time volatility and spread duration in a closed window.",
+    "control": "Use event count and unweighted volatility only. Preserve entire time buckets in each fold.",
+    "reject": "Trading intensity alone explains the extra signal.",
+    "requires": [
+      "time-order"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "scottgrew/optiver-volatility",
+    "path": "volatility/book_shape.py",
+    "commit": "89df187ef947e5afee576dadfa319f03caba7cac",
+    "url": "https://github.com/scottgrew/optiver-volatility/blob/89df187ef947e5afee576dadfa319f03caba7cac/volatility/book_shape.py",
+    "license": "unknown",
+    "sha256": "37167581e293a8fd713cb7e36739b51156a34689d75ea753de9d16f0e2f2f35d",
+    "bytes": 8489
+  },
+  {
+    "id": "darts",
+    "domain": "Architectures",
+    "title": "Bilevel operation search",
+    "tags": "architecture search gradient DARTS",
+    "mechanism": "Use separate gradients for weights and operation choice. Retrain the discrete candidate from scratch.",
+    "control": "Random discrete architectures with the same number of fits and a fresh outer split.",
+    "reject": "The ranking reverses after discretization, retraining or budget accounting.",
+    "requires": [
+      "nested-validation"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "quark0/darts",
+    "path": "cnn/architect.py",
+    "commit": "f276dd346a09ae3160f8e3aca5c7b193fda1da37",
+    "url": "https://github.com/quark0/darts/blob/f276dd346a09ae3160f8e3aca5c7b193fda1da37/cnn/architect.py",
+    "license": "Apache-2.0",
+    "sha256": "5f809b240d236df9d5db50524e6a5069689f00bb4f2890476f62b210383f63b0",
+    "bytes": 3429
+  },
+  {
+    "id": "evidently",
+    "domain": "Diagnostics",
+    "title": "Column drift as a diagnostic",
+    "tags": "monitoring population distribution drift",
+    "mechanism": "Compare incoming columns to an immutable reference. Track missingness separately.",
+    "control": "Compare two historical reference windows before alerting on live data.",
+    "reject": "Alerts are common under stable cohorts or have no link to loss.",
+    "requires": [
+      "reference-window"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "evidentlyai/evidently",
+    "path": "src/evidently/legacy/calculations/data_drift.py",
+    "commit": "34771fe41c08ca074d96a52aaf4a45cd640cbaf5",
+    "url": "https://github.com/evidentlyai/evidently/blob/34771fe41c08ca074d96a52aaf4a45cd640cbaf5/src/evidently/legacy/calculations/data_drift.py",
+    "license": "Apache-2.0",
+    "sha256": "186f6f90d84fe014e300f643f837917e87eb32007a99be647c207539879f3ee5",
+    "bytes": 20530
+  },
+  {
+    "id": "shap",
+    "domain": "Diagnostics",
+    "title": "Conditional feature audit",
+    "tags": "tree importance attribution correlated features",
+    "mechanism": "Inspect a tree explainer with a declared background and dependence convention.",
+    "control": "Refit after removing an entire correlated group and compare on untouched groups.",
+    "reject": "Attribution moves with the background and ablation has no effect.",
+    "requires": [
+      "tree-model"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "shap/shap",
+    "path": "shap/explainers/_tree.py",
+    "commit": "f2ce12ae88a83ce8d90ee20082f0ec0e6ba3d603",
+    "url": "https://github.com/shap/shap/blob/f2ce12ae88a83ce8d90ee20082f0ec0e6ba3d603/shap/explainers/_tree.py",
+    "license": "MIT",
+    "sha256": "79ace470756d8ccdf94ea349c0a76bf5bab9c9a90305f8ea9d901b310fb55aa7",
+    "bytes": 137168
+  },
+  {
+    "id": "dowhy",
+    "domain": "Causal",
+    "title": "Placebo exposure",
+    "tags": "effect refutation confounding placebo",
+    "mechanism": "Re-estimate an effect after replacing treatment with a placebo that preserves nuisance structure.",
+    "control": "Keep the same adjustment set and permute only within exchangeable groups.",
+    "reject": "Placebo magnitudes match the original effect.",
+    "requires": [
+      "exchangeable-groups"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "py-why/dowhy",
+    "path": "dowhy/causal_refuters/placebo_treatment_refuter.py",
+    "commit": "d6826290001c1436054818f476bed7e817916a38",
+    "url": "https://github.com/py-why/dowhy/blob/d6826290001c1436054818f476bed7e817916a38/dowhy/causal_refuters/placebo_treatment_refuter.py",
+    "license": "MIT",
+    "sha256": "1901a16952bf365b4c3540c4f7b7aedc6bc201b36eac8f0418a3f92bf6b50f5e",
+    "bytes": 13955
+  },
+  {
+    "id": "open-clip",
+    "domain": "Multimodal",
+    "title": "Cross-device contrastive pairs",
+    "tags": "text image CLIP contrastive negatives",
+    "mechanism": "Gather image and text embeddings across devices and align targets with their global pair offsets.",
+    "control": "Local negatives at matched batch size, with a known correspondence toy test.",
+    "reject": "Duplicate positives act as negatives or global pair indices disagree.",
+    "requires": [
+      "paired-modalities"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "mlfoundations/open_clip",
+    "path": "src/open_clip/loss.py",
+    "commit": "ec78632c47ac8812d02c4ce720109d41dc81756e",
+    "url": "https://github.com/mlfoundations/open_clip/blob/ec78632c47ac8812d02c4ce720109d41dc81756e/src/open_clip/loss.py",
+    "license": "NOASSERTION",
+    "sha256": "2984976fddd862e2a28d4c77099154f7616b8806ad0b1cc14d8b01ce3776d56e",
+    "bytes": 34540
+  },
+  {
+    "id": "autoresearch",
+    "domain": "Agents",
+    "title": "Training-time search budget",
+    "tags": "Karpathy LLM autonomous iterations budget",
+    "mechanism": "Tie schedule progress to measured training time and track validation bits per byte.",
+    "control": "Also compare full wall time including startup, compilation and scoring.",
+    "reject": "The apparent improvement only exists after excluding setup cost.",
+    "requires": [
+      "run-history"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "karpathy/autoresearch",
+    "path": "train.py",
+    "commit": "228791fb499afffb54b46200aca536f79142f117",
+    "url": "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/train.py",
+    "license": "unknown",
+    "sha256": "2954175f4ac42ad65164aef40910ef953789abcd05a5cc886ac9ba5a00814414",
+    "bytes": 26230
+  },
+  {
+    "id": "skforecast",
+    "domain": "Forecast",
+    "title": "Temporal origin schedule",
+    "tags": "gap time series folds rolling window прогноз",
+    "mechanism": "Fix a gap, step, horizon and refit cadence that match actual label arrival.",
+    "control": "Compare expanding and fixed windows using identical forecast origins.",
+    "reject": "The gap is shorter than label availability or held windows overlap unnoticed.",
+    "requires": [
+      "time-order"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "skforecast/skforecast",
+    "path": "skforecast/model_selection/_split.py",
+    "commit": "99b846b3dcb66eade9e4d7fe30e9de21be7270fe",
+    "url": "https://github.com/skforecast/skforecast/blob/99b846b3dcb66eade9e4d7fe30e9de21be7270fe/skforecast/model_selection/_split.py",
+    "license": "BSD-3-Clause",
+    "sha256": "33fa14eb3b19cb8fa93d68479202ef53fd046e4ca42a841a1dacb756c7cc1c10",
+    "bytes": 61037
+  },
+  {
+    "id": "faiss",
+    "domain": "Retrieval",
+    "title": "Exact nearest-neighbour reference",
+    "tags": "semantic dense embedding latency recall",
+    "mechanism": "Measure flat search for multiple K after separate warm-up calls.",
+    "control": "Compare approximate search on identical vectors using recall at K and tail latency.",
+    "reject": "Speed comes from missing relevant candidates or excluding index build cost.",
+    "requires": [
+      "vectors"
+    ],
+    "kind": "source",
+    "evidence": "Code inspected. No independent performance verification.",
+    "repo": "facebookresearch/faiss",
+    "path": "benchs/bench_index_flat.py",
+    "commit": "a1b6ea4607f6a72e8e5e522333f94f4c1d6c5441",
+    "url": "https://github.com/facebookresearch/faiss/blob/a1b6ea4607f6a72e8e5e522333f94f4c1d6c5441/benchs/bench_index_flat.py",
+    "license": "MIT",
+    "sha256": "c3867d54f24cf612a2640e6d801f88f79d5b0a93e1140d7f58b1b0a835a62606",
+    "bytes": 2280
+  },
+  {
+    "id": "order-flow",
+    "domain": "Quant",
+    "title": "Signed queue changes",
+    "tags": "OFI microstructure order book price impact",
+    "mechanism": "Aggregate additions, executions and cancellations at best quotes. Condition on depth.",
+    "control": "Trade imbalance at the same clock, with a delayed forward target.",
+    "reject": "Only contemporaneous price impact is explained.",
+    "requires": [
+      "book-events"
+    ],
+    "kind": "paper",
+    "evidence": "Protocol derived from paper. Proposed transfer test.",
+    "url": "https://arxiv.org/abs/1011.6402"
+  },
+  {
+    "id": "deeplob",
+    "domain": "Sequences",
+    "title": "Spatial book encoder",
+    "tags": "DeepLOB levels bid ask HFT",
+    "mechanism": "Encode neighbouring levels before temporal recurrence on a documented book layout.",
+    "control": "Flat recurrent inputs, same horizon and chronological split.",
+    "reject": "The ordering is arbitrary or shuffled levels do just as well.",
+    "requires": [
+      "known-book-layout"
+    ],
+    "kind": "paper",
+    "evidence": "Protocol derived from paper. Proposed transfer test.",
+    "url": "https://arxiv.org/abs/1808.03668"
+  },
+  {
+    "id": "queue-reactive",
+    "domain": "Execution",
+    "title": "State-dependent event intensity",
+    "tags": "limit order book HFT fills cancellations",
+    "mechanism": "Condition event rates on queue size within a reference price regime.",
+    "control": "Fixed intensities with matched unconditional rates and event counts.",
+    "reject": "Held spread duration and queue depletion are no better reproduced.",
+    "requires": [
+      "book-events"
+    ],
+    "kind": "paper",
+    "evidence": "Protocol derived from paper. Proposed transfer test.",
+    "url": "https://arxiv.org/abs/1312.0563"
+  },
+  {
+    "id": "imbalance",
+    "domain": "Quant",
+    "title": "One-tick imbalance",
+    "tags": "HFT bid ask probability prediction",
+    "mechanism": "Predict the next midpoint direction with a logistic imbalance model and compare tick classes.",
+    "control": "Unconditional direction and spread-only log loss by symbol.",
+    "reject": "The gain disappears on unknown instruments or delayed snapshots.",
+    "requires": [
+      "known-book-layout"
+    ],
+    "kind": "paper",
+    "evidence": "Protocol derived from paper. Proposed transfer test.",
+    "url": "https://arxiv.org/abs/1512.03492"
+  },
+  {
+    "id": "adaptive-conformal",
+    "domain": "Calibration",
+    "title": "Feedback-aware coverage",
+    "tags": "conformal uncertainty intervals shift",
+    "mechanism": "Update a miscoverage target after the corresponding outcome becomes available.",
+    "control": "A fixed calibration window at the same nominal level and feedback lag.",
+    "reject": "Coverage improvement simply inflates intervals or breaks in critical groups.",
+    "requires": [
+      "delayed-labels"
+    ],
+    "kind": "paper",
+    "evidence": "Protocol derived from paper. Proposed transfer test.",
+    "url": "https://arxiv.org/abs/2106.00170"
+  },
+  {
+    "id": "beir",
+    "domain": "Retrieval",
+    "title": "Cross-domain retrieval",
+    "tags": "BM25 dense neural search relevance",
+    "mechanism": "Evaluate sparse, dense and reranked search independently over unseen source families.",
+    "control": "Full eligible reading and lexical ranking at matched review budgets.",
+    "reject": "Average gain hides lower relevant recall in an important domain.",
+    "requires": [
+      "relevance-judgments"
+    ],
+    "kind": "paper",
+    "evidence": "Protocol derived from paper. Proposed transfer test.",
+    "url": "https://arxiv.org/abs/2104.08663"
+  },
+  {
+    "id": "attention",
+    "domain": "Architectures",
+    "title": "Masked contextual routing",
+    "tags": "transformer attention sequence context",
+    "mechanism": "Compare parallel attention heads with an explicit availability mask and position signals.",
+    "control": "A recurrent path at matched memory and compute.",
+    "reject": "The gain requires attending to unavailable future positions.",
+    "requires": [
+      "sequences"
+    ],
+    "kind": "paper",
+    "evidence": "Protocol derived from paper. Proposed transfer test.",
+    "url": "https://arxiv.org/abs/1706.03762"
+  },
+  {
+    "id": "linear-horizon",
+    "domain": "Forecast",
+    "title": "Direct linear horizons",
+    "tags": "time series transformer forecasting прогноз",
+    "mechanism": "Predict the whole future vector from a fixed lag window using a linear map.",
+    "control": "Seasonal naive and a tuned attention model using the same history and covariates.",
+    "reject": "Benefit relies on an easier horizon or mismatched preprocessing.",
+    "requires": [
+      "target-history"
+    ],
+    "kind": "paper",
+    "evidence": "Protocol derived from paper. Proposed transfer test.",
+    "url": "https://arxiv.org/abs/2205.13504"
+  },
+  {
+    "id": "webgpt",
+    "domain": "Agents",
+    "title": "Reference-backed synthesis",
+    "tags": "agent research citations web",
+    "mechanism": "Save primary references beside extracted claims and grade factual support independently.",
+    "control": "Blind reviewers compare cited and uncited answers for the same prompts.",
+    "reject": "References are irrelevant or hide a missing factual link.",
+    "requires": [
+      "source-access"
+    ],
+    "kind": "paper",
+    "evidence": "Protocol derived from paper. Proposed transfer test.",
+    "url": "https://arxiv.org/abs/2112.09332"
+  },
+  {
+    "id": "factor-mining",
+    "domain": "Evaluation",
+    "title": "Many tested factors",
+    "tags": "portfolio data mining selection bias",
+    "mechanism": "Keep a full trial ledger and adjust for correlated multiple testing before selecting a factor.",
+    "control": "One frozen prospective period and a matched placebo family.",
+    "reject": "The apparent improvement is consistent with selecting the best of many noise factors.",
+    "requires": [
+      "task-history"
+    ],
+    "kind": "paper",
+    "evidence": "Protocol derived from paper. Proposed transfer test.",
+    "url": "https://academic.oup.com/rfs/article-abstract/29/1/5/1843824"
+  },
+  {
+    "id": "solana",
+    "domain": "Execution",
+    "title": "Confirmation clock",
+    "tags": "blockchain Solana latency token finality",
+    "mechanism": "Retain observation slot, commitment, expiry and confirmation time with every feature.",
+    "control": "Replay the same signal using finalized information only, delayed to actual availability.",
+    "reject": "The apparent edge needs rolled-back states or unreachable inclusion timing.",
+    "requires": [
+      "receipt-clock"
+    ],
+    "kind": "documentation",
+    "evidence": "Protocol derived from documentation. Proposed transfer test.",
+    "url": "https://solana.com/developers/docs/core/transactions/confirmation"
+  },
+  {
+    "id": "kalshi",
+    "domain": "Prediction markets",
+    "title": "Complementary book reconstruction",
+    "tags": "Kalshi probabilities binary contracts",
+    "mechanism": "Derive complementary prices only for logically exclusive paired outcomes under one settlement rule.",
+    "control": "Explicit quotes at identical size and timestamp after fees and tick rounding.",
+    "reject": "One side is stale, too small or settles under different rules.",
+    "requires": [
+      "known-book-layout"
+    ],
+    "kind": "documentation",
+    "evidence": "Protocol derived from documentation. Proposed transfer test.",
+    "url": "https://docs.kalshi.com/api-reference/market/get-market-orderbook"
+  },
+  {
+    "id": "polymarket-fees",
+    "domain": "Prediction markets",
+    "title": "Effective fee schedule",
+    "tags": "Polymarket probability markets fees costs",
+    "mechanism": "Track effective fee parameters by market and historical period separately from spread.",
+    "control": "Compute break-even costs and replay conservative fees without rewards.",
+    "reject": "The advantage relies on today's schedule being true historically.",
+    "requires": [
+      "fee-history"
+    ],
+    "kind": "documentation",
+    "evidence": "Protocol derived from documentation. Proposed transfer test.",
+    "url": "https://docs.polymarket.com/trading/fees"
+  }
+]

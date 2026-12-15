@@ -8,6 +8,7 @@ trap 'rm -rf -- "$work"' EXIT
 
 bash scripts/publish.sh --check
 python -m rigorml doctor
+python -m rigorml methods --audit
 python -m rigorml papers --audit
 python -m rigorml eda demo "$work/eda" > "$work/eda.json"
 receipt=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["receipt"])' "$work/eda.json")

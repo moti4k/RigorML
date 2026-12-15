@@ -4,9 +4,10 @@
 
 <p align="center">
   <a href="#как-начать"><strong>Установка</strong></a> ·
+  <a href="STUDIO.md">Studio</a> ·
   <a href="GUIDE.md">Гид</a> ·
   <a href="BENCHMARKS.md">Результаты</a> ·
-  <a href="https://github.com/moti4k/RigorML/releases/tag/v1.6.2">v1.6.2</a> ·
+  <a href="https://github.com/moti4k/RigorML/releases/tag/v1.7.0">v1.7.0</a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -65,6 +66,26 @@ python -m rigorml audit .rigorml-runs/demo/run
 Откройте `.rigorml-runs/demo/run/result.json`. В нашем прогоне обе модели получили RMSE 53,2042 на тех же 111 отложенных строках. После экспорта прогнозы воспроизвелись точно.
 
 [Свой CSV](GUIDE.md#your-first-dataset) · [Форматы данных](GUIDE.md#choose-an-adapter) · [Изоляция тестовой выборки](GUIDE.md#data-boundaries)
+
+## Следите за обучением
+
+[Studio](STUDIO.md) показывает, какие модели обучаются, сколько памяти они занимают и почему очередь может ждать. Метрики подбора и итоговой проверки показываются отдельно. В подготовленном окружении выполните
+
+```bash
+python -m pip install -r ml_system/studio/requirements.txt
+python -m rigorml studio demo
+python -m rigorml studio serve --work
+```
+
+Откройте `http://127.0.0.1:8765/`. В примере модель ищет дефекты на синтетических данных. [Свой скрипт обучения](STUDIO.md#follow-your-own-trainer) · [Поиск методов](STUDIO.md#research-methods) · [Результаты на 18 задачах и двух неделях рыночных данных](benchmarks/system/studio/README.md)
+
+[Скачать интерактивный пример Studio](https://github.com/moti4k/RigorML/releases/download/v1.7.0/RigorML-Studio.html) · Записанные данные, Python не нужен
+
+<details><summary>Посмотреть панель</summary>
+
+![Четыре запуска и отложенная проверка модели на искусственных производственных данных](benchmarks/system/studio/desktop.png)
+
+</details>
 
 ## Где ошибается модель
 

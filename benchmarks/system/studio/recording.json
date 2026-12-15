@@ -1,0 +1,1039 @@
+{
+  "control": null,
+  "counts": {
+    "done": 5
+  },
+  "hosts": {
+    "Linux \u00b7 recorded": [
+      {
+        "arch": "x86_64",
+        "available": 45.458099365234375,
+        "cores": 32,
+        "cpu": 0.3,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.91
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332516.921062
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.4665641784668,
+        "cores": 32,
+        "cpu": 0.6,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 1.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.89
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332520.036602
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.45756530761719,
+        "cores": 32,
+        "cpu": 2.8,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.77
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332523.1525095
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.45989990234375,
+        "cores": 32,
+        "cpu": 0.0,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.74
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332526.2699027
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.45927429199219,
+        "cores": 32,
+        "cpu": 0.0,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.73
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332529.386301
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.452178955078125,
+        "cores": 32,
+        "cpu": 0.0,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.87
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332532.5016348
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.46101379394531,
+        "cores": 32,
+        "cpu": 0.6,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.71
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332535.6172042
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.463741302490234,
+        "cores": 32,
+        "cpu": 0.9,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.69
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332538.732769
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.46238708496094,
+        "cores": 32,
+        "cpu": 0.0,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.8
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332541.8485408
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.47428512573242,
+        "cores": 32,
+        "cpu": 0.0,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.87
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332544.9641502
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.43336868286133,
+        "cores": 32,
+        "cpu": 0.3,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 16.03
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332548.079812
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.43202590942383,
+        "cores": 32,
+        "cpu": 0.0,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.88
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332551.1970687
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.44612503051758,
+        "cores": 32,
+        "cpu": 3.1,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.97
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332554.312591
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.45482635498047,
+        "cores": 32,
+        "cpu": 0.6,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.93
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332557.4288313
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.3738899230957,
+        "cores": 32,
+        "cpu": 0.6,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.93
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332560.5440924
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.399776458740234,
+        "cores": 32,
+        "cpu": 12.8,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 1.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 16.13
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332563.660945
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.370784759521484,
+        "cores": 32,
+        "cpu": 0.3,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 16.11
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332566.776119
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.41493606567383,
+        "cores": 32,
+        "cpu": 0.0,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 16.1
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332569.8931942
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.421077728271484,
+        "cores": 32,
+        "cpu": 0.0,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 16.06
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332573.0088983
+      },
+      {
+        "arch": "x86_64",
+        "available": 45.422664642333984,
+        "cores": 32,
+        "cpu": 0.0,
+        "disk": 30.956336975097656,
+        "free": 29.708267211914062,
+        "gpus": [
+          {
+            "busy": 0.0,
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 4080 SUPER",
+            "temp": 39.0,
+            "total": 15.99,
+            "used": 0.73,
+            "watts": 15.98
+          }
+        ],
+        "os": "Linux",
+        "ram": 61.91267395019531,
+        "swap": 0.0,
+        "ts": 1797332576.1242259
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "ask": {
+        "ram": 3.0,
+        "scratch": 0.1,
+        "threads": 1,
+        "vram": 0
+      },
+      "cpu": 47.53,
+      "created": 1797332093.9074826,
+      "data": {
+        "points": [
+          [
+            1,
+            "families sealed",
+            1.0,
+            "Development"
+          ],
+          [
+            2,
+            "families sealed",
+            2.0,
+            "Development"
+          ],
+          [
+            3,
+            "families sealed",
+            3.0,
+            "Development"
+          ],
+          [
+            4,
+            "families sealed",
+            4.0,
+            "Development"
+          ],
+          [
+            5,
+            "families sealed",
+            5.0,
+            "Development"
+          ],
+          [
+            6,
+            "families sealed",
+            6.0,
+            "Development"
+          ],
+          [
+            7,
+            "families sealed",
+            7.0,
+            "Development"
+          ],
+          [
+            8,
+            "families sealed",
+            8.0,
+            "Development"
+          ],
+          [
+            9,
+            "families sealed",
+            9.0,
+            "Development"
+          ],
+          [
+            10,
+            "families sealed",
+            10.0,
+            "Development"
+          ],
+          [
+            11,
+            "families sealed",
+            11.0,
+            "Development"
+          ],
+          [
+            12,
+            "families sealed",
+            12.0,
+            "Development"
+          ],
+          [
+            13,
+            "families sealed",
+            13.0,
+            "Development"
+          ],
+          [
+            14,
+            "families sealed",
+            14.0,
+            "Development"
+          ],
+          [
+            15,
+            "families sealed",
+            15.0,
+            "Development"
+          ],
+          [
+            16,
+            "families sealed",
+            16.0,
+            "Development"
+          ],
+          [
+            17,
+            "families sealed",
+            17.0,
+            "Development"
+          ],
+          [
+            18,
+            "families sealed",
+            18.0,
+            "Development"
+          ]
+        ]
+      },
+      "ended": 1797332155.395559,
+      "estimate": null,
+      "id": "sample-1",
+      "kind": "command",
+      "label": "Transfer \u00b7 18 public tasks",
+      "note": "",
+      "peak": 0.23631668090820312,
+      "started": 1797332094.0303643,
+      "status": "done"
+    },
+    {
+      "ask": {
+        "ram": 1,
+        "scratch": 0.1,
+        "threads": 1,
+        "vram": 0
+      },
+      "cpu": 1.01,
+      "created": 1797332000.140541,
+      "data": {
+        "audit": {
+          "backup": 0.3520102983169537,
+          "selected": 0.24301793862776191,
+          "strong": 0.2626072082363646
+        },
+        "budget": 300,
+        "check": {
+          "boost": 0.3082882019078534,
+          "linear": 0.4049005994678289,
+          "mean": 0.3211291850320802,
+          "user": 0.40484943655701283
+        },
+        "choice": "error-interaction+strong",
+        "domain": "table",
+        "elapsed": 0.3429988818243146,
+        "folds": {
+          "boost": [
+            0.31969100896324465,
+            0.3118326330638617,
+            0.32503159769172835
+          ],
+          "linear": [
+            0.3986739547553875,
+            0.39920982664015087,
+            0.44501628116230896
+          ],
+          "mean": [
+            0.3241295586815453,
+            0.31753043839078854,
+            0.33795324920220865
+          ],
+          "user": [
+            0.39852164476819246,
+            0.39914377168409504,
+            0.44456417859353614
+          ]
+        },
+        "interval": [
+          0.007070888077600523,
+          0.03318408138380216
+        ],
+        "layout": {
+          "audit": {
+            "rows": 368,
+            "units": 92
+          },
+          "check": {
+            "rows": 368,
+            "units": 92
+          },
+          "error_rows": 1104,
+          "gap_rows": 0,
+          "search": {
+            "rows": 1104,
+            "units": 276
+          },
+          "simultaneous": null,
+          "warmup": 0
+        },
+        "menu": {
+          "error-curve": "Residual cell energy 0.01981. Add curve.",
+          "error-interaction": "Residual cell energy 0.1605. Add interaction.",
+          "error-regime": "Residual cell energy 0.02279. Add regime.",
+          "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+          "invent-root": "Compress amplitude like sensory transduction. Retain the raw response.",
+          "study-forest": "Average randomized local partitions.",
+          "study-kernel": "Approximate an RBF with random frequencies."
+        },
+        "metric": "log_loss",
+        "over": false,
+        "policy": "adaptive",
+        "receipt": "9387e6d20ed24df313f174d5006f68bf9f2b131b1f4c485731df709313c69b56",
+        "search_rows": 1104,
+        "selected": 0.2820590753452276,
+        "split": "group",
+        "stage": "Audited",
+        "starter": "boost",
+        "tests": [
+          {
+            "branch": "error",
+            "gain": 0.3171981942843606,
+            "id": "error-interaction",
+            "parent": "user",
+            "seconds": 0.007295140065252781,
+            "value": 0.2764319263240876
+          },
+          {
+            "branch": "study",
+            "gain": 0.2107492341682321,
+            "id": "study-forest",
+            "parent": "linear",
+            "seconds": 0.05466907378286123,
+            "value": 0.3195681082157259
+          },
+          {
+            "branch": "invent",
+            "gain": -0.000339092263348606,
+            "id": "invent-gain",
+            "parent": "linear",
+            "seconds": 0.0031675873324275017,
+            "value": 0.40503789812853364
+          },
+          {
+            "branch": "error",
+            "gain": 0.06455625698772871,
+            "id": "error-regime",
+            "parent": "user",
+            "seconds": 0.010098733939230442,
+            "value": 0.37871387228930115
+          },
+          {
+            "branch": "study",
+            "gain": 0.28759570304711213,
+            "id": "study-kernel",
+            "parent": "linear",
+            "seconds": 0.011591819114983082,
+            "value": 0.2884529268996815
+          }
+        ],
+        "trials": 5
+      },
+      "ended": 1797332001.3362799,
+      "estimate": null,
+      "id": "sample-2",
+      "kind": "arena",
+      "label": "Batch defect \u00b7 adaptive",
+      "note": "",
+      "peak": 0.19192886352539062,
+      "started": 1797332000.3031769,
+      "status": "done"
+    },
+    {
+      "ask": {
+        "ram": 1,
+        "scratch": 0.1,
+        "threads": 1,
+        "vram": 0
+      },
+      "cpu": 0.5,
+      "created": 1797331998.993219,
+      "data": {
+        "audit": {
+          "backup": 0.3520102983169537,
+          "selected": 0.2626072082363646,
+          "strong": 0.2626072082363646
+        },
+        "budget": 300,
+        "check": {
+          "boost": 0.3082882019078534,
+          "linear": 0.4049005994678289,
+          "mean": 0.3211291850320802,
+          "user": 0.40484943655701283
+        },
+        "choice": "boost",
+        "domain": "table",
+        "elapsed": 0.19316009804606438,
+        "folds": {
+          "boost": [
+            0.31969100896324465,
+            0.3118326330638617,
+            0.32503159769172835
+          ],
+          "linear": [
+            0.3986739547553875,
+            0.39920982664015087,
+            0.44501628116230896
+          ],
+          "mean": [
+            0.3241295586815453,
+            0.31753043839078854,
+            0.33795324920220865
+          ],
+          "user": [
+            0.39852164476819246,
+            0.39914377168409504,
+            0.44456417859353614
+          ]
+        },
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "layout": {
+          "audit": {
+            "rows": 368,
+            "units": 92
+          },
+          "check": {
+            "rows": 368,
+            "units": 92
+          },
+          "error_rows": 1104,
+          "gap_rows": 0,
+          "search": {
+            "rows": 1104,
+            "units": 276
+          },
+          "simultaneous": null,
+          "warmup": 0
+        },
+        "menu": {
+          "error-curve": "Residual cell energy 0.01981. Add curve.",
+          "error-interaction": "Residual cell energy 0.1605. Add interaction.",
+          "error-regime": "Residual cell energy 0.02279. Add regime.",
+          "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+          "invent-root": "Compress amplitude like sensory transduction. Retain the raw response.",
+          "study-forest": "Average randomized local partitions.",
+          "study-kernel": "Approximate an RBF with random frequencies."
+        },
+        "metric": "log_loss",
+        "over": false,
+        "policy": "strong",
+        "receipt": "d419cebd79aaac58eaed8671a72b649278d216adc1c48bb0b3dd65dc3b96a247",
+        "search_rows": 1104,
+        "selected": 0.3082882019078534,
+        "split": "group",
+        "stage": "Audited",
+        "starter": "boost",
+        "tests": [],
+        "trials": 5
+      },
+      "ended": 1797332000.0946753,
+      "estimate": null,
+      "id": "sample-3",
+      "kind": "arena",
+      "label": "Linear & trees \u00b7 control",
+      "note": "",
+      "peak": 0.19108200073242188,
+      "started": 1797331999.1635692,
+      "status": "done"
+    },
+    {
+      "ask": {
+        "ram": 4.0,
+        "scratch": 0.1,
+        "threads": 1,
+        "vram": 0
+      },
+      "cpu": 5.05,
+      "created": 1797331919.9501305,
+      "data": {
+        "points": [
+          [
+            0,
+            "log_loss",
+            0.3325333673937566,
+            "Development"
+          ],
+          [
+            1,
+            "log_loss",
+            0.32543388371337834,
+            "Development"
+          ],
+          [
+            2,
+            "log_loss",
+            0.33332769115688543,
+            "Development"
+          ],
+          [
+            3,
+            "log_loss",
+            0.3357315638808854,
+            "Development"
+          ]
+        ]
+      },
+      "ended": 1797331925.4324615,
+      "estimate": null,
+      "id": "sample-4",
+      "kind": "command",
+      "label": "Polymarket \u00b7 conditional direction",
+      "note": "",
+      "peak": 0.5220680236816406,
+      "started": 1797331920.080303,
+      "status": "done"
+    },
+    {
+      "ask": {
+        "ram": 0.5,
+        "scratch": 0.01,
+        "threads": 1,
+        "vram": 0
+      },
+      "cpu": 1.5099999999999998,
+      "created": 1797331294.4897768,
+      "data": {
+        "audit": {
+          "backup": 0.3520102983169537,
+          "selected": 0.24301793862776191,
+          "strong": 0.2626072082363646
+        },
+        "budget": 300,
+        "check": {
+          "boost": 0.3082882019078534,
+          "linear": 0.4049005994678289,
+          "mean": 0.3211291850320802,
+          "user": 0.40484943655701283
+        },
+        "choice": "error-interaction+strong",
+        "domain": "table",
+        "elapsed": 0.3477249648422003,
+        "folds": {
+          "boost": [
+            0.31969100896324465,
+            0.3118326330638617,
+            0.32503159769172835
+          ],
+          "linear": [
+            0.3986739547553875,
+            0.39920982664015087,
+            0.44501628116230896
+          ],
+          "mean": [
+            0.3241295586815453,
+            0.31753043839078854,
+            0.33795324920220865
+          ],
+          "user": [
+            0.39852164476819246,
+            0.39914377168409504,
+            0.44456417859353614
+          ]
+        },
+        "interval": [
+          0.007070888077600523,
+          0.03318408138380216
+        ],
+        "layout": {
+          "audit": {
+            "rows": 368,
+            "units": 92
+          },
+          "check": {
+            "rows": 368,
+            "units": 92
+          },
+          "error_rows": 1104,
+          "gap_rows": 0,
+          "search": {
+            "rows": 1104,
+            "units": 276
+          },
+          "simultaneous": null,
+          "warmup": 0
+        },
+        "menu": {
+          "error-curve": "Residual cell energy 0.01981. Add curve.",
+          "error-interaction": "Residual cell energy 0.1605. Add interaction.",
+          "error-regime": "Residual cell energy 0.02279. Add regime.",
+          "invent-gain": "Divisive inhibition. Separate direction and amplitude with a raw bypass.",
+          "invent-root": "Compress amplitude like sensory transduction. Retain the raw response.",
+          "study-forest": "Average randomized local partitions.",
+          "study-kernel": "Approximate an RBF with random frequencies."
+        },
+        "metric": "log_loss",
+        "over": false,
+        "policy": "adaptive",
+        "receipt": "e6c5c8160c43c837d0332876eb409f9169989162de8b096d088e20e2b2361ae2",
+        "search_rows": 1104,
+        "selected": 0.2820590753452276,
+        "split": "group",
+        "stage": "Audited",
+        "starter": "boost",
+        "tests": [
+          {
+            "branch": "error",
+            "gain": 0.3171981942843606,
+            "id": "error-interaction",
+            "parent": "user",
+            "seconds": 0.007732750847935677,
+            "value": 0.2764319263240876
+          },
+          {
+            "branch": "study",
+            "gain": 0.2107492341682321,
+            "id": "study-forest",
+            "parent": "linear",
+            "seconds": 0.054874859750270844,
+            "value": 0.3195681082157259
+          },
+          {
+            "branch": "invent",
+            "gain": -0.000339092263348606,
+            "id": "invent-gain",
+            "parent": "linear",
+            "seconds": 0.0033974293619394302,
+            "value": 0.40503789812853364
+          },
+          {
+            "branch": "error",
+            "gain": 0.06455625698772871,
+            "id": "error-regime",
+            "parent": "user",
+            "seconds": 0.010038472712039948,
+            "value": 0.37871387228930115
+          },
+          {
+            "branch": "study",
+            "gain": 0.28759570304711213,
+            "id": "study-kernel",
+            "parent": "linear",
+            "seconds": 0.011593461036682129,
+            "value": 0.2884529268996815
+          }
+        ],
+        "trials": 5
+      },
+      "ended": 1797331296.5131588,
+      "estimate": null,
+      "id": "sample-5",
+      "kind": "arena",
+      "label": "Manufacturing \u00b7 synthetic",
+      "note": "",
+      "peak": 0.21820449829101562,
+      "started": 1797331294.6646068,
+      "status": "done"
+    }
+  ],
+  "now": 1797332577.6598346,
+  "recorded": true,
+  "settings": {
+    "mode": "background",
+    "paused": false,
+    "reserve": 20.0
+  }
+}

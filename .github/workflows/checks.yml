@@ -29,5 +29,5 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: ml_system/requirements.txt
-      - run: python -m pip install -r ml_system/requirements.txt
+      - run: python -m pip install -r ml_system/requirements.txt -r ml_system/studio/requirements.txt
       - run: bash scripts/check.sh

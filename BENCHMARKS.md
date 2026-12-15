@@ -1,5 +1,9 @@
 # RigorML benchmarks
 
+[Studio studies](benchmarks/system/studio/README.md) · [Task-level results](benchmarks/system/studio/rounds.json) · [Later-week market forecasts](benchmarks/system/studio/results.json)
+
+In 96 runs on 18 familiar public datasets, four adaptive trials beat one on one task, tied on 16 and lost on one. Development history changed the trial sequence on 9 of 32 layouts and left all final losses unchanged. A separate two-week forecast study reports conditional direction on observed events. Neither exercise gives a competition rank.
+
 Each comparison below links to the predictions or decisions behind it. The offline reports in 1.6.2 use the original scores and data splits. The [source history](SOURCE_SNAPSHOT.json) records the imported plugin.
 
 [Home](README.md) · [Lab Arena](#lab-arena) · [Feature selection](#deep-eda) · [Choosing methods](#choosing-methods) · [Longer search](#longer-search) · [Agent reviews](#agent-reviews) · [Model search](#model-search) · [MLE-bench](#mle-bench) · [Reproduce](#reproduce)

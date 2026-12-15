@@ -4,9 +4,10 @@
 
 <p align="center">
   <a href="#quickstart"><strong>Quickstart</strong></a> ·
+  <a href="STUDIO.md">Studio</a> ·
   <a href="GUIDE.md">Guide</a> ·
   <a href="BENCHMARKS.md">Results</a> ·
-  <a href="https://github.com/moti4k/RigorML/releases/tag/v1.6.2">v1.6.2</a> ·
+  <a href="https://github.com/moti4k/RigorML/releases/tag/v1.7.0">v1.7.0</a> ·
   <a href="README.ru.md">По-русски</a>
 </p>
 
@@ -67,6 +68,26 @@ python -m rigorml audit .rigorml-runs/demo/run
 Open `.rigorml-runs/demo/run/result.json`. In our run both models scored 53.2042 RMSE on the same 111 held-out rows. Both exports reproduced their predictions exactly.
 
 [Use your CSV](GUIDE.md#your-first-dataset) · [Choose an adapter](GUIDE.md#choose-an-adapter) · [Protect the test set](GUIDE.md#data-boundaries)
+
+## Watch an experiment
+
+[Studio](STUDIO.md) shows which models are training, what blocks the queue and how much memory each run uses. It keeps development metrics separate from held-out scores. Start it from the environment above.
+
+```bash
+python -m pip install -r ml_system/studio/requirements.txt
+python -m rigorml studio demo
+python -m rigorml studio serve --work
+```
+
+Open `http://127.0.0.1:8765/`. The example trains on synthetic manufacturing data. [Use a training script](STUDIO.md#follow-your-own-trainer) · [Browse methods](STUDIO.md#research-methods) · [Results on 18 datasets and two market weeks](benchmarks/system/studio/README.md)
+
+[Open the offline Studio example](https://github.com/moti4k/RigorML/releases/download/v1.7.0/RigorML-Studio.html) · Recorded data, no Python required
+
+<details><summary>Preview Studio</summary>
+
+![RigorML Studio showing four local runs and the held-out log loss for a synthetic batch experiment](benchmarks/system/studio/desktop.png)
+
+</details>
 
 ## Find out why a model fails
 

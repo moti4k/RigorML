@@ -11,6 +11,8 @@ import sys
 ROOT = Path(__file__).resolve().parent
 RESEARCH = ROOT / "benchmarks/campaign"
 COMMANDS = {
+    "studio": ("ml_system.studio", "Inspect training, queue local jobs and monitor resource use"),
+    "methods": ("ml_system.methods", "Inspect source-linked mechanisms and plan controlled transfer tests"),
     "eda": ("ml_system.eda", "Discover dependencies, localize out-of-fold errors and audit a frozen feature test"),
     "ideas": ("ml_system.ideas", "Read evidence, rank original ideas and learn from paired development trials"),
     "research": ("ml_system.fieldwork", "Plan a source review, identify data gaps and audit evidence"),

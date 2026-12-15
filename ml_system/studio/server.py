@@ -1,0 +1,166 @@
+"""Loopback only. No path, SQL, remote target or program comes from the web client."""
+
+from collections import deque
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import threading
+import time
+from urllib.parse import urlsplit
+
+from . import probe
+from .runtime import settings, snapshot, worker
+
+HERE = Path(__file__).parent
+FILES = {
+    "/": ("index.html", "text/html"),
+    "/ui.css": ("ui.css", "text/css"),
+    "/ui.js": ("ui.js", "text/javascript"),
+}
+
+
+def peer_sample(host):
+    if not re.fullmatch(r"[a-zA-Z0-9][\w.-]*(?:@[a-zA-Z0-9][\w.-]*)?", host, re.ASCII):
+        raise ValueError("Provide a trusted SSH alias or user@host")
+    output = subprocess.run(
+        [
+            "ssh",
+            "-o",
+            "BatchMode=yes",
+            "-o",
+            "StrictHostKeyChecking=yes",
+            "-o",
+            "ConnectTimeout=4",
+            "-o",
+            "ClearAllForwardings=yes",
+            host,
+            "python3 -",
+        ],
+        input=Path(probe.__file__).read_bytes(),
+        capture_output=True,
+        timeout=9,
+        check=True,
+    )
+    data = json.loads(output.stdout)
+    data["ts"] = time.time()
+    return data
+
+
+def monitor(history, collect, interval, stop):
+    while not stop.is_set():
+        try:
+            s = collect()
+            if history and not history[-1].get("offline"):
+                prev = history[-1]
+                for k in ("net", "disk_io"):
+                    if k in s and k in prev:
+                        s[k + "_mbps"] = [
+                            round(max(0, (a - b) / max(0.01, s["ts"] - prev["ts"])) / 1e6, 2)
+                            for a, b in zip(s[k], prev[k])
+                        ]
+            for gpu in s["gpus"]:
+                gpu.pop("uuid", None)
+            history.append(s)
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+            history.append(dict(ts=time.time(), offline=True))
+        stop.wait(interval)
+
+
+def make_server(home, port, hosts, manage):
+    token = secrets.token_urlsafe(32)
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def send(self, data, kind="application/json", status=200):
+            body = data if isinstance(data, bytes) else json.dumps(data, allow_nan=False).encode()
+            self.send_response(status)
+            self.send_header("Content-Type", kind + "; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header(
+                "Content-Security-Policy",
+                "default-src 'self'; frame-ancestors 'none'; "
+                "object-src 'none'; base-uri 'none'; form-action 'none'",
+            )
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def allowed(self):
+            return self.headers.get("Host") in (
+                f"127.0.0.1:{self.server.server_port}",
+                f"localhost:{self.server.server_port}",
+            ) and self.headers.get("Sec-Fetch-Site", "none") in ("same-origin", "none")
+
+        def do_GET(self):
+            if not self.allowed():
+                return self.send({}, status=403)
+            route = urlsplit(self.path).path
+            if route in FILES:
+                name, kind = FILES[route]
+                return self.send((HERE / name).read_bytes(), kind)
+            if route == "/api/state":
+                return self.send(
+                    dict(
+                        **snapshot(home),
+                        hosts={k: list(v.copy()) for k, v in hosts.items()},
+                        now=time.time(),
+                        control=token if manage else None,
+                    )
+                )
+            if route == "/api/library":
+                from ..methods import cards
+
+                return self.send(cards())
+            if route == "/api/studies":
+                from benchmarks.system.studio.review import HERE as results, summary
+
+                panel = summary(json.loads((results / "rounds.json").read_bytes()))
+                weeks = json.loads((results / "results.json").read_bytes())
+                return self.send(dict(panel=panel, weeks=weeks))
+            self.send({}, status=404)
+
+        def do_POST(self):
+            if (
+                not self.allowed()
+                or not manage
+                or self.headers.get("Origin") != "http://" + self.headers["Host"]
+                or not secrets.compare_digest(self.headers.get("X-Studio-Token", ""), token)
+            ):
+                return self.send({}, status=403)
+            if self.path not in ("/api/pause", "/api/resume"):
+                return self.send({}, status=404)
+            self.send(settings(home, paused=self.path == "/api/pause"))
+
+    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+
+
+def serve(home, port, peers, manage):
+    stop = threading.Event()
+    histories = {"Local": deque(maxlen=120)}
+    jobs = [(monitor, (histories["Local"], lambda: probe.sample(home, first=True), 3, stop))]
+    for n, peer in enumerate(peers, 1):
+        history = histories[f"SSH {n}"] = deque(maxlen=30)
+        jobs.append((monitor, (history, lambda h=peer: peer_sample(h), 20, stop)))
+    if manage:
+        jobs.append((worker, (home, stop)))
+    with make_server(home, port, histories, manage) as httpd:
+        threads = [threading.Thread(target=f, args=a, daemon=f != worker) for f, a in jobs]
+        for t in threads:
+            t.start()
+        print(f"RigorML Studio · http://127.0.0.1:{httpd.server_port}/", flush=True)
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            stop.set()
+            if manage:
+                threads[-1].join()

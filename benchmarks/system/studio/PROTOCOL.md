@@ -1,0 +1,8 @@
+# Conditional direction across weeks
+
+Use [Vincent Grégoire’s public dataset](https://huggingface.co/datasets/vgregoire/polymarket-users) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The transformation aggregates the taker side by account and second, drops mixed seconds and exports summary statistics only. [Version and transformation](../flow_replay.py) · [Daily digests](partitions.json).
+
+1. Build two cohorts independently on November 3–5 and 10–12, 2025. Keep the 30 most active accounts in each three-day period. A cohort can overlap its predecessor. Identities never enter the estimator.
+2. On each of the next four days use 96 fixed decision times, past observations at least 60 seconds old and a 15-minute label window. Predict buy probability **conditional on an unambiguous trade in the window**. This population is known after the fact. No participation, trading performance or wallet identification is evaluated.
+3. Fit on November 6–8. Select minimum row-weighted log loss on November 9 among running frequency, the existing sign logistic regression, a fixed histogram tree and the same tree with event-versus-wall-clock contrasts. The paired tree comparison isolates the proposed representation. Favor the earlier entry on a tie. Save a receipt before scoring the later week.
+4. Refit on November 6–9, freeze parameters and evaluate November 13–16 once. Observable history may update after the delay. Report Brier score and all four daily log losses. Four dependent days do not support a reliable long-run conclusion. The earlier week has been used in prior research.

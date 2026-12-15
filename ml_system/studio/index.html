@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RigorML Studio</title><link rel="stylesheet" href="/ui.css"><script defer src="/ui.js"></script></head>
+<body>
+<header><div class="wrap head"><div class="brand"><svg class="rigor-mark" aria-hidden="true" width="30" height="30" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09192b"/><path fill="#f3faff" d="M32 14H68V23H64V37L70 48H58L54 40V23H46V40L42 48H30L36 37V23H32Z"/><path fill="#5cf1cd" d="M30.6 47H69.4L83 70C87 77 82 85 74 85H26C18 85 13 77 17 70Z"/><path stroke="#09192b" stroke-width="8" fill="none" d="M36 62L46 72L64 54"/></svg><b>RigorML</b> Studio</div>
+<nav id="tabs" aria-label="Workspace"></nav>
+<div class="tools"><span id="live" role="status">…</span><button id="lang" aria-label="Language">RU</button></div></div></header>
+<main class="wrap">
+<div class="heading"><div><div class="eyebrow" id="kicker"></div><h1></h1></div>
+<div class="tools"><select id="host" aria-label="Host"></select><button id="pause" hidden></button></div></div>
+<section id="machines"></section>
+<section id="experiments"><div class="columns"><article><div class="bar"><h2 id="listTitle"></h2>
+<select id="filter" aria-label="Status"></select></div><div id="runs"></div></article>
+<article id="detail"></article></div></section>
+<section id="resources" hidden></section>
+<section id="studies" hidden></section>
+<section id="library" hidden><div class="bar"><input id="search" type="search" placeholder="Search methods" aria-label="Find a method"><select id="domain" aria-label="Domain"></select></div><div id="cards"></div></section>
+<div id="foot"></div></main></body></html>
