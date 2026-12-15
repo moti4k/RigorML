@@ -15,6 +15,7 @@ from importlib.util import find_spec
 if __name__ == "__main__" and not find_spec("psutil"):
     sys.exit("Install Studio with python -m pip install -r ml_system/studio/requirements.txt")
 
+from . import relay
 from .probe import sample
 from .runtime import (
     MODES,
@@ -43,6 +44,7 @@ def main():
         help="Private queue directory. Use the same one in every terminal",
     )
     subs = parser.add_subparsers(dest="action")
+    relay.bind(subs)
     web = subs.add_parser("serve", help="Local dashboard. Read only unless --work is set")
     web.add_argument("--port", type=int, default=8765)
     web.add_argument(
@@ -71,6 +73,11 @@ def main():
     add.add_argument(
         "--auto", action="store_true", help="Run the full offline project with a verified report"
     )
+    add.add_argument(
+        "--defer",
+        action="store_true",
+        help="Hold this --auto project until local release or a trusted relay request",
+    )
     add.add_argument("--library", action="store_true")
     add.add_argument("--memory", type=Path, help="Snapshot a local paired development ledger")
     add.add_argument("--experimental-transfer", action="store_true", help="Allow memory to reorder trials")
@@ -93,6 +100,8 @@ def main():
             "--scratch", type=float, default=0.1, help="Estimated temporary GiB on the queue volume"
         )
     a = parser.parse_args()
+    if a.action == "relay":
+        return relay.main(a)
     home = dbdir(a.home)
     if a.action is None or a.action == "serve":
         return serve(home, getattr(a, "port", 8765), getattr(a, "peer", []), getattr(a, "work", False))
@@ -139,21 +148,21 @@ def main():
     else:
         ask = request(a.threads, a.ram, a.scratch, getattr(a, "vram", 0))
         if a.action == "enqueue":
-            print(
-                register(
-                    home,
-                    a.name,
-                    ask,
-                    csv=a.csv,
-                    card=a.card,
-                    policy=a.policy,
-                    automatic=a.auto,
-                    hourly_usd=a.hourly_usd,
-                    library=a.library,
-                    memory=a.memory,
-                    transfer=a.experimental_transfer,
-                )
+            key = register(
+                home,
+                a.name,
+                ask,
+                csv=a.csv,
+                card=a.card,
+                policy=a.policy,
+                automatic=a.auto,
+                hourly_usd=a.hourly_usd,
+                library=a.library,
+                memory=a.memory,
+                transfer=a.experimental_transfer,
+                defer=a.defer,
             )
+            print(relay.ticket(home, key) if a.defer else key)
             return
         program = a.program[1:] if a.program[:1] == ["--"] else a.program
         if not program or a.wait < 0:

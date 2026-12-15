@@ -125,6 +125,12 @@ def arrange(home, key, action):
         }.get(action)
         if not change:
             raise ValueError("Invalid queue action")
+        if action == "release":
+            prior = db.execute("SELECT spec FROM jobs WHERE id=? AND status='queued'", (key,)).fetchone()
+            if prior and json.loads(prior[0]).get("relay") == "waiting":
+                spec = json.loads(prior[0])
+                spec["relay"] = "sent"
+                db.execute("UPDATE jobs SET spec=? WHERE id=?", (json.dumps(spec), key))
         row = db.execute(
             "UPDATE jobs SET " + change + ", note='' WHERE id=? AND status='queued' AND kind='arena'",
             (key,),
@@ -170,6 +176,7 @@ def register(
     steps=None,
     automatic=False,
     hourly_usd=None,
+    defer=False,
 ):
     key = uuid.uuid4().hex[:12]
     folder = home / key
@@ -177,6 +184,10 @@ def register(
         raise ValueError("Supply a label of 1–96 characters")
     kind = "command" if csv is None else "arena"
     spec = dict(resources)
+    if defer:
+        if not automatic or kind != "arena":
+            raise ValueError("Remote tickets require a registered auto project")
+        spec["relay"] = "waiting"
     if hourly_usd is not None:
         if type(hourly_usd) not in (int, float) or not math.isfinite(hourly_usd) or hourly_usd < 0:
             raise ValueError("Use a finite nonnegative hourly rate per job")
@@ -241,8 +252,18 @@ def register(
     owner = psutil.Process()
     with connect(home) as db:
         db.execute(
-            "INSERT INTO jobs(id,label,kind,status,created,owner,born,spec) VALUES(?,?,?,?,?,?,?,?)",
-            (key, label, kind, "queued", time.time(), owner.pid, owner.create_time(), json.dumps(spec)),
+            "INSERT INTO jobs(id,label,kind,status,created,owner,born,spec,held) VALUES(?,?,?,?,?,?,?,?,?)",
+            (
+                key,
+                label,
+                kind,
+                "queued",
+                time.time(),
+                owner.pid,
+                owner.create_time(),
+                json.dumps(spec),
+                int(defer),
+            ),
         )
     return key
 

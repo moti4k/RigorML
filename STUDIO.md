@@ -141,3 +141,29 @@ First seal an independent proposal. Then use `methods` alongside `brief --semant
 To test feedback, pass `--context context.json --memory history.jsonl` using the [paired comparison format](benchmarks/system/IDEAS.md) and a method ID from this supplement. The adjustment is scoped by domain, metric, direction, baseline, family and data traits. Priority helps choose what to read. A repository claim or competition rank alone carries no measured gain. No card asserts independently verified live profit.
 
 The interface groups runs around common evaluation settings, informed by [MLflow tracking](https://www.mlflow.org/docs/latest/ml/tracking) and [Ray task monitoring](https://docs.ray.io/en/latest/ray-observability/getting-started.html). It separates host saturation from job outcomes following [Grafana's monitoring guidance](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/) and treats [resource requests](https://docs.ray.io/en/latest/ray-core/scheduling/resources.html) as scheduling decisions. When testing strategies, compare actual executions with simulated fills and costs before interpreting returns. [QuantConnect reconciliation](https://www.quantconnect.com/docs/v2/cloud-platform/live-trading/reconciliation) describes a separate verification step.
+
+## Remote handoff
+
+The SSH probe above stays read-only. To release a specific project on another computer, first register its data and card **on that computer**. Install the same checkout and dependencies there. The receiving Studio worker enforces its own resource settings. Keep the queue on a private volume with enough headroom.
+
+```bash
+python -m rigorml studio --home /private/queue config --mode balanced --reserve-gib 20
+python -m rigorml studio --home /private/queue enqueue /private/table.csv /private/card.json \
+  --auto --defer --name "Sensor research" --ram 2
+python -m rigorml studio --home /private/queue worker
+```
+
+Keep the printed ticket. The project is held until released. The worker must stay running separately from the controller. On your computer, use the remote host's existing SSH alias and absolute POSIX paths. Replace `TICKET` and each example path.
+
+```bash
+python -m rigorml studio relay release TICKET --peer lab --checkout /opt/rigorml \
+  --python /opt/env/bin/python --remote-home /private/queue
+python -m rigorml studio relay status TICKET --peer lab --checkout /opt/rigorml \
+  --python /opt/env/bin/python --remote-home /private/queue
+python -m rigorml studio relay collect TICKET --peer lab --checkout /opt/rigorml \
+  --python /opt/env/bin/python --remote-home /private/queue --output .rigorml-runs/collected
+```
+
+After a lost acknowledgement reuse the ticket. SQLite records the release once. Retries preserve a later manual hold. If a worker stops during training, check the interrupted job on the compute node. A new ticket means a separate run. A successful collection checks the remote data digest and the choice, summary and report hashes. It saves four private files including the completion stamp. A conflicting local file stops the copy. Source data, model weights, training logs and linked nested reports remain on the host. A full numerical refit still requires the remote project.
+
+Use only a trusted login, registered host key, reviewed checkout and private output folder. Browser requests cannot pass an SSH destination or command. The controller does not install agents, purchase compute or migrate workloads between machines. We verified a Mac controller and Linux worker by dropping the SSH response after its first byte, retrying the same release and collecting identical results twice. Only one job was recorded.

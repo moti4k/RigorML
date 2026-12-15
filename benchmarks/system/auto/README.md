@@ -2,6 +2,10 @@
 
 [Use the runner](../../../AUTO.md) · [Task results](routes.json) · [Quote results](results.json) · [Source census](coverage.json)
 
+## Open-ended experiments
+
+[Study 07](OPEN.md) compares a conservative choice, direct selection, original kernel models and mixtures. Its 16 datasets and 48 splits are separate from the seven workflow checks below. [Bring a custom forecast](../../../OPEN.md) or inspect the experiments with `python -m rigorml auto graph`.
+
 ## Seven workflow checks
 
 We froze all seven choices before scoring the batch. Four steps were common to every run. Declare the unit and split, screen alternatives, save the selected forecasts, then retrain and compare the predictions before reporting. A repeat verification produced the same result file. The cap was three trials per task except five for the factory case, for a total of 23. The starter can itself be a selected model or blend. These are engineering checks on familiar inputs.

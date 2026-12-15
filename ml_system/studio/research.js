@@ -17,6 +17,18 @@ function sourceLabel(k) {
     }[k] || k
   );
 }
+function similarToken(a, b) {
+  if (a === b || Math.abs(a.length - b.length) > 1 || !b || a[0] !== b[0]) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (a.length === b.length)
+    return (
+      a.slice(i + 1) === b.slice(i + 1) ||
+      (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2))
+    );
+  if (a.length < b.length) return a.slice(i) === b.slice(i + 1);
+  return a.slice(i + 1) === b.slice(i);
+}
 function library() {
   if (!records) return;
   const pool = wide && artifacts ? records.concat(artifacts) : records;
@@ -30,6 +42,20 @@ function library() {
     .filter(Boolean);
   const aliases = {
     очередь: ["queue", "scheduling"],
+    очереди: ["queue", "scheduling"],
+    запаздывание: ["delay", "latency"],
+    дрейф: ["drift", "shift"],
+    дисбаланс: ["imbalance", "unbalanced"],
+    редкие: ["rare", "minority"],
+    классы: ["class", "labels"],
+    ошибки: ["errors", "residual", "loss"],
+    отбор: ["selection", "screen"],
+    группы: ["groups", "grouped"],
+    сделки: ["trades", "prints", "transactions"],
+    fills: ["fill", "execution", "queue"],
+    drift: ["shift", "drift"],
+    robustness: ["stability", "stress", "robust"],
+    probability: ["probability", "calibration"],
     стакан: ["order book", "microstructure"],
     время: ["temporal", "time series"],
     временные: ["forecast", "time series"],
@@ -47,15 +73,33 @@ function library() {
   const terms = words.map((w) => [w, ...(Object.hasOwn(aliases, w) ? aliases[w] : [])]);
   const val = $("domain").value,
     kind = $("source").value;
-  const list = [];
+  const list = [],
+    near = [];
   for (const c of pool) {
     if ((val && val !== c.domain) || (kind && kind !== c.kind)) continue;
     if (!c._query)
       c._query = [c.id, c.title, c.tags, c.mechanism, c.domain, c.control, c.url].join(" ").toLowerCase();
     const hits = terms.map((group) => group.some((w) => c._query.includes(w)));
-    if (hits.includes(false)) continue;
+    if (hits.includes(false)) {
+      if (!val && !kind) {
+        const name = (c.title + " " + c.tags).toLowerCase();
+        const titleHits = terms.filter((group) =>
+          group.some((w) => w.length >= 4 && name.includes(w)),
+        ).length;
+        const strong = hits.filter(Boolean).length;
+        const fuzzy = words.some(
+          (w) =>
+            w.length >= 5 && w.length <= 35 && name.split(/[^a-zа-я0-9]+/iu).some((v) => similarToken(w, v)),
+        );
+        if ((titleHits && strong >= terms.length / 2) || fuzzy)
+          near.push([3 * titleHits + strong + Number(fuzzy), c]);
+      }
+      continue;
+    }
     list.push(c);
   }
+  const fallback = !list.length && near.length > 0;
+  if (fallback) list.push(...near.sort((a, b) => b[0] - a[0]).map((r) => r[1]));
   const card = (
     c,
   ) => `<article class="pad method"><div class="between"><span class="tag">${esc(c.domain)}</span><small class="${c.caution || c.kind === "stub" ? "warn" : ""}">${esc(sourceLabel(c.kind))}</small></div>
@@ -70,7 +114,7 @@ function library() {
       : `<button data-index ${loading ? "disabled" : ""}>${icon("database")}${loading ? t("Loading…", "Загрузка…") : wide ? t("Curated only", "Только карточки") : t("Open full index", "Открыть весь индекс")}</button>`;
   html(
     "cards",
-    `<div class="bar"><span>${list.length} / ${pool.length} · ${t("Evidence records", "Источники и методы")}</span>${btn}</div><div class="cards">${list.slice(0, limit).map(card).join("") || t("No matches", "Ничего не найдено")}</div>${list.length > limit ? `<button class="more" data-more>${t("Show more", "Показать ещё")}</button>` : ""}`,
+    `<div class="bar"><span>${fallback ? t("Partial or spelling matches · ", "Близкие слова или опечатки · ") : ""}${list.length} / ${pool.length} · ${t("Evidence records", "Источники и методы")}</span>${btn}</div><div class="cards">${list.slice(0, limit).map(card).join("") || t("No matches", "Ничего не найдено")}</div>${list.length > limit ? `<button class="more" data-more>${t("Show more", "Показать ещё")}</button>` : ""}`,
   );
 }
 async function toggleIndex() {
@@ -293,6 +337,58 @@ function priorStudies(overview) {
    w.held_days.map((day, i) => [day, ...models.map((k) => f(w.audit[k].by_day[i], 5))]),
  )}</details></article></div>` +
       depthStudy(results.depth) +
-      tradeStudy(results.depth?.prints),
+      tradeStudy(results.depth?.prints) +
+      selectorStudy(results.selectors),
   );
 }
+
+let against = "direct";
+function selectorStudy(sets) {
+  if (!sets) return "";
+  const modes = [
+    ["direct", t("Best check score", "Лучшая на проверке")],
+    ["guarded", t("Conservative choice", "Осторожный выбор")],
+    ["equal", t("Equal weights", "Равные веса")],
+    ["control", t("Boosting", "Бустинг")],
+  ];
+  const rows = sets
+    .map(({ name, metric, scores }) => {
+      const ref = scores[against];
+      const delta = Math.abs(ref - scores.vote) <= 1e-10 ? 0 : (100 * (ref - scores.vote)) / ref;
+      return { name, metric, ref, delta, vote: scores.vote };
+    })
+    .sort((a, b) => b.delta - a.delta);
+  const win = rows.filter((r) => r.delta > 0).length,
+    loss = rows.filter((r) => r.delta < 0).length,
+    max = Math.max(1, ...rows.map((r) => Math.abs(r.delta))),
+    median = (rows[7].delta + rows[8].delta) / 2;
+  const bars = rows
+    .map(({ name, metric, ref, delta, vote }) => {
+      const span = (Math.abs(delta) * 49) / max;
+      return `<div class="change"><span>${esc(name)}</span><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none">
+       <path d="M50 0V8" stroke="var(--sub)" stroke-width=".5"/>
+       <rect x="${delta < 0 ? 50 - span : 50}" y="1" width="${span}" height="6" rx=".7" fill="${delta < 0 ? "var(--bad)" : "var(--teal)"}"/></svg><b>${sign(delta, 1)}%</b></div>`;
+    })
+    .join("");
+  return `<div class="columns" id="selectorPanel"><article class="pad">
+    <div class="eyebrow">07 · PMLB · ${t("Model selection", "Выбор модели")}</div>
+    <h2>${t("How much does the selection rule matter?", "Как влияет правило отбора?")}</h2>
+    <p>${t("Seven forecasts per split. We resampled check data 512 times and weighted each forecast by its share of wins. Choose a comparison to see where this helped.", "Семь прогнозов на каждом разбиении. Мы 512 раз пересобрали проверочную выборку и дали каждой модели вес по доле побед. Выберите вариант для сравнения.")}</p>
+    <label class="against">${t("Compare with", "Сравнить с")} <select id="contrastMode" data-focus="contrast">${modes.map(([k, label]) => `<option value="${k}" ${k === against ? "selected" : ""}>${label}</option>`).join("")}</select></label>
+    <div id="mixCounts" class="trio">${stat(t("Wins", "Победы"), win, true)}${stat(t("Ties", "Ничьи"), rows.length - win - loss)}${stat(t("Losses", "Поражения"), loss)}</div>
+    <div class="note">${t("Median relative loss reduction", "Медианное снижение ошибки")} <b>${sign(median, 2)}%</b> · ${t("16 tasks, three splits each", "16 задач по три разбиения")}</div>
+    <p class="fine">${t("Each task counts once. We averaged its three audit scores before comparing losses. These public datasets do not measure an agent leaderboard rank.", "У каждой задачи один голос. Сначала усредняем три оценки на отложенных данных. По этой проверке нельзя определить место агента в соревновании.")}</p>
+    <details id="mixResults"><summary>${t("Scores by dataset", "Оценки по наборам")}</summary>${table(
+      [t("Dataset", "Набор"), t("Metric", "Метрика"), t("Reference", "Контроль"), t("Mixture", "Смесь")],
+      rows.map((r) => [r.name, r.metric, f(r.ref, 5), f(r.vote, 5)]),
+    )}</details>
+    </article>
+    <article class="pad" id="deltaPanel"><h2>${t("Change in held-out loss", "Изменение ошибки на новых строках")}</h2>
+    <p class="fine">${t("Right means lower error. Left means higher error.", "Вправо — ошибка снизилась. Влево — выросла.")}</p>
+    <div class="changes">${bars}</div></article></div>`;
+}
+document.addEventListener("change", (e) => {
+  if (e.target.id !== "contrastMode") return;
+  against = e.target.value;
+  studies();
+});

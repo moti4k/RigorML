@@ -1,0 +1,67 @@
+# Bring your own solution
+
+[Start here](README.md) · [Measured trade-offs](benchmarks/system/auto/OPEN.md) · [Managed projects](AUTO.md) · [Run remotely](STUDIO.md#remote-handoff)
+
+The agent chooses the modeling approach. Keep the project's evaluator, original model, information boundary and resource envelope. If the task is generation, segmentation, control or another problem with its own metric, use that evaluator directly. You can use the planning and progress tools on their own.
+
+| Situation | Useful next step |
+| --- | --- |
+| The goal is known, data are missing | `python -m rigorml auto brief "Forecast next week's demand" --data missing --domain series` |
+| There is a native trainer or an original idea | Keep it runnable. Compare predictions using `auto open` if the metric fits. |
+| Numeric features might interact | Test a generated transformation, its two parts and the simpler controls below. |
+| Selection is unstable | Precommit one resampled mixture using `auto mix` if multiple models can be served. |
+| A specialized metric or split is required | Use a task-specific implementation. Record acceptance tests with `auto track`. |
+| The user needs a historical trading study | Use the [time, price and cost checks](AUTO.md#five-second-quote-diagnostic) and keep no action as a baseline. |
+
+`auto brief` writes a research plan to stdout. It does not browse. Use `--mode open` to generate search terms from a public description. Have a separate reader follow primary links and record the actual methods, evidence, dates and limitations. For blind comparisons, use `--mode blind` and withhold source material until the independent design is locked. When additional data would change the experiment, identify the observation, coverage gap and access cost. Ask for user input only on consequential unknowns or actions that require approval.
+
+## Try it locally
+
+Run from the checkout in the [core environment](README.md#run-a-real-experiment). This example makes a synthetic regression problem and a stand-alone kernel model. No network or hosted agent is involved.
+
+```bash
+r=.rigorml-runs/measurement
+python examples/auto/measurement.py "$r"
+python -m rigorml auto open export "$r/exchange" "$r/input.csv" examples/auto/open.json
+python examples/auto/kernel.py "$r/exchange" "$r/kernel.csv"
+python -m rigorml auto open freeze "$r/run" "$r/input.csv" examples/auto/open.json \
+  --control boost --entry kernel examples/auto/kernel.py "$r/kernel.csv"
+```
+
+Save the last printed receipt off the run directory. Choose the decision policy **before scoring**. Replace the uppercase placeholders with the appropriate receipts.
+
+- For the original single choice run `python -m rigorml auto open audit "$r/run" "$r/input.csv" --expect CHOICE --entry kernel examples/auto/kernel.py "$r/kernel.csv"`.
+- For a mixture, use the next two commands instead. The first takes the choice receipt. The second takes the resulting allocation receipt.
+
+```bash
+python -m rigorml auto mix freeze "$r/run" "$r/input.csv" --expect CHOICE
+python -m rigorml auto mix audit "$r/run" "$r/input.csv" --expect ALLOCATION \
+  --entry kernel examples/auto/kernel.py "$r/kernel.csv"
+```
+
+Inspect `choice.json` for the formula, fit-only scaling, assumptions and each checking score. `audit.json` contains the fixed comparison and exploratory contrasts. For the mixture, read `allocation.json` and `mix-audit.json`. Positive gains mean lower error. The paired interval is in **absolute** metric units. It is conditional on the fitted models and cannot establish generalization across tasks.
+
+### How to use original work
+
+1. Adapt [the card](examples/auto/open.json). Specify the full [split contract](ml_system/deep_eda/design.py), including blocked groups or time with any gap. Drop unavailable inputs. The exchange accepts any non-market domain name with an applicable row metric. Available measures are log loss, Brier score, accuracy, RMSE, MAE and grouped NDCG@10. For forecasting specify `forecast` and use time. For ranking specify `ranking` and use groups. One label column, 60–150,000 rows, 1–256 features and up to 6M input cells. Use native tooling outside these limits.
+2. Share only `exchange/` with the solver in an isolated evaluation. The original table stays with the evaluator. Inspect `fit.csv`, `query.csv` and `schema.json`. Never use `token`, `__unit` or `__series` as predictors. Fit preprocessing on training rows only. Preserve causal order for temporal features. Neither the exchange nor receipts sandbox processes with access to the full input.
+3. Produce one CSV per original solution. Include exactly `token,prediction` or `token,p0,p1,…` with the class order from the schema. Keep the implementation and its dependencies. Use `--entry NAME CODE CSV` once per solution and repeat each entry in the same order during audit. Source files are hashed, never executed by the evaluator. Verification rechecks the supplied files. It cannot certify how an external model was trained. Require an independent refit before relying on such a model.
+4. Choose `--control NAME`, including an original entry when appropriate. Use `--external-only` with two or more entries to skip the numeric proposals. A custom vocabulary, architecture or trainer needs no edit to the internal recipe menu. `trials` counts forecast sets including the control. Reserve six slots for local discovery. Screening, library reads and retraining have separate costs. `seconds` is checked around local fits and selection. External training and replay need their own resource limits.
+
+### Selection and discovery
+
+In the default research and production modes a challenger must beat the control by the declared relative margin and pass a paired resampling screen adjusted for the number of alternatives. Competition mode uses the margin alone. The comparison uses error rate for accuracy. These are selection rules, not significance claims. With very few checking units or near-perfect controls the conservative rule can keep the starter. For `auto mix`, 512 common resamples vote on checking losses. Duplicate predictions share votes, tied winners split each vote, and time splits use consecutive circular blocks. Validate chronology and block lengths on the actual task. A mixture also pays for every nonzero member at inference.
+
+Numeric discovery looks for a useful pair on up to 4,096 fit rows. It screens at most twelve coordinates, including a random subset, against linear residuals. A symmetry or interaction supplies a numerator and divisive gain control supplies a multiplier. The test compares the raw linear and boosted controls, each ingredient, both separate and their product added last. Review the [math and limitations](benchmarks/system/auto/OPEN.md). Use `python -m rigorml auto graph --metric rmse --exclude FAMILY` for the measured graph. Exclusions match whole family names case-insensitively. Provide every alias. The graph includes prior audit results, so leave it closed for blind tasks.
+
+## Keep a long project on track
+
+```bash
+python -m rigorml auto track init .rigorml-runs/plan examples/auto/checks.json
+python -m rigorml auto track record .rigorml-runs/plan data.1 active "Check duplicate groups" --expect HEAD
+python -m rigorml auto track record .rigorml-runs/plan data.1 passed "No group crosses the split" \
+  --expect NEW_HEAD --evidence /path/to/actual-check.json
+python -m rigorml auto track status .rigorml-runs/plan --expect LATEST_HEAD --full
+```
+
+Use a fresh private directory and a list of concrete tests. Preserve each new receipt separately. Read `PROGRESS.md` on restart. Checks can be open, active, blocked or passed. A changed or missing proof becomes stale. Keep immutable copies of the logs. Inspect the result before marking a check passed. A checksum can detect a change but cannot decide whether a test is meaningful. Use only a trusted local tracker. The event chain stores private file locations and should stay out of public repositories. A stale writer or a truncated history fails verification against the last independently saved receipt.

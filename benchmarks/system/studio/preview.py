@@ -25,7 +25,10 @@ def studies():
     participation = json.loads((HERE / "participation.json").read_bytes())
     if digest(participation["choice"]) != participation["seal"]:
         raise ValueError("Participation development receipt mismatch")
+    from ..auto.portfolio_review import comparison
+
     return dict(
+        selectors=comparison(),
         panel=summary(json.loads((HERE / "rounds.json").read_bytes())),
         weeks=json.loads((HERE / "results.json").read_bytes()),
         budget=report(json.loads((HERE / "budget.json").read_bytes())),

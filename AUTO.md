@@ -4,6 +4,8 @@
 
 Start with the [core environment](README.md#run-a-real-experiment) in a trusted checkout. This workflow reads a task card and a local file, runs bounded CPU trials, freezes one choice and verifies it before scoring held-out rows. The runner works offline. It never submits a job to an external service.
 
+Working outside the seven built-in routes? [Start from a free-form task](OPEN.md), submit an independently developed model, run a scientific ablation or use the progress ledger without changing the project's evaluator.
+
 ## First project
 
 ```bash
@@ -78,3 +80,15 @@ Replace the example UTC millisecond boundaries with your verified tape coverage.
 Supply integer `transact_time`, positive `quantity` and boolean `is_buyer_maker`. When the buyer is the maker, the seller initiates and volume is negative. Include `agg_trade_id` for feeds with contiguous identifiers. Gaps, duplicates and clock reversals stop that join. A tape without IDs needs a separate coverage check. Missing observations cannot be distinguished from quiet time by timestamps alone.
 
 At each quote, accumulate newly observable trades through the quote time minus the specified lag, including equality. Reset the increment at a session or segment change. The depth model subsequently takes a one-second difference of cumulative signed volume. The lag models information arrival. It is separate from the entry delay. Verify both before interpreting a change. Save the adjacent `.join.json` receipt with the input hashes, clock assumption, per-session row counts and output hash. [See the ETH comparison](benchmarks/system/auto/README.md#adding-trade-volume).
+
+## Measure execution sensitivity
+
+```bash
+python -m rigorml auto friction .rigorml-runs/depth quotes.parquet examples/auto/market.json --expect RECEIPT
+```
+
+This replays a market project and measures a **fixed-action** break-even fee per leg. The slope comes from the two cost points applied to the same decisions with equal weight per session. A negative value means that the policy already loses after spread with zero fee. Inactive decisions have no threshold. Changing the decision policy when the fee changes requires a separate run. A missing or identical fee stress cannot identify a slope.
+
+Use `--method queue` for an exploratory diagnostic. Evidence levels distinguish a claim (E0), code (E1), a repeatable simulation (E2), an untouched later evaluation with costs (E3), independently verified real fills (E4) and independently confirmed real performance history (E5). Only declare `--unseen` if the primary decision was committed before access to fresh periods. That statement is an operator assertion. A positive modeled delay and fee permit a conditional E3 ceiling on the primary decision. Post-hoc methods stay at E2. Contest rank does not upgrade evidence. Neither grade measures actual returns.
+
+On the [historical depth panel](benchmarks/system/auto/README.md#five-second-order-book-check), the queue diagnostic broke even at approximately 0.125 bp per leg on BTC and 0.115 on ETH. The modeled base cost was 0.5. SOL and XRP were negative after spread alone. The fixed primary policy took no actions.

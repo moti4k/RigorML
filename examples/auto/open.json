@@ -1,0 +1,13 @@
+{
+  "goal": "Predict a scalar measurement on unseen independent observations",
+  "unit": "one specimen",
+  "known_at": "six measurements observed at prediction time",
+  "family": "illustrative-saturation",
+  "failure_cost": "Use a simple measurable control and report losses on unseen specimens",
+  "data_origin": "local deterministic simulation",
+  "domain": "physical-measurement",
+  "purpose": "research",
+  "trials": 7,
+  "seconds": 240,
+  "contract": {"target": "y", "task": "regression", "split": "iid", "metric": "rmse", "seed": 415}
+}

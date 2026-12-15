@@ -9,7 +9,7 @@ Check your best fixed specialist alongside the original. For independent numeric
 
 Read the latest experiment journal, evaluator, and strongest related controls. Identify what the current evidence rules out and what remains confounded. Check that offline scores, public results, and full-fit diagnostics are being compared on compatible data and metrics.
 
-Rank up to three mechanisms. For each, provide the hypothesis, a matched control, one isolated change, the expected result, the alternative explanation, and the cheapest falsifiable check. Prefer tests of data or measurement when a split or metric mismatch could account for the regression. Keep final confirmation independent of configuration search.
+Give the next few mechanisms a clear order. Keep the rest of the candidate pool available for later evidence. For each, provide the hypothesis, a matched control, one isolated change, the expected result, the alternative explanation, and the cheapest falsifiable check. Prefer tests of data or measurement when a split or metric mismatch could account for the regression. Keep final confirmation independent of configuration search.
 
 Use paired comparisons at the independent unit where appropriate, inspect adverse regimes and sources, and include runtime if it could reverse the shipping choice. Register the comparison before launch. Scale or combine changes only after measuring the individual effects, and record failed as well as successful results.
 
@@ -18,6 +18,10 @@ For independent classification rows evaluated by accuracy, [test an error-driven
 ## Update priorities from paired results
 
 Use the [idea queue](../../benchmarks/system/IDEAS.md) with the actual domain, oriented metric, baseline version and fit-only descriptors. Call `ideas record` after a paired development comparison. Keep the receipt head, then run `ideas rank --memory … --context …` with the same brief and exclusions. Compare with `--no-prior` if the lead relies on reputation. Preserve mixed and inconclusive results at zero movement. Keep the incumbent until a matched local challenge passes the task-specific replacement rule.
+
+## Check whether the candidate list is the bottleneck
+
+If repeated trials leave the forecasts unchanged, compare an independent model outside the recipe list with the best existing predictions. Use [the forecast exchange](../../OPEN.md) when applicable. Distinguish the effect of adding that model from changing the selector. Test one assumption per contrast. Keep plausible alternatives eligible when evidence is weak and document any extra inference cost. Do not select a new rule after inspecting held-out scores.
 
 ## Check the failure before another search
 

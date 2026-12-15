@@ -13,6 +13,8 @@
 
 **Run machine learning experiments with Codex or Claude Code.** Train a baseline, compare changes on the same data and verify the exported predictions. RigorML records which changes helped, which failed and how to repeat each test.
 
+**Use your own models.** [Start with an open research brief](OPEN.md), bring independent predictions and test a discovery rule. [Compare six selection policies](benchmarks/system/auto/OPEN.md) on 16 datasets, or open study 07 in Studio from the checkout. The [remote worker](STUDIO.md#remote-handoff) supports resumable collection over an existing SSH connection.
+
 ## Explore the reports
 
 Open a downloaded HTML file in your browser. No installation or account required.

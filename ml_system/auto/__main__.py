@@ -4,12 +4,17 @@ import argparse
 import json
 from pathlib import Path
 
-from . import project
+from . import brief, friction, knowledge, mix, open_search, project, tracker
 
 
 def main():
     cli = argparse.ArgumentParser(prog="python -m rigorml auto", description=__doc__)
     cmds = cli.add_subparsers(dest="action", required=True)
+    actions = dict(
+        brief=brief, friction=friction, graph=knowledge, mix=mix, open=open_search, track=tracker
+    )
+    for module in actions.values():
+        module.bind(cmds)
     cmds.add_parser("coverage", help="Verify the notebook archive and count evidence by type")
     spec = cmds.add_parser("plan", help="Review a task and identify data requirements")
     spec.add_argument("card", type=Path)
@@ -31,6 +36,8 @@ def main():
     verify.add_argument("--expect", required=True)
     a = cli.parse_args()
     try:
+        if a.action in actions:
+            return actions[a.action].main(a)
         if a.action == "coverage":
             from .coverage import inventory
 
@@ -59,7 +66,7 @@ def main():
                 {k: result[k] for k in ("receipt", "selected", "check", "metric", "score")}, allow_nan=False
             )
         )
-    except (OSError, ValueError, TypeError, KeyError) as e:
+    except (OSError, ValueError, TypeError, KeyError, TimeoutError) as e:
         cli.error(str(e))
 
 

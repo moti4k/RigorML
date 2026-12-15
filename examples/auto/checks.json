@@ -1,0 +1,5 @@
+[
+  {"id":"data.1", "area":"Design", "check":"Review the prediction unit, available inputs and split boundaries"},
+  {"id":"test.1", "area":"Evaluation", "check":"Compare the locked control and challenger on the same untouched examples"},
+  {"id":"test.2", "area":"Evaluation", "check":"Check prediction parity and cost in the target environment"}
+]
