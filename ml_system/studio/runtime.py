@@ -475,6 +475,13 @@ def snapshot(home, host=None):
         }
         row["ask"] = {k: spec[k] for k in ("threads", "ram", "scratch", "vram")}
         row["estimate"] = spec.get("estimate")
+        if j["kind"] == "command":
+            from .pilot import public
+
+            estimates = public(home / j["id"] / "batch-plan.json")
+            if estimates:
+                row["batch_plan"] = estimates
+
         if "input_bytes" in spec:
             row["input_bytes"] = spec["input_bytes"]
         if "hourly_usd" in spec:
@@ -551,6 +558,8 @@ def execute(home, key, command=None):
     env = dict(os.environ)
     env.update({k + "_NUM_THREADS": str(spec["threads"]) for k in ("OMP", "MKL", "OPENBLAS", "NUMEXPR")})
     env.update(CUDA_VISIBLE_DEVICES=j["gpu"] or "", RIGORML_METRICS=str(folder / "metrics.jsonl"))
+    if j["kind"] == "command":
+        env.update(RIGORML_RAM_GIB=str(spec["ram"]), RIGORML_PILOT=str(folder / "batch-plan.json"))
     try:
         cwd = None
         if j["kind"] == "arena":

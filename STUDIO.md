@@ -119,6 +119,23 @@ emit(epoch, "log_loss", float(validation_loss), stage="Validation")
 
 Use one writer. `--steps` is the optional final step number. Studio reads the last 64 KiB of the metrics file, retaining up to 200 observations across stages and metrics. The latest value replaces a duplicate step within a series. Chart minima and maxima refer to this displayed history. Omit `--steps` if the final step is unknown. Custom metrics are self-reported. Arena publishes intermediate fold scores when proposals are ready, trial scores at the frozen decision and final scores after the audit. Very short runs may finish between two refreshes.
 
+### Choose a batch for a custom trainer
+
+Try the [digits example](examples/studio/batches.py) if you need to pick among several batch sizes. A quick fixed-size run may finish sooner than the probes. The [measured comparison](benchmarks/system/studio/BATCHES.md) shows when the largest batch lost quality.
+
+```bash
+python -m rigorml studio run --name "Batch study" --ram 1 --steps 24 -- python -m examples.studio.batches
+```
+
+Open the completed run and scroll to **Runtime** for the selected size, pilot time, expected fit duration and RSS with headroom, followed by the full training measurements. The private run folder keeps `batch-plan.json` with the candidate measurements and a snapshot of the choice before training. Each update replaces that file. The public view exposes only the selected size and numerical cost summary.
+
+To adapt your own trusted CPU trainer, call `ml_system.studio.pilot.fit(prepare, [16, 64, 256], steps=24, seconds=90, ram_gib=1, goal="minimize")`. Return a fresh `step(epoch)` function from `prepare(batch, probing)`. Start from the same weights and sample order. Have each step process a comparable amount of work and return one scalar development metric. Avoid writing checkpoints or metrics in probe mode. The helper calls each probe for three steps by default, resets training state and returns the final step result and report.
+
+- Use `minimize` for loss or `maximize` for a score. A positive `tolerance` allows a faster candidate within that absolute difference from the best feasible early metric. Use `speed` only if changes are acceptable or quality is controlled separately.
+- Costs cover the pilot and training loop. Data loading outside the call and unrelated work are separate. A cold first step is measured once. Later timings estimate the remaining steps. Selection requires 20% extra forecast time and 20% RSS headroom. It stops probing larger batches if a sample loses memory headroom.
+- The limit uses the smaller of the requested RAM and Studio reservation. In a standalone run pass `ram_gib` explicitly. The current process and observed descendants count toward RSS. Shared pages may be counted twice, and short peaks can be missed. GPU memory is outside this helper.
+- Checks are cooperative. RAM is sampled between steps and about every 40 ms. A reached deadline or excess peak raises `pilot.BudgetExceeded` at a boundary. A long step can overrun before it returns. Use a checkpoint handler or an OS-level limit for stronger protection. No other processes are signaled. Existing uninstrumented programs keep the usual admission behavior.
+
 ## Storage, recovery and remote access
 
 The default state directory is `~/.rigorml/studio`. For a separate trusted workspace use `python -m rigorml studio --home /private/path serve --work` and repeat the same home in each terminal. Keep the directory private. Each ID has an output log and, for Arena, a run folder. Logs may contain anything printed by the training script. The UI omits logs, commands, CSV paths, raw rows and environment variables. Labels and metrics are visible. Never include secrets in them.

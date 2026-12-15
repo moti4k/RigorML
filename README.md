@@ -109,6 +109,8 @@ In the recording, choose **Defects · adaptive** below the chart. Open **Details
 
 </details>
 
+[Choose a batch size](STUDIO.md#choose-a-batch-for-a-custom-trainer) with a short CPU pilot. Compare training time, memory and validation quality before switching.
+
 ## Find out why a model fails
 
 In the simulated demand example, the effect of a discount depends on traffic. The simulator makes this interaction deliberately strong. On 480 held-out rows the baseline scored 9.33 RMSE. Adding both features separately gave 9.32. Modeling their interaction brought RMSE down to **3.52**.

@@ -347,7 +347,20 @@ function inspection(j) {
       [t("Started", "Начало"), when(j.started)],
       [t("Finished", "Конец"), when(j.ended)],
       [t("Wall time", "Длительность"), duration(elapsed(j))],
-      [t("Previous typical runtime", "По предыдущим запускам"), duration(j.estimate)],
+      ...(j.batch_plan
+        ? [
+            [t("Selected batch size", "Размер пакета"), j.batch_plan.batch],
+            [t("Time spent on probes", "Время проб"), f(j.batch_plan.pilot_seconds, 2) + " s"],
+            [t("Predicted fit time", "Прогноз обучения"), f(j.batch_plan.seconds, 2) + " s"],
+            [t("Expected RAM with headroom", "Прогноз RAM с запасом"), gb(j.batch_plan.ram_gib, 3)],
+            ...(Number.isFinite(j.batch_plan.actual_seconds)
+              ? [
+                  [t("Actual fit time", "Фактическое обучение"), f(j.batch_plan.actual_seconds, 2) + " s"],
+                  [t("Fit peak RSS", "Пик RSS при обучении"), gb(j.batch_plan.actual_gib, 3)],
+                ]
+              : []),
+          ]
+        : [[t("Previous typical runtime", "По предыдущим запускам"), duration(j.estimate)]]),
       ["CPU", duration(j.cpu)],
       ...[
         ["Input file", "Файл данных", j.input_bytes],
