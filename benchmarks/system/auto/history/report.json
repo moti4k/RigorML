@@ -1,0 +1,2671 @@
+{
+  "code": {
+    "PROTOCOL.md": "fecf703da486e3d05249af9e8b3ea4ec827d2a6ef59aced75b33d3bc41b0e5cd",
+    "cache.py": "eb6a2b52eb03217396f405be0e25e7884989c3560dcd06fe15068e12fc02f515",
+    "recipes.py": "6e1fb165a31bdc020c5d71232a88390ef72f52f0fbbdb77c00e65017f4fc928b",
+    "run.py": "e520bb700f7b8d2bf67b7569808ca22b22e6a8d94aa61c43315630d2a3463918"
+  },
+  "costs": {
+    "198-181": {
+      "forest": {
+        "cpu": 0.15232894199999691,
+        "forecast": "1167b1555e7d410153e55ced77e4cabd7f6570d85bbdd15d4a81ce9491b1dec7",
+        "seconds": 0.15310147032141685
+      },
+      "histogram": {
+        "cpu": 0.7173641709999998,
+        "forecast": "fd7e1a864d84c27880df8e0f27ecb05924b61003982a1d5636ce93419c2c9045",
+        "seconds": 0.7207183847203851
+      },
+      "native": {
+        "cpu": 0.02815689899999896,
+        "forecast": "c5b46aa20e66218316c96aea855a9fef58cc99ea3f82b633cb2465e435fd3cf8",
+        "seconds": 0.028292289935052395
+      },
+      "radial": {
+        "cpu": 0.030169485000001828,
+        "forecast": "7231efcafc1c5d20a76f9168d8af91a6fab9d579d835550a1486ab078fd76c91",
+        "seconds": 0.030322029255330563
+      }
+    },
+    "198-739": {
+      "forest": {
+        "cpu": 0.14775257699999855,
+        "forecast": "dcb4066fa137c73e2d990fb72561f0d869fb7f10c3ca50e20249c73ff87cc2fb",
+        "seconds": 0.14849506970494986
+      },
+      "histogram": {
+        "cpu": 0.7126710070000009,
+        "forecast": "2c12e95dd5736e70889c4130471277aad7e52ef1d3e8f3f340d7b288eae3a168",
+        "seconds": 0.7160165347158909
+      },
+      "native": {
+        "cpu": 0.028187043999999162,
+        "forecast": "977b2506b6dcc8a4ae66e982a60590f64059368e3b3fa95695b73199c099620a",
+        "seconds": 0.028311527334153652
+      },
+      "radial": {
+        "cpu": 0.032079123999999126,
+        "forecast": "84350ac2cfde63083378a65b4d6b68f1884e31db8bfd6f76d2f8e37c2695e1ef",
+        "seconds": 0.032232243567705154
+      }
+    },
+    "292-181": {
+      "forest": {
+        "cpu": 0.06114245999999923,
+        "forecast": "19e4410f9d687f1647da37a4073699b760012a9e75175e6124ddf1962088408f",
+        "seconds": 0.06144585274159908
+      },
+      "histogram": {
+        "cpu": 0.07658402699999911,
+        "forecast": "4eaea591792f5303a1750c7f104bf726cf3866646c549f743b598ba534d40299",
+        "seconds": 0.07698479481041431
+      },
+      "native": {
+        "cpu": 0.006564523000001543,
+        "forecast": "eddbda478e6ea767b8a9e76215d402c00a0fd577b964339e1d2d048eeb29ef5e",
+        "seconds": 0.006607457064092159
+      },
+      "radial": {
+        "cpu": 0.010342772000001332,
+        "forecast": "6f4713caa8e3abbdcfda2e82132e858c40545d774c18391392ec31333a77a5fd",
+        "seconds": 0.01039888896048069
+      }
+    },
+    "292-739": {
+      "forest": {
+        "cpu": 0.06062286999999955,
+        "forecast": "55ec7ffd5d10375f0e0b87d85272d3c9badef9e9e77532efd41d133313d1bee9",
+        "seconds": 0.06091336254030466
+      },
+      "histogram": {
+        "cpu": 0.07582186000000135,
+        "forecast": "d9f89d0ae8fa8d03a371f85817218272473966cac551d6107e735d3d70cb85b4",
+        "seconds": 0.0761940311640501
+      },
+      "native": {
+        "cpu": 0.006725607999999994,
+        "forecast": "0731d2f65a62af1d207beb39ed3eea11b0a4c8998184c2156e1a7723f03b7f76",
+        "seconds": 0.006761285476386547
+      },
+      "radial": {
+        "cpu": 0.010205683999998882,
+        "forecast": "da200af3ea031534ef4ca07d6b2d223820d9e5be1833d122a80d6d494f3f5b2c",
+        "seconds": 0.010258547030389309
+      }
+    },
+    "329-181": {
+      "forest": {
+        "cpu": 0.10098188699999966,
+        "forecast": "a6defec5972b866ca7761519e6ed74ae196df84bcf77bd2011e6762b85bb654e",
+        "seconds": 0.10152451414614916
+      },
+      "histogram": {
+        "cpu": 0.08120057800000069,
+        "forecast": "f3115d3fa85916f88c80342ff4c8127018f3bc5a44b296c050543c857f7f7f36",
+        "seconds": 0.08162302616983652
+      },
+      "native": {
+        "cpu": 0.00963507600000213,
+        "forecast": "b35c8863aca5c2642a930b7479a5203c6b29df59e52b6f1e3ec6ca4323ea3557",
+        "seconds": 0.009691784158349037
+      },
+      "radial": {
+        "cpu": 0.012694304000000045,
+        "forecast": "e209aa0fe929106b8ec4768c77d5875d23e947d6a45cb63503d65986d84f8cc3",
+        "seconds": 0.012752003967761993
+      }
+    },
+    "329-739": {
+      "forest": {
+        "cpu": 0.10192333999999903,
+        "forecast": "a5b482c32d7fe736bd8b1e7c60e3399e085391986da858bf16c808aeaed682fd",
+        "seconds": 0.10249909199774265
+      },
+      "histogram": {
+        "cpu": 0.08139248999999893,
+        "forecast": "a98ebeb15e8450f34c7c8ec6113f93748aa65a3d64b6724716e2fa033bde382f",
+        "seconds": 0.08185323886573315
+      },
+      "native": {
+        "cpu": 0.00953752999999935,
+        "forecast": "90d3a6a43d34d3f53058bccda5eaa7d553d3b292ce9dc4e2fbb07c1ca0005a7a",
+        "seconds": 0.009584772400557995
+      },
+      "radial": {
+        "cpu": 0.01237033700000012,
+        "forecast": "0a4778dcf38e70b9f269038afa69976616579640a58bd039d902565b3b4b95ac",
+        "seconds": 0.012427505105733871
+      }
+    },
+    "336-181": {
+      "forest": {
+        "cpu": 0.054053863000000035,
+        "forecast": "a284dafb985f162fbffe996181e3cab49bca25b115cfbeb32678880d8cafc1ab",
+        "seconds": 0.05434305500239134
+      },
+      "histogram": {
+        "cpu": 0.040718917999999604,
+        "forecast": "17961e895da80083f4490b7be452f8f26eadfefbb3b44a1e5951d4b0f7ee40d7",
+        "seconds": 0.04093308560550213
+      },
+      "native": {
+        "cpu": 0.009441829000000013,
+        "forecast": "798ebdf308179ec8ef6f949efdbe841d93930090b0bada7d5c001d0f15bfa63d",
+        "seconds": 0.009500514715909958
+      },
+      "radial": {
+        "cpu": 0.012502753999999783,
+        "forecast": "e247c4a30732b83465a0906f13e8e8a454b6e909418e50e8fc8c86fa9e9e31b8",
+        "seconds": 0.01256812084466219
+      }
+    },
+    "336-739": {
+      "forest": {
+        "cpu": 0.054516590999998726,
+        "forecast": "f13b4113c397aa63b91c2c24d601d8e21e253d8776128ac26f617cb9fce82e1f",
+        "seconds": 0.05481807608157396
+      },
+      "histogram": {
+        "cpu": 0.037941683999999753,
+        "forecast": "cf5e7088638fa54a0dedf7d320a8a8343a903a8b880c064a24697d3352b8bfff",
+        "seconds": 0.03813833277672529
+      },
+      "native": {
+        "cpu": 0.009324361000000891,
+        "forecast": "36375c13ab369bb502f5834d7a58a91cca858c6e824ed7e7f881a8043b844b9a",
+        "seconds": 0.009370961226522923
+      },
+      "radial": {
+        "cpu": 0.012417981999998773,
+        "forecast": "5e769a80f3dfba8707b1b842e012a380f85a71ebeb4062128783d10f84e3f865",
+        "seconds": 0.01249258778989315
+      }
+    },
+    "372-181": {
+      "forest": {
+        "cpu": 0.5357726870000015,
+        "forecast": "5e300086ff70906f92e19c7209faa4bce204fbfd7e2dcef9458f21a4de34c266",
+        "seconds": 0.5382435824722052
+      },
+      "histogram": {
+        "cpu": 0.1856527400000001,
+        "forecast": "403ce7896181fff2d2727f1cb28e37aeee5da68fbfbf82e95f1b5baa56214b19",
+        "seconds": 0.18644306994974613
+      },
+      "native": {
+        "cpu": 0.03646740599999987,
+        "forecast": "beb71bbb5511bc464a0e03eefca2b0faba297556ab4069f183436bb736d83790",
+        "seconds": 0.03662582393735647
+      },
+      "radial": {
+        "cpu": 0.06619669500000036,
+        "forecast": "22d0eac2706581a2ebc40d7c99dcf30a931ded55334b78f85eb4bda4966b1077",
+        "seconds": 0.06647282093763351
+      }
+    },
+    "372-739": {
+      "forest": {
+        "cpu": 0.5365143489999991,
+        "forecast": "8bcb641adcd5a127f3d206d7c929d5e4ef84c490bdfc381de72cd9c73a93776f",
+        "seconds": 0.5389589359983802
+      },
+      "histogram": {
+        "cpu": 0.18622365699999932,
+        "forecast": "371969e5a94e96b058359aae98c171fd72161db743bd040edcbd7ddfc97d4cc7",
+        "seconds": 0.18706208281219006
+      },
+      "native": {
+        "cpu": 0.03773525799999966,
+        "forecast": "7703a7098771e8599b9f15d1ac309a5ef50d1e0095f2b37f7e42f10cc4bbf32c",
+        "seconds": 0.037894364446401596
+      },
+      "radial": {
+        "cpu": 0.06737103100000041,
+        "forecast": "8c10483e33054873d1742f3c148eece4daf5de10b7ba7e5d6907e846773f926f",
+        "seconds": 0.06765854638069868
+      }
+    },
+    "451-181": {
+      "forest": {
+        "cpu": 0.04850976500000215,
+        "forecast": "924965e286bc1b5b223c95d5f4a36545dc0173b8e508d0e078608a80869626c4",
+        "seconds": 0.0487540103495121
+      },
+      "histogram": {
+        "cpu": 0.014028369999998347,
+        "forecast": "35095b274cfd998e03f77a4557ce53901499a33afabd324e40d2e7ae18941c50",
+        "seconds": 0.014099243097007275
+      },
+      "native": {
+        "cpu": 0.005868419999998764,
+        "forecast": "01e44fd28556b7945901a71690fd8043c64ea340a77fc1bbca8157cb36bbbdca",
+        "seconds": 0.00590665265917778
+      },
+      "radial": {
+        "cpu": 0.006696373000000477,
+        "forecast": "670eab04e55dc3c1243207b7eeebcdf45fe7a6f76c27cbb7f35c6d2df9d3912d",
+        "seconds": 0.006727201864123344
+      }
+    },
+    "451-739": {
+      "forest": {
+        "cpu": 0.048575222000000196,
+        "forecast": "9b4d3b28a5271851c793c6e7f475929b8f949d08fa211e31493bd4a3825cc51b",
+        "seconds": 0.04880178067833185
+      },
+      "histogram": {
+        "cpu": 0.014002121000000756,
+        "forecast": "e998b746fa4174db44b088aa77db3de313ef2f770dcf106fd5f30e82d5ee4555",
+        "seconds": 0.014097168110311031
+      },
+      "native": {
+        "cpu": 0.00560555499999893,
+        "forecast": "68b72f0a583ebcf93cfa4224bcaf9dd1e5798a1e26073c6c637311a76e1c0222",
+        "seconds": 0.005644639953970909
+      },
+      "radial": {
+        "cpu": 0.0066620279999973775,
+        "forecast": "44e95f4b595a2016d0ed203874fd9c1df0139f4146c919ab6cc4371786577ea3",
+        "seconds": 0.006708196364343166
+      }
+    },
+    "519-181": {
+      "forest": {
+        "cpu": 0.056276784000001356,
+        "forecast": "21b2ad832659ae242b23fcc17c349d6e67750b2ad45dff7b4d17651b67792cd8",
+        "seconds": 0.05654849298298359
+      },
+      "histogram": {
+        "cpu": 0.022879773999999742,
+        "forecast": "76b33c3d0de2b7c872df7e12b1605b1fd4497072531ce21277fe5ebb3de89214",
+        "seconds": 0.023010280914604664
+      },
+      "native": {
+        "cpu": 0.006459558999999615,
+        "forecast": "fbe095210d081294727127b40c08da94cfd6bcc2558fc19b239ff94b2305f483",
+        "seconds": 0.006501578725874424
+      },
+      "radial": {
+        "cpu": 0.009333618999999516,
+        "forecast": "77be96639715a3a2dadaa904d67cdf36832b7c77d0c193053b002f81c6fbcab4",
+        "seconds": 0.009391550906002522
+      }
+    },
+    "519-739": {
+      "forest": {
+        "cpu": 0.05618652699999771,
+        "forecast": "fcba6a8f46baff7750802b4205aa1f8697c5f67346dc39649e3be305f84a9fe5",
+        "seconds": 0.05649551376700401
+      },
+      "histogram": {
+        "cpu": 0.02295157600000053,
+        "forecast": "2c877ff0781f2a6c642077c82a10d2fd9445d65d8ac11ca633559ebadb5f47ce",
+        "seconds": 0.02307322807610035
+      },
+      "native": {
+        "cpu": 0.005909796000000966,
+        "forecast": "4c5adf06e31fac85db57a5ac58f6019d1abf4722b0e6133de286110ed7550b56",
+        "seconds": 0.005956776440143585
+      },
+      "radial": {
+        "cpu": 0.009169523000000623,
+        "forecast": "29868981796d9bf0c68480789630942a92155ffd21ba099fdbca6c7ca86f8033",
+        "seconds": 0.009213786572217941
+      }
+    },
+    "563-181": {
+      "forest": {
+        "cpu": 0.13242387600000072,
+        "forecast": "f08214017d964db2a858d9da07110c5b2a61c104e889d0cc14e06208a216a5b3",
+        "seconds": 0.1331721404567361
+      },
+      "histogram": {
+        "cpu": 0.09369274099999814,
+        "forecast": "0fc63aca822bd4443cc80e459e48c4299de9c5b202a486e20366563df1200ba2",
+        "seconds": 0.09415464755147696
+      },
+      "native": {
+        "cpu": 0.011511476999999104,
+        "forecast": "ef906478ef27615d7dbe97f1099275ba0514b242453e9959cdb018c26a69e175",
+        "seconds": 0.011581678874790668
+      },
+      "radial": {
+        "cpu": 0.01846128500000077,
+        "forecast": "ae89d522eed884372315aa70e5632ac6e523e75418397deee823b7397fdaa752",
+        "seconds": 0.018565931357443333
+      }
+    },
+    "563-739": {
+      "forest": {
+        "cpu": 0.129895341000001,
+        "forecast": "519042132b6a4f703bfe370ae3ff7363cdfbc3484d3c83c6f58db6e998b7d5a2",
+        "seconds": 0.13061208743602037
+      },
+      "histogram": {
+        "cpu": 0.09294751200000206,
+        "forecast": "cec9e132f7157a3187d94fc2fc5d68248610a05d05ac6cacdb6c7d29b13c0be8",
+        "seconds": 0.09340519178658724
+      },
+      "native": {
+        "cpu": 0.011576638000001083,
+        "forecast": "adfe69c8e5f7fbe52a1002e7b60b12fbcc6b9aaa9ff31dcbec8a5ebea519f16d",
+        "seconds": 0.011634628288447857
+      },
+      "radial": {
+        "cpu": 0.018222309000002213,
+        "forecast": "4047542f9a84da2438958b93606b41595be4c63b85df96c0438a9bd576c68779",
+        "seconds": 0.018324789591133595
+      }
+    },
+    "571-181": {
+      "forest": {
+        "cpu": 0.060942357999998364,
+        "forecast": "283f25c0fd7843912ff8ecc7662570e5d84bf5c02593ed6ccb96bdd719fc5812",
+        "seconds": 0.06126819644123316
+      },
+      "histogram": {
+        "cpu": 0.15024042599999987,
+        "forecast": "1007b6fdc13f318d19480550d42746586cbc5b6d0ecbc7f13abd211bced1efd5",
+        "seconds": 0.1510687656700611
+      },
+      "native": {
+        "cpu": 0.010110818000001132,
+        "forecast": "9c6eb0ba0dc4c31fa28a402edb986fac2f3ae74aaa1c3d02fca281f707425b06",
+        "seconds": 0.010165362618863583
+      },
+      "radial": {
+        "cpu": 0.012768311999998616,
+        "forecast": "a717ad12f5776d4d5423a19d087cdeb84d1e0e6ff22e66b213e96a137a89e2b0",
+        "seconds": 0.01283063180744648
+      }
+    },
+    "571-739": {
+      "forest": {
+        "cpu": 0.07047816100000048,
+        "forecast": "82a46549520cef02e1e7c20c8e7dbbd0b19acd3479f16f82e832552bb99989e6",
+        "seconds": 0.07088181469589472
+      },
+      "histogram": {
+        "cpu": 0.15801257600000085,
+        "forecast": "687bc47911b9cf62c13f8d845c74eac98fa1230570d47af07df581c8144cb9e5",
+        "seconds": 0.15887853782624006
+      },
+      "native": {
+        "cpu": 0.009875457999999782,
+        "forecast": "bb64d16cc1f7c49bdc80ac210019fdc3e70914b30720a3c81751141189e4c249",
+        "seconds": 0.009939809329807758
+      },
+      "radial": {
+        "cpu": 0.012930731999997391,
+        "forecast": "e530b90430428f6ce424a96b05e91a5a40dee33733d49916ee986dabf115488e",
+        "seconds": 0.012999850325286388
+      }
+    },
+    "572-181": {
+      "forest": {
+        "cpu": 0.382217494999999,
+        "forecast": "233eb55dcc6dd8b03713ace3431bbdc80431d99a5aaeff228a63cc5337f83af4",
+        "seconds": 0.3841010183095932
+      },
+      "histogram": {
+        "cpu": 0.49317959000000045,
+        "forecast": "f31dd787231cae413173e8c578019353b0cb80fc58c708e2e732a0e40adc0546",
+        "seconds": 0.49543793220072985
+      },
+      "native": {
+        "cpu": 0.08158771800000153,
+        "forecast": "dc0112670e7cdf09a22342d3ebccb639b5986f208ddcb32d0d2ddc0f530d8038",
+        "seconds": 0.08196385577321053
+      },
+      "radial": {
+        "cpu": 0.08631052800000205,
+        "forecast": "688f214fb20ab1aa1c58af78c46daa2affd0747fdab9d007353756c81819f7ec",
+        "seconds": 0.08670318685472012
+      }
+    },
+    "572-739": {
+      "forest": {
+        "cpu": 0.3742784549999989,
+        "forecast": "c8f2e658a8fc2f9c14f52f40f33889458b42c33f6f5475e9bbc7664dad29c2bf",
+        "seconds": 0.3760452261194587
+      },
+      "histogram": {
+        "cpu": 0.5046935039999987,
+        "forecast": "88fcfc5f47005750e81f7c1d8348cac4c5602e132fac510380272ed873798255",
+        "seconds": 0.5067911744117737
+      },
+      "native": {
+        "cpu": 0.08057597200000188,
+        "forecast": "3dd756a162788c7ec4c538f15d15874d7b415424ea210c4f9f9cbfb95936abc0",
+        "seconds": 0.08089681342244148
+      },
+      "radial": {
+        "cpu": 0.08826615999999987,
+        "forecast": "1d85aa6a5d96922e27c0d7db1520ef6a654e58c285446cd7a3403b9625889318",
+        "seconds": 0.08871041424572468
+      }
+    },
+    "602-181": {
+      "forest": {
+        "cpu": 0.5575983439999987,
+        "forecast": "e10f106806650701de2edc3d97a72214f61b1553552001f68b12b6a016ed9907",
+        "seconds": 0.560337015427649
+      },
+      "histogram": {
+        "cpu": 1.093053201,
+        "forecast": "6b34acb2cbf7c3177c3560a4dd97d649955cbc726518960454d99f6b4dbb040d",
+        "seconds": 1.098139171488583
+      },
+      "native": {
+        "cpu": 0.08948583699999979,
+        "forecast": "a8f6e46b8a6b916e707531b03634f1fbfc14be357d305361c2aecfa3cf7664a3",
+        "seconds": 0.08986391592770815
+      },
+      "radial": {
+        "cpu": 0.16482185599999966,
+        "forecast": "22c20db95a1f91d9fc830fa104d25d563ea1b7aa3e94541e2c14aa935b1664f4",
+        "seconds": 0.16557984054088593
+      }
+    },
+    "602-739": {
+      "forest": {
+        "cpu": 0.5359793530000019,
+        "forecast": "12e8e15a537d0bdfa608c7eeb8a6f700b7a35210817ba4aa70512486eac0da0a",
+        "seconds": 0.539259142242372
+      },
+      "histogram": {
+        "cpu": 1.1034905889999997,
+        "forecast": "4a69bcd34fb6dfcd69d4e54a754554039fea72f8dcd82112f2513539331808ef",
+        "seconds": 1.1090380530804396
+      },
+      "native": {
+        "cpu": 0.11645917300000086,
+        "forecast": "5455c66a5e6798542eb158d4f90cd9454b589fe4eb231a65c6e2066045e73836",
+        "seconds": 0.11697549093514681
+      },
+      "radial": {
+        "cpu": 0.14774386699999909,
+        "forecast": "345e3e7961f17b9783d0cb1d1b7c32474dce9fafcbcbfd2e63f87c1d57b9cafd",
+        "seconds": 0.14846604224294424
+      }
+    },
+    "697-181": {
+      "forest": {
+        "cpu": 0.28830886899999797,
+        "forecast": "01340b249e090c293bee4491b0030b00cf9445b1d4a45add75268a7d873eed29",
+        "seconds": 0.28963217977434397
+      },
+      "histogram": {
+        "cpu": 0.33802825300000094,
+        "forecast": "760f396966334807306e3e4e32f9f79cda6b6e0b5196d4918731e60fdaa7fcea",
+        "seconds": 0.3397321831434965
+      },
+      "native": {
+        "cpu": 0.022662177000000838,
+        "forecast": "4168b13a7e4e4143f9b905296cded08b37dabc267d9708b1bf59e243f69022b7",
+        "seconds": 0.022785156965255737
+      },
+      "radial": {
+        "cpu": 0.053840581999999415,
+        "forecast": "fb34662a18820e978cdcc8314972891e001eb0d859fc20b6aaf4421c2819e334",
+        "seconds": 0.05420108791440725
+      }
+    },
+    "697-739": {
+      "forest": {
+        "cpu": 0.29298565900000284,
+        "forecast": "78a4a97e2ff0fbc311815e5f61be04d83e10addce04c04e6b4d1eb5954543b44",
+        "seconds": 0.294490915723145
+      },
+      "histogram": {
+        "cpu": 0.3331358229999992,
+        "forecast": "10826b71e4024b6890153a3ae9259748f1225935ca29b6f4f60b815ee5c725b5",
+        "seconds": 0.3348512277007103
+      },
+      "native": {
+        "cpu": 0.022060252999999364,
+        "forecast": "6134fe3f8275c50e16e041bdf476f9ae306d96b06d00ec68362a932424678476",
+        "seconds": 0.022160977125167847
+      },
+      "radial": {
+        "cpu": 0.04831349999999901,
+        "forecast": "94f5b460d8d9171353704257df40482ad860177989a80f662ebc4903ac84575a",
+        "seconds": 0.048579150810837746
+      }
+    },
+    "863-181": {
+      "forest": {
+        "cpu": 0.07122516300000115,
+        "forecast": "23053ddaed0ed7edb799cc717e09fbb2967166d3b0151555dcdf195de4675be8",
+        "seconds": 0.07166295032948256
+      },
+      "histogram": {
+        "cpu": 0.13814114299999858,
+        "forecast": "10024c6b02ac124165441efb5805694c3034eaff83ac17b44ce9900c42e9b841",
+        "seconds": 0.13885739631950855
+      },
+      "native": {
+        "cpu": 0.00833100900000261,
+        "forecast": "ad8f141334b7cf6dda40bd7a3c7bd5bc4072980e3115bfe6e08c3e5b1cfe5ddd",
+        "seconds": 0.008382175117731094
+      },
+      "radial": {
+        "cpu": 0.01368473500000178,
+        "forecast": "39efd22fac47ef8a784f465490717697199bae0eec4e7aa592768a55313216f8",
+        "seconds": 0.013753123581409454
+      }
+    },
+    "863-739": {
+      "forest": {
+        "cpu": 0.0693118900000016,
+        "forecast": "73fa5fb7fb5e40d8d58d934f9c26c40f85643b800a8732b084b596b9ea7bf111",
+        "seconds": 0.06968098133802414
+      },
+      "histogram": {
+        "cpu": 0.13856616700000046,
+        "forecast": "59508546f915ae393e18281a95bad0e3b86aa8dcd48971eb9359ef7ed3c3dc7b",
+        "seconds": 0.13929651957005262
+      },
+      "native": {
+        "cpu": 0.008091129000000308,
+        "forecast": "c8c686139d5bafd694e13b574c54870fc7fc999bfaf9f2fe11ceaa4ee14acb6a",
+        "seconds": 0.0081472247838974
+      },
+      "radial": {
+        "cpu": 0.013365433000000593,
+        "forecast": "9c50a2c2b840daef7f376a21e44a8dde8b5452ac12950311b87a2c488120e84e",
+        "seconds": 0.013432642444968224
+      }
+    },
+    "936-181": {
+      "forest": {
+        "cpu": 0.07633273600000123,
+        "forecast": "901f6a2827307c3658ef69ce8e88a9ae5b9587e636b9168914237e8e1337d2a7",
+        "seconds": 0.07672183122485876
+      },
+      "histogram": {
+        "cpu": 0.10915451199999993,
+        "forecast": "d4744912611178b1d34ef041d65305e2899dde1e183a66c60222e78d2273b2be",
+        "seconds": 0.10970371961593628
+      },
+      "native": {
+        "cpu": 0.007291952999999296,
+        "forecast": "47d09739abc3eb9579592d19475934e470e38647238c0325f1b7db586f487422",
+        "seconds": 0.007339790463447571
+      },
+      "radial": {
+        "cpu": 0.01242194300000321,
+        "forecast": "4845bdc59d684d5809e2ff7d9160f701fb38676fa3230ff91b9d79a055f14361",
+        "seconds": 0.012484253384172916
+      }
+    },
+    "936-739": {
+      "forest": {
+        "cpu": 0.07714621399999899,
+        "forecast": "48723e7f76e810eeb7187f5816e5c4b86a8ba0dd339353de97ccb0e6d79ca524",
+        "seconds": 0.07754821144044399
+      },
+      "histogram": {
+        "cpu": 0.11141997100000012,
+        "forecast": "93d3da0f77992b15e220e2e000db984ac1d732b52b0e4133276e2cbd64b3e627",
+        "seconds": 0.11194865126162767
+      },
+      "native": {
+        "cpu": 0.007569831000001415,
+        "forecast": "37dc778db1e8ff0af6c6096cb4161c783a0b4b7bc105e2ef59dbe58a176a45a4",
+        "seconds": 0.007613713853061199
+      },
+      "radial": {
+        "cpu": 0.012208443999998764,
+        "forecast": "5821fad96ca7cf6fc71571488b5b86b0080b49d0d521d707e23abd7424c23ca1",
+        "seconds": 0.012273237109184265
+      }
+    },
+    "balance_scale-181": {
+      "forest": {
+        "cpu": 0.06185604899999997,
+        "forecast": "a43c63de4658900b00a4c3c66c8a280f0873bdafa9ee5f073134aa9e12e23661",
+        "seconds": 0.06215777527540922
+      },
+      "histogram": {
+        "cpu": 0.0843480120000002,
+        "forecast": "6d6633ea849a006eb5ee2b2786c1b56854b46ebe0b9778a00732505dc3ecefaa",
+        "seconds": 0.0848266240209341
+      },
+      "native": {
+        "cpu": 0.012508737000000103,
+        "forecast": "55a3e246c85e6861d7a0002d58ee54d1faa719769d0beb805d1cea11900aed5c",
+        "seconds": 0.012575672939419746
+      },
+      "radial": {
+        "cpu": 0.020985460999999983,
+        "forecast": "cbc0e623e2c9cf1db8a9ed6419c4225d4855491842566e26477583123f06c39e",
+        "seconds": 0.0211118683218956
+      }
+    },
+    "car_evaluation-181": {
+      "forest": {
+        "cpu": 0.08990509500000021,
+        "forecast": "c177c627e65ff5c79a2a500176813ba0ccf65d4628a9a26cfe16b48c1dae9d29",
+        "seconds": 0.09038196690380573
+      },
+      "histogram": {
+        "cpu": 0.22936809499999988,
+        "forecast": "1cc8f361ab028f89961366afc7940461ad2d153f31f3d6382d08f1c0a5eca84d",
+        "seconds": 0.23052621260285378
+      },
+      "native": {
+        "cpu": 0.010918313999999985,
+        "forecast": "7e4df4d7f2da6d716b5369bee056c7fe5ed5a7199e1c7dd2f76cb6af5c46716f",
+        "seconds": 0.010984077118337154
+      },
+      "radial": {
+        "cpu": 0.017485037999999786,
+        "forecast": "206c5329b2a739bc6d3b21b89e7d72d8aa910d7ef9e1d2e129fefaafa27f2641",
+        "seconds": 0.017566176131367683
+      }
+    },
+    "dermatology-181": {
+      "forest": {
+        "cpu": 0.05551093600000012,
+        "forecast": "758c9bf91c632fdba7b5d5e8b8fae2ba3d9c85307d155c6716d913579c3a76f3",
+        "seconds": 0.055823562666773796
+      },
+      "histogram": {
+        "cpu": 0.12289317799999999,
+        "forecast": "d519983dc1eb55c70c070f04c31eb9be945b8b6fd65c9e6ad1aa6567b84b88e8",
+        "seconds": 0.12356347870081663
+      },
+      "native": {
+        "cpu": 0.00843997399999985,
+        "forecast": "4b82c1cbe99dd4251acf0e2e35e54c0c0861c75dc48f840a866cc904bae2f5ed",
+        "seconds": 0.008478385396301746
+      },
+      "radial": {
+        "cpu": 0.011635307999999789,
+        "forecast": "4e36cdc3190f77dfe3d7607044dc3035e0d76bcb28acddb1133ac68f3c5deff5",
+        "seconds": 0.011695662513375282
+      }
+    },
+    "ecoli-181": {
+      "forest": {
+        "cpu": 0.05335211700000109,
+        "forecast": "3f6393a6f7856ec29db4a3838ec85c12fb835361d6c309eef28a9d95e2a6afbe",
+        "seconds": 0.05364317074418068
+      },
+      "histogram": {
+        "cpu": 0.08631101799999996,
+        "forecast": "f2659dc7f413325931a31a19c29bf56d7980d762762e155af91303b5f2571c01",
+        "seconds": 0.08677047304809093
+      },
+      "native": {
+        "cpu": 0.007046609000001425,
+        "forecast": "dba19bfb54faa440b60315d3c5196dcac849d5f82ef10f2c6b48ebc1593ec7b5",
+        "seconds": 0.007088819518685341
+      },
+      "radial": {
+        "cpu": 0.010445995999999624,
+        "forecast": "d56ba429870fe32232973255de6e3cac051006c6bacfefc51b568cedb996d9cb",
+        "seconds": 0.010502513498067856
+      }
+    },
+    "ionosphere-181": {
+      "forest": {
+        "cpu": 0.057842454999999404,
+        "forecast": "171348f4acf3f1047b38fab3101a173b9b0dd870ecf03f47feb1269f1c34af33",
+        "seconds": 0.058135018683969975
+      },
+      "histogram": {
+        "cpu": 0.037513938000000024,
+        "forecast": "9d769ac483bc3a1e0a31546083ea6c15445e3a2a99137bf0d48699c8cd555aae",
+        "seconds": 0.0377110606059432
+      },
+      "native": {
+        "cpu": 0.007724248999999794,
+        "forecast": "75cbf877d89653e8dd20a93994315afbb9fa4f5c743fb9cd77f49795475b6060",
+        "seconds": 0.007779686711728573
+      },
+      "radial": {
+        "cpu": 0.010273119999999913,
+        "forecast": "9282f9f215905c314a8a7d1a0f4b2624504b7dac74c7fff31eb1581ec51b3568",
+        "seconds": 0.010326814837753773
+      }
+    },
+    "movement_libras-181": {
+      "forest": {
+        "cpu": 0.07718878099999982,
+        "forecast": "5f8d481fe7db6ef774736bf68305d4588c6a2aca6fe24aacdabb22ec712106c3",
+        "seconds": 0.0775516452267766
+      },
+      "histogram": {
+        "cpu": 0.6305751289999999,
+        "forecast": "076c3427177a11301fe7ada4c71e5a93a63bf04e258d674d1d1753df21feabda",
+        "seconds": 0.6336020193994045
+      },
+      "native": {
+        "cpu": 0.024598109000000257,
+        "forecast": "9e6be84a79f5bd7f0d8180f1e8a50e27f52cff69ca95749be9134e20709dfe7a",
+        "seconds": 0.02473303209990263
+      },
+      "radial": {
+        "cpu": 0.015416933000000022,
+        "forecast": "403b4cd1ea03ebaf8d6839673838169426898caa4fff6153fd925305ff651b27",
+        "seconds": 0.015490101650357246
+      }
+    },
+    "page_blocks-181": {
+      "forest": {
+        "cpu": 0.19938663599999984,
+        "forecast": "2320c97c92e1a196b0b7622dce66a2e9aee653b3103b04374456e296dbc8a13b",
+        "seconds": 0.20046616718173027
+      },
+      "histogram": {
+        "cpu": 0.31666753000000014,
+        "forecast": "4e08c54d567db1f1391256b24b29497f69d1d595abeaea411efc8feaaa9f360c",
+        "seconds": 0.3182050185278058
+      },
+      "native": {
+        "cpu": 0.027575008999999984,
+        "forecast": "7a7717785c9cb63a68ac61bc7c5b1e66213e01acdc9397278adad15d685cbc55",
+        "seconds": 0.027687756344676018
+      },
+      "radial": {
+        "cpu": 0.046988406000000094,
+        "forecast": "400a9c49c52b2944ed3699ce005197524a29d45ee0aa647cebe06c736d643e18",
+        "seconds": 0.04726364277303219
+      }
+    },
+    "penguins-181": {
+      "forest": {
+        "cpu": 0.05092181000000018,
+        "forecast": "cfa671262ae9b68d6b934eab6191aa8d668d365c46e04b108b786d3d70477f9d",
+        "seconds": 0.05116504244506359
+      },
+      "histogram": {
+        "cpu": 0.04878082699999986,
+        "forecast": "4371e8f9794243dbe4b96ba7d6b86c8a8f618532e459c79ae3537bdb2bd8c0db",
+        "seconds": 0.049027010798454285
+      },
+      "native": {
+        "cpu": 0.0063895380000005275,
+        "forecast": "fb2ba283bad40efadda7d7ea6a2b61e9447e28772a5dc6beef453d3b914f0107",
+        "seconds": 0.006422007456421852
+      },
+      "radial": {
+        "cpu": 0.009750784000001289,
+        "forecast": "bce62f9a1c81723e70eb970b7925e9b93ba814d677dc7227da34088f4898e95b",
+        "seconds": 0.009794475510716438
+      }
+    },
+    "phoneme-181": {
+      "forest": {
+        "cpu": 0.19827349400000038,
+        "forecast": "22a459090c7fe65321db7503a99247eaa93e4e5ada4aed369cab24cc7d1737b5",
+        "seconds": 0.19934086687862873
+      },
+      "histogram": {
+        "cpu": 0.09938598400000043,
+        "forecast": "fc3e51028c9f493659e6744df67e933666a26f85889db7ef793e21d027e6a8a3",
+        "seconds": 0.09985264483839273
+      },
+      "native": {
+        "cpu": 0.012787619000000028,
+        "forecast": "dcd62f68521c6b8c612bc461ad1fc70d3e18ce65a8e7ea4fbb5ac128b383922b",
+        "seconds": 0.012856501154601574
+      },
+      "radial": {
+        "cpu": 0.024523375000000236,
+        "forecast": "71e21bf91e2af6902a43b4ea9cbbf860912818a62a794a2fe1aaec3f23f9ad3a",
+        "seconds": 0.024632694199681282
+      }
+    },
+    "satimage-181": {
+      "forest": {
+        "cpu": 0.33628388699999956,
+        "forecast": "035ac1c90512c0b72c9eebb19126bb6d9d95ecbe2014ea92cc8d284437e5ffe3",
+        "seconds": 0.337846789509058
+      },
+      "histogram": {
+        "cpu": 0.8893901030000002,
+        "forecast": "d94d705eb8728c3f7f5ec86c4bced08ea3eacc481678e54ba5ef690d5e5c780b",
+        "seconds": 0.8940582359209657
+      },
+      "native": {
+        "cpu": 0.057559318999999665,
+        "forecast": "481dce10060710d97677b30193ca600a0577a1f92ef34bb57df036a6e3f65627",
+        "seconds": 0.05800723843276501
+      },
+      "radial": {
+        "cpu": 0.07472594900000029,
+        "forecast": "573a4636e53e0c74289241344b2fa64bca8765113ab22f007403e214ac8379c1",
+        "seconds": 0.07504705619066954
+      }
+    },
+    "segmentation-181": {
+      "forest": {
+        "cpu": 0.11091860800000042,
+        "forecast": "ae0eb8bcb02f339a29636db6cc8eebb3669209c5673520924946b47c7f39c30c",
+        "seconds": 0.111506219021976
+      },
+      "histogram": {
+        "cpu": 0.48317323400000056,
+        "forecast": "7e2d025688714164170c72465539b30876a935a8b0eaf8f8101c31b760e4b9b6",
+        "seconds": 0.4855737527832389
+      },
+      "native": {
+        "cpu": 0.02387043799999944,
+        "forecast": "1eb9ca0a0fcd011cb594781380775e12b76887ec9a12c8411263b3380514b46e",
+        "seconds": 0.02397967968136072
+      },
+      "radial": {
+        "cpu": 0.03293279800000004,
+        "forecast": "2f65334c58c1a63749994e640d56ee5203f87c5a0ec4262c169f36272290932a",
+        "seconds": 0.03309856727719307
+      }
+    },
+    "sonar-181": {
+      "forest": {
+        "cpu": 0.056428082000000046,
+        "forecast": "02dd94ba95e0a5c0fbc00719a48c53826afcef35820f59666a8764f88ee69c56",
+        "seconds": 0.0567369656637311
+      },
+      "histogram": {
+        "cpu": 0.027729815999999907,
+        "forecast": "4962bd2d64de2eb73eb8c8670433aec52176a91f17fe46122baf1613c05d03ca",
+        "seconds": 0.02791210636496544
+      },
+      "native": {
+        "cpu": 0.007987274999999627,
+        "forecast": "eeaeca38732f05588a0cace222ae878bcbfd0a816ac13e1ab23a32cf89a23b17",
+        "seconds": 0.008028472773730755
+      },
+      "radial": {
+        "cpu": 0.00933277900000018,
+        "forecast": "f728bee6fe3690e34118c35f8a6e72eec70f54fff3bb1cb52ff1f9ecd4136154",
+        "seconds": 0.009381910786032677
+      }
+    },
+    "spambase-181": {
+      "forest": {
+        "cpu": 0.2803704690000002,
+        "forecast": "af746ace7d7a0d14d18a608cf824a3cb11e34c22b6ceae5b251ce47963be337f",
+        "seconds": 0.28182478714734316
+      },
+      "histogram": {
+        "cpu": 0.25798611500000046,
+        "forecast": "b83146557bbd7edcc03ef9a872e6e37b049e8a737ccb717bb7b0cb1d41cdb3f3",
+        "seconds": 0.25921199284493923
+      },
+      "native": {
+        "cpu": 0.03203035399999976,
+        "forecast": "a034e381bc021df54c045dfb1380f8005c3870ef878f955746d47fd4d44d38a9",
+        "seconds": 0.03217807039618492
+      },
+      "radial": {
+        "cpu": 0.038972540999999694,
+        "forecast": "91c23d3d07ec5c36eab6dcb42bc0d77ff8c61d28b01d39aba61d32a8751f3b2d",
+        "seconds": 0.03916173242032528
+      }
+    },
+    "texture-181": {
+      "forest": {
+        "cpu": 0.2850163600000002,
+        "forecast": "ee98c454c06b73b566589395379251424b29d49f73b44b4bc119265b8241570c",
+        "seconds": 0.2863899227231741
+      },
+      "histogram": {
+        "cpu": 1.4061720280000003,
+        "forecast": "5e042833fb14ef11a9c1c40f817c5077c26e5377facfcfdb55392ef4c4e9e38d",
+        "seconds": 1.4127563638612628
+      },
+      "native": {
+        "cpu": 0.07926421899999969,
+        "forecast": "1727aea5acc0effd8fe2de9b5328b3571c07c2f885ea23602f25c87d7b9a824d",
+        "seconds": 0.07960670255124569
+      },
+      "radial": {
+        "cpu": 0.09437697400000111,
+        "forecast": "413a57164689601463858a5877b6d25368b49ee09899476517bcbc83b989a8bb",
+        "seconds": 0.09482682682573795
+      }
+    },
+    "tic_tac_toe-181": {
+      "forest": {
+        "cpu": 0.0753003260000007,
+        "forecast": "8b246dfba73a36cef022bceffb86c999a78b3b64ae25baef3cfaa11ec7dad31c",
+        "seconds": 0.07572704367339611
+      },
+      "histogram": {
+        "cpu": 0.046847795999999775,
+        "forecast": "27cefac15131a83d5751bcfa5c1d16d10f2fdef20021e018e93111a285be0007",
+        "seconds": 0.04709384310990572
+      },
+      "native": {
+        "cpu": 0.006975635999999952,
+        "forecast": "db01d20d56f712a918d89f9f665c49a4a94751e6a35c7eb716772d1024bebef6",
+        "seconds": 0.007038524374365807
+      },
+      "radial": {
+        "cpu": 0.011147550999999645,
+        "forecast": "c2fc7547bcef94079872156fa81d4e934c378230b4b5bdd24dfcb3032c7667f5",
+        "seconds": 0.01121864840388298
+      }
+    },
+    "vehicle-181": {
+      "forest": {
+        "cpu": 0.08380844300000057,
+        "forecast": "ea394eefc6d272bec1d54e6f8f7f53adbc9f00d9d96fd6064582ece60e79f137",
+        "seconds": 0.08425002358853817
+      },
+      "histogram": {
+        "cpu": 0.18912906199999924,
+        "forecast": "c214fe9d7ccd603dd0790dc23943063f510bb7cff7aba195da364fa73e9ed904",
+        "seconds": 0.19011646322906017
+      },
+      "native": {
+        "cpu": 0.011716463000000843,
+        "forecast": "62e7401e60aa2dedec122f414edacd40376a1baf8074ed8a4da74bfa9ad33636",
+        "seconds": 0.011786453425884247
+      },
+      "radial": {
+        "cpu": 0.014095484000000269,
+        "forecast": "792318ae09fd59303f18e0881bf3625a538d99bc2dc61b5efbfff9337821aae0",
+        "seconds": 0.01417374238371849
+      }
+    }
+  },
+  "full": {
+    "198-181": {
+      "scores": {
+        "forest": 0.5808359970099519,
+        "histogram": 0.8257613010160171,
+        "native": 0.7911767051878771,
+        "radial": 0.7365882435671813
+      },
+      "selected": "forest"
+    },
+    "198-739": {
+      "scores": {
+        "forest": 0.6997085344019254,
+        "histogram": 0.8993358080152385,
+        "native": 0.8729604213436342,
+        "radial": 0.8196723856912244
+      },
+      "selected": "forest"
+    },
+    "292-181": {
+      "scores": {
+        "forest": 0.8448622812557208,
+        "histogram": 1.4513974289364378,
+        "native": 0.8011191587512502,
+        "radial": 0.8129450082517399
+      },
+      "selected": "radial"
+    },
+    "292-739": {
+      "scores": {
+        "forest": 0.9554231655452609,
+        "histogram": 1.3469910609620757,
+        "native": 0.7181962806730172,
+        "radial": 0.7228157570194814
+      },
+      "selected": "native"
+    },
+    "329-181": {
+      "scores": {
+        "forest": 0.5802608840132908,
+        "histogram": 0.6038005075188101,
+        "native": 0.516575140964234,
+        "radial": 0.6033759476933099
+      },
+      "selected": "native"
+    },
+    "329-739": {
+      "scores": {
+        "forest": 0.5531350496547949,
+        "histogram": 0.6537751615455129,
+        "native": 0.48436810449357726,
+        "radial": 0.5629291691581124
+      },
+      "selected": "native"
+    },
+    "336-181": {
+      "scores": {
+        "forest": 0.0338375372634749,
+        "histogram": 0.001762742973130256,
+        "native": 0.021418488512188937,
+        "radial": 0.13585285306595832
+      },
+      "selected": "histogram"
+    },
+    "336-739": {
+      "scores": {
+        "forest": 0.02977525947946478,
+        "histogram": 0.04301010207990043,
+        "native": 0.028334963076327158,
+        "radial": 0.1519050933597407
+      },
+      "selected": "histogram"
+    },
+    "372-181": {
+      "scores": {
+        "forest": 0.08735352806434742,
+        "histogram": 0.09144456262700895,
+        "native": 0.08223546274472089,
+        "radial": 0.08565553038687172
+      },
+      "selected": "histogram"
+    },
+    "372-739": {
+      "scores": {
+        "forest": 0.06312463749699922,
+        "histogram": 0.057720814101397976,
+        "native": 0.059322223000611844,
+        "radial": 0.06552765238648009
+      },
+      "selected": "native"
+    },
+    "451-181": {
+      "scores": {
+        "forest": 0.567202507528927,
+        "histogram": 0.6240627628663947,
+        "native": 0.6280174697112478,
+        "radial": 0.6310474392660913
+      },
+      "selected": "histogram"
+    },
+    "451-739": {
+      "scores": {
+        "forest": 0.53363261818956,
+        "histogram": 0.6306947856177926,
+        "native": 0.6157877597452329,
+        "radial": 0.5902253515100969
+      },
+      "selected": "forest"
+    },
+    "519-181": {
+      "scores": {
+        "forest": 0.5517851494072102,
+        "histogram": 0.7367214829520338,
+        "native": 0.528854138618391,
+        "radial": 0.556609450726438
+      },
+      "selected": "forest"
+    },
+    "519-739": {
+      "scores": {
+        "forest": 0.4845971615257077,
+        "histogram": 0.5230200857434237,
+        "native": 0.49021524906526465,
+        "radial": 0.4740380249949751
+      },
+      "selected": "forest"
+    },
+    "563-181": {
+      "scores": {
+        "forest": 0.11156422203760501,
+        "histogram": 0.1311527043601665,
+        "native": 0.22706958533020943,
+        "radial": 0.22044184400507177
+      },
+      "selected": "histogram"
+    },
+    "563-739": {
+      "scores": {
+        "forest": 0.09278497966571124,
+        "histogram": 0.07245913779572025,
+        "native": 0.2401085776596824,
+        "radial": 0.23208004697548426
+      },
+      "selected": "histogram"
+    },
+    "571-181": {
+      "scores": {
+        "forest": 0.1943687097486957,
+        "histogram": 0.3399998292137212,
+        "native": 0.21468347541434835,
+        "radial": 0.26660686578637727
+      },
+      "selected": "forest"
+    },
+    "571-739": {
+      "scores": {
+        "forest": 0.28979958789482263,
+        "histogram": 0.5451455023242151,
+        "native": 0.3046416659834865,
+        "radial": 0.39474677855353923
+      },
+      "selected": "histogram"
+    },
+    "572-181": {
+      "scores": {
+        "forest": 0.08012956415537678,
+        "histogram": 0.14073190046211423,
+        "native": 0.11695908519458996,
+        "radial": 0.08802005335007236
+      },
+      "selected": "radial"
+    },
+    "572-739": {
+      "scores": {
+        "forest": 0.0805982226756146,
+        "histogram": 0.1436802695689943,
+        "native": 0.12293244835443248,
+        "radial": 0.09640366753681938
+      },
+      "selected": "forest"
+    },
+    "602-181": {
+      "scores": {
+        "forest": 0.21677249012823419,
+        "histogram": 0.24463706862813064,
+        "native": 0.1914321308775313,
+        "radial": 0.19789853880999422
+      },
+      "selected": "radial"
+    },
+    "602-739": {
+      "scores": {
+        "forest": 0.22526888304340048,
+        "histogram": 0.2680888371658189,
+        "native": 0.19806984858682494,
+        "radial": 0.2056967302483067
+      },
+      "selected": "native"
+    },
+    "697-181": {
+      "scores": {
+        "forest": 0.8330902372357247,
+        "histogram": 0.8435339595303878,
+        "native": 0.835805918221692,
+        "radial": 0.8294688723719418
+      },
+      "selected": "native"
+    },
+    "697-739": {
+      "scores": {
+        "forest": 0.8300324832007576,
+        "histogram": 0.8674630453523476,
+        "native": 0.8139745259420461,
+        "radial": 0.8217967645747971
+      },
+      "selected": "forest"
+    },
+    "863-181": {
+      "scores": {
+        "forest": 0.7897722475802804,
+        "histogram": 1.2670393102735975,
+        "native": 0.7918177334325134,
+        "radial": 0.7272842294385558
+      },
+      "selected": "radial"
+    },
+    "863-739": {
+      "scores": {
+        "forest": 1.2677233082912995,
+        "histogram": 2.028429626873408,
+        "native": 0.8894589726094503,
+        "radial": 0.8315462141704397
+      },
+      "selected": "radial"
+    },
+    "936-181": {
+      "scores": {
+        "forest": 1.2314542448501609,
+        "histogram": 1.3072513305901843,
+        "native": 1.062461445227829,
+        "radial": 1.024162184714846
+      },
+      "selected": "native"
+    },
+    "936-739": {
+      "scores": {
+        "forest": 1.2210677515971688,
+        "histogram": 1.3628225690903049,
+        "native": 1.0127316803383506,
+        "radial": 0.9924083373790699
+      },
+      "selected": "radial"
+    }
+  },
+  "history": [
+    {
+      "family": "balance_scale",
+      "profile": [
+        5.926926025970411,
+        1.3862943611198906,
+        1.0986122886681098,
+        0.0,
+        1.0,
+        0.9975266490149027,
+        0.06933333333333333
+      ],
+      "receipt": "8c3617cf1518df3b892dcc882833c9aee03bb409cbec1a47e65fb08ce7204827",
+      "strategy": null,
+      "vote": 0
+    },
+    {
+      "family": "car_evaluation",
+      "profile": [
+        6.943122422819428,
+        1.791759469228055,
+        1.3862943611198906,
+        0.0,
+        1.0,
+        0.9978963798576571,
+        0.037644787644787646
+      ],
+      "receipt": "4e9bfbcba340929d8e4574d02c9753a53005a066acf0d4f57aa6924c1d6d929f",
+      "strategy": "histogram",
+      "vote": 1
+    },
+    {
+      "family": "dermatology",
+      "profile": [
+        5.389071729816501,
+        3.5263605246161616,
+        1.791759469228055,
+        0.0,
+        1.0,
+        0.2500970025075567,
+        0.0547945205479452
+      ],
+      "receipt": "c8fe4ef3639d4e7ccfe489e498aa8c59e913bd8ba959a2e440928ad1d3aeb37c",
+      "strategy": null,
+      "vote": 0
+    },
+    {
+      "family": "ecoli",
+      "profile": [
+        5.278114659230517,
+        1.9459101490553132,
+        1.6094379124341003,
+        0.0,
+        1.0,
+        0.5669099432567197,
+        0.061224489795918366
+      ],
+      "receipt": "398969fd37665939b0a3688da1ef90a75dba9a76f374d96b06975809a8a32cb6",
+      "strategy": "radial",
+      "vote": 0
+    },
+    {
+      "family": "ionosphere",
+      "profile": [
+        5.3471075307174685,
+        3.5263605246161616,
+        0.6931471805599453,
+        0.0,
+        1.0,
+        0.2558460882280236,
+        0.3476190476190476
+      ],
+      "receipt": "f3c0eb1aa38c19249b4e273a6558beb7ab35d9ae99c04be4928c780cdcb83bb2",
+      "strategy": "forest",
+      "vote": 1
+    },
+    {
+      "family": "movement_libras",
+      "profile": [
+        5.356586274672012,
+        4.499809670330265,
+        2.70805020110221,
+        0.0,
+        1.0,
+        0.06972156319208177,
+        0.04716981132075472
+      ],
+      "receipt": "00caa4902e76eddef27ad7518a0a5f80549eecb92d9a36bf43ff0eb59e0d13e1",
+      "strategy": "forest",
+      "vote": 0
+    },
+    {
+      "family": "page_blocks",
+      "profile": [
+        8.09559870137819,
+        2.302585092994046,
+        1.6094379124341003,
+        0.0,
+        1.0,
+        0.3996393745981059,
+        0.00426829268292683
+      ],
+      "receipt": "f568b0dd0fa8ba166d1ec86d8884bce6bce86493f4f908b8d8c5fbc9d34241bb",
+      "strategy": "forest",
+      "vote": 0
+    },
+    {
+      "family": "penguins",
+      "profile": [
+        5.327876168789581,
+        1.9459101490553132,
+        1.0986122886681098,
+        0.010402219140083217,
+        1.0,
+        0.468815993580456,
+        0.21359223300970873
+      ],
+      "receipt": "3f9d351dbe52da44b1519cc5e00a85e96fec88b970c86c328b0befc87f673944",
+      "strategy": "histogram",
+      "vote": 1
+    },
+    {
+      "family": "phoneme",
+      "profile": [
+        8.08301991917133,
+        1.6094379124341003,
+        0.6931471805599453,
+        0.0,
+        1.0,
+        0.9063890664796593,
+        0.28959555418338995
+      ],
+      "receipt": "0abe74ce58e961a0cd96255fe62850a823d7d54ff214974f5999e657eaac069a",
+      "strategy": "forest",
+      "vote": 1
+    },
+    {
+      "family": "satimage",
+      "profile": [
+        8.258681496264236,
+        3.58351893845611,
+        1.791759469228055,
+        0.0,
+        1.0,
+        0.0751045858935584,
+        0.09427609427609428
+      ],
+      "receipt": "aa2019b2129ef9c0b958c8a2aeda59bba63bf7fc08faa35a8b44525b85deb589",
+      "strategy": "forest",
+      "vote": 1
+    },
+    {
+      "family": "segmentation",
+      "profile": [
+        7.234177179749849,
+        2.9444389791664403,
+        1.9459101490553132,
+        0.0,
+        1.0,
+        0.2305964668959325,
+        0.1349206349206349
+      ],
+      "receipt": "b48e5b86216035aac3f7ea95d15a09299c2694da79792c2b2dd8ee6a9f7b3921",
+      "strategy": "histogram",
+      "vote": 1
+    },
+    {
+      "family": "sonar",
+      "profile": [
+        4.820281565605037,
+        4.0943445622221,
+        0.6931471805599453,
+        0.0,
+        1.0,
+        0.15920770607955287,
+        0.4838709677419355
+      ],
+      "receipt": "adbeff2edd52e5b4bdf291ea645204751978ae9e09952c45f263da352ddfa2e7",
+      "strategy": "forest",
+      "vote": 1
+    },
+    {
+      "family": "spambase",
+      "profile": [
+        7.91644286012226,
+        4.04305126783455,
+        0.6931471805599453,
+        0.0,
+        1.0,
+        0.5159745931497052,
+        0.4051787016776076
+      ],
+      "receipt": "46ff5f8cbbb45577846c8ebb4d5aef0058a457365a5725e1f70ac8b30472562f",
+      "strategy": "histogram",
+      "vote": 1
+    },
+    {
+      "family": "texture",
+      "profile": [
+        8.102283624480073,
+        3.6888794541139363,
+        2.3978952727983707,
+        0.0,
+        1.0,
+        0.042733215653957775,
+        0.08782556026650515
+      ],
+      "receipt": "9cb65a1f78603cc095a22abc0c4b39322e1201555c3eaffe8e87dc0f02431e2b",
+      "strategy": null,
+      "vote": 0
+    },
+    {
+      "family": "tic_tac_toe",
+      "profile": [
+        6.352629396319567,
+        2.1972245773362196,
+        0.6931471805599453,
+        0.0,
+        1.0,
+        0.9326202737689636,
+        0.3588850174216028
+      ],
+      "receipt": "0d9d67ff0635f649566ff09ce7e3143c28afeac6b4335fb238a88098bf2299b1",
+      "strategy": "histogram",
+      "vote": 1
+    },
+    {
+      "family": "vehicle",
+      "profile": [
+        6.2285110035911835,
+        2.8903717578961645,
+        1.3862943611198906,
+        0.0,
+        1.0,
+        0.16746945552947504,
+        0.23865877712031558
+      ],
+      "receipt": "f61d639cfd0c955c8787e256d8c3f6abe636ba1424db62ce64f12e2fbc4f6f91",
+      "strategy": null,
+      "vote": 0
+    }
+  ],
+  "inputs": "0d1bda1659ee6fa6acd8166b4a97d51ab63da1d6129b6f5340a813fc9a8dae21",
+  "locked": "ff9eab17ed152f65687341f4b1d6d1d96a603074d62d13e5203e5d9cc7c26c06",
+  "panels": {
+    "global-181": {
+      "action": "keep",
+      "comparison": {
+        "families": 14,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "mean": 0.0,
+        "ties": 14,
+        "wins": 0
+      },
+      "phase": "challenge",
+      "receipt": "0c0701a2ec89d02d320350f8471d2bddef47aea9d7ac517a1633f7200d317f86",
+      "scores": {
+        "uci-198": {
+          "candidate": {
+            "forecast": "fd7e1a864d84c27880df8e0f27ecb05924b61003982a1d5636ce93419c2c9045",
+            "round": "edc89f0f2d8619a50ae2893158e6379845c64eb22adee25c6b4962b78ba36b25",
+            "score": 0.8257613010160171,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "fd7e1a864d84c27880df8e0f27ecb05924b61003982a1d5636ce93419c2c9045",
+            "round": "3da75ae61ac398872c17f8d0fd9af4a7833a6848e9ab72832d7006fa4c448fa8",
+            "score": 0.8257613010160171,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-292": {
+          "candidate": {
+            "forecast": "eddbda478e6ea767b8a9e76215d402c00a0fd577b964339e1d2d048eeb29ef5e",
+            "round": "58cdb245ae1948a18cb0089f3a1b949145ccb0b6fc94994a9154d8c9cc688449",
+            "score": 0.8011191587512502,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "eddbda478e6ea767b8a9e76215d402c00a0fd577b964339e1d2d048eeb29ef5e",
+            "round": "b5c9a1b8381bdd09814be4a8e1edbedaac10a158b0d82cfa9cf5951a1811e292",
+            "score": 0.8011191587512502,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-329": {
+          "candidate": {
+            "forecast": "b35c8863aca5c2642a930b7479a5203c6b29df59e52b6f1e3ec6ca4323ea3557",
+            "round": "fcb3135f3d3581101a725c6b7f86ded9afe9add8a3a526f1c1864affbdd1c77b",
+            "score": 0.516575140964234,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "b35c8863aca5c2642a930b7479a5203c6b29df59e52b6f1e3ec6ca4323ea3557",
+            "round": "888b9212bfbbff2139a3e42ecd8ca7a3262847af7c3600073811ef8ebabb86dc",
+            "score": 0.516575140964234,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-336": {
+          "candidate": {
+            "forecast": "17961e895da80083f4490b7be452f8f26eadfefbb3b44a1e5951d4b0f7ee40d7",
+            "round": "ca4af55e426d54dd0dce7da4a80318bc2de1b0e195043320fda70889f3a5db7d",
+            "score": 0.001762742973130256,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "17961e895da80083f4490b7be452f8f26eadfefbb3b44a1e5951d4b0f7ee40d7",
+            "round": "390149d5430d47cf36f032fbad6ab471b0489c4ef96e67224c02c9e05b038f68",
+            "score": 0.001762742973130256,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-372": {
+          "candidate": {
+            "forecast": "403ce7896181fff2d2727f1cb28e37aeee5da68fbfbf82e95f1b5baa56214b19",
+            "round": "07da9e820c911bad81734a54b4f32480417d34bd7ddb8f44098c8f086d451b20",
+            "score": 0.09144456262700895,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "403ce7896181fff2d2727f1cb28e37aeee5da68fbfbf82e95f1b5baa56214b19",
+            "round": "6c51381a6bd4527d2a15bb698d8b6b503eaf9776a809c5c703997dedfadfe23f",
+            "score": 0.09144456262700895,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-451": {
+          "candidate": {
+            "forecast": "35095b274cfd998e03f77a4557ce53901499a33afabd324e40d2e7ae18941c50",
+            "round": "6fa356a5de07407bc025328535092a7aa1a057f56e5c3b6f9a004dd1d9a8f6f1",
+            "score": 0.6240627628663947,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "35095b274cfd998e03f77a4557ce53901499a33afabd324e40d2e7ae18941c50",
+            "round": "f260103f705fa3aaffff6acdf2d95be5df0bf609b3c4e6e7bef9d0f2c7a4fb31",
+            "score": 0.6240627628663947,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-519": {
+          "candidate": {
+            "forecast": "fbe095210d081294727127b40c08da94cfd6bcc2558fc19b239ff94b2305f483",
+            "round": "9d290d04b180ce09f446ad150634fca7fd753acee4629cceaacf46e134a2d009",
+            "score": 0.528854138618391,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "fbe095210d081294727127b40c08da94cfd6bcc2558fc19b239ff94b2305f483",
+            "round": "6f1d92b0efb9ebacc467dcf4560c44257d891488f32b502cf5f87323003d12e4",
+            "score": 0.528854138618391,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-563": {
+          "candidate": {
+            "forecast": "0fc63aca822bd4443cc80e459e48c4299de9c5b202a486e20366563df1200ba2",
+            "round": "096fe0b031c4a50b52b20800c24d5bd56100223c838ba22f556c4f040b8857a3",
+            "score": 0.1311527043601665,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "0fc63aca822bd4443cc80e459e48c4299de9c5b202a486e20366563df1200ba2",
+            "round": "f52f172c6b7fcc91bcb264fe59f169db8034d88fc3a38066f77b492e6f4e8879",
+            "score": 0.1311527043601665,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-571": {
+          "candidate": {
+            "forecast": "9c6eb0ba0dc4c31fa28a402edb986fac2f3ae74aaa1c3d02fca281f707425b06",
+            "round": "496a182808b04a7506e41b098fa7358d4cf4bc75a568459fe9ebc08f1144f144",
+            "score": 0.21468347541434835,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "9c6eb0ba0dc4c31fa28a402edb986fac2f3ae74aaa1c3d02fca281f707425b06",
+            "round": "9e327219c6453e6ad37725d07a615e197a01f23d39f5fbf4ce1039ed276231f0",
+            "score": 0.21468347541434835,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-572": {
+          "candidate": {
+            "forecast": "f31dd787231cae413173e8c578019353b0cb80fc58c708e2e732a0e40adc0546",
+            "round": "8b522ecb6034b13104ca8eef86aed4bfac95ea5d40e77a8a05dee1f449b40fbb",
+            "score": 0.14073190046211423,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "f31dd787231cae413173e8c578019353b0cb80fc58c708e2e732a0e40adc0546",
+            "round": "735305396855dfdb6bd98843489b796a7cb96f769c29760bc679488fde586366",
+            "score": 0.14073190046211423,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-602": {
+          "candidate": {
+            "forecast": "a8f6e46b8a6b916e707531b03634f1fbfc14be357d305361c2aecfa3cf7664a3",
+            "round": "7f6b4b64a9358db1f5d1c986fe4c625d02aa40af4fb9ee8e19207f3b64e0ede4",
+            "score": 0.1914321308775313,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "a8f6e46b8a6b916e707531b03634f1fbfc14be357d305361c2aecfa3cf7664a3",
+            "round": "d8b9fc74e4497c8cbc7a3e4e6d267e15d3d4001e2101bfe99ee2c4a27ba404e9",
+            "score": 0.1914321308775313,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-697": {
+          "candidate": {
+            "forecast": "4168b13a7e4e4143f9b905296cded08b37dabc267d9708b1bf59e243f69022b7",
+            "round": "95c61ad89e6a8ac328856c80cfce4a498d269ed0b5b50a5258bfda21c435a5cb",
+            "score": 0.835805918221692,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "4168b13a7e4e4143f9b905296cded08b37dabc267d9708b1bf59e243f69022b7",
+            "round": "ec3eec38f6bdd0d31b3731f8de32f084d21a0b8c5107fb306240d24d55e32395",
+            "score": 0.835805918221692,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-863": {
+          "candidate": {
+            "forecast": "ad8f141334b7cf6dda40bd7a3c7bd5bc4072980e3115bfe6e08c3e5b1cfe5ddd",
+            "round": "c1c2ed85efd1aecb5ebdc087857aad4dfb443c9eb13652fecc1abd19c8d80cd1",
+            "score": 0.7918177334325134,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "ad8f141334b7cf6dda40bd7a3c7bd5bc4072980e3115bfe6e08c3e5b1cfe5ddd",
+            "round": "dc3d233b2a0f1d85a8da1ad3c7c49ca524fd8d4d74f18298971392e6ea3fc99d",
+            "score": 0.7918177334325134,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-936": {
+          "candidate": {
+            "forecast": "47d09739abc3eb9579592d19475934e470e38647238c0325f1b7db586f487422",
+            "round": "be3eae9836bf124d9e1367593df6b16303ad0423cb32dee51506394ad6455275",
+            "score": 1.062461445227829,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "47d09739abc3eb9579592d19475934e470e38647238c0325f1b7db586f487422",
+            "round": "19317fec4a1b623844efe4fe95db06c854f5b2c8caff037ede5e2802652b3b0d",
+            "score": 1.062461445227829,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        }
+      }
+    },
+    "global-739": {
+      "action": "keep",
+      "comparison": {
+        "families": 14,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "mean": 0.0,
+        "ties": 14,
+        "wins": 0
+      },
+      "phase": "challenge",
+      "receipt": "e325387f88980f545f7c697b31613f146549e10c8aaede561bb324a4b08890d0",
+      "scores": {
+        "uci-198": {
+          "candidate": {
+            "forecast": "977b2506b6dcc8a4ae66e982a60590f64059368e3b3fa95695b73199c099620a",
+            "round": "6adfb18d9be5adb160f7d5b6016775673cc790d39bef033207763b34dc515d3f",
+            "score": 0.8729604213436342,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "977b2506b6dcc8a4ae66e982a60590f64059368e3b3fa95695b73199c099620a",
+            "round": "8e6e941ddcb12c50c0c927a1bed1365558e4d4edfdbbbbe08e7f8fbe05b295e9",
+            "score": 0.8729604213436342,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-292": {
+          "candidate": {
+            "forecast": "0731d2f65a62af1d207beb39ed3eea11b0a4c8998184c2156e1a7723f03b7f76",
+            "round": "9058073828bd0b70b6ce37327a593e6141d19e014a7f8c6fbcc11bdc20006f2a",
+            "score": 0.7181962806730172,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "0731d2f65a62af1d207beb39ed3eea11b0a4c8998184c2156e1a7723f03b7f76",
+            "round": "37099ea84c795b8a9d5375a1c125bd75ac44ef1525df1e592ac499014d8b551d",
+            "score": 0.7181962806730172,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-329": {
+          "candidate": {
+            "forecast": "90d3a6a43d34d3f53058bccda5eaa7d553d3b292ce9dc4e2fbb07c1ca0005a7a",
+            "round": "78367d43fdb346ec89895ac66a24ece3c8bc58a4df0b0a44f116dc136c8c39d8",
+            "score": 0.48436810449357726,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "90d3a6a43d34d3f53058bccda5eaa7d553d3b292ce9dc4e2fbb07c1ca0005a7a",
+            "round": "3acbcef3cdf29710806b597fbdc5fc867112c104b17c5def8bf1d56a976e7469",
+            "score": 0.48436810449357726,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-336": {
+          "candidate": {
+            "forecast": "cf5e7088638fa54a0dedf7d320a8a8343a903a8b880c064a24697d3352b8bfff",
+            "round": "2b5bcded50f418c30948d41055a8018f4bc640af4afd037d158bb22ac303e6ef",
+            "score": 0.04301010207990043,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "cf5e7088638fa54a0dedf7d320a8a8343a903a8b880c064a24697d3352b8bfff",
+            "round": "bdd6cee4c206e27e5c0651086c24b5ecafd9aea4f0f9b52d7a8b5dde88067bb0",
+            "score": 0.04301010207990043,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-372": {
+          "candidate": {
+            "forecast": "7703a7098771e8599b9f15d1ac309a5ef50d1e0095f2b37f7e42f10cc4bbf32c",
+            "round": "a8459063bd6bc3f3031d95ff4b230614e26f9cdf91e3a8aa4ecc09657b86f58a",
+            "score": 0.059322223000611844,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "7703a7098771e8599b9f15d1ac309a5ef50d1e0095f2b37f7e42f10cc4bbf32c",
+            "round": "9ca2ccab913883692a9da00cf0db2ef81036a5b109f15bc5fed86a4894a1a40b",
+            "score": 0.059322223000611844,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-451": {
+          "candidate": {
+            "forecast": "68b72f0a583ebcf93cfa4224bcaf9dd1e5798a1e26073c6c637311a76e1c0222",
+            "round": "f0d1f51c58c1a264219982db60489a9bbd648b0fae9ab7e94282c0c6f03346e0",
+            "score": 0.6157877597452329,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "68b72f0a583ebcf93cfa4224bcaf9dd1e5798a1e26073c6c637311a76e1c0222",
+            "round": "fa8197c83bee9d78e9f22d4b8531a837851d1ad07696f27ceda2f539b797a689",
+            "score": 0.6157877597452329,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-519": {
+          "candidate": {
+            "forecast": "4c5adf06e31fac85db57a5ac58f6019d1abf4722b0e6133de286110ed7550b56",
+            "round": "dbbd1099e556b20f07e38e887db034f1a5d200eefb784e9101023458818afc0a",
+            "score": 0.49021524906526465,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "4c5adf06e31fac85db57a5ac58f6019d1abf4722b0e6133de286110ed7550b56",
+            "round": "cf96ecac232184ef83dc5f0fd51faf0c20ef1c35583502167d22a10afadd4593",
+            "score": 0.49021524906526465,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-563": {
+          "candidate": {
+            "forecast": "cec9e132f7157a3187d94fc2fc5d68248610a05d05ac6cacdb6c7d29b13c0be8",
+            "round": "27bde3c0fd96e43a95435fc7050fd3faed87d1c51671a3f8c3cb57e12970edb5",
+            "score": 0.07245913779572025,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "cec9e132f7157a3187d94fc2fc5d68248610a05d05ac6cacdb6c7d29b13c0be8",
+            "round": "0db343b230350bc249491f24e00ec1c171bcad36ada320ee77dce78e50c9ae35",
+            "score": 0.07245913779572025,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-571": {
+          "candidate": {
+            "forecast": "687bc47911b9cf62c13f8d845c74eac98fa1230570d47af07df581c8144cb9e5",
+            "round": "bd3faee15348e1cbec7cc358e8fce7823afc0f937e39ce20b08e5cb4bfd9996c",
+            "score": 0.5451455023242151,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "687bc47911b9cf62c13f8d845c74eac98fa1230570d47af07df581c8144cb9e5",
+            "round": "1d329e8dc751563b559c737e6fd21b439a5033c77392220e3cb8098d1114c6ea",
+            "score": 0.5451455023242151,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-572": {
+          "candidate": {
+            "forecast": "3dd756a162788c7ec4c538f15d15874d7b415424ea210c4f9f9cbfb95936abc0",
+            "round": "a1dc4da1b0b4de0b4628096ccd779298a369a0adaa6bb43670250aa6632de052",
+            "score": 0.12293244835443248,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "3dd756a162788c7ec4c538f15d15874d7b415424ea210c4f9f9cbfb95936abc0",
+            "round": "2bd08f930aada6dd43a7562d03a6fd9c1437640ea3ef9b76e4101edd8fb0c754",
+            "score": 0.12293244835443248,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-602": {
+          "candidate": {
+            "forecast": "5455c66a5e6798542eb158d4f90cd9454b589fe4eb231a65c6e2066045e73836",
+            "round": "24d21fddf27a937c425f6eadc360ace1435575121b4abd5acdbfc0349fc3e558",
+            "score": 0.19806984858682494,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "5455c66a5e6798542eb158d4f90cd9454b589fe4eb231a65c6e2066045e73836",
+            "round": "478ff17ffdeaec1191f4878fa3e6f97b0a3d70f40e69a5f88d258598d988b701",
+            "score": 0.19806984858682494,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-697": {
+          "candidate": {
+            "forecast": "6134fe3f8275c50e16e041bdf476f9ae306d96b06d00ec68362a932424678476",
+            "round": "7d592037131fa7e55b96f8320c0219a27d2aafd479aacd1623d185b4b3b019a0",
+            "score": 0.8139745259420461,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "6134fe3f8275c50e16e041bdf476f9ae306d96b06d00ec68362a932424678476",
+            "round": "370e5100a2ba09740578c0798c10f53af068279a23b16f63560024be90dffe9f",
+            "score": 0.8139745259420461,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-863": {
+          "candidate": {
+            "forecast": "c8c686139d5bafd694e13b574c54870fc7fc999bfaf9f2fe11ceaa4ee14acb6a",
+            "round": "23128c9c706ed0096d9fdb74c79225ff88880f3a6e42789b465edb94f0d3bd1e",
+            "score": 0.8894589726094503,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "c8c686139d5bafd694e13b574c54870fc7fc999bfaf9f2fe11ceaa4ee14acb6a",
+            "round": "02da6606e18df398630c7c24c758c1bfa3e182369963c5746dd79cf48bbefa0b",
+            "score": 0.8894589726094503,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-936": {
+          "candidate": {
+            "forecast": "37dc778db1e8ff0af6c6096cb4161c783a0b4b7bc105e2ef59dbe58a176a45a4",
+            "round": "c3d6218276d8b7d65085c42a6c5e225cf03836eba164bd95fb01224ec50aa92d",
+            "score": 1.0127316803383506,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "37dc778db1e8ff0af6c6096cb4161c783a0b4b7bc105e2ef59dbe58a176a45a4",
+            "round": "503c6efabe54679da2be061147dae45d1a7e9223750ab522431d40195c70fabc",
+            "score": 1.0127316803383506,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        }
+      }
+    },
+    "local-181": {
+      "action": "keep",
+      "comparison": {
+        "families": 14,
+        "interval": [
+          -0.19664998630778627,
+          0.0
+        ],
+        "losses": 1,
+        "mean": -0.06554999543592875,
+        "ties": 13,
+        "wins": 0
+      },
+      "phase": "challenge",
+      "receipt": "1278512ab91c9fe33ea1a8704ba7fa487759f375f9f03f2923be753791fb63b6",
+      "scores": {
+        "uci-198": {
+          "candidate": {
+            "forecast": "fd7e1a864d84c27880df8e0f27ecb05924b61003982a1d5636ce93419c2c9045",
+            "round": "87b9275c7770c09d6a09c96d49ac9c9cae2fcbed8789aa78d4089f8455b13b35",
+            "score": 0.8257613010160171,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "fd7e1a864d84c27880df8e0f27ecb05924b61003982a1d5636ce93419c2c9045",
+            "round": "08089d2d0037999707c5506a9199228da747128bc44cda0f7e1485c0c86ca2ab",
+            "score": 0.8257613010160171,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-292": {
+          "candidate": {
+            "forecast": "eddbda478e6ea767b8a9e76215d402c00a0fd577b964339e1d2d048eeb29ef5e",
+            "round": "8e409ed8cebf3b1bc525a8eeb7715960892df15d92f8e1acb4a7ce31a15ba30a",
+            "score": 0.8011191587512502,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "eddbda478e6ea767b8a9e76215d402c00a0fd577b964339e1d2d048eeb29ef5e",
+            "round": "30d6f856d9b373aedbb87ba5a99cdfd8db73b1c47b4645da10c5f159cb5eb7fa",
+            "score": 0.8011191587512502,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-329": {
+          "candidate": {
+            "forecast": "b35c8863aca5c2642a930b7479a5203c6b29df59e52b6f1e3ec6ca4323ea3557",
+            "round": "c463ebf25f5a7f4915d378f9155b496e71004595c36bdf4130594499111c61e4",
+            "score": 0.516575140964234,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "b35c8863aca5c2642a930b7479a5203c6b29df59e52b6f1e3ec6ca4323ea3557",
+            "round": "fde2f69b68c305e2d01f7fe7341b2b559ed891f4ac6ddc5eefdee131f825d505",
+            "score": 0.516575140964234,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-336": {
+          "candidate": {
+            "forecast": "798ebdf308179ec8ef6f949efdbe841d93930090b0bada7d5c001d0f15bfa63d",
+            "round": "8f42d5ad90aca16318f401fa88ce764ad3ca6e6d9d0a53974a9d9b75ea683207",
+            "score": 0.021418488512188937,
+            "selected": "native",
+            "strategies": [
+              "forest"
+            ]
+          },
+          "reference": {
+            "forecast": "17961e895da80083f4490b7be452f8f26eadfefbb3b44a1e5951d4b0f7ee40d7",
+            "round": "6c24257d2b37fc3e2478563d9a3db0cb2bfd4b683deaf52cb6085cd8b46454bc",
+            "score": 0.001762742973130256,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-372": {
+          "candidate": {
+            "forecast": "403ce7896181fff2d2727f1cb28e37aeee5da68fbfbf82e95f1b5baa56214b19",
+            "round": "dfb9fb4486026627c3c89afbc341bf4ac5f798b5e4c7350254d38b2685c45300",
+            "score": 0.09144456262700895,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "403ce7896181fff2d2727f1cb28e37aeee5da68fbfbf82e95f1b5baa56214b19",
+            "round": "7d67825adc6cb8dca0dc32820cbfdd9236932be58f3049a447a918cf35514cd5",
+            "score": 0.09144456262700895,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-451": {
+          "candidate": {
+            "forecast": "35095b274cfd998e03f77a4557ce53901499a33afabd324e40d2e7ae18941c50",
+            "round": "5622eb3aa6a19b6c2b97d1747b1ea2d604edfe9ed2c01de12fbaca140028507a",
+            "score": 0.6240627628663947,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "35095b274cfd998e03f77a4557ce53901499a33afabd324e40d2e7ae18941c50",
+            "round": "48d790d5ec20ff0ab262ceebda7a55dc71e9361b6f1bf6238373f74a507f6060",
+            "score": 0.6240627628663947,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-519": {
+          "candidate": {
+            "forecast": "fbe095210d081294727127b40c08da94cfd6bcc2558fc19b239ff94b2305f483",
+            "round": "be9793ba8abc1223aebaed23e6682ba987e363bf4f15d63c6ca04b62a5ecae6d",
+            "score": 0.528854138618391,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "fbe095210d081294727127b40c08da94cfd6bcc2558fc19b239ff94b2305f483",
+            "round": "26f42c3c40507b2ce631c57cb59d7e058aa26e4e37ab898da3b04bdf0ddf1b43",
+            "score": 0.528854138618391,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-563": {
+          "candidate": {
+            "forecast": "0fc63aca822bd4443cc80e459e48c4299de9c5b202a486e20366563df1200ba2",
+            "round": "e4fc9ff4f82bc062308f697682073075fd75129346b2106356d5b5a7ceada408",
+            "score": 0.1311527043601665,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "0fc63aca822bd4443cc80e459e48c4299de9c5b202a486e20366563df1200ba2",
+            "round": "22ff1c17bf9c24e77b9ad21c1502c720e1ce599640723d3d9c322528c431c7a1",
+            "score": 0.1311527043601665,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-571": {
+          "candidate": {
+            "forecast": "9c6eb0ba0dc4c31fa28a402edb986fac2f3ae74aaa1c3d02fca281f707425b06",
+            "round": "029ad3b1c5472e426599d5960db9f0dd9d336d62bc7dbf8063ff3475bb21db29",
+            "score": 0.21468347541434835,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "9c6eb0ba0dc4c31fa28a402edb986fac2f3ae74aaa1c3d02fca281f707425b06",
+            "round": "608222b86b6e440a8a115f5ae4877f8ca14ac7df3ba07de35a1008f92f501f32",
+            "score": 0.21468347541434835,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-572": {
+          "candidate": {
+            "forecast": "f31dd787231cae413173e8c578019353b0cb80fc58c708e2e732a0e40adc0546",
+            "round": "709af7e55546029dda41272cd0382940335c288bb0d5b238278981b9a8656955",
+            "score": 0.14073190046211423,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "f31dd787231cae413173e8c578019353b0cb80fc58c708e2e732a0e40adc0546",
+            "round": "ec3a1490452398b85650a5d253f42416d909ed66b2d00bc04df2f1cebcf39b14",
+            "score": 0.14073190046211423,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-602": {
+          "candidate": {
+            "forecast": "a8f6e46b8a6b916e707531b03634f1fbfc14be357d305361c2aecfa3cf7664a3",
+            "round": "5a3b2f1651e2fff7d51fa912ae5470ab2602b793155c508fbf5c892a7fc2a532",
+            "score": 0.1914321308775313,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "a8f6e46b8a6b916e707531b03634f1fbfc14be357d305361c2aecfa3cf7664a3",
+            "round": "0fd7e4cc355fb6b0d4ae94069b943079ab91b2d852edfd7c5277af1f03096799",
+            "score": 0.1914321308775313,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-697": {
+          "candidate": {
+            "forecast": "4168b13a7e4e4143f9b905296cded08b37dabc267d9708b1bf59e243f69022b7",
+            "round": "d7d257f7be487844b7daf390f514eb1fef098cbecd7dc954791f72acf3a009d9",
+            "score": 0.835805918221692,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "4168b13a7e4e4143f9b905296cded08b37dabc267d9708b1bf59e243f69022b7",
+            "round": "0091c1a7b7b185fc9fa2f2cb5ff456d206109c381c4fd1304c315c9b8dc0eece",
+            "score": 0.835805918221692,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-863": {
+          "candidate": {
+            "forecast": "ad8f141334b7cf6dda40bd7a3c7bd5bc4072980e3115bfe6e08c3e5b1cfe5ddd",
+            "round": "a3366e042ac1e41a81342604d8b7cc826e7778afac25258e2b3964ee29c5b32d",
+            "score": 0.7918177334325134,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "ad8f141334b7cf6dda40bd7a3c7bd5bc4072980e3115bfe6e08c3e5b1cfe5ddd",
+            "round": "69750a74de3a5a9d4a26d0cff9772b80ead07d9634ca5a0b85dca047c968b1fd",
+            "score": 0.7918177334325134,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-936": {
+          "candidate": {
+            "forecast": "47d09739abc3eb9579592d19475934e470e38647238c0325f1b7db586f487422",
+            "round": "09910525e9abd4a0d3613baf7c118f22a6098c62b6fcb07b7e4fa990219c1a31",
+            "score": 1.062461445227829,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "47d09739abc3eb9579592d19475934e470e38647238c0325f1b7db586f487422",
+            "round": "25a2041e7adeb12c90c4e454e4b938fdc5b4431031f207d60674711b5fb3e044",
+            "score": 1.062461445227829,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        }
+      }
+    },
+    "local-739": {
+      "action": "keep",
+      "comparison": {
+        "families": 14,
+        "interval": [
+          0.0,
+          0.06593887396093154
+        ],
+        "losses": 0,
+        "mean": 0.021979624653643844,
+        "ties": 13,
+        "wins": 1
+      },
+      "phase": "challenge",
+      "receipt": "18cb9c0cf40fd3a7e0a98af7de36dc62118d20d5ee6d3685ea6f1c7dd4256d9e",
+      "scores": {
+        "uci-198": {
+          "candidate": {
+            "forecast": "977b2506b6dcc8a4ae66e982a60590f64059368e3b3fa95695b73199c099620a",
+            "round": "78dfd40f258b37abaa0efb38f91bf07f5c3c77132aa425f4dd12f2bdf16e13c6",
+            "score": 0.8729604213436342,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "977b2506b6dcc8a4ae66e982a60590f64059368e3b3fa95695b73199c099620a",
+            "round": "3ac8e3ac8851f20e58af19ea3424d561928ad648f8e1fb8b1e0f60d9f8f465f9",
+            "score": 0.8729604213436342,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-292": {
+          "candidate": {
+            "forecast": "0731d2f65a62af1d207beb39ed3eea11b0a4c8998184c2156e1a7723f03b7f76",
+            "round": "0215ba1b1c1b1a2ef122e82f9b036406afd98e23e72f3847c3eff4003b719b39",
+            "score": 0.7181962806730172,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "0731d2f65a62af1d207beb39ed3eea11b0a4c8998184c2156e1a7723f03b7f76",
+            "round": "866252053dffa1800f7e3a640f1ce22b46570688ff7f7601a9cd74a4e729c109",
+            "score": 0.7181962806730172,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-329": {
+          "candidate": {
+            "forecast": "90d3a6a43d34d3f53058bccda5eaa7d553d3b292ce9dc4e2fbb07c1ca0005a7a",
+            "round": "607bbd0974461ecf7f50f98b27bae8b4e19c56b3eb3e11a800ac9da17fb32aee",
+            "score": 0.48436810449357726,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "90d3a6a43d34d3f53058bccda5eaa7d553d3b292ce9dc4e2fbb07c1ca0005a7a",
+            "round": "6b44f012ef7b00daf633617b8309a8c8880f0e0e4c76d0f2fcbe7eea1c6a12ba",
+            "score": 0.48436810449357726,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-336": {
+          "candidate": {
+            "forecast": "f13b4113c397aa63b91c2c24d601d8e21e253d8776128ac26f617cb9fce82e1f",
+            "round": "7ed2f95ec1e8678a13b3c4b4ef690562a4f04b2f0c3bb9fedda9c72920fb0543",
+            "score": 0.02977525947946478,
+            "selected": "forest",
+            "strategies": [
+              "forest"
+            ]
+          },
+          "reference": {
+            "forecast": "cf5e7088638fa54a0dedf7d320a8a8343a903a8b880c064a24697d3352b8bfff",
+            "round": "7c3eebd6a09547b44d255d65bc07af945e8b583f67c01715e1f2abe725a53bf2",
+            "score": 0.04301010207990043,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-372": {
+          "candidate": {
+            "forecast": "7703a7098771e8599b9f15d1ac309a5ef50d1e0095f2b37f7e42f10cc4bbf32c",
+            "round": "0acb4698f58e39b60818de4238b4195af7b3b8221a722c5d4d6dbbdcc0abcbbc",
+            "score": 0.059322223000611844,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "7703a7098771e8599b9f15d1ac309a5ef50d1e0095f2b37f7e42f10cc4bbf32c",
+            "round": "5c1f093a5aa5d1caf06870d2ab70cefc4db649be4f0d75d754eefcf2b5a0c313",
+            "score": 0.059322223000611844,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-451": {
+          "candidate": {
+            "forecast": "68b72f0a583ebcf93cfa4224bcaf9dd1e5798a1e26073c6c637311a76e1c0222",
+            "round": "6e6b499e2c01d4ea4894d03fbc20e70aa5972c60f2eecfc03cd8442ff1ad070b",
+            "score": 0.6157877597452329,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "68b72f0a583ebcf93cfa4224bcaf9dd1e5798a1e26073c6c637311a76e1c0222",
+            "round": "c4830fffadb76ed7961fd32cf3179c21894d536bcb51f84fd425158e9cd56ca6",
+            "score": 0.6157877597452329,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-519": {
+          "candidate": {
+            "forecast": "4c5adf06e31fac85db57a5ac58f6019d1abf4722b0e6133de286110ed7550b56",
+            "round": "3f064b41845b2ce81d4cb48cac631e105352b785a05c436d6f216400a3f21878",
+            "score": 0.49021524906526465,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "4c5adf06e31fac85db57a5ac58f6019d1abf4722b0e6133de286110ed7550b56",
+            "round": "81a847f04d5bc1b33f917d7c6f455e80a764f2a682f429bd6054eb69eb2e705a",
+            "score": 0.49021524906526465,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-563": {
+          "candidate": {
+            "forecast": "cec9e132f7157a3187d94fc2fc5d68248610a05d05ac6cacdb6c7d29b13c0be8",
+            "round": "f7e7a9e045a2e6d037e767ce7197619e979276f32506d9a0cc0efe20303125b1",
+            "score": 0.07245913779572025,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "cec9e132f7157a3187d94fc2fc5d68248610a05d05ac6cacdb6c7d29b13c0be8",
+            "round": "57eb06bba9d70839860d47b0b5025592116f8435d3f81b4c854453a296f48f53",
+            "score": 0.07245913779572025,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-571": {
+          "candidate": {
+            "forecast": "687bc47911b9cf62c13f8d845c74eac98fa1230570d47af07df581c8144cb9e5",
+            "round": "a13f1e96676ba59ba105e282f25825c5d4e0a3d1772ba0ee070495be5476b128",
+            "score": 0.5451455023242151,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "687bc47911b9cf62c13f8d845c74eac98fa1230570d47af07df581c8144cb9e5",
+            "round": "680a828a433d7137099fd163d410ee8e2ad7a5f0ed8d567a9f32a0e2a98119a2",
+            "score": 0.5451455023242151,
+            "selected": "histogram",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-572": {
+          "candidate": {
+            "forecast": "3dd756a162788c7ec4c538f15d15874d7b415424ea210c4f9f9cbfb95936abc0",
+            "round": "1a4e7ab13bc114955dafca25676e24f3352d03de633c200cbec5ebd7a8e6d0d0",
+            "score": 0.12293244835443248,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "3dd756a162788c7ec4c538f15d15874d7b415424ea210c4f9f9cbfb95936abc0",
+            "round": "d608550959d5c295d801e4a17a34766e637bf57dc4fc415e349a996c2860d6af",
+            "score": 0.12293244835443248,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-602": {
+          "candidate": {
+            "forecast": "5455c66a5e6798542eb158d4f90cd9454b589fe4eb231a65c6e2066045e73836",
+            "round": "e68b025783e2dcafcf911bae2f2adf3791d9c35a14ff0db9b0f57125cd1f0e72",
+            "score": 0.19806984858682494,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "5455c66a5e6798542eb158d4f90cd9454b589fe4eb231a65c6e2066045e73836",
+            "round": "1043e69334c098e03bd3e006c575345b4505ee3904d3ae219f06ef3ff014fdfa",
+            "score": 0.19806984858682494,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-697": {
+          "candidate": {
+            "forecast": "6134fe3f8275c50e16e041bdf476f9ae306d96b06d00ec68362a932424678476",
+            "round": "fc1a11c63154429edbfc9390a07f197b708fe7c8f40ace098c0a27b80d97a1f5",
+            "score": 0.8139745259420461,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "6134fe3f8275c50e16e041bdf476f9ae306d96b06d00ec68362a932424678476",
+            "round": "6ea29cbebcd7651acd1491895ca20d601cffa42bac6db129404070960b11605a",
+            "score": 0.8139745259420461,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-863": {
+          "candidate": {
+            "forecast": "c8c686139d5bafd694e13b574c54870fc7fc999bfaf9f2fe11ceaa4ee14acb6a",
+            "round": "33821078c1deb9f83d0920d74fe88089ed7b7a77a0222154b2600ed387b46c85",
+            "score": 0.8894589726094503,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "c8c686139d5bafd694e13b574c54870fc7fc999bfaf9f2fe11ceaa4ee14acb6a",
+            "round": "c6cc855368fc4fb3dbcd168cffdfac057b351a083e80b6353f91ee3a6a31a11b",
+            "score": 0.8894589726094503,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        },
+        "uci-936": {
+          "candidate": {
+            "forecast": "37dc778db1e8ff0af6c6096cb4161c783a0b4b7bc105e2ef59dbe58a176a45a4",
+            "round": "6c54eb4a24c553dbc930aa1a76e4918a3d3d5d4d9281247dad75f963ed097c45",
+            "score": 1.0127316803383506,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          },
+          "reference": {
+            "forecast": "37dc778db1e8ff0af6c6096cb4161c783a0b4b7bc105e2ef59dbe58a176a45a4",
+            "round": "58a341f2c500392cc53c78c2c333e58714ecd9b6ffa8bb3eb65e8fa18bb35764",
+            "score": 1.0127316803383506,
+            "selected": "native",
+            "strategies": [
+              "histogram"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "schema": "rigorml.history/1"
+}

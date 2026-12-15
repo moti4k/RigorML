@@ -1,0 +1,3 @@
+# Follow-up after inspecting both initial splits
+
+FLAML spent every one of the first four trials on LightGBM. Its total CPU charge was around one tenth of the independent arm. Repeat its search with a cap of 40 iterations, preserving its original four allowed learners, rows, transformations, thread limit, seed and output floor. Reuse the original RigorML predictions. Freeze every new prediction before opening the follow-up scores. Show both seeds, CPU charges and per-learner counts. This is a retrospective sensitivity check. The new cap is a workload diagnostic, not a matched-time trial or a new primary study.

@@ -148,6 +148,24 @@ python -m rigorml studio serve --peer my-linux-host
 
 The opt-in probe sends the bundled [host sampler](ml_system/studio/probe.py) to `python3 -` over an existing SSH connection with strict host-key checking. It reads machine counters only, including a Linux fallback without psutil. It does not install software or submit jobs remotely. To supervise training on a second machine, run its own Studio there and forward the same loopback port using `ssh -N -L 8765:127.0.0.1:8765 my-linux-host` from your laptop. Use an unused port on both ends. Never expose the dashboard on a public interface. Loopback, same-origin checks and a per-session control token assume a trusted local user. They do not authenticate other local processes.
 
+### Checkpointed training
+
+The [recovery example](examples/studio/recover.py) trains a digit classifier with momentum. Install Studio dependencies first. Use a fresh private directory and retain the registration hash. The commands below pause after four epochs and resume from the fifth. The second command can also run under `studio run` like any trusted foreground trainer.
+
+```bash
+dir=$(mktemp -d)
+job="$dir/classifier"
+key=$(python -m examples.studio.recover register "$job")
+python -m examples.studio.recover train "$job" "$key" 4
+python -m examples.studio.recover train "$job" "$key"
+```
+
+For a stronger check, `python -m benchmarks.system.auto.recovery` runs a continuous fit and deliberately terminates its own second trainer during epoch five. It clears the derived feature cache, restores epoch four and compares optimizer state, random stream, weights, validation probabilities and the entire score history. On macOS and Linux, all 12 epochs matched the uninterrupted run on the same host. Reopening the completed job added no steps.
+
+[Use the Python helper](ml_system/studio/recovery.py) for your own program. Register its code and input files, versions, configuration, step count and byte limits. Each callback receives the committed state, one-based index and a session. Return all state needed to reproduce the next step as bytes, plus a finite metric. Keep external effects outside the callback. A retry can repeat an unfinished step. Never deserialize untrusted model data.
+
+Only the latest committed checkpoint is retained. The private SQLite database stores every committed score and limits state and derived payload bytes separately. Database overhead, journals, temporary allocations and unrelated files need additional room. Clearing this job's cache preserves its checkpoint. The time limit applies to each invocation and the RAM monitor is cooperative. Studio telemetry follows the commit, so consult the saved score history if a worker exits between writes. Use the same code and environment on a local filesystem. Arbitrary trainers must supply their own recovery logic.
+
 ## Studies 08–11
 
 Launch the current checkout or build a [local offline recording](benchmarks/system/studio/preview.py). Under **Studies**, change the context in study 08 to compare the same 30 datasets with the independent solver. Expand the table for exact accuracies. In studies 09 and 10 the asterisk marks the development choice, including the case where that choice lost on later weeks. Study 11 compares exchange timestamps to message arrival on eight later asset-days. Read the [protocol and limitations](benchmarks/system/auto/STUDIES.md). The older v1.8.0 download predates these studies.

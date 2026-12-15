@@ -1,0 +1,234 @@
+{
+  "initial": "85f64ee96d1519809b6d6e77187672a031c3e9bb1b4e24c51bd78ad4423b7fff",
+  "locked": "022b5fe9097e489cb54bdddd41da98f36df5423831e02360459234036df20d3b",
+  "runs": {
+    "109-181": {
+      "best_iteration": 30,
+      "cpu": 0.12479727499999993,
+      "forecast": "924214a11b10bcc39c2c3c31a1b169c603ba2eb6f1e2de99de55412bc824cb9b",
+      "iterations": {
+        "extra_tree": 2,
+        "lgbm": 23,
+        "lrl2": 9,
+        "rf": 6
+      },
+      "loss": 0.023946719366944678,
+      "seconds": 0.12537551764398813,
+      "selected": "lgbm"
+    },
+    "109-739": {
+      "best_iteration": 21,
+      "cpu": 0.11246816400000004,
+      "forecast": "952cc8f0e3b4ebc8aee78b53dfd1f8bbf4a2daca5d43e392e89f622ea5d33cf1",
+      "iterations": {
+        "extra_tree": 4,
+        "lgbm": 11,
+        "lrl2": 19,
+        "rf": 6
+      },
+      "loss": 0.16294187749277686,
+      "seconds": 0.1129830265417695,
+      "selected": "lrl2"
+    },
+    "17-181": {
+      "best_iteration": 11,
+      "cpu": 0.16260598599999998,
+      "forecast": "f9b3405d9484684c0d807328e8d9ef5e79536d2e5c3d3d117aadc75a0dceba0c",
+      "iterations": {
+        "extra_tree": 4,
+        "lgbm": 17,
+        "lrl2": 14,
+        "rf": 5
+      },
+      "loss": 0.054585696112074936,
+      "seconds": 0.16323594190180302,
+      "selected": "lrl2"
+    },
+    "17-739": {
+      "best_iteration": 17,
+      "cpu": 0.15094329500000025,
+      "forecast": "b02dd34204a25d261f4a657bc25a86d769865748e653fe2ef1e77670f534cc52",
+      "iterations": {
+        "extra_tree": 7,
+        "lgbm": 11,
+        "lrl2": 15,
+        "rf": 7
+      },
+      "loss": 0.18177998494693942,
+      "seconds": 0.15161437634378672,
+      "selected": "lrl2"
+    },
+    "267-181": {
+      "best_iteration": 31,
+      "cpu": 0.15054307599999994,
+      "forecast": "ce3a9a537da7e9802f42e7313a0ec10e55164268396c2ad481ddca5589e6aada",
+      "iterations": {
+        "extra_tree": 2,
+        "lgbm": 16,
+        "lrl2": 12,
+        "rf": 10
+      },
+      "loss": 0.004965640234481264,
+      "seconds": 0.15134030301123857,
+      "selected": "lgbm"
+    },
+    "267-739": {
+      "best_iteration": 20,
+      "cpu": 0.1339575919999998,
+      "forecast": "65da5aa53cb4ce47038aa4f556ee5bfcc65203947f0ddc8102cd98495e51d427",
+      "iterations": {
+        "extra_tree": 6,
+        "lgbm": 7,
+        "lrl2": 20,
+        "rf": 7
+      },
+      "loss": 0.03348696394971233,
+      "seconds": 0.1346769193187356,
+      "selected": "lrl2"
+    },
+    "30-181": {
+      "best_iteration": 7,
+      "cpu": 0.157090744,
+      "forecast": "7d6814873d1d22dcc26c6ef040f75b9d62a886437dd0422fae9dacef5d7d8489",
+      "iterations": {
+        "extra_tree": 5,
+        "lgbm": 21,
+        "lrl2": 3,
+        "rf": 11
+      },
+      "loss": 0.8946646329915752,
+      "seconds": 0.157886054366827,
+      "selected": "lgbm"
+    },
+    "30-739": {
+      "best_iteration": 7,
+      "cpu": 0.1775312729999996,
+      "forecast": "90d3ae7df9ec5fffa03d17407942267c583d6fa3796d9b0d19f6ab14d8c18719",
+      "iterations": {
+        "extra_tree": 7,
+        "lgbm": 18,
+        "lrl2": 2,
+        "rf": 13
+      },
+      "loss": 0.9120697566792864,
+      "seconds": 0.17851125076413155,
+      "selected": "lgbm"
+    },
+    "471-181": {
+      "best_iteration": 39,
+      "cpu": 2.2139836969999998,
+      "forecast": "4420b4cd7d1b5023dcb8ef1fcaf91e176fb085a9e2cb72e9efe44e7f09bdc670",
+      "iterations": {
+        "extra_tree": 4,
+        "lgbm": 31,
+        "lrl2": 3,
+        "rf": 2
+      },
+      "loss": 0.13313636274128868,
+      "seconds": 2.223066622391343,
+      "selected": "lgbm"
+    },
+    "471-739": {
+      "best_iteration": 24,
+      "cpu": 1.4177685489999998,
+      "forecast": "20ba6a23385dc5577540ed2e8392ad2960a17f874a866e986d88b09a927ae5c1",
+      "iterations": {
+        "extra_tree": 3,
+        "lgbm": 27,
+        "lrl2": 3,
+        "rf": 7
+      },
+      "loss": 0.13976251104166215,
+      "seconds": 1.4236652664840221,
+      "selected": "lgbm"
+    },
+    "545-181": {
+      "best_iteration": 20,
+      "cpu": 0.17892445099999943,
+      "forecast": "e04741796c1e0329f3c159e8885104d1be722ef15f95b5916ed099b1189d02fb",
+      "iterations": {
+        "extra_tree": 9,
+        "lgbm": 8,
+        "lrl2": 21,
+        "rf": 2
+      },
+      "loss": 0.16212441716865816,
+      "seconds": 0.17985753808170557,
+      "selected": "lrl2"
+    },
+    "545-739": {
+      "best_iteration": 36,
+      "cpu": 0.21756087300000004,
+      "forecast": "d4c3f3e0dd75ea033059bf808d6b78877d199b19125e39c884db7dca5bca132b",
+      "iterations": {
+        "extra_tree": 11,
+        "lgbm": 9,
+        "lrl2": 15,
+        "rf": 5
+      },
+      "loss": 0.16046656890166444,
+      "seconds": 0.2187339374795556,
+      "selected": "lrl2"
+    },
+    "73-181": {
+      "best_iteration": 21,
+      "cpu": 0.3871894420000004,
+      "forecast": "05055fd9aaf57ed76b4c24f4d2bb832394656ec772f81bf6df155dee76ae6d75",
+      "iterations": {
+        "extra_tree": 2,
+        "lgbm": 16,
+        "lrl2": 18,
+        "rf": 4
+      },
+      "loss": 0.00028525866273611787,
+      "seconds": 0.38900926895439625,
+      "selected": "lrl2"
+    },
+    "73-739": {
+      "best_iteration": 29,
+      "cpu": 0.5405382320000003,
+      "forecast": "a107bd7d022a25bbb56354f0b3f9a7190d076ee1a6afc077dcaab3ad7d1a9c26",
+      "iterations": {
+        "extra_tree": 15,
+        "lgbm": 15,
+        "lrl2": 7,
+        "rf": 3
+      },
+      "loss": 9.999994999391886e-07,
+      "seconds": 0.54312395863235,
+      "selected": "extra_tree"
+    },
+    "850-181": {
+      "best_iteration": 37,
+      "cpu": 0.13185472800000042,
+      "forecast": "c2d6fac73de95d5721addc4a2d9660d07e0b1c239effc8249f1bdcb2d50c9937",
+      "iterations": {
+        "extra_tree": 3,
+        "lgbm": 23,
+        "lrl2": 7,
+        "rf": 7
+      },
+      "loss": 0.2505960558437942,
+      "seconds": 0.13258453458547592,
+      "selected": "lgbm"
+    },
+    "850-739": {
+      "best_iteration": 21,
+      "cpu": 0.14154491299999883,
+      "forecast": "4a75008fe3d43e7a294686c22d5cf8da73bb2029b43c669e87047eb181e27058",
+      "iterations": {
+        "extra_tree": 8,
+        "lgbm": 12,
+        "lrl2": 12,
+        "rf": 8
+      },
+      "loss": 0.39927110772149466,
+      "seconds": 0.1423299191519618,
+      "selected": "lrl2"
+    }
+  },
+  "source": {
+    "adapter": "31c943d67b27c9fb275e91cf11c9599a8a323daab3d5ad0cdafb3321557ad29a",
+    "protocol": "d6ae93251cbcf45fbdf0475997488c48b8da3a884ad80b368f2c6f6c7ced5fdf"
+  }
+}

@@ -99,6 +99,18 @@ The 43 outcomes outside the fit target deciles had RMSE 0.91786 for the selected
 
 [Replay on eight asset-days](receipt/README.md) · A fixed BTC and ETH queue rule had a positive midpoint move on each file. With displayed spreads and assumed fees its mean result was −0.28748 bp per matched clock. Ignoring arrival would have changed 233 actions on common histories. Inspect the stale-signal control and the cases without measurable exits before drawing conclusions.
 
+## 5 · Does task history improve the next fit?
+
+[Transfer experiment](history/README.md) · On 14 new tables, the nearest historical tasks changed one choice. Its effect reversed with the split. RigorML kept the independent schedule. The full four-model comparison costs more and includes failures.
+
+## 6 · When could a passive order trade?
+
+[Quotes and aggregate trades](passive/README.md) · Estimated opportunities fell from 14,191 to 63 when the threshold included displayed depth. The primary probability check split between BTC and ETH and had four positive events. The test does not measure actual fills.
+
+## 7 · What happens when AutoML gets more time?
+
+[Eight other tables and FLAML](history/comparator/README.md) · Four iterations gave a very cheap baseline. With forty iterations the comparison reversed. Inspect both budgets and the per-task losses.
+
 ## Reproduce
 
 From the repository root, recompute the comparisons in the core environment without running any candidate code.

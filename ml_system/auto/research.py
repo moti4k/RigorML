@@ -3,7 +3,7 @@
 import json
 from functools import wraps
 import sqlite3
-from . import lessons
+from . import lessons, memory
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import numpy as np
@@ -32,13 +32,28 @@ def version():
     return dict(
         research=sha(__file__),
         lessons=sha(lessons.__file__),
+        scheduling=sha(memory.__file__),
         inquiry=sha(inquiry.__file__),
         lenses=sha(strategies.__file__),
         grader=engine.sources(),
     )
 
 
-def start(root, data, card, control, *, mode="offline", topic=None, exclude=(), field=None, prior=()):
+def start(
+    root,
+    data,
+    card,
+    control,
+    *,
+    mode="offline",
+    topic=None,
+    exclude=(),
+    field=None,
+    prior=(),
+    registry=None,
+    arm="active",
+    order=(),
+):
     if root.exists():
         raise ValueError("Use a new research directory")
     digest = sha(data)
@@ -47,7 +62,12 @@ def start(root, data, card, control, *, mode="offline", topic=None, exclude=(), 
         raise ValueError("Reserve at least two forecasts")
     name, _, source = engine.native(control, d)
     manifest = dict(
-        schema="rigorml.research/1", card=card, data=digest, version=version(), control=name, native=source
+        schema="rigorml.research/1",
+        card=card,
+        data=digest,
+        version=version(),
+        control=name,
+        native=source,
     )
     # Pin the independent proposal before reading any evidence.
     root.parent.mkdir(parents=True, exist_ok=True)
@@ -55,14 +75,37 @@ def start(root, data, card, control, *, mode="offline", topic=None, exclude=(), 
         folder = Path(tmp) / "run"
         folder.mkdir(mode=0o700)
         key = save(folder / "control.json", manifest)
-        if mode == "blind" and prior:
-            raise ValueError("Blind mode excludes prior experiments")
+        if (mode == "blind" and (prior or registry)) or (registry and prior):
+            raise ValueError(
+                "Blind mode excludes history. Use one memory mechanism at a time."
+            )
+        if arm != "active" and (mode != "offline" or field):
+            raise ValueError(
+                "Run paired scheduling trials offline without external readings"
+            )
         priorities = (
-            lessons.summarize(prior, card, [*card.get("exclude", []), *exclude], digest) if prior else []
+            lessons.summarize(prior, card, [*card.get("exclude", []), *exclude], digest)
+            if prior
+            else []
         )
         context = inquiry.evidence(card, d, mode, topic, exclude, field)
         context["advisory_history"] = priorities
-        if sha(data) != digest or engine.native(control, d)[2] != source or manifest["version"] != version():
+        context["schedule"] = memory.schedule(
+            card,
+            d,
+            context["fit"],
+            digest,
+            registry=registry,
+            arm=arm,
+            order=order,
+            skip=exclude,
+            priors=bool(prior),
+        )
+        if (
+            sha(data) != digest
+            or engine.native(control, d)[2] != source
+            or manifest["version"] != version()
+        ):
             raise ValueError("Inputs changed during discovery")
         token = save(folder / "plan.json", dict(native=key, context=context))
         folder.rename(root)
@@ -71,6 +114,7 @@ def start(root, data, card, control, *, mode="offline", topic=None, exclude=(), 
         control=name,
         mode=mode,
         experiments=context["experiments"],
+        schedule=context["schedule"],
         library=[r["id"] for r in context["library"]],
         lookups={k: v["status"] for k, v in context["leads"].items()},
     )
@@ -108,8 +152,15 @@ def develop(root, data, expected, entries, ideas, *, field=None, topic=None):
     known = history[-1][2]["external"] if history else {name: task["native"]}
     previous = history[-1][1]["ideas"] if history else {}
     names = {entry[0] for entry in entries}
-    if not set(known) <= names or not isinstance(ideas, dict) or not ideas or set(ideas) != names - {name}:
-        raise ValueError("Resubmit all original entries and one proposal per challenger")
+    if (
+        not set(known) <= names
+        or not isinstance(ideas, dict)
+        or not ideas
+        or set(ideas) != names - {name}
+    ):
+        raise ValueError(
+            "Resubmit all original entries and one proposal per challenger"
+        )
     if any(ideas[k] != v for k, v in previous.items()) or not names - set(known):
         raise ValueError("Keep earlier proposals and add at least one new forecast")
     permitted = {r["id"] for r in ctx["library"] + ctx["readings"]}
@@ -120,13 +171,22 @@ def develop(root, data, expected, entries, ideas, *, field=None, topic=None):
         permitted.update(r["id"] for r in previous_round["review"].get("readings", []))
     for k, item in ideas.items():
         if not isinstance(item, dict) or not all(
-            isinstance(item.get(s), str) and item[s].strip() for s in ["strategy", "change", "reject"]
+            isinstance(item.get(s), str) and item[s].strip()
+            for s in ["strategy", "change", "reject"]
         ):
             raise ValueError("Provide a strategy, change and refutation test")
         ids = item.get("sources", [])
-        if not isinstance(ids, list) or not all(isinstance(s, str) and s in permitted for s in ids):
-            raise ValueError("Unknown evidence. Register a reading or use an original proposal")
-        if history and k not in previous and not str(item.get("response") or "").strip():
+        if not isinstance(ids, list) or not all(
+            isinstance(s, str) and s in permitted for s in ids
+        ):
+            raise ValueError(
+                "Unknown evidence. Register a reading or use an original proposal"
+            )
+        if (
+            history
+            and k not in previous
+            and not str(item.get("response") or "").strip()
+        ):
             raise ValueError("Describe the previous development failure or opportunity")
     # New rounds compete against the full pool, with all earlier methods and corrections intact.
     dest = root / f"round-{len(history) + 1:06d}"
@@ -135,8 +195,13 @@ def develop(root, data, expected, entries, ideas, *, field=None, topic=None):
         folder.mkdir(mode=0o700)
         key = engine.freeze(folder / "grader", data, card, entries, name, False)
         choice = load(folder / "grader" / "choice.json", key)
-        if any(choice["external"][k] != v for k, v in known.items()) or task["data"] != choice["data"]:
-            raise ValueError("Changed independent solution, inputs or previous forecast")
+        if (
+            any(choice["external"][k] != v for k, v in known.items())
+            or task["data"] != choice["data"]
+        ):
+            raise ValueError(
+                "Changed independent solution, inputs or previous forecast"
+            )
         d = engine.design(data, card)
         winner = choice["selected"]
         with np.load(folder / "grader" / "predictions.npz", allow_pickle=False) as bank:
@@ -145,7 +210,9 @@ def develop(root, data, expected, entries, ideas, *, field=None, topic=None):
             raise ValueError("Changed input or closed study")
         item = dict(
             review=review,
-            follow_up=dict(public_query=topic, leads=inquiry.lookup(topic)) if topic else None,
+            follow_up=dict(public_query=topic, leads=inquiry.lookup(topic))
+            if topic
+            else None,
             previous=expected,
             frozen=key,
             ideas=ideas,
@@ -162,6 +229,8 @@ def develop(root, data, expected, entries, ideas, *, field=None, topic=None):
 @serialized
 def audit(root, data, expected, entries):
     task, ctx, history = read(root, data, expected)
+    if ctx["schedule"]["arm"] != "active":
+        raise ValueError("Use memory lock and memory judge for the complete comparison")
     if not history:
         raise ValueError("Freeze at least one challenge first")
     folder, row, choice = history[-1]
@@ -170,13 +239,21 @@ def audit(root, data, expected, entries):
         raise ValueError("Concurrent revision. Treat this family as development only.")
     with np.load(folder / "grader" / "predictions.npz", allow_pickle=False) as bank:
         diagnostic = inquiry.safeguards(
-            engine.design(data, task["card"]), task["card"], bank, result["selected"], result["control"]
+            engine.design(data, task["card"]),
+            task["card"],
+            bank,
+            result["selected"],
+            result["control"],
         )
-    if sha(data) != task["data"] or sha(folder / "grader" / "predictions.npz") != choice["forecasts"]:
+    if (
+        sha(data) != task["data"]
+        or sha(folder / "grader" / "predictions.npz") != choice["forecasts"]
+    ):
         raise ValueError("Changed inputs during diagnosis")
     report = dict(
         schema="rigorml.research.audit/1",
         diagnostic=diagnostic,
+        schedule=ctx["schedule"],
         receipt=expected,
         rounds=len(history),
         domain=task["card"]["domain"],
@@ -203,7 +280,9 @@ def audit(root, data, expected, entries):
 
 
 def bind(cmds):
-    t = cmds.add_parser("research", help="Pin native forecasts, gather evidence, iterate and audit")
+    t = cmds.add_parser(
+        "research", help="Pin native forecasts, gather evidence, iterate and audit"
+    )
     s = t.add_subparsers(dest="step", required=True)
     for step in ("start", "develop", "audit"):
         p = s.add_parser(step)
@@ -211,25 +290,48 @@ def bind(cmds):
         p.add_argument("data", type=Path)
         if step == "start":
             p.add_argument("card", type=Path)
-            p.add_argument("--control", nargs=3, required=True, metavar=("NAME", "CODE", "CSV"))
-            p.add_argument("--mode", choices=("offline", "open", "blind"), default="offline")
             p.add_argument(
-                "--public-query", help="Send only these public search terms to Crossref and GitHub"
+                "--control", nargs=3, required=True, metavar=("NAME", "CODE", "CSV")
             )
             p.add_argument(
-                "--prior", nargs=2, action="append", default=[], metavar=("FINAL_JSON", "REPORT_HASH")
+                "--mode", choices=("offline", "open", "blind"), default="offline"
+            )
+            p.add_argument(
+                "--public-query",
+                help="Send only these public search terms to Crossref and GitHub",
+            )
+            p.add_argument(
+                "--prior",
+                nargs=2,
+                action="append",
+                default=[],
+                metavar=("FINAL_JSON", "REPORT_HASH"),
+            )
+            p.add_argument("--memory", nargs=2, metavar=("REGISTRY", "RECEIPT"))
+            p.add_argument(
+                "--arm", choices=("active", "reference", "candidate"), default="active"
+            )
+            p.add_argument(
+                "--order", nargs="+", help="Preferred independent order of strategy IDs"
             )
             p.add_argument("--field", nargs=2, metavar=("READINGS", "RECEIPT"))
             p.add_argument("--exclude", action="append", default=[])
         else:
             p.add_argument(
-                "--entry", nargs=3, action="append", required=True, metavar=("NAME", "CODE", "CSV")
+                "--entry",
+                nargs=3,
+                action="append",
+                required=True,
+                metavar=("NAME", "CODE", "CSV"),
             )
             p.add_argument("--expect", required=True)
             if step == "develop":
                 p.add_argument("--ideas", type=Path, required=True)
                 p.add_argument("--field", nargs=2, metavar=("READINGS", "RECEIPT"))
-                p.add_argument("--public-query", help="Optional public follow-up search in open mode")
+                p.add_argument(
+                    "--public-query",
+                    help="Optional public follow-up search in open mode",
+                )
 
 
 def main(a):
@@ -245,6 +347,9 @@ def main(a):
             exclude=a.exclude,
             field=field,
             prior=a.prior,
+            registry=a.memory,
+            arm=a.arm,
+            order=a.order or (),
         )
     elif a.step == "develop":
         field = (Path(a.field[0]), a.field[1]) if a.field else None

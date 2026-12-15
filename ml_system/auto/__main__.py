@@ -20,12 +20,13 @@ def main():
             return module.main(cli.parse_args())
         except (OSError, ValueError, TypeError, KeyError, TimeoutError) as e:
             cli.error(str(e))
-    from . import friction, information, knowledge, mix, open_search, project, research
+    from . import friction, information, knowledge, memory, mix, open_search, project, research
 
     actions = dict(
         **light,
         friction=friction,
         graph=knowledge,
+        memory=memory,
         mix=mix,
         open=open_search,
         research=research,

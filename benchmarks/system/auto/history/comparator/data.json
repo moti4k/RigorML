@@ -1,0 +1,58 @@
+{
+  "267": {
+    "file": "uci-267.csv",
+    "source": "https://archive.ics.uci.edu/static/public/267/data.csv",
+    "sha256": "0787e50299c198e919276660edf98dd5dcb94951ad81435b3ab61afb666936c9",
+    "name": "Banknote Authentication",
+    "doi": "10.24432/C55P57"
+  },
+  "545": {
+    "file": "uci-545.csv",
+    "source": "https://archive.ics.uci.edu/static/public/545/data.csv",
+    "sha256": "a0d9b19693f0bde9a59a6a6e886df0456008fab1c3a406178a76e7c4440e95b3",
+    "name": "Rice (Cammeo and Osmancik)",
+    "doi": "10.24432/C5MW4Z"
+  },
+  "471": {
+    "file": "uci-471.csv",
+    "source": "https://archive.ics.uci.edu/static/public/471/data.csv",
+    "sha256": "ec7af733b64aa82d1254a1e97b0df2279319a94321112c7c519a551fb267ea6b",
+    "name": "Electrical Grid Stability Simulated Data ",
+    "doi": "10.24432/C5PG66"
+  },
+  "109": {
+    "file": "uci-109.csv",
+    "source": "https://archive.ics.uci.edu/static/public/109/data.csv",
+    "sha256": "70ba539f750faef04eb4859f68cf67f13676d42fafce8e4f85982705953c219a",
+    "name": "Wine",
+    "doi": "10.24432/C5PC7J"
+  },
+  "850": {
+    "file": "uci-850.csv",
+    "source": "https://archive.ics.uci.edu/static/public/850/data.csv",
+    "sha256": "175ecbc52d351e0e0d9aa00605de09425b3a4826c5db294fabcbc24bcba955ab",
+    "name": "Raisin",
+    "doi": "10.24432/C5660T"
+  },
+  "17": {
+    "file": "uci-17.csv",
+    "source": "https://archive.ics.uci.edu/static/public/17/data.csv",
+    "sha256": "3487b754ff02c93cdc8a18afafe223961d9cfbfdb932e57483e52581042767d7",
+    "name": "Breast Cancer Wisconsin (Diagnostic)",
+    "doi": "10.24432/C5DW2B"
+  },
+  "30": {
+    "file": "uci-30.csv",
+    "source": "https://archive.ics.uci.edu/static/public/30/data.csv",
+    "sha256": "3a150623738e0fe1d2ad3803f102e94f3120f9ff6e3d27cc335af895e124d963",
+    "name": "Contraceptive Method Choice",
+    "doi": "10.24432/C59W2D"
+  },
+  "73": {
+    "file": "uci-73.csv",
+    "source": "https://archive.ics.uci.edu/static/public/73/data.csv",
+    "sha256": "3557ad6f2ffaca855d66d9a8165c6bfabd355cc51d89eac56bab55f0e38b3116",
+    "name": "Mushroom",
+    "doi": "10.24432/C5959T"
+  }
+}

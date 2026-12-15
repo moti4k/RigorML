@@ -1,0 +1,196 @@
+{
+  "balance_scale": {
+    "file": "balance_scale.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/balance_scale/balance_scale.tsv.gz",
+    "sha256": "8c87be0e86f362154b34bd608caf8c5804e357e437b7db91b14974b6afaffe32",
+    "name": "balance_scale"
+  },
+  "car_evaluation": {
+    "file": "car_evaluation.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/car_evaluation/car_evaluation.tsv.gz",
+    "sha256": "9c18fe91ba5401cab754456a9bfbfe54a6c307b0d4b880259fb4218edef77998",
+    "name": "car_evaluation"
+  },
+  "dermatology": {
+    "file": "dermatology.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/dermatology/dermatology.tsv.gz",
+    "sha256": "c8852ba546e92249debecd9a897cda3f94fd10872fa13c62eb14ab40e279166e",
+    "name": "dermatology"
+  },
+  "movement_libras": {
+    "file": "movement_libras.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/movement_libras/movement_libras.tsv.gz",
+    "sha256": "77c9c61118e72c3f49f52fd5eda8ec95ce9a573cb2f1a51b15480966f320fc85",
+    "name": "movement_libras"
+  },
+  "page_blocks": {
+    "file": "page_blocks.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/page_blocks/page_blocks.tsv.gz",
+    "sha256": "ebd2c0505b95df7c3fbcd132fe97d35cf85dc6be9b939f26cb0962f8134a5198",
+    "name": "page_blocks"
+  },
+  "satimage": {
+    "file": "satimage.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/satimage/satimage.tsv.gz",
+    "sha256": "1ee8cf9693351db7afe68f6fc32942845caae3e1030c688efa6c5d0b24229f46",
+    "name": "satimage"
+  },
+  "segmentation": {
+    "file": "segmentation.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/segmentation/segmentation.tsv.gz",
+    "sha256": "980ba4342d2fe489793cc3431678318f8d1467fe6bf6a687eb18bfc2267a049f",
+    "name": "segmentation"
+  },
+  "ionosphere": {
+    "file": "ionosphere.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/ionosphere/ionosphere.tsv.gz",
+    "sha256": "adb6fc877404f2b55f6d59fc7322265c733f5cf0ae6d7c2e52c3468733630023",
+    "name": "ionosphere"
+  },
+  "sonar": {
+    "file": "sonar.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/sonar/sonar.tsv.gz",
+    "sha256": "64378cabaecdb50e2e1e644c1d6bc359f0627ebe313870ad09e1e41ed972529b",
+    "name": "sonar"
+  },
+  "spambase": {
+    "file": "spambase.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/spambase/spambase.tsv.gz",
+    "sha256": "735e8d43f7ee78ac54ca17404510e95f4c8b364a721e4d9532a1b3221ed70961",
+    "name": "spambase"
+  },
+  "phoneme": {
+    "file": "phoneme.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/phoneme/phoneme.tsv.gz",
+    "sha256": "2e1c31a2c560f3539be5bda1084939765c80ddd814bd6919fd8a3465f9b8aee6",
+    "name": "phoneme"
+  },
+  "tic_tac_toe": {
+    "file": "tic_tac_toe.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/tic_tac_toe/tic_tac_toe.tsv.gz",
+    "sha256": "d00d1522a06b5b67a0aea355c268ffe575e4a28651fa4fbf0e204705be3ce47b",
+    "name": "tic_tac_toe"
+  },
+  "texture": {
+    "file": "texture.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/texture/texture.tsv.gz",
+    "sha256": "94abf897fcd6d93b0f78ea309b10ef5b83a8b95e46aa29974a43dbefb3741c0c",
+    "name": "texture"
+  },
+  "vehicle": {
+    "file": "vehicle.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/vehicle/vehicle.tsv.gz",
+    "sha256": "dad03273414ae7127e30b6e4e66df90319a148b37ead5dd376dd140be5baedc4",
+    "name": "vehicle"
+  },
+  "ecoli": {
+    "file": "ecoli.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/ecoli/ecoli.tsv.gz",
+    "sha256": "65b5b5ccc50a20d50008e94c78d1bc1a56aa1e02869a3d3f66d8e57c5aa8619e",
+    "name": "ecoli"
+  },
+  "penguins": {
+    "file": "penguins.tsv.gz",
+    "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/penguins/penguins.tsv.gz",
+    "sha256": "416c13c9349eba384c5af4711f77a7761ffebcef23cb7e780f65172827b29087",
+    "name": "penguins"
+  },
+  "372": {
+    "file": "uci-372.csv",
+    "source": "https://archive.ics.uci.edu/static/public/372/data.csv",
+    "sha256": "f2ad10d1da05ebd2fa6b4e610e314284e646d56663cc64b889506e3a1c59c814",
+    "name": "HTRU2",
+    "doi": "10.24432/C5DK6R"
+  },
+  "602": {
+    "file": "uci-602.csv",
+    "source": "https://archive.ics.uci.edu/static/public/602/data.csv",
+    "sha256": "c91a086bb4357e69409d23287ec22be1be9512145cead1d8ca988c918be38fcb",
+    "name": "Dry Bean",
+    "doi": "10.24432/C50S4B"
+  },
+  "697": {
+    "file": "uci-697.csv",
+    "source": "https://archive.ics.uci.edu/static/public/697/data.csv",
+    "sha256": "a1b1a6531bbb93a5c7fdf0093b47172776652a4ffb12342fb79655c85b74801b",
+    "name": "Predict Students' Dropout and Academic Success",
+    "doi": "10.24432/C5MC89"
+  },
+  "329": {
+    "file": "uci-329.csv",
+    "source": "https://archive.ics.uci.edu/static/public/329/data.csv",
+    "sha256": "2636b73e6830e9d5f5967a286766b5d39f48a7bf40761e9621bcd5d79a2aa527",
+    "name": "Diabetic Retinopathy Debrecen",
+    "doi": "10.24432/C5XP4P"
+  },
+  "336": {
+    "file": "uci-336.csv",
+    "source": "https://archive.ics.uci.edu/static/public/336/data.csv",
+    "sha256": "0eeea8d17f5ad8792d854999d6ddf1602ec4e116616f6ccdfdaef0ba8109e694",
+    "name": "Chronic Kidney Disease",
+    "doi": "10.24432/C5G020"
+  },
+  "563": {
+    "file": "uci-563.csv",
+    "source": "https://archive.ics.uci.edu/static/public/563/data.csv",
+    "sha256": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+    "name": "Iranian Churn",
+    "doi": "10.24432/C5JW3Z"
+  },
+  "571": {
+    "file": "uci-571.csv",
+    "source": "https://archive.ics.uci.edu/static/public/571/data.csv",
+    "sha256": "a6ebd135c7870d083520fcb99a76d8477ae42700b72db374e3efbfd103dfbdfd",
+    "name": "HCV data",
+    "doi": "10.24432/C5D612"
+  },
+  "863": {
+    "file": "uci-863.csv",
+    "source": "https://archive.ics.uci.edu/static/public/863/data.csv",
+    "sha256": "a1f7025719f84715096e0d1f95ae2e56b57809b9b15449e1836c96a7d976ae9b",
+    "name": "Maternal Health Risk",
+    "doi": "10.24432/C5DP5D"
+  },
+  "572": {
+    "file": "uci-572.csv",
+    "source": "https://archive.ics.uci.edu/static/public/572/data.csv",
+    "sha256": "67bf2e7c75490f7ad3f76bbce57d49cdc25967cdab607527b94f944863fa14d8",
+    "name": "Taiwanese Bankruptcy Prediction",
+    "doi": "10.24432/C5004D"
+  },
+  "519": {
+    "file": "uci-519.csv",
+    "source": "https://archive.ics.uci.edu/static/public/519/data.csv",
+    "sha256": "54349729933cffdde5c92068572a89761bb53df50cc28250b0915fd18066976c",
+    "name": "Heart Failure Clinical Records",
+    "doi": "10.24432/C5Z89R"
+  },
+  "292": {
+    "file": "uci-292.csv",
+    "source": "https://archive.ics.uci.edu/static/public/292/data.csv",
+    "sha256": "c3d018c643565b85cee733c4a2ac76dd76e080e857cb23f0ccfcc2e15a6c17ef",
+    "name": "Wholesale customers",
+    "doi": "10.24432/C5030X"
+  },
+  "936": {
+    "file": "uci-936.csv",
+    "source": "https://archive.ics.uci.edu/static/public/936/data.csv",
+    "sha256": "cfb2663734619366c85634a8c8356521f6efc29291c2bff0fab2d6e460d3cc58",
+    "name": "National Poll on Healthy Aging (NPHA)",
+    "doi": "https://doi.org/10.3886/ICPSR37305.v1"
+  },
+  "198": {
+    "file": "uci-198.csv",
+    "source": "https://archive.ics.uci.edu/static/public/198/data.csv",
+    "sha256": "883ed09b2a46fcde7144dd173092c645aacb45499dea703d00228d3ddc3c60de",
+    "name": "Steel Plates Faults",
+    "doi": "10.24432/C5J88N"
+  },
+  "451": {
+    "file": "uci-451.csv",
+    "source": "https://archive.ics.uci.edu/static/public/451/data.csv",
+    "sha256": "68c56c7e7a38dfff1046a8b35e5b3afc17229eff7fb9d8dca7053442b1c37e7e",
+    "name": "Breast Cancer Coimbra",
+    "doi": "10.24432/C52P59"
+  }
+}

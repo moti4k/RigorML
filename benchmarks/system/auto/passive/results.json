@@ -1,0 +1,621 @@
+{
+  "assets": {
+    "BTCUSDT": {
+      "days": {
+        "2026-05-01": {
+          "prints": 1190333,
+          "quotes": 1228755,
+          "scenarios": {
+            "opposite-250": {
+              "actions": 3678,
+              "changed": 507,
+              "hit_markout": -0.7350807978458117,
+              "hit_marks": 240,
+              "hits": 241,
+              "known": 3629,
+              "miss_marks": 3358,
+              "move_hit": -0.7415195115080034,
+              "move_miss": -0.3788034349424849,
+              "optimistic": 2483,
+              "unresolved": 49
+            },
+            "opposite-750": {
+              "actions": 3678,
+              "changed": 1038,
+              "hit_markout": -0.7949498388689937,
+              "hit_marks": 121,
+              "hits": 121,
+              "known": 3631,
+              "miss_marks": 3473,
+              "move_hit": -0.8013971661084844,
+              "move_miss": -0.39648899707191504,
+              "optimistic": 2072,
+              "unresolved": 47
+            },
+            "signal-250": {
+              "actions": 3678,
+              "changed": 507,
+              "hit_markout": -0.6572108002164987,
+              "hit_marks": 9,
+              "hits": 9,
+              "known": 3629,
+              "miss_marks": 3589,
+              "move_hit": -0.6636158873868987,
+              "move_miss": 0.40567265541523195,
+              "optimistic": 2159,
+              "unresolved": 49
+            },
+            "signal-750": {
+              "actions": 3678,
+              "changed": 1038,
+              "hit_markout": -2.050868646300774,
+              "hit_marks": 5,
+              "hits": 5,
+              "known": 3631,
+              "miss_marks": 3589,
+              "move_hit": -2.057278059891976,
+              "move_miss": 0.4135585773834905,
+              "optimistic": 1782,
+              "unresolved": 47
+            }
+          }
+        },
+        "2026-06-01": {
+          "prints": 1643542,
+          "quotes": 1984666,
+          "scenarios": {
+            "opposite-250": {
+              "actions": 3688,
+              "changed": 634,
+              "hit_markout": -0.8721218538614522,
+              "hit_marks": 264,
+              "hits": 266,
+              "known": 3651,
+              "miss_marks": 3363,
+              "move_hit": -0.8790378565952341,
+              "move_miss": -0.5171269486702335,
+              "optimistic": 2440,
+              "unresolved": 37
+            },
+            "opposite-750": {
+              "actions": 3688,
+              "changed": 1293,
+              "hit_markout": -0.9908619119238549,
+              "hit_marks": 146,
+              "hits": 146,
+              "known": 3655,
+              "miss_marks": 3488,
+              "move_hit": -0.997772894159732,
+              "move_miss": -0.5367355605681664,
+              "optimistic": 1894,
+              "unresolved": 33
+            },
+            "signal-250": {
+              "actions": 3688,
+              "changed": 635,
+              "hit_markout": -1.4643349374005639,
+              "hit_marks": 9,
+              "hits": 9,
+              "known": 3651,
+              "miss_marks": 3618,
+              "move_hit": -1.471297081423215,
+              "move_miss": 0.5484813698872155,
+              "optimistic": 2064,
+              "unresolved": 37
+            },
+            "signal-750": {
+              "actions": 3688,
+              "changed": 1293,
+              "hit_markout": -1.3092994976117525,
+              "hit_marks": 15,
+              "hits": 15,
+              "known": 3655,
+              "miss_marks": 3619,
+              "move_hit": -1.3162335772856821,
+              "move_miss": 0.5630151924477399,
+              "optimistic": 1593,
+              "unresolved": 33
+            }
+          }
+        },
+        "2026-07-01": {
+          "prints": 1994155,
+          "quotes": 2027344,
+          "scenarios": {
+            "opposite-250": {
+              "actions": 3486,
+              "changed": 784,
+              "hit_markout": -0.8756845495126889,
+              "hit_marks": 244,
+              "hits": 248,
+              "known": 3471,
+              "miss_marks": 3200,
+              "move_hit": -0.8841181442913478,
+              "move_miss": -0.4551216249759109,
+              "optimistic": 2215,
+              "unresolved": 15
+            },
+            "opposite-750": {
+              "actions": 3486,
+              "changed": 1401,
+              "hit_markout": -0.7350829136629681,
+              "hit_marks": 130,
+              "hits": 130,
+              "known": 3472,
+              "miss_marks": 3328,
+              "move_hit": -0.7435324415987831,
+              "move_miss": -0.4929475054203545,
+              "optimistic": 1702,
+              "unresolved": 14
+            },
+            "signal-250": {
+              "actions": 3486,
+              "changed": 784,
+              "hit_markout": -1.6328079538841762,
+              "hit_marks": 14,
+              "hits": 15,
+              "known": 3471,
+              "miss_marks": 3430,
+              "move_hit": -1.641185653810741,
+              "move_miss": 0.4941955178668671,
+              "optimistic": 1926,
+              "unresolved": 15
+            },
+            "signal-750": {
+              "actions": 3486,
+              "changed": 1401,
+              "hit_markout": -0.5692503080942379,
+              "hit_marks": 20,
+              "hits": 20,
+              "known": 3472,
+              "miss_marks": 3438,
+              "move_hit": -0.5776697289706645,
+              "move_miss": 0.5086509336899927,
+              "optimistic": 1534,
+              "unresolved": 14
+            }
+          }
+        },
+        "2026-08-01": {
+          "prints": 399219,
+          "quotes": 1240746,
+          "scenarios": {
+            "opposite-250": {
+              "actions": 2826,
+              "changed": 139,
+              "hit_markout": -0.570804838304181,
+              "hit_marks": 72,
+              "hits": 76,
+              "known": 2698,
+              "miss_marks": 2515,
+              "move_hit": -0.5787631021866395,
+              "move_miss": -0.17332588758580225,
+              "optimistic": 1834,
+              "unresolved": 128
+            },
+            "opposite-750": {
+              "actions": 2826,
+              "changed": 306,
+              "hit_markout": -0.8849417454208074,
+              "hit_marks": 43,
+              "hits": 45,
+              "known": 2729,
+              "miss_marks": 2560,
+              "move_hit": -0.8928949944374359,
+              "move_miss": -0.1856233174542497,
+              "optimistic": 1724,
+              "unresolved": 97
+            },
+            "signal-250": {
+              "actions": 2826,
+              "changed": 139,
+              "hit_markout": null,
+              "hit_marks": 0,
+              "hits": 1,
+              "known": 2698,
+              "miss_marks": 2587,
+              "move_hit": null,
+              "move_miss": 0.18460979924071538,
+              "optimistic": 1434,
+              "unresolved": 128
+            },
+            "signal-750": {
+              "actions": 2826,
+              "changed": 306,
+              "hit_markout": -0.20668786834043829,
+              "hit_marks": 2,
+              "hits": 2,
+              "known": 2729,
+              "miss_marks": 2601,
+              "move_hit": -0.21464322737752006,
+              "move_miss": 0.19762378465914807,
+              "optimistic": 1341,
+              "unresolved": 97
+            }
+          }
+        }
+      },
+      "forecast": {
+        "prevalence": 0.0024725274725274724,
+        "test": {
+          "2026-07-01": {
+            "logistic": {
+              "brier": 0.00430381770563519,
+              "buckets": [
+                {
+                  "decile": 0,
+                  "n": 3471,
+                  "predicted": 0.0026637132023263044,
+                  "rate": 0.00432152117545376
+                }
+              ],
+              "log_loss": 0.028022816582466453,
+              "predicted": 0.0026637132023263044,
+              "rate": 0.00432152117545376
+            },
+            "n": 3471,
+            "rate": {
+              "brier": 0.004306264407897327,
+              "buckets": [
+                {
+                  "decile": 0,
+                  "n": 3471,
+                  "predicted": 0.002472527472527472,
+                  "rate": 0.00432152117545376
+                }
+              ],
+              "log_loss": 0.02840488391860317,
+              "predicted": 0.002472527472527472,
+              "rate": 0.00432152117545376
+            }
+          },
+          "2026-08-01": {
+            "logistic": {
+              "brier": 0.0003744656800935066,
+              "buckets": [
+                {
+                  "decile": 0,
+                  "n": 2698,
+                  "predicted": 0.0022257968248141583,
+                  "rate": 0.00037064492216456633
+                }
+              ],
+              "log_loss": 0.004404866831295968,
+              "predicted": 0.0022257968248141583,
+              "rate": 0.00037064492216456633
+            },
+            "n": 2698,
+            "rate": {
+              "brier": 0.00037492545476176017,
+              "buckets": [
+                {
+                  "decile": 0,
+                  "n": 2698,
+                  "predicted": 0.002472527472527472,
+                  "rate": 0.00037064492216456633
+                }
+              ],
+              "log_loss": 0.004699473128266011,
+              "predicted": 0.002472527472527472,
+              "rate": 0.00037064492216456633
+            }
+          }
+        },
+        "train": 7280
+      }
+    },
+    "ETHUSDT": {
+      "days": {
+        "2026-05-01": {
+          "prints": 816310,
+          "quotes": 1201736,
+          "scenarios": {
+            "opposite-250": {
+              "actions": 3613,
+              "changed": 608,
+              "hit_markout": -0.8539051679640394,
+              "hit_marks": 226,
+              "hits": 227,
+              "known": 3598,
+              "miss_marks": 3345,
+              "move_hit": -0.8757277104521772,
+              "move_miss": -0.4392432250681634,
+              "optimistic": 2189,
+              "unresolved": 15
+            },
+            "opposite-750": {
+              "actions": 3613,
+              "changed": 1157,
+              "hit_markout": -0.8043888900765694,
+              "hit_marks": 128,
+              "hits": 128,
+              "known": 3580,
+              "miss_marks": 3426,
+              "move_hit": -0.8262322926642398,
+              "move_miss": -0.4601884180254118,
+              "optimistic": 1744,
+              "unresolved": 33
+            },
+            "signal-250": {
+              "actions": 3613,
+              "changed": 608,
+              "hit_markout": -2.619030450653259,
+              "hit_marks": 5,
+              "hits": 5,
+              "known": 3598,
+              "miss_marks": 3566,
+              "move_hit": -2.6407670637027536,
+              "move_miss": 0.4712245893812991,
+              "optimistic": 1899,
+              "unresolved": 15
+            },
+            "signal-750": {
+              "actions": 3613,
+              "changed": 1157,
+              "hit_markout": -1.4293140977812424,
+              "hit_marks": 5,
+              "hits": 5,
+              "known": 3580,
+              "miss_marks": 3549,
+              "move_hit": -1.4512104654640368,
+              "move_miss": 0.47608320821172273,
+              "optimistic": 1507,
+              "unresolved": 33
+            }
+          }
+        },
+        "2026-06-01": {
+          "prints": 1194742,
+          "quotes": 2136701,
+          "scenarios": {
+            "opposite-250": {
+              "actions": 3703,
+              "changed": 759,
+              "hit_markout": -0.8665902664741825,
+              "hit_marks": 292,
+              "hits": 293,
+              "known": 3695,
+              "miss_marks": 3393,
+              "move_hit": -0.8916954560621705,
+              "move_miss": -0.46892245803604393,
+              "optimistic": 2288,
+              "unresolved": 8
+            },
+            "opposite-750": {
+              "actions": 3703,
+              "changed": 1472,
+              "hit_markout": -0.9078305017516969,
+              "hit_marks": 154,
+              "hits": 154,
+              "known": 3698,
+              "miss_marks": 3533,
+              "move_hit": -0.9329226226607417,
+              "move_miss": -0.489346293568135,
+              "optimistic": 1751,
+              "unresolved": 5
+            },
+            "signal-250": {
+              "actions": 3703,
+              "changed": 759,
+              "hit_markout": -0.40604972593505373,
+              "hit_marks": 6,
+              "hits": 6,
+              "known": 3695,
+              "miss_marks": 3679,
+              "move_hit": -0.43112724189960555,
+              "move_miss": 0.5039455658433946,
+              "optimistic": 1904,
+              "unresolved": 8
+            },
+            "signal-750": {
+              "actions": 3703,
+              "changed": 1472,
+              "hit_markout": -1.0013641422922699,
+              "hit_marks": 14,
+              "hits": 14,
+              "known": 3698,
+              "miss_marks": 3673,
+              "move_hit": -1.0265724029036503,
+              "move_miss": 0.5137224483274235,
+              "optimistic": 1531,
+              "unresolved": 5
+            }
+          }
+        },
+        "2026-07-01": {
+          "prints": 1380099,
+          "quotes": 2264493,
+          "scenarios": {
+            "opposite-250": {
+              "actions": 3283,
+              "changed": 933,
+              "hit_markout": -0.9611545231737834,
+              "hit_marks": 267,
+              "hits": 268,
+              "known": 3280,
+              "miss_marks": 3007,
+              "move_hit": -0.9925511856135523,
+              "move_miss": -0.5016042041619267,
+              "optimistic": 1810,
+              "unresolved": 3
+            },
+            "opposite-750": {
+              "actions": 3283,
+              "changed": 1606,
+              "hit_markout": -1.2975896013322357,
+              "hit_marks": 128,
+              "hits": 128,
+              "known": 3276,
+              "miss_marks": 3144,
+              "move_hit": -1.3290326723943389,
+              "move_miss": -0.5276435051764617,
+              "optimistic": 1273,
+              "unresolved": 7
+            },
+            "signal-250": {
+              "actions": 3283,
+              "changed": 933,
+              "hit_markout": -0.5237117703733585,
+              "hit_marks": 15,
+              "hits": 15,
+              "known": 3280,
+              "miss_marks": 3259,
+              "move_hit": -0.5550424347967228,
+              "move_miss": 0.5466893663687276,
+              "optimistic": 1535,
+              "unresolved": 3
+            },
+            "signal-750": {
+              "actions": 3283,
+              "changed": 1606,
+              "hit_markout": -1.863258742822597,
+              "hit_marks": 15,
+              "hits": 15,
+              "known": 3276,
+              "miss_marks": 3257,
+              "move_hit": -1.8947843562058992,
+              "move_miss": 0.5702944819417746,
+              "optimistic": 1164,
+              "unresolved": 7
+            }
+          }
+        },
+        "2026-08-01": {
+          "prints": 431303,
+          "quotes": 1437193,
+          "scenarios": {
+            "opposite-250": {
+              "actions": 2684,
+              "changed": 203,
+              "hit_markout": -0.9754072507437245,
+              "hit_marks": 97,
+              "hits": 102,
+              "known": 2641,
+              "miss_marks": 2511,
+              "move_hit": -1.0023908289711494,
+              "move_miss": -0.22190098058156166,
+              "optimistic": 1669,
+              "unresolved": 43
+            },
+            "opposite-750": {
+              "actions": 2684,
+              "changed": 470,
+              "hit_markout": -0.7933119304545653,
+              "hit_marks": 44,
+              "hits": 46,
+              "known": 2636,
+              "miss_marks": 2544,
+              "move_hit": -0.8202212035466542,
+              "move_miss": -0.2580721069431357,
+              "optimistic": 1424,
+              "unresolved": 48
+            },
+            "signal-250": {
+              "actions": 2684,
+              "changed": 203,
+              "hit_markout": -1.8033596871943243,
+              "hit_marks": 3,
+              "hits": 3,
+              "known": 2641,
+              "miss_marks": 2605,
+              "move_hit": -1.8303655115240829,
+              "move_miss": 0.2533268211842899,
+              "optimistic": 1270,
+              "unresolved": 43
+            },
+            "signal-750": {
+              "actions": 2684,
+              "changed": 470,
+              "hit_markout": -0.4555103040554398,
+              "hit_marks": 2,
+              "hits": 2,
+              "known": 2636,
+              "miss_marks": 2586,
+              "move_hit": -0.48251996115133977,
+              "move_miss": 0.26820967244458344,
+              "optimistic": 1184,
+              "unresolved": 48
+            }
+          }
+        }
+      },
+      "forecast": {
+        "prevalence": 0.0015082956259426848,
+        "test": {
+          "2026-07-01": {
+            "logistic": {
+              "brier": 0.004557485377377919,
+              "buckets": [
+                {
+                  "decile": 0,
+                  "n": 3280,
+                  "predicted": 0.001320422792321433,
+                  "rate": 0.004573170731707317
+                }
+              ],
+              "log_loss": 0.030680817469896815,
+              "predicted": 0.001320422792321433,
+              "rate": 0.004573170731707317
+            },
+            "n": 3280,
+            "rate": {
+              "brier": 0.0045616503005799095,
+              "buckets": [
+                {
+                  "decile": 0,
+                  "n": 3280,
+                  "predicted": 0.0015082956259426848,
+                  "rate": 0.004573170731707317
+                }
+              ],
+              "log_loss": 0.03121339258393207,
+              "predicted": 0.0015082956259426848,
+              "rate": 0.004573170731707317
+            }
+          },
+          "2026-08-01": {
+            "logistic": {
+              "brier": 0.0011353658603457538,
+              "buckets": [
+                {
+                  "decile": 0,
+                  "n": 2641,
+                  "predicted": 0.001742774552262206,
+                  "rate": 0.001135933358576297
+                }
+              ],
+              "log_loss": 0.009075552982160647,
+              "predicted": 0.001742774552262206,
+              "rate": 0.001135933358576297
+            },
+            "n": 2641,
+            "rate": {
+              "brier": 0.0011347816676393287,
+              "buckets": [
+                {
+                  "decile": 0,
+                  "n": 2641,
+                  "predicted": 0.0015082956259426848,
+                  "rate": 0.001135933358576297
+                }
+              ],
+              "log_loss": 0.008887623066654755,
+              "predicted": 0.0015082956259426848,
+              "rate": 0.001135933358576297
+            }
+          }
+        },
+        "train": 7293
+      }
+    }
+  },
+  "schema": "rigorml.volume/1",
+  "sources": {
+    "PROTOCOL.md": "de88b183b1a3467a301f655b1493b6e0501d3e4f179400695669cbb1fc36d62c",
+    "evaluate.py": "7c0d6da92a147a0ff7c7df20a091173dc6533b88a452598b88fad2914da05840",
+    "files.sha256": "a260b928599b6a7124c4819bd4b14beb940415010b132dac5872f728ddce28cf",
+    "passive.py": "7f25000c4a36119a670cc1a7e45fd366e9ad7db41a582aee74b8b2c4751eed7d",
+    "prints.sha256": "3715c089f73124dccde1ac583682ccafed64d44965d71dcb6f09e062996f4041",
+    "receipt_clock.py": "8649250bb478e0ea936fe5c25a08cb62e59d8fcb6c97b6ff8d9adaef4f88df64"
+  }
+}
