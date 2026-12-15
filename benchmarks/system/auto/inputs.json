@@ -1,0 +1,182 @@
+[
+  {
+    "file": "BTCUSDT/2026-03-05_BTCUSDT_depth20.parquet",
+    "sha256": "f1262486eba3052145567287076aa88febf1f2659259ca7c2637fe207501483e",
+    "bytes": 18035280
+  },
+  {
+    "file": "BTCUSDT/2026-03-06_BTCUSDT_depth20.parquet",
+    "sha256": "b530429b1ecfaa2fc5d21d73c2d825c24dc141eaf00fabad48e76a7893f70757",
+    "bytes": 29630579
+  },
+  {
+    "file": "BTCUSDT/2026-03-16_BTCUSDT_depth20.parquet",
+    "sha256": "c32197e7e2f96e8714a2aceea6ba9f731b6d69383359513f7075eded08a63e0f",
+    "bytes": 29022588
+  },
+  {
+    "file": "BTCUSDT/2026-03-19_BTCUSDT_depth20.parquet",
+    "sha256": "da8c883d608c4263f11bd69c11fe512be6bdd5da88b646915696e209481b8b34",
+    "bytes": 27702487
+  },
+  {
+    "file": "BTCUSDT/2026-03-27_BTCUSDT_depth20.parquet",
+    "sha256": "31ace6afaae75f12c2be1e63b1e505554c8986d47629524e5fffa4a2fe7ccd90",
+    "bytes": 26325498
+  },
+  {
+    "file": "BTCUSDT/2026-03-29_BTCUSDT_depth20.parquet",
+    "sha256": "ead698d42f87a7c912efd7bcb6656161a2aa72ae689d4edbc8367e6f1a483b81",
+    "bytes": 21982509
+  },
+  {
+    "file": "BTCUSDT/2026-04-04_BTCUSDT_depth20.parquet",
+    "sha256": "35facb3ff93400848ff8d235ddbb9cde0d409d2eece6352ada89288f1b9fc79a",
+    "bytes": 16068540
+  },
+  {
+    "file": "BTCUSDT/2026-04-05_BTCUSDT_depth20.parquet",
+    "sha256": "8f31050a4a053a9401064d00a0b0e523a43bb282bc0c58a3f4089d5ab36c9cf1",
+    "bytes": 18810865
+  },
+  {
+    "file": "BTCUSDT/2026-04-07_BTCUSDT_depth20.parquet",
+    "sha256": "ab5aa7747507238ab24d0cf1a66d4c48e94c0482106a8bdc94492b0326e8bb3b",
+    "bytes": 26816431
+  },
+  {
+    "file": "ETHUSDT/2026-03-05_ETHUSDT_depth20.parquet",
+    "sha256": "98449597e257f052971d501e7d2e440765a9eecd36a76d62d1c62ee1342d4e84",
+    "bytes": 24352210
+  },
+  {
+    "file": "ETHUSDT/2026-03-06_ETHUSDT_depth20.parquet",
+    "sha256": "4a2c74bebc6f8554929c8cfa3b5d2230a3495a21285589a2bda0e52a7ec6937e",
+    "bytes": 15124369
+  },
+  {
+    "file": "ETHUSDT/2026-03-16_ETHUSDT_depth20.parquet",
+    "sha256": "9f63daf4925f3b6c3e5a64274f8f8e071680109f61603df34859e23a8ca7ba6d",
+    "bytes": 40794110
+  },
+  {
+    "file": "ETHUSDT/2026-03-19_ETHUSDT_depth20.parquet",
+    "sha256": "19ac733376d962fea287c8ddc1bd5873e2ccce98003dd8aaf4bc9b86627b74bb",
+    "bytes": 39854199
+  },
+  {
+    "file": "ETHUSDT/2026-03-27_ETHUSDT_depth20.parquet",
+    "sha256": "209e570a4cbdd9976bf885f425964fdb5f46d1a0e944d335bd60f006f20b69d8",
+    "bytes": 36458346
+  },
+  {
+    "file": "ETHUSDT/2026-03-29_ETHUSDT_depth20.parquet",
+    "sha256": "1f118009ab03ecb049490f6fed19f1385c28ea3ab07be9e9e18131435879ddc2",
+    "bytes": 28414273
+  },
+  {
+    "file": "ETHUSDT/2026-04-04_ETHUSDT_depth20.parquet",
+    "sha256": "bf1d8f2d181d8f3dba7f3cbc878765ff281f911c22daa1182f96d44eae37130c",
+    "bytes": 21660052
+  },
+  {
+    "file": "ETHUSDT/2026-04-05_ETHUSDT_depth20.parquet",
+    "sha256": "ada4c02a6c1ab8b2ad7a231306afa306477068bd10cb645de1815ad9a5a44c79",
+    "bytes": 27156728
+  },
+  {
+    "file": "ETHUSDT/2026-04-07_ETHUSDT_depth20.parquet",
+    "sha256": "d7823c7ecbb012981d0ecc2ae59a70f39feda12dc45263209aef56bdae080b7a",
+    "bytes": 29491759
+  },
+  {
+    "file": "SOLUSDT/2026-03-05_SOLUSDT_depth20.parquet",
+    "sha256": "f2507981ce97c620083e231559b80f368f6547b5973d7edbb8bcbd96d2b2d780",
+    "bytes": 28418308
+  },
+  {
+    "file": "SOLUSDT/2026-03-06_SOLUSDT_depth20.parquet",
+    "sha256": "7209796481c7d2b1e1ee3c694d14a2f0fa02311db8f996f31e46f85252e78097",
+    "bytes": 17222687
+  },
+  {
+    "file": "SOLUSDT/2026-03-16_SOLUSDT_depth20.parquet",
+    "sha256": "699d9ac98b586842a5b378e7a265b74b3ce5448f75ba7356b2d3051fd4af4468",
+    "bytes": 41487932
+  },
+  {
+    "file": "SOLUSDT/2026-03-19_SOLUSDT_depth20.parquet",
+    "sha256": "70456345ad9782ed2510f6da67791e166b93cccab1464eee6556bb588db4343f",
+    "bytes": 32361731
+  },
+  {
+    "file": "SOLUSDT/2026-03-27_SOLUSDT_depth20.parquet",
+    "sha256": "29b54823d2d3dab77f8416409034205acb409a1c645026fa638af37e210cc115",
+    "bytes": 30389795
+  },
+  {
+    "file": "SOLUSDT/2026-03-29_SOLUSDT_depth20.parquet",
+    "sha256": "2a2e39bfc96a1fa6ecfdd2b300b0ef15061128a27ec8d6283c04c280ca5a018a",
+    "bytes": 22871479
+  },
+  {
+    "file": "SOLUSDT/2026-04-04_SOLUSDT_depth20.parquet",
+    "sha256": "87d204cc3c3ad83c92b775229ab4d9c9ffffed6d745d2ba808b57453bacfcae0",
+    "bytes": 15388744
+  },
+  {
+    "file": "SOLUSDT/2026-04-05_SOLUSDT_depth20.parquet",
+    "sha256": "fa3f017640d22e82eb558f3e410d54ceee96540384f1c45d549637ed414bee53",
+    "bytes": 14292175
+  },
+  {
+    "file": "SOLUSDT/2026-04-07_SOLUSDT_depth20.parquet",
+    "sha256": "eb8a1ce3b471e2a1f2a77c86e3543e5a545956bd3f563d7b437fec25e452feb1",
+    "bytes": 28243354
+  },
+  {
+    "file": "XRPUSDT/2026-03-05_XRPUSDT_depth20.parquet",
+    "sha256": "e5c1e181f1ee373defcefa54ef690c8067403104ad2ac95aeff95999a3f236f2",
+    "bytes": 24038468
+  },
+  {
+    "file": "XRPUSDT/2026-03-06_XRPUSDT_depth20.parquet",
+    "sha256": "5adcb9f72e62f2b8ce77c7528fd27c9738b4ead14e0784850d44b12d2e2c96d0",
+    "bytes": 13952568
+  },
+  {
+    "file": "XRPUSDT/2026-03-16_XRPUSDT_depth20.parquet",
+    "sha256": "2c58b1741ea8320c23d9ce9fb1d773a4a50ea0c9efd714e881f3a2d59cdf1f9e",
+    "bytes": 31395348
+  },
+  {
+    "file": "XRPUSDT/2026-03-19_XRPUSDT_depth20.parquet",
+    "sha256": "c0aec7ad3d445f2f4c72ca825617779f12eec3b2b3dea2090731099c567e4096",
+    "bytes": 37800253
+  },
+  {
+    "file": "XRPUSDT/2026-03-27_XRPUSDT_depth20.parquet",
+    "sha256": "40a9c123e072a38661077b08e0ba34a45d58779125d6d6fda5f54fc7ee5a7f32",
+    "bytes": 31586988
+  },
+  {
+    "file": "XRPUSDT/2026-03-29_XRPUSDT_depth20.parquet",
+    "sha256": "cdcc393f379f84d8099988ee622df07fcb243a6cd9e3d89de376cd41e66c3ef4",
+    "bytes": 27239988
+  },
+  {
+    "file": "XRPUSDT/2026-04-04_XRPUSDT_depth20.parquet",
+    "sha256": "3e90856c21a979be1171c68e16e879b7d44ea1c00b165d13488e0322ad89c5ac",
+    "bytes": 21892529
+  },
+  {
+    "file": "XRPUSDT/2026-04-05_XRPUSDT_depth20.parquet",
+    "sha256": "1b19ccbfd7db4f4683ecb0b9bcd1f04813dff056af62a404d782010f6ac6dffa",
+    "bytes": 14689360
+  },
+  {
+    "file": "XRPUSDT/2026-04-07_XRPUSDT_depth20.parquet",
+    "sha256": "8fb140f85d6a268b03421163cf83442d6f5d892a735b6068df7982e3f0f8e8d0",
+    "bytes": 31827619
+  }
+]
