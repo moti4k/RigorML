@@ -77,7 +77,7 @@ def records(exclude=()):
                    family=(r["provenance"] or [r["source"]])[0], stage=r["id"].partition(":")[0],
                    source=r["source"], scope=r["scope"], requires=r["requires"],
                    conflicts=r["conflicts"], decision=r["decision"], references=r.get("sources", []),
-                   caution=r["decision"] in ("failed_transfer_gate", "negative", "no_trade", "no_gain"))
+                   caution=r["decision"] in ("failed_transfer_gate", "negative", "no_trade", "no_gain", "unconfirmed_transfer"))
     rows, rules, _ = catalog()
     reports = checked_effects()
     cautions = set()

@@ -1,0 +1,292 @@
+{
+  "DiatomSizeReduction": {
+    "sha256": "88bdd98ee3f1fe0b4e35a6e683147757336a200a8ca6a9d125239025ca98f7ab",
+    "runs": {
+      "analogy": {
+        "elapsed_s": 0.37277,
+        "cpu_s": 0.3453,
+        "score": 0.9771241830065359,
+        "digest": "49b1656791faf36aee36ac6ce533f328e49ac68e021cb27f9ff1c4bad0f14dd0"
+      },
+      "repeat_levels": {
+        "elapsed_s": 0.37539,
+        "cpu_s": 0.35251,
+        "score": 0.9738562091503268,
+        "digest": "121b1b1bc08bb5d8510ae50c612a01ae25681a860d2319db7aa0eeed467a87c4"
+      },
+      "plain": {
+        "elapsed_s": 1.07445,
+        "cpu_s": 1.06703,
+        "score": 0.9281045751633987,
+        "digest": "e040723eb6728baa84f04c64d28c0051ad3648e89b7aefa0b4e4ff5bd36e2526"
+      },
+      "no_raw_kernel": {
+        "elapsed_s": 0.37353,
+        "cpu_s": 0.34545,
+        "score": 0.9738562091503268,
+        "digest": "99331909a52dacbee1b29a5531f1c92a1f9644a9fc0a22e9cbd44546c26be796"
+      }
+    }
+  },
+  "Lightning2": {
+    "sha256": "3335b5d8d2a8145c5fafc5e698b229b0cf1f89d623dd0a28f91e844691ed1198",
+    "runs": {
+      "repeat_levels": {
+        "elapsed_s": 0.37312,
+        "cpu_s": 0.3432,
+        "score": 0.7377049180327869,
+        "digest": "7248ea1d3b6cf0edca0634f98b59ef84ae086ebc9860d99323b2789af3f3c609"
+      },
+      "plain": {
+        "elapsed_s": 1.07536,
+        "cpu_s": 1.04316,
+        "score": 0.7377049180327869,
+        "digest": "dacb3f6791ad01b11d6f458bb891e23d033f0e0ed466548601a0552ccdab3686"
+      },
+      "no_raw_kernel": {
+        "elapsed_s": 0.38112,
+        "cpu_s": 0.34714,
+        "score": 0.7377049180327869,
+        "digest": "cbe3b7886eb23d845c548478189a98d67ab11c5925020317629723dff4bab12c"
+      },
+      "analogy": {
+        "elapsed_s": 0.45942,
+        "cpu_s": 0.35975,
+        "score": 0.7213114754098361,
+        "digest": "20e0f83dc9e918df8c0f9286018e60bc2a062892a6bf92ab00859b4b7d919163"
+      }
+    }
+  },
+  "Wine": {
+    "sha256": "bb2ec5d1a14162c5f11e5bf770f0b5bac32776b66fad691e3b43f3276f25199f",
+    "runs": {
+      "plain": {
+        "elapsed_s": 1.14075,
+        "cpu_s": 1.09046,
+        "score": 0.7407407407407407,
+        "digest": "0254d5454f139f4e576ebbf72868195761aabdab5f8f4fcd9aae704d1f14e26e"
+      },
+      "no_raw_kernel": {
+        "elapsed_s": 0.3727,
+        "cpu_s": 0.32831,
+        "score": 0.7777777777777778,
+        "digest": "1d79f8cc045b483dae782e813da9b5e1c24e7f2c160a26167ed0d4b2cfd0e786"
+      },
+      "analogy": {
+        "elapsed_s": 0.37292,
+        "cpu_s": 0.33196,
+        "score": 0.7407407407407407,
+        "digest": "32e13a9df5e896c23cb6764c9503cad56f90bfed6573d4596c427fc25fb34369"
+      },
+      "repeat_levels": {
+        "elapsed_s": 0.32619,
+        "cpu_s": 0.3197,
+        "score": 0.8148148148148148,
+        "digest": "aa46c805c463a41406aaefed06cd697f573b42386aa2b962211451bc6b9c3a6c"
+      }
+    }
+  },
+  "Yoga": {
+    "sha256": "0d60db1d03c16e469b80a32705d9bbcadeddbb032d3b728ff2f55827207a2f29",
+    "runs": {
+      "no_raw_kernel": {
+        "elapsed_s": 0.88328,
+        "cpu_s": 0.83523,
+        "score": 0.8736666666666667,
+        "digest": "a5081b87e24e6960949730bf7ff08e50037abe0ef12a4f1dcc5740f304874072"
+      },
+      "analogy": {
+        "elapsed_s": 0.88341,
+        "cpu_s": 0.84783,
+        "score": 0.8756666666666667,
+        "digest": "e779c256e4f0c67fa711de9cb50841aa918d42464ae9b05816b946dd70f12879"
+      },
+      "repeat_levels": {
+        "elapsed_s": 0.98307,
+        "cpu_s": 0.92944,
+        "score": 0.8883333333333333,
+        "digest": "e76b5bc541b494f1e4d940ff1a9b4429cf1aecbf63f575cebff24d6339eb28da"
+      },
+      "plain": {
+        "elapsed_s": 3.19539,
+        "cpu_s": 3.12369,
+        "score": 0.8883333333333333,
+        "digest": "94d5a4676c60c88a76459282a1623a7fe0504f9b66d8e4273f1864c5495575f5"
+      }
+    }
+  },
+  "Worms": {
+    "sha256": "5d027c8f26730fe257af506bd806ab41ca92ead3019d5536c23b52c78f2ee5c9",
+    "runs": {
+      "analogy": {
+        "elapsed_s": 0.42443,
+        "cpu_s": 0.38404,
+        "score": 0.7402597402597403,
+        "digest": "f9ce9ddb117b365e4f89894517980d610581c7c742060c1ba76047f41e4d954a"
+      },
+      "repeat_levels": {
+        "elapsed_s": 0.42389,
+        "cpu_s": 0.39001,
+        "score": 0.7402597402597403,
+        "digest": "51885eefac670b2f970a13e4fec69007dffe3f47a0d10c9b22a61f2d6872c85f"
+      },
+      "plain": {
+        "elapsed_s": 1.12571,
+        "cpu_s": 1.11524,
+        "score": 0.7142857142857143,
+        "digest": "f8a82d739ce5ec6515f8195278db23e9ef4685a50439f3e23d04239171255f70"
+      },
+      "no_raw_kernel": {
+        "elapsed_s": 0.63758,
+        "cpu_s": 0.58418,
+        "score": 0.7532467532467533,
+        "digest": "877a45db94f06cce7de0fd9e814c661e0758dbb8504fdf24249717f3a53975e1"
+      }
+    }
+  },
+  "Haptics": {
+    "sha256": "dd64941e8e7ab9902920216ef68f1880d3b365aed184960d817fda43650952cb",
+    "runs": {
+      "repeat_levels": {
+        "elapsed_s": 0.62894,
+        "cpu_s": 0.57827,
+        "score": 0.525974025974026,
+        "digest": "d2745caf8500f36f0d187b22bae0ff4338d59a131187795918278dcccd615a57"
+      },
+      "plain": {
+        "elapsed_s": 1.72972,
+        "cpu_s": 1.68044,
+        "score": 0.5551948051948052,
+        "digest": "812bfc87ad10cbae19d28d1ee6288d00b1b3d67e7adc11ae0feb3845ccb80769"
+      },
+      "no_raw_kernel": {
+        "elapsed_s": 0.42549,
+        "cpu_s": 0.40986,
+        "score": 0.4967532467532468,
+        "digest": "c7104c1d3d44f780d3ffbe259664dd67b0ae685dde17e3eeab7bb0b3b10a5e6a"
+      },
+      "analogy": {
+        "elapsed_s": 0.47574,
+        "cpu_s": 0.42226,
+        "score": 0.5357142857142857,
+        "digest": "6094095024ddf4a14c8eed920f68ecb1c0dbf90623eed2e8611c088858fbea78"
+      }
+    }
+  },
+  "InsectWingbeatSound": {
+    "sha256": "1267855b9fe399d47af83e5c5c2a29af5b543d3598b5aef220d62f596a01dafc",
+    "runs": {
+      "plain": {
+        "elapsed_s": 1.62959,
+        "cpu_s": 1.56971,
+        "score": 0.6575757575757576,
+        "digest": "4a852235017c86defe48df84ff0a89268b446013d460c89ec0823d600b4dde9c"
+      },
+      "no_raw_kernel": {
+        "elapsed_s": 0.93469,
+        "cpu_s": 0.90848,
+        "score": 0.6646464646464646,
+        "digest": "dfea5a7d12d8d1fd39ff96e39ded7a491a229b3e516cabbce96f8de8912f2450"
+      },
+      "analogy": {
+        "elapsed_s": 0.9291,
+        "cpu_s": 0.90916,
+        "score": 0.6722222222222223,
+        "digest": "a58a3ae6ea23e58ea5a746a64dade1a9141a43d4bb771a786950e981c45c2da9"
+      },
+      "repeat_levels": {
+        "elapsed_s": 0.72865,
+        "cpu_s": 0.71487,
+        "score": 0.6787878787878788,
+        "digest": "f4497fc3d3ed38b90f0bba4f532f88162eaedaed74573f0475dcfe34a864b4e0"
+      }
+    }
+  },
+  "RefrigerationDevices": {
+    "sha256": "26b5cfa664e5b60e4c5bfa43e802f87178c7e175e01a22df125f97764214318d",
+    "runs": {
+      "no_raw_kernel": {
+        "elapsed_s": 0.53125,
+        "cpu_s": 0.50328,
+        "score": 0.49066666666666664,
+        "digest": "69d10b6bf31388c68c8eb4849ab73815728cd50938ea61e1b62073a06a60c0b1"
+      },
+      "analogy": {
+        "elapsed_s": 0.52647,
+        "cpu_s": 0.51585,
+        "score": 0.49066666666666664,
+        "digest": "69d10b6bf31388c68c8eb4849ab73815728cd50938ea61e1b62073a06a60c0b1"
+      },
+      "repeat_levels": {
+        "elapsed_s": 0.5762,
+        "cpu_s": 0.55813,
+        "score": 0.5226666666666666,
+        "digest": "3e66ed1c1c8ec6eaa47f0af313f59be506a87731376dbce54b2f1c111f1a855a"
+      },
+      "plain": {
+        "elapsed_s": 1.32906,
+        "cpu_s": 1.3149,
+        "score": 0.49333333333333335,
+        "digest": "4fc49426fbcd7506620269a63aac13ffc745430bb2d098d17e7b455356c30315"
+      }
+    }
+  },
+  "SwedishLeaf": {
+    "sha256": "4b088db4c24c909dfc24ddb9bdaca45a16be1ae7883b1f25bb254567db3d0287",
+    "runs": {
+      "analogy": {
+        "elapsed_s": 0.5734,
+        "cpu_s": 0.53508,
+        "score": 0.9696,
+        "digest": "d5fc925eb2974afea49fd284a79e460f4613458029602edaaf30be5964397553"
+      },
+      "repeat_levels": {
+        "elapsed_s": 0.57395,
+        "cpu_s": 0.53095,
+        "score": 0.9552,
+        "digest": "3cacccb2e2c788741fef2f894500250b6cfd8050b7632ea0bd75d12bdc6bff0d"
+      },
+      "plain": {
+        "elapsed_s": 1.32518,
+        "cpu_s": 1.30291,
+        "score": 0.9632,
+        "digest": "86808bf3e0abf9bc43a1e56c2fb67a95fe2b76cfdd81067434e4b8c6953c4f8c"
+      },
+      "no_raw_kernel": {
+        "elapsed_s": 0.67731,
+        "cpu_s": 0.62708,
+        "score": 0.9696,
+        "digest": "9e18cb96afe98b17102a39addbb0fac4daec306b0b9400e763a4c3119c4095f8"
+      }
+    }
+  },
+  "Earthquakes": {
+    "sha256": "927cfb732988055850a74efa169dfd633bc7f578095c35319bebb83453501bf1",
+    "runs": {
+      "repeat_levels": {
+        "elapsed_s": 0.54606,
+        "cpu_s": 0.50513,
+        "score": 0.4892086330935252,
+        "digest": "7df9a3d6c2e01493863f3281171e1a798893c38c0f22d3b81f6f1dfddaca2697"
+      },
+      "plain": {
+        "elapsed_s": 1.38253,
+        "cpu_s": 1.32833,
+        "score": 0.7338129496402878,
+        "digest": "da7f3860dae16923ccc66db06c43945c3a42206b5fa8291116014f27d9541f92"
+      },
+      "no_raw_kernel": {
+        "elapsed_s": 0.4739,
+        "cpu_s": 0.42118,
+        "score": 0.539568345323741,
+        "digest": "9cb9a43cfd313a1ede13f3c625510a3270b526293c16eececad725e01f515683"
+      },
+      "analogy": {
+        "elapsed_s": 0.475,
+        "cpu_s": 0.43452,
+        "score": 0.539568345323741,
+        "digest": "6af8afe43436bc94fc1ff1065e7d9e220c4205885b3d44b1e73d5a58cce8a78d"
+      }
+    }
+  }
+}

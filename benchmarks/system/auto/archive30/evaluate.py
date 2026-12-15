@@ -77,12 +77,15 @@ def grade(folder, out):
     return _grade(folder, out, recipes())
 
 
-def _grade(folder, out, scripts):
-    expected = dict(r.split() for r in (ROOT / "hashes.txt").read_text().splitlines())
+def _grade(folder, out, scripts, *, hashes=None):
+    if hashes is None:
+        hashes = dict(r.split() for r in (ROOT / "hashes.txt").read_text().splitlines())
+        if list(hashes) != NAMES:
+            raise ValueError("Unexpected archive order")
     result = {}
-    for i, name in enumerate(NAMES):
+    for i, name in enumerate(hashes):
         file = folder / (name + ".zip")
-        if digest(file) != expected[name]:
+        if digest(file) != hashes[name]:
             raise ValueError(name)
         with ZipFile(file) as z:
             fit, test = [

@@ -12,9 +12,11 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def download(folder):
+def download(folder, names=NAMES):
     folder.mkdir(exist_ok=True, parents=True, mode=0o700)
-    for name in NAMES:
+    for name in names:
+        if not name.isascii() or not name.isalnum():
+            raise ValueError("Invalid archive name")
         dst = folder / (name + ".zip")
         if not dst.exists():
             tmp = folder / (name + ".part")

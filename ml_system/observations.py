@@ -285,7 +285,7 @@ def comparisons():
             "Compare equal votes with fixed exponential weighting on identical kernel scores.",
         ),
     ]:
-        yield pair(
+        item = pair(
             "auto/archive30/deltas.json",
             arm,
             "control_accuracy",
@@ -299,6 +299,32 @@ def comparisons():
             test,
             "Exploratory removal on the same 30 UCR tasks after inspecting results. All four comparisons share one parent. Each 23-group interval includes zero.",
         )
+
+        if arm in {"repeat_levels", "no_raw_kernel"}:
+            folder = REPORTS / "auto/archive30"
+            later = json.loads((folder / "later.json").read_bytes())
+            if set(later) & set(archive):
+                raise ValueError("Overlapping UCR follow-up")
+            summary = (folder / "later-summary.json").read_bytes()
+            scores = json.loads(summary)
+            row = scores[arm]
+            low, high = row["interval"]
+            item["provenance"].extend(later)
+            item["follow_up"] = dict(
+                source="benchmarks/system/auto/archive30/later-summary.json",
+                digest=sha256(summary).hexdigest(),
+                control=arm,
+                candidate="analogy",
+                before=row["mean"],
+                after=scores["analogy"]["mean"],
+                interval=[low, high],
+                units=len(later),
+            )
+            item["scope"] += (
+                f" On {len(later)} additional tasks, {row['mean']:.4f} to {scores['analogy']['mean']:.4f}."
+                f" Paired 95% interval [{low:.4f}, {high:.4f}]. Keep an independent control."
+            )
+        yield item
 
     yield pair(
         "auto/receipt/results.json",
@@ -320,6 +346,13 @@ def extend(record):
     for item in comparisons():
         key = item["method"]
         scope = f"{item['metric']} {item['before']:.6g} to {item['after']:.6g}. " + item["scope"]
+        follow = item.get("follow_up")
+        refs = [(item["source"], item["digest"])]
+        decision = "historical_gain" if item["delta"] > 0 else "no_gain"
+        if follow:
+            refs.append((follow["source"], follow["digest"]))
+            if follow["interval"][0] <= 0:
+                decision = "unconfirmed_transfer"
         r = record(
             "observed:" + key,
             key,
@@ -329,8 +362,8 @@ def extend(record):
             item["terms"],
             scope,
             item["provenance"],
-            [(item["source"], item["digest"])],
-            decision="historical_gain" if item["delta"] > 0 else "no_gain",
+            refs,
+            decision=decision,
         )
         yield dict(
             r,
@@ -342,6 +375,7 @@ def extend(record):
             observed=[item["before"], item["after"]],
             higher_is_better=item["higher"],
             delta=item["delta"],
+            **({"follow_up": follow} if follow else {}),
         )
     for k, p in papers.load().items():
         url = f"https://arxiv.org/abs/{k}"

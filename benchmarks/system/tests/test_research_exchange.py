@@ -14,7 +14,7 @@ from ml_system.auto.seal import save, sha
 from ml_system.semantic import complementary
 from benchmarks.system.auto import research_review
 from benchmarks.system.auto.risk import evaluate as risk
-from benchmarks.system.auto.archive30 import components, evaluate as archive
+from benchmarks.system.auto.archive30 import components, evaluate as archive, transfer
 
 
 class Research(unittest.TestCase):
@@ -271,6 +271,27 @@ class Evidence(unittest.TestCase):
         for alias in ("ucr", "Herring", "CricketY", "MiddlePhalanxTW"):
             with self.assertRaisesRegex(ValueError, "excluded"):
                 trace.graph([alias], [key])
+
+    def test_fixed_follow_up(self):
+        rows = research_review.read("archive30/later")
+        result = transfer.compare(rows)
+        expected = json.loads((archive.ROOT / "later-summary.json").read_bytes())
+        for arm, data in result.items():
+            for field, score in data.items():
+                np.testing.assert_allclose(score, expected[arm][field], atol=1e-12, rtol=0)
+        self.assertLess(result["repeat_levels"]["full_delta"], 0)
+        key = "observed:waveform-levels-vs-increments"
+        graph = trace.graph(keys=[key])
+        self.assertEqual(graph["counts"]["verified_local_reports"], 2)
+        edges = {e["relation"]: e for e in graph["edges"]}
+        self.assertGreater(edges["improved"]["delta"], 0)
+        self.assertLess(edges["retested"]["delta"], 0)
+        self.assertEqual(edges["retested"]["decision"], "unconfirmed_transfer")
+        with self.assertRaisesRegex(ValueError, "excluded"):
+            trace.graph(["SwedishLeaf"], [key])
+        rows["Worms"]["runs"].pop("plain")
+        with self.assertRaisesRegex(ValueError, "policy changed"):
+            transfer.compare(rows)
 
     def test_signed_comparisons_and_exclusion(self):
         g = trace.graph()

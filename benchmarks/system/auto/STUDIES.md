@@ -36,6 +36,29 @@ The second row preserves the filter draws, quantile levels and feature count by 
 
 The point differences give equal weight to each dataset. The intervals resample 23 groups with equal weight per group, 10,000 draws and no multiplicity correction. All include zero. Inspect [individual scores and prediction digests](archive30/controls.json) and [both averages](archive30/deltas.json). The index records the four contrasts with their shared parent and excludes all four when any constituent dataset is named as a holdout.
 
+### Does the choice transfer?
+
+We fixed a [follow-up](archive30/transfer.py) on ten additional [UCR datasets](archive30/later.json). There were no replacements or failed fits. The primary comparison asked whether the first-difference bank helped against a matched bank of levels. The original programs and settings were frozen. One vote per dataset, 10,000 paired bootstrap draws, seed 42. A 95% interval containing zero keeps the technique optional.
+
+| Frozen program | Mean accuracy | CPU seconds for ten fits |
+| --- | ---: | ---: |
+| Full analogy program | 72.63% | 5.09 |
+| Matched bank of levels | 73.27% | 5.22 |
+| Independent program | 74.12% | 14.64 |
+| Without the waveform kernel | 72.77% | 5.31 |
+
+The first-difference effect went from +0.68 points on the initial panel to **−0.64 points** on the ten additional datasets. Four wins, one tie and five losses. The paired interval was [−2.57, +1.20] points. The full program also trailed the independent one by 1.49 points. That secondary comparison is sensitive to Earthquakes, where the independent solution won by 19.42 points. No advantage is established in either direction.
+
+The [index](../../../ml_system/observations.py) now carries both comparisons on the same method card. The source graph marks the later measurement as `retested`. The two retested methods have status `unconfirmed_transfer`. The exclusion guard covers all named tasks. The remaining two controls have only exploratory measurements. These are additional datasets from a known archive, with no assurance of independence or absence from model pretraining.
+
+Inspect [aggregate results](archive30/later-summary.json). From the repository root, recompute them offline with `python -m benchmarks.system.auto.archive30.transfer`. For refits on the Linux worker, see the requirements below and use a new directory. Omit the download if the matching archives are already available.
+
+```bash
+r=.rigorml-runs/transfer
+python -m benchmarks.system.auto.archive30.transfer --download "$r/raw"
+python -m benchmarks.system.auto.archive30.transfer "$r/raw" "$r/results"
+```
+
 ## 2 · Nine strategies and one revision decision
 
 Target the logarithm of the root mean square of the next seven daily percentage log returns. The inputs are 56 past returns of BTC and ETH in each direction. The [data contract](risk/design.py) uses disjoint weekly targets from daily PriceUSD observations of the [Coin Metrics snapshot](https://github.com/coinmetrics/data/tree/f1a36afb962731c387bb03982758ab0103063da5). Each strategy received one independent call. We used the poorest of the first nine development averages as the starting point for two matched follow-ups. The development set had 105 weeks in 2023–24. The 72 later target weeks were scored after the programs were fixed and the models were refit through development.

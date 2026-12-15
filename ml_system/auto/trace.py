@@ -77,6 +77,13 @@ def graph(exclude=(), keys=()):
                 "improved" if change > 0 else "regressed" if change < 0 else "unchanged",
                 delta=change,
             )
+            if later := r.get("follow_up"):
+                check = node(
+                    "follow_up/" + key, "comparison", metric=r["metric"],
+                    higher_is_better=r["higher_is_better"], **later
+                )
+                delta = (later["after"] - later["before"]) * (1 if r["higher_is_better"] else -1)
+                edge(check, "retested", delta=delta, decision=r["decision"])
     return dict(
         schema="rigorml.trace/1",
         nodes=list(nodes.values()),
