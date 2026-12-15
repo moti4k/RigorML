@@ -1,0 +1,1743 @@
+{
+  "curves": "b827c5ef69ea1d0196e9290c0b402255182f3ac80b61da443b81198b8bf095e3",
+  "replay": "bfd719958edcd005401a144aa5fbb7f1b9db34b3fd73bf883e18397f4af9a38d",
+  "rows": [
+    {
+      "archive": {
+        "charge": 422845100,
+        "choice": [
+          "ET20",
+          1
+        ],
+        "order": [
+          "ET20",
+          "RF20",
+          "ET5",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "ET20",
+          "RF20",
+          "ET5",
+          "RF5",
+          "RF1",
+          "ET1"
+        ]
+      },
+      "archive_ns": 321724,
+      "cap": 423166824,
+      "common": 261623909,
+      "rank": {
+        "charge": 117208421,
+        "choice": [
+          "ET20",
+          1
+        ],
+        "order": [
+          "ET20",
+          "RF20",
+          "ET5",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "ET20",
+          "RF20"
+        ]
+      },
+      "rank_ns": 4759,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 441107408,
+        "choice": [
+          "ET20",
+          1
+        ],
+        "order": [
+          "ET20",
+          "RF20",
+          "ET5",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "ET20",
+          "RF20",
+          "ET5",
+          "RF5",
+          "RF1",
+          "ET1"
+        ]
+      },
+      "archive_ns": 205676,
+      "cap": 441313084,
+      "common": 263780123,
+      "rank": {
+        "charge": 118029158,
+        "choice": [
+          "ET20",
+          1
+        ],
+        "order": [
+          "ET20",
+          "RF20",
+          "ET5",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "ET20",
+          "RF20"
+        ]
+      },
+      "rank_ns": 2665,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 448112673,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "ET20",
+          "RF20",
+          "ET5",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "ET20",
+          "RF20",
+          "ET5",
+          "RF5",
+          "RF1",
+          "ET1"
+        ]
+      },
+      "archive_ns": 218831,
+      "cap": 448331504,
+      "common": 264675368,
+      "rank": {
+        "charge": 117750200,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "ET20",
+          "RF20",
+          "ET5",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "ET20",
+          "RF20"
+        ]
+      },
+      "rank_ns": 2324,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 2015255367,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "ET5",
+          "ET20",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "RF20",
+          "ET5",
+          "ET20",
+          "RF5",
+          "RF1",
+          "ET1"
+        ]
+      },
+      "archive_ns": 316895,
+      "cap": 2015572262,
+      "common": 1063155429,
+      "rank": {
+        "charge": 568575666,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "ET5",
+          "ET20",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "RF20",
+          "ET5"
+        ]
+      },
+      "rank_ns": 2154,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 1972119174,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "ET5",
+          "ET20",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "RF20",
+          "ET5",
+          "ET20",
+          "RF5",
+          "RF1",
+          "ET1"
+        ]
+      },
+      "archive_ns": 338936,
+      "cap": 1972458110,
+      "common": 1053414677,
+      "rank": {
+        "charge": 553192274,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "ET5",
+          "ET20",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "RF20",
+          "ET5"
+        ]
+      },
+      "rank_ns": 1973,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 1996586943,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "ET5",
+          "RF5",
+          "ET20",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "RF20",
+          "ET5",
+          "RF5",
+          "ET20",
+          "RF1",
+          "ET1"
+        ]
+      },
+      "archive_ns": 363873,
+      "cap": 1996950816,
+      "common": 1081968347,
+      "rank": {
+        "charge": 553774238,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "ET5",
+          "RF5",
+          "ET20",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "RF20",
+          "ET5"
+        ]
+      },
+      "rank_ns": 1964,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 486362554,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "ET5",
+          "RF1",
+          "RF5",
+          "ET1",
+          "ET20",
+          "RF20"
+        ],
+        "paid": [
+          "ET5",
+          "RF1",
+          "RF5",
+          "ET1",
+          "ET20",
+          "RF20"
+        ]
+      },
+      "archive_ns": 459492,
+      "cap": 486822046,
+      "common": 279999022,
+      "rank": {
+        "charge": 178443635,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "ET5",
+          "RF1",
+          "RF5",
+          "ET1",
+          "ET20",
+          "RF20"
+        ],
+        "paid": [
+          "ET5",
+          "RF1"
+        ]
+      },
+      "rank_ns": 2084,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 488796366,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "ET5",
+          "RF5",
+          "RF1",
+          "ET20",
+          "ET1",
+          "RF20"
+        ],
+        "paid": [
+          "ET5",
+          "RF5",
+          "RF1",
+          "ET20",
+          "ET1",
+          "RF20"
+        ]
+      },
+      "archive_ns": 504728,
+      "cap": 489301094,
+      "common": 277537126,
+      "rank": {
+        "charge": 150814997,
+        "choice": [
+          "ET5",
+          2
+        ],
+        "order": [
+          "ET5",
+          "RF5",
+          "RF1",
+          "ET20",
+          "ET1",
+          "RF20"
+        ],
+        "paid": [
+          "ET5",
+          "RF5"
+        ]
+      },
+      "rank_ns": 2034,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 482382212,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "ET5",
+          "RF5",
+          "RF1",
+          "RF20",
+          "ET20",
+          "ET1"
+        ],
+        "paid": [
+          "ET5",
+          "RF5",
+          "RF1",
+          "RF20",
+          "ET20",
+          "ET1"
+        ]
+      },
+      "archive_ns": 527860,
+      "cap": 482910072,
+      "common": 276597222,
+      "rank": {
+        "charge": 151173155,
+        "choice": [
+          "ET5",
+          2
+        ],
+        "order": [
+          "ET5",
+          "RF5",
+          "RF1",
+          "RF20",
+          "ET20",
+          "ET1"
+        ],
+        "paid": [
+          "ET5",
+          "RF5"
+        ]
+      },
+      "rank_ns": 2084,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 62433118,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF1",
+          "ET1",
+          "RF5",
+          "ET5",
+          "RF20",
+          "ET20"
+        ],
+        "paid": [
+          "RF1",
+          "ET1",
+          "RF5",
+          "ET5",
+          "RF20",
+          "ET20"
+        ]
+      },
+      "archive_ns": 624222,
+      "cap": 63057340,
+      "common": 38665807,
+      "rank": {
+        "charge": 23460202,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF1",
+          "ET1",
+          "RF5",
+          "ET5",
+          "RF20",
+          "ET20"
+        ],
+        "paid": [
+          "RF1",
+          "ET1"
+        ]
+      },
+      "rank_ns": 2054,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 62913125,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF1",
+          "ET5",
+          "ET1",
+          "RF20",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF1",
+          "ET5",
+          "ET1",
+          "RF20",
+          "ET20"
+        ]
+      },
+      "archive_ns": 658505,
+      "cap": 63571630,
+      "common": 38837332,
+      "rank": {
+        "charge": 25234333,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF1",
+          "ET5",
+          "ET1",
+          "RF20",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF1"
+        ]
+      },
+      "rank_ns": 1954,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 63156833,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF1",
+          "ET5",
+          "RF20",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF1",
+          "ET5",
+          "RF20",
+          "ET1",
+          "ET20"
+        ]
+      },
+      "archive_ns": 682811,
+      "cap": 63839644,
+      "common": 38535900,
+      "rank": {
+        "charge": 25110338,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF1",
+          "ET5",
+          "RF20",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF1"
+        ]
+      },
+      "rank_ns": 1993,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 458266534,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF1",
+          "RF20",
+          "ET5",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF1",
+          "RF20",
+          "ET5",
+          "ET1",
+          "ET20"
+        ]
+      },
+      "archive_ns": 782006,
+      "cap": 459048540,
+      "common": 254111595,
+      "rank": {
+        "charge": 173245210,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF1",
+          "RF20",
+          "ET5",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF1"
+        ]
+      },
+      "rank_ns": 1984,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 449578226,
+        "choice": [
+          "RF5",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF20",
+          "RF1",
+          "ET5",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF20",
+          "RF1",
+          "ET5",
+          "ET1",
+          "ET20"
+        ]
+      },
+      "archive_ns": 822713,
+      "cap": 450400939,
+      "common": 253023000,
+      "rank": {
+        "charge": 145710423,
+        "choice": [
+          "RF5",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF20",
+          "RF1",
+          "ET5",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF20"
+        ]
+      },
+      "rank_ns": 1984,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 458920449,
+        "choice": [
+          "RF5",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF1",
+          "RF20",
+          "ET5",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF1",
+          "RF20",
+          "ET5",
+          "ET1",
+          "ET20"
+        ]
+      },
+      "archive_ns": 849042,
+      "cap": 459769491,
+      "common": 259310707,
+      "rank": {
+        "charge": 176385077,
+        "choice": [
+          "RF5",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF1",
+          "RF20",
+          "ET5",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF1"
+        ]
+      },
+      "rank_ns": 2054,
+      "set": "history"
+    },
+    {
+      "archive": {
+        "charge": 384486834,
+        "choice": [
+          "RF5",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF1",
+          "ET1",
+          "ET5",
+          "RF20",
+          "ET20"
+        ],
+        "paid": [
+          "RF5"
+        ]
+      },
+      "archive_ns": 459031,
+      "cap": 384945865,
+      "common": 491578634,
+      "rank": {
+        "charge": 867501904,
+        "choice": [
+          "RF5",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF20",
+          "RF1",
+          "ET5",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF20",
+          "RF1"
+        ]
+      },
+      "rank_ns": 2094,
+      "set": "transfer",
+      "sunk": {
+        "charge": 384943771,
+        "choice": [
+          "RF5",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF20",
+          "RF1",
+          "ET5",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 369056599,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "RF1",
+          "ET1",
+          "ET5",
+          "RF5",
+          "ET20"
+        ],
+        "paid": [
+          "RF20"
+        ]
+      },
+      "archive_ns": 474822,
+      "cap": 369531421,
+      "common": 472714860,
+      "rank": {
+        "charge": 852087751,
+        "choice": [
+          "RF5",
+          2
+        ],
+        "order": [
+          "RF20",
+          "RF5",
+          "RF1",
+          "ET5",
+          "ET20",
+          "ET1"
+        ],
+        "paid": [
+          "RF20",
+          "RF5",
+          "RF1",
+          "ET5",
+          "ET20"
+        ]
+      },
+      "rank_ns": 1803,
+      "set": "transfer",
+      "sunk": {
+        "charge": 369529618,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "RF5",
+          "RF1",
+          "ET5",
+          "ET20",
+          "ET1"
+        ],
+        "paid": [
+          "RF20"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 403530179,
+        "choice": [
+          "RF20",
+          1
+        ],
+        "order": [
+          "RF20",
+          "RF1",
+          "ET1",
+          "ET5",
+          "RF5",
+          "ET20"
+        ],
+        "paid": [
+          "RF20"
+        ]
+      },
+      "archive_ns": 460705,
+      "cap": 403990884,
+      "common": 515685272,
+      "rank": {
+        "charge": 886547053,
+        "choice": [
+          "RF5",
+          2
+        ],
+        "order": [
+          "RF20",
+          "RF5",
+          "RF1",
+          "ET5",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF20",
+          "RF5"
+        ]
+      },
+      "rank_ns": 1964,
+      "set": "transfer",
+      "sunk": {
+        "charge": 403988920,
+        "choice": [
+          "RF20",
+          1
+        ],
+        "order": [
+          "RF20",
+          "RF5",
+          "RF1",
+          "ET5",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF20"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 47245075,
+        "choice": [
+          "ET20",
+          0
+        ],
+        "order": [
+          "ET20",
+          "RF1",
+          "ET1",
+          "RF5",
+          "ET5",
+          "RF20"
+        ],
+        "paid": [
+          "ET20",
+          "RF1"
+        ]
+      },
+      "archive_ns": 446668,
+      "cap": 47691743,
+      "common": 64507710,
+      "rank": {
+        "charge": 108511890,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "ET20",
+          "ET5",
+          "RF20",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "ET20",
+          "ET5",
+          "RF20",
+          "RF5",
+          "RF1",
+          "ET1"
+        ]
+      },
+      "rank_ns": 1753,
+      "set": "transfer",
+      "sunk": {
+        "charge": 47689990,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "ET20",
+          "ET5",
+          "RF20",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "ET20",
+          "ET5",
+          "RF20"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 46099702,
+        "choice": [
+          "RF20",
+          1
+        ],
+        "order": [
+          "RF20",
+          "RF1",
+          "ET1",
+          "RF5",
+          "ET5",
+          "ET20"
+        ],
+        "paid": [
+          "RF20",
+          "RF1"
+        ]
+      },
+      "archive_ns": 460433,
+      "cap": 46560135,
+      "common": 62643888,
+      "rank": {
+        "charge": 108625630,
+        "choice": [
+          "RF20",
+          1
+        ],
+        "order": [
+          "RF20",
+          "ET5",
+          "ET20",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "RF20",
+          "ET5",
+          "ET20",
+          "RF5",
+          "RF1",
+          "ET1"
+        ]
+      },
+      "rank_ns": 1703,
+      "set": "transfer",
+      "sunk": {
+        "charge": 46558432,
+        "choice": [
+          "RF20",
+          1
+        ],
+        "order": [
+          "RF20",
+          "ET5",
+          "ET20",
+          "RF5",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "RF20",
+          "ET5",
+          "ET20"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 47371969,
+        "choice": [
+          "ET20",
+          2
+        ],
+        "order": [
+          "ET20",
+          "RF1",
+          "ET1",
+          "RF5",
+          "ET5",
+          "RF20"
+        ],
+        "paid": [
+          "ET20",
+          "RF1"
+        ]
+      },
+      "archive_ns": 449464,
+      "cap": 47821433,
+      "common": 64305498,
+      "rank": {
+        "charge": 106705039,
+        "choice": [
+          "ET20",
+          2
+        ],
+        "order": [
+          "ET20",
+          "ET5",
+          "RF20",
+          "RF5",
+          "ET1",
+          "RF1"
+        ],
+        "paid": [
+          "ET20",
+          "ET5",
+          "RF20",
+          "RF5",
+          "ET1",
+          "RF1"
+        ]
+      },
+      "rank_ns": 1703,
+      "set": "transfer",
+      "sunk": {
+        "charge": 47819730,
+        "choice": [
+          "ET20",
+          2
+        ],
+        "order": [
+          "ET20",
+          "ET5",
+          "RF20",
+          "RF5",
+          "ET1",
+          "RF1"
+        ],
+        "paid": [
+          "ET20",
+          "ET5",
+          "RF20"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 90640223,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF1",
+          "ET1",
+          "ET5",
+          "RF20",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF1"
+        ]
+      },
+      "archive_ns": 455765,
+      "cap": 91095988,
+      "common": 130221913,
+      "rank": {
+        "charge": 214304997,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "ET5",
+          "RF20",
+          "RF1",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "ET5",
+          "RF20",
+          "RF1",
+          "ET1",
+          "ET20"
+        ]
+      },
+      "rank_ns": 1853,
+      "set": "transfer",
+      "sunk": {
+        "charge": 91094135,
+        "choice": [
+          "RF5",
+          1
+        ],
+        "order": [
+          "RF5",
+          "ET5",
+          "RF20",
+          "RF1",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "ET5"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 91018996,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF1",
+          "ET1",
+          "ET5",
+          "RF20",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF1"
+        ]
+      },
+      "archive_ns": 449644,
+      "cap": 91468640,
+      "common": 129315916,
+      "rank": {
+        "charge": 213601544,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "ET5",
+          "RF1",
+          "RF20",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "ET5",
+          "RF1",
+          "RF20",
+          "ET1",
+          "ET20"
+        ]
+      },
+      "rank_ns": 1704,
+      "set": "transfer",
+      "sunk": {
+        "charge": 91466936,
+        "choice": [
+          "RF5",
+          2
+        ],
+        "order": [
+          "RF5",
+          "ET5",
+          "RF1",
+          "RF20",
+          "ET1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "ET5"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 85823784,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF1",
+          "ET1",
+          "ET5",
+          "RF20",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF1"
+        ]
+      },
+      "archive_ns": 463460,
+      "cap": 86287244,
+      "common": 122674281,
+      "rank": {
+        "charge": 205141943,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF20",
+          "ET5",
+          "ET1",
+          "RF1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF20",
+          "ET5",
+          "ET1",
+          "RF1",
+          "ET20"
+        ]
+      },
+      "rank_ns": 1743,
+      "set": "transfer",
+      "sunk": {
+        "charge": 86285501,
+        "choice": [
+          "RF5",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF20",
+          "ET5",
+          "ET1",
+          "RF1",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF20"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 370473745,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "RF1",
+          "ET1",
+          "ET5",
+          "RF5",
+          "ET20"
+        ],
+        "paid": [
+          "RF20"
+        ]
+      },
+      "archive_ns": 446347,
+      "cap": 370920092,
+      "common": 480297336,
+      "rank": {
+        "charge": 853476462,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "RF5",
+          "ET5",
+          "ET20",
+          "ET1",
+          "RF1"
+        ],
+        "paid": [
+          "RF20",
+          "RF5",
+          "ET5",
+          "ET20",
+          "ET1"
+        ]
+      },
+      "rank_ns": 1763,
+      "set": "transfer",
+      "sunk": {
+        "charge": 370918329,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "RF5",
+          "ET5",
+          "ET20",
+          "ET1",
+          "RF1"
+        ],
+        "paid": [
+          "RF20"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 389141135,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "RF1",
+          "ET1",
+          "ET5",
+          "RF5",
+          "ET20"
+        ],
+        "paid": [
+          "RF20"
+        ]
+      },
+      "archive_ns": 443913,
+      "cap": 389585048,
+      "common": 508410609,
+      "rank": {
+        "charge": 872141498,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "RF5",
+          "ET5",
+          "ET20",
+          "ET1",
+          "RF1"
+        ],
+        "paid": [
+          "RF20",
+          "RF5",
+          "ET5",
+          "ET20",
+          "ET1"
+        ]
+      },
+      "rank_ns": 1683,
+      "set": "transfer",
+      "sunk": {
+        "charge": 389583365,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "RF20",
+          "RF5",
+          "ET5",
+          "ET20",
+          "ET1",
+          "RF1"
+        ],
+        "paid": [
+          "RF20"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 381966732,
+        "choice": [
+          "ET5",
+          1
+        ],
+        "order": [
+          "ET5",
+          "RF1",
+          "ET1",
+          "RF5",
+          "RF20",
+          "ET20"
+        ],
+        "paid": [
+          "ET5",
+          "RF1"
+        ]
+      },
+      "archive_ns": 439264,
+      "cap": 382405996,
+      "common": 497798462,
+      "rank": {
+        "charge": 864962475,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "ET5",
+          "RF20",
+          "RF5",
+          "ET20",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "ET5",
+          "RF20",
+          "RF5",
+          "ET20"
+        ]
+      },
+      "rank_ns": 1654,
+      "set": "transfer",
+      "sunk": {
+        "charge": 382404342,
+        "choice": [
+          "RF20",
+          2
+        ],
+        "order": [
+          "ET5",
+          "RF20",
+          "RF5",
+          "ET20",
+          "RF1",
+          "ET1"
+        ],
+        "paid": [
+          "ET5",
+          "RF20"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 35411192,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "RF1",
+          "ET1",
+          "ET5",
+          "RF20",
+          "ET20"
+        ],
+        "paid": [
+          "RF5",
+          "RF1"
+        ]
+      },
+      "archive_ns": 440986,
+      "cap": 35852178,
+      "common": 50045366,
+      "rank": {
+        "charge": 76467445,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF5",
+          "ET5",
+          "RF1",
+          "ET1",
+          "ET20",
+          "RF20"
+        ],
+        "paid": [
+          "RF5",
+          "ET5",
+          "RF1",
+          "ET1",
+          "ET20",
+          "RF20"
+        ]
+      },
+      "rank_ns": 1664,
+      "set": "transfer",
+      "sunk": {
+        "charge": 35850514,
+        "choice": [
+          "ET5",
+          2
+        ],
+        "order": [
+          "RF5",
+          "ET5",
+          "RF1",
+          "ET1",
+          "ET20",
+          "RF20"
+        ],
+        "paid": [
+          "RF5",
+          "ET5"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 34092708,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF1",
+          "ET1",
+          "RF5",
+          "ET5",
+          "RF20",
+          "ET20"
+        ],
+        "paid": [
+          "RF1",
+          "ET1"
+        ]
+      },
+      "archive_ns": 438313,
+      "cap": 34531021,
+      "common": 46954057,
+      "rank": {
+        "charge": 74615212,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF1",
+          "ET5",
+          "RF5",
+          "ET20",
+          "ET1",
+          "RF20"
+        ],
+        "paid": [
+          "RF1",
+          "ET5",
+          "RF5",
+          "ET20",
+          "ET1",
+          "RF20"
+        ]
+      },
+      "rank_ns": 1653,
+      "set": "transfer",
+      "sunk": {
+        "charge": 34529368,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF1",
+          "ET5",
+          "RF5",
+          "ET20",
+          "ET1",
+          "RF20"
+        ],
+        "paid": [
+          "RF1",
+          "ET5"
+        ]
+      }
+    },
+    {
+      "archive": {
+        "charge": 34399493,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF1",
+          "ET1",
+          "RF5",
+          "ET5",
+          "RF20",
+          "ET20"
+        ],
+        "paid": [
+          "RF1",
+          "ET1"
+        ]
+      },
+      "archive_ns": 439715,
+      "cap": 34839208,
+      "common": 47322510,
+      "rank": {
+        "charge": 74811438,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF1",
+          "ET5",
+          "ET1",
+          "RF5",
+          "ET20",
+          "RF20"
+        ],
+        "paid": [
+          "RF1",
+          "ET5",
+          "ET1",
+          "RF5",
+          "ET20",
+          "RF20"
+        ]
+      },
+      "rank_ns": 1763,
+      "set": "transfer",
+      "sunk": {
+        "charge": 34837445,
+        "choice": [
+          "RF1",
+          2
+        ],
+        "order": [
+          "RF1",
+          "ET5",
+          "ET1",
+          "RF5",
+          "ET20",
+          "RF20"
+        ],
+        "paid": [
+          "RF1",
+          "ET5"
+        ]
+      }
+    }
+  ],
+  "savings": 7238372005
+}
