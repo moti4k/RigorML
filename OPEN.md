@@ -15,7 +15,11 @@ The agent chooses the modeling approach. Keep the project's evaluator, original 
 
 `auto brief` writes a research plan to stdout. It does not browse. Use `--mode open` to generate search terms from a public description. Have a separate reader follow primary links and record the actual methods, evidence, dates and limitations. For blind comparisons, use `--mode blind` and withhold source material until the independent design is locked. When additional data would change the experiment, identify the observation, coverage gap and access cost. Ask for user input only on consequential unknowns or actions that require approval.
 
-## Try it locally
+## Review and revise your model
+
+Use the [research workflow](RESEARCH.md) to lock an independent forecast, collect evidence, check a challenger, respond to its errors and close the study. Try the [real volatility example](RESEARCH.md#run-an-actual-experiment) or [compare the measured results](benchmarks/system/auto/STUDIES.md).
+
+## Try the interface locally
 
 Run from the checkout in the [core environment](README.md#run-a-real-experiment). This example makes a synthetic regression problem and a stand-alone kernel model. No network or hosted agent is involved.
 

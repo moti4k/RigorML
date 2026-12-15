@@ -115,8 +115,22 @@ def graph(metric=None, exclude=(), panel=PANEL):
 def bind(cmds):
     t = cmds.add_parser("graph", help="Trace measured compositions to sources, controls and failures")
     t.add_argument("--exclude", action="append", default=[])
+    t.add_argument(
+        "--sources",
+        action="store_true",
+        help="Trace method provenance, requirements and measured regressions",
+    )
+    t.add_argument("--id", action="append", default=[], help="Inspect individual source cards")
     t.add_argument("--metric", choices=("log_loss", "rmse"))
 
 
 def main(a):
-    print(json.dumps(graph(a.metric, a.exclude), indent=2, allow_nan=False))
+    if a.sources or a.id:
+        if a.metric:
+            raise ValueError("Metric filtering applies to the composition graph only")
+        from .trace import graph as provenance
+
+        output = provenance(a.exclude, a.id)
+    else:
+        output = graph(a.metric, a.exclude)
+    print(json.dumps(output, indent=2, allow_nan=False))

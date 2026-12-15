@@ -1,0 +1,29 @@
+import numpy as np
+
+def solve(task, X, y, Q):
+    def features(A):
+        a = A.reshape(-1, 2, 56)[:, :, ::-1]
+        f, v = [], []
+        for h in (3, 7, 14, 28, 56):
+            r = a[:, :, :h]
+            s = np.sqrt(np.mean(r*r, axis=2) + .01)
+            m = np.mean(abs(r), axis=2) + .05
+            z = .55*np.log(s) + .45*np.log(1.25*m)
+            v.append(.78*z[:, 0] + .22*z[:, 1])
+            f.extend([z, np.log(s/m), .25*r.mean(axis=2)/s])
+        b = np.array(v).T @ [.06, .25, .26, .25, .18]
+        return b, np.column_stack(f)
+    b, F = features(X)
+    q, G = features(Q)
+    def fit(n, H):
+        u = F[:n].mean(0)
+        D = F[:n]-u
+        t = y[:n]-b[:n]
+        w, V = np.linalg.eigh(D.T @ D)
+        return t.mean() + ((H-u) @ V) @ ((V.T @ (D.T @ (t-t.mean())))[:, None]/(w[:, None]+[3, 12, 48, 192, 768]))
+    n = len(y)
+    err = np.zeros(5)
+    for i in range(max(1, n//3), n, 24):
+        err += np.sum((fit(i, F[i:i+24])-(y-b)[i:i+24, None])**2, axis=0)
+    p = np.exp(-(err-err.min())/1.5)*[.5, 1, 2, 2, 1]
+    return q + fit(n, G) @ (p/p.sum())

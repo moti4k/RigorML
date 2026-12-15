@@ -1,0 +1,22 @@
+import numpy as np
+from sklearn.linear_model import Ridge
+
+def solve(task, X, y, Q):
+    def features(A):
+        a, b = A[:, :56], A[:, 56:]
+        def levels(r):
+            return np.column_stack([.5*np.log(1e-4+np.mean(r[:, -k:]**2, axis=1)) for k in (3,7,14,28,56)])
+        u, v = levels(a), levels(b)
+        base = u @ np.array([.08,.27,.25,.23,.17])
+        f = [u-base[:,None], v-v[:,4:5], (v[:,4]-u[:,4])[:,None]]
+        for r, l in ((a,u),(b,v)):
+            for k,j in ((7,1),(28,3)):
+                z = r[:, -k:]*np.exp(-l[:,j,None])
+                f.extend([np.mean(z,axis=1)[:,None], np.mean(abs(z),axis=1)[:,None], (np.mean(np.minimum(z,0)**2,axis=1)-.5)[:,None]])
+        f.append(.35*base[:,None])
+        return base, np.column_stack(f)
+    t, F = features(X)
+    q, G = features(Q)
+    w = np.exp(np.linspace(-.65,0,len(y)))
+    model = Ridge(alpha=12).fit(F,y-t,sample_weight=w)
+    return q+model.predict(G)

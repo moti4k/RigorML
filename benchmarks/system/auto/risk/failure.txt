@@ -1,0 +1,30 @@
+import numpy as np
+from sklearn.linear_model import Ridge
+
+def solve(task, X, y, Q):
+    def features(A):
+        a, b = np.split(A, 2, axis=1)
+        def vol(z, n):
+            return .5*np.log(1e-8 + np.mean(z[:, -n:]**2, axis=1))
+        p = vol(a, 7)
+        f = [p, vol(a, 28), vol(a, 56), vol(b, 7), vol(b, 28), vol(b, 56)]
+        for z in (a, b):
+            f += [np.log(1e-4+np.mean(abs(z[:, -n:]), axis=1)) for n in (7, 28)]
+            f += [vol(z, 3), np.tanh(z[:, -7:].sum(1)/(7*np.exp(vol(z, 7))))]
+        return p, np.column_stack(f), p-vol(a[:, :-7], 49) > .55
+    p, F, g = features(X)
+    q, H, h = features(Q)
+    r = y-p
+    def fit(n, Z, mask):
+        model = Ridge(alpha=4).fit(F[:n], r[:n])
+        e = r[:n]-model.predict(F[:n])
+        shift = e[g[:n]].sum()/(12+g[:n].sum())
+        return model.predict(Z), shift*mask
+    gain = scale = 0.
+    for i in range(len(y)//2, len(y), 26):
+        s = slice(i, i+26)
+        u, v = fit(i, F[s], g[s])
+        gain += (r[s]-u)@v
+        scale += v@v
+    u, v = fit(len(y), H, h)
+    return q+u+np.clip(gain/(scale+.02), 0, 1)*v

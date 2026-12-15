@@ -1,0 +1,204 @@
+{
+  "registry": "2f32af07110573713a1b995674bef7d65ebce165990d6f7a117a33ff22d25d77",
+  "selected": "contrarian",
+  "check": {
+    "independent": {
+      "btc": {
+        "elapsed_s": 0.12417,
+        "cpu_s": 0.11079,
+        "score": 0.4723730505944309,
+        "n": 105,
+        "hash": "e3ee909447e778f5953c07f119031628703b4fef5e4fdc5029412552b1cc3a15"
+      },
+      "eth": {
+        "elapsed_s": 0.12371,
+        "cpu_s": 0.1108,
+        "score": 0.4730974331447545,
+        "n": 105,
+        "hash": "c4ec583f09b7414f578a004fd3b19b6772b6a9f04be37762faac2837eb66efba"
+      },
+      "mean": 0.4727352418695927,
+      "source": "02bd44c8462ecead0c070765a9d594d9d4e71663f4641d1d4a68a5f04d3bc6a5"
+    },
+    "principles": {
+      "btc": {
+        "elapsed_s": 0.12382,
+        "cpu_s": 0.111,
+        "score": 0.4832424980399546,
+        "n": 105,
+        "hash": "f14fad100665838a02a72ee2657811886f34fd8f7891f99b83e6ba057f71ee1e"
+      },
+      "eth": {
+        "elapsed_s": 0.12379,
+        "cpu_s": 0.11094,
+        "score": 0.47795882206669327,
+        "n": 105,
+        "hash": "115a0433a98a48068d6e01c8f9b5036031b5242893978f8fd99774b2e945b019"
+      },
+      "mean": 0.4806006600533239,
+      "source": "6015e8cdbb06287c59d76944d798ddf267aa3c4b1606c987376e85de86881ffc"
+    },
+    "evidence": {
+      "btc": {
+        "elapsed_s": 0.12443,
+        "cpu_s": 0.11322,
+        "score": 0.4840484943102754,
+        "n": 105,
+        "hash": "370290a6e4c5ec7a9c0a6b15a4ece12c6cf787d1be6001e510327386067810c4"
+      },
+      "eth": {
+        "elapsed_s": 0.12422,
+        "cpu_s": 0.11325,
+        "score": 0.5002383290703332,
+        "n": 105,
+        "hash": "729d2bc48eaeaa6a514ea91458579a205de420b3df570ae00bb353ccf0197dfb"
+      },
+      "mean": 0.4921434116903043,
+      "source": "43f441c78ff196bfe3705030248bca4a940e355b81320afa31179941219d5e62"
+    },
+    "contrarian": {
+      "btc": {
+        "elapsed_s": 0.12393,
+        "cpu_s": 0.11375,
+        "score": 0.47199356181202917,
+        "n": 105,
+        "hash": "fcf8550b8a97c33079c2e20af50329b171dae76a8d05d61cd60fa04b484e7ad5"
+      },
+      "eth": {
+        "elapsed_s": 0.12387,
+        "cpu_s": 0.11397,
+        "score": 0.4710026738873746,
+        "n": 105,
+        "hash": "ea45c23304a9630337d8e45599350eee9337b8dc28fc792b7b0c2af36286ab44"
+      },
+      "mean": 0.47149811784970186,
+      "source": "034b426684cd760d2e883a0dcf10222f6ed93bc5003a0ae8cbf9c5019560475b"
+    },
+    "analogy": {
+      "btc": {
+        "elapsed_s": 1.62588,
+        "cpu_s": 1.57467,
+        "score": 0.47925872214881204,
+        "n": 105,
+        "hash": "1ae2a84a75eeb03a4608cd6067fd6bd55c966d8dd2f5c031080c2148358d8b09"
+      },
+      "eth": {
+        "elapsed_s": 1.62642,
+        "cpu_s": 1.57314,
+        "score": 0.47353808074153675,
+        "n": 105,
+        "hash": "a872f167fe9c36a176b314c2d8613e44265cd76bed9f1ca3762e67e43a30754e"
+      },
+      "mean": 0.4763984014451744,
+      "source": "2a49368c53631bf5a574630dd601ec4f5686a54d4ea3fc309cc9572ef5531cd9"
+    },
+    "mathematics": {
+      "btc": {
+        "elapsed_s": 1.57601,
+        "cpu_s": 1.55645,
+        "score": 0.4822410214406703,
+        "n": 105,
+        "hash": "48995bcd609626abf7427f9db640fca08f217393f9f6e3baa0362ffc5c04e0b0"
+      },
+      "eth": {
+        "elapsed_s": 1.62599,
+        "cpu_s": 1.57748,
+        "score": 0.46172758713228923,
+        "n": 105,
+        "hash": "7f63f08a784a56555f6ba981ab07ee8491d68f3c3d7b15b64d5f7fbb4bb6ec24"
+      },
+      "mean": 0.47198430428647975,
+      "source": "dfa4c18d4869e22df6316c96af045519d0e7c35d0784f3541fc371ad1dcd58e3"
+    },
+    "failure": {
+      "btc": {
+        "elapsed_s": 1.62699,
+        "cpu_s": 1.56716,
+        "score": 0.4705264608815236,
+        "n": 105,
+        "hash": "55effa542ab6d4b995bf463c639cbb9b81640bfaff34d6d4ae66000db695132d"
+      },
+      "eth": {
+        "elapsed_s": 1.57581,
+        "cpu_s": 1.55522,
+        "score": 0.5009893179306232,
+        "n": 105,
+        "hash": "7677c481cd512c04c2a9cc4a0f4057b95f341d96f136afcd3fdda49bc1863f6a"
+      },
+      "mean": 0.4857578894060734,
+      "source": "5fa3a520a28bf56c5f5606ae29f65f0bbc6ff261cacf17490b1c3a3feb30bfba"
+    },
+    "reproduction": {
+      "btc": {
+        "elapsed_s": 0.12412,
+        "cpu_s": 0.11138,
+        "score": 0.48860998683057455,
+        "n": 105,
+        "hash": "83a6dddc537877967c5a899ffe1684e535d43968aa994295fa65daaba2fcdebd"
+      },
+      "eth": {
+        "elapsed_s": 0.12353,
+        "cpu_s": 0.11118,
+        "score": 0.500904167072072,
+        "n": 105,
+        "hash": "15d1ee0919b1618fcda942833d54ff50cd782da9ce4aa26f3193defd110dab90"
+      },
+      "mean": 0.49475707695132326,
+      "source": "e8983980463e5b5b605d6d670b90cdb082d413382078753e3bbcee200e260c14"
+    },
+    "evolution": {
+      "btc": {
+        "elapsed_s": 0.12444,
+        "cpu_s": 0.11146,
+        "score": 0.49114062506934963,
+        "n": 105,
+        "hash": "eb4ff75c3de8658fdcc11721d63f035a6738273006b65c5f319898e27186ac52"
+      },
+      "eth": {
+        "elapsed_s": 0.12386,
+        "cpu_s": 0.10999,
+        "score": 0.4753161225036976,
+        "n": 105,
+        "hash": "0ec396c23362c709e85e3c43252de795630e89ce2f60237875837deca639b2eb"
+      },
+      "mean": 0.4832283737865236,
+      "source": "5880997da732c165e0d5c0a47085bc2cb343a78d4d903d818f04167d05f6f462"
+    },
+    "refine": {
+      "btc": {
+        "elapsed_s": 0.12381,
+        "cpu_s": 0.11032,
+        "score": 0.47593047622703205,
+        "n": 105,
+        "hash": "74695e031d0b07b246313fd2e9187c2e9d488361640a2363980f3dfc6706ad0b"
+      },
+      "eth": {
+        "elapsed_s": 0.12363,
+        "cpu_s": 0.11026,
+        "score": 0.4740788330615662,
+        "n": 105,
+        "hash": "1e7282ee61b2e30ed75e67d724e4d0d0e0b770eb4515442319368ffa17f9a359"
+      },
+      "mean": 0.4750046546442991,
+      "source": "b411d751a698c7f6c1495a4408f5e71f04ca787cda22c041043967a5202fae51"
+    },
+    "reframe": {
+      "btc": {
+        "elapsed_s": 0.12338,
+        "cpu_s": 0.10961,
+        "score": 0.46964707291764635,
+        "n": 105,
+        "hash": "2c222a4ed3b7abf3a50ab113cdd6e3b7196bf248c1ad1f451d974221acaedd04"
+      },
+      "eth": {
+        "elapsed_s": 0.12374,
+        "cpu_s": 0.10992,
+        "score": 0.47506935193182276,
+        "n": 105,
+        "hash": "d94e9c1d2a5daef03772bf330dec435a350346dfffb69696cd398a4e9d002cb2"
+      },
+      "mean": 0.4723582124247345,
+      "source": "c5dd78259128c925e2545770892bdebc5ced058eaafddd120616d1c9e926c14e"
+    }
+  }
+}

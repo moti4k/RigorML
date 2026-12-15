@@ -13,6 +13,8 @@
 
 **ML-эксперименты в Codex и Claude Code.** RigorML помогает агенту обучить базовую модель, сравнить варианты на одних данных и сверить прогнозы после экспорта. В журнале видно, что сработало, где стало хуже и как повторить опыт.
 
+**[От первой модели до итоговой проверки](RESEARCH.md)** · Сохраните независимый прогноз, изучите источники и сравните доработки до открытия финальных оценок. [Новые эксперименты](benchmarks/system/auto/STUDIES.md) охватывают 30 задач классификации рядов, прогноз волатильности пяти активов и проверку по восьми записям стакана. В Studio из текущего репозитория откройте исследования 08–11.
+
 **Продолжайте с последней проверки.** [План проекта](PROGRESS.md) в Studio показывает зависимости, версии и следующий опыт. [Математические проверки](SCIENCE.md) ищут контрпримеры и проверяют пользу признаков поверх вашей модели. В текущей ветке доступны [три независимые сессии](benchmarks/system/auto/forward/README.md) и [сравнение на 16 задачах](benchmarks/system/auto/MATH.md) с разбором ухудшений.
 
 **Для собственных моделей** начните с [открытого маршрута](OPEN.md). Можно использовать привычный стек, зафиксировать прогнозы, сравнить признаки по частям и проверить ансамбль. [Шесть правил выбора](benchmarks/system/auto/OPEN.md) проверены на 16 наборах данных. В Studio из текущего кода откройте «Исследования» → 07 и смените контроль. [Удалённая очередь](STUDIO.md#remote-handoff) позволяет забрать отчёт после разрыва связи.
@@ -74,16 +76,16 @@ python -m rigorml audit .rigorml-runs/demo/run
 
 ### Проект одной командой
 
-Скопируйте [карточку задачи](examples/arena/card.json) и задайте цель, доступные признаки, способ разбиения, метрику и бюджет. Пример ниже создаёт искусственные данные о браке на производстве.
+Скопируйте [карточку задачи](examples/research/digits.json) и задайте цель, доступные признаки, способ разбиения, метрику и бюджет. В примере модель распознаёт рукописные цифры на 1 797 изображениях из scikit-learn. Разбиение по изображениям проверяет знакомое распределение. Идентификаторы авторов недоступны.
 
 ```bash
-python examples/arena/make.py .rigorml-runs/batches
-python -m rigorml auto run .rigorml-runs/first .rigorml-runs/batches/train.csv examples/arena/card.json
+python examples/research/digits.py .rigorml-runs/digits.csv
+python -m rigorml auto run .rigorml-runs/first .rigorml-runs/digits.csv examples/research/digits.json
 ```
 
-Откройте `.rigorml-runs/first/report.md`. Там есть сравнение с исходной моделью, проверенные гипотезы и материалы для следующего опыта. Прогнозы сохраняются до расчёта итоговой оценки. Для паузы на этом этапе добавьте `--stop-after-freeze` и сохраните выведенный хеш отдельно. Если данных пока нет, начните с `python -m rigorml auto plan examples/arena/card.json --data missing`.
+Откройте `.rigorml-runs/first/report.md`. Там есть сравнение с исходной моделью, проверенные гипотезы и материалы для следующего опыта. Прогнозы сохраняются до расчёта итоговой оценки. Для паузы на этом этапе добавьте `--stop-after-freeze` и сохраните выведенный хеш отдельно. Если данных пока нет, начните с `python -m rigorml auto plan examples/research/digits.json --data missing`.
 
-Для запуска в Studio используйте `python -m rigorml studio enqueue .rigorml-runs/batches/train.csv examples/arena/card.json --auto --name "Пример"` и запустите обработчик очереди из следующего раздела. Задать собственные лимиты можно командой `python -m rigorml studio config --mode custom --threads 2 --ram 4 --slots 1 --busy 75`. Значения задают условия старта работы. Операционная система может выделить процессу больше памяти.
+Задать собственные лимиты можно командой `python -m rigorml studio config --mode custom --threads 2 --ram 4 --slots 1 --busy 75`. Значения задают условия старта работы. Операционная система может выделить процессу больше памяти.
 
 [Форматы и повторная проверка](AUTO.md) · [Как совместить стакан и сделки](AUTO.md#join-your-own-trade-tape) · [Семь запусков и разбор издержек на четырёх инструментах](benchmarks/system/auto/README.md) · [Проверка состава базы](benchmarks/system/auto/coverage.json)
 
@@ -93,11 +95,11 @@ python -m rigorml auto run .rigorml-runs/first .rigorml-runs/batches/train.csv e
 
 ```bash
 python -m pip install -r ml_system/studio/requirements.txt
-python -m rigorml studio demo
+python -m rigorml studio enqueue .rigorml-runs/digits.csv examples/research/digits.json --auto --name "Digits"
 python -m rigorml studio serve --work
 ```
 
-Откройте `http://127.0.0.1:8765/`. Модель начнёт искать дефекты на синтетических данных. Кнопка **Пример** открывает отдельную запись сессии. Для просмотра своей очереди без запуска задач достаточно команды `python -m rigorml studio`.
+Откройте `http://127.0.0.1:8765/`. Сначала создайте файл с изображениями из предыдущего раздела. В очереди появится задача распознавания цифр. Кнопка **Пример** открывает отдельную запись сессии. Для просмотра своей очереди без запуска задач достаточно команды `python -m rigorml studio`.
 
 [Свой скрипт обучения](STUDIO.md#follow-your-own-trainer) · [Поиск методов](STUDIO.md#research-methods) · [Результаты на 18 задачах и двух неделях рыночных данных](benchmarks/system/studio/README.md)
 
@@ -159,7 +161,7 @@ python -m rigorml ideas evidence "Прогноз продаж на следую�
 python -m rigorml ideas rank "Прогноз продаж на следующую неделю" --limit 4
 ```
 
-В локальном индексе **7 216 записей и 763 метки методов**. Убедительный выигрыш поднимает метод в очереди, проигрыш опускает, а неопределённый результат оставляет его на месте. На отдельных задачах более долгий поиск ухудшал результат.
+В локальном индексе **7 272 записи и 819 меток методов**. Убедительный выигрыш поднимает метод в очереди, проигрыш опускает, а неопределённый результат оставляет его на месте. На отдельных задачах более долгий поиск ухудшал результат.
 
 [Как записать результат](benchmarks/system/IDEAS.md#learn-from-a-comparison) · [Сравнить источники идей](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-experiment-selection.html) · [Сравнить число попыток](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-trial-budget.html)
 

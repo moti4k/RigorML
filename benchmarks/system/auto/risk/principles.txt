@@ -1,0 +1,29 @@
+import numpy as np
+
+def solve(task, X, y, Q):
+    def features(A):
+        r = A.reshape(-1, 2, 56)
+        z = []
+        for k in (3, 7, 14, 28, 56):
+            a = r[:, :, -k:]
+            z.extend([.5*np.log(.04+(a*a).mean(2)), np.log(.15+abs(a).mean(2))])
+        v = np.stack(z, 2)
+        p = v[:, 0, ::2] @ np.array([.08,.24,.25,.23,.20])
+        p += .25*((v[:,1,2]-v[:,1,8])-(v[:,0,2]-v[:,0,8]))
+        s = np.stack([r[:,:,-k:].mean(2)/np.exp(v[:,:,j]) for k,j in [(7,2),(28,6)]],2)
+        return p, np.column_stack((v.reshape(len(A),-1),s.reshape(len(A),-1)))
+    p, F = features(X)
+    q, G = features(Q)
+    d = y-p
+    penalties = np.array([10., 50., 200., 1000., 1e6])
+    def predict(n, B):
+        m = F[:n].mean(0)
+        A = F[:n]-m
+        b = d[:n].mean()
+        C, h = A.T@A, A.T@(d[:n]-b)
+        return b+(B-m)@np.column_stack([np.linalg.solve(C+t*np.eye(len(m)),h) for t in penalties])
+    loss = np.zeros(len(penalties))
+    for i in range(len(y)//3,len(y),26):
+        loss += ((predict(i,F[i:i+26])-d[i:i+26,None])**2).sum(0)
+    w = np.exp(-(loss-loss.min())/1.5)
+    return q+predict(len(y),G)@(w/w.sum())

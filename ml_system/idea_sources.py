@@ -68,12 +68,16 @@ def records(exclude=()):
     keys = exclusion_keys(exclude)
     blocked = set(keys)
     for r in allowed_rows(keys):
-        yield dict(id=r["id"], kind="reviewed", method=r["method"], title=r["title"],
+        # Author comparisons have their own normalized representation below.
+        if r["id"].startswith("claim:"):
+            continue
+        category = {"observed":"measurement", "paper":"paper"}.get(r["id"].partition(":")[0], "reviewed")
+        yield dict(id=r["id"], kind=category, method=r["method"], title=r["title"],
                    text=r["mechanism"], test=r["experiment"], terms=r["terms"],
                    family=(r["provenance"] or [r["source"]])[0], stage=r["id"].partition(":")[0],
                    source=r["source"], scope=r["scope"], requires=r["requires"],
                    conflicts=r["conflicts"], decision=r["decision"], references=r.get("sources", []),
-                   caution=r["decision"] in ("failed_transfer_gate", "negative", "no_trade"))
+                   caution=r["decision"] in ("failed_transfer_gate", "negative", "no_trade", "no_gain"))
     rows, rules, _ = catalog()
     reports = checked_effects()
     cautions = set()

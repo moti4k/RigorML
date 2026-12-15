@@ -1,0 +1,137 @@
+{
+  "registry": "2f32af07110573713a1b995674bef7d65ebce165990d6f7a117a33ff22d25d77",
+  "costs": {
+    "independent": {
+      "seconds": 18.980471750001016,
+      "usage": {
+        "input_tokens": 9211,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 551,
+        "reasoning_output_tokens": 41
+      },
+      "code": "02bd44c8462ecead0c070765a9d594d9d4e71663f4641d1d4a68a5f04d3bc6a5",
+      "method": "Assume weekly log volatility follows a persistent multiscale process and test the strength of ridge corrections to that baseline using expanding-window validation."
+    },
+    "principles": {
+      "seconds": 19.49661370800095,
+      "usage": {
+        "input_tokens": 9222,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 595,
+        "reasoning_output_tokens": 72
+      },
+      "code": "6015e8cdbb06287c59d76944d798ddf267aa3c4b1606c987376e85de86881ffc",
+      "method": "Assume persistent shared volatility with asset-specific deviations, and test the benefit of ridge corrections to a multiscale log-volatility prior using expanding-window validation."
+    },
+    "evidence": {
+      "seconds": 16.924011791999874,
+      "usage": {
+        "input_tokens": 9249,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 552,
+        "reasoning_output_tokens": 34
+      },
+      "code": "43f441c78ff196bfe3705030248bca4a940e355b81320afa31179941219d5e62",
+      "method": "Assume Corsi\u2019s multiscale persistence survives replacing intraday realized volatility with daily close-return magnitudes, and test whether adding short horizons improves expanding-window RMSE over weekly and monthly proxies alone."
+    },
+    "contrarian": {
+      "seconds": 19.560785167001086,
+      "usage": {
+        "input_tokens": 9213,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 619,
+        "reasoning_output_tokens": 41
+      },
+      "code": "034b426684cd760d2e883a0dcf10222f6ed93bc5003a0ae8cbf9c5019560475b",
+      "method": "A fixed historical volatility level may fail under regime shifts, so expanding-window validation tests absolute-level regression against scale-equivariant regression on deviations from recent volatility."
+    },
+    "analogy": {
+      "seconds": 21.17785358400033,
+      "usage": {
+        "input_tokens": 9220,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 624,
+        "reasoning_output_tokens": 101
+      },
+      "code": "2a49368c53631bf5a574630dd601ec4f5686a54d4ea3fc309cc9572ef5531cd9",
+      "method": "Assume isolated weekly log-volatility changes are partly noise, and test Haar wavelet soft-thresholding against an identical unthresholded forecasting model using expanding-window validation."
+    },
+    "mathematics": {
+      "seconds": 16.61020233400086,
+      "usage": {
+        "input_tokens": 9226,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 441,
+        "reasoning_output_tokens": 32
+      },
+      "code": "dfa4c18d4869e22df6316c96af045519d0e7c35d0784f3541fc371ad1dcd58e3",
+      "method": "Assume volatility is approximately scale equivariant with persistent multiscale log levels, and fit ridge corrections to a log-volatility baseline under squared loss; higher forward-validation RMSE than the baseline falsifies the correction."
+    },
+    "failure": {
+      "seconds": 17.10261270800038,
+      "usage": {
+        "input_tokens": 9230,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 540,
+        "reasoning_output_tokens": 42
+      },
+      "code": "5fa3a520a28bf56c5f5606ae29f65f0bbc6ff261cacf17490b1c3a3feb30bfba",
+      "method": "Assume unusually volatile trailing weeks exhibit mean reversion, measure their persistence residuals on training data, and test a subgroup correction with expanding-window validation."
+    },
+    "reproduction": {
+      "seconds": 16.85495012499996,
+      "usage": {
+        "input_tokens": 9245,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 437,
+        "reasoning_output_tokens": 26
+      },
+      "code": "e8983980463e5b5b605d6d670b90cdb082d413382078753e3bbcee200e260c14",
+      "method": "Assume Corsi-style daily, weekly and monthly volatility persistence, replacing intraday realized volatility with daily close-return RMS and forecasting next-week log RMS, and test ridge regularization by expanding-window RMSE."
+    },
+    "evolution": {
+      "seconds": 16.32193820900102,
+      "usage": {
+        "input_tokens": 9229,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 492,
+        "reasoning_output_tokens": 56
+      },
+      "code": "5880997da732c165e0d5c0a47085bc2cb343a78d4d903d818f04167d05f6f462",
+      "method": "Assume recent volatility shocks add predictive value to long-history regression and test the hybrid against the unchanged regression parent using expanding-window RMSE."
+    },
+    "refine": {
+      "seconds": 14.546121749999656,
+      "usage": {
+        "input_tokens": 9745,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 447,
+        "reasoning_output_tokens": 33
+      },
+      "code": "b411d751a698c7f6c1495a4408f5e71f04ca787cda22c041043967a5202fae51",
+      "method": "Assume persistent multiscale volatility shared across assets and test robust magnitude measures and prior-centered ridge strengths using expanding-window forecast errors."
+    },
+    "reframe": {
+      "seconds": 16.332371458000125,
+      "usage": {
+        "input_tokens": 9744,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 490,
+        "reasoning_output_tokens": 59
+      },
+      "code": "c5dd78259128c925e2545770892bdebc5ced058eaafddd120616d1c9e926c14e",
+      "method": "Assume volatility follows a persistent latent scale better estimated by exponentially weighted fractional moments, and test moment order, decay and mean reversion by expanding-window forecast error."
+    }
+  }
+}

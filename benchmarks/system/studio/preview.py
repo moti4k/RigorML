@@ -28,13 +28,13 @@ def example_plan():
         [
             dict(id=i, area=a, check=c)
             for i, a, c in [
-                ("01", "Study design", "Separate production batches before fitting"),
+                ("01", "Study design", "Group assets by week and purge overlapping horizons"),
                 ("02", "Study design", "Lock a native control and a scoring rule"),
-                ("03", "Mechanisms", "Check a voltage and current interaction"),
-                ("04", "Mechanisms", "Investigate calibration on rare failures"),
-                ("05", "Replication", "Replay on a second production line"),
-                ("06", "Replication", "Measure latency on the target device"),
-                ("07", "Final review", "Verify the frozen export on new batches"),
+                ("03", "Mechanisms", "Compare weekly risk against a multiscale forecast"),
+                ("04", "Mechanisms", "Measure errors outside the historical risk range"),
+                ("05", "Replication", "Collect a later vintage with receipt timestamps"),
+                ("06", "Replication", "Repeat under a delayed data feed"),
+                ("07", "Final review", "Verify the frozen model on unseen weeks"),
             ]
         ]
     )
@@ -54,7 +54,7 @@ def example_plan():
                     version="example",
                     minutes=minutes,
                     outcome=status,
-                    next_test="Compare the interaction against each sensor alone on new batches",
+                    next_test="Test whether downside variation improves the multiscale volatility forecast",
                 ),
             ),
             n,
@@ -72,9 +72,11 @@ def studies():
     if digest(participation["choice"]) != participation["seal"]:
         raise ValueError("Participation development receipt mismatch")
     from ..auto.portfolio_review import comparison
+    from ..auto.research_review import show
 
     return dict(
         selectors=comparison(),
+        evidence=show(),
         panel=summary(json.loads((HERE / "rounds.json").read_bytes())),
         weeks=json.loads((HERE / "results.json").read_bytes()),
         budget=report(json.loads((HERE / "budget.json").read_bytes())),
@@ -89,6 +91,8 @@ def catalogue():
 
     for row in records():
         url = str(row.get("source", ""))
+        if row["kind"]=="measurement" and url.startswith("benchmarks/system/"):
+            url="https://github.com/moti4k/RigorML/blob/main/"+url
         if urllib.parse.urlsplit(url).scheme != "https":
             url = ""
         yield dict(

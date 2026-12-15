@@ -1,0 +1,25 @@
+import numpy as np
+
+def solve(task, X, y, Q):
+    def features(A):
+        r = A.reshape(-1, 2, 56)
+        cols = []
+        for h in (1, 7, 28, 56):
+            z = r[:, :, -h:]
+            v = np.log(np.sqrt(np.mean(z*z, axis=2)) + 0.05)
+            cols.extend([v[:, 0], v[:, 1]])
+        return np.column_stack(cols)
+    F, G = features(X), features(Q)
+    n = len(y)
+    prior = np.array([.04,.01,.27,.08,.29,.08,.14,.04])
+    def fit(k, B, a):
+        m = F[:k].mean(axis=0)
+        D = F[:k] - m
+        t = y[:k] - y[:k].mean()
+        w = np.linalg.solve(D.T @ D + a*np.eye(8), D.T @ t + a*prior)
+        return y[:k].mean() + (B-m) @ w
+    cuts = np.linspace(n//2, n, 6, dtype=int)
+    def loss(a):
+        return sum(np.sum((fit(i,F[i:j],a)-y[i:j])**2) for i,j in zip(cuts,cuts[1:]))
+    a = min((3., 12., 48., 192.), key=loss)
+    return np.nan_to_num(fit(n,G,a))

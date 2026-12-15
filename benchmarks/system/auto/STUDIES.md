@@ -1,0 +1,85 @@
+# Which changes survive a new period?
+
+[Use the research workflow](../../../RESEARCH.md) · [30-task predictions and costs](archive30/results.json) · [Time split audit](risk/audit.json) · [Weekly replication](risk/weekly.json)
+
+**Preserve the independent model.** The guide helped on average across the selected classification tasks. A development winner lost on later cryptocurrency data. A second forecasting study improved on the weekly baseline, yet its last feature hurt. Different observations call for different changes.
+
+## 1 · One general program per condition
+
+Four fresh Codex sessions each wrote a single program for classification of univariate series. All 120 fits used the supplied train and test splits of [30 selected datasets](archive30/tasks.txt) from the [time series classification archive](https://www.timeseriesclassification.com/). The grader kept the labels, and the authors did not get individual dataset names. We scored each dataset once. The request to use an analogy is a prompt intervention. It does not establish that the generated mechanism was novel.
+
+| Context | Mean accuracy | Wins / ties / losses vs task alone | CPU seconds, 30 fits | Equal weight per group |
+| --- | ---: | ---: | ---: | ---: |
+| [Task alone](archive30/plain.txt) | 83.19% | reference | 30.95 | 87.08% |
+| [Short RigorML guide](archive30/minimal.txt) | 84.19% | 15 / 4 / 11 | 32.64 | 87.79% |
+| [Guide and three papers](archive30/evidence.txt) | 84.14% | 16 / 5 / 9 | 30.57 | 87.65% |
+| [Guide and analogy request](archive30/analogy.txt) | 84.25% | 13 / 4 / 13 | 11.51 | 88.41% |
+
+The predeclared contrast was **guide and papers vs task alone**. The difference was +0.95 percentage points by dataset and +0.57 points after pooling the three Cricket axes and six Phalanx variants into two groups. A descriptive paired 95% bootstrap interval on the 23 groups spans −1.34 to +2.47 points. The papers arm was slightly below the guide alone. The paper hints do not have a demonstrated independent benefit here. OliveOil gained 13.33 points and Herring lost 12.50. Inspect these extremes before transferring the policy.
+
+The [article notes](archive30/hints.json) concern [ROCKET](https://arxiv.org/abs/1910.13051), [MiniRocket](https://arxiv.org/abs/2012.08791) and [MultiRocket](https://arxiv.org/abs/2102.00457). The independent solution also used dilated filters. Different programs changed pooling, kernels and combination rules together. The paired test compares complete programs. The archive is public, related tasks can remain, and training history of the agent is unknown. A single author per arm cannot estimate generation variability. A new task family and repeated authors would be stronger tests.
+
+[Prompt registry](archive30/registry.json) · [Source hashes and session costs](archive30/authors.json) · [Dataset hashes](archive30/hashes.txt) · [Grader](archive30/evaluate.py)
+
+## 2 · Nine strategies and one revision decision
+
+Target the logarithm of the root mean square of the next seven daily percentage log returns. The inputs are 56 past returns of BTC and ETH in each direction. The [data contract](risk/design.py) uses disjoint weekly targets from daily PriceUSD observations of the [Coin Metrics snapshot](https://github.com/coinmetrics/data/tree/f1a36afb962731c387bb03982758ab0103063da5). Each strategy received one independent call. We used the poorest of the first nine development averages as the starting point for two matched follow-ups. The development set had 105 weeks in 2023–24. The 72 later target weeks were scored after the programs were fixed and the models were refit through development.
+
+| Strategy | Development RMSE | Later RMSE |
+| --- | ---: | ---: |
+| Independent | 0.47274 | 0.49325 |
+| First principles | 0.48060 | 0.48692 |
+| Evidence | 0.49214 | 0.48479 |
+| Opposing assumption, **selected** | **0.47150** | **0.49897** |
+| Analogy | 0.47640 | 0.49222 |
+| Mathematics | 0.47198 | 0.49698 |
+| Error analysis | 0.48576 | 0.49585 |
+| Reproduction | 0.49476 | 0.48424 |
+| Combination | 0.48323 | 0.48423 |
+| Refine reproduction | 0.47500 | 0.48306 |
+| Change its premise | 0.47236 | 0.49628 |
+
+The development winner's later RMSE rose by 0.00572 relative to the independent program. The premise change took 16.3 author seconds and lost to refinement at 14.5 seconds despite its better development score. The tempting 0.48306 is a post-hoc observation. The assets share dates, so this is one paired history. Both the evidence and reproduction conditions drew on [Corsi's heterogeneous autoregression](https://statmath.wu.ac.at/~hauser/LVs/FinEtricsQF/References/Corsi2009JFinEtrics_LMmodelRealizedVola.pdf). Daily closes offer a different measurement than intraday realized variation.
+
+[Initial prompts](risk/registry.json) · [Revision inputs](risk/revision.json) · [Development choice](risk/freeze.json) · [Source hashes and costs](risk/authors.json) · [Later scores](risk/audit.json)
+
+## 3 · One change at a time
+
+The [weekly study](../../../examples/research/weekly.py) uses three more assets on overlapping market dates. It evaluates a concrete transfer hypothesis and shares market conditions with study 2. Pool LTC, XRP and DOGE using one ridge model, fixed regularization and training-only scaling. Keep all assets at one timestamp together. Use 287 fit weeks, 95 development weeks, 97 later weeks and two one-week gaps. Train coefficients on fit only, with new trailing inputs at each prediction.
+
+| Inputs | Development RMSE | Later RMSE |
+| --- | ---: | ---: |
+| Previous seven days | 0.60726 | 0.51144 |
+| Previous 1, 7, 28 and 56 days | 0.57376 | 0.47798 |
+| Same plus two downside shares, **selected** | **0.56932** | **0.47950** |
+
+The frozen choice reduced later RMSE by **6.25%** against weekly history. A paired bootstrap of 1,000 circular samples of five-week blocks gave an absolute improvement interval of [0.01447, 0.04993] conditional on these fits. The multiple horizons supplied the gain. Adding the share of squared negative returns, motivated by [Patton and Sheppard, p. 685](https://public.econ.duke.edu/~ap172/Patton_Sheppard_REStat_2015.pdf#page=3), increased later RMSE by 0.00151 against the same multiscale model. This daily proxy does not identify signed intraday jumps.
+
+The 43 outcomes outside the fit target deciles had RMSE 0.91786 for the selected method vs 0.35172 for the other 248. This is a retrospective diagnosis. The target quantile is unknown at prediction time. Price revisions, publication times, execution and returns were not tested.
+
+## 4 · Five seconds with a receipt clock
+
+[Replay on eight asset-days](receipt/README.md) · A fixed BTC and ETH queue rule had a positive midpoint move on each file. With displayed spreads and assumed fees its mean result was −0.28748 bp per matched clock. Ignoring arrival would have changed 233 actions on common histories. Inspect the stale-signal control and the cases without measurable exits before drawing conclusions.
+
+## Reproduce
+
+From the repository root, recompute the comparisons in the core environment without running any candidate code.
+
+```bash
+python -m benchmarks.system.auto.archive30.evaluate
+python -m benchmarks.system.auto.risk.evaluate
+```
+
+For refitting, inspect the text programs before use. The [runner](roles/runner.py) requires a dedicated Linux worker with bubblewrap, a standalone Python 3.12 and a virtual environment. The study used Python 3.12.13, NumPy 2.5.5, pandas 2.3.3, SciPy 1.18.1 and scikit-learn 1.7.2. One numerical thread, 15 CPU seconds and a 3 GiB limit per fit. Download public data only where permitted. The archive grader needs a fresh result directory.
+
+```bash
+r=.rigorml-runs/replay
+python -m benchmarks.system.auto.archive30.fetch "$r/raw"
+python -m benchmarks.system.auto.archive30.evaluate "$r/raw" "$r/results"
+for asset in btc eth; do
+  curl -fsSL "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/$asset.csv" -o "$r/raw/$asset.csv"
+done
+python -m benchmarks.system.auto.risk.evaluate "$r/raw"
+```
+
+For the three additional assets follow the [weekly example](../../../RESEARCH.md#run-an-actual-experiment). The two author panels used 4 and 11 fresh sessions with the same model and effort within each panel, with 155 seconds and 24,000 gross tokens budgeted per response. Recorded input plus output was 42,077 and 108,322 tokens respectively, with 109.7 and 193.9 seconds summed across calls. Generation, data transfer and human review are separate from fit CPU time. The registrations describe the original collectors. The public evaluators replay the frozen programs without a model account. This is a local study, with no official MLE-bench score or live trading result.

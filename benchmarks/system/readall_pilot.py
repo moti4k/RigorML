@@ -12,13 +12,14 @@ from .semantic_pilot import CASES, FORMS, REPORT
 def grading(ballot):
     cases = json.loads(CASES.read_bytes())
     form = ballot["form"]
-    known = json.loads(REPORT.read_bytes())
-    catalogue = sha256(json.dumps(_index(())[0], sort_keys=True).encode()).hexdigest()
+    archive = ballot["count"] == 488
+    known = json.loads((REPORT.with_name("semantic-results-v1.json") if archive else REPORT).read_bytes())
+    catalogue = sha256(json.dumps(_index((), archive=archive)[0], sort_keys=True).encode()).hexdigest()
     if sha256(CASES.read_bytes()).hexdigest() != known["cases_sha256"] or catalogue != known["catalog_sha256"]:
         raise ValueError("Changed benchmark")
     if ballot["queries"] != [c[form] for c in cases] or ballot["count"] != known["records"]:
         raise ValueError("Different query set or inventory size")
-    rows = inventory(seed=ballot["seed"])
+    rows = inventory(seed=ballot["seed"], archive=archive)
     ids = {r["id"] for r in rows}
     request, _ = packet(ballot["queries"], rows, ballot["seed"])
     if (ballot["inventory"] != digest([r["id"] for r in rows]) or digest(request) != ballot["packet"]

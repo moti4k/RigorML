@@ -1,0 +1,39 @@
+import numpy as np
+from scipy.linalg import cho_factor, cho_solve
+from scipy.signal import resample_poly
+
+def solve(task, X, y, Q):
+    rng = np.random.default_rng(731)
+    labels, c = np.unique(y, return_inverse=True)
+    n, m = X.shape
+    if len(labels) == 1: return np.full(len(Q), labels[0])
+    A = np.vstack((X,Q)).astype(np.float32)
+    if m > 384: A = resample_poly(A,384,m,axis=1).astype(np.float32)
+    A = np.ascontiguousarray(A); m = A.shape[1]
+    Z = (A-A.mean(1,keepdims=True))/(A.std(1,keepdims=True)+1e-8)
+    D = np.diff(Z,axis=1,prepend=Z[:,:1]); D /= D.std(1,keepdims=True)+1e-6
+    Y = np.eye(len(labels))[c]; prior = Y.mean(0); Y -= prior
+    scores, weights = [], []
+    def fit(F, rocket=False):
+        G = F @ F[:n].T / F.shape[1]
+        d = np.maximum(0,(F*F).mean(1)[:,None]+G.diagonal()[None,:]-2*G)
+        d /= max(float(np.median(d[:n])),1e-7)
+        K = .5*np.exp(-d)+.5*np.exp(-4*d)
+        if rocket: K = K+.7*G
+        for reg in (.025,.35):
+            H = cho_solve(cho_factor(K[:n].astype(float)+reg*np.eye(n)),np.eye(n))
+            B = H @ Y; loo = Y+prior-B/H.diagonal()[:,None]
+            weights.append(6*np.mean(loo.argmax(1)==c)-2*np.mean(np.sum((loo-Y-prior)**2,axis=1)))
+            scores.append(K[n:] @ B+prior)
+    fit(Z); fit(D); fit((A-A[:n].mean())/(A[:n].std()+1e-8))
+    features = []
+    for i in range(384):
+        V = D if i%3==0 else Z
+        h = int(2**rng.uniform(0,np.log2((m-1)/8)))
+        w = np.full(9,-1,dtype=np.float32); w[rng.choice(9,3,False)] = 2
+        R = sum(w[j]*V[:,j*h:j*h+m-8*h] for j in range(9))
+        for b in np.quantile(R[rng.integers(n)],(np.arange(4)+rng.random())/4): features.append((R>b).mean(1,dtype=np.float32))
+        features.append(R.max(1))
+    F = np.stack(features,axis=1); F -= F[:n].mean(0); F /= F[:n].std(0)+.01
+    fit(F,True)
+    return labels[np.average(scores,axis=0,weights=np.exp(weights)).argmax(1)]

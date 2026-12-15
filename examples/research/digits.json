@@ -1,0 +1,13 @@
+{
+  "goal": "Estimate calibrated probabilities for ten handwritten digit classes",
+  "unit": "one 8 by 8 grayscale image",
+  "known_at": "pixel intensities before reading the label",
+  "data_origin": "scikit-learn load_digits. Writer identity is unavailable.",
+  "failure_cost": "A confident misclassification is expensive under log loss",
+  "family": "digits",
+  "domain": "image",
+  "purpose": "research",
+  "trials": 5,
+  "seconds": 300,
+  "contract": {"target": "digit", "task": "classification", "metric": "log_loss", "split": "iid", "seed": 181}
+}

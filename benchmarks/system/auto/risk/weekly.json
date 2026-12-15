@@ -1,0 +1,96 @@
+{
+  "control": "e8912a4f275b6878e8c3a9c74068ba10a5888f77c7230c72e063dad17dadfd22",
+  "stages": [
+    "7d9b74387db6cc741d9052bdc9e1f0eb1c8a6ab96eb18cf5c31b42d4f8760489",
+    "92c712d5935d1e0888ff8e858455d8077fd7e2d7067e7b975488e40991b107cf",
+    "fa0226a6c16b3c98284956a84c0fafbddc10b9cd04fb52de648f8f5a75daaa77"
+  ],
+  "check": {
+    "asymmetric": {
+      "changed": 285,
+      "eligible": true,
+      "gain": 0.06247831067964138,
+      "lower": 0.012319939680295558,
+      "score": 0.5693170817825711
+    },
+    "multi": {
+      "changed": 285,
+      "eligible": true,
+      "gain": 0.055160942660963386,
+      "lower": 0.011544718820787133,
+      "score": 0.5737606084275311
+    },
+    "weekly": {
+      "changed": 0,
+      "eligible": true,
+      "gain": 0.0,
+      "lower": null,
+      "score": 0.6072575048320092
+    }
+  },
+  "result": {
+    "report": "a745e2e2b4a03f4bfd67fbdde71a730381ceee162b44f0863cd41b122f9cc17c",
+    "selected": "asymmetric",
+    "control": "weekly",
+    "scores": {
+      "weekly": 0.5114402936965655,
+      "multi": 0.47798326300169464,
+      "asymmetric": 0.47949508480604713
+    },
+    "comparison": {
+      "control": "weekly",
+      "candidate": "asymmetric",
+      "gain": 0.06246126729598522,
+      "units": 97,
+      "block_size": 5,
+      "draws": 1000,
+      "method": "circular timestamp blocks",
+      "ci95": [
+        0.014473304621795973,
+        0.049931408403807415
+      ]
+    }
+  },
+  "diagnostic": {
+    "count": 43,
+    "diagnostic": "Outcome-conditioned. Cannot determine routing at prediction time.",
+    "rows": 291,
+    "scores": {
+      "asymmetric": {
+        "complement": 0.35171917080912535,
+        "slice": 0.917862026039301
+      },
+      "weekly": {
+        "complement": 0.374458024158205,
+        "slice": 0.980542639258548
+      }
+    },
+    "slice": "beyond fit target deciles"
+  },
+  "feedback": {
+    "partition": "development",
+    "order": "time",
+    "blocks": [
+      {
+        "units": 24,
+        "score": 0.5195925979703402
+      },
+      {
+        "units": 24,
+        "score": 0.644402978205461
+      },
+      {
+        "units": 24,
+        "score": 0.5778405368251309
+      },
+      {
+        "units": 23,
+        "score": 0.5443370497970993
+      }
+    ],
+    "top_unit_count": 10,
+    "loss_share": 0.37017405319045366,
+    "acquisition_test": "Compare recent and expanding fits on later periods with the same vintage. Request receipt times if missing.",
+    "rights": "Verify provenance, observation time, training rights and retention. Obtain permission before payment or disclosure."
+  }
+}

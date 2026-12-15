@@ -106,8 +106,10 @@ class QueueTest(unittest.TestCase):
         cls.all = list(records())
 
     def test_population_and_sources(self):
-        self.assertEqual(len(self.all), 7216)
-        self.assertEqual(len({r["method"] for r in self.all}), 763)
+        self.assertEqual(len(self.all), 7272)
+        self.assertEqual(sum(r["kind"] == "measurement" for r in self.all), 22)
+        self.assertEqual(sum(r["kind"] == "author-report" for r in self.all), 63)
+        self.assertEqual(len({r["method"] for r in self.all}), 819)
         self.assertEqual(len({r["id"] for r in self.all}), len(self.all))
         for r in self.all:
             self.assertTrue(TOKEN.fullmatch(r["method"]))

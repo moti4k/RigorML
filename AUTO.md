@@ -9,8 +9,8 @@ Working outside the seven built-in routes? [Start from a free-form task](OPEN.md
 ## First project
 
 ```bash
-python examples/arena/make.py .rigorml-runs/batches
-python -m rigorml auto run .rigorml-runs/first .rigorml-runs/batches/train.csv examples/arena/card.json
+python examples/research/digits.py .rigorml-runs/digits.csv
+python -m rigorml auto run .rigorml-runs/first .rigorml-runs/digits.csv examples/research/digits.json
 ```
 
 Read `.rigorml-runs/first/report.md`. It identifies the decision, forecast changes, alternative trials and follow-up checks. The first JSON line on stdout contains a receipt. Keep it outside the run directory if another process can write to the run. The second line contains the measured score.
@@ -18,8 +18,8 @@ Read `.rigorml-runs/first/report.md`. It identifies the decision, forecast chang
 To pause before scoring, use a **new directory** and append `--stop-after-freeze`. Supply the original files and the printed receipt to resume. The same command checks a completed run.
 
 ```bash
-python -m rigorml auto run .rigorml-runs/second .rigorml-runs/batches/train.csv examples/arena/card.json --stop-after-freeze
-python -m rigorml auto verify .rigorml-runs/second .rigorml-runs/batches/train.csv examples/arena/card.json --expect RECEIPT
+python -m rigorml auto run .rigorml-runs/second .rigorml-runs/digits.csv examples/research/digits.json --stop-after-freeze
+python -m rigorml auto verify .rigorml-runs/second .rigorml-runs/digits.csv examples/research/digits.json --expect RECEIPT
 ```
 
 Replace `RECEIPT` with the 64 hexadecimal characters. A changed input, card, prediction, relevant implementation or saved report fails verification. Keep the same checkout, library versions and numerical environment for a refit. Each run owns its directory. If a verification process dies, check that it has exited before removing its empty `.verifying` directory. The receipt protects reproducibility when stored independently. A user with full access to data and source code can still inspect labels. For a submission-grade evaluation use an independent evaluator.

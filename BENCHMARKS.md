@@ -1,5 +1,7 @@
 # RigorML benchmarks
 
+[Context, selection and time shift](benchmarks/system/auto/STUDIES.md) · Four Codex programs on 30 archive datasets, nine independent approaches to weekly risk and a controlled transfer to three more assets. See the negative results and grouped intervals alongside the improvements.
+
 [Studio studies](benchmarks/system/studio/README.md) · [Search budgets](benchmarks/system/studio/budget.json) · [Transfer](benchmarks/system/studio/rounds.json) · [Market windows](benchmarks/system/studio/participation.json) · [Conditional direction](benchmarks/system/studio/results.json)
 
 We tested search limits of 1, 4 and 8 across 32 layouts of 18 familiar datasets. For each larger budget we counted **1 win, 17 ties and 0 losses** against one trial. A tie means at most 0.5 symmetric points in either direction, after averaging within a task. On a separate forecast of 11,520 scheduled windows, a three-feature logistic model scored 0.37871 log loss, lower than the development winner’s 0.38639. The experiment measured activity and side. [Read the protocol and limitations](benchmarks/system/studio/README.md).

@@ -1,0 +1,28 @@
+import numpy as np
+
+def solve(task, X, y, Q):
+    def features(A):
+        a,b = A[:,:56], A[:,56:112]
+        def vol(r,k,p=2):
+            return np.log(np.mean(np.abs(r[:,-k:])**p,axis=1)+1e-10)/p
+        h = sum(w*vol(a,k) for w,k in zip([.32,.30,.23,.15],[7,14,28,56]))
+        f = [vol(r,k)-h for r in (a,b) for k in (3,7,14,28,56)]
+        f += [vol(r,k,1)-h for r in (a,b) for k in (7,28,56)]
+        f += [np.tanh(a[:,-k:].mean(1)*np.sqrt(k)*np.exp(-h)) for k in (7,28)]
+        return h,np.column_stack(f)
+    h,F = features(X)
+    g,G = features(Q)
+    def predict(n,z,B,absolute,pen):
+        U,V = (np.c_[F[:n],h[:n]],np.c_[B,z]) if absolute else (F[:n],B)
+        t = y[:n] if absolute else y[:n]-h[:n]
+        m,s = U.mean(0),U.std(0)+.03
+        D = (U-m)/s
+        coef = np.linalg.solve(D.T@D+pen*np.eye(D.shape[1]),D.T@(t-t.mean()))
+        return t.mean()+(V-m)/s@coef+(0 if absolute else z)
+    models = [(i,p) for i in (False,True) for p in (25,100,350)]
+    loss = np.zeros(len(models))
+    for n in range(len(y)//2,len(y),24):
+        sl = slice(n,n+24)
+        loss += [np.sum((predict(n,h[sl],F[sl],i,p)-y[sl])**2) for i,p in models]
+    w = np.exp(-(loss-loss.min())/2)*np.array([2,2,2,1,1,1])
+    return np.average([predict(len(y),g,G,i,p) for i,p in models],axis=0,weights=w)

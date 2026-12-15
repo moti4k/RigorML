@@ -22,6 +22,12 @@ A local trial also carries its original decision, including failures. Inspect th
 adapting a suggestion. The score measures retrieval affinity. It does not estimate an effect. Keep trials
 on different metrics separate and evaluate adaptations on the current deployment split.
 
+## Expanded index
+
+The [current replay](semantic-results.json) includes 22 matched observations, 34 paper records and 63 comparisons reported by solution authors. The source graph has 623 cards. Removing 16 duplicate guide IDs leaves 607. The 488-card [archived run](semantic-results-v1.json) remains available for checking the original reader ballots.
+
+On the same development questions, the expanded hybrid found 50/50 direct targets, 25/50 paraphrased targets and 20/50 Russian targets in five slots. That is a loss of six paraphrase hits and a gain of one Russian hit. The research workflow uses `complementary` to preserve the original shortlist alongside the expanded one. It can return up to twice the limit. Evaluate the extra reading cost and downstream quality separately. The historical numbers below apply to the original inventory.
+
 ## Search
 
 The local collection contains 81 [experiment cards](../campaign/idea-cards.json), 393

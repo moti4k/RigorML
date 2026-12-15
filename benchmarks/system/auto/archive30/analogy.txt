@@ -1,0 +1,39 @@
+import numpy as np
+from scipy.linalg import cho_factor, cho_solve
+from itertools import combinations
+
+def solve(task, X, y, Q):
+    rng = np.random.default_rng(42)
+    labels, c = np.unique(y, return_inverse=True)
+    n, length = X.shape
+    Y = np.eye(len(labels))[c]; Y -= Y.mean(0)
+    Z = np.asarray(np.vstack((X, Q)), dtype=np.float32)
+    Z = (Z-Z.mean(1,keepdims=True))/(Z.std(1,keepdims=True)+1e-8)
+    W = -np.ones((84,9),np.float32)
+    W[np.arange(84)[:,None],list(combinations(range(9),3))] = 2
+    features = []
+    for A in (Z, np.diff(Z,axis=1)):
+        m = A.shape[1]
+        for d in np.unique(np.geomspace(1,max(1,(m-1)//8),7).astype(int)):
+            w = W[rng.choice(84,40,replace=False)]
+            p = np.linspace(0,m-1-8*d,min(112,m-8*d)).astype(int)
+            idx = np.arange(9)[:,None]*d+p
+            def conv(a): return w @ a[:,idx]
+            sample = conv(A[rng.choice(n,min(n,48),replace=False)])
+            b = np.quantile(sample,[.08,.25,.5,.75,.92],axis=(0,2)).astype('f')
+            blocks = []
+            for i in range(0,len(A),128):
+                v = conv(A[i:i+128])
+                blocks.append(np.hstack([(v>t[:,None]).mean(2,dtype='f') for t in b]+[v.max(2)]))
+            features.append(np.vstack(blocks))
+    F = np.hstack(features); F -= F[:n].mean(0); F /= F[:n].std(0)+.03
+    scores = np.zeros((len(Q),len(labels)))
+    for A in (F,Z):
+        G = (A @ A[:n].T).astype(float)/A.shape[1]
+        D = np.maximum(0,(A*A).mean(1)[:,None]+np.diag(G[:n])-2*G)
+        for K in ([G] if A is F else [])+[np.exp(-D/(np.median(D[:n])+1e-8))]:
+            for a in (.01,.2):
+                H = cho_solve(cho_factor(K[:n]+a*np.eye(n)),np.eye(n)); B = H @ Y
+                acc = np.mean((Y-B/np.diag(H)[:,None]).argmax(1)==c)
+                scores += np.exp(12*acc)*(K[n:] @ B)
+    return labels[scores.argmax(1)]

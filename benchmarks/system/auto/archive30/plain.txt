@@ -1,0 +1,38 @@
+import numpy as np
+from scipy.signal import resample
+from scipy.linalg import solve as linear_solve
+from itertools import combinations
+
+def solve(task, X, y, Q):
+    rng = np.random.default_rng(814)
+    labels, c = np.unique(y, return_inverse=True)
+    n = len(X)
+    if len(labels) == 1: return np.full(len(Q), labels[0])
+    def normalize(a):
+        a = np.asarray(a, dtype=np.float32)
+        return (a-a.mean(1,keepdims=True))/(a.std(1,keepdims=True)+1e-7)
+    A = normalize(np.vstack((X,Q)))
+    if A.shape[1] > 512: A = resample(A,512,axis=1).astype('f')
+    K = np.zeros((len(A),n),dtype='f')
+    patterns = np.array(list(combinations(range(9),3)))
+    for B in (A,normalize(np.diff(A,axis=1))):
+        L = B.shape[1]
+        K += .12*np.exp(2*(B@B[:n].T/L-1))
+        features = []
+        for d in np.unique(np.geomspace(1,(L-1)//8,6).astype(int)):
+            P = np.pad(B,((0,0),(4*d,4*d)))
+            V = [P[:,i*d:i*d+L] for i in range(9)]
+            S = sum(V)
+            for i,j,k in patterns[rng.permutation(84)[:32]]:
+                R = 3*(V[i]+V[j]+V[k])-S
+                if rng.random()<.5: R = R[:,4*d:L-4*d]
+                b = np.quantile(R[rng.integers(n)],(np.arange(4)+rng.random())/4).astype('f')
+                features.extend([(R>t).mean(1,dtype='f') for t in b])
+                features.extend([R.max(1),np.maximum(R,0).mean(1)])
+        F = np.stack(features,axis=1)
+        F = (F-F[:n].mean(0))/(F[:n].std(0)+.03)
+        K += F@F[:n].T/F.shape[1]
+    Y = np.eye(len(labels))[c]
+    prior = Y.mean(0)
+    W = linear_solve(K[:n].astype(float)+.08*np.eye(n),Y-prior,assume_a='pos')
+    return labels[np.argmax(K[n:]@W+prior,axis=1)]

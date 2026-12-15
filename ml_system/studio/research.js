@@ -9,6 +9,7 @@ function sourceLabel(k) {
       stub: t("Incomplete", "Заглушка"),
       documentation: t("Documentation", "Документация"),
       paper: t("Paper", "Статья"),
+      measurement: t("Measured result", "Измеренный результат"),
       reviewed: t("Reviewed", "Разбор"),
       notebook: t("Notebook", "Ноутбук"),
       organizer: t("Organizer", "Организатор"),
@@ -41,6 +42,8 @@ function library() {
     .split(/[\s,./]+/)
     .filter(Boolean);
   const aliases = {
+    волатильность: ["volatility","weekly-risk"],
+    дистилляция: ["distillation","teacher"],
     очередь: ["queue", "scheduling"],
     очереди: ["queue", "scheduling"],
     запаздывание: ["delay", "latency"],
@@ -338,7 +341,9 @@ function priorStudies(overview) {
  )}</details></article></div>` +
       depthStudy(results.depth) +
       tradeStudy(results.depth?.prints) +
-      selectorStudy(results.selectors),
+      selectorStudy(results.selectors) +
+      evidenceStudy(results.evidence) +
+      arrivalStudy(results.evidence?.tape),
   );
 }
 
@@ -392,3 +397,86 @@ document.addEventListener("change", (e) => {
   against = e.target.value;
   studies();
 });
+
+let archiveArm = "evidence";
+function evidenceStudy(data) {
+  if (!data) return "";
+  const arms = {
+    minimal: t("Short guide", "Краткая инструкция"),
+    evidence: t("Guide + papers", "Инструкция и статьи"),
+    analogy: t("Guide + analogy", "Инструкция и аналогия"),
+  };
+  const names = {
+    independent: t("Independent", "Самостоятельно"), principles: t("First principles", "Из устройства задачи"),
+    evidence: t("Evidence", "Источники"), contrarian: t("Opposing assumption", "Обратная гипотеза"),
+    analogy: t("Analogy", "Аналогия"), mathematics: t("Mathematics", "Математика"),
+    failure: t("Failure analysis", "Разбор ошибок"), reproduction: t("Reproduction", "Воспроизведение"),
+    evolution: t("Combination", "Комбинация"), refine: t("Refinement", "Уточнение"),
+    reframe: t("New premise", "Смена гипотезы"), weekly: t("One week", "Одна неделя"),
+    multi: t("Four horizons", "Четыре горизонта"), asymmetric: t("+ Downside share", "+ Доля падений"),
+  };
+  const models = data.models, arm = models[archiveArm], base = models.plain;
+  const rows = Object.entries(data.classification).map(([name,s]) => ({
+    name, delta:100*(s[archiveArm]-s.plain), score:s[archiveArm], plain:s.plain,
+  })).sort((a,b) => b.delta-a.delta);
+  const win = rows.filter(r => r.delta>0).length, loss = rows.filter(r => r.delta<0).length;
+  const gap = Math.max(1,...rows.map(r => Math.abs(r.delta)));
+  const pct = x => f(100*x,2)+"%";
+  const bars = rows.map(r => {
+    const w=48*Math.abs(r.delta)/gap;
+    return `<div class="change"><span>${esc(r.name)}</span><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none">
+      <path d="M50 0V8" stroke="var(--sub)" stroke-width=".5"/>
+      <rect x="${r.delta<0 ? 50-w : 50}" y="1" width="${w}" height="6" rx=".7" fill="${r.delta<0 ? "var(--bad)" : "var(--teal)"}"/></svg><b>${sign(r.delta,2)}</b></div>`;
+  }).join("");
+  const risks = (panel,key) => table(
+    [t("Approach", "Подход"),t("Check", "Отбор"),t("Later", "Позже")],
+    Object.entries(panel).map(([k,v])=>[names[k]+(k===key?" *":""),...v.map(x=>f(x,5))])
+  );
+  return `<div class="columns" id="archiveStudy"><article class="pad">
+  <div class="eyebrow">08 · UCR · ${t("Time series classification","Классификация временных рядов")}</div>
+  <h2>${t("What did the extra context change?", "Что дал дополнительный контекст?")}</h2>
+  <p>${t("Four Codex sessions, one program per session. Each program ran separately on all 30 official splits. The baseline received the task alone.","Четыре сессии Codex, по одной программе из каждой. Каждую обучили на 30 официальных разбиениях. Контроль получил только условие задачи.")}</p>
+  <label class="against">${t("Context", "Контекст")}<select id="archiveArm" data-focus="archive-arm">${Object.entries(arms).map(([k,label])=>`<option value="${k}" ${k===archiveArm?"selected":""}>${esc(label)}</option>`).join("")}</select></label>
+  <div id="archiveCounts" class="trio" aria-live="polite">${stat(t("Wins","Победы"),win)}${stat(t("Ties","Ничьи"),rows.length-win-loss)}${stat(t("Losses","Поражения"),loss)}</div>
+  ${table([t("Mean","Среднее"),t("Accuracy","Точность"),t("CPU total, s","CPU всего, с")],[[t("Task only","Задача"),pct(base.score),f(base.cpu,1)],[arms[archiveArm],pct(arm.score),f(arm.cpu,1)]])}
+  <div class="note">${t("Each task has one vote. Grouping related series leaves 23 families. The paired intervals for the gains include zero.","У каждой задачи один голос. После объединения родственных рядов осталось 23 группы. Парные интервалы прироста включают ноль.")}</div>
+  <details><summary>${t("All accuracies","Точность по задачам")}</summary>${table([t("Dataset","Набор"),t("Task only","Условие"),t("Context","Контекст")],rows.map(r=>[r.name,pct(r.plain),pct(r.score)]))}</details>
+  </article><article class="pad"><h2>${t("Accuracy change, percentage points","Изменение точности, п. п.")}</h2>
+  <p class="fine">${t("Right means more correct labels. Left means fewer.","Вправо — больше правильных ответов. Влево — меньше.")}</p>
+  <div class="changes">${bars}</div></article></div>
+  <div class="columns" id="riskStudy"><article class="pad"><div class="eyebrow">09 · BTC / ETH</div>
+  <h2>${t("Did the winner transfer?", "Сохранилось ли преимущество?")}</h2>
+  <p>${t("Nine proposals and two revisions. The selection (*) lost to the independent solution over the next 72 weeks.","Девять вариантов и две доработки. Выбранная модель (*) уступила самостоятельному решению на следующих 72 неделях.")}</p>
+  ${risks(data.ranking,data.choice)}</article><article class="pad">
+  <div class="eyebrow">10 · LTC / XRP / DOGE</div><h2>${t("Which change helped?", "Что именно помогло?")}</h2>
+  <p>${t("The selected model (*) beat the weekly control on 97 later weeks. Removing the downside feature improved it a little further.","Выбранная модель (*) обошла недельный контроль на 97 следующих неделях. Вариант без доли падений оказался чуть лучше.")}</p>
+  ${risks(data.weekly,data.selected)}
+  <div class="note">${t("Both studies measure RMSE of log volatility. Lower is better. The two samples have different assets and periods. Neither test measures trading returns.","В обоих опытах измерен RMSE логарифма волатильности. Меньше — лучше. Активы и периоды различаются. Доходность торговли здесь не измеряли.")}</div></article></div>`;
+}
+document.addEventListener("change", (e) => {
+  if (e.target.id !== "archiveArm") return;
+  archiveArm = e.target.value;
+  studies();
+});
+function arrivalStudy(tape) {
+  if (!tape) return "";
+  const {counts: c, means: v} = tape;
+  const rows = [
+    ["received",t("Received", "По получению")],
+    ["event_only",t("Exchange clock","По бирже")],
+    ["delayed_signal",t("Lag 10 s", "Сдвиг 10 с")],
+    ["opposite",t("Opposite","Наоборот")],
+    ["flat",t("Abstain","Пропуск")],
+  ];
+  return `<div class="columns" id="receiptStudy"><article class="pad">
+   <div class="eyebrow">11 · BTCUSDT / ETHUSDT</div>
+   <h2>${t("Was the quote available?", "Уже пришла котировка?")}</h2>
+   <p>${t("First day of May through August 2026. A decision needs both the exchange timestamp and the collector timestamp. Four dates are shared across both assets.","Первые числа четырёх месяцев с мая по август 2026 года. На момент решения котировка должна появиться на бирже и дойти до получателя. Даты для двух активов совпадают.")}</p>
+   <div class="trio">${stat(t("Matched", "Сопоставлено"),c.matched)}${stat(t("Not yet received","Ещё в пути"),c.not_arrived)}${stat(t("Action changed","Другое решение"),c.action_disagreements)}</div>
+   <p class="fine">${t("Arrival gaps are counted on exchange history. Decisions are compared where both histories exist. Scores require matching exits as well.", "Задержки считаем по доступной биржевой истории. Сравниваем действия при наличии обеих историй. Для оценки нужен ещё и сопоставимый выход.")}</p>
+   </article><article class="pad">
+   <h2>${t("Five seconds later", "Спустя пять секунд")}</h2>
+   ${table([t("Rule","Правило"),t("Mid","Середина"),t("Spread paid","Со спредом"),t("Net","Итог")],
+     rows.map(([id,text])=>[text,...["mid_bps","gross_bps","net_bps"].map(k=>sign(v[id][k],4))]))}
+   <p class="fine">${t("Basis points per common decision. Entry delay 250 ms, assumed fee 0.5 bp per side. The receipt-aware rule lost on all eight files. Displayed quotes only.", "Базисные пункты на общий момент решения. Задержка входа 250 мс, комиссия принята равной 0,5 б. п. за сторону. Правило по времени получения убыточно во всех восьми файлах. Оценка по видимым котировкам.")}</p></article></div>`;
+}

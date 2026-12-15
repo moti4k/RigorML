@@ -31,6 +31,10 @@ _PANELS = {
     "matched-slate-ranking-for-observable-candidates": "scifact seoul-bike-sharing",
 }
 _FAMILIES = (
+    "wunder wunderfund wundernn connectome wunderfund-rnn-challenge alpha-connectome alfa-connectome",
+    "binance binance-futures btcusdt ethusdt binance-future-orderbook",
+    "polymarket polymarket-users",
+    "coinmetrics coinmetrics-weekly btc eth doge xrp ltc",
     "m5 m5-forecasting-accuracy m5-forecasting-uncertainty",
     "m4 m4-forecasting",
     "airline-s6e10 playground-series-s6e10",
@@ -182,6 +186,12 @@ def _catalog():
                          [card["contest"]], refs, requires=card["requires"], steps=card["stages"][:-1])
         record.update(stages=card["stages"], evidence_type="reviewed_code", rank=card["rank"])
         rows.append(record)
+    from .observations import extend
+    for extra in extend(_record):
+        for family in extra["provenance"]:
+            for ref in extra["references"]:
+                primary[family].update(ref)
+        rows.append(extra)
     for row in rows:
         row["sources"] = list(dict.fromkeys(ref[0] for ref in row["references"]))
     return rows, aliases, primary

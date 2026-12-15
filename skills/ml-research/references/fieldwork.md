@@ -8,6 +8,10 @@
 2. In parallel where allowed, give a separate research branch the same constraints and **public topic words only**. Never put private features, examples, names, credentials or account details into a public query. In one session, finish and seal the first attempt before opening comparable solutions. For a solution-blind exam respect exclusions for the full exam, including aliases, derivatives and prior local notes. When network use is prohibited, use permitted local sources and identify gaps.
 3. For each new problem, search across all the channels below when authorized. Revisit sources after EDA, when a test contradicts expectations and before recommending a costly change. Reuse an existing review for a continuation, checking what changed. For a focused repair keep the investigation proportional to the request.
 
+## Connect the evidence to a decision
+
+Where aligned forecasts fit, use [auto research](../../../RESEARCH.md). Pin the independent source and forecasts with `start`. Use open lookup only with permitted public terms. Record the original experiment and a falsifier, then link the reviewed source to a proposal with `develop`. Investigate errors on the development partition, retain the previous entries when revising, and use `audit` once. A failed transfer remains useful evidence. The research tool leaves the trainer and model design to the solver.
+
 ## Create a local record
 
 Run from the checkout. The command prepares query suggestions and a data plan on disk. The agent performs the searches with its permitted tools. A planned query has zero evidentiary weight.

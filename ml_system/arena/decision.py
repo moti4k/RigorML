@@ -135,6 +135,8 @@ def run(bank, *, policy="adaptive", trials=5, random=0, guard=True, nominations=
         raise ValueError("Invalid policy, trial cap or budget")
     if guard not in (True, False, "stable"):
         raise ValueError("Invalid gate")
+    # Accept the open exchange spellings while preserving the original guard behavior.
+    purpose = {"research": "production", "competition": "contest"}.get(purpose, purpose)
     if purpose not in ("production", "contest"):
         raise ValueError("Unknown decision purpose")
     d, s = bank.d, bank.state

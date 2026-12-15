@@ -1,0 +1,200 @@
+{
+  "independent": {
+    "btc": {
+      "elapsed_s": 0.12398,
+      "cpu_s": 0.11023,
+      "score": 0.4729455243229528,
+      "n": 72,
+      "hash": "d891aceced8935555e4959a9a0d1347bd1829dddd2201f39f618e7c5a07457ea"
+    },
+    "eth": {
+      "elapsed_s": 0.12363,
+      "cpu_s": 0.11003,
+      "score": 0.5135500287548573,
+      "n": 72,
+      "hash": "cdbec4cf424f2d35b91ca5104676dadf80386eca4fd674f0dca9531eb22b6383"
+    },
+    "mean": 0.49324777653890506,
+    "source": "02bd44c8462ecead0c070765a9d594d9d4e71663f4641d1d4a68a5f04d3bc6a5"
+  },
+  "principles": {
+    "btc": {
+      "elapsed_s": 0.12416,
+      "cpu_s": 0.11003,
+      "score": 0.46083710793654253,
+      "n": 72,
+      "hash": "4b1dcba37aad45524e98239d670210569ad4120a0beb328248e6b13313214a75"
+    },
+    "eth": {
+      "elapsed_s": 0.1241,
+      "cpu_s": 0.10935,
+      "score": 0.5130025519633551,
+      "n": 72,
+      "hash": "eae73d33358cc762f412f3a7a38400ffe54de4a71264e1fd08bfa9ac9d733562"
+    },
+    "mean": 0.4869198299499488,
+    "source": "6015e8cdbb06287c59d76944d798ddf267aa3c4b1606c987376e85de86881ffc"
+  },
+  "evidence": {
+    "btc": {
+      "elapsed_s": 0.1239,
+      "cpu_s": 0.11057,
+      "score": 0.45871342672363696,
+      "n": 72,
+      "hash": "a2e246d3e1e50ad94f7ab845d6dd0c241c993342e42af717b4745a754564de43"
+    },
+    "eth": {
+      "elapsed_s": 0.12392,
+      "cpu_s": 0.11101,
+      "score": 0.510873323929297,
+      "n": 72,
+      "hash": "0a3509bf8feac63459a4e61a6a5ee075736015ef0bd4c3a0f5d333a5f89253ff"
+    },
+    "mean": 0.48479337532646694,
+    "source": "43f441c78ff196bfe3705030248bca4a940e355b81320afa31179941219d5e62"
+  },
+  "contrarian": {
+    "btc": {
+      "elapsed_s": 0.12416,
+      "cpu_s": 0.1133,
+      "score": 0.46973645337163633,
+      "n": 72,
+      "hash": "e1e02aaeeeeca1bf06f4252c91e80142a6b535f4e023e23a4109e0c9237db877"
+    },
+    "eth": {
+      "elapsed_s": 0.12343,
+      "cpu_s": 0.112,
+      "score": 0.5282020342317957,
+      "n": 72,
+      "hash": "c9cf49fcf318816c2efd17e8879506ec02e45ecc80a7dd5ae79b502955bc25dd"
+    },
+    "mean": 0.49896924380171603,
+    "source": "034b426684cd760d2e883a0dcf10222f6ed93bc5003a0ae8cbf9c5019560475b"
+  },
+  "analogy": {
+    "btc": {
+      "elapsed_s": 1.5757,
+      "cpu_s": 1.54995,
+      "score": 0.4742480114211863,
+      "n": 72,
+      "hash": "ab2f554e7c16639cf16a415a6a3d44e2a6a24c1d72641b454eaa9b061b178476"
+    },
+    "eth": {
+      "elapsed_s": 1.57546,
+      "cpu_s": 1.5551,
+      "score": 0.5101977530371227,
+      "n": 72,
+      "hash": "303701c6a2720ff51206601c17643491371dd074e12421d30832adf0071b9765"
+    },
+    "mean": 0.49222288222915445,
+    "source": "2a49368c53631bf5a574630dd601ec4f5686a54d4ea3fc309cc9572ef5531cd9"
+  },
+  "mathematics": {
+    "btc": {
+      "elapsed_s": 1.5754,
+      "cpu_s": 1.53566,
+      "score": 0.4631472985592243,
+      "n": 72,
+      "hash": "196ad254b66bd2139b06cbf485053ac2f2c30a396832469e74d176b32194d28f"
+    },
+    "eth": {
+      "elapsed_s": 1.57574,
+      "cpu_s": 1.53793,
+      "score": 0.5308068575398242,
+      "n": 72,
+      "hash": "39b159ac14e3a84e8ea860cf3479bf4b99be3b49e17de359b31fcba7c49356a6"
+    },
+    "mean": 0.49697707804952423,
+    "source": "dfa4c18d4869e22df6316c96af045519d0e7c35d0784f3541fc371ad1dcd58e3"
+  },
+  "failure": {
+    "btc": {
+      "elapsed_s": 1.62632,
+      "cpu_s": 1.59184,
+      "score": 0.4707299508373995,
+      "n": 72,
+      "hash": "2590eaf9d237ed5882020c9c2011ff40f0d7d42bbd6e830943099ee60ac6d341"
+    },
+    "eth": {
+      "elapsed_s": 1.62731,
+      "cpu_s": 1.56973,
+      "score": 0.520970126522391,
+      "n": 72,
+      "hash": "9590daab594806f8237c59e8d20401f2279b0d96252ed3625bf0402298045154"
+    },
+    "mean": 0.4958500386798953,
+    "source": "5fa3a520a28bf56c5f5606ae29f65f0bbc6ff261cacf17490b1c3a3feb30bfba"
+  },
+  "reproduction": {
+    "btc": {
+      "elapsed_s": 0.12362,
+      "cpu_s": 0.10898,
+      "score": 0.4593603673029107,
+      "n": 72,
+      "hash": "eec1e97b1e6cce0bdf118e19081ae62109d29b1ed909ec90f72f7dc942883ca4"
+    },
+    "eth": {
+      "elapsed_s": 0.12367,
+      "cpu_s": 0.1097,
+      "score": 0.5091255925047041,
+      "n": 72,
+      "hash": "36d6961629c9974d34ba6b730b841820913487e52d8ef19d184c045ee805da48"
+    },
+    "mean": 0.4842429799038074,
+    "source": "e8983980463e5b5b605d6d670b90cdb082d413382078753e3bbcee200e260c14"
+  },
+  "evolution": {
+    "btc": {
+      "elapsed_s": 0.12389,
+      "cpu_s": 0.10889,
+      "score": 0.46005193293653424,
+      "n": 72,
+      "hash": "2e83e476e22829d6a484f1ffec33026129e3fad2eaaa27432cef2e7bbaec49ce"
+    },
+    "eth": {
+      "elapsed_s": 0.12401,
+      "cpu_s": 0.10916,
+      "score": 0.5084175869585638,
+      "n": 72,
+      "hash": "ddf0c15e73a8c8f77853dd40b5abf50a2b357ba6df19c50271e3f6fd1d4ff5b1"
+    },
+    "mean": 0.484234759947549,
+    "source": "5880997da732c165e0d5c0a47085bc2cb343a78d4d903d818f04167d05f6f462"
+  },
+  "refine": {
+    "btc": {
+      "elapsed_s": 0.12446,
+      "cpu_s": 0.1122,
+      "score": 0.4587951389400051,
+      "n": 72,
+      "hash": "7998fce8c919bbb8ee06ab190fb27bdd041a4fbab778d2ebe50d1429ce438f35"
+    },
+    "eth": {
+      "elapsed_s": 0.12432,
+      "cpu_s": 0.1118,
+      "score": 0.507317205522612,
+      "n": 72,
+      "hash": "b713e6f89e65108e1dda4bf057890a1bd80005a1fa8a190e2212b613ed9ef197"
+    },
+    "mean": 0.48305617223130853,
+    "source": "b411d751a698c7f6c1495a4408f5e71f04ca787cda22c041043967a5202fae51"
+  },
+  "reframe": {
+    "btc": {
+      "elapsed_s": 0.12423,
+      "cpu_s": 0.11046,
+      "score": 0.4871734788555314,
+      "n": 72,
+      "hash": "b6c988dc1b110df7ccb5211ef697ed7a69176f9f8736c88f50ecd68f2be2618e"
+    },
+    "eth": {
+      "elapsed_s": 0.12397,
+      "cpu_s": 0.11062,
+      "score": 0.5053766999457173,
+      "n": 72,
+      "hash": "22a1a28accbe3a2fbf93fa9b50e66d91ba5e5d889abd81e63e1c94f443c07714"
+    },
+    "mean": 0.49627508940062437,
+    "source": "c5dd78259128c925e2545770892bdebc5ced058eaafddd120616d1c9e926c14e"
+  }
+}

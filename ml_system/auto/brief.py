@@ -28,7 +28,7 @@ def start(goal, data, domain, mode):
         dict(
             path="auto open",
             when="Scalar outcome, multiclass probability or grouped ranking available in aligned rows",
-            action="Export a training view. Supply arbitrary predictors or compete with the numerical mechanism search. Freeze before audit.",
+            action="Export a training view. Supply any predictor. Use auto research to pin a control, review evidence and compare successive proposals. Freeze before audit.",
         ),
         dict(
             path="auto run",

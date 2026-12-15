@@ -18,8 +18,8 @@ INSTRUCTION = (
 )
 
 
-def inventory(exclude=(), seed=113):
-    index = _index(exclusion_keys(exclude))
+def inventory(exclude=(), seed=113, *, archive=False):
+    index = _index(exclusion_keys(exclude), archive=archive)
     rows = list(index[0]) if index else []
     random.Random(seed).shuffle(rows)
     return rows
@@ -32,6 +32,9 @@ def packet(queries, rows, seed):
     random.Random(seed+1).shuffle(positions)
     cards = [[i, r["title"], r["mechanism"], r["experiment"], r["requires"], r["conflicts"]]
              for i, r in enumerate(rows, 1)]
+    if any(r["id"].startswith(("observed:", "claim:", "paper:")) for r in rows):
+        for card, r in zip(cards, rows):
+            card.append(r["scope"])
     return dict(cards=cards, queries={f"item{j}": queries[pos] for j, pos in enumerate(positions)}), positions
 
 
@@ -61,7 +64,10 @@ def review(queries, *, exclude=(), seed=113, model=None, reader=codex, rows=None
     request, order = packet(queries, rows, seed)
     if not rows:
         raise ValueError("No permitted cards")
-    answer, audit = reader(request, INSTRUCTION, list(request["queries"]), model=model, timeout=900)
+    prompt = INSTRUCTION
+    if len(request["cards"][0]) == 7:
+        prompt += " The final column gives limitations. A claimed result or a failure can suggest a test, not a recommendation."
+    answer, audit = reader(request, prompt, list(request["queries"]), model=model, timeout=900)
     return dict(seed=seed, inventory=digest([r["id"] for r in rows]), count=len(rows),
                 packet=digest(request), choices=decode(answer, rows, order), audit=audit)
 

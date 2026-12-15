@@ -1,0 +1,584 @@
+{
+  "design": {
+    "PROTOCOL.md": "bb3b8b7eb6240a47ddff553ad0db97aad59c18c2e08a03a9cecdec6981daff33",
+    "evaluate.py": "7408212c9d12689f731e88d012d8ae40822061cad4e3492f200d2b302385a1e4",
+    "files.sha256": "a260b928599b6a7124c4819bd4b14beb940415010b132dac5872f728ddce28cf",
+    "receipt_clock.py": "8649250bb478e0ea936fe5c25a08cb62e59d8fcb6c97b6ff8d9adaef4f88df64"
+  },
+  "rows": {
+    "BTCUSDT_2026-05-01.csv.gz": {
+      "action_disagreements": 12,
+      "common_history": 8320,
+      "event_history": 8322,
+      "latency_us": [
+        2614.0,
+        3450.0,
+        5808.0
+      ],
+      "matched": 8109,
+      "negative_delays": 0,
+      "not_arrived": 130,
+      "receipt_history": 8320,
+      "rows": 1228755,
+      "scheduled": 8639,
+      "scores": {
+        "delayed_signal": {
+          "actions": 3445,
+          "gross_bps": 0.0009567006786989113,
+          "late_net_bps": -0.42374914408345193,
+          "mid_bps": 0.006461553216105733,
+          "net_bps": -0.4238804779938528,
+          "stress_bps": -1.6983920140115079,
+          "unresolved": 197
+        },
+        "event_only": {
+          "actions": 3581,
+          "gross_bps": 0.14589160963577366,
+          "late_net_bps": -0.32724544705772185,
+          "mid_bps": 0.15159585934866718,
+          "net_bps": -0.29571655446413403,
+          "stress_bps": -1.6205410467638572,
+          "unresolved": 100
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "mid_bps": 0.0,
+          "net_bps": 0.0,
+          "stress_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 3579,
+          "gross_bps": -0.15653844696843383,
+          "late_net_bps": -0.5668800223340842,
+          "mid_bps": -0.15083900650156057,
+          "net_bps": -0.5978998718378116,
+          "stress_bps": -1.921984146445945,
+          "unresolved": 99
+        },
+        "received": {
+          "actions": 3579,
+          "gross_bps": 0.14513956603469508,
+          "late_net_bps": -0.3273406465209406,
+          "mid_bps": 0.15083900650156057,
+          "net_bps": -0.29622185963236264,
+          "stress_bps": -1.6203061366335358,
+          "unresolved": 99
+        }
+      }
+    },
+    "BTCUSDT_2026-06-01.csv.gz": {
+      "action_disagreements": 36,
+      "common_history": 8400,
+      "event_history": 8404,
+      "latency_us": [
+        2262.0,
+        3003.0,
+        11777.700000000186
+      ],
+      "matched": 8241,
+      "negative_delays": 0,
+      "not_arrived": 609,
+      "receipt_history": 8400,
+      "rows": 1984666,
+      "scheduled": 8639,
+      "scores": {
+        "delayed_signal": {
+          "actions": 3502,
+          "gross_bps": -0.0009950320586790532,
+          "late_net_bps": -0.42546582351110673,
+          "mid_bps": 0.0050065628188767555,
+          "net_bps": -0.42594318115684776,
+          "stress_bps": -1.700787628451354,
+          "unresolved": 160
+        },
+        "event_only": {
+          "actions": 3618,
+          "gross_bps": 0.17850433414538341,
+          "late_net_bps": -0.30829198235975525,
+          "mid_bps": 0.18497970618771026,
+          "net_bps": -0.2605196328436738,
+          "stress_bps": -1.5775915338108453,
+          "unresolved": 70
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "mid_bps": 0.0,
+          "net_bps": 0.0,
+          "stress_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 3619,
+          "gross_bps": -0.20035117431358523,
+          "late_net_bps": -0.5889481264219564,
+          "mid_bps": -0.1938407862958816,
+          "net_bps": -0.6394965780749632,
+          "stress_bps": -1.956932789359097,
+          "unresolved": 69
+        },
+        "received": {
+          "actions": 3619,
+          "gross_bps": 0.1873303982781868,
+          "late_net_bps": -0.30203708508853433,
+          "mid_bps": 0.1938407862958816,
+          "net_bps": -0.2518149737097162,
+          "stress_bps": -1.569251089673425,
+          "unresolved": 69
+        }
+      }
+    },
+    "BTCUSDT_2026-07-01.csv.gz": {
+      "action_disagreements": 40,
+      "common_history": 8449,
+      "event_history": 8460,
+      "latency_us": [
+        2097.0,
+        2922.0,
+        10235.0
+      ],
+      "matched": 8338,
+      "negative_delays": 0,
+      "not_arrived": 640,
+      "receipt_history": 8449,
+      "rows": 2027344,
+      "scheduled": 8639,
+      "scores": {
+        "delayed_signal": {
+          "actions": 3358,
+          "gross_bps": -0.04584665504864955,
+          "late_net_bps": -0.44410619233437926,
+          "mid_bps": -0.0386844598429269,
+          "net_bps": -0.44858090032638814,
+          "stress_bps": -1.6567836361596038,
+          "unresolved": 108
+        },
+        "event_only": {
+          "actions": 3450,
+          "gross_bps": 0.14196571401384964,
+          "late_net_bps": -0.313484709036135,
+          "mid_bps": 0.14904259198179748,
+          "net_bps": -0.2718027594616254,
+          "stress_bps": -1.5131081798880506,
+          "unresolved": 52
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "mid_bps": 0.0,
+          "net_bps": 0.0,
+          "stress_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 3444,
+          "gross_bps": -0.15446688404256798,
+          "late_net_bps": -0.5268586308723084,
+          "mid_bps": -0.14739479915898332,
+          "net_bps": -0.5675159529979018,
+          "stress_bps": -1.8066631598639027,
+          "unresolved": 42
+        },
+        "received": {
+          "actions": 3444,
+          "gross_bps": 0.14032271427540038,
+          "late_net_bps": -0.3135695775750004,
+          "mid_bps": 0.14739479915898332,
+          "net_bps": -0.2727263549027111,
+          "stress_bps": -1.5118735624370456,
+          "unresolved": 42
+        }
+      }
+    },
+    "BTCUSDT_2026-08-01.csv.gz": {
+      "action_disagreements": 6,
+      "common_history": 7380,
+      "event_history": 7402,
+      "latency_us": [
+        2603.0,
+        3235.0,
+        4732.0
+      ],
+      "matched": 6615,
+      "negative_delays": 0,
+      "not_arrived": 344,
+      "receipt_history": 7380,
+      "rows": 1240746,
+      "scheduled": 8639,
+      "scores": {
+        "delayed_signal": {
+          "actions": 2187,
+          "gross_bps": 0.013816127518075863,
+          "late_net_bps": -0.31743063056040455,
+          "mid_bps": 0.01907718708757546,
+          "net_bps": -0.3167960241079748,
+          "stress_bps": -1.3086324789861268,
+          "unresolved": 509
+        },
+        "event_only": {
+          "actions": 2573,
+          "gross_bps": 0.05819538017638284,
+          "late_net_bps": -0.33907014345412945,
+          "mid_bps": 0.06441528599887608,
+          "net_bps": -0.33076880771804196,
+          "stress_bps": -1.4976613714013165,
+          "unresolved": 264
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "mid_bps": 0.0,
+          "net_bps": 0.0,
+          "stress_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 2570,
+          "gross_bps": -0.07022582972797636,
+          "late_net_bps": -0.45034852905287404,
+          "mid_bps": -0.06401312064118658,
+          "net_bps": -0.45873648956064766,
+          "stress_bps": -1.6242684690586615,
+          "unresolved": 256
+        },
+        "received": {
+          "actions": 2570,
+          "gross_bps": 0.057800411554395394,
+          "late_net_bps": -0.339025616165201,
+          "mid_bps": 0.06401312064118658,
+          "net_bps": -0.33071024464002624,
+          "stress_bps": -1.4962422132232909,
+          "unresolved": 256
+        }
+      }
+    },
+    "ETHUSDT_2026-05-01.csv.gz": {
+      "action_disagreements": 16,
+      "common_history": 8164,
+      "event_history": 8172,
+      "latency_us": [
+        2578.0,
+        3648.0,
+        7536.649999999907
+      ],
+      "matched": 7996,
+      "negative_delays": 0,
+      "not_arrived": 240,
+      "receipt_history": 8164,
+      "rows": 1201736,
+      "scheduled": 8639,
+      "scores": {
+        "delayed_signal": {
+          "actions": 3351,
+          "gross_bps": 0.0036451890784114363,
+          "late_net_bps": -0.4209871046667486,
+          "mid_bps": 0.021971593239371146,
+          "net_bps": -0.41543928842597116,
+          "stress_bps": -1.6726927209391191,
+          "unresolved": 248
+        },
+        "event_only": {
+          "actions": 3545,
+          "gross_bps": 0.15374785665135376,
+          "late_net_bps": -0.3308338517564107,
+          "mid_bps": 0.1731511949556614,
+          "net_bps": -0.2895988937088533,
+          "stress_bps": -1.6196391447894747,
+          "unresolved": 68
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "mid_bps": 0.0,
+          "net_bps": 0.0,
+          "stress_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 3546,
+          "gross_bps": -0.19309650712269705,
+          "late_net_bps": -0.5959483664920571,
+          "mid_bps": -0.17368765447836687,
+          "net_bps": -0.6365682904319401,
+          "stress_bps": -1.966983640359669,
+          "unresolved": 67
+        },
+        "received": {
+          "actions": 3546,
+          "gross_bps": 0.15427880183406717,
+          "late_net_bps": -0.3299051364689382,
+          "mid_bps": 0.17368765447836687,
+          "net_bps": -0.28919297873256355,
+          "stress_bps": -1.619608320432456,
+          "unresolved": 67
+        }
+      }
+    },
+    "ETHUSDT_2026-06-01.csv.gz": {
+      "action_disagreements": 33,
+      "common_history": 8484,
+      "event_history": 8492,
+      "latency_us": [
+        1960.0,
+        2682.0,
+        10726.0
+      ],
+      "matched": 8439,
+      "negative_delays": 0,
+      "not_arrived": 429,
+      "receipt_history": 8484,
+      "rows": 2136701,
+      "scheduled": 8639,
+      "scores": {
+        "delayed_signal": {
+          "actions": 3614,
+          "gross_bps": -0.010747365871075349,
+          "late_net_bps": -0.437463905154794,
+          "mid_bps": 0.01077561958270468,
+          "net_bps": -0.43899807373023964,
+          "stress_bps": -1.7237501973077325,
+          "unresolved": 81
+        },
+        "event_only": {
+          "actions": 3684,
+          "gross_bps": 0.14487440178425903,
+          "late_net_bps": -0.34919386063688396,
+          "mid_bps": 0.16680115728343028,
+          "net_bps": -0.2916718265398336,
+          "stress_bps": -1.6013105115121111,
+          "unresolved": 26
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "mid_bps": 0.0,
+          "net_bps": 0.0,
+          "stress_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 3680,
+          "gross_bps": -0.18742701842264822,
+          "late_net_bps": -0.5657878896111805,
+          "mid_bps": -0.16552414534357845,
+          "net_bps": -0.6234991823181996,
+          "stress_bps": -1.9317156740048538,
+          "unresolved": 23
+        },
+        "received": {
+          "actions": 3680,
+          "gross_bps": 0.14362127226450414,
+          "late_net_bps": -0.3501990095556175,
+          "mid_bps": 0.16552414534357845,
+          "net_bps": -0.29245089163210525,
+          "stress_bps": -1.6006673833219336,
+          "unresolved": 23
+        }
+      }
+    },
+    "ETHUSDT_2026-07-01.csv.gz": {
+      "action_disagreements": 81,
+      "common_history": 8525,
+      "event_history": 8532,
+      "latency_us": [
+        2211.0,
+        3281.0,
+        9525.0
+      ],
+      "matched": 8484,
+      "negative_delays": 0,
+      "not_arrived": 816,
+      "receipt_history": 8525,
+      "rows": 2264493,
+      "scheduled": 8639,
+      "scores": {
+        "delayed_signal": {
+          "actions": 3224,
+          "gross_bps": -0.03412143822971261,
+          "late_net_bps": -0.4168009691474793,
+          "mid_bps": -0.010187678237222409,
+          "net_bps": -0.41413029176301824,
+          "stress_bps": -1.5541568523629352,
+          "unresolved": 55
+        },
+        "event_only": {
+          "actions": 3261,
+          "gross_bps": 0.11036504531601778,
+          "late_net_bps": -0.3199128855692691,
+          "mid_bps": 0.13466229037964245,
+          "net_bps": -0.27400521047983695,
+          "stress_bps": -1.4271159778674012,
+          "unresolved": 14
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "mid_bps": 0.0,
+          "net_bps": 0.0,
+          "stress_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 3270,
+          "gross_bps": -0.15694528204106645,
+          "late_net_bps": -0.49597617367129737,
+          "mid_bps": -0.13258124981513672,
+          "net_bps": -0.5423763319869871,
+          "stress_bps": -1.6986694818247492,
+          "unresolved": 13
+        },
+        "received": {
+          "actions": 3270,
+          "gross_bps": 0.108217217589219,
+          "late_net_bps": -0.32368349545150177,
+          "mid_bps": 0.13258124981513672,
+          "net_bps": -0.2772138484378702,
+          "stress_bps": -1.4335070465191382,
+          "unresolved": 13
+        }
+      }
+    },
+    "ETHUSDT_2026-08-01.csv.gz": {
+      "action_disagreements": 9,
+      "common_history": 7778,
+      "event_history": 7798,
+      "latency_us": [
+        2110.0,
+        2586.0,
+        3598.0
+      ],
+      "matched": 7465,
+      "negative_delays": 0,
+      "not_arrived": 406,
+      "receipt_history": 7778,
+      "rows": 1437193,
+      "scheduled": 8639,
+      "scores": {
+        "delayed_signal": {
+          "actions": 2366,
+          "gross_bps": -0.003944485682926708,
+          "late_net_bps": -0.32399401028238883,
+          "mid_bps": 0.013296329376377522,
+          "net_bps": -0.3208898568650445,
+          "stress_bps": -1.271725970411398,
+          "unresolved": 287
+        },
+        "event_only": {
+          "actions": 2579,
+          "gross_bps": 0.05693231749558408,
+          "late_net_bps": -0.3057515647842203,
+          "mid_bps": 0.07553354420422471,
+          "net_bps": -0.2885464072070217,
+          "stress_bps": -1.3249825813148388,
+          "unresolved": 106
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "mid_bps": 0.0,
+          "net_bps": 0.0,
+          "stress_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 2584,
+          "gross_bps": -0.09388593254970168,
+          "late_net_bps": -0.42402743552721406,
+          "mid_bps": -0.07524849981309863,
+          "net_bps": -0.4400344510761296,
+          "stress_bps": -1.4784800066554131,
+          "unresolved": 100
+        },
+        "received": {
+          "actions": 2584,
+          "gross_bps": 0.0566110670764956,
+          "late_net_bps": -0.30550130629413025,
+          "mid_bps": 0.07524849981309863,
+          "net_bps": -0.2895374492901245,
+          "stress_bps": -1.3279829983899847,
+          "unresolved": 100
+        }
+      }
+    }
+  },
+  "summary": {
+    "by_asset": {
+      "BTCUSDT": -0.28786835822120405,
+      "ETHUSDT": -0.2870987920231659
+    },
+    "counts": {
+      "action_disagreements": 233,
+      "common_history": 65500,
+      "event_history": 65582,
+      "matched": 63687,
+      "negative_delays": 0,
+      "not_arrived": 3614,
+      "receipt_history": 65500,
+      "rows": 13521634,
+      "scheduled": 69112
+    },
+    "means": {
+      "delayed_signal": {
+        "actions": 25047,
+        "gross_bps": -0.009654619951982132,
+        "late_net_bps": -0.40124972246759416,
+        "mid_bps": 0.0034645884051077483,
+        "net_bps": -0.4005822617961671,
+        "positive_files": 0,
+        "stress_bps": -1.5733651873287222,
+        "unresolved": 1645
+      },
+      "event_only": {
+        "actions": 26291,
+        "gross_bps": 0.12380958240232552,
+        "late_net_bps": -0.3242230555818157,
+        "mid_bps": 0.13752270379250123,
+        "net_bps": -0.28782876155287757,
+        "positive_files": 0,
+        "stress_bps": -1.5227437934184869,
+        "unresolved": 700
+      },
+      "flat": {
+        "actions": 0,
+        "gross_bps": 0.0,
+        "late_net_bps": 0.0,
+        "mid_bps": 0.0,
+        "net_bps": 0.0,
+        "positive_files": 0,
+        "stress_bps": 0.0,
+        "unresolved": 0
+      },
+      "opposite": {
+        "actions": 26292,
+        "gross_bps": -0.1516171343985846,
+        "late_net_bps": -0.5268468967478716,
+        "mid_bps": -0.1378911577559741,
+        "net_bps": -0.5632658935355725,
+        "positive_files": 0,
+        "stress_bps": -1.7982121709465364,
+        "unresolved": 669
+      },
+      "received": {
+        "actions": 26292,
+        "gross_bps": 0.12416518111337044,
+        "late_net_bps": -0.32390773413998303,
+        "mid_bps": 0.1378911577559741,
+        "net_bps": -0.287483575122185,
+        "positive_files": 0,
+        "stress_bps": -1.5224298438288513,
+        "unresolved": 669
+      }
+    },
+    "positive_everywhere": false
+  }
+}

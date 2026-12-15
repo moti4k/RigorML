@@ -1,0 +1,25 @@
+import numpy as np
+
+def solve(task, X, y, Q):
+    def scales(A):
+        r = np.abs(A.reshape(-1, 2, 56)) + .025
+        out = []
+        for p in (.65, 1., 1.5, 2.):
+            for h in (3., 7., 14., 28.):
+                w = np.exp2(-np.arange(55, -1, -1)/h)
+                v = np.log((r**p) @ (w/w.sum()))/p
+                for b in (.1, .35, .55):
+                    out.append((1-b)*v[:, 0] + b*v[:, 1])
+        return np.column_stack(out)
+    F, G = scales(X), scales(Q)
+    n = len(y)
+    def predict(k, B):
+        d = F[:k] - F[:k].mean(0)
+        t = y[:k] - y[:k].mean()
+        slope = (d.T @ t + 16*.85)/((d*d).sum(0) + 16)
+        return y[:k].mean() + (B-F[:k].mean(0))*slope
+    cuts = np.linspace(n//3, n, 9, dtype=int)
+    errors = np.vstack([predict(i,F[i:j])-y[i:j,None] for i,j in zip(cuts,cuts[1:])])
+    loss = np.sum(errors**2, axis=0)
+    weights = np.exp(-(loss-loss.min())/1.5)
+    return np.nan_to_num(predict(n,G) @ (weights/weights.sum()))

@@ -1,0 +1,339 @@
+"""Portable claims. An observation keeps its comparison, population and failure mode."""
+
+from hashlib import sha256
+from pathlib import Path
+import json
+
+from . import papers
+from .campaign import effects
+
+REPORTS = Path(__file__).resolve().parents[1] / "benchmarks/system"
+
+
+def comparisons():
+    """Each pair points to measurements, never a manually transcribed score."""
+
+    def pair(file, path, a, b, metric, higher, family, name, terms, change, test, limit):
+        raw = (REPORTS / file).read_bytes()
+        panel = json.loads(raw)
+        for key in filter(None, path.split("/")):
+            panel = panel[key]
+
+        def score(key):
+            row = panel
+            for field in key.split("/"):
+                row = row[field]
+            return float(row)
+
+        before, after = score(a), score(b)
+        return dict(
+            method=name,
+            title=name.replace("-", " ").capitalize(),
+            mechanism=change,
+            terms=terms,
+            experiment=test,
+            scope=limit,
+            provenance=family.split(),
+            metric=metric,
+            higher=higher,
+            control=a,
+            candidate=b,
+            before=before,
+            after=after,
+            delta=(after - before) * (1 if higher else -1),
+            source="benchmarks/system/" + file,
+            digest=sha256(raw).hexdigest(),
+            locator=path,
+        )
+
+    def connect(a, b, key, change, test):
+        return pair(
+            "connectome-c113.json",
+            "confirmation/scored",
+            a + "/wp",
+            b + "/wp",
+            "WP",
+            True,
+            "connectome wunderfund",
+            "connectome-" + key,
+            "Wunderfund Connectome streaming GRU teacher student distillation hidden mask weighted Pearson дистилляция учитель будущее маска",
+            change,
+            test,
+            "Two development folds and limited fits. No inference-time lookahead or public score.",
+        )
+
+    yield connect(
+        "causal_student",
+        "future_student",
+        "privileged-teacher",
+        "Use later observations only for the fit teacher producing labels for a causal student.",
+        "Match teacher width and past/future offset. Split complete sequences before fitting either teacher.",
+    )
+    yield connect(
+        "raw",
+        "focus",
+        "selected-label-weight",
+        "Increase loss weight on known marked examples inside fit without exposing the mask to the predictor.",
+        "Compare marked, unmarked and overall correlations on disjoint sequences.",
+    )
+    yield connect(
+        "equal",
+        "joint",
+        "joint-distillation",
+        "Change teacher supervision and row weights in one gradient instead of averaging two predictions.",
+        "Measure both switches alone, their joint fit and the equal mixture using matching seeds.",
+    )
+    yield connect(
+        "raw",
+        "causal_student",
+        "causal-distillation",
+        "Train a student from a past-only teacher on the same features.",
+        "Keep direct supervision as the strong control. A weak teacher can propagate its errors.",
+    )
+    yield connect(
+        "raw",
+        "contrast",
+        "temporal-contrast",
+        "Add differences of short and long causal means to emphasize local departures.",
+        "Compare the unchanged recurrent model with and without contrast. Check reset and warm-up.",
+    )
+    yield pair(
+        "flow-november.json",
+        "audit",
+        "control",
+        "score",
+        "log loss",
+        False,
+        "polymarket",
+        "polymarket-conditional-flow",
+        "prediction markets рынки прогнозов полимаркет история действий account activity",
+        "Gate action persistence by stale and concentrated account activity.",
+        "Freeze the decision clock. Purge unmatured labels and check the probability of activity separately.",
+        "Conditional on an observed action. Interval includes zero. No execution estimate.",
+    )
+    for key in ("calibration", "context"):
+        yield pair(
+            "kalshi-binary-result-c39.json",
+            "evaluation",
+            "market_midpoint/log_loss",
+            key + "/log_loss",
+            "log loss",
+            False,
+            "kalshi",
+            "kalshi-" + key,
+            "binary contract calibration probability prediction markets калибровка вероятности",
+            "Recalibrate midpoint probabilities"
+            + (" with volume, opening quote, spread and momentum." if key == "context" else "."),
+            "Compare to the contemporaneous midpoint. Hold out entire settlement dates.",
+            "35 contracts. Missing markets and settlement lag can change the sample. No profit estimate.",
+        )
+    for key, metric in [
+        ("base", "net_bps"),
+        ("delay", "late_net_bps"),
+        ("stress", "stress_fee_bps"),
+    ]:
+        yield pair(
+            "auto/prints.json",
+            "paired",
+            "control/" + metric,
+            "treatment/" + metric,
+            "net bp/clock",
+            True,
+            "ethusdt binance binance-futures",
+            "signed-volume-" + key,
+            "order book latency execution ETH spread trades fee стакан сделки комиссия задержка",
+            "Add signed aggressive volume available before the decision to a shallow depth tree.",
+            "Preserve decision times, measure activity and repeat under fee and arrival stresses.",
+            "Reused ETH files, assumed arrival lag. Both net results are negative.",
+        )
+    for key in ("BTCUSDT", "ETHUSDT"):
+        for stem in ("price-to-queue", "own-to-cross"):
+            yield pair(
+                "temporal-results.json",
+                f"C79/panels/{key}-move/gains/{stem}",
+                "control",
+                "candidate",
+                "RMSE bp",
+                False,
+                "binance binance-futures btcusdt ethusdt",
+                "book-" + key.lower() + "-" + stem,
+                "price forecast queue cross asset ликвидность стакан дисбаланс задержка",
+                (
+                    "Add displayed queue imbalance, depth and lags."
+                    if stem == "price-to-queue"
+                    else "Add the second asset on matching receipt clocks."
+                ),
+                "Measure the two-second price forecast on shared clocks. Repeat at order arrival.",
+                "Sparse dates, two related assets. No fills inferred.",
+            )
+    for study, freq, a, b, mechanism in [
+        (
+            "C77",
+            "Daily",
+            "last",
+            "direct",
+            "Predict each horizon directly from normalized lags. Compare against persistence.",
+        ),
+        (
+            "C78",
+            "Hourly",
+            "local",
+            "week",
+            "Align weekly history to each hour of a daily residual forecast.",
+        ),
+    ]:
+        yield pair(
+            "temporal-results.json",
+            f"{study}/panels/{freq}/mase",
+            a,
+            b,
+            "MASE",
+            False,
+            "m4",
+            "m4-" + freq.lower(),
+            "forecast MASE rolling origin horizon сезонность прогноз временной ряд",
+            mechanism,
+            "Compare loss by series and origin. Check whether selection reverses on later periods.",
+            "Archive follow-up. Neither an official rank nor a guaranteed winner on new horizons.",
+        )
+
+    for a, b, key, what, test in [
+        (
+            "independent",
+            "contrarian",
+            "selection",
+            "Pick the smallest development error across nine independent approaches plus two revisions.",
+            "Freeze before the later period. Keep the independent solver as control.",
+        ),
+        (
+            "refine",
+            "reframe",
+            "reframe",
+            "Replace a weak volatility model assumption rather than refining its estimator.",
+            "Match prompts, wall clock and data. Compare on later timestamps.",
+        ),
+    ]:
+        yield pair(
+            "auto/risk/audit.json",
+            "",
+            a + "/mean",
+            b + "/mean",
+            "log RMS RMSE",
+            False,
+            "coinmetrics-weekly btc eth",
+            "weekly-risk-" + key,
+            "volatility forecasting crypto риск волатильность",
+            what,
+            test,
+            "One author draw per arm on two correlated assets. Later mean over 72 weeks. No execution estimate.",
+        )
+    for a, b, key, what in [
+        (
+            "weekly",
+            "multi",
+            "horizons",
+            "Model next-week volatility using daily, weekly, four-week and eight-week log scales.",
+        ),
+        (
+            "multi",
+            "asymmetric",
+            "downside",
+            "Add the share of squared negative returns to a multi-horizon volatility model.",
+        ),
+    ]:
+        yield pair(
+            "auto/risk/weekly.json",
+            "result/scores",
+            a,
+            b,
+            "log RMS RMSE",
+            False,
+            "coinmetrics-weekly ltc xrp doge",
+            "weekly-risk-" + key,
+            "downside risk realized volatility forecast асимметрия волатильность",
+            what,
+            "Compare at fixed regularization. Group all assets by common date and omit a week before scoring.",
+            "Diagnostic pair, three assets over 97 later weeks. Daily closes cannot identify intraday jumps or executions.",
+        )
+
+    yield pair(
+        "auto/receipt/results.json",
+        "summary/means",
+        "flat/net_bps",
+        "received/net_bps",
+        "net bp/clock",
+        True,
+        "binance binance-futures btcusdt ethusdt tardis",
+        "receipt-clock-imbalance",
+        "latency timing high frequency cryptocurrency queue imbalance BTC ETH spread стакан задержка комиссия",
+        "Take the direction of a large displayed imbalance only after the snapshot arrives.",
+        "Compare abstention, exchange-only time and one extra decision interval of lag. Stress both costs and delay.",
+        "Eight later asset-days on four shared dates. Positive mid move, negative after fees on every file. Displayed quotes do not establish fills.",
+    )
+
+
+def extend(record):
+    for item in comparisons():
+        key = item["method"]
+        scope = f"{item['metric']} {item['before']:.6g} to {item['after']:.6g}. " + item["scope"]
+        r = record(
+            "observed:" + key,
+            key,
+            item["title"],
+            item["mechanism"],
+            item["experiment"],
+            item["terms"],
+            scope,
+            item["provenance"],
+            [(item["source"], item["digest"])],
+            decision="historical_gain" if item["delta"] > 0 else "no_gain",
+        )
+        yield dict(
+            r,
+            evidence_type="local_measurement",
+            locator=item["locator"],
+            metric=item["metric"],
+            control=item["control"],
+            candidate=item["candidate"],
+            observed=[item["before"], item["after"]],
+            higher_is_better=item["higher"],
+            delta=item["delta"],
+        )
+    for k, p in papers.load().items():
+        url = f"https://arxiv.org/abs/{k}"
+        r = record(
+            "paper:" + k,
+            "reading-" + k,
+            p["title"],
+            p["reported"],
+            p["test"],
+            p["topic"] + " " + p["scope"],
+            p["limit"],
+            ["arxiv-" + k],
+            [(url, p["sha256"])],
+        )
+        yield dict(
+            r,
+            evidence_type="paper",
+            locator=", ".join(str(a["page"]) for a in p["anchors"]),
+        )
+    for claim in effects.checked_effects():
+        name = "report-" + sha256(json.dumps(claim, sort_keys=True).encode()).hexdigest()[:16]
+        outcomes = ", ".join(f"{k} {v}" for k, v in sorted(claim["outcomes"].items()))
+        r = record(
+            "claim:" + name,
+            name,
+            claim["method"] + " in " + claim["contest"],
+            claim["change"],
+            "Compare against " + claim["control"] + ". " + claim["scope"],
+            claim["method"].replace(":", " "),
+            "Reported only. " + outcomes,
+            [claim["contest"]],
+            [(claim["url"], claim["span_sha256"])],
+        )
+        yield dict(
+            r,
+            evidence_type="author_report",
+            locator=str(claim["lines"]),
+            rank=claim["rank"],
+        )

@@ -1,4 +1,4 @@
-"""Private, offline hybrid retrieval over the SuperML evidence catalogue."""
+"""Private, offline hybrid retrieval over the RigorML evidence catalogue."""
 
 from collections.abc import Mapping
 from functools import lru_cache
@@ -49,8 +49,10 @@ def _fit(documents):
 
 
 @lru_cache(maxsize=3)
-def _index(keys):
+def _index(keys, archive=False):
     records = allowed_rows(keys)
+    if archive:
+        records = [r for r in records if not r["id"].startswith(("observed:", "paper:", "claim:"))]
     # Prefer the synthesis if a terse graph node has exactly the same method.
     curated = {row["method"] for row in records if row["id"].startswith("idea:")}
     rows = [r for r in records if r["id"].startswith("idea:") or r["method"] not in curated]
@@ -110,14 +112,14 @@ def _ordered_pair(row, positions):
     return 0.0
 
 
-def _rank(text, profile, exclude, limit, hybrid):
+def _rank(text, profile, exclude, limit, hybrid, *, archive=False):
     if limit <= 0:
         return []
     tokens = words(text)[:512]
     context, available, unavailable = _context(profile)
     if not tokens and not context:
         return []
-    index = _index(exclusion_keys(exclude))
+    index = _index(exclusion_keys(exclude), archive=archive)
     if index is None:
         return []
     rows, literal, semantic, *_ = index
@@ -179,3 +181,14 @@ def lexical(text, *, profile=None, exclude=(), limit=5):
     """Literal TF-IDF comparator with the same corpus, capability filters and deduplication."""
     with threadpool_limits(limits=1):
         return _rank(text, profile, exclude, limit, False)
+
+
+def complementary(text, *, profile=None, exclude=(), limit=5):
+    """Retain the original shortlist even if new material shifts IDF or latent dimensions."""
+    with threadpool_limits(limits=1):
+        lanes = {}
+        for name, old in [("core", True), ("expanded", False)]:
+            for rank, row in enumerate(_rank(text, profile, exclude, limit, True, archive=old), 1):
+                hit = lanes.setdefault(row["id"], dict(row, positions={}))
+                hit["positions"][name] = rank
+        return list(lanes.values())

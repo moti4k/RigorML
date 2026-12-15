@@ -1,0 +1,30 @@
+import numpy as np
+from sklearn.linear_model import Ridge
+
+def solve(task, X, y, Q):
+    def features(A, t):
+        r = A.reshape(-1, 2, 8, 7)
+        v = .5*np.log(np.mean(r*r, axis=3)+1e-6)
+        a, details = v, []
+        for j in range(3):
+            d = (a[:,:,1::2]-a[:,:,::2])/2
+            details.append(np.sign(d)*np.maximum(abs(d)-t/2**(j/2), 0))
+            a = (a[:,:,1::2]+a[:,:,::2])/2
+        for d in details[::-1]:
+            a = np.stack((a-d,a+d),axis=3).reshape(len(A),2,-1)
+        b = a[:,0,-4:].mean(1)
+        f = [a[:,:,-k:].mean(2)-b[:,None] for k in (1,2,4,8)]
+        f += [np.log(np.mean(abs(r[:,:,-k:]),axis=(2,3))+1e-4)-b[:,None] for k in (1,4,8)]
+        return np.column_stack(f+[b]), b
+    n = len(y)
+    preds, losses = [], []
+    for t in (0., .09, .18):
+        F,b = features(X,t)
+        G,c = features(Q,t)
+        for alpha in (2.,12.,50.):
+            model = Ridge(alpha=alpha)
+            e = [y[i:i+26]-b[i:i+26]-model.fit(F[:i],y[:i]-b[:i]).predict(F[i:i+26]) for i in range(n//2,n,26)]
+            losses.append(np.mean(np.concatenate(e)**2))
+            preds.append(c+model.fit(F,y-b).predict(G))
+    w = np.exp(-100*(np.array(losses)-min(losses)))
+    return np.average(preds,axis=0,weights=w)

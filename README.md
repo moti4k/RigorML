@@ -13,6 +13,8 @@
 
 **Run machine learning experiments with Codex or Claude Code.** Train a baseline, compare changes on the same data and verify the exported predictions. RigorML records which changes helped, which failed and how to repeat each test.
 
+**[Follow an experiment from first fit to audit](RESEARCH.md)** · Preserve an independent model, inspect evidence and compare revisions before opening the final data. [New studies](benchmarks/system/auto/STUDIES.md) cover 30 time series datasets and volatility forecasts on five assets, plus a replay of eight order book files. Open Studies 08–11 in Studio from this checkout.
+
 **Resume an experiment** with a [versioned project plan](PROGRESS.md) in Studio. [Scientific checks](SCIENCE.md) can disprove a proposed invariance or test extra signal against your own forecasts. See the [three-session pilot](benchmarks/system/auto/forward/README.md) and [16-task comparison](benchmarks/system/auto/MATH.md), including regressions. These additions are in the current checkout.
 
 **Use your own models.** [Start with an open research brief](OPEN.md), bring independent predictions and test a discovery rule. [Compare six selection policies](benchmarks/system/auto/OPEN.md) on 16 datasets, or open study 07 in Studio from the checkout. The [remote worker](STUDIO.md#remote-handoff) supports resumable collection over an existing SSH connection.
@@ -76,11 +78,11 @@ Open `.rigorml-runs/demo/run/result.json`. In our run both models scored 53.2042
 
 ### Run your own project
 
-Start with a [task card](examples/arena/card.json). RigorML checks a group or time split, tries alternatives within the search budget, freezes forecasts and verifies them before scoring. The local report includes follow-up methods and a primary paper when available.
+Start with a [task card](examples/research/digits.json). This example classifies 1,797 handwritten digit images bundled with scikit-learn. The split holds out images. Writer identities are unavailable. RigorML freezes forecasts and verifies them before scoring. The local report includes follow-up methods and a primary paper when available.
 
 ```bash
-python examples/arena/make.py .rigorml-runs/batches
-python -m rigorml auto run .rigorml-runs/first .rigorml-runs/batches/train.csv examples/arena/card.json
+python examples/research/digits.py .rigorml-runs/digits.csv
+python -m rigorml auto run .rigorml-runs/first .rigorml-runs/digits.csv examples/research/digits.json
 ```
 
 Open `.rigorml-runs/first/report.md`. [Seven supported domains and the data checklist](AUTO.md) · [Measured results and limitations](benchmarks/system/auto/README.md) · [Evidence counts](benchmarks/system/auto/coverage.json)
@@ -91,11 +93,11 @@ Open `.rigorml-runs/first/report.md`. [Seven supported domains and the data chec
 
 ```bash
 python -m pip install -r ml_system/studio/requirements.txt
-python -m rigorml studio demo
+python -m rigorml studio enqueue .rigorml-runs/digits.csv examples/research/digits.json --auto --name "Digits"
 python -m rigorml studio serve --work
 ```
 
-Open `http://127.0.0.1:8765/`. The demo trains on synthetic manufacturing data. **View example** switches to a separate recording with 16 jobs. To monitor an existing queue without starting work, use `python -m rigorml studio`.
+Open `http://127.0.0.1:8765/`. Run the image export above first. The worker trains on handwritten digits. **View example** switches to a separate recording with 16 jobs. To monitor an existing queue without starting work, use `python -m rigorml studio`.
 
 [Use a training script](STUDIO.md#follow-your-own-trainer) · [Browse methods](STUDIO.md#research-methods) · [Results on 18 datasets and two market weeks](benchmarks/system/studio/README.md)
 
@@ -157,7 +159,7 @@ python -m rigorml ideas evidence "Forecast weekly store demand" --limit 4
 python -m rigorml ideas rank "Forecast weekly store demand" --limit 4
 ```
 
-The local index covers **7,216 records across 763 method labels**. A clear gain moves a method up, a loss moves it down and uncertain comparisons leave its score unchanged. More search can still make a particular prediction worse.
+The local index covers **7,272 records across 819 method labels**. A clear gain moves a method up, a loss moves it down and uncertain comparisons leave its score unchanged. More search can still make a particular prediction worse.
 
 [Record feedback](benchmarks/system/IDEAS.md#learn-from-a-comparison) · [Compare idea sources](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-experiment-selection.html) · [Compare trial budgets](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-trial-budget.html)
 

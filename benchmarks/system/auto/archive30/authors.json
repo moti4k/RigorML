@@ -1,0 +1,53 @@
+{
+  "registry": "dc07f14575586a2cb064ef50c15623fda81d5f16765334f770d82a9fefe5de55",
+  "costs": {
+    "plain": {
+      "seconds": 24.29537962500035,
+      "usage": {
+        "input_tokens": 9186,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 779,
+        "reasoning_output_tokens": 128
+      },
+      "code": "d1552cbaa812b3db2b466b6ab3c5d8cc8d754a6670a474ec52407108d67179a6",
+      "method": "A deterministic multiscale random convolution ensemble extracts distributional features from normalized waveforms and their first differences, then combines them with waveform similarity in a regularized kernel classifier."
+    },
+    "minimal": {
+      "seconds": 27.23782612499963,
+      "usage": {
+        "input_tokens": 9632,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 937,
+        "reasoning_output_tokens": 175
+      },
+      "code": "76996e71fd08aed70223ab527c569bda75dce9040117a41a57d10fbd78b4129d",
+      "method": "Ensemble multiscale random convolution features from normalized waveforms and their derivatives with waveform similarity kernels, using regularized kernel classifiers weighted by leave-one-out training performance."
+    },
+    "evidence": {
+      "seconds": 29.140764499999932,
+      "usage": {
+        "input_tokens": 9883,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1028,
+        "reasoning_output_tokens": 159
+      },
+      "code": "fa13e9b08e869170edb158cdde9c511baaafab0d10ea4eab4ddcfd526d0b33e7",
+      "method": "A deterministic multiscale convolution ensemble pools train-calibrated response coverage, maxima and temporal location on normalized waveforms and their differences, then combines these features with aligned waveform kernels using leave-one-out weighted kernel ridge classification."
+    },
+    "analogy": {
+      "seconds": 29.053949125000145,
+      "usage": {
+        "input_tokens": 9656,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 976,
+        "reasoning_output_tokens": 259
+      },
+      "code": "1887f504826eddcd288ce75f5ffa264bdea4a5a2b2febad2403b080bede7d1cf",
+      "method": "A deterministic multiscale convolutional ensemble extracts quantile-threshold and peak responses from normalized waveforms and their derivatives, then combines convolutional and waveform kernel ridge classifiers using training-only leave-one-out accuracy."
+    }
+  }
+}

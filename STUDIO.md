@@ -148,6 +148,10 @@ python -m rigorml studio serve --peer my-linux-host
 
 The opt-in probe sends the bundled [host sampler](ml_system/studio/probe.py) to `python3 -` over an existing SSH connection with strict host-key checking. It reads machine counters only, including a Linux fallback without psutil. It does not install software or submit jobs remotely. To supervise training on a second machine, run its own Studio there and forward the same loopback port using `ssh -N -L 8765:127.0.0.1:8765 my-linux-host` from your laptop. Use an unused port on both ends. Never expose the dashboard on a public interface. Loopback, same-origin checks and a per-session control token assume a trusted local user. They do not authenticate other local processes.
 
+## Studies 08–11
+
+Launch the current checkout or build a [local offline recording](benchmarks/system/studio/preview.py). Under **Studies**, change the context in study 08 to compare the same 30 datasets with the independent solver. Expand the table for exact accuracies. In studies 09 and 10 the asterisk marks the development choice, including the case where that choice lost on later weeks. Study 11 compares exchange timestamps to message arrival on eight later asset-days. Read the [protocol and limitations](benchmarks/system/auto/STUDIES.md). The older v1.8.0 download predates these studies.
+
 ## Research methods
 
 ```bash
@@ -158,7 +162,7 @@ python -m rigorml methods "long memory with causal state resets" --exclude wunde
 
 The [supplement](ml_system/methods.json) contains 30 inspected source files, one interface-only file, twenty paper-derived tests and three documentation-derived tests. Each code citation pins a commit, path, original byte count and SHA256. The GitHub license field is a repository-level hint. Check file-level terms before reuse. No external source code, account history or dataset is bundled here. The interface-only record is visible for audit and excluded from recommendations.
 
-First seal an independent proposal. Then use `methods` alongside `brief --semantic`, `readall`, `research` and `trading research`. The CLI combines word, bilingual concept and character similarity, with a lexical-only ablation via `--lexical`. A missing input is flagged. Explicitly unavailable capabilities are excluded. List protected source IDs and aliases with repeated `--exclude`. For a strict blind task, disable lookup entirely until its rules allow it. The browser starts with 54 curated records. **Open full index** adds 7,216 records, including 414 notebook entries. Install `ml_system/requirements.txt` for that on-demand expansion on the local server. Search uses text and selected bilingual terms. Use the source and domain filters to distinguish a mention from a code review or an author report. Counts are records, not independent profitable systems.
+First seal an independent proposal. Then use `methods` alongside `brief --semantic`, `readall`, `research` and `trading research`. The CLI combines word, bilingual concept and character similarity, with a lexical-only ablation via `--lexical`. A missing input is flagged. Explicitly unavailable capabilities are excluded. List protected source IDs and aliases with repeated `--exclude`. For a strict blind task, disable lookup entirely until its rules allow it. The browser starts with 54 curated records. **Open full index** adds 7,272 records, including 414 notebook entries. Install `ml_system/requirements.txt` for that on-demand expansion on the local server. Search uses text and selected bilingual terms. Use the source and domain filters to distinguish a mention from a code review or an author report. Counts are records, not independent profitable systems.
 
 To test feedback, pass `--context context.json --memory history.jsonl` using the [paired comparison format](benchmarks/system/IDEAS.md) and a method ID from this supplement. The adjustment is scoped by domain, metric, direction, baseline, family and data traits. Priority helps choose what to read. A repository claim or competition rank alone carries no measured gain. No card asserts independently verified live profit.
 
@@ -171,7 +175,7 @@ The SSH probe above stays read-only. To release a specific project on another co
 ```bash
 python -m rigorml studio --home /private/queue config --mode balanced --reserve-gib 20
 python -m rigorml studio --home /private/queue enqueue /private/table.csv /private/card.json \
-  --auto --defer --name "Sensor research" --ram 2
+  --auto --defer --name "Demand forecasting" --ram 2
 python -m rigorml studio --home /private/queue worker
 ```
 

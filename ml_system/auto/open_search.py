@@ -25,7 +25,7 @@ def design(data, card):
         raise ValueError("Provide a family for transfer exclusions")
     if not isinstance(card.get("domain"), str) or not card["domain"].strip() or card["domain"] == "market":
         raise ValueError("Provide a task domain. Market actions use the cost-aware project evaluator.")
-    if card.get("purpose", "production") not in ("competition", "research", "production"):
+    if card.get("purpose", "production") not in ("competition", "contest", "research", "production"):
         raise ValueError("Choose competition, research or production")
     if (
         type(card["seconds"]) not in (int, float)
@@ -34,6 +34,12 @@ def design(data, card):
         or card["trials"] < 1
     ):
         raise ValueError("Specify finite positive seconds and number of submitted forecasts")
+    for key in ("exclude", "available", "unavailable"):
+        values = card.get(key, [])
+        if not isinstance(values, list) or not all(isinstance(v, str) and v.strip() for v in values):
+            raise ValueError(f"{key} must list non-empty strings")
+    if set(card.get("available", [])) & set(card.get("unavailable", [])):
+        raise ValueError("Contradictory capabilities")
     spec = contract(card)
     if card["domain"] == "ranking" and spec.split != "group":
         raise ValueError("Require complete groups for ranking")
@@ -119,8 +125,7 @@ def native(entry, d):
         not np.isfinite(p).all()
         or np.max(np.abs(p)) > 1e100
         or (
-            d.width > 1
-            and (p.min() < 0 or p.max() > 1 or not np.allclose(p.sum(1), 1.0, atol=1e-7, rtol=0))
+            d.width > 1 and (p.min() < 0 or p.max() > 1 or not np.allclose(p.sum(1), 1.0, atol=1e-7, rtol=0))
         )
     ):
         raise ValueError("Invalid prediction or probability")
@@ -143,7 +148,7 @@ def select(d, card, bank, control):
         ok = (
             gain is not None
             and gain > d.spec.margin
-            and (card.get("purpose") == "competition" or (bound is not None and bound > 0))
+            and (card.get("purpose") in ("competition", "contest") or (bound is not None and bound > 0))
         )
         if ok and v.mean() < loss[active].mean():
             active = k
@@ -161,9 +166,7 @@ def compute(d, card, entries, control, builtin):
     until = monotonic() + card["seconds"]
     expected = len(entries) + (len(mechanisms.NAMES) if builtin else 0)
     if not 2 <= expected <= card["trials"]:
-        raise ValueError(
-            "Reserve one trial per forecast, including the control and six for local discovery"
-        )
+        raise ValueError("Reserve one trial per forecast, including the control and six for local discovery")
     bank, meta = {}, {}
     formula = None
     with threadpool_limits(1):
