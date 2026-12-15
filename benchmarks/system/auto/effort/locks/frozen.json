@@ -1,0 +1,1270 @@
+{
+  "cases": [
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.523297023,
+          "receipt": "d62b7121c91d89d726b53172dadab7d751827ddb35ef802cb1b7556149ff60b2"
+        },
+        "card5": {
+          "cpu": 1.401970092000001,
+          "receipt": "d0fd42a8b0cf6ede01c5007ae9e7b49569953966fb97a89195a0066e8bd0fb97"
+        },
+        "fast": {
+          "cpu": 1.0270827660000001,
+          "receipt": "5978cbd93dfa18f4cd7a3b9dbf8ee26fb15d9c8c9e020bf15aa8db42357e2124"
+        },
+        "quality": {
+          "cpu": 4.580390550999999,
+          "receipt": "272e39f3b8cd90f69cbfdc3d2cbf2907ba105863aa9a564e3f6e5ffa43ebd27e"
+        }
+      },
+      "input": "c1e693d6954b07f7d66b90c3f350c261df3e19e7d1b439d70115efe32d60384d",
+      "name": "Hill_Valley_with_noise",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.527559535,
+          "receipt": "e791b68d45d14b8fa8d32b99a01bbc80f2620db66a61c228808534c4a0d9dfa5"
+        },
+        "card5": {
+          "cpu": 1.3916438370000002,
+          "receipt": "f6617d6d37d85f15bd27bb51f28b09e38001459f55f365a7d855dc5a5ea01e82"
+        },
+        "fast": {
+          "cpu": 0.9990070700000002,
+          "receipt": "2237ee00acf7deb4ebc06ff63db11606b65735a63fdbf4cc95531aa55df7a526"
+        },
+        "quality": {
+          "cpu": 3.9307219600000005,
+          "receipt": "3363bf5584788252f36e051d0342bf53532e393e7241c6b8ca0b9c7062a8a77a"
+        }
+      },
+      "input": "c1e693d6954b07f7d66b90c3f350c261df3e19e7d1b439d70115efe32d60384d",
+      "name": "Hill_Valley_with_noise",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.1647946790000008,
+          "receipt": "a1a16925459d1a1ce61ddf48022379a0c089ee9211b37b3edd8ca96e17638f9f"
+        },
+        "card5": {
+          "cpu": 1.066950196,
+          "receipt": "8883a53d5c2e1b43203590f2aa207d467531bd78060432239efdddc55f3a073e"
+        },
+        "fast": {
+          "cpu": 0.8677790540000001,
+          "receipt": "d416b1ad7719bd8b02044a6c33ff7b92238908991342463b96107449ec552666"
+        },
+        "quality": {
+          "cpu": 2.428074861,
+          "receipt": "e229f2bcd8750e2a2886226d49599ce154f33db58e67f21d0f3d8cea18701c74"
+        }
+      },
+      "input": "a910f42b62646ede11d60da0102e00b21e8aead959ccbc9af67a529532b777f0",
+      "name": "analcatdata_authorship",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.1465427029999997,
+          "receipt": "cd5ae8543a1dd2ea765bab1faa72f4ef73a407a8090de11a7f61c693e63e12aa"
+        },
+        "card5": {
+          "cpu": 1.0598203689999999,
+          "receipt": "a049b93745ada821d5aa48ea925d9c4f8638bae2f43dd95c02dd2698aebbe757"
+        },
+        "fast": {
+          "cpu": 0.8511012869999999,
+          "receipt": "61ed87cd47c3ac8b8c9e61224478812fb7bdd718cbd38db05dfa50dfe657a31e"
+        },
+        "quality": {
+          "cpu": 2.390387473,
+          "receipt": "d958d339db8e213ce6b66c0b6412e3689a07c2e3c532ebefa084287ab661f232"
+        }
+      },
+      "input": "a910f42b62646ede11d60da0102e00b21e8aead959ccbc9af67a529532b777f0",
+      "name": "analcatdata_authorship",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.6360063210000001,
+          "receipt": "6442d977a4acadd522f090cbcbe4b9e4d562d89547d0a9783ee86ec84ff7b14d"
+        },
+        "card5": {
+          "cpu": 0.6021492999999998,
+          "receipt": "d401e69f992cdeaa4791d1bd7aba07dc38b5213c14de262e32c762b0ae2065b6"
+        },
+        "fast": {
+          "cpu": 0.513483222,
+          "receipt": "d504b91ec1b38799529d052e3266ceaf82327c406ec186615b081f9cb4e1a9fb"
+        },
+        "quality": {
+          "cpu": 1.478588054,
+          "receipt": "acd3fd8ae1cfca903f4ab3e1a16b5b7b7169bbf1726bbc9e9458c1b89c3ddc84"
+        }
+      },
+      "input": "cbea9131fb18349592f83a8e5de18e6de3d89ac336b0c6c71668a37bc713a62d",
+      "name": "analcatdata_germangss",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.642730285,
+          "receipt": "3a77ebedfd858cbe6179ce553f5dbdbdaf38b0df91144d1f9f3d7f17ea4b5788"
+        },
+        "card5": {
+          "cpu": 0.6072005259999997,
+          "receipt": "8216702dae9dd0f7991ac357c123278fabeba4378de366c6c0541c94324c1dba"
+        },
+        "fast": {
+          "cpu": 0.5076325220000002,
+          "receipt": "5a6c56fd2e7f5d4e71359c29018ba460b7f4fb31688f1c3d4cec4f6980f38f75"
+        },
+        "quality": {
+          "cpu": 1.4965275349999998,
+          "receipt": "558fd3d595a3c57282f4ce5be36ca7c88759c26bbcb08124804e06f82402054c"
+        }
+      },
+      "input": "cbea9131fb18349592f83a8e5de18e6de3d89ac336b0c6c71668a37bc713a62d",
+      "name": "analcatdata_germangss",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.628370285,
+          "receipt": "de759e1489c166247423eb0130e03a521dc499fd5332ee7baecc1828e135b0e9"
+        },
+        "card5": {
+          "cpu": 1.3353105200000002,
+          "receipt": "422f014cdb581b0d3cd5dff232ef41d89e4897d43092152e4285971202e6dfe7"
+        },
+        "fast": {
+          "cpu": 0.5991714689999998,
+          "receipt": "6b8856aeee9e80e21e393fbd8fda5551d9b11537038f1afde1ff3432fe888781"
+        },
+        "quality": {
+          "cpu": 3.813959692,
+          "receipt": "859a334fac89e91465945ab6cd7eabb912b032d749730e12a3b9884a8a0b84bb"
+        }
+      },
+      "input": "d4bea14e30c91394b5635b4dc08fab381194ee5eec6e37d912d9b99491ffcd92",
+      "name": "banana",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.6029008050000002,
+          "receipt": "b3c422c35ba20ec3773b8b19444edf598d082ea6e82c8d792eb498acccb94ac2"
+        },
+        "card5": {
+          "cpu": 1.280179289,
+          "receipt": "36e8ac68c91a608a8cb0795d951a013385524ad12f08709a4ae4fe8ea64cde62"
+        },
+        "fast": {
+          "cpu": 0.5923134929999998,
+          "receipt": "49b0ea346361e84135d10422f8b03f7aa0fd6f9b97beb8ad9419a952cd15c922"
+        },
+        "quality": {
+          "cpu": 4.432695077,
+          "receipt": "379aac9952e7a3c5d5079523556ab68a09091b9d671888c1c77656dea335a9de"
+        }
+      },
+      "input": "d4bea14e30c91394b5635b4dc08fab381194ee5eec6e37d912d9b99491ffcd92",
+      "name": "banana",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.36096708600000005,
+          "receipt": "d616368bb168ada63ffa7ac2774a3e99738a391c20f8346b142f7a800fd0e94a"
+        },
+        "card5": {
+          "cpu": 0.3077911139999996,
+          "receipt": "559abebb9b2bdee8a11bb8b4d295be050698fc733ae070c1601d677b2bf7eab8"
+        },
+        "fast": {
+          "cpu": 0.216284017,
+          "receipt": "7b34ef921eaed5956eb8d7f248c9db5c7bbfcf3e41115d287d76a532f6f17c7e"
+        },
+        "quality": {
+          "cpu": 0.8030996100000003,
+          "receipt": "d44477d64488ab20ba20d421028ca74fa442d232be03c08128178884099fc999"
+        }
+      },
+      "input": "400e1aedde629e75e449c486aa12e44ab189cadb8465a3f86fd6e55690de1663",
+      "name": "congressional_voting_records",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.367367019,
+          "receipt": "e1dc3bafbf685c9cd7c54eea4769570aee237c0ac654b13d80a2801b30f5e95c"
+        },
+        "card5": {
+          "cpu": 0.3129006950000006,
+          "receipt": "9e60b1de8204e524f77b9dd20a0fccf95adbce331e0b0f3ae5d14eb2f51ce3df"
+        },
+        "fast": {
+          "cpu": 0.22279521399999958,
+          "receipt": "37780073f63cf62cf28f0aecc1a52b323d6ad997f0f085e3fdb65c6a0836f5bd"
+        },
+        "quality": {
+          "cpu": 0.8392941950000004,
+          "receipt": "23d7522c927b6a136f660875124b31dfb340bc4eaf3d4390fc270723395b01e9"
+        }
+      },
+      "input": "400e1aedde629e75e449c486aa12e44ab189cadb8465a3f86fd6e55690de1663",
+      "name": "congressional_voting_records",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.6250334979999996,
+          "receipt": "80500d4166df5dd08fe1f1c586e2bc7eaeb0d2b9a54df151775904563eb2380a"
+        },
+        "card5": {
+          "cpu": 0.556136424,
+          "receipt": "68fe95c15f8e98dd847620b1e7c18a0e6801ffbfa433e11331efc902d0797ebc"
+        },
+        "fast": {
+          "cpu": 0.34048360700000035,
+          "receipt": "63b0c0eb73242de50765224be10dc5b1357752cbbada27f7caab5a2e6911df2b"
+        },
+        "quality": {
+          "cpu": 1.7718616770000004,
+          "receipt": "11453ff265f29f0f1fc57ad004a38fbb78cab64f56f24af092e6393aae39f200"
+        }
+      },
+      "input": "2492be6c1569555bb91f559a5f27c8fed434147e70dc3a7c5cacad2a80c32aec",
+      "name": "credit_approval_germany",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.6182989919999997,
+          "receipt": "214b673181169a8ffdb8f80e40fcaa845dc00482cbd3bbdaed1b4056dc0f2a6f"
+        },
+        "card5": {
+          "cpu": 0.5515118510000008,
+          "receipt": "99a605361bbd7d9216ca41f819196fd21d8539c23a92caa49e224c79aaf771c4"
+        },
+        "fast": {
+          "cpu": 0.3402086009999996,
+          "receipt": "f22a03205f255460b7b2774907dddb8d34b6ce37f9a3a817d8dbc77b5cf1390c"
+        },
+        "quality": {
+          "cpu": 2.2634144529999993,
+          "receipt": "0aafb3f553ca76ef94c1d1253e8e1a7e0a8f60e292cba05452881bf643552aea"
+        }
+      },
+      "input": "2492be6c1569555bb91f559a5f27c8fed434147e70dc3a7c5cacad2a80c32aec",
+      "name": "credit_approval_germany",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.2782149090000008,
+          "receipt": "93854ea3d4c3ae1676bbbb1d9347d8128b09e7396a1c34837e56afbf31c7252d"
+        },
+        "card5": {
+          "cpu": 0.24033484200000022,
+          "receipt": "68b925cd4ebd66047b25c4c95e58e42870d072ca0f577e3fe883a09d649d8bda"
+        },
+        "fast": {
+          "cpu": 0.15615289300000068,
+          "receipt": "f637e89351c939ce23c47866964f4638a4ae8a3e5d8c5b393b3a44ca5af07222"
+        },
+        "quality": {
+          "cpu": 0.7760953409999996,
+          "receipt": "de0756cacd5354c54bf2f7ed2d384e058c42df8ec03fccd85df9b5c876ebe485"
+        }
+      },
+      "input": "f7b58ee2e2748f8a029646f64a9e22355fff0f235eb9c9d2fbff21b66d6a45cc",
+      "name": "heart_disease_cleveland",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.2860237630000002,
+          "receipt": "69f9ac29d376a2b807dfedd950cc1131ae5cdc7022699c161732d2828d8c5847"
+        },
+        "card5": {
+          "cpu": 0.24703763700000003,
+          "receipt": "6d594899c2156e293af4552f19111bd6e0901bf00609468a4c53c9f2f30fcfef"
+        },
+        "fast": {
+          "cpu": 0.16440987899999993,
+          "receipt": "126e72c6aa7d33545f6a816ccd303a482bfdc03e8a22059c1101899ebebff5e3"
+        },
+        "quality": {
+          "cpu": 0.7967248499999995,
+          "receipt": "1da9b018ee40919d0f308e82adffc17616dc46fbf6133ba7be2e9e27c4a996d4"
+        }
+      },
+      "input": "f7b58ee2e2748f8a029646f64a9e22355fff0f235eb9c9d2fbff21b66d6a45cc",
+      "name": "heart_disease_cleveland",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.6358393150000001,
+          "receipt": "991b62514c9be168b94c2ae6a35f6ee04adb07d39b1b4f0c1d7e43a6aebc0c1a"
+        },
+        "card5": {
+          "cpu": 1.351393269999999,
+          "receipt": "dbe8acfdb20c897b5c55f38a5cbcb3cdbf129014812dfb6556409280b9dbb6c7"
+        },
+        "fast": {
+          "cpu": 0.8498452669999992,
+          "receipt": "f1b8da1dce97b5e36a93e3ae33ab5b93df2ce75f84b3085176b862a97b009266"
+        },
+        "quality": {
+          "cpu": 3.4944519419999995,
+          "receipt": "af94d8ecda3f2ba949b1e84cefd2026fe7b011be0c3dbed161e846403a814cbb"
+        }
+      },
+      "input": "1304bc1dc84b29f636cc4497d8d9e51e4057fec2250b2e243e6ec4b7d05cda5e",
+      "name": "kr_vs_kp",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.5899653170000008,
+          "receipt": "ea713c5b75468e62bd5f94e80ff5710b1dadc2de07233f25c16a345e688fd933"
+        },
+        "card5": {
+          "cpu": 1.3361611270000004,
+          "receipt": "9b91dbb2393f41b8a3c1a0c0a897365f16869c1b83385b79cae658d2d23243c7"
+        },
+        "fast": {
+          "cpu": 0.7951631080000006,
+          "receipt": "1105343d0225addaa4c70314b7df8a66c35bc21a667aa490f45ceee8b4c95bb2"
+        },
+        "quality": {
+          "cpu": 3.2908027660000005,
+          "receipt": "2caca8ea04b8ff612f03e1cfd892b321d559dabc1401be7b4be4df3f63721fa4"
+        }
+      },
+      "input": "1304bc1dc84b29f636cc4497d8d9e51e4057fec2250b2e243e6ec4b7d05cda5e",
+      "name": "kr_vs_kp",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 2.8215117319999994,
+          "receipt": "715dc4a12655097b4bdd9188dc935f804fdc563cfcbc8bbaf6b3e8db9cd451a5"
+        },
+        "card5": {
+          "cpu": 2.640128678,
+          "receipt": "5dff224ccaa1997521adb4226cfa829865acd8d7c8e77889bfc5b5674c915517"
+        },
+        "fast": {
+          "cpu": 1.880245813000001,
+          "receipt": "cb8adaa5bb7753d5cb6acd53df435c94e9984a239656cd08e271106d69ce4066"
+        },
+        "quality": {
+          "cpu": 11.693316325,
+          "receipt": "0c27af4dc06e82e79280f7f1a223d104f4dd49a0ec2d61eba63a3dbf9bf23379"
+        }
+      },
+      "input": "b3a2d7511806f05a5d04f84ded9251102971a37f7f6af2e41f24c2261f2e516e",
+      "name": "led24",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 2.7593614330000005,
+          "receipt": "d84945a067087e28e80bfc365665c8bf49390aeeb7ecb608af2dfec53afde616"
+        },
+        "card5": {
+          "cpu": 2.6006101729999997,
+          "receipt": "0234c31d766575af04cf4fbfef7ef533e05a1a2285869974ad681b5f4120bd53"
+        },
+        "fast": {
+          "cpu": 1.8861014029999978,
+          "receipt": "07fe22bdac5203206db7d22b67a513c5c53cd4717065c8913d1488789e577532"
+        },
+        "quality": {
+          "cpu": 10.007775371000001,
+          "receipt": "5112709fb6210e102bfb52d2c80159d6889df966d6f8dc5f3562b5086bccafb1"
+        }
+      },
+      "input": "b3a2d7511806f05a5d04f84ded9251102971a37f7f6af2e41f24c2261f2e516e",
+      "name": "led24",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.3365358450000002,
+          "receipt": "be697005b4f0b7627d672d53552a643a9cbe515aa4e0a0e4a5f0ab839c90db44"
+        },
+        "card5": {
+          "cpu": 0.3084341290000001,
+          "receipt": "32030532b0ad7b1ebea1a325f2f9688a1bcc5c177b3221ec500ec0d517d65e4d"
+        },
+        "fast": {
+          "cpu": 0.1979620139999998,
+          "receipt": "8164bae7c78ca351ea67d68e8ef52923f1e50ec5b5b8db8a9c861d4c409a9b6a"
+        },
+        "quality": {
+          "cpu": 0.9866976140000006,
+          "receipt": "287ac610b2f957c7696a06f9a0d95c00ebcab51891bca0ff6bcdc6b426325355"
+        }
+      },
+      "input": "2397c242f067b4fd986b8cd5b0f84ef0317961875fddf1c706d71ad854fc0187",
+      "name": "monk2",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.4498811309999997,
+          "receipt": "00bafd03da5cfc095847915ed59cec4e0992dd058fedd329baf28818c97f1007"
+        },
+        "card5": {
+          "cpu": 0.39139865900000004,
+          "receipt": "7c30558b57cb088ce41292b2460a6f6332f2ce680f17d197b58e5a06ef978c3d"
+        },
+        "fast": {
+          "cpu": 0.26377236999999987,
+          "receipt": "91a9b0587b067616bee504582f3894950be9779d5deda289c92feae8c1d6c761"
+        },
+        "quality": {
+          "cpu": 1.0061545570000003,
+          "receipt": "0f7eac6a390c583b5755b3a47c1323cfe74282ada949eeb44df38e0eb768e32e"
+        }
+      },
+      "input": "2397c242f067b4fd986b8cd5b0f84ef0317961875fddf1c706d71ad854fc0187",
+      "name": "monk2",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.4480694300000003,
+          "receipt": "ecd155b36df4a9d7ebebc3a173614f075d91f4204dad17dc354e7e3cd7199098"
+        },
+        "card5": {
+          "cpu": 0.41914021499999876,
+          "receipt": "6c6ae0e2d204b9f8cc4f9e4527db6508a0e76f24c0f8e3dda59b81b1cc3da0cf"
+        },
+        "fast": {
+          "cpu": 0.2072702460000002,
+          "receipt": "2e23eead3670aa0ce18e1f888908b32eba43619abcb643047a4a9aa0240c5528"
+        },
+        "quality": {
+          "cpu": 1.8842980970000003,
+          "receipt": "439078cbcdd7842aeeecbdb57e25b14c9910e535ba519a473bd0953d227c52b3"
+        }
+      },
+      "input": "e0481df3430f5278173d63abf7af54168207d827597636295dea1976de3a53c2",
+      "name": "parity5+5",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.447627108999999,
+          "receipt": "213b4c918e8046f83bb9abdf68c9ea47338c533eab43024e632880c55ce8598e"
+        },
+        "card5": {
+          "cpu": 0.41519355000000147,
+          "receipt": "17cb59993ecd4e15cd5bd93f693a6d055ec0af79a805d0fba8079cd00a450364"
+        },
+        "fast": {
+          "cpu": 0.21019413399999998,
+          "receipt": "aa10dfa56ebdade72a38c4d83cf648d7beaf375cd9a8150d78d229f3a3b739ff"
+        },
+        "quality": {
+          "cpu": 1.591193079,
+          "receipt": "b51e950ebfa19ccbbaa9614b2b14ceaace2e78428791a45b027fe680452be599"
+        }
+      },
+      "input": "e0481df3430f5278173d63abf7af54168207d827597636295dea1976de3a53c2",
+      "name": "parity5+5",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.36054027600000005,
+          "receipt": "dc3fcb8233f19dd65698688ab23fbf9e72f53f80156f92610b971701cb34b6ff"
+        },
+        "card5": {
+          "cpu": 0.30467367099999976,
+          "receipt": "299465edbfda877a47e89bf89ffded7fbd19fd10309785a52b34df3b286cf1d5"
+        },
+        "fast": {
+          "cpu": 0.17569460600000042,
+          "receipt": "9b4bc421a7088f57f0b7bb957662aa6f8fc06b54fa55f16525bba5077bbb0ce5"
+        },
+        "quality": {
+          "cpu": 1.1180402409999992,
+          "receipt": "102eb59f627fdf5dd0b40d95e3cbe4fe0d0498cf5e88e40d08e4790c82f84c06"
+        }
+      },
+      "input": "354d6903d16db3a88020dfd3e0bf62c0f3ed687053e9c2845cd47fb25adee345",
+      "name": "profb",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.4001292069999991,
+          "receipt": "793f8b06929aa22eb77e68ef3c53c6fb555275445d15b829d0d202c1bbd2d6b0"
+        },
+        "card5": {
+          "cpu": 0.34976336000000074,
+          "receipt": "d0962c47a4658bc46d959a4de68aacd523a00df558394ae04ca236ed5c7a7241"
+        },
+        "fast": {
+          "cpu": 0.21976319300000036,
+          "receipt": "5f49c8b2596c46e24edd3ac85a91f2f1cba46685d16ee475dd407243535598b5"
+        },
+        "quality": {
+          "cpu": 1.1732262450000004,
+          "receipt": "3939d508f2fc68de88fbf99e9a806f3b1674347f3732346286427834240dd121"
+        }
+      },
+      "input": "354d6903d16db3a88020dfd3e0bf62c0f3ed687053e9c2845cd47fb25adee345",
+      "name": "profb",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 3.508305414999999,
+          "receipt": "024d2853069c9e0e24f57a3dbd5ad5d09c26a6664e09c00f42757f3ee07e045e"
+        },
+        "card5": {
+          "cpu": 2.6792982510000023,
+          "receipt": "4b66d74ded190ff36918b6259d4c173a8894beafbb58dc624be7770ba9f48dec"
+        },
+        "fast": {
+          "cpu": 0.9372765009999995,
+          "receipt": "74bf1a0cdfbd1cda6ab604a8fbb96bc7b69f4be320b65d5e120662e1e4d78938"
+        },
+        "quality": {
+          "cpu": 9.008697310999999,
+          "receipt": "a23178e2c9a26bd2aa6995b2eb3a240bcadf827038df8e623595695700e4406a"
+        }
+      },
+      "input": "ba305e327ae0203a75d20d6f7bb820beb55d212e0e81d30a57eccba9939fa3ba",
+      "name": "ring",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 3.536915371000001,
+          "receipt": "8d08c15fce701fa10d24800e42149e512f59ad87e92b4d6d4333fb72885fb388"
+        },
+        "card5": {
+          "cpu": 2.6827359370000003,
+          "receipt": "0ed35565a679f05156afbb20144985a919c59087ecd6bc3222e01b29ff82e073"
+        },
+        "fast": {
+          "cpu": 0.9783052599999991,
+          "receipt": "f81bd8df3f4c90f56510205b35d56275b48f9103cf6b9801748accedbe4dd287"
+        },
+        "quality": {
+          "cpu": 9.019220202,
+          "receipt": "f6bcb8be4e52b06e382c57c1224d9076be249d91f2e07eb57b86e3a594fe6ef4"
+        }
+      },
+      "input": "ba305e327ae0203a75d20d6f7bb820beb55d212e0e81d30a57eccba9939fa3ba",
+      "name": "ring",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.5185888800000011,
+          "receipt": "0dbeb1b60d63b4f3429a9ce46c240a6b500e8ffe228fc8353dc4b6a13080703d"
+        },
+        "card5": {
+          "cpu": 0.46912062100000007,
+          "receipt": "f006ef4bead854206b73cf0b38a95257588510b4d048ba805e86559caed83af3"
+        },
+        "fast": {
+          "cpu": 0.38020782100000083,
+          "receipt": "16e5a8b0ddd0659e8ccfe72f2d9638c21ae5fd8a18f3c5d2397b4723b116a662"
+        },
+        "quality": {
+          "cpu": 1.3632716869999992,
+          "receipt": "8116dd4ebd2303ea61f5f5dc6ab37364378b8fdfbd13926e6e1dd481a6fae3d5"
+        }
+      },
+      "input": "4dbe3485296354e9a164431096a2184259df48db57994c950dcde8bb24155c0b",
+      "name": "spectf",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.5176513469999993,
+          "receipt": "228a2551d9020003d121659c5d7b17f41e0db3e3db3a3fd588048ea36940e89c"
+        },
+        "card5": {
+          "cpu": 0.47107955299999915,
+          "receipt": "94dc55479f68f08afcbaabfd3f6a79de920323e85120864a1b0bc49a98f015a9"
+        },
+        "fast": {
+          "cpu": 0.3797336539999989,
+          "receipt": "d8ab59eff64e5c5cdecdd8ed2ebaf3690421086d47b9ad567a93e2411fe29129"
+        },
+        "quality": {
+          "cpu": 1.259493449999999,
+          "receipt": "53d90d3d809684c9ce65a2e80cbb4f929b690f7e3934ec41783269647e22fdd2"
+        }
+      },
+      "input": "4dbe3485296354e9a164431096a2184259df48db57994c950dcde8bb24155c0b",
+      "name": "spectf",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.0856591590000004,
+          "receipt": "45b88509613a0261388b123c9bed82a8131ee3340088e244d195b537d23b55b6"
+        },
+        "card5": {
+          "cpu": 0.8923444299999979,
+          "receipt": "4f95f46605c0118847060f0f252f07256d0fda8604f96331dceda57b6a0e96e4"
+        },
+        "fast": {
+          "cpu": 0.7038537799999993,
+          "receipt": "235bc77e439bd35e273011b83e955c3f560d80778ff9fb96aba81ba9fa26b756"
+        },
+        "quality": {
+          "cpu": 2.0119901129999995,
+          "receipt": "8aab7775be381c98cbf9f34c0b193d268c9b611c67c7934f871a2759d274d629"
+        }
+      },
+      "input": "df1ebbee8912973b17dc5618a6b4be053ce94646a0c9e0400b8520fc41462bef",
+      "name": "tokyo1",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.141971817,
+          "receipt": "e3b434ca1ddf7318081a4db421aecbe2d0abe68f4f2093cf052d5c50dafd5fd7"
+        },
+        "card5": {
+          "cpu": 0.9048571870000011,
+          "receipt": "261caffb37092850b398eea762d0cb5a023a3cbbca2997128f1fb7607130dd44"
+        },
+        "fast": {
+          "cpu": 0.7002929910000013,
+          "receipt": "1be2222b88e4c645d2bc5c1c07c1832b6f97b5d926852309e430b87ec466634c"
+        },
+        "quality": {
+          "cpu": 2.046730458999999,
+          "receipt": "03e8be3e3f855abf1f6ff4cad83699f99d48521348b6dfcaac72b88bd04c88cc"
+        }
+      },
+      "input": "df1ebbee8912973b17dc5618a6b4be053ce94646a0c9e0400b8520fc41462bef",
+      "name": "tokyo1",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 2.772689247999999,
+          "receipt": "3a79b69e17959c19a3e874e0490af9e120625e8c8827e504e0fe09d3f331dec6"
+        },
+        "card5": {
+          "cpu": 2.3498501219999994,
+          "receipt": "8a064d878e8fab7e1b493c85a16627a1a275702a8339e75f958a7676b48024af"
+        },
+        "fast": {
+          "cpu": 0.7879267359999993,
+          "receipt": "3f65c83c3d852157dab8a058eca1bbba125e355861f4ed0f4eeae6e1d40f041c"
+        },
+        "quality": {
+          "cpu": 7.6329339130000005,
+          "receipt": "b3bec55fac9a4d7ffb9ce3bcee18371ad600445544dd05579ca8e00381a3c1d7"
+        }
+      },
+      "input": "6d2ea12dce2b295264867628e6ed46368e2c4588e69a4e8c460905039a4fd5b4",
+      "name": "twonorm",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 2.6869926920000005,
+          "receipt": "e044e813fcd5fd2bd188b70d938cb7543b1cdbe4e11822643cc1f0a664a7842f"
+        },
+        "card5": {
+          "cpu": 2.316756774999998,
+          "receipt": "ddeac834e0e9066e8b903459bc4ff12d1c90849191fc7c5cdf8d9bc0631658ad"
+        },
+        "fast": {
+          "cpu": 0.7903055489999993,
+          "receipt": "385ad5ec1e31b68a7d5ad58a3b0af256bc187332e874b5cec1030ad6df34ceb5"
+        },
+        "quality": {
+          "cpu": 7.632645973999999,
+          "receipt": "bbaaefb08b8c805c2dc58da9a087ca0d7db865b858386d5523f45801af161afe"
+        }
+      },
+      "input": "6d2ea12dce2b295264867628e6ed46368e2c4588e69a4e8c460905039a4fd5b4",
+      "name": "twonorm",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 3.5469735369999995,
+          "receipt": "7bc2d924619d8dfd899d6f67d2ec9a97e8b2923a576d5c6b9e44384af0790fed"
+        },
+        "card5": {
+          "cpu": 2.887610420999998,
+          "receipt": "4c6487bfc098b60597d31328e0ffe2c3993b95e8f455fb644cd3d6a326630dfd"
+        },
+        "fast": {
+          "cpu": 2.6371391519999996,
+          "receipt": "bcf3466cf90bb9fe42dc61e4763eaa012c757b488d59d9d8aeae9271954142ef"
+        },
+        "quality": {
+          "cpu": 6.753460324999999,
+          "receipt": "18a1ff9ec025625aa4402673305c0d1b0dbddde0d9d5839f4ea60f93648587a5"
+        }
+      },
+      "input": "650b45daa9dacded345841b3945e6efd9ef0b45f9695f3f3ae0094cd2349f0e0",
+      "name": "vowel",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 3.5514296489999992,
+          "receipt": "c089b2f1c5d364df246baaaa3e06e10cad98419d14a298d27fff12009ef14d4f"
+        },
+        "card5": {
+          "cpu": 2.8867342859999994,
+          "receipt": "3c145c9bfc244142cb14ab2ff64a4dde46045c8e8e284c25c3ca74863b42797b"
+        },
+        "fast": {
+          "cpu": 2.6539849269999998,
+          "receipt": "1d99a675fe4941ad98eff643aeda3314aa980d5b2caf8f81acd43c9e78d749c3"
+        },
+        "quality": {
+          "cpu": 5.5085004170000005,
+          "receipt": "008118aab8222543b68f3130a196ee2f1d938a91400f6204930ceaff32170d30"
+        }
+      },
+      "input": "650b45daa9dacded345841b3945e6efd9ef0b45f9695f3f3ae0094cd2349f0e0",
+      "name": "vowel",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 2.963600348,
+          "receipt": "2e9e9478bb5c2b37cdfd3bebc0a67ef4acd8eee9ffba8b6f2d07ffd87419b97c"
+        },
+        "card5": {
+          "cpu": 2.5784355959999985,
+          "receipt": "d072b34049cb2f3728b18f45e730a311917725c33d3c75f8fc97a402c020190b"
+        },
+        "fast": {
+          "cpu": 1.4987473139999992,
+          "receipt": "cd3a5469f7ccd5676ea8c53b128af5179b2ed13de8decc7a1a14148e63c99d12"
+        },
+        "quality": {
+          "cpu": 8.743709104999997,
+          "receipt": "a71b1457d960de74e27b1d627714cff48da0f0ceb24251a662d758f7d5160638"
+        }
+      },
+      "input": "9543e4c68c4e80018330b5b7d8c2eaab01cd14511fcd6f99f460050a485838cc",
+      "name": "waveform_21",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 2.973306492999999,
+          "receipt": "588559b5cc285fb00a2c1cb739e0601071e396cabc7cc29d2f040361acc83a3c"
+        },
+        "card5": {
+          "cpu": 2.5688371409999995,
+          "receipt": "749717066963af32b5941bcd99c80fab59cbfe31f8df13cc95692760ddd321eb"
+        },
+        "fast": {
+          "cpu": 1.4917806389999981,
+          "receipt": "9c7df48b9f54ecbb4540c8151051d3dc4119d5ab8180450ba058804d117c5669"
+        },
+        "quality": {
+          "cpu": 10.596917576000003,
+          "receipt": "ef79b73e20222079cdcf18a0016a190634a3b68bae15f4d567a0f9bb03573134"
+        }
+      },
+      "input": "9543e4c68c4e80018330b5b7d8c2eaab01cd14511fcd6f99f460050a485838cc",
+      "name": "waveform_21",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.47638853999999853,
+          "receipt": "ab0e35b46d9b88f67b6ce6b08e8185dd7ba75bae20e7d6e60800cb92a0d73ad1"
+        },
+        "card5": {
+          "cpu": 0.4618095999999987,
+          "receipt": "6367d1ea495968ea8234af80a988502ff5d3ac08d62c522f727cb376192f52ce"
+        },
+        "fast": {
+          "cpu": 0.30341778300000044,
+          "receipt": "b6682ddf37af4abf872145137fd8fdb5a042cf0e0bf5a64eee20c8e5ab7cabee"
+        },
+        "quality": {
+          "cpu": 1.1693760869999998,
+          "receipt": "dbe1fee1d57ba0be74c982bd807c66d201b44660918fe33de66728f7468cbc7b"
+        }
+      },
+      "input": "5435730ff4f4071275c63316b3ef1b7a98cb510386a1c74a550f0497f139084f",
+      "name": "xd6",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.4789416459999991,
+          "receipt": "a889f2acd6b2b0d50be735b762edf070890eb885361d5687ebf7924ba145a245"
+        },
+        "card5": {
+          "cpu": 0.46635937099999936,
+          "receipt": "80ecec2656c2d044c9b50907c77a3f2a6b502a1cf41e9616899d67110be9674a"
+        },
+        "fast": {
+          "cpu": 0.32216693000000163,
+          "receipt": "250bc295b994da474ea968a5399fd7a39af18642d7171cb09072f9600457837c"
+        },
+        "quality": {
+          "cpu": 1.1064548079999987,
+          "receipt": "5ffd4d40bd30b2c27a43a62fe46984666cc08235e3b1844cef08cfdc2e643a95"
+        }
+      },
+      "input": "5435730ff4f4071275c63316b3ef1b7a98cb510386a1c74a550f0497f139084f",
+      "name": "xd6",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.7300662439999996,
+          "receipt": "962f4035f62e23f32c6d0ca31acea61687d7bfd8043a980e8712e73aafc466f1"
+        },
+        "card5": {
+          "cpu": 1.6364771830000038,
+          "receipt": "696ce29735fbbce994990989f33a8e8ae1fbcfd98c9c65f34504ba42d0969e23"
+        },
+        "fast": {
+          "cpu": 1.3207903309999978,
+          "receipt": "68f685d0e1d24fc50435319da4c0ee71a10fdeee335612891f5aae35a465e82c"
+        },
+        "quality": {
+          "cpu": 4.794201254000004,
+          "receipt": "29ae325e99a1d3449c30d0238955a5766b64db25823d6217662790e38f217bdd"
+        }
+      },
+      "input": "8462d6ebc1ba4e39cefeb5669081bc4102d9958f49338d3b64fee56e3d00909a",
+      "name": "yeast",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.752167190999998,
+          "receipt": "212abcdc0c7150f259337c365aee3be6f238374c6f468189adc29e951eec3e1b"
+        },
+        "card5": {
+          "cpu": 1.605726177000001,
+          "receipt": "12b9b57026d2e8c24019495ebaa156b2c1e742988870cba161ddc18cd1de9ec4"
+        },
+        "fast": {
+          "cpu": 1.3397990720000017,
+          "receipt": "55d75c9e5a7c5f38fa3b53cd3f4127e0f5cefda0815d1aefaaf0d0521f4dec99"
+        },
+        "quality": {
+          "cpu": 5.149290884000003,
+          "receipt": "a9abe64171ee968aa87cf5f7c5a3d8f7dbbeaab02e4a1b989dad2314bc48fd8a"
+        }
+      },
+      "input": "8462d6ebc1ba4e39cefeb5669081bc4102d9958f49338d3b64fee56e3d00909a",
+      "name": "yeast",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.2316139409999991,
+          "receipt": "aedc40b64521c18f1b90243c89d8cb2c1eac0c8dc98d947913efd7d394387e2f"
+        },
+        "card5": {
+          "cpu": 0.2121804090000019,
+          "receipt": "1f70103f193c4f2a16dcbc18366728fb8af97f3d5ac4d88867ba8560e7d3333f"
+        },
+        "fast": {
+          "cpu": 0.13455171699999724,
+          "receipt": "652097e791a4a97a9572481ec730dd6ce6d2789479045853601367339cb32004"
+        },
+        "quality": {
+          "cpu": 0.6700800810000018,
+          "receipt": "f40a17e8eb4a2b898cb0408b9dc81b106e74fc7d200d9c711b7b9ec9a08389e7"
+        }
+      },
+      "input": "86142673bd120dfb62f7188b7e736572b1aced4a379f6268d5c487d68f995edf",
+      "name": "1027_ESL",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.23071365300000224,
+          "receipt": "72e2bff21023d9e685530cb78948fd4fb6a0726d82c521d251c1d7d99eeecaf8"
+        },
+        "card5": {
+          "cpu": 0.20675426800000096,
+          "receipt": "1e24c38e556efc23740ef7a0b4ec1faaf9f57768f33d0b047470d4e413dd884c"
+        },
+        "fast": {
+          "cpu": 0.13673708900000037,
+          "receipt": "5c219bf2496327f29b378a67c11e7809ab6b2ad25291621cf340a594f42fe1b2"
+        },
+        "quality": {
+          "cpu": 0.7001904450000005,
+          "receipt": "9f0ec117ab2c3d663b4180d08e42bc45c31581ac95394408afbf11b3e921e2ea"
+        }
+      },
+      "input": "86142673bd120dfb62f7188b7e736572b1aced4a379f6268d5c487d68f995edf",
+      "name": "1027_ESL",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.5161230069999974,
+          "receipt": "02dfd8832385453e762afa4d246f3124d547177cf969cf5b72adb53a915ad9d5"
+        },
+        "card5": {
+          "cpu": 0.46000208699999945,
+          "receipt": "772113659f5e5d5c0d0c8a796317c10ea7daf2a6ec2bceadee79fceb2448d8f7"
+        },
+        "fast": {
+          "cpu": 0.29782604100000043,
+          "receipt": "171a9d77a75dd0973d2dabdee1af3bfaccbca883c543a90402dbab825e6ec318"
+        },
+        "quality": {
+          "cpu": 1.3708602919999962,
+          "receipt": "a3bf324d49735c6a74173d3c2146fad85310d4022d8d645b343faa520496f920"
+        }
+      },
+      "input": "8788f8e49e543ffc8fc180e409e2cd76c34409b5b20f792326786813164edac3",
+      "name": "522_pm10",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.5212072830000025,
+          "receipt": "b0351f5a8e4c1c80dfa435ff1c3d9bdd44f9949b6dda24c6a03507eab865fe8c"
+        },
+        "card5": {
+          "cpu": 0.45098609399999745,
+          "receipt": "0cf4435a269fa3cf5e2b470d95e12423030f439bdc8341547b34f7401ff48652"
+        },
+        "fast": {
+          "cpu": 0.2960204979999972,
+          "receipt": "ddf98deb5614408d7a6b22e4dda343a3de1bdd51dc2fabc8af4617ed5deb33e2"
+        },
+        "quality": {
+          "cpu": 1.3685601260000055,
+          "receipt": "4b7af7ab732eeaf404cd4f7c5c0f10402de4fc4bc46c4900f42ba283aef88e92"
+        }
+      },
+      "input": "8788f8e49e543ffc8fc180e409e2cd76c34409b5b20f792326786813164edac3",
+      "name": "522_pm10",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.3883319949999944,
+          "receipt": "443c4bdc5b12cc8776fd240f616cdc747f38380f9b08f8dfe7cb9ca4cca3861d"
+        },
+        "card5": {
+          "cpu": 1.1562030750000005,
+          "receipt": "c5f416ddcafdbcfba1482e9114904cfce595e0bb06cf1f88d34a847d00e975dc"
+        },
+        "fast": {
+          "cpu": 0.30365350499999977,
+          "receipt": "742efc9f97b484680a0b1cce4cf238d25a2a6402f2e150b21563b0c1b739cbd2"
+        },
+        "quality": {
+          "cpu": 5.867341065000005,
+          "receipt": "149507f86fe8d22097eef7a455891d0671718fe9da1f6ffabae9404aaebc78e1"
+        }
+      },
+      "input": "a63741932cbd32fdc6c09d24b4066d748bec0fd925f8c17b4b0cfc436760a2bb",
+      "name": "529_pollen",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 1.3891876289999985,
+          "receipt": "a759da7629cc46f88bf5b804fd0e1e81eb827d3264d8235f118a8e45206bfcdf"
+        },
+        "card5": {
+          "cpu": 1.145888750999994,
+          "receipt": "bb7b8adc1e3b07a577815d9692d80c5e3e4e63149b67fc4344117dc50f8083c4"
+        },
+        "fast": {
+          "cpu": 0.2587839420000009,
+          "receipt": "e66586fb51a9f7306be96d5b4c46bfcfe7190c59bab33f082d3813b53e293b87"
+        },
+        "quality": {
+          "cpu": 6.011791869,
+          "receipt": "28012b812d854558e952ffe3a46d50947a98799d21348df501f1b6066952e1c7"
+        }
+      },
+      "input": "a63741932cbd32fdc6c09d24b4066d748bec0fd925f8c17b4b0cfc436760a2bb",
+      "name": "529_pollen",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.3797206419999952,
+          "receipt": "bd8ef8f8d986367b66aa06c57f0cac0ccdeaeeb9d785d037ed3527e107ea6050"
+        },
+        "card5": {
+          "cpu": 0.34147131900000005,
+          "receipt": "2d1c31f965389ccca5cbc2e13ed055af1811f66ab820009aec65b3d64530dfbc"
+        },
+        "fast": {
+          "cpu": 0.20590112700000418,
+          "receipt": "a6fea5d9eef20452ad8345246c66d873359c43ee570790f8110488b208ce0938"
+        },
+        "quality": {
+          "cpu": 0.893837836000003,
+          "receipt": "fbc152210cb94eaefba9907fd2e30cf18f43fe412109a5e8bf4f9309bfbdcb42"
+        }
+      },
+      "input": "355de91cea8d24cce20bb5a6df32b3075fb99b8aaf8ba6cdeffab8f8034cb93e",
+      "name": "547_no2",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.5186901810000037,
+          "receipt": "efc065f69b11c3ed38d1379bae26f5cf77c022816aa64e8f7723f1bbfb702975"
+        },
+        "card5": {
+          "cpu": 0.45881582399999843,
+          "receipt": "d0805a8d13723c26e5fe737572cb66fdf3b418c9fff3d5307838a74485786409"
+        },
+        "fast": {
+          "cpu": 0.3012027760000038,
+          "receipt": "8948771e35f6a710c756881b283c8f4631159175f147f501fc9f7566b44bf8eb"
+        },
+        "quality": {
+          "cpu": 1.162222303,
+          "receipt": "0927aa3bf96f2f7279cca77f9c3741b32808daa1faac9008b40206122c69c52b"
+        }
+      },
+      "input": "355de91cea8d24cce20bb5a6df32b3075fb99b8aaf8ba6cdeffab8f8034cb93e",
+      "name": "547_no2",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.8521520480000007,
+          "receipt": "d76a260a921658e003dfd778678b7176d216ecf5aa6ef0d44e1ed23573ee3e1a"
+        },
+        "card5": {
+          "cpu": 0.7172328700000037,
+          "receipt": "9c622b29f11e10c79e9e214aa8359acebcd70a316ba7a4ba6be2745ccea04d2c"
+        },
+        "fast": {
+          "cpu": 0.42176699600000234,
+          "receipt": "c357b8b74bdaf9f0d28a606264bd8ca96be08970f6c5c99592ca8a37acb2a6f7"
+        },
+        "quality": {
+          "cpu": 2.710431268999997,
+          "receipt": "3cbd46365cec429c3746271ca31af01f083fd853048c33f8d55295a76de7b51c"
+        }
+      },
+      "input": "447a16a07abad83709a1f4da93d13868c1dabd341b6f8bee42cb2e02a0f496e3",
+      "name": "593_fri_c1_1000_10",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.8568271910000007,
+          "receipt": "223d1ad2556e513a8293fb3dddf8497dc728b571f7747618fb30674705805e9d"
+        },
+        "card5": {
+          "cpu": 0.7212096579999994,
+          "receipt": "0e7209de2c04ae36cf408357b71ae1a9ac365f6345a4afd8236565e4afbef68f"
+        },
+        "fast": {
+          "cpu": 0.4179634369999974,
+          "receipt": "ae9e716b93420080cd11310ad139486bc2781cabd9666448054d0bc942ac95ae"
+        },
+        "quality": {
+          "cpu": 2.236643074,
+          "receipt": "e38b21e977c1a320edcd404d0a5bbedd8347c14d677101bde6c951914d8fb4fa"
+        }
+      },
+      "input": "447a16a07abad83709a1f4da93d13868c1dabd341b6f8bee42cb2e02a0f496e3",
+      "name": "593_fri_c1_1000_10",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.5897372559999994,
+          "receipt": "2d07b437cb75fe21b3e3e14b83bc7d06ab30d9add1d6361bb153d0426475b63c"
+        },
+        "card5": {
+          "cpu": 0.48778776300000004,
+          "receipt": "9f3b96184b187fbb991577b9cbcb452ebf2a839f7f2dc392a1ac56efd5b95027"
+        },
+        "fast": {
+          "cpu": 0.338819136000005,
+          "receipt": "75a1f7aff9b19eb376ce6a530bea54822378aa0c09dcf36c8de8eff22a321d7c"
+        },
+        "quality": {
+          "cpu": 1.3084139150000027,
+          "receipt": "b2814cc78a5b8b43b682b110d70296d529422e2ca10858b195dbc4c5428829d5"
+        }
+      },
+      "input": "1928161f21d1d6cd951977d7d7515fd1b7e01e35d4e1bba27e17b6cf366160c2",
+      "name": "604_fri_c4_500_10",
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 0.5923067149999994,
+          "receipt": "c6dce73f7af1b92abb1ad46b8ae45bf07e38af1c0e64b04c2cda0c03011779f4"
+        },
+        "card5": {
+          "cpu": 0.4914403569999948,
+          "receipt": "9a844bd229c61a5480f43f5e045f67a59863140d188353452e6fb53a9384539b"
+        },
+        "fast": {
+          "cpu": 0.340568011000002,
+          "receipt": "62414febc5d88721d0b8bdc1e275531e59e621f3c42d94edc7879f299b92bfc0"
+        },
+        "quality": {
+          "cpu": 1.3120586730000028,
+          "receipt": "95dfcd805cfe265c4bc27f646479e305227ae8cff2e0ce38fcc99c4d7967212a"
+        }
+      },
+      "input": "1928161f21d1d6cd951977d7d7515fd1b7e01e35d4e1bba27e17b6cf366160c2",
+      "name": "604_fri_c4_500_10",
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "cpu": 5.060755330000006,
+          "receipt": "095fe1f273ee681afa6c23dccb6776de3d1e3a8f836da7629136cf7b5815a456"
+        },
+        "card5": {
+          "cpu": 4.082361404000004,
+          "receipt": "ac770672989d0b6eb7255572876a5200097f2355cbaa7171bc7a24fad862bc5c"
+        },
+        "fast": {
+          "cpu": 1.0004811009999983,
+          "receipt": "6a11aa9d60613911c2e3dcb64cc0f10a8fd88f44b01a66d9c78ad3a05b9b8c0b"
+        },
+        "quality": {
+          "cpu": 15.841983841000001,
+          "receipt": "eba276f825475d09e90d2350e73b11b7a573261fb24b9c77e27872f72408ba20"
+        }
+      },
+      "input": "ed8fb8453b9c05109d3b1efa4e727dbd454d78f59131aa1fe765528bf1d2a959",
+      "name": "seoul",
+      "seed": 181
+    }
+  ],
+  "source": {
+    "panel": [
+      "3baf1d7d3fd520e0e35739cbd70c73ce028a2c5931b42fc0206e1a131a1eb4e5",
+      "16b1904ea6f8123e1b3a2a8a91675adcd793f5fd77667d01bbc1c3dcf96f243c",
+      "1e2c7feac197ea49528a40f60072ee2a1bff50def655307c53c3447fdba8bf66",
+      "35cad540554d2d3897deeb32c42c5499d2676c433f8a349adde536905f5fa3d7",
+      "7768f935b5d0c3dd12690bea9b23a21b259e121d42a5ec4f0202301d358451d6"
+    ],
+    "search": {
+      "files": {
+        "arena/__init__.py": "293430b3dcfe2a6833cc2c81df1e37722b08073c8e8ad3dec2aaf34578b0ca31",
+        "arena/__main__.py": "a73b1c1d7b869b7337f9fe7a8a75d91f90581c56cf9082a6a64e3f5284db6438",
+        "arena/agents.py": "1d922d79d323c89a7b04d2f3dc4636d75d4e7c5d95644945c03fb624ca0d8ae2",
+        "arena/budget.py": "b8f50763337de75b698e7cd36070a6eac0cd4c3bac21f565199ac4663ba2580b",
+        "arena/bundle.py": "96a4c8a0f613a6b7ff57fd024e2ae51336143a005fa70cb61cf29efddb0f8467",
+        "arena/decision.py": "dbb67b3216358d2f89efb4b5e0baa7f6d9499604d3d65f225bc6c512b1197993",
+        "arena/discovery.py": "030739526aad45b5c99902cf9319212f1c86bb3f4c971635aeda57b4e6a377ce",
+        "arena/effort.py": "119e925cd84affe8803eed2a25f47cb3caa81069c54c42a198f733c47ecc1eee",
+        "arena/models.py": "fa8c5a6a378c0f8decf08e93e6bc9f15e45e2fe099203c046e82cd9248b25a27",
+        "arena/report.html": "0e174e40726fe86f0fae3e021563987ecde2f32ea4f3ef5d728baac0cf543da1",
+        "arena/specialist.py": "826063ac2732a1c0eca0fa18722a7bdb0a9758b8c1c6f50778b0f6a49ad6b2e4",
+        "arena/workflow.py": "335a0534e6698dff7b3d2f875af52665c9dd01f04e34029bd30debfaaf5c3f69",
+        "auto/stacking.py": "e85737d8e948a79b10c16e254c0f071e3877ec641d50fdfeed93e4ca7e969770",
+        "deep_eda/__init__.py": "7efb68c4343564ff157302c69f81142103fd141533dc6214e3b9c0ad9c61e66e",
+        "deep_eda/checks.py": "83f2a8437c076dc5c46b74c71884fcc77216b3bb38de8da2acba75a8aecac497",
+        "deep_eda/design.py": "85489de7222e77c20ce7722e47746a0d2a5e07aa51f61a34e61f3dfa5e819a79",
+        "deep_eda/encoding.py": "0970f06459b31ca49493cf9c4e651c39163c9f709e1ec4f21a9955866b30995d",
+        "deep_eda/engine.py": "fcbc002000020b75a90ddb123d6564e76e4d93158bf439824de2337cfcc75b06",
+        "deep_eda/report.css": "ed16b519f2031cc202e9287cfebb1011a6ce8b0083bd1ded615576f0d862ef74",
+        "deep_eda/search.py": "631eb9be55a6811d27bf5f23600c397d472c77528eb44aec29a3f95cd160d446",
+        "deep_eda/signals.py": "c649fd4f5fba8d2ccfe49c3a08272be5082f3b883765f9a5116650e3c8a2efc4",
+        "deep_eda/view.py": "4417efbcc7326a89e8446f04d24c232c1797dc8aee88771195f2736495e972d2",
+        "exploration.py": "1d24a3295c6da167dc0194af11bfc3a98d2b0c1d2df3c93a18dd821f91fbd7c5",
+        "idea_memory.py": "1e3a2987e5fc8866f9cbdd412a7b90a4fbb9632d5cdd3e142098476bfedde386",
+        "lab_agents.py": "354cd722f9644789b19a8c6aa8e1f77ff284881f8322bc8adb52e9b035e7c966",
+        "structure.py": "ad6540bc74727150140625d40254f0d1ad1c025143332bfa719a8446ab2beebc"
+      },
+      "versions": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0"
+      }
+    }
+  }
+}

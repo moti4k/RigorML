@@ -18,9 +18,9 @@ FILES = ("complete.json", "choice.json", "report.md", "summary.json")
 
 
 def identity(key, spec):
-    if not spec.get("auto") or spec.get("relay") not in ("waiting", "sent"):
+    if not spec.get("auto") or spec.get("relay") not in ("waiting", "sent", "pending", "parked"):
         raise ValueError("This job was not registered for handoff")
-    return key + "." + sha256(encode({k: v for k, v in spec.items() if k != "relay"})).hexdigest()
+    return key + "." + sha256(encode({k: v for k, v in spec.items() if k not in ("relay", "routing")})).hexdigest()
 
 
 def ticket(home, key):
@@ -48,6 +48,8 @@ def respond(home, token, action):
         if identity(key, spec) != token:
             raise ValueError("Unexpected job binding")
         held = bool(row["held"])
+        if action == "release" and spec["relay"] in ("pending", "parked"):
+            raise ValueError("This ticket is reserved by a placement")
         if action == "release" and spec["relay"] == "waiting":
             if row["status"] != "queued" or not held:
                 raise ValueError("Unexpected handoff state")
@@ -176,12 +178,16 @@ def bind(cmds):
 def main(a):
     if (a.step == "collect") != (a.output is not None):
         raise ValueError("Use --output only when collecting")
+    print(json.dumps(receive(request(a, a.step), a.ticket, a.step, a.output), allow_nan=False))
+
+
+def request(a, action, **extra):
     if not a.remote_home.startswith("/"):
         raise ValueError("Supply the absolute remote queue directory")
-    request = encode(dict(action=a.step, home=a.remote_home, ticket=a.ticket))
+    payload = encode(dict(action=action, home=a.remote_home, ticket=a.ticket, **extra))
     try:
         p = subprocess.run(
-            command(a.peer, a.checkout, a.python), input=request, capture_output=True, timeout=35
+            command(a.peer, a.checkout, a.python), input=payload, capture_output=True, timeout=35
         )
     except subprocess.TimeoutExpired as e:
         raise ValueError("No confirmation. Request status for the same ticket.") from e
@@ -190,7 +196,7 @@ def main(a):
             "Remote request failed. Check the same ticket and peer. "
             + p.stderr.decode(errors="replace")[-200:]
         )
-    print(json.dumps(receive(json.loads(p.stdout), a.ticket, a.step, a.output), allow_nan=False))
+    return json.loads(p.stdout)
 
 
 if __name__ == "__main__":
@@ -199,6 +205,13 @@ if __name__ == "__main__":
         home = Path(r["home"])
         if not home.is_absolute() or not (home / "queue.db").is_file():
             raise ValueError("Existing Studio queue required")
-        print(json.dumps(respond(runtime.dbdir(home), r["ticket"], r["action"]), allow_nan=False))
+        from . import route
+        if r["action"] == "offer":
+            answer = route.offer(runtime.dbdir(home), r["ticket"])
+        elif r["action"] == "assign" and r["phase"] in ("launch", "park"):
+            answer = route.commit(runtime.dbdir(home), r["ticket"], r["pair"], r["phase"])
+        else:
+            answer = respond(runtime.dbdir(home), r["ticket"], r["action"])
+        print(json.dumps(answer, allow_nan=False))
     except (OSError, ValueError, TypeError, KeyError) as e:
         sys.exit(str(e))

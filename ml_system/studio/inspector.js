@@ -39,6 +39,8 @@ const waiting = () =>
         (a.position || Infinity) - (b.position || Infinity),
     );
 function reason(j) {
+  if (j.placement === "parked") return t("Assigned to another worker", "Назначено другому узлу");
+  if (j.placement === "pending") return t("Waiting for placement confirmation", "Ожидается подтверждение от второго узла");
   if (j.kind === "command" && j.status === "queued")
     return t("Foreground job · separate admission", "Свой скрипт · отдельный запуск");
   const k = j.reason || j.note;
@@ -68,7 +70,7 @@ function reason(j) {
   );
 }
 function actions(j) {
-  if (!state.control || !online || j.kind !== "arena" || j.status !== "queued") return "";
+  if (j.placement || !state.control || !online || j.kind !== "arena" || j.status !== "queued") return "";
   const button = (act, ic, txt) =>
     `<button class="sm" data-action="${act}" data-id="${j.id}" data-focus="${j.id}-${act}" title="${txt}" aria-label="${esc(txt + " · " + j.label)}">${icon(ic)}</button>`;
   return `<div class="tools">${j.held ? button("release", "play", t("Release", "Вернуть в очередь")) : button("first", "arrow-up-to-line", t("Move to front", "В начало очереди")) + button("hold", "pause", t("Hold", "Отложить"))}</div>`;
@@ -140,6 +142,37 @@ function capacity(j) {
   ];
   return `<div class="capacity"><small>${t("Requested / available before reservations", "Запрошено / доступно до резервов задач")}</small>${arr.map(([k, a, b], i) => `<div>${line(esc(k), `<b>${i ? gb(a, 2) : a} / ${i ? gb(b, 2) : b}</b>`)}<progress class="${a > b ? "low" : ""}" value="${a}" max="${Math.max(a, b, 0.001)}"></progress></div>`).join("")}</div>`;
 }
+function depthName(mode) {
+  return { fast: t("Fast", "Быстро"), card: t("Card", "По карточке"), quality: t("Quality", "Качество") }[mode] || "";
+}
+function depthDetails(j, controls = false) {
+  const d = j.effort;
+  if (!d) return "";
+  const market = j.policy === "fixed";
+  const label = t("Search depth", "Глубина поиска");
+  const help = {
+    fast: t("Starters and one trial", "Базовые модели и одна проба"),
+    card: market ? t("Full history", "Вся история") : t("Standard search", "Обычный поиск"),
+    quality: market
+      ? t("Average up to three training windows", "Усреднение до трёх окон обучения")
+      : t(`${d.ordinary} standard + 2 models and a blend`, `Обычных проб — ${d.ordinary}, ещё 2 модели и ансамбль`),
+  };
+  const enabled = controls && state.control && online && j.status === "queued" && j.modes?.length > 1;
+  const toggle = enabled
+    ? `<div class="depthToggle" role="group" aria-label="${esc(label + " · " + j.label)}">${j.modes
+        .map((key) => `<button type="button" aria-pressed="${key === d.mode}" data-action="${esc(key)}" data-id="${j.id}" data-focus="${j.id}-${esc(key)}">${depthName(key)}</button>`)
+        .join("")}</div>`
+    : `<strong>${depthName(d.mode)}</strong>`;
+  const workers = d.quality_trials ? t(`Up to ${d.workers} fold workers`, `Процессов на фолдах до ${d.workers}`) : "";
+  const info = [help[d.mode], workers, t(`${d.proposals} trial limit`, `Лимит проб — ${d.proposals}`), duration(d.seconds)];
+  const done = j.data?.quality;
+  if (done) {
+    info.push(t(`${done.fold_fits} fold fits`, `Обучений на фолдах — ${done.fold_fits}`), duration(done.extra_seconds));
+    info.push(done.accepted ? t("Blend selected", "Ансамбль выбран")
+      : done.status === "kept-incumbent" ? t("Kept prior choice", "Сохранён исходный выбор") : t("Time reserved for replay", "Оставлено время на проверку"));
+  }
+  return `<div class="runDepth"><div><span>${label}</span>${toggle}</div><small>${esc(info.filter(Boolean).join(" · "))}</small></div>`;
+}
 function queueList(short = false) {
   const all = waiting(),
     items = short ? all.slice(0, 4) : all;
@@ -151,7 +184,7 @@ function queueList(short = false) {
         i,
       ) => `<div class="queueItem ${j.held ? "muted" : ""}"><span class="order ${j.dispatch === 1 ? "next" : ""}">${j.held ? icon("pause") : j.kind === "command" ? icon("zap") : String(j.position).padStart(2, "0")}</span>
  <div>${linkRun(j)}<small class="${j.shortfall ? "warn" : ""}">${esc(reason(j))}</small>${short ? "" : `<small>${j.ask.threads} CPU · ${gb(j.ask.ram)} RAM · ${t("Queued for", "В очереди")} ${duration(state.now - j.created)}</small>`}</div>
- <div class="eta">${j.estimate ? `<b>~${duration(j.estimate)}</b>` : "—"}<small>${t("Duration", "Длительность")}</small></div>${short ? "" : actions(j)}</div>`,
+ <div class="eta">${j.estimate ? `<b>~${duration(j.estimate)}</b>` : "—"}<small>${t("Duration", "Длительность")}</small></div>${short ? "" : actions(j)}${short ? "" : depthDetails(j, true)}</div>`,
     )
     .join("");
   return (

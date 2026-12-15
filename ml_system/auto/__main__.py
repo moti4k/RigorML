@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 
+from ..arena.budget import flags
 from . import brief, identity, meter, omissions, sources, tracker
 
 
@@ -71,6 +72,8 @@ def main():
         p.add_argument("root", type=Path)
         p.add_argument("data", type=Path)
         p.add_argument("card", type=Path)
+    flags(spec)
+    flags(run)
     run.add_argument("--policy", choices=project.POLICIES, default="adaptive")
     run.add_argument("--stop-after-freeze", action="store_true")
     run.add_argument(
@@ -96,10 +99,11 @@ def main():
             return
         card = json.loads(a.card.read_bytes())
         if a.action == "plan":
-            print(json.dumps(project.plan(card, a.data), indent=2, ensure_ascii=False))
+            print(json.dumps(project.plan(card, a.data, effort=a.effort, fit_workers=a.fit_workers), indent=2, ensure_ascii=False))
             return
         if a.action == "run":
-            ticket = project.freeze(a.root, a.data, card, policy=a.policy, review=not a.skip_review)
+            ticket = project.freeze(a.root, a.data, card, policy=a.policy, review=not a.skip_review,
+                                    effort=a.effort, fit_workers=a.fit_workers)
             print(json.dumps(dict(stage="frozen", receipt=ticket)), flush=True)
             if a.stop_after_freeze:
                 return

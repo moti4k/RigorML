@@ -1,0 +1,31 @@
+{
+  "locks": [
+    "bbe1c6e3829bc7cd7a1bce61a8067a5fcb21eeaa7faf05bc8c90d4513d325a3f",
+    "fc4164b7e5b5bd4013b261d2ef52b753edbdb160356f52cd2313f0354707485f",
+    "ab427dbc163812a0b2e5453ffbc3f5b1c518f9cc2c32c67d19d83f7c2ca4b28b",
+    "c1cd6c17939ce99e1767f224c9be18ba5aa276e3510d64edcda5be5b1e3100cd",
+    "fd2f1754a23bd7751b8f73289be4a9f1418502b1a662b7873db18e3f5ace7a24",
+    "5df5f2dc92ec4144a89909d1edd5309c21d96988b1632e1cf27f26ea3fd3a899",
+    "5ce5c3b31141bd82b0abcc40322e2901fd3b8055a398446208ade26cf9d9869a",
+    "3b506daa4bdd46c1d4b8396e8f3dde6b472c84938c7f9d6084c576a0601b80f7"
+  ],
+  "source": {
+    "code": "79367d0a853274106dc7e465614470bf4424a5fca3dc2fe594e7285d4d5956cd",
+    "core": {
+      "files": {
+        "book.py": "42c6c0d9a1ed60a70b25c6d4b332e35faf90b5eb50b32af57495b4b10c423cfd",
+        "market.py": "cbc573f8b9c37a9c0f4b8be572f212e9e6a1f0e7ea8c02d5f8afe48360be467c",
+        "seal.py": "9cb8974a6af0cd4deec789499017758d5eb31ab51d55d49369243af3df376563"
+      },
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0"
+      }
+    },
+    "data": "49ccba95603da52c92b9476343d248a6af00b85c14c138005aa6c2b71d6fbddd"
+  }
+}

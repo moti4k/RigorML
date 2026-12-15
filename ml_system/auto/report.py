@@ -23,9 +23,16 @@ def render(root, card, choice, result):
         "",
         text(card["failure_cost"]),
     ]
+    if "effort" in choice:
+        plan = choice["effort"]
+        rows += ["", f"Search depth **{plan['mode']}** · {plan['proposals']} proposal limit · "
+                 f"{plan['workers']} fold worker(s)."]
     if result["domain"] == "market":
         d = choice["detail"]
         c = card["contract"]
+        if "windows" in d:
+            windows = [str(w["sessions"]) for w in d["windows"] if w["trained"]]
+            rows.append("Training histories in sessions · " + ", ".join(windows) + ".")
         scheduled, history, n = (audit[k] for k in ("scheduled", "history", "matched"))
         rows += [
             "",
@@ -73,15 +80,21 @@ def render(root, card, choice, result):
             "",
             "## Development trials",
             "",
-            "| Candidate | Parent | Check | Distinct forecasts |",
+            "| Candidate | Parent | Check | Outcome |",
             "|---|---|---:|---|",
         ]
+        extra = d.get("effort", {})
+        if extra.get("quality_trials"):
+            pair = extra.get("paired", {})
+            score = format(pair["candidate"], ".6g") if pair else "—"
+            rows.append(f"| OOF ensemble | {text(extra['incumbent'])} | {score} | {extra['status']} |")
         for t in d["trials"]:
             rows.append(
-                f"| {text(t['id'])} | {text(t['parent'])} | {t['paired']['candidate']:.6g} | {t['different']} |"
+                f"| {text(t['id'])} | {text(t['parent'])} | {t['paired']['candidate']:.6g} | {'distinct' if t['different'] else 'duplicate'} |"
             )
         rows += [
             "",
+            *([f"Quality search · {extra['fold_fits']} additional fold fits in {extra['extra_seconds']:.2f} s.", ""] if extra.get("quality_trials") else []),
             "## Next independent check",
             "",
             (

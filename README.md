@@ -93,6 +93,8 @@ Open `.rigorml-runs/first/report.md`. [Seven supported domains and the data chec
 
 ## Watch an experiment
 
+**Choose the search depth.** [Fast, Card and Quality](AUTO.md#choose-the-search-depth) share the same evaluation split. Add `--hold` when enqueuing to pick a mode in Studio before starting. On [27 development tasks](benchmarks/system/auto/effort/README.md), Quality used 2.76× the CPU time of Card at eight slots. It won on six tasks, tied on 17 and lost on four.
+
 [Studio](STUDIO.md) shows the current fit, its learning curves and memory use, and which job can start next. Open **Compare** to see how much quality each extra second bought on matching data splits. Start from the environment above.
 
 ```bash

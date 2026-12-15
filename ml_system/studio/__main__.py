@@ -15,7 +15,7 @@ from importlib.util import find_spec
 if __name__ == "__main__" and not find_spec("psutil"):
     sys.exit("Install Studio with python -m pip install -r ml_system/studio/requirements.txt")
 
-from . import relay
+from . import relay, route
 from .probe import sample
 from .runtime import (
     MODES,
@@ -45,6 +45,7 @@ def main():
     )
     subs = parser.add_subparsers(dest="action")
     relay.bind(subs)
+    route.bind(subs)
     web = subs.add_parser("serve", help="Local dashboard. Read only unless --work is set")
     web.add_argument(
         "--plan",
@@ -74,6 +75,8 @@ def main():
     add = subs.add_parser("enqueue", help="Queue an experiment with a local dataset and card")
     add.add_argument("csv", type=Path)
     add.add_argument("card", type=Path)
+    add.add_argument("--effort", choices=("fast", "card", "quality"), default="card")
+    add.add_argument("--hold", action="store_true", help="Inspect or change the search depth before release")
     add.add_argument("--policy", choices=("adaptive", "strong", "random", "uniform"), default="adaptive")
     add.add_argument(
         "--auto", action="store_true", help="Run the full offline project with a verified report"
@@ -90,7 +93,7 @@ def main():
         "run", help="Run a trusted foreground script after admission. Put -- before the program"
     )
     action = subs.add_parser("queue", help="Reorder or hold a queued Arena run")
-    action.add_argument("change", choices=["first", "hold", "release"])
+    action.add_argument("change", choices=["first", "hold", "release", "fast", "card", "quality"])
     action.add_argument("id")
     run.add_argument("--steps", type=int, help="Last planned training step")
     run.add_argument("--vram", type=float, default=0, help="GiB of NVIDIA VRAM. Zero hides CUDA")
@@ -105,6 +108,8 @@ def main():
             "--scratch", type=float, default=0.1, help="Estimated temporary GiB on the queue volume"
         )
     a = parser.parse_args()
+    if a.action == "route":
+        return route.main(a)
     if a.action == "relay":
         return relay.main(a)
     home = dbdir(a.home)
@@ -172,6 +177,8 @@ def main():
                 memory=a.memory,
                 transfer=a.experimental_transfer,
                 defer=a.defer,
+                hold=a.hold,
+                effort=a.effort,
             )
             print(relay.ticket(home, key) if a.defer else key)
             return

@@ -1,0 +1,62 @@
+[
+  {
+    "receipt": "d6bad833a29f0877bdbdec8d9a925e0314e5354e663396aeaedbadefbfb90b41",
+    "seed": 1181,
+    "goal": "minimize",
+    "loss": 0.09277079999446869,
+    "batch": 32,
+    "pilot_seconds": 0.6050183977931738,
+    "actual_seconds": 0.5027115745469928,
+    "actual_vram_gib": 0.021484375
+  },
+  {
+    "receipt": "8941291586524b9f36dbaec1f65036e2a9fdd4bc00d24c686976c90abdb71ebf",
+    "seed": 1181,
+    "goal": "speed",
+    "loss": 0.1942388117313385,
+    "batch": 512,
+    "pilot_seconds": 0.6038286658003926,
+    "actual_seconds": 0.07865534909069538,
+    "actual_vram_gib": 0.0234375
+  },
+  {
+    "receipt": "a6efdb79e39788fb9f1ece9ea18517d86b7b0d023b4bbe50d4581914b411391a",
+    "seed": 181,
+    "goal": "minimize",
+    "loss": 0.12666018307209015,
+    "batch": 32,
+    "pilot_seconds": 0.6359153110533953,
+    "actual_seconds": 0.5209076823666692,
+    "actual_vram_gib": 0.021484375
+  },
+  {
+    "receipt": "b9d231522690edd2ca8778d0d1d0994532ff56ca2707375a3b1a7cd21c977948",
+    "seed": 181,
+    "goal": "speed",
+    "loss": 0.19565272331237793,
+    "batch": 512,
+    "pilot_seconds": 1.067785789258778,
+    "actual_seconds": 0.07313222158700228,
+    "actual_vram_gib": 0.0234375
+  },
+  {
+    "receipt": "6c57046aa2422aac5e646c751c3c96fe40800bd18a4700ea12ae201bd8c39d6d",
+    "seed": 739,
+    "goal": "minimize",
+    "loss": 0.11388713121414185,
+    "batch": 32,
+    "pilot_seconds": 0.6007835464552045,
+    "actual_seconds": 0.4965170072391629,
+    "actual_vram_gib": 0.021484375
+  },
+  {
+    "receipt": "c9dbea457c68258f4b3d011bacd7fee6b34fb5758ed6b62ef91548221c727527",
+    "seed": 739,
+    "goal": "speed",
+    "loss": 0.2136106938123703,
+    "batch": 512,
+    "pilot_seconds": 0.6000571027398109,
+    "actual_seconds": 0.07446739450097084,
+    "actual_vram_gib": 0.0234375
+  }
+]

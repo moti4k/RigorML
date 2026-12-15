@@ -6,6 +6,7 @@ from pathlib import Path
 from time import monotonic
 
 from .. import fieldwork
+from ..arena.budget import allocation
 from . import book, market, sources
 from .seal import encode, load, publish, save, sha, source
 
@@ -21,7 +22,7 @@ DOMAINS = dict(
 POLICIES = ("adaptive", "strong", "uniform", "random")
 
 
-def plan(card, data="ready", *, policy="adaptive", review=True):
+def plan(card, data="ready", *, policy="adaptive", review=True, effort="card", fit_workers=1):
     """No network. Only a public topic should be reused outside this private directory."""
     if not isinstance(card, dict) or card.get("domain") not in DOMAINS or policy not in POLICIES:
         raise ValueError("Check domain and offline policy")
@@ -62,6 +63,7 @@ def plan(card, data="ready", *, policy="adaptive", review=True):
         domain=domain,
         policy=policy,
         review=review,
+        effort=allocation(card, policy, effort, fit_workers),
         data_review=sources.plan(card),
         unit=card["unit"],
         known_at=card["known_at"],
@@ -107,8 +109,8 @@ def progress(root, stage, index=0):
     publish(root / "progress.json", encode(dict(stage=stage, session=index)))
 
 
-def freeze(root, path, card, *, policy="adaptive", review=True):
-    spec = plan(card, policy=policy, review=review)
+def freeze(root, path, card, *, policy="adaptive", review=True, effort="card", fit_workers=1):
+    spec = plan(card, policy=policy, review=review, effort=effort, fit_workers=fit_workers)
     spec["data_review"] = sources.plan(card, sources.names(path))
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     progress(root, "prepare")
@@ -118,7 +120,7 @@ def freeze(root, path, card, *, policy="adaptive", review=True):
     start = monotonic()
     if card["domain"] == "market":
         choice = market.freeze(
-            root, path, card["contract"], lambda stage, i: progress(root, stage, i), start + card["seconds"]
+            root, path, card["contract"], lambda stage, i: progress(root, stage, i), start + card["seconds"], effort=effort
         )
         rank = choice["development"]
         eligible = [
@@ -135,7 +137,7 @@ def freeze(root, path, card, *, policy="adaptive", review=True):
         from ..arena import workflow
 
         progress(root, "search")
-        ticket = workflow.freeze(root / "arena", path, card, policy=policy)
+        ticket = workflow.freeze(root / "arena", path, card, policy=policy, effort=effort, fit_workers=fit_workers)
         detail = load(root / "arena/decision.json", ticket)
         if detail["over_budget"]:
             raise TimeoutError("Search over budget. Held-out scores remain closed.")
@@ -152,6 +154,7 @@ def freeze(root, path, card, *, policy="adaptive", review=True):
             plan=spec_sha,
             card=card,
             source=code,
+            effort=spec["effort"],
             seconds=seconds,
             **outcome,
         ),
@@ -200,7 +203,7 @@ def verify(root, path, card, expect):
                 raise ValueError("Changed frozen actions")
             c = card["contract"]
             replay = market.freeze(
-                root, path, c, lambda *_: None, monotonic() + card["seconds"], replay=True
+                root, path, c, lambda *_: None, monotonic() + card["seconds"], replay=True, effort=spec["effort"]["mode"]
             )
             if encode(replay) != encode(choice["detail"]):
                 raise ValueError("Market refit changed")

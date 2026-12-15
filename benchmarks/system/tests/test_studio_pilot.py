@@ -121,7 +121,7 @@ class PilotTest(unittest.TestCase):
             self.assertEqual(archive["check"]["covered"], 3)
             if file == "quality.json":
                 self.assertEqual(
-                    archive["pilot_sha256"], sha256(Path(pilot.__file__).read_bytes()).hexdigest()
+                    archive["pilot_sha256"], sha256((folder / "archive/pilot-b51ad52.txt").read_bytes()).hexdigest()
                 )
             wins = sum(
                 item["validation"] < item["alternatives"]["64"]["loss"]

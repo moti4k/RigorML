@@ -181,11 +181,19 @@ class Fold:
             return predict(d, self.enc, fit, rows)
         x = self.features(r)
         # Fix the feature count to the training support even if a future batch adds unseen codes.
-        live = np.asarray(x[fit].getnnz(axis=0)).ravel() > 0 if r.model in ("user", "forest") else np.ones(x.shape[1], dtype=bool)
+        live = np.asarray(x[fit].getnnz(axis=0)).ravel() > 0 if r.model in ("user", "forest", "deep_forest") else np.ones(x.shape[1], dtype=bool)
         if not live.all():
             x = x[:, live] if live.any() else sparse.csr_matrix((x.shape[0], 1))
         clf, seed = d.width > 1, d.spec.seed
-        if r.model == "boost":
+        if r.model == "slow_boost":
+            estimator = (HistGradientBoostingClassifier if clf else HistGradientBoostingRegressor)(
+                max_iter=160, learning_rate=.045, max_leaf_nodes=31, min_samples_leaf=12,
+                l2_regularization=1.5, early_stopping=False, random_state=seed)
+            x = dense(x)
+        elif r.model == "deep_forest":
+            estimator = (ExtraTreesClassifier if clf else ExtraTreesRegressor)(
+                n_estimators=256, min_samples_leaf=1, max_features="sqrt", random_state=seed, n_jobs=1)
+        elif r.model == "boost":
             x = dense(x)
             estimator = (HistGradientBoostingClassifier if clf else HistGradientBoostingRegressor)(
                 max_iter=64, learning_rate=.1, max_leaf_nodes=15, min_samples_leaf=8,

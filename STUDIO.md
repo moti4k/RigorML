@@ -65,6 +65,19 @@ For a depth card, inspect the locked rule, matched opportunities, missing histor
 
 ## Schedule local training
 
+**Search depth** controls the experiments within a task. **Worker mode** controls shared capacity. For example, run a long Quality experiment in the background on a laptop, or several Fast experiments concurrently on a server.
+
+```bash
+python -m rigorml studio enqueue train.csv card.json --auto --name "Weekly demand" --threads 3 --ram 5 --hold
+python -m rigorml studio serve --work
+```
+
+Open **Queue** and choose **Fast**, **Card** or **Quality**, then press **Release**. From a second terminal use `python -m rigorml studio queue quality JOB_ID` and `python -m rigorml studio queue release JOB_ID`. To skip the hold, enqueue with `--effort quality`. This changes neither the card's seconds nor its proposal cap. See the [allocation table](AUTO.md#choose-the-search-depth) for the minimum number of trials. Modes are locked on active jobs, remote tickets and custom programs.
+
+For Quality inner folds, Studio uses the smallest of three, requested threads, and one process per 1.25 GiB requested RAM, with a minimum of one. This is a conservative concurrency heuristic. Measure the actual memory high-water mark with your data. A change discards stale time estimates. History matching includes the effort profile. Model verification and ordinary branches run separately from the parallel folds.
+
+### Set worker capacity
+
 ```bash
 python -m rigorml studio config --mode balanced --reserve-gib 20
 python -m rigorml studio enqueue train.csv card.json --name "Weekly demand" --ram 3 --scratch 1
@@ -135,6 +148,16 @@ To adapt your own trusted CPU trainer, call `ml_system.studio.pilot.fit(prepare,
 - Costs cover the pilot and training loop. Data loading outside the call and unrelated work are separate. A cold first step is measured once. Later timings estimate the remaining steps. Selection requires 20% extra forecast time and 20% RSS headroom. It stops probing larger batches if a sample loses memory headroom.
 - The limit uses the smaller of the requested RAM and Studio reservation. In a standalone run pass `ram_gib` explicitly. The current process and observed descendants count toward RSS. Shared pages may be counted twice, and short peaks can be missed. GPU memory is outside this helper.
 - Checks are cooperative. RAM is sampled between steps and about every 40 ms. A reached deadline or excess peak raises `pilot.BudgetExceeded` at a boundary. A long step can overrun before it returns. Use a checkpoint handler or an OS-level limit for stronger protection. No other processes are signaled. Existing uninstrumented programs keep the usual admission behavior.
+
+### Single-GPU pilot
+
+For PyTorch on one NVIDIA GPU, opt in with `cuda=True` in `pilot.fit` and request `--vram` from Studio. Install the relevant PyTorch build in your trainer environment. The following example uses scikit-learn and PyTorch. Replace the output path on each run.
+
+```bash
+python -m rigorml studio run --name "GPU validation" --ram 4 --vram 2 --threads 2 --steps 40 -- python -m examples.studio.gpu_digits .rigorml-runs/digits-gpu 181 minimize
+```
+
+Use `speed` for a matched throughput control. Studio writes the receipt to the private job log. The pilot synchronizes CUDA at step boundaries and tracks PyTorch's peak reserved memory. It applies a 20% margin for admission to the full fit. It stops between steps if a reservation is exceeded. Other GPU allocations, driver context and an allocation failure inside a step are outside this cooperative check. A GPU request does not convert CPU models to CUDA. See [measurements](benchmarks/system/auto/effort/README.md).
 
 ## Storage, recovery and remote access
 
@@ -213,3 +236,16 @@ python -m rigorml studio relay collect TICKET --peer lab --checkout /opt/rigorml
 After a lost acknowledgement reuse the ticket. SQLite records the release once. Retries preserve a later manual hold. If a worker stops during training, check the interrupted job on the compute node. A new ticket means a separate run. A successful collection checks the remote data digest and the choice, summary and report hashes. It saves four private files including the completion stamp. A conflicting local file stops the copy. Source data, model weights, training logs and linked nested reports remain on the host. A full numerical refit still requires the remote project.
 
 Use only a trusted login, registered host key, reviewed checkout and private output folder. Browser requests cannot pass an SSH destination or command. The controller does not install agents, purchase compute or migrate workloads between machines. We verified a Mac controller and Linux worker by dropping the SSH response after its first byte, retrying the same release and collecting identical results twice. Only one job was recorded.
+
+### Choose between two ready machines
+
+Register the same input and card with `enqueue --auto --defer` on both hosts. Use matching code and search depth, with hardware requests appropriate for each host. Start one worker per queue as above. Keep both tickets. Issue the following command on the controller, replacing paths, SSH alias and tickets.
+
+```bash
+python -m rigorml studio --home /private/local route LOCAL_TICKET PEER_TICKET --peer lab \
+  --checkout /opt/rigorml --python /opt/env/bin/python --remote-home /private/queue
+```
+
+The controller checks the input digests, search settings and core source files. Keep package versions aligned. A worker must have a recent heartbeat, free resources and an unpaused queue. A shorter queue takes priority. With equal queues, measured duration breaks ties when both estimates exist. Otherwise more fold workers take priority, then the peer to keep the local computer free. Placement is an admission estimate. The worker checks capacity again at launch.
+
+The controller saves the assignment before sending a release. A local launch waits for the peer to confirm that its copy is parked. If the reply is lost, repeat the identical command with the same tickets. Check the returned ticket on the selected host. A parked copy remains held. Do not register duplicates or delete either queue during recovery. Use the existing relay commands to collect a remote result. Routing schedules a single job on one machine. It does not move data or split one model across hosts.

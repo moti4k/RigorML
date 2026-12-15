@@ -1,4 +1,4 @@
-"""Opt-in CPU batch probes inside a trusted foreground trainer.
+"""Opt-in CPU and single-device CUDA batch probes inside a trusted foreground trainer.
 
 A step is a fixed amount of work, for example one epoch, for every batch.
 The callback must create fresh state. Checks are cooperative, between steps.
@@ -120,15 +120,44 @@ def save(report):
             tmp.unlink(missing_ok=True)
 
 
-def _train(factory, batch, steps, probes, deadline, memory, goal="speed"):
+class CudaProbe:
+    """Count PyTorch allocator reservations on the single device assigned by Studio."""
+
+    def __init__(self):
+        self.limit = positive(float(os.environ.get("RIGORML_VRAM_GIB", "0")), "Studio VRAM")
+        import torch
+        if torch.cuda.device_count() != 1:
+            raise ValueError("A CUDA pilot needs exactly one visible GPU")
+        self.device = torch.cuda
+
+    def begin(self):
+        self.device.synchronize()
+        self.device.empty_cache()
+        self.device.reset_peak_memory_stats()
+
+    def check(self):
+        self.device.synchronize()
+        peak = self.device.max_memory_reserved() / GIB
+        if peak > self.limit:
+            raise BudgetExceeded("PyTorch reservations exceeded the VRAM request")
+        return peak
+
+
+def _train(factory, batch, steps, probes, deadline, memory, goal="speed", gpu=None):
+    if gpu:
+        gpu.begin()
     count = probes or steps
     start = time.monotonic()
     with Watch(deadline, memory) as watch:
         step = factory(batch, bool(probes))
+        if gpu:
+            gpu.check()
         watch.check(sample=True)
         for i in range(count):
             watch.check()
             answer = step(i + 1)
+            if gpu:
+                peak = gpu.check()
             watch.sample(children=False)
             watch.check()
             if i == 0:
@@ -145,6 +174,10 @@ def _train(factory, batch, steps, probes, deadline, memory, goal="speed"):
             observed_seconds=elapsed,
             observed_gib=watch.peak,
         )
+        if gpu:
+            if peak <= 0:
+                raise ValueError("No CUDA allocations measured in the trainer")
+            item.update(observed_vram_gib=peak, vram_gib=peak * 1.2)
         if goal != "speed":
             if isinstance(answer, (bool, str)) or not math.isfinite(float(answer)):
                 raise ValueError("Return a finite development score at each probe")
@@ -153,7 +186,7 @@ def _train(factory, batch, steps, probes, deadline, memory, goal="speed"):
     return answer, elapsed, watch.peak
 
 
-def fit(factory, batches, *, steps, seconds, goal, tolerance=0.0, ram_gib=None, probe_steps=3):
+def fit(factory, batches, *, steps, seconds, goal, tolerance=0.0, ram_gib=None, probe_steps=3, cuda=False):
     """Return (last_step_result, report). Use speed only for interchangeable batches.
 
     factory(batch_size, probing) returns step(one_based_index). Use a new model and
@@ -178,6 +211,7 @@ def fit(factory, batches, *, steps, seconds, goal, tolerance=0.0, ram_gib=None, 
         cap = positive(float(reservation), "Studio RAM")
         ram_gib = cap if ram_gib is None else min(positive(ram_gib, "RAM"), cap)
     memory = positive(ram_gib, "RAM")
+    gpu = CudaProbe() if cuda else None
     started = time.monotonic()
     deadline = started + positive(seconds, "seconds")
     report = dict(
@@ -190,15 +224,18 @@ def fit(factory, batches, *, steps, seconds, goal, tolerance=0.0, ram_gib=None, 
         tolerance=tolerance,
     )
     try:
+        if gpu:
+            report["vram_limit_gib"] = gpu.limit
         for batch in sorted(batches):
-            item = _train(factory, batch, steps, probe_steps, deadline, memory, goal)
+            item = _train(factory, batch, steps, probe_steps, deadline, memory, goal, gpu)
             report["probes"].append(item)
             save(report)
-            if item["ram_gib"] > memory:
+            if item["ram_gib"] > memory or (gpu and item["vram_gib"] > gpu.limit):
                 # A higher batch may fit in an unusual trainer, but the next allocation has no margin.
                 break
         selected = choice(
-            report["probes"], deadline - time.monotonic(), memory, goal=goal, tolerance=tolerance
+            [p for p in report["probes"] if not gpu or p["vram_gib"] <= gpu.limit],
+            deadline - time.monotonic(), memory, goal=goal, tolerance=tolerance
         )
         report.update(
             state="training",
@@ -207,8 +244,12 @@ def fit(factory, batches, *, steps, seconds, goal, tolerance=0.0, ram_gib=None, 
             ram_gib=selected["ram_gib"],
             pilot_seconds=time.monotonic() - started,
         )
+        if gpu:
+            report["vram_gib"] = selected["vram_gib"]
         save(report)
-        result, elapsed, peak = _train(factory, selected["batch"], steps, 0, deadline, memory)
+        result, elapsed, peak = _train(factory, selected["batch"], steps, 0, deadline, memory, gpu=gpu)
+        if gpu:
+            report["actual_vram_gib"] = gpu.check()
         report.update(state="done", actual_seconds=elapsed, actual_gib=peak)
         save(report)
         return result, report
@@ -234,6 +275,10 @@ def public(path):
         keys = ["batch", "seconds", "ram_gib", "pilot_seconds"]
         if state == "done":
             keys.extend(("actual_seconds", "actual_gib"))
+        if "vram_gib" in raw:
+            keys.extend(("vram_gib", "vram_limit_gib"))
+            if state == "done":
+                keys.append("actual_vram_gib")
         return {k: positive(raw[k], k) for k in keys}
     except (TypeError, KeyError, ValueError, OSError, RecursionError):
         return None

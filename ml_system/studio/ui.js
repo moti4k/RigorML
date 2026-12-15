@@ -215,6 +215,7 @@ function filtered() {
         j.data.metric,
         j.data.choice,
         j.policy,
+        j.effort?.mode,
         ...(j.data.series || []).map((s) => s.metric),
       ].some((v) =>
         String(v || "")
@@ -250,7 +251,7 @@ function rowsView() {
           : p
             ? stageName(p.stage) + " · " + p.step + (d.steps ? "/" + d.steps : "")
             : stageName(d.stage) || reason(j);
-      return `<tr data-row="${j.id}"><td>${linkRun(j)}<small>${time(j.started || j.created, true)} · ${esc(j.policy || t("Script", "Скрипт"))}</small></td><td>${badge(j)}</td><td>${esc(stage || "—")}</td><td>${esc(d.metric || p?.metric || "—")}</td><td>${f(d.audit?.selected ?? d.project?.score ?? p?.value ?? d.selected, 5)}</td><td>${duration(elapsed(j))}</td><td>${j.peak ? f(j.peak * 1024, 0) + " MiB" : "—"}</td><td>${icon("chevron-right")}</td></tr>`;
+      return `<tr data-row="${j.id}"><td>${linkRun(j)}<small>${time(j.started || j.created, true)} · ${esc(j.policy || t("Script", "Скрипт"))}${j.effort ? " · " + depthName(j.effort.mode) : ""}</small></td><td>${badge(j)}</td><td>${esc(stage || "—")}</td><td>${esc(d.metric || p?.metric || "—")}</td><td>${f(d.audit?.selected ?? d.project?.score ?? p?.value ?? d.selected, 5)}</td><td>${duration(elapsed(j))}</td><td>${j.peak ? f(j.peak * 1024, 0) + " MiB" : "—"}</td><td>${icon("chevron-right")}</td></tr>`;
     })
     .join("");
   html(
@@ -269,6 +270,7 @@ function inspection(j) {
   const title = `<div class="pad">${line(`<h2 id="jobTitle">${esc(j.label)}</h2>`, badge(j))}<small>${esc([d.domain, d.split, d.metric, j.policy, stageName(d.stage)].filter(Boolean).join(" · ") || j.id)}</small></div>`;
   let body = "";
   if (reason(j)) body += `<div class="notice">${icon("info")}${esc(reason(j))}${actions(j)}</div>`;
+  body += depthDetails(j);
   body += projectDetails(d);
   if (d.audit) {
     body += `<h3>${t("Held-out audit", "Отложенная проверка")} · ${d.layout.audit.units} ${t("units", "групп")}</h3>
@@ -353,6 +355,12 @@ function inspection(j) {
             [t("Time spent on probes", "Время проб"), f(j.batch_plan.pilot_seconds, 2) + " s"],
             [t("Predicted fit time", "Прогноз обучения"), f(j.batch_plan.seconds, 2) + " s"],
             [t("Expected RAM with headroom", "Прогноз RAM с запасом"), gb(j.batch_plan.ram_gib, 3)],
+            ...(Number.isFinite(j.batch_plan.vram_gib)
+              ? [[t("Estimated VRAM with headroom", "Прогноз VRAM с запасом"), gb(j.batch_plan.vram_gib, 3)]]
+              : []),
+            ...(Number.isFinite(j.batch_plan.actual_vram_gib)
+              ? [[t("PyTorch peak reserved", "Пик резервов PyTorch"), gb(j.batch_plan.actual_vram_gib, 3)]]
+              : []),
             ...(Number.isFinite(j.batch_plan.actual_seconds)
               ? [
                   [t("Actual fit time", "Фактическое обучение"), f(j.batch_plan.actual_seconds, 2) + " s"],
@@ -842,6 +850,8 @@ $("export").onclick = () => {
     reported(j)?.stage,
     reported(j)?.step,
     reported(j)?.value,
+    j.effort?.mode,
+    j.effort?.workers,
   ]);
   const quote = (x) =>
     '"' +
@@ -849,7 +859,7 @@ $("export").onclick = () => {
     String(x ?? "").replaceAll('"', '""') +
     '"';
   const csv = [
-    "id,label,status,metric,development,audit,gain,comparison_group,policy,seconds,peak_gib,queue_priority,reason,trainer_stage,trainer_step,trainer_value",
+    "id,label,status,metric,development,audit,gain,comparison_group,policy,seconds,peak_gib,queue_priority,reason,trainer_stage,trainer_step,trainer_value,effort,fold_workers",
     ...rows.map((r) => r.map(quote).join(",")),
   ].join("\r\n");
   const url = URL.createObjectURL(new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }));

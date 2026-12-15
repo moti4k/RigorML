@@ -54,7 +54,11 @@ def decide(models, x, fee):
     q = x.queue.to_numpy()
     sides = dict(flat=np.zeros(len(q)), queue=np.sign(q) * (np.abs(q) >= 0.6))
     sides["opposite"] = -sides["queue"]
-    forecasts = {name: m.predict(x.iloc[:, :4] if name == "linear" else x) for name, m in models.items()}
+    windows = [models] if isinstance(models, dict) else models
+    forecasts = {
+        name: np.mean([w[name].predict(x.iloc[:, :4] if name == "linear" else x) for w in windows], axis=0)
+        for name in windows[0]
+    }
     forecasts["average"] = 0.5 * (forecasts["tree"] + forecasts["flow"])
     for name, p in forecasts.items():
         if not np.isfinite(p).all():
@@ -143,11 +147,14 @@ def archive(root, saved, mode):
                 raise ValueError("Replay diverged from frozen actions")
 
 
-def freeze(root, path, cfg, notify, until, *, replay=False):
+def freeze(root, path, cfg, notify, until, *, replay=False, effort="card"):
     """Run on training and development labels only. Persist all actions before grading."""
     check(cfg)
     n = cfg["fit_sessions"]
+    if effort not in ("card", "quality") or (effort == "quality" and n < 2):
+        raise ValueError("Use card or quality with multiple training sessions")
     stop = n + cfg["check_sessions"]
+    windows = []
     features, targets, training, checks, hashes = [], [], [], [], []
     models = None
     actions = {}
@@ -170,7 +177,17 @@ def freeze(root, path, cfg, notify, until, *, replay=False):
             if models is None:
                 x = pd.concat(features, ignore_index=True)
                 y = np.concatenate(targets)
-                models = fit(x, y, cfg["seed"])
+                models = []
+                starts = sorted({0, n // 3, 2 * n // 3}) if effort == "quality" else [0]
+                for first in starts:
+                    yy = np.concatenate(targets[first:])
+                    usable = len(yy) >= 100 and len(np.unique(yy)) >= 2
+                    windows.append(dict(first=first, sessions=n-first, rows=len(yy), trained=usable))
+                    if first and not usable:
+                        continue
+                    if monotonic() >= until:
+                        raise TimeoutError("Insufficient time to freeze all market windows")
+                    models.append(fit(pd.concat(features[first:], ignore_index=True), yy, cfg["seed"]))
             sides = decide(models, clock.features, cfg["fee_bps"])
             if i < stop:
                 checks.append(compare(clock, sides))
@@ -187,6 +204,7 @@ def freeze(root, path, cfg, notify, until, *, replay=False):
     result = select(checks, cfg)
     result.update(
         training=training,
+        windows=windows,
         forecasts=hashes,
         features=list(x.columns),
         fit_rows=len(y),

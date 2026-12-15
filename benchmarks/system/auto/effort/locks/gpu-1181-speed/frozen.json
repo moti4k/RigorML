@@ -1,0 +1,57 @@
+{
+  "audit": "4991fc6782692cc7b665fd6d84b70ba75379a406e6dff495af282bd68be6f708",
+  "data": "9f578524b6cec1fc800cc52dfc87ebe56264983d490aa72a4bd928ba2570ec77",
+  "goal": "speed",
+  "logits": "874a2414e7e3f8c92ecec115f5b3f08b79c2d45d1bdffc46881c8639bf3c744c",
+  "pilot": "e63dcb76f2d2a1e8fca436e71430e3cb37b1137aba651a8e8fb2a07b2a36ef8a",
+  "report": {
+    "actual_gib": 1.1186790466308594,
+    "actual_seconds": 0.07865534909069538,
+    "actual_vram_gib": 0.0234375,
+    "batch": 512,
+    "goal": "speed",
+    "limit_gib": 4.0,
+    "pilot_seconds": 0.6038286658003926,
+    "probe_steps": 5,
+    "probes": [
+      {
+        "batch": 32,
+        "observed_gib": 1.1178779602050781,
+        "observed_seconds": 0.5434468127787113,
+        "observed_vram_gib": 0.021484375,
+        "ram_gib": 1.3414535522460938,
+        "seconds": 1.0068209313321859,
+        "vram_gib": 0.02578125
+      },
+      {
+        "batch": 128,
+        "observed_gib": 1.1182403564453125,
+        "observed_seconds": 0.03524627350270748,
+        "observed_vram_gib": 0.021484375,
+        "ram_gib": 1.341888427734375,
+        "seconds": 0.15288933226838708,
+        "vram_gib": 0.02578125
+      },
+      {
+        "batch": 512,
+        "observed_gib": 1.11846923828125,
+        "observed_seconds": 0.024613025598227978,
+        "observed_vram_gib": 0.0234375,
+        "ram_gib": 1.3421630859375,
+        "seconds": 0.06940127350389957,
+        "vram_gib": 0.028124999999999997
+      }
+    ],
+    "ram_gib": 1.3421630859375,
+    "seconds": 0.06940127350389957,
+    "state": "done",
+    "steps": 40,
+    "tolerance": 0.0,
+    "vram_gib": 0.028124999999999997,
+    "vram_limit_gib": 2.0
+  },
+  "seed": 1181,
+  "source": "5e6daec2a32a36f1ff91fe8e4eeb0b9ee3b4fd7c2099726d53bb34aacc02139f",
+  "validation": 0.23929284512996674,
+  "version": "2.8.0+cu128"
+}

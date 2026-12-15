@@ -51,7 +51,7 @@ def branches(s, policy, seed, nominations):
     return groups
 
 
-def choose(groups, tried, policy):
+def choose(groups, tried, policy, *, quality=False):
     available = [k for k in groups if groups[k]]
     seen = {t["branch"] for t in tried}
     for b in available:
@@ -64,7 +64,7 @@ def choose(groups, tried, policy):
             gain = sum(np.clip(r["gain_vs_parent"] or 0., -.25, .25) for r in rows if r["different"])
             cost = sum(r["seconds"] for r in rows)/max(.001, sum(r["seconds"] for r in tried))
             novel = sum(r["different"] for r in rows)/len(rows)
-            return gain/(len(rows)+1)+.04/(1+len(rows))**.5+.01*novel-.01*cost
+            return gain/(len(rows)+1)+.04/(1+len(rows))**.5+.01*novel-(0. if quality else .01*cost)
         return max(available, key=utility)
     return min(available, key=lambda b: sum(t["branch"] == b for t in tried))
 
@@ -129,7 +129,7 @@ def lesson(bank, trial):
 
 
 def run(bank, *, policy="adaptive", trials=5, random=0, guard=True, nominations=None,
-        budget=300., overhead=0., until=None, purpose="production"):
+        budget=300., overhead=0., until=None, purpose="production", quality=False):
     """Never use audit outcomes for selection or report an unfinished trial as on budget."""
     if policy not in POLICIES or not 0 <= trials <= 12 or not np.isfinite(budget) or budget <= 0:
         raise ValueError("Invalid policy, trial cap or budget")
@@ -178,7 +178,7 @@ def run(bank, *, policy="adaptive", trials=5, random=0, guard=True, nominations=
         sources["transfer-specialist"] = ["benchmarks/system/arena16/extra/",
                                            "Cross-family follow-up. Count every fit and retain failed transfers."]
     limit = min(trials, sum(map(len, groups.values()))+transfer) if policy != "strong" else 0
-    tests = max(1, 4*limit+len(launch))
+    tests = max(1, 4*limit+len(launch)+int(quality))
     while len(tested) < limit and (any(groups.values()) or transfer):
         if elapsed() >= cutoff:
             timed_out.extend(k for ids in groups.values() for k in ids)
@@ -188,7 +188,7 @@ def run(bank, *, policy="adaptive", trials=5, random=0, guard=True, nominations=
         if transfer and (len(tested) == limit-1 or not any(groups.values())):
             branch, key, transfer = "transfer", "transfer-specialist", 0
         else:
-            branch = choose(groups, tested, policy)
+            branch = choose(groups, tested, policy, quality=quality)
             key = groups[branch].pop(0)
         base, recipe, why = s["menu"][key]
         if base not in launch:

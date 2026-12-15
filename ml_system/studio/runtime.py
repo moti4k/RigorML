@@ -14,6 +14,7 @@ import uuid
 
 import psutil
 
+from ..arena import budget
 from .probe import sample, tree
 from . import insights, schedule
 
@@ -114,10 +115,33 @@ def dbdir(home):
     return home
 
 
+def set_depth(spec, config, mode):
+    workers = 1
+    if mode == "quality" and config["domain"] != "market":
+        # Conservative concurrency ceiling, not a measured model footprint.
+        workers = max(1, min(3, spec["threads"], int(spec["ram"] / 1.25)))
+    spec["effort"] = budget.allocation(config, spec["policy"], mode, workers)
+    spec["modes"] = budget.options(config, spec["policy"])
+
+
 def arrange(home, key, action):
     """Only queued Arena runs can move. A simultaneous claim takes precedence."""
     with connect(home) as db:
         db.execute("BEGIN IMMEDIATE")
+        if action in budget.MODES:
+            row = db.execute(
+                "SELECT spec FROM jobs WHERE id=? AND status='queued' AND kind='arena'", (key,)
+            ).fetchone()
+            if not row:
+                raise ValueError("Only queued Arena runs can change depth")
+            spec = json.loads(row[0])
+            card = home / key / "card.json"
+            if spec.get("relay") or not card.is_file() or fingerprint(card) != spec["card"]:
+                raise ValueError("Cannot change a relay ticket or modified run")
+            set_depth(spec, json.loads(card.read_bytes()), action)
+            spec.pop("estimate", None)
+            db.execute("UPDATE jobs SET spec=?,note='' WHERE id=?", (json.dumps(spec), key))
+            return
         change = {
             "first": "priority=(SELECT COALESCE(MAX(priority),0)+1 FROM jobs WHERE status='queued')",
             "hold": "held=1",
@@ -127,6 +151,8 @@ def arrange(home, key, action):
             raise ValueError("Invalid queue action")
         if action == "release":
             prior = db.execute("SELECT spec FROM jobs WHERE id=? AND status='queued'", (key,)).fetchone()
+            if prior and json.loads(prior[0]).get("relay") in ("pending", "parked"):
+                raise ValueError("This ticket is reserved by a placement")
             if prior and json.loads(prior[0]).get("relay") == "waiting":
                 spec = json.loads(prior[0])
                 spec["relay"] = "sent"
@@ -177,6 +203,8 @@ def register(
     automatic=False,
     hourly_usd=None,
     defer=False,
+    hold=False,
+    effort="card",
 ):
     key = uuid.uuid4().hex[:12]
     folder = home / key
@@ -184,6 +212,8 @@ def register(
         raise ValueError("Supply a label of 1–96 characters")
     kind = "command" if csv is None else "arena"
     spec = dict(resources)
+    if kind == "command" and (hold or effort != "card"):
+        raise ValueError("Trainer settings belong to the custom command")
     if defer:
         if not automatic or kind != "arena":
             raise ValueError("Remote tickets require a registered auto project")
@@ -224,6 +254,7 @@ def register(
         spec.update(
             csv=str(csv), digest=fingerprint(csv), policy=policy, library=library, card=fingerprint(card)
         )
+        set_depth(spec, config, effort)
         spec["input_bytes"] = csv.stat().st_size
         if memory:
             spec.update(history=fingerprint(memory), transfer=transfer)
@@ -238,7 +269,7 @@ def register(
             for r in prior
             if all(
                 json.loads(r["spec"]).get(k) == spec.get(k)
-                for k in ("digest", "card", "policy", "library", "history", "transfer", "threads", "auto")
+                for k in ("digest", "card", "policy", "library", "history", "transfer", "threads", "auto", "effort")
             )
         ]
         if matches:
@@ -262,7 +293,7 @@ def register(
                 owner.pid,
                 owner.create_time(),
                 json.dumps(spec),
-                int(defer),
+                int(defer or hold),
             ),
         )
     return key
@@ -368,6 +399,11 @@ def detail(folder, automatic=False):
             }
             for t in d["trials"]
         ]
+        extra = d.get("effort", {})
+        if extra.get("quality_trials"):
+            result["quality"] = {k: extra[k] for k in ("status", "fold_fits", "extra_seconds", "accepted")}
+            if extra.get("paired"):
+                result["quality"]["gain"] = extra["paired"]["gain"]
         result.update(
             stage="Frozen",
             check=d["check"],
@@ -490,6 +526,11 @@ def snapshot(home, host=None):
                 row["cost_usd"] = max(0, (j["ended"] or now) - j["started"]) * spec["hourly_usd"] / 3600
         row["held"] = bool(j["held"])
         row["policy"] = spec.get("policy")
+        if spec.get("relay") in ("pending", "parked"):
+            row["placement"] = spec["relay"]
+        if "effort" in spec:
+            row["effort"] = spec["effort"]
+            row["modes"] = [] if spec.get("relay") else spec["modes"]
         if spec.get("auto") and read(home / j["id"] / "card.json").get("domain") == "market":
             row["policy"] = "fixed"
         row["_gpu"] = j["gpu"]
@@ -559,7 +600,7 @@ def execute(home, key, command=None):
     env.update({k + "_NUM_THREADS": str(spec["threads"]) for k in ("OMP", "MKL", "OPENBLAS", "NUMEXPR")})
     env.update(CUDA_VISIBLE_DEVICES=j["gpu"] or "", RIGORML_METRICS=str(folder / "metrics.jsonl"))
     if j["kind"] == "command":
-        env.update(RIGORML_RAM_GIB=str(spec["ram"]), RIGORML_PILOT=str(folder / "batch-plan.json"))
+        env.update(RIGORML_VRAM_GIB=str(spec["vram"]), RIGORML_RAM_GIB=str(spec["ram"]), RIGORML_PILOT=str(folder / "batch-plan.json"))
     try:
         cwd = None
         if j["kind"] == "arena":
@@ -581,6 +622,9 @@ def execute(home, key, command=None):
                 "--policy",
                 spec["policy"],
             ]
+            if "effort" in spec:
+                depth = spec["effort"]
+                command.extend(["--effort", depth["mode"], "--fit-workers", str(depth["workers"])])
             if spec["library"]:
                 command.append("--library")
             if "history" in spec:

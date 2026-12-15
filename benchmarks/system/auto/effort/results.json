@@ -1,0 +1,1913 @@
+{
+  "cases": [
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 1.523297023,
+          "loss": 0.6030184625445312,
+          "seconds": 1.5224950844421983,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 1.401970092000001,
+          "loss": 0.6030184625445312,
+          "seconds": 1.4008275736123323,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 1.0270827660000001,
+          "loss": 0.6030184625445312,
+          "seconds": 1.0245903050526977,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 4.580390550999999,
+          "loss": 0.6030184625445312,
+          "seconds": 4.589351343922317,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "Hill_Valley_with_noise",
+      "rows": 243,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "invent-gain",
+          "cpu": 1.527559535,
+          "loss": 0.5814573651055842,
+          "seconds": 1.527050201781094,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "invent-gain",
+          "cpu": 1.3916438370000002,
+          "loss": 0.5814573651055842,
+          "seconds": 1.390407893806696,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.9990070700000002,
+          "loss": 0.6236104990686087,
+          "seconds": 0.9966672388836741,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "invent-gain",
+          "cpu": 3.9307219600000005,
+          "loss": 0.5814573651055842,
+          "seconds": 3.938522416166961,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "Hill_Valley_with_noise",
+      "rows": 243,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "invent-gain",
+          "cpu": 1.1647946790000008,
+          "loss": 0.010547624222818252,
+          "seconds": 1.1625589607283473,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "invent-gain",
+          "cpu": 1.066950196,
+          "loss": 0.010547624222818252,
+          "seconds": 1.0644693151116371,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.8677790540000001,
+          "loss": 0.01365913915741659,
+          "seconds": 0.8648311533033848,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "invent-gain",
+          "cpu": 2.428074861,
+          "loss": 0.010547624222818252,
+          "seconds": 2.4318084083497524,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "analcatdata_authorship",
+      "rows": 169,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 1.1465427029999997,
+          "loss": 0.01733304018965895,
+          "seconds": 1.1443664086982608,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 1.0598203689999999,
+          "loss": 0.01733304018965895,
+          "seconds": 1.0575735615566373,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.8511012869999999,
+          "loss": 0.01733304018965895,
+          "seconds": 0.8484895871952176,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 2.390387473,
+          "loss": 0.01733304018965895,
+          "seconds": 2.39325041603297,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "analcatdata_authorship",
+      "rows": 169,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "mean",
+          "cpu": 0.6360063210000001,
+          "loss": 1.1375532974739355,
+          "seconds": 0.6324461000040174,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "mean",
+          "cpu": 0.6021492999999998,
+          "loss": 1.1375532974739355,
+          "seconds": 0.5984035832807422,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 0.513483222,
+          "loss": 1.1375532974739355,
+          "seconds": 0.5093440096825361,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "mean",
+          "cpu": 1.478588054,
+          "loss": 1.1375532974739355,
+          "seconds": 1.4782694289460778,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "analcatdata_germangss",
+      "rows": 81,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "mean",
+          "cpu": 0.642730285,
+          "loss": 1.3151146884319904,
+          "seconds": 0.6397801171988249,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "mean",
+          "cpu": 0.6072005259999997,
+          "loss": 1.3151146884319904,
+          "seconds": 0.6038036262616515,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 0.5076325220000002,
+          "loss": 1.3151146884319904,
+          "seconds": 0.5046918103471398,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "mean",
+          "cpu": 1.4965275349999998,
+          "loss": 1.3151146884319904,
+          "seconds": 1.4979556305333972,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "analcatdata_germangss",
+      "rows": 76,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 1.628370285,
+          "loss": 0.24791629188263073,
+          "seconds": 1.628266477957368,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 1.3353105200000002,
+          "loss": 0.24791629188263073,
+          "seconds": 1.3325061881914735,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.5991714689999998,
+          "loss": 0.24791629188263073,
+          "seconds": 0.5957320230081677,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "boost",
+          "cpu": 3.813959692,
+          "loss": 0.24791629188263073,
+          "seconds": 3.8202880807220936,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "banana",
+      "rows": 1061,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "error-regime",
+          "cpu": 1.6029008050000002,
+          "loss": 0.24189594948388893,
+          "seconds": 1.6022481070831418,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 1.280179289,
+          "loss": 0.24364847373044046,
+          "seconds": 1.2779159853234887,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.5923134929999998,
+          "loss": 0.24364847373044046,
+          "seconds": 0.5886543300002813,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "oof-ensemble",
+          "cpu": 4.432695077,
+          "loss": 0.2358556090390872,
+          "seconds": 4.441234280355275,
+          "status": "accepted"
+        }
+      },
+      "metric": "log_loss",
+      "name": "banana",
+      "rows": 1060,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "mean",
+          "cpu": 0.36096708600000005,
+          "loss": 0.12028947326424419,
+          "seconds": 0.3562700357288122,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "mean",
+          "cpu": 0.3077911139999996,
+          "loss": 0.12028947326424419,
+          "seconds": 0.30309976916760206,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 0.216284017,
+          "loss": 0.12028947326424419,
+          "seconds": 0.21164841204881668,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "mean",
+          "cpu": 0.8030996100000003,
+          "loss": 0.12028947326424419,
+          "seconds": 0.799880807287991,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "congressional_voting_records",
+      "rows": 99,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "mean",
+          "cpu": 0.367367019,
+          "loss": 0.1818880972229398,
+          "seconds": 0.3630543304607272,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "mean",
+          "cpu": 0.3129006950000006,
+          "loss": 0.1818880972229398,
+          "seconds": 0.3081974433735013,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 0.22279521399999958,
+          "loss": 0.1818880972229398,
+          "seconds": 0.21787647996097803,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "mean",
+          "cpu": 0.8392941950000004,
+          "loss": 0.1818880972229398,
+          "seconds": 0.8368292739614844,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "congressional_voting_records",
+      "rows": 83,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 0.6250334979999996,
+          "loss": 0.5316123663699368,
+          "seconds": 0.6210065195336938,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 0.556136424,
+          "loss": 0.5316123663699368,
+          "seconds": 0.552186575718224,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.34048360700000035,
+          "loss": 0.5316123663699368,
+          "seconds": 0.33601483702659607,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "boost",
+          "cpu": 1.7718616770000004,
+          "loss": 0.5316123663699368,
+          "seconds": 1.7725693034008145,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "credit_approval_germany",
+      "rows": 200,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "mean",
+          "cpu": 0.6182989919999997,
+          "loss": 0.45748150390060116,
+          "seconds": 0.6143894717097282,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "mean",
+          "cpu": 0.5515118510000008,
+          "loss": 0.45748150390060116,
+          "seconds": 0.5474998112767935,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 0.3402086009999996,
+          "loss": 0.45748150390060116,
+          "seconds": 0.33578277193009853,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "oof-ensemble",
+          "cpu": 2.2634144529999993,
+          "loss": 0.4593123615123592,
+          "seconds": 2.265876295045018,
+          "status": "accepted"
+        }
+      },
+      "metric": "log_loss",
+      "name": "credit_approval_germany",
+      "rows": 200,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 0.2782149090000008,
+          "loss": 0.45394888965420255,
+          "seconds": 0.27300345432013273,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 0.24033484200000022,
+          "loss": 0.45394888965420255,
+          "seconds": 0.23512826766818762,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.15615289300000068,
+          "loss": 0.45394888965420255,
+          "seconds": 0.15099258162081242,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 0.7760953409999996,
+          "loss": 0.45394888965420255,
+          "seconds": 0.772784217260778,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "heart_disease_cleveland",
+      "rows": 61,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 0.2860237630000002,
+          "loss": 0.3665020921945143,
+          "seconds": 0.28086997102946043,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 0.24703763700000003,
+          "loss": 0.3665020921945143,
+          "seconds": 0.24169291835278273,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.16440987899999993,
+          "loss": 0.3665020921945143,
+          "seconds": 0.1589808976277709,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 0.7967248499999995,
+          "loss": 0.3665020921945143,
+          "seconds": 0.7933090319857001,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "heart_disease_cleveland",
+      "rows": 61,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "error-interaction",
+          "cpu": 1.6358393150000001,
+          "loss": 0.02143547711684961,
+          "seconds": 1.6348561504855752,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "error-interaction",
+          "cpu": 1.351393269999999,
+          "loss": 0.02143547711684961,
+          "seconds": 1.3494733264669776,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "error-interaction",
+          "cpu": 0.8498452669999992,
+          "loss": 0.02143547711684961,
+          "seconds": 0.8469010991975665,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "error-interaction",
+          "cpu": 3.4944519419999995,
+          "loss": 0.02143547711684961,
+          "seconds": 3.501422183588147,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "kr_vs_kp",
+      "rows": 640,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 1.5899653170000008,
+          "loss": 0.03582860029488095,
+          "seconds": 1.5903324577957392,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 1.3361611270000004,
+          "loss": 0.03582860029488095,
+          "seconds": 1.334428477101028,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.7951631080000006,
+          "loss": 0.03582860029488095,
+          "seconds": 0.7927746772766113,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "oof-ensemble",
+          "cpu": 3.2908027660000005,
+          "loss": 0.03378619547509457,
+          "seconds": 3.2978284480050206,
+          "status": "accepted"
+        }
+      },
+      "metric": "log_loss",
+      "name": "kr_vs_kp",
+      "rows": 640,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 2.8215117319999994,
+          "loss": 0.8403586076415935,
+          "seconds": 2.8258390026167035,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 2.640128678,
+          "loss": 0.8403586076415935,
+          "seconds": 2.6433170549571514,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 1.880245813000001,
+          "loss": 0.8403586076415935,
+          "seconds": 1.8816381515935063,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 11.693316325,
+          "loss": 0.8403586076415935,
+          "seconds": 11.727847893722355,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "led24",
+      "rows": 640,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 2.7593614330000005,
+          "loss": 0.8444969171731589,
+          "seconds": 2.762796471826732,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 2.6006101729999997,
+          "loss": 0.8444969171731589,
+          "seconds": 2.6040559401735663,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 1.8861014029999978,
+          "loss": 0.8444969171731589,
+          "seconds": 1.887433834373951,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 10.007775371000001,
+          "loss": 0.8444969171731589,
+          "seconds": 10.032468467950821,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "led24",
+      "rows": 640,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 0.3365358450000002,
+          "loss": 0.38219744157690966,
+          "seconds": 0.33171987906098366,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 0.3084341290000001,
+          "loss": 0.38219744157690966,
+          "seconds": 0.30368395522236824,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.1979620139999998,
+          "loss": 0.38219744157690966,
+          "seconds": 0.19294995721429586,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "boost",
+          "cpu": 0.9866976140000006,
+          "loss": 0.38219744157690966,
+          "seconds": 0.9847886459901929,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "monk2",
+      "rows": 123,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 0.4498811309999997,
+          "loss": 0.33515311931927544,
+          "seconds": 0.44554100651293993,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 0.39139865900000004,
+          "loss": 0.33515311931927544,
+          "seconds": 0.3871476072818041,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.26377236999999987,
+          "loss": 0.33515311931927544,
+          "seconds": 0.25926819257438183,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "boost",
+          "cpu": 1.0061545570000003,
+          "loss": 0.33515311931927544,
+          "seconds": 1.006365736015141,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "monk2",
+      "rows": 113,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 0.4480694300000003,
+          "loss": 0.7037470201593338,
+          "seconds": 0.4436205979436636,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 0.41914021499999876,
+          "loss": 0.7037470201593338,
+          "seconds": 0.4143474204465747,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.2072702460000002,
+          "loss": 0.7037470201593338,
+          "seconds": 0.20230338629335165,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "oof-ensemble",
+          "cpu": 1.8842980970000003,
+          "loss": 0.7166926821395411,
+          "seconds": 1.8851926969364285,
+          "status": "accepted"
+        }
+      },
+      "metric": "log_loss",
+      "name": "parity5+5",
+      "rows": 225,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 0.447627108999999,
+          "loss": 0.7139005732939911,
+          "seconds": 0.44324894063174725,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 0.41519355000000147,
+          "loss": 0.7139005732939911,
+          "seconds": 0.4100588243454695,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.21019413399999998,
+          "loss": 0.7139005732939911,
+          "seconds": 0.2049992997199297,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 1.591193079,
+          "loss": 0.7139005732939911,
+          "seconds": 1.5911516156047583,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "parity5+5",
+      "rows": 223,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 0.36054027600000005,
+          "loss": 0.6501044750932105,
+          "seconds": 0.35582072101533413,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 0.30467367099999976,
+          "loss": 0.6501044750932105,
+          "seconds": 0.30001018289476633,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.17569460600000042,
+          "loss": 0.6501044750932105,
+          "seconds": 0.17055579088628292,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 1.1180402409999992,
+          "loss": 0.6501044750932105,
+          "seconds": 1.1162633132189512,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "profb",
+      "rows": 135,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "mean",
+          "cpu": 0.4001292069999991,
+          "loss": 0.6401858809768688,
+          "seconds": 0.3955256547778845,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "mean",
+          "cpu": 0.34976336000000074,
+          "loss": 0.6401858809768688,
+          "seconds": 0.3452941467985511,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 0.21976319300000036,
+          "loss": 0.6401858809768688,
+          "seconds": 0.2150425063446164,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "mean",
+          "cpu": 1.1732262450000004,
+          "loss": 0.6401858809768688,
+          "seconds": 1.1715171542018652,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "profb",
+      "rows": 135,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "study-kernel+strong",
+          "cpu": 3.508305414999999,
+          "loss": 0.10621871960263823,
+          "seconds": 3.5121249686926603,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "study-kernel+strong",
+          "cpu": 2.6792982510000023,
+          "loss": 0.10621871960263823,
+          "seconds": 2.681075540371239,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "error-curve",
+          "cpu": 0.9372765009999995,
+          "loss": 0.11249956969896892,
+          "seconds": 0.9345843177288771,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "study-kernel+strong",
+          "cpu": 9.008697310999999,
+          "loss": 0.10621871960263823,
+          "seconds": 9.028596197254956,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "ring",
+      "rows": 1480,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "study-kernel+strong",
+          "cpu": 3.536915371000001,
+          "loss": 0.09730415862950471,
+          "seconds": 3.5409521302208304,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "study-kernel+strong",
+          "cpu": 2.6827359370000003,
+          "loss": 0.09730415862950471,
+          "seconds": 2.6845794236287475,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.9783052599999991,
+          "loss": 0.10984201482857055,
+          "seconds": 0.9760341206565499,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "study-kernel+strong",
+          "cpu": 9.019220202,
+          "loss": 0.09730415862950471,
+          "seconds": 9.038518548943102,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "ring",
+      "rows": 1480,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "mean",
+          "cpu": 0.5185888800000011,
+          "loss": 0.620341059956024,
+          "seconds": 0.5141499638557434,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "mean",
+          "cpu": 0.46912062100000007,
+          "loss": 0.620341059956024,
+          "seconds": 0.4647986302152276,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 0.38020782100000083,
+          "loss": 0.620341059956024,
+          "seconds": 0.375751038081944,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "oof-ensemble",
+          "cpu": 1.3632716869999992,
+          "loss": 0.4980645043008534,
+          "seconds": 1.3626628099009395,
+          "status": "accepted"
+        }
+      },
+      "metric": "log_loss",
+      "name": "spectf",
+      "rows": 74,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "mean",
+          "cpu": 0.5176513469999993,
+          "loss": 0.4150962740290134,
+          "seconds": 0.5132348742336035,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "mean",
+          "cpu": 0.47107955299999915,
+          "loss": 0.4150962740290134,
+          "seconds": 0.46677797846496105,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 0.3797336539999989,
+          "loss": 0.4150962740290134,
+          "seconds": 0.3754098378121853,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "oof-ensemble",
+          "cpu": 1.259493449999999,
+          "loss": 0.39658335006016027,
+          "seconds": 1.2579424874857068,
+          "status": "accepted"
+        }
+      },
+      "metric": "log_loss",
+      "name": "spectf",
+      "rows": 69,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 1.0856591590000004,
+          "loss": 0.20726357973469556,
+          "seconds": 1.0837828274816275,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 0.8923444299999979,
+          "loss": 0.20726357973469556,
+          "seconds": 0.8896107142791152,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.7038537799999993,
+          "loss": 0.20726357973469556,
+          "seconds": 0.7007772829383612,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "boost",
+          "cpu": 2.0119901129999995,
+          "loss": 0.20726357973469556,
+          "seconds": 2.013863912783563,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "tokyo1",
+      "rows": 192,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "mean",
+          "cpu": 1.141971817,
+          "loss": 0.13327913094261118,
+          "seconds": 1.1394682498648763,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "mean",
+          "cpu": 0.9048571870000011,
+          "loss": 0.13327913094261118,
+          "seconds": 0.9019046379253268,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 0.7002929910000013,
+          "loss": 0.13327913094261118,
+          "seconds": 0.696737022139132,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "mean",
+          "cpu": 2.046730458999999,
+          "loss": 0.13327913094261118,
+          "seconds": 2.04755796585232,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "tokyo1",
+      "rows": 192,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 2.772689247999999,
+          "loss": 0.05140750741516452,
+          "seconds": 2.7752747777849436,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 2.3498501219999994,
+          "loss": 0.05140750741516452,
+          "seconds": 2.3507404597476125,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.7879267359999993,
+          "loss": 0.05140750741516452,
+          "seconds": 0.7847957517951727,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 7.6329339130000005,
+          "loss": 0.05140750741516452,
+          "seconds": 7.652743021957576,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "twonorm",
+      "rows": 1480,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 2.6869926920000005,
+          "loss": 0.058165461945192315,
+          "seconds": 2.6885272171348333,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 2.316756774999998,
+          "loss": 0.058165461945192315,
+          "seconds": 2.3160500526428223,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.7903055489999993,
+          "loss": 0.058165461945192315,
+          "seconds": 0.7870448995381594,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 7.632645973999999,
+          "loss": 0.058165461945192315,
+          "seconds": 7.648204461671412,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "twonorm",
+      "rows": 1480,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 3.5469735369999995,
+          "loss": 0.4832941844861313,
+          "seconds": 3.5556146455928683,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 2.887610420999998,
+          "loss": 0.4832941844861313,
+          "seconds": 2.891758596524596,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 2.6371391519999996,
+          "loss": 0.4832941844861313,
+          "seconds": 2.6421331577003,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "oof-ensemble",
+          "cpu": 6.753460324999999,
+          "loss": 0.3936958916286502,
+          "seconds": 6.773825871758163,
+          "status": "accepted"
+        }
+      },
+      "metric": "log_loss",
+      "name": "vowel",
+      "rows": 198,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 3.5514296489999992,
+          "loss": 0.4236398313609145,
+          "seconds": 3.5571218617260456,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 2.8867342859999994,
+          "loss": 0.4236398313609145,
+          "seconds": 2.8910381784662604,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 2.6539849269999998,
+          "loss": 0.4236398313609145,
+          "seconds": 2.6582277845591307,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "oof-ensemble",
+          "cpu": 5.5085004170000005,
+          "loss": 0.3743341443733999,
+          "seconds": 5.522927903570235,
+          "status": "accepted"
+        }
+      },
+      "metric": "log_loss",
+      "name": "vowel",
+      "rows": 198,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "invent-gain",
+          "cpu": 2.963600348,
+          "loss": 0.2989912952563741,
+          "seconds": 2.969635824672878,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "invent-gain",
+          "cpu": 2.5784355959999985,
+          "loss": 0.2989912952563741,
+          "seconds": 2.5813780035823584,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 1.4987473139999992,
+          "loss": 0.32034390676798363,
+          "seconds": 1.4995153015479445,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "invent-gain",
+          "cpu": 8.743709104999997,
+          "loss": 0.2989912952563741,
+          "seconds": 8.767367653548717,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "waveform_21",
+      "rows": 1000,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "invent-gain",
+          "cpu": 2.973306492999999,
+          "loss": 0.2978918674779414,
+          "seconds": 2.9764107521623373,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "invent-gain",
+          "cpu": 2.5688371409999995,
+          "loss": 0.2978918674779414,
+          "seconds": 2.5719269402325153,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 1.4917806389999981,
+          "loss": 0.3009012312441789,
+          "seconds": 1.4914960842579603,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "invent-gain",
+          "cpu": 10.596917576000003,
+          "loss": 0.2978918674779414,
+          "seconds": 10.626825594343245,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "waveform_21",
+      "rows": 1000,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 0.47638853999999853,
+          "loss": 0.030708451117749808,
+          "seconds": 0.47246548626571894,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 0.4618095999999987,
+          "loss": 0.030708451117749808,
+          "seconds": 0.45785771775990725,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.30341778300000044,
+          "loss": 0.030708451117749808,
+          "seconds": 0.2990030897781253,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "boost",
+          "cpu": 1.1693760869999998,
+          "loss": 0.030708451117749808,
+          "seconds": 1.168615492992103,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "xd6",
+      "rows": 192,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 0.4789416459999991,
+          "loss": 0.038328065211591725,
+          "seconds": 0.47469129879027605,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 0.46635937099999936,
+          "loss": 0.038328065211591725,
+          "seconds": 0.46196701657027006,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "error-interaction",
+          "cpu": 0.32216693000000163,
+          "loss": 0.02694481210462052,
+          "seconds": 0.31773606687784195,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "boost",
+          "cpu": 1.1064548079999987,
+          "loss": 0.038328065211591725,
+          "seconds": 1.104414565488696,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "xd6",
+      "rows": 191,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "mean",
+          "cpu": 1.7300662439999996,
+          "loss": 0.9886481761077599,
+          "seconds": 1.7298721130937338,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "mean",
+          "cpu": 1.6364771830000038,
+          "loss": 0.9886481761077599,
+          "seconds": 1.6365349367260933,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 1.3207903309999978,
+          "loss": 0.9886481761077599,
+          "seconds": 1.319478064775467,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "oof-ensemble",
+          "cpu": 4.794201254000004,
+          "loss": 0.9887235522974948,
+          "seconds": 4.8055512411519885,
+          "status": "accepted"
+        }
+      },
+      "metric": "log_loss",
+      "name": "yeast",
+      "rows": 297,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "mean",
+          "cpu": 1.752167190999998,
+          "loss": 1.0143956468512072,
+          "seconds": 1.752131829969585,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "mean",
+          "cpu": 1.605726177000001,
+          "loss": 1.0143956468512072,
+          "seconds": 1.6053628455847502,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 1.3397990720000017,
+          "loss": 1.0143956468512072,
+          "seconds": 1.3389701517298818,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "mean",
+          "cpu": 5.149290884000003,
+          "loss": 1.0143956468512072,
+          "seconds": 5.158608704805374,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "log_loss",
+      "name": "yeast",
+      "rows": 293,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 0.2316139409999991,
+          "loss": 0.46264312779281147,
+          "seconds": 0.22659408301115036,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 0.2121804090000019,
+          "loss": 0.46264312779281147,
+          "seconds": 0.20736984070390463,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.13455171699999724,
+          "loss": 0.46264312779281147,
+          "seconds": 0.12957152165472507,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 0.6700800810000018,
+          "loss": 0.46264312779281147,
+          "seconds": 0.666935577057302,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "rmse",
+      "name": "1027_ESL",
+      "rows": 95,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 0.23071365300000224,
+          "loss": 0.5642672696580329,
+          "seconds": 0.22560102678835392,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 0.20675426800000096,
+          "loss": 0.5642672696580329,
+          "seconds": 0.20174070820212364,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.13673708900000037,
+          "loss": 0.5642672696580329,
+          "seconds": 0.13157072756439447,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 0.7001904450000005,
+          "loss": 0.5642672696580329,
+          "seconds": 0.6979565983638167,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "rmse",
+      "name": "1027_ESL",
+      "rows": 80,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 0.5161230069999974,
+          "loss": 0.6613167271311645,
+          "seconds": 0.5122983604669571,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 0.46000208699999945,
+          "loss": 0.6613167271311645,
+          "seconds": 0.456106367520988,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.29782604100000043,
+          "loss": 0.6613167271311645,
+          "seconds": 0.2935393452644348,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "oof-ensemble",
+          "cpu": 1.3708602919999962,
+          "loss": 0.6484314322738071,
+          "seconds": 1.3706191731616855,
+          "status": "accepted"
+        }
+      },
+      "metric": "rmse",
+      "name": "522_pm10",
+      "rows": 100,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 0.5212072830000025,
+          "loss": 0.6125918327351667,
+          "seconds": 0.5170854525640607,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 0.45098609399999745,
+          "loss": 0.6125918327351667,
+          "seconds": 0.4467037245631218,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.2960204979999972,
+          "loss": 0.6125918327351667,
+          "seconds": 0.2914536986500025,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "oof-ensemble",
+          "cpu": 1.3685601260000055,
+          "loss": 0.5906373184324989,
+          "seconds": 1.3675794517621398,
+          "status": "accepted"
+        }
+      },
+      "metric": "rmse",
+      "name": "522_pm10",
+      "rows": 100,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 1.3883319949999944,
+          "loss": 1.4768521910867392,
+          "seconds": 1.3862857902422547,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 1.1562030750000005,
+          "loss": 1.4768521910867392,
+          "seconds": 1.1556875314563513,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.30365350499999977,
+          "loss": 1.4768521910867392,
+          "seconds": 0.2988954158499837,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 5.867341065000005,
+          "loss": 1.4768521910867392,
+          "seconds": 5.879156159237027,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "rmse",
+      "name": "529_pollen",
+      "rows": 770,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "linear",
+          "cpu": 1.3891876289999985,
+          "loss": 1.4416533366041038,
+          "seconds": 1.3879987075924873,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "linear",
+          "cpu": 1.145888750999994,
+          "loss": 1.4416533366041038,
+          "seconds": 1.1444962294772267,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "linear",
+          "cpu": 0.2587839420000009,
+          "loss": 1.4416533366041038,
+          "seconds": 0.2542852768674493,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "linear",
+          "cpu": 6.011791869,
+          "loss": 1.4416533366041038,
+          "seconds": 6.022750592790544,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "rmse",
+      "name": "529_pollen",
+      "rows": 770,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 0.3797206419999952,
+          "loss": 0.4844449877105137,
+          "seconds": 0.37496066000312567,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 0.34147131900000005,
+          "loss": 0.4844449877105137,
+          "seconds": 0.33671211171895266,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.20590112700000418,
+          "loss": 0.4844449877105137,
+          "seconds": 0.2007746621966362,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "boost",
+          "cpu": 0.893837836000003,
+          "loss": 0.4844449877105137,
+          "seconds": 0.8907446470111609,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "rmse",
+      "name": "547_no2",
+      "rows": 100,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "mean",
+          "cpu": 0.5186901810000037,
+          "loss": 0.50678977626509,
+          "seconds": 0.514366795308888,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "mean",
+          "cpu": 0.45881582399999843,
+          "loss": 0.50678977626509,
+          "seconds": 0.4541316069662571,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "mean",
+          "cpu": 0.3012027760000038,
+          "loss": 0.50678977626509,
+          "seconds": 0.2965361140668392,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "mean",
+          "cpu": 1.162222303,
+          "loss": 0.50678977626509,
+          "seconds": 1.1602278426289558,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "rmse",
+      "name": "547_no2",
+      "rows": 100,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 0.8521520480000007,
+          "loss": 0.2739905450527094,
+          "seconds": 0.849060314707458,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 0.7172328700000037,
+          "loss": 0.2739905450527094,
+          "seconds": 0.7137270178645849,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.42176699600000234,
+          "loss": 0.2739905450527094,
+          "seconds": 0.41753111500293016,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "oof-ensemble",
+          "cpu": 2.710431268999997,
+          "loss": 0.2659603031509189,
+          "seconds": 2.7134950812906027,
+          "status": "accepted"
+        }
+      },
+      "metric": "rmse",
+      "name": "593_fri_c1_1000_10",
+      "rows": 200,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 0.8568271910000007,
+          "loss": 0.2663451636403873,
+          "seconds": 0.8534804275259376,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 0.7212096579999994,
+          "loss": 0.2663451636403873,
+          "seconds": 0.7175028510391712,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.4179634369999974,
+          "loss": 0.2663451636403873,
+          "seconds": 0.41396539751440287,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "boost",
+          "cpu": 2.236643074,
+          "loss": 0.2663451636403873,
+          "seconds": 2.2376718586310744,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "rmse",
+      "name": "593_fri_c1_1000_10",
+      "rows": 200,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 0.5897372559999994,
+          "loss": 0.3719248427973105,
+          "seconds": 0.585562109015882,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 0.48778776300000004,
+          "loss": 0.3719248427973105,
+          "seconds": 0.48350598476827145,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.338819136000005,
+          "loss": 0.3719248427973105,
+          "seconds": 0.3343482008203864,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "boost",
+          "cpu": 1.3084139150000027,
+          "loss": 0.3719248427973105,
+          "seconds": 1.3068744083866477,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "rmse",
+      "name": "604_fri_c4_500_10",
+      "rows": 100,
+      "seed": 181
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "boost",
+          "cpu": 0.5923067149999994,
+          "loss": 0.27681751278361977,
+          "seconds": 0.5881620934233069,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "boost",
+          "cpu": 0.4914403569999948,
+          "loss": 0.27681751278361977,
+          "seconds": 0.48708647955209017,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "boost",
+          "cpu": 0.340568011000002,
+          "loss": 0.27681751278361977,
+          "seconds": 0.3359948433935642,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "boost",
+          "cpu": 1.3120586730000028,
+          "loss": 0.27681751278361977,
+          "seconds": 1.3104561241343617,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "rmse",
+      "name": "604_fri_c4_500_10",
+      "rows": 100,
+      "seed": 739
+    },
+    {
+      "arms": {
+        "card": {
+          "chosen": "error-curve+strong",
+          "cpu": 5.060755330000006,
+          "loss": 130.3794791019588,
+          "seconds": 5.073249123059213,
+          "status": "standard"
+        },
+        "card5": {
+          "chosen": "local",
+          "cpu": 4.082361404000004,
+          "loss": 140.60966127131488,
+          "seconds": 4.093716768547893,
+          "status": "standard"
+        },
+        "fast": {
+          "chosen": "local",
+          "cpu": 1.0004811009999983,
+          "loss": 140.60966127131488,
+          "seconds": 0.9981075581163168,
+          "status": "standard"
+        },
+        "quality": {
+          "chosen": "local",
+          "cpu": 15.841983841000001,
+          "loss": 140.60966127131488,
+          "seconds": 15.914482099935412,
+          "status": "kept-incumbent"
+        }
+      },
+      "metric": "rmse",
+      "name": "seoul",
+      "rows": 1719,
+      "seed": 181
+    }
+  ],
+  "receipt": "ea8bb78d0e7665fd3199ddfade5c7d581791e238c6d11e7d804912128dff96ef"
+}

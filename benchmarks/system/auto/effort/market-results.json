@@ -1,0 +1,765 @@
+{
+  "cases": [
+    {
+      "cpu": 1.510876181,
+      "inference": "Quote simulation only. No fills, impact, borrow, funding or portfolio returns.",
+      "matched": 32292,
+      "mode": "card",
+      "scheduled": 34453,
+      "scores": {
+        "average": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 13694,
+          "gross_bps": -0.11840706853959143,
+          "late_net_bps": -0.5140470539830391,
+          "midpoint_bps": -0.11200911884024949,
+          "net_bps": -0.5410467282273441,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.8089657072906018,
+          "unresolved": 345
+        },
+        "queue": {
+          "actions": 13694,
+          "gross_bps": 0.10561116914091045,
+          "late_net_bps": -0.3441670920404028,
+          "midpoint_bps": 0.11200911884024949,
+          "net_bps": -0.31702848176008297,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.5849474344630634,
+          "unresolved": 345
+        },
+        "tree": {
+          "actions": 156,
+          "gross_bps": 0.0020024780452232325,
+          "late_net_bps": -0.0028451013834404505,
+          "midpoint_bps": 0.002074146566458833,
+          "net_bps": -0.0028025473280972957,
+          "positive_sessions": 0,
+          "stress_fee_bps": -0.01721762344805888,
+          "unresolved": 2
+        }
+      },
+      "selected": "flat",
+      "symbol": "BTCUSDT",
+      "windows": [
+        {
+          "first": 0,
+          "rows": 21498,
+          "sessions": 3,
+          "trained": true
+        }
+      ]
+    },
+    {
+      "cpu": 1.769280298,
+      "inference": "Quote simulation only. No fills, impact, borrow, funding or portfolio returns.",
+      "matched": 32292,
+      "mode": "quality",
+      "scheduled": 34453,
+      "scores": {
+        "average": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 3,
+          "gross_bps": -0.00043556418364291874,
+          "late_net_bps": -0.0006161982512954933,
+          "midpoint_bps": -0.0004336880677492,
+          "net_bps": -0.0005310793667732669,
+          "positive_sessions": 0,
+          "stress_fee_bps": -0.0008176249161643112,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 1,
+          "gross_bps": -0.00020118081561852727,
+          "late_net_bps": -0.0003541237902249644,
+          "midpoint_bps": -0.00020025584635132912,
+          "net_bps": -0.00023248397242297812,
+          "positive_sessions": 0,
+          "stress_fee_bps": -0.0003263934428363306,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 13694,
+          "gross_bps": -0.11840706853959143,
+          "late_net_bps": -0.5140470539830391,
+          "midpoint_bps": -0.11200911884024949,
+          "net_bps": -0.5410467282273441,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.8089657072906018,
+          "unresolved": 345
+        },
+        "queue": {
+          "actions": 13694,
+          "gross_bps": 0.10561116914091045,
+          "late_net_bps": -0.3441670920404028,
+          "midpoint_bps": 0.11200911884024949,
+          "net_bps": -0.31702848176008297,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.5849474344630634,
+          "unresolved": 345
+        },
+        "tree": {
+          "actions": 11,
+          "gross_bps": 0.00039355499349800354,
+          "late_net_bps": -0.00015997835124013937,
+          "midpoint_bps": 0.0003985288887196113,
+          "net_bps": 5.956950381511962e-05,
+          "positive_sessions": 3,
+          "stress_fee_bps": -0.0009423869652335321,
+          "unresolved": 0
+        }
+      },
+      "selected": "flat",
+      "symbol": "BTCUSDT",
+      "windows": [
+        {
+          "first": 0,
+          "rows": 21498,
+          "sessions": 3,
+          "trained": true
+        },
+        {
+          "first": 1,
+          "rows": 16830,
+          "sessions": 2,
+          "trained": true
+        },
+        {
+          "first": 2,
+          "rows": 8414,
+          "sessions": 1,
+          "trained": true
+        }
+      ]
+    },
+    {
+      "cpu": 1.500809018,
+      "inference": "Quote simulation only. No fills, impact, borrow, funding or portfolio returns.",
+      "matched": 32287,
+      "mode": "card",
+      "scheduled": 32705,
+      "scores": {
+        "average": {
+          "actions": 2,
+          "gross_bps": 0.00020726139314247778,
+          "late_net_bps": 0.0001675923519880001,
+          "midpoint_bps": 0.0002103743779743291,
+          "net_bps": 0.00014122245911042582,
+          "positive_sessions": 1,
+          "stress_fee_bps": -5.689434298573e-05,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 13043,
+          "gross_bps": -0.13250532221493583,
+          "late_net_bps": -0.5051707653866822,
+          "midpoint_bps": -0.1126595011066164,
+          "net_bps": -0.5356706332259129,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.745166566258844,
+          "unresolved": 39
+        },
+        "queue": {
+          "actions": 13043,
+          "gross_bps": 0.09281367999829392,
+          "late_net_bps": -0.3406838946739211,
+          "midpoint_bps": 0.1126595011066164,
+          "net_bps": -0.31035164117747505,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.519847604704782,
+          "unresolved": 39
+        },
+        "tree": {
+          "actions": 96,
+          "gross_bps": -0.0029699284293992234,
+          "late_net_bps": -0.0056317664015503015,
+          "midpoint_bps": -0.0028198915348437085,
+          "net_bps": -0.006054915241598013,
+          "positive_sessions": 0,
+          "stress_fee_bps": -0.015309875678194383,
+          "unresolved": 0
+        }
+      },
+      "selected": "flat",
+      "symbol": "ETHUSDT",
+      "windows": [
+        {
+          "first": 0,
+          "rows": 16854,
+          "sessions": 3,
+          "trained": true
+        }
+      ]
+    },
+    {
+      "cpu": 1.897606091,
+      "inference": "Quote simulation only. No fills, impact, borrow, funding or portfolio returns.",
+      "matched": 32287,
+      "mode": "quality",
+      "scheduled": 32705,
+      "scores": {
+        "average": {
+          "actions": 7,
+          "gross_bps": -0.0017443904332555323,
+          "late_net_bps": -0.0012207806122216634,
+          "midpoint_bps": -0.0017336873140157884,
+          "net_bps": -0.0019640255480290235,
+          "positive_sessions": 1,
+          "stress_fee_bps": -0.0026229308923494954,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 3,
+          "gross_bps": -0.00021505501617056916,
+          "late_net_bps": -0.00037812942808699944,
+          "midpoint_bps": -0.00021068258383052406,
+          "net_bps": -0.0003027249953207573,
+          "positive_sessions": 1,
+          "stress_fee_bps": -0.0005657349327713216,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 1,
+          "gross_bps": -6.047209407968163e-05,
+          "late_net_bps": -4.083493337673125e-05,
+          "midpoint_bps": -5.903228231591397e-05,
+          "net_bps": -8.979098102597552e-05,
+          "positive_sessions": 0,
+          "stress_fee_bps": -0.0001777476418648572,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 13043,
+          "gross_bps": -0.13250532221493583,
+          "late_net_bps": -0.5051707653866822,
+          "midpoint_bps": -0.1126595011066164,
+          "net_bps": -0.5356706332259129,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.745166566258844,
+          "unresolved": 39
+        },
+        "queue": {
+          "actions": 13043,
+          "gross_bps": 0.09281367999829392,
+          "late_net_bps": -0.3406838946739211,
+          "midpoint_bps": 0.1126595011066164,
+          "net_bps": -0.31035164117747505,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.519847604704782,
+          "unresolved": 39
+        },
+        "tree": {
+          "actions": 75,
+          "gross_bps": 5.3213262565949757e-05,
+          "late_net_bps": -0.0023814401726460974,
+          "midpoint_bps": 0.00016993883313145284,
+          "net_bps": -0.0023133263584237144,
+          "positive_sessions": 0,
+          "stress_fee_bps": -0.009412945221392705,
+          "unresolved": 0
+        }
+      },
+      "selected": "flat",
+      "symbol": "ETHUSDT",
+      "windows": [
+        {
+          "first": 0,
+          "rows": 16854,
+          "sessions": 3,
+          "trained": true
+        },
+        {
+          "first": 1,
+          "rows": 12130,
+          "sessions": 2,
+          "trained": true
+        },
+        {
+          "first": 2,
+          "rows": 8438,
+          "sessions": 1,
+          "trained": true
+        }
+      ]
+    },
+    {
+      "cpu": 0.7271516060000001,
+      "inference": "Quote simulation only. No fills, impact, borrow, funding or portfolio returns.",
+      "matched": 21905,
+      "mode": "card",
+      "scheduled": 38865,
+      "scores": {
+        "average": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 1,
+          "gross_bps": 0.0004388920760581408,
+          "late_net_bps": 0.00015535804176729142,
+          "midpoint_bps": 0.0004876578622867769,
+          "net_bps": 0.00039920404093592924,
+          "positive_sessions": 1,
+          "stress_fee_bps": 0.00028013993556929445,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 5607,
+          "gross_bps": -0.43488924380706423,
+          "late_net_bps": -0.6627878687013868,
+          "midpoint_bps": -0.11521720311664412,
+          "net_bps": -0.6921319050982033,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.4638598889716206,
+          "unresolved": 0
+        },
+        "queue": {
+          "actions": 5607,
+          "gross_bps": -0.20445483757378272,
+          "late_net_bps": -0.49104196980681225,
+          "midpoint_bps": 0.11521720311664412,
+          "net_bps": -0.46169749886492173,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.2334254827383389,
+          "unresolved": 0
+        },
+        "tree": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        }
+      },
+      "selected": "flat",
+      "symbol": "SOLUSDT",
+      "windows": [
+        {
+          "first": 0,
+          "rows": 16029,
+          "sessions": 3,
+          "trained": true
+        }
+      ]
+    },
+    {
+      "cpu": 1.0202105739999998,
+      "inference": "Quote simulation only. No fills, impact, borrow, funding or portfolio returns.",
+      "matched": 21905,
+      "mode": "quality",
+      "scheduled": 38865,
+      "scores": {
+        "average": {
+          "actions": 1,
+          "gross_bps": 0.0004388920760581408,
+          "late_net_bps": 0.00015535804176729142,
+          "midpoint_bps": 0.0004876578622867769,
+          "net_bps": 0.00039920404093592924,
+          "positive_sessions": 1,
+          "stress_fee_bps": 0.00028013993556929445,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 3,
+          "gross_bps": 1.591482763477084e-05,
+          "late_net_bps": -0.00046370587093547545,
+          "midpoint_bps": 0.00019994642195502306,
+          "net_bps": -0.00013110988110738786,
+          "positive_sessions": 2,
+          "stress_fee_bps": -0.0005721840073338642,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 1,
+          "gross_bps": 0.0004388920760581408,
+          "late_net_bps": 0.00015535804176729142,
+          "midpoint_bps": 0.0004876578622867769,
+          "net_bps": 0.00039920404093592924,
+          "positive_sessions": 1,
+          "stress_fee_bps": 0.00028013993556929445,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 5607,
+          "gross_bps": -0.43488924380706423,
+          "late_net_bps": -0.6627878687013868,
+          "midpoint_bps": -0.11521720311664412,
+          "net_bps": -0.6921319050982033,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.4638598889716206,
+          "unresolved": 0
+        },
+        "queue": {
+          "actions": 5607,
+          "gross_bps": -0.20445483757378272,
+          "late_net_bps": -0.49104196980681225,
+          "midpoint_bps": 0.11521720311664412,
+          "net_bps": -0.46169749886492173,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.2334254827383389,
+          "unresolved": 0
+        },
+        "tree": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        }
+      },
+      "selected": "flat",
+      "symbol": "SOLUSDT",
+      "windows": [
+        {
+          "first": 0,
+          "rows": 16029,
+          "sessions": 3,
+          "trained": true
+        },
+        {
+          "first": 1,
+          "rows": 11297,
+          "sessions": 2,
+          "trained": true
+        },
+        {
+          "first": 2,
+          "rows": 7595,
+          "sessions": 1,
+          "trained": true
+        }
+      ]
+    },
+    {
+      "cpu": 0.9619067929999998,
+      "inference": "Quote simulation only. No fills, impact, borrow, funding or portfolio returns.",
+      "matched": 30389,
+      "mode": "card",
+      "scheduled": 39364,
+      "scores": {
+        "average": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 9039,
+          "gross_bps": -0.3400143173057535,
+          "late_net_bps": -0.6127818535768382,
+          "midpoint_bps": -0.11584765595803126,
+          "net_bps": -0.6350487342354272,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.5201519850244485,
+          "unresolved": 31
+        },
+        "queue": {
+          "actions": 9039,
+          "gross_bps": -0.108319005389693,
+          "late_net_bps": -0.42559728029855787,
+          "midpoint_bps": 0.11584765595803126,
+          "net_bps": -0.4033534212285933,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.288456668745294,
+          "unresolved": 31
+        },
+        "tree": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        }
+      },
+      "selected": "flat",
+      "symbol": "XRPUSDT",
+      "windows": [
+        {
+          "first": 0,
+          "rows": 14588,
+          "sessions": 3,
+          "trained": true
+        }
+      ]
+    },
+    {
+      "cpu": 1.287914315,
+      "inference": "Quote simulation only. No fills, impact, borrow, funding or portfolio returns.",
+      "matched": 30389,
+      "mode": "quality",
+      "scheduled": 39364,
+      "scores": {
+        "average": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flat": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "flow": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "linear": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        },
+        "opposite": {
+          "actions": 9039,
+          "gross_bps": -0.3400143173057535,
+          "late_net_bps": -0.6127818535768382,
+          "midpoint_bps": -0.11584765595803126,
+          "net_bps": -0.6350487342354272,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.5201519850244485,
+          "unresolved": 31
+        },
+        "queue": {
+          "actions": 9039,
+          "gross_bps": -0.108319005389693,
+          "late_net_bps": -0.42559728029855787,
+          "midpoint_bps": 0.11584765595803126,
+          "net_bps": -0.4033534212285933,
+          "positive_sessions": 0,
+          "stress_fee_bps": -1.288456668745294,
+          "unresolved": 31
+        },
+        "tree": {
+          "actions": 0,
+          "gross_bps": 0.0,
+          "late_net_bps": 0.0,
+          "midpoint_bps": 0.0,
+          "net_bps": 0.0,
+          "positive_sessions": 0,
+          "stress_fee_bps": 0.0,
+          "unresolved": 0
+        }
+      },
+      "selected": "flat",
+      "symbol": "XRPUSDT",
+      "windows": [
+        {
+          "first": 0,
+          "rows": 14588,
+          "sessions": 3,
+          "trained": true
+        },
+        {
+          "first": 1,
+          "rows": 9876,
+          "sessions": 2,
+          "trained": true
+        },
+        {
+          "first": 2,
+          "rows": 6189,
+          "sessions": 1,
+          "trained": true
+        }
+      ]
+    }
+  ],
+  "receipt": "89642146cd83e5ee254c80939319b8825e6e0bfd090249c70055aee2480c5bb5"
+}

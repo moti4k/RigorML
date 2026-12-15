@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .budget import flags
 from .bundle import replay
 from .decision import POLICIES
 from .workflow import audit, freeze, remember
@@ -19,6 +20,7 @@ def main():
         command.add_argument("csv", type=Path, help="Original labeled input")
         if name == "run":
             command.add_argument("card", type=Path)
+            flags(command)
             command.add_argument("--policy", choices=POLICIES, default="adaptive")
             command.add_argument("--gate", choices=("guarded", "stable", "open"), default="guarded")
             command.add_argument("--memory", type=Path)
@@ -38,7 +40,7 @@ def main():
     a = parser.parse_args()
     if a.action == "run":
         receipt = freeze(a.root, a.csv, json.loads(a.card.read_text()), policy=a.policy,
-                         gate=a.gate, memory=a.memory, library=a.library, model=a.model, transfer=a.experimental_transfer)
+                         effort=a.effort, fit_workers=a.fit_workers, gate=a.gate, memory=a.memory, library=a.library, model=a.model, transfer=a.experimental_transfer)
         answer = dict(receipt=receipt)
         if a.stop == "audit":
             answer = audit(a.root, a.csv, receipt)

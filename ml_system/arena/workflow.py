@@ -9,6 +9,7 @@ import pandas as pd
 
 from ..deep_eda.design import Design
 from ..idea_memory import ledger
+from . import budget as depth
 from .agents import council, studies
 from .bundle import contract, forecast, implementation, load, replay, sha, supplied, write
 from .decision import Bank, SHARES, grade, run
@@ -31,7 +32,8 @@ def search_library(state, excluded):
                                       for row in hits])
 
 
-def freeze(root, csv, cfg, *, policy="adaptive", gate="guarded", memory=None, library=False, model=None, transfer=False):
+def freeze(root, csv, cfg, *, policy="adaptive", gate="guarded", memory=None, library=False, model=None, transfer=False,
+           effort="card", fit_workers=1):
     before = monotonic()
     spec = contract(cfg)
     cap, budget = cfg["trials"], cfg["seconds"]
@@ -44,6 +46,7 @@ def freeze(root, csv, cfg, *, policy="adaptive", gate="guarded", memory=None, li
         raise ValueError("Reserve a final trial for the requested specialist")
     if transfer and not memory:
         raise ValueError("Experimental transfer needs a development ledger")
+    plan = depth.allocation(cfg, policy, effort, fit_workers)
     history, head = ledger(memory) if memory else ([], None)
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     data = pd.read_csv(csv)
@@ -59,6 +62,7 @@ def freeze(root, csv, cfg, *, policy="adaptive", gate="guarded", memory=None, li
                      quarantine=state["quarantine"], costs=state["costs"], memory=state["memory"],
                      family=state["family"], history_head=head)
     proposals["transfer_active"] = bool(transfer and policy in ("adaptive", "uniform"))
+    proposals["effort"] = plan
     write(root/"proposals.json", proposals)
     if not proposals["transfer_active"]:
         state["memory"] = {}
@@ -77,9 +81,13 @@ def freeze(root, csv, cfg, *, policy="adaptive", gate="guarded", memory=None, li
     write(root/"nominations.json", dict(requested=policy, active=active, nominations=nominations,
                                          receipts=costs, fallback_reason=reason))
     bank = Bank(d, state, control)
-    result, outputs = run(bank, policy=active, trials=cap, nominations=nominations, purpose=cfg.get("purpose", "production"),
+    result, outputs = run(bank, policy=active, trials=plan["ordinary"], quality=bool(plan["quality_trials"]), nominations=nominations, purpose=cfg.get("purpose", "production"),
                           guard={"guarded": True, "open": False, "stable": "stable"}[gate],
                           budget=budget, until=before+budget, overhead=monotonic()-host)
+    result["effort"] = dict(**plan, status="standard")
+    if plan["quality_trials"]:
+        from .effort import extend
+        extend(bank, result, outputs, before)
     preds = {k: v[-len(d.audit):] for k, v in outputs.items()}
     with (root/"forecasts.npz").open("xb") as f:
         np.savez_compressed(f, **preds)

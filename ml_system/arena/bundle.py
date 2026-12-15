@@ -24,10 +24,10 @@ def sha(path):
 
 
 def implementation():
-    paths = [HERE/"report.html", HERE.parent/"deep_eda"/"report.css", *HERE.glob("*.py"), *(HERE.parent/"deep_eda").glob("*.py"),
+    paths = [HERE/"report.html", HERE.parent/"auto"/"stacking.py", HERE.parent/"deep_eda"/"report.css", *HERE.glob("*.py"), *(HERE.parent/"deep_eda").glob("*.py"),
              *(HERE.parent/file for file in ("lab_agents.py", "idea_memory.py", "exploration.py", "structure.py"))]
     return dict(files={str(p.relative_to(HERE.parent)): sha(p) for p in paths},
-                versions={key: version(key) for key in ("scikit-learn", "scipy", "numpy", "pandas", "threadpoolctl")})
+                versions={key: version(key) for key in ("scikit-learn", "scipy", "numpy", "pandas", "threadpoolctl", "joblib")})
 
 
 def write(path, obj):

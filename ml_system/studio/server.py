@@ -221,7 +221,7 @@ def make_server(home, port, hosts, manage, plan=None):
                 or not secrets.compare_digest(self.headers.get("X-Studio-Token", ""), token)
             ):
                 return self.send({}, status=403)
-            match = re.fullmatch(r"/api/queue/([a-f0-9]{12})/(first|hold|release)", self.path)
+            match = re.fullmatch(r"/api/queue/([a-f0-9]{12})/(first|hold|release|fast|card|quality)", self.path)
             if match:
                 try:
                     arrange(home, *match.groups())

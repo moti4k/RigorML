@@ -1832,3 +1832,55 @@ footer {
     padding-top: 14px;
   }
 }
+.runDepth {
+  grid-column: 2 / -1;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 12px;
+}
+.runDepth > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-weight: 600;
+}
+.runDepth small {
+  margin-top: 5px;
+  line-height: 1.55;
+}
+.depthToggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 3px;
+  gap: 2px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.depthToggle button {
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 7px;
+  font: inherit;
+  color: var(--muted);
+  border: 1px solid transparent;
+  background: transparent;
+}
+.depthToggle button:hover { color: var(--accent); }
+.depthToggle button[aria-pressed=true] {
+  background: var(--accentBg);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 23%, transparent);
+}
+#drawer .runDepth {
+  margin: 14px 0;
+  padding: 12px 14px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+@media (max-width: 640px) {
+  .runDepth { grid-column: 1 / -1; }
+  .depthToggle { flex: 1 1 100%; }
+  .depthToggle button { flex: 1 0 auto; padding: 4px 6px; min-height: 40px; }
+}

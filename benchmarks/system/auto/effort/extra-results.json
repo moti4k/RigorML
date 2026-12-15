@@ -1,0 +1,376 @@
+{
+  "cases": [
+    {
+      "chosen": "linear",
+      "cpu": 4.839909157,
+      "loss": 0.6030184625445312,
+      "name": "Hill_Valley_with_noise",
+      "seed": 181
+    },
+    {
+      "chosen": "invent-gain",
+      "cpu": 4.156650074,
+      "loss": 0.5814573651055842,
+      "name": "Hill_Valley_with_noise",
+      "seed": 739
+    },
+    {
+      "chosen": "invent-gain",
+      "cpu": 2.614548248,
+      "loss": 0.010547624222818252,
+      "name": "analcatdata_authorship",
+      "seed": 181
+    },
+    {
+      "chosen": "linear",
+      "cpu": 2.565691582,
+      "loss": 0.01733304018965895,
+      "name": "analcatdata_authorship",
+      "seed": 739
+    },
+    {
+      "chosen": "mean",
+      "cpu": 1.566787122,
+      "loss": 1.1375532974739355,
+      "name": "analcatdata_germangss",
+      "seed": 181
+    },
+    {
+      "chosen": "mean",
+      "cpu": 1.60793598,
+      "loss": 1.3151146884319904,
+      "name": "analcatdata_germangss",
+      "seed": 739
+    },
+    {
+      "chosen": "boost",
+      "cpu": 4.174778882,
+      "loss": 0.24791629188263073,
+      "name": "banana",
+      "seed": 181
+    },
+    {
+      "chosen": "oof-ensemble",
+      "cpu": 4.781535113,
+      "loss": 0.2358556090390872,
+      "name": "banana",
+      "seed": 739
+    },
+    {
+      "chosen": "mean",
+      "cpu": 0.8780646000000001,
+      "loss": 0.12028947326424419,
+      "name": "congressional_voting_records",
+      "seed": 181
+    },
+    {
+      "chosen": "mean",
+      "cpu": 0.902153287,
+      "loss": 0.1818880972229398,
+      "name": "congressional_voting_records",
+      "seed": 739
+    },
+    {
+      "chosen": "boost",
+      "cpu": 1.8542649890000003,
+      "loss": 0.5316123663699368,
+      "name": "credit_approval_germany",
+      "seed": 181
+    },
+    {
+      "chosen": "oof-ensemble",
+      "cpu": 2.3601198290000003,
+      "loss": 0.4593123615123592,
+      "name": "credit_approval_germany",
+      "seed": 739
+    },
+    {
+      "chosen": "linear",
+      "cpu": 0.8452337349999999,
+      "loss": 0.45394888965420255,
+      "name": "heart_disease_cleveland",
+      "seed": 181
+    },
+    {
+      "chosen": "linear",
+      "cpu": 0.845118609,
+      "loss": 0.3665020921945143,
+      "name": "heart_disease_cleveland",
+      "seed": 739
+    },
+    {
+      "chosen": "error-interaction",
+      "cpu": 3.900453964,
+      "loss": 0.02143547711684961,
+      "name": "kr_vs_kp",
+      "seed": 181
+    },
+    {
+      "chosen": "oof-ensemble",
+      "cpu": 3.5918281,
+      "loss": 0.03378619547509457,
+      "name": "kr_vs_kp",
+      "seed": 739
+    },
+    {
+      "chosen": "linear",
+      "cpu": 11.924096568,
+      "loss": 0.8403586076415935,
+      "name": "led24",
+      "seed": 181
+    },
+    {
+      "chosen": "linear",
+      "cpu": 10.381222304000001,
+      "loss": 0.8444969171731589,
+      "name": "led24",
+      "seed": 739
+    },
+    {
+      "chosen": "boost",
+      "cpu": 1.0282445999999998,
+      "loss": 0.38219744157690966,
+      "name": "monk2",
+      "seed": 181
+    },
+    {
+      "chosen": "boost",
+      "cpu": 1.069791404,
+      "loss": 0.33515311931927544,
+      "name": "monk2",
+      "seed": 739
+    },
+    {
+      "chosen": "oof-ensemble",
+      "cpu": 1.9711704989999994,
+      "loss": 0.7166926821395411,
+      "name": "parity5+5",
+      "seed": 181
+    },
+    {
+      "chosen": "linear",
+      "cpu": 1.6851560489999997,
+      "loss": 0.7139005732939911,
+      "name": "parity5+5",
+      "seed": 739
+    },
+    {
+      "chosen": "linear",
+      "cpu": 1.1745262689999993,
+      "loss": 0.6501044750932105,
+      "name": "profb",
+      "seed": 181
+    },
+    {
+      "chosen": "mean",
+      "cpu": 1.233427119,
+      "loss": 0.6401858809768688,
+      "name": "profb",
+      "seed": 739
+    },
+    {
+      "chosen": "study-kernel+strong",
+      "cpu": 9.991903344,
+      "loss": 0.10621871960263823,
+      "name": "ring",
+      "seed": 181
+    },
+    {
+      "chosen": "study-kernel+strong",
+      "cpu": 10.071156571,
+      "loss": 0.09730415862950471,
+      "name": "ring",
+      "seed": 739
+    },
+    {
+      "chosen": "oof-ensemble",
+      "cpu": 1.3795646339999994,
+      "loss": 0.4980645043008534,
+      "name": "spectf",
+      "seed": 181
+    },
+    {
+      "chosen": "oof-ensemble",
+      "cpu": 1.3140432289999993,
+      "loss": 0.39658335006016027,
+      "name": "spectf",
+      "seed": 739
+    },
+    {
+      "chosen": "boost",
+      "cpu": 2.231742818999999,
+      "loss": 0.20726357973469556,
+      "name": "tokyo1",
+      "seed": 181
+    },
+    {
+      "chosen": "mean",
+      "cpu": 2.3093518019999992,
+      "loss": 0.13327913094261118,
+      "name": "tokyo1",
+      "seed": 739
+    },
+    {
+      "chosen": "linear",
+      "cpu": 8.131147205999998,
+      "loss": 0.05140750741516452,
+      "name": "twonorm",
+      "seed": 181
+    },
+    {
+      "chosen": "linear",
+      "cpu": 8.064971964000001,
+      "loss": 0.058165461945192315,
+      "name": "twonorm",
+      "seed": 739
+    },
+    {
+      "chosen": "oof-ensemble",
+      "cpu": 7.637462343000001,
+      "loss": 0.3936958916286502,
+      "name": "vowel",
+      "seed": 181
+    },
+    {
+      "chosen": "oof-ensemble",
+      "cpu": 6.397057323999999,
+      "loss": 0.3743341443733999,
+      "name": "vowel",
+      "seed": 739
+    },
+    {
+      "chosen": "invent-gain",
+      "cpu": 9.264365847999999,
+      "loss": 0.2989912952563741,
+      "name": "waveform_21",
+      "seed": 181
+    },
+    {
+      "chosen": "invent-gain",
+      "cpu": 11.050864301999997,
+      "loss": 0.2978918674779414,
+      "name": "waveform_21",
+      "seed": 739
+    },
+    {
+      "chosen": "boost",
+      "cpu": 1.2132507249999982,
+      "loss": 0.030708451117749808,
+      "name": "xd6",
+      "seed": 181
+    },
+    {
+      "chosen": "boost",
+      "cpu": 1.1447754509999974,
+      "loss": 0.038328065211591725,
+      "name": "xd6",
+      "seed": 739
+    },
+    {
+      "chosen": "oof-ensemble",
+      "cpu": 4.921212790000002,
+      "loss": 0.9887235522974948,
+      "name": "yeast",
+      "seed": 181
+    },
+    {
+      "chosen": "mean",
+      "cpu": 5.320642423999999,
+      "loss": 1.0143956468512072,
+      "name": "yeast",
+      "seed": 739
+    },
+    {
+      "chosen": "linear",
+      "cpu": 0.7054214069999993,
+      "loss": 0.46264312779281147,
+      "name": "1027_ESL",
+      "seed": 181
+    },
+    {
+      "chosen": "linear",
+      "cpu": 0.7183153179999984,
+      "loss": 0.5642672696580329,
+      "name": "1027_ESL",
+      "seed": 739
+    },
+    {
+      "chosen": "oof-ensemble",
+      "cpu": 1.4541335510000017,
+      "loss": 0.6484314322738071,
+      "name": "522_pm10",
+      "seed": 181
+    },
+    {
+      "chosen": "oof-ensemble",
+      "cpu": 1.4651625020000019,
+      "loss": 0.5906373184324989,
+      "name": "522_pm10",
+      "seed": 739
+    },
+    {
+      "chosen": "linear",
+      "cpu": 6.161253462999998,
+      "loss": 1.4768521910867392,
+      "name": "529_pollen",
+      "seed": 181
+    },
+    {
+      "chosen": "linear",
+      "cpu": 6.347815705999999,
+      "loss": 1.4416533366041038,
+      "name": "529_pollen",
+      "seed": 739
+    },
+    {
+      "chosen": "boost",
+      "cpu": 0.962241027000001,
+      "loss": 0.4844449877105137,
+      "name": "547_no2",
+      "seed": 181
+    },
+    {
+      "chosen": "mean",
+      "cpu": 1.2870444889999995,
+      "loss": 0.50678977626509,
+      "name": "547_no2",
+      "seed": 739
+    },
+    {
+      "chosen": "oof-ensemble",
+      "cpu": 2.8950189490000007,
+      "loss": 0.2659603031509189,
+      "name": "593_fri_c1_1000_10",
+      "seed": 181
+    },
+    {
+      "chosen": "boost",
+      "cpu": 2.443045038000001,
+      "loss": 0.2663451636403873,
+      "name": "593_fri_c1_1000_10",
+      "seed": 739
+    },
+    {
+      "chosen": "boost",
+      "cpu": 1.420240906,
+      "loss": 0.3719248427973105,
+      "name": "604_fri_c4_500_10",
+      "seed": 181
+    },
+    {
+      "chosen": "boost",
+      "cpu": 1.4229962730000025,
+      "loss": 0.27681751278361977,
+      "name": "604_fri_c4_500_10",
+      "seed": 739
+    },
+    {
+      "chosen": "error-curve+strong",
+      "cpu": 17.215248315,
+      "loss": 130.3794791019588,
+      "name": "seoul",
+      "seed": 181
+    }
+  ],
+  "receipt": "7f353ed60a25405344d6761c827b2832f55ea6447de904b05f6ef2eb3120525a"
+}

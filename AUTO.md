@@ -24,6 +24,25 @@ python -m rigorml auto verify .rigorml-runs/second .rigorml-runs/digits.csv exam
 
 Replace `RECEIPT` with the 64 hexadecimal characters. A changed input, card, prediction, relevant implementation or saved report fails verification. Keep the same checkout, library versions and numerical environment for a refit. Each run owns its directory. If a verification process dies, check that it has exited before removing its empty `.verifying` directory. The receipt protects reproducibility when stored independently. A user with full access to data and source code can still inspect labels. For a submission-grade evaluation use an independent evaluator.
 
+## Choose the search depth
+
+```bash
+python -m rigorml auto plan examples/research/digits.json --effort quality --fit-workers 3
+python -m rigorml auto run .rigorml-runs/deep .rigorml-runs/digits.csv examples/research/digits.json --effort quality --fit-workers 3
+```
+
+| `--effort` | What runs on a supervised card | When to try it |
+| --- | --- | --- |
+| `fast` | Starter portfolio and at most one ordinary proposal | Check the pipeline or get an early result |
+| `card` (default) | Standard policy up to the card's cap | Keep the existing research design |
+| `quality` | Reserve three proposal slots for two learners and a mixture. Remove the runtime penalty for repeated branches | Test whether additional fits justify their cost |
+
+Keep the same split, purpose and evaluator. The time limit is checked between stages. A fit can run past it. Auto refuses to grade an overrun. A proposal can require multiple fits. For example, Quality with eight slots leaves five ordinary trials. **To fund three extra slots**, increase `trials` to 11 before starting and budget enough seconds. The maximum remains 12. A requested specialist needs its own slot. Fixed starter and hosted policies use Card. Commands accept `--fit-workers 1` by default. Quality can use up to three independent fold processes, each with a single native thread.
+
+Quality adds a 256-tree ExtraTrees model and a slower histogram booster on the inner folds. It combines them with starter predictions, merges duplicates and retains at most three components. Convex weights use log loss, Brier or squared error. Accuracy uses log loss to fit weights. MAE and ranking average the best three inner predictions measured by the target metric. Check labels decide promotion. Production requires a clear paired gain under the default guard. A competition may also promote if both check halves beat the margin. A time reserve can skip the extension. Read `decision.effort` in `arena/decision.json` for weights, costs, selection and fallback. [Results and failures](benchmarks/system/auto/effort/README.md).
+
+Market cards retain their six contrasts. Quality averages the full history with up to two recent training suffixes, omitting short or constant suffixes. It requires two or more training sessions. Fast is unavailable here. The market evaluator retains its execution assumptions and no-action gate. Use one worker.
+
 ## Adapt the card
 
 Copy the [classification card](examples/arena/card.json) or [depth card](examples/auto/market.json). Write the goal, unit of prediction, information known at decision time, data origin, cost of an error and a stable family name. Set `trials` and `seconds` for the search. The budget is checked between operations. Verification, source retrieval and reports take additional time. No trainer gets interrupted halfway through a fit.
