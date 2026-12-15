@@ -281,6 +281,7 @@ def for_plan(plan, spec):
         )
     report = assess(spec)
     parents = {j[k] for j in jobs for k in ("after_win", "after_pilot") if k in j}
+    parents.update(k for path in plan.get("protected_paths", []) for k in path)
     preserved = [
         m
         for m in report["pause"]

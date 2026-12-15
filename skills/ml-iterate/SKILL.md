@@ -25,6 +25,8 @@ When improving RigorML itself, separate model quality, choice of experiments and
 
 For a permitted series of comparable tasks, try [forecasting the next block](../../HORIZON.md) in shadow mode. Freeze both the forecast and the current validation leader before observing later scores. Use `auto horizon-review` only on complete development histories. Record extra training to observe weak starters and the impact on later independent tasks. Treat a more accurate forecast and a better final model as separate outcomes.
 
+If every candidate fails in the same regime, ask whether the representation or decision rule is missing a variable. Propose a program outside the catalog and find a case that separates it from the closest known rule. For suitable numeric regression errors, [test a generated correction](../../DISCOVERY.md) alongside the unchanged model and a same-signal linear ablation. Distinguish originality, different behavior, utility and priority.
+
 ## Update priorities from paired results
 
 Use the [idea queue](../../benchmarks/system/IDEAS.md) with the actual domain, oriented metric, baseline version and fit-only descriptors. Call `ideas record` after a paired development comparison. Keep the receipt head, then run `ideas rank --memory … --context …` with the same brief and exclusions. Compare with `--no-prior` if the lead relies on reputation. Preserve mixed and inconclusive results at zero movement. Keep the incumbent until a matched local challenge passes the task-specific replacement rule.

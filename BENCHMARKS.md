@@ -1,5 +1,7 @@
 # RigorML benchmarks
 
+[Task-specific signals and equation search](benchmarks/system/auto/synthesis/README.md) · Six public tasks across 18 outer splits. The larger menu reduced mean relative RMSE by 0.95% against a three-option control. Always applying the deepest custom search raised it by 0.19%. No benchmark rank or agent comparison.
+
 [Continuing an experiment](benchmarks/system/auto/horizon/README.md) · Four policies on 16 additional time-series tasks and a [feedback study](benchmarks/system/auto/horizon/lcbench/README.md) on 35 OpenML datasets. Compare current rank, a frozen history and updates after each completed task. Both policies remain experimental.
 
 [Context, selection and time shift](benchmarks/system/auto/STUDIES.md) · Four Codex programs on 30 archive datasets, nine independent approaches to weekly risk and a controlled transfer to three more assets. See the negative results and grouped intervals alongside the improvements.

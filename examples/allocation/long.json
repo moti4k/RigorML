@@ -1,0 +1,45 @@
+{
+  "context": {
+    "family": "unseen-sequences", "domain": "forecast", "metric": "rmse",
+    "direction": "min", "baseline": "causal-control"
+  },
+  "history": "blind",
+  "active_seconds": 21600,
+  "reserve_seconds": 900,
+  "mode": "quality",
+  "hosts": {
+    "agent": {"threads": 8, "ram_gib": 24, "gpus": 1, "vram_gib": 16}
+  },
+  "protected_paths": [["check", "warmup", "long-memory"]],
+  "candidates": [
+    {
+      "id": "short", "method": "short-context", "branch": "context", "host": "agent",
+      "threads": 2, "ram_gib": 4, "gpus": 0, "vram_gib": 0,
+      "seconds": 1800, "prior_win": 0.6, "upside": 0.004,
+      "question": "Can the short context alone explain the effect?"
+    },
+    {
+      "id": "check", "method": "long-context", "branch": "context", "host": "agent",
+      "threads": 2, "ram_gib": 8, "gpus": 1, "vram_gib": 8,
+      "seconds": 300, "prior_win": 0.3, "upside": 0.013,
+      "question": "Does the state reset correctly and is measured throughput enough to finish the test?"
+    },
+    {
+      "id": "warmup", "method": "warmup", "branch": "context", "host": "agent",
+      "threads": 4, "ram_gib": 16, "gpus": 1, "vram_gib": 12,
+      "seconds": 1800, "prior_win": 0, "upside": 0, "after_pilot": "check"
+    },
+    {
+      "id": "long-memory", "method": "late-curve", "branch": "context", "host": "agent",
+      "threads": 4, "ram_gib": 16, "gpus": 1, "vram_gib": 12,
+      "seconds": 14400, "prior_win": 0, "upside": 0, "after_pilot": "warmup",
+      "question": "Does carrying state improve error beyond warm-up on held sequences?"
+    },
+    {
+      "id": "independent", "method": "independent-model", "branch": "alternative", "host": "agent",
+      "threads": 6, "ram_gib": 16, "gpus": 1, "vram_gib": 14,
+      "seconds": 43200, "prior_win": 0.2, "upside": 0.018,
+      "question": "Can a solver starting from the failure cases beat the incumbent at a different scale?"
+    }
+  ]
+}

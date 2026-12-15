@@ -4,3 +4,5 @@ hooks/run-hook.cmd text eol=lf
 scripts/*.sh text eol=lf
 scripts/*.py text eol=lf
 benchmarks/system/auto/fidelity/** text eol=lf
+benchmarks/system/auto/synthesis/** text eol=lf
+ml_system/auto/synthesis.py text eol=lf

@@ -78,6 +78,45 @@ def _stamp(value):
     return stamp.astimezone(timezone.utc)
 
 
+def _paths(plan, items, prior):
+    """Price complete evidence paths. The current head is the only runnable job."""
+    paths = plan.get("protected_paths", [])
+    if not isinstance(paths, list):
+        raise ValueError("Provide a list of protected paths")
+    jobs = {item["id"]: item for item in items}
+    members = {}
+    for path in paths:
+        if not isinstance(path, list) or len(path) < 2:
+            raise ValueError("Protect two or more successive jobs")
+        for i, k in enumerate(path):
+            if k not in jobs or k in members:
+                raise ValueError("Unknown or repeated protected job")
+            item = jobs[k]
+            if i and (
+                item["branch"] != jobs[path[0]]["branch"]
+                or item.get("after_pilot") != path[i - 1]
+                or item.get("required")
+            ):
+                raise ValueError(
+                    "Chain one branch using after_pilot. Only pin its head."
+                )
+            if not i and ("after_win" in item or "after_pilot" in item):
+                raise ValueError("Start a protected path with an independent job")
+            if (
+                i
+                and k in prior
+                and prior.get(path[i - 1], {}).get("status")
+                not in ("completed", "measured")
+            ):
+                raise ValueError("A protected result needs a completed predecessor")
+            members[k] = path[i:]
+    return members
+
+
+def _price(item):
+    return item.get("path_seconds", item["seconds"])
+
+
 def select(items, seconds):
     """Multiple-choice knapsack, one alternative per experiment branch in this wave."""
     groups = {}
@@ -92,28 +131,37 @@ def select(items, seconds):
             fixed.extend(pins)
         else:
             free.append(group)
-    room = seconds - sum(i["seconds"] for i in fixed)
+    room = seconds - sum(_price(i) for i in fixed)
     if room < 0:
         return None
     # Round up optional costs only, so large campaigns never overspend from binning.
-    tick = max(1, ceil(room / 4096))
+    tick = 1 if len(free) <= 1 else max(1, ceil(room / 4096))
     states = {0: (0.0, 0, ())}
     for group in free:
         updated = states.copy()
         for item in group:
-            charge = ceil(item["seconds"] / tick)
+            charge = ceil(_price(item) / tick)
             for spent, (score, credit, ids) in states.items():
                 key = spent + charge
                 if key * tick <= room:
                     trial = (
                         score + item["utility"],
-                        credit - item["seconds"],
+                        credit - _price(item),
                         ids + (item["id"],),
                     )
                     if trial > updated.get(key, (-1.0, 0, ())):
                         updated[key] = trial
         states = updated
     ids = set(max(states.values())[2])
+    # Binning must not discard a single expensive alternative fitting exactly.
+    if tick > 1:
+        single = max(
+            (i for group in free for i in group if _price(i) <= room),
+            key=lambda i: (i["utility"], -_price(i)),
+            default=None,
+        )
+        if single and single["utility"] > max(states.values())[0]:
+            return fixed + [single]
     return fixed + [item for item in items if item["id"] in ids]
 
 
@@ -177,6 +225,7 @@ def allocate(plan, rows, *, previous=None, result=None, now=None, screen=None):
             "exclude",
             "mode",
             "branch_caps",
+            "protected_paths",
             "history",
             "use_estimates",
         ),
@@ -231,6 +280,8 @@ def allocate(plan, rows, *, previous=None, result=None, now=None, screen=None):
     branches = {_id(x["id"]): _id(x["branch"]) for x in items}
     if len(branches) != len(items) or set(caps) - set(branches.values()):
         raise ValueError("Duplicate candidate or unknown branch cap")
+    paths = _paths(plan, items, prior)
+    jobs = {i["id"]: i for i in items}
     db = odds.index(rows)
     available, skipped, unmet = [], {}, []
     report = None
@@ -273,11 +324,12 @@ def allocate(plan, rows, *, previous=None, result=None, now=None, screen=None):
                 ):
                     raise ValueError("Pin the card and data with SHA256")
         key, branch = item["id"], item["branch"]
-        seconds = _num(item["seconds"], "requested seconds", 1, True)
+        _num(item["seconds"], "requested seconds", 1, True)
         required = item.get("required", False)
         if type(required) is not bool:
             raise ValueError("required must be boolean")
-        host = hosts[item["host"]]
+        if _id(item["host"]) not in hosts:
+            raise ValueError("Unknown host")
         base = _id(item.get("baseline", ctx["baseline"]))
         method = _id(item["method"])
         upside = _num(item["upside"], "potential improvement")
@@ -309,13 +361,20 @@ def allocate(plan, rows, *, previous=None, result=None, now=None, screen=None):
                     else "pilot-not-positive"
                 )
                 continue
+        # A poor development score is not a failure of the plumbing.
+        # After commitment only an incomplete stage or hard limit can stop this path.
+        tail = [jobs[k] for k in paths.get(key, [key])]
+        price = sum(_num(t["seconds"], "stage", 1, True) for t in tail)
+        if key in paths:
+            required = required or "after_pilot" in item
+            item = dict(item, required=required, path=paths[key], path_seconds=price)
         used = sum(d["seconds"] for d in done if branches[d["id"]] == branch)
         why = None
-        if any(item[k] > host[k] for k in RESOURCES):
+        if any(t[k] > hosts[t["host"]][k] for t in tail for k in RESOURCES):
             why = "host-capacity"
-        elif seconds > room:
+        elif price > room:
             why = "delivery-reserve"
-        elif branch in caps and seconds + used > caps[branch]:
+        elif branch in caps and price + used > caps[branch]:
             why = "branch-cap"
         elif mode == "manual" and not required:
             why = "not-requested"
@@ -343,18 +402,16 @@ def allocate(plan, rows, *, previous=None, result=None, now=None, screen=None):
         )
     if mode == "fast" and not any(i.get("required") for i in available):
         positive = [i for i in available if i["utility"] > 0]
-        chosen = sorted(positive, key=lambda x: (x["seconds"], -x["utility"], x["id"]))[
-            :1
-        ]
+        chosen = sorted(positive, key=lambda x: (_price(x), -x["utility"], x["id"]))[:1]
     else:
         chosen = None if unmet else select(available, room)
     if chosen is None or unmet:
         unmet = sorted(set(unmet) | {i["id"] for i in available if i.get("required")})
         chosen = []
     order = (
-        (lambda x: (x["seconds"], -x["utility"]))
+        (lambda x: (_price(x), -x["utility"]))
         if mode == "fast"
-        else (lambda x: (-x["utility"], x["seconds"]))
+        else (lambda x: (-x["utility"], _price(x)))
     )
     chosen.sort(key=lambda i: (not i.get("required"), *order(i), i["id"]))
     if mode == "fast":
@@ -382,7 +439,7 @@ def allocate(plan, rows, *, previous=None, result=None, now=None, screen=None):
         reserve_seconds=reserve,
         stop_search_at=cutoff.isoformat() if cutoff else None,
         remaining_seconds=max(0, remaining),
-        planned_seconds=sum(i["seconds"] for i in chosen),
+        planned_seconds=sum(_price(i) for i in chosen),
         status="resolve-required" if unmet else "ready" if chosen else "hold",
         unmet=unmet,
         queue=chosen,
@@ -391,10 +448,51 @@ def allocate(plan, rows, *, previous=None, result=None, now=None, screen=None):
     )
 
 
+def scenarios(plan, rows, hours, *, now=None, screen=None):
+    """Hypothetical total allowances. No receipts, no authorization, same wall deadline."""
+    now = now or datetime.now(timezone.utc)
+    if not 1 <= len(hours) <= 12:
+        raise ValueError("Compare 1 to 12 alternative active budgets")
+    rows_out = []
+    for h in hours:
+        if _num(h, "hours", 0) > 1e12:
+            raise ValueError("Invalid hour estimate")
+        seconds = int(h * 3600)
+        if seconds < 1:
+            raise ValueError("Compare at least one active second")
+        trial = allocate(
+            dict(plan, active_seconds=seconds), rows, now=now, screen=screen
+        )
+        rows_out.append(
+            dict(
+                hours=h,
+                available=trial["search_seconds"],
+                status=trial["status"],
+                proposed_seconds=trial["planned_seconds"],
+                paths=[j.get("path", [j["id"]]) for j in trial["queue"]],
+                unmet=trial["unmet"],
+                skipped=trial["skipped"],
+            )
+        )
+    return dict(
+        hypothetical=True,
+        authorized_seconds=plan["active_seconds"],
+        deadline=plan.get("deadline"),
+        reserve=plan["reserve_seconds"],
+        scenarios=rows_out,
+    )
+
+
 def bind(cmds):
     p = cmds.add_parser("allocate", help=__doc__)
     p.add_argument("plan", type=Path)
     p.add_argument("--save", type=Path)
+    p.add_argument(
+        "--compare-hours",
+        nargs="+",
+        type=float,
+        help="Compare hypothetical initial budgets without changing the plan",
+    )
     p.add_argument("--previous", type=Path)
     p.add_argument("--expect")
     p.add_argument("--result", type=Path)
@@ -420,6 +518,19 @@ def main(a):
     rows = odds.corpus() if policy == "bundled" else []
     if a.ledger:
         rows.extend(memory.ledger(a.ledger, expected=a.head)[0])
+    if a.compare_hours:
+        if a.save or a.previous or a.result:
+            raise ValueError(
+                "Compare fresh scenarios only, without saving a runnable wave"
+            )
+        view = scenarios(
+            plan,
+            rows,
+            a.compare_hours,
+            screen=seal.load(a.screen, a.screen_sha) if a.screen else None,
+        )
+        print(json.dumps(view, indent=2))
+        return
     report = allocate(
         plan,
         rows,

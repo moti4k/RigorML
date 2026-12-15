@@ -11,6 +11,8 @@ Establish what is known at prediction time, which examples are independent, the 
 
 For a consequential or long-running project, [plan back from delivery](../../ALLOCATION.md). Ask the user in one short round about unresolved deadlines, acceptable spend, machine limits, important gains and preferences for automatic or manual allocation. Infer what is already clear. Offer a concrete recommendation. Keep making reversible progress on inputs, research and checks while waiting. A small repair needs no budget interview.
 
+For an independent first attempt, [give the solver one decision](../../DISCOVERY.md) with `auto brief --focus`. Supply constraints and the observed failure. Let the solver design its method. Preserve a separate evidence review for a new research task and return only material findings. A bundled recipe or generated formula is optional.
+
 ## Pick the resource that changes the next decision
 
 - **Research** · Consult [fieldwork](../ml-research/references/fieldwork.md) for a new problem. Seek contrary evidence and primary implementations. Revisit sources after inspecting errors. If data are missing, specify a minimum useful sample, access options and what an additional sample would resolve.

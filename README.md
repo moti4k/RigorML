@@ -95,6 +95,8 @@ Open `.rigorml-runs/first/report.md`. [Seven supported domains and the data chec
 
 Give the agent a deadline, available machines and the smallest gain worth pursuing. [Allocate a campaign](ALLOCATION.md) to protect the release window, reserve a new idea and choose the next fit. [Two studies on 28 additional tables](benchmarks/system/auto/allocation/README.md) kept historical priority experimental.
 
+[Give the solver one open question](DISCOVERY.md) with `auto brief --focus`. Compare [one hour, six hours and a day](ALLOCATION.md#protect-the-first-meaningful-result) before starting a slow branch. On [six regression tasks](benchmarks/system/auto/synthesis/README.md), selecting a correction when supported by validation worked better on average than always using the deepest formula.
+
 [Estimate which pilot to continue](HORIZON.md) and review that forecast after training. On [35 OpenML datasets](benchmarks/system/auto/horizon/lcbench/README.md), adding history helped against a frozen archive. A validation leader remained a strong control.
 
 [Decide how long to train before cutting a branch](FIDELITY.md). On [19 time-series classification tasks](benchmarks/system/auto/fidelity/README.md), keeping two of eight recipes after 256 updates missed the eventual 1,024-step development winner in 12 of 38 runs.

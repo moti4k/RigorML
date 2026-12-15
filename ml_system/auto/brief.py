@@ -34,8 +34,11 @@ def start(goal, data, domain, mode, *, purpose="general", metric=None, native=Fa
         ]
     job["research"] = plan
     job["budget_questions"] = allocate.questions(domain, purpose)
-    job["allocation"] = dict(command="auto allocate", history="blind" if mode == "blind" else "bundled",
-                             when="For costly campaigns, ask only about unresolved constraints before scheduling.")
+    job["allocation"] = dict(
+        command="auto allocate",
+        history="blind" if mode == "blind" else "bundled",
+        when="For costly campaigns, ask only about unresolved constraints before scheduling.",
+    )
     job["routes"] = [
         dict(
             path="native",
@@ -82,6 +85,44 @@ def start(goal, data, domain, mode, *, purpose="general", metric=None, native=Fa
     return job
 
 
+def focus(job, probe=None, minimum=None):
+    """Offer one decision without feeding a solver a portfolio of templates."""
+    decision = job["decision"]
+    for field in (probe, minimum):
+        if field is not None and (not field.strip() or not field.isprintable()):
+            raise ValueError("Provide nonempty single-line observations")
+    if minimum and not probe:
+        raise ValueError("Specify the proposed test for this minimum")
+    if probe:
+        job["probe"] = probe
+        job["minimum"] = minimum
+    boundary = {
+        "blind": "Use permitted task material only. Freeze an independent answer before looking outside.",
+        "offline": "Use permitted local evidence only.",
+        "open": "Research the deciding uncertainty and a counterexample. Respect data and contest terms.",
+    }[job["mode"]]
+    result = dict(goal=job["topic"], contract=decision["contract"], boundary=boundary)
+    if job["data"] != "ready":
+        result.update(
+            next=job["acquisition"][0],
+            gap=fieldwork.DOMAINS[job["domain"]],
+            questions=job["questions"],
+        )
+        if probe:
+            result["deferred"] = dict(test=probe, minimum=minimum)
+    else:
+        if not probe:
+            result["possible_falsifier"] = decision["mechanism"]
+        result.update(
+            next=probe
+            or "Design the strongest independent attempt from the observed failure or task structure. Keep the project's own grader.",
+            check=minimum
+            or "State what evidence would change the decision and the cheapest scale at which it is meaningful.",
+            confirmation=decision["audit"],
+        )
+    return result
+
+
 def scaffold(job, root, limit=None, head_file=None):
     """Offer one starting graph. Native models and alternative checks remain first-class."""
     tracker.head_check(root, head_file, None, create=True)
@@ -91,14 +132,26 @@ def scaffold(job, root, limit=None, head_file=None):
             "Objective",
             "Specify the user metric, evaluation unit, budget and forbidden information",
         ),
-        ("inputs", "Data", "Check availability, rights and an independent evaluation boundary"),
+        (
+            "inputs",
+            "Data",
+            "Check availability, rights and an independent evaluation boundary",
+        ),
         (
             "native",
             "Independent solution",
             "Preserve an executable control and one original prediction",
         ),
-        ("mechanism", "Mathematics", "Find an assumption that matters, then try to disprove it"),
-        ("sources", "Research", "Review allowed evidence, counterevidence and transfer conditions"),
+        (
+            "mechanism",
+            "Mathematics",
+            "Find an assumption that matters, then try to disprove it",
+        ),
+        (
+            "sources",
+            "Research",
+            "Review allowed evidence, counterevidence and transfer conditions",
+        ),
         (
             "trial",
             "Experiments",
@@ -137,7 +190,7 @@ def scaffold(job, root, limit=None, head_file=None):
     )
     if job["data"] != "ready":
         actions["inputs"] = job["acquisition"][0] + " " + actions["inputs"]
-    if (proposal := job.get("data_review", {}).get("hypothesis")):
+    if proposal := job.get("data_review", {}).get("hypothesis"):
         actions["inputs"] += " " + proposal["test"]
     if job["mode"] == "blind":
         actions["sources"] = (
@@ -147,6 +200,9 @@ def scaffold(job, root, limit=None, head_file=None):
         actions["sources"] = (
             "Use local, permitted material only. Record gaps and competing explanations."
         )
+    if "probe" in job:
+        actions["mechanism"] = job["probe"]
+        actions["trial"] = job["probe"] + " " + (job["minimum"] or actions["trial"])
     patch = dict(
         requires=edges,
         actions=actions,
@@ -158,23 +214,48 @@ def scaffold(job, root, limit=None, head_file=None):
         patch["budget_minutes"] = limit
     rows = [dict(id=k, area=a, check=c) for k, a, c in spec]
     first = tracker.init(root, rows)
-    result = tracker.revise(root, first["receipt"], patch, "Initialize checks from the task brief")
+    result = tracker.revise(
+        root, first["receipt"], patch, "Initialize checks from the task brief"
+    )
     tracker.checkpoint(root, result, head_file)
-    return {k: result[k] for k in ("receipt", "revision", "handoff", "remaining_minutes")}
+    return {
+        k: result[k] for k in ("receipt", "revision", "handoff", "remaining_minutes")
+    }
 
 
 def bind(cmds):
     t = cmds.add_parser(
-        "brief", help="Start with any ML goal, including tasks outside the bundled evaluators"
+        "brief",
+        help="Start with any ML goal, including tasks outside the bundled evaluators",
     )
     t.add_argument("goal")
-    t.add_argument("--purpose", choices=tuple(routes.PURPOSES), default="general")
-    t.add_argument("--metric", help="Exact score name. Unrecognized metrics keep their own grader.")
-    t.add_argument("--native", action="store_true", help="Keep a custom evaluator, output or split")
     t.add_argument(
-        "--track", type=Path, help="Create a resumable project in a new private directory"
+        "--focus",
+        action="store_true",
+        help="Return one open question without listing techniques",
     )
-    t.add_argument("--head-file", type=Path, help="Save the initial receipt outside the tracker")
+    t.add_argument(
+        "--probe",
+        help="Your own discriminating test. Overrides the default mechanism prompt",
+    )
+    t.add_argument(
+        "--minimum", help="Earliest meaningful observation for the proposed test"
+    )
+    t.add_argument("--purpose", choices=tuple(routes.PURPOSES), default="general")
+    t.add_argument(
+        "--metric", help="Exact score name. Unrecognized metrics keep their own grader."
+    )
+    t.add_argument(
+        "--native", action="store_true", help="Keep a custom evaluator, output or split"
+    )
+    t.add_argument(
+        "--track",
+        type=Path,
+        help="Create a resumable project in a new private directory",
+    )
+    t.add_argument(
+        "--head-file", type=Path, help="Save the initial receipt outside the tracker"
+    )
     t.add_argument("--budget-minutes", type=int)
     t.add_argument("--data", choices=tuple(fieldwork.DATA), default="ready")
     t.add_argument("--domain", choices=tuple(fieldwork.DOMAINS), default="general")
@@ -183,10 +264,21 @@ def bind(cmds):
 
 def main(a):
     job = start(
-        a.goal, a.data, a.domain, a.mode, purpose=a.purpose, metric=a.metric, native=a.native
+        a.goal,
+        a.data,
+        a.domain,
+        a.mode,
+        purpose=a.purpose,
+        metric=a.metric,
+        native=a.native,
     )
+    view = job
+    if a.focus or a.probe is not None or a.minimum is not None:
+        short = focus(job, a.probe, a.minimum)
+        if a.focus:
+            view = short
     if a.track:
-        job["progress"] = scaffold(job, a.track, a.budget_minutes, a.head_file)
+        view["progress"] = scaffold(job, a.track, a.budget_minutes, a.head_file)
     elif a.head_file or a.budget_minutes is not None:
         raise ValueError("Use --track with a receipt or budget")
-    print(json.dumps(job, ensure_ascii=False, indent=2))
+    print(json.dumps(view, ensure_ascii=False, indent=2))

@@ -5,21 +5,21 @@ description: Design ML training and deployment workflows with explicit data boun
 
 # Plan an ML workflow
 
-Start the independent and [research](../ml-research/references/fieldwork.md) branches before selecting mechanisms. Record what a stronger existing model already solves. For missing or thin data compare free, collected, partner and licensed routes on the relevant observation unit. Require an untouched evaluation sample before claiming gains. Never infer permission to purchase or disclose data.
+For substantial new studies preserve independent thinking alongside [research](../ml-research/references/fieldwork.md). The solver can pursue its own method immediately. Keep hints separate until the independent idea is recorded. For narrow work reproduce the concrete failure first. Record what a stronger existing model already solves. For missing or thin data compare free, collected, partner and licensed routes on the relevant observation unit. Require an untouched evaluation sample before claiming gains. Never infer permission to purchase or disclose data.
 
 - Define the task contract: target, metric and aggregation, expected deployment behavior, data availability, compute, and limits.
 - Inspect existing data, code and baselines. Specify the split unit and fit-only operations. Include chronology and overlap handling when observations are dependent. Keep confirmation data out of tuning.
-- Start with a simple baseline. Sequence the smallest experiments that reduce uncertainty, with explicit controls, seeds, resource caps, checkpoints, and promotion or stop criteria.
+- Keep the strongest existing control. Use a simple baseline when it helps isolate the mechanism. Sequence experiments at the smallest scale that answers each question, with explicit controls, seeds, resource caps, checkpoints, and promotion or stop criteria.
 - Verify versioned API behavior against official docs or the installed implementation. Calculate batch size, update count, and memory estimates from the actual configuration when relevant. State assumptions for estimates.
 - Preflight with a tiny end-to-end run. Confirm outputs with the production entry point and metric. Include recovery, reproducibility, and a final deployment performance check.
 
-Write a policy comparison into the plan. Besides the original and the selected recipe, include a strong fixed alternative. If studying transfer, reserve new source families and commit the exact mapping from observations to choices before viewing their grades. See the [two-wave study](../../benchmarks/system/REPAIR.md).
+When comparing search policies, write the comparison into the plan. Besides the original and the selected recipe, include a strong fixed alternative. If studying transfer, reserve new source families and commit the exact mapping from observations to choices before viewing their grades. See the [two-wave study](../../benchmarks/system/REPAIR.md).
 
 [Review missing data](../../SOURCES.md) after error analysis. Propose a local explanation and a small permitted sample, check receipt time, then compare on the same eligible cases. Ask before spending or disclosing data.
 
 ## Budget for diagnosis
 
-For tabular tasks choose `iid`, `group` or `time` from the deployment unit. Budget three discovery fits, a reference, one trial per available family, an additive comparison for interactions and up to three post-selection checks. If the scoring rule is unsupported, use [Deep EDA](../../benchmarks/system/DEEP-EDA.md) as a source of hypotheses and keep the original evaluator decisive.
+For tabular tasks choose `iid`, `group` or `time` from the deployment unit. Budget for tests that distinguish the plausible causes of error. Include an additive comparison for interactions. Skip redundant families and reserve confirmation. If the scoring rule is unsupported, use [Deep EDA](../../benchmarks/system/DEEP-EDA.md) as a source of hypotheses and keep the original evaluator decisive.
 
 ## Work back from delivery
 
@@ -27,7 +27,7 @@ For a costly competition, production rollout or market study, retrieve existing 
 
 Use [campaign allocation](../../ALLOCATION.md) to price independent pilots, a prior-art branch and an original mechanism. Budget research, diagnostics and data work as well as model fits. Measure the final replay and refit early, protect that reserve and revise duration estimates from observed throughput. Show the largest proposal displaced by a costly experiment. Flag an infeasible mandatory set before committing compute. Preserve an alternative outside the library and allow slow starters a real training horizon.
 
-Choose the [minimum informative experiment](../../FIDELITY.md) per mechanism. Separate the cheap correctness check from the quality decision. Preserve rare groups, causal context, and schedule transitions. Price the whole comparison as required if stopping early would make it meaningless. Precommit some representative full curves including weak starters to test any proposed ranking shortcut. When [testing a continuation forecast](../../HORIZON.md), estimate the cost of obtaining complete feedback and specify the simpler decision it must improve upon.
+Choose the [minimum informative experiment](../../FIDELITY.md) per mechanism. Separate the cheap correctness check from the quality decision. Preserve rare groups, causal context, and schedule transitions. For a slow starter, [protect the necessary stages](../../ALLOCATION.md#protect-the-first-meaningful-result) as one path and compare realistic hour or day budgets before committing. A correctness check alone is not evidence against quality. Precommit some representative full curves including weak starters to test any proposed ranking shortcut. When [testing a continuation forecast](../../HORIZON.md), estimate the cost of obtaining complete feedback and specify the simpler decision it must improve upon.
 
 ## Value of extra compute
 
@@ -37,7 +37,7 @@ If the user prioritizes quality, keep the strongest baseline and assess higher-c
 
 For [Lab](../../benchmarks/system/LAB.md) reserve one control and one full attempt per distinct initial proposal. Charge each for all development folds plus a refit. Assign remaining trials only from development evidence. Choose production for a confirmation requirement or contest when an uncertain development win is acceptable. Set this choice, the unit of resampling, exclusion list, gap and decision-time information before accessing confirmation. Reserve an untouched audit population even when the baseline looks weak.
 
-Write one new mechanism as an [original proposal](../../examples/ideas/proposals.json) with a failure condition and one controlled change. In another context, give the reader the same fit-only observations and a shuffled `ideas evidence` packet. Freeze both proposals before showing the priority order. Compare them under the same recipe freedom, fit budget, seeds and data access. If the attempts converge, spend the next fit on a different error mechanism.
+For a controlled study of retrieval, write one new mechanism as an [original proposal](../../examples/ideas/proposals.json) with a failure condition and one controlled change. In another context, give the reader the same fit-only observations and a shuffled `ideas evidence` packet. Freeze both proposals before showing the priority order. Compare them under the same recipe freedom, fit budget, seeds and data access. If the attempts converge, spend the next fit on a different error mechanism.
 
 ## Design a comparison that can fail
 
@@ -56,7 +56,7 @@ When comparing a stronger individual model to an existing blend, retain the orig
 ## From research to a testable plan
 
 1. Research the decision before looking at potential predictors. Follow `ml-research` to compare mechanisms, counterexamples and their transfer conditions. Identify the assessment boundary first. Keep solution-blind cases out of retrieval and external reading.
-2. On supervised tabular development data, use `python -m rigorml investigate "task" --csv dev.csv --target y --task classification --metric accuracy --k 5 > plan.json` when the checkout is available. Substitute the real task, metric, exclusions and role columns. Review collection, missingness, distributions, repeated sources, drift, target proxies and clocks. Resolve blockers and record what the diagnostics cannot determine.
+2. For a matching supervised tabular study, consider `python -m rigorml investigate "task" --csv dev.csv --target y --task classification --metric accuracy --k 5 > plan.json` when the checkout is available. Substitute the real task, metric, exclusions and role columns. Review collection, missingness, distributions, repeated sources, drift, target proxies and clocks. Resolve blockers and record what the diagnostics cannot determine.
 3. Prioritize a bounded set of changes. Each needs an observation, causal or statistical rationale, matched control, source, resource cost, adverse slice and falsifier. Document the expected direction before training. Log the frozen plan with `ml-experiment`.
 4. For supported non-temporal tests, run `python -m rigorml probe --plan plan.json --csv dev.csv --group SOURCE --html report.html` with the same group as the investigation. Use `--iid` only for independent sources. Review every skipped test, both repeats, loss and operational constraints. Temporal work requires a separate rolling evaluation. Confirm a frozen choice on untouched units before promotion. See the [worked example](../../benchmarks/system/INVESTIGATION.md).
 

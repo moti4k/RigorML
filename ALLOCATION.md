@@ -65,3 +65,25 @@ python -m rigorml auto allocate "$d/plan.json" --previous "$d/wave.json" --expec
 `launch` requires a trusted checkout on a POSIX host. It checks the wave receipt, host label, time left, task family, metric and exact hashes of the card and data. It runs only the bundled CPU entry point. The local marker prevents replay of identical wave bytes in the same directory. The watchdog stops the fit process group at the task limit. The resulting `completed` record means that predictions were frozen. Inspect `job/run/choice.json` and `job/output.log`. Keep the printed launch receipt for [final verification](AUTO.md#first-project) of the chosen run. No score is opened automatically. The table helper prices separate runs of Card and Quality with **the same trial cap**, unlike the 8 versus 11 slots used in the policy study.
 
 Other candidates use the project's own trainer, resources and grader. Supply a JSON result with `wave` (previous receipt), `id`, actual `seconds` rounded up and `status` of `failed`, `stopped`, `completed` or `measured`. For `measured` also include `comparison` with the complete matching `paired-development` record. A receipt detects edits, it cannot establish that an external measurement is truthful. Independently validate the predictions and keep the latest ledger head outside the run. Replace a changed plan with a new version carrying only remaining time.
+
+## Protect the first meaningful result
+
+Ask what could change the decision. For a stateful learner it may be one complete long sequence after warm-up. For a product classifier with few positive groups, a longer fit cannot supply missing groups. For a strategy with uncertain fills, check receipt times and the number of eligible events before fitting a larger network. Keep the solver free to choose a different test.
+
+Use [a worked series plan](examples/allocation/long.json). The numbers are illustrative estimates. This command compares initial allowances without booking hardware, saving a runnable wave or extending an existing deadline.
+
+```bash
+python -m rigorml auto allocate examples/allocation/long.json --compare-hours 1 6 24
+```
+
+| Possible allowance | What the first wave can support | Proposed time |
+| --- | --- | ---: |
+| 1 hour | Short context check | 30 min |
+| 6 hours | Throughput check, warm-up, then long memory | 4 h 35 min |
+| 24 hours | Long path and a separate independent attempt | 16 h 35 min |
+
+All three keep 15 minutes for delivery. Increasing hours only changes a hypothetical active budget. A fixed earlier deadline, hardware ceiling or branch limit still wins. The example contains no data or runnable trainer.
+
+Add `"protected_paths": [["check","warmup","long-memory"]]` to the plan **before** the first wave. Use distinct jobs in a single branch. Each subsequent job names its predecessor in `after_pilot`. Enter the whole expected benefit on the first job. Set `required` on that job only if the comparison is essential. The planner checks the cost and host of every remaining stage, including later devices. `planned_seconds` includes the full path. The current job's `seconds` still limits only that stage. Record its actual time, then issue the next wave. Do not execute a second item from the old quote.
+
+Once started, remaining stages take priority even after a weak score. Failed or stopped stages release the commitment. If an overrun prevents finishing a committed path the planner requests resolution. Keep the release reserve intact. Paths are planning commitments, not reservations on a machine. Mark a failed parity check as failed. Use ordinary optional continuations for ideas where cheap evidence is sufficiently reliable.

@@ -22,10 +22,9 @@ def check(wave, host, now):
         raise ValueError("First item needs a matching CPU host and a pinned runner")
     if _stamp(wave["as_of"]) > now:
         raise ValueError("Check host clocks")
-    if (
-        wave["stop_search_at"]
-        and (_stamp(wave["stop_search_at"]) - now).total_seconds() < job["seconds"]
-    ):
+    if wave["stop_search_at"] and (
+        _stamp(wave["stop_search_at"]) - now
+    ).total_seconds() < job.get("path_seconds", job["seconds"]):
         raise ValueError("No longer fits before delivery. Replan this wave.")
     return job
 
