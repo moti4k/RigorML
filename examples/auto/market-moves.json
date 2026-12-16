@@ -1,0 +1,39 @@
+{
+  "goal": "Can a five-second price forecast survive displayed spreads, delay and fees?",
+  "family": "depth-clock",
+  "unit": "one opportunity on a non-overlapping clock for one instrument",
+  "known_at": "event-time book snapshots, without a verified local receive clock",
+  "data_origin": "Historical depth snapshots, each session in chronological order",
+  "failure_cost": "Compare against abstaining and retain unresolved opportunities",
+  "domain": "market",
+  "contract": {
+    "metric": "net_bps",
+    "split": "time",
+    "horizon_ms": 5000,
+    "step_ms": 10000,
+    "delay_ms": 250,
+    "stress_ms": 750,
+    "max_age_ms": 300,
+    "size": 0.001,
+    "fee_bps": 0.5,
+    "stress_fee_bps": 2.0,
+    "fit_sessions": 3,
+    "check_sessions": 2,
+    "min_check_actions": 100,
+    "seed": 181
+  },
+  "trials": 10,
+  "seconds": 300,
+  "market_methods": [
+    "queue",
+    "opposite",
+    "linear",
+    "flow",
+    "tree",
+    "average",
+    "hurdle",
+    "constant_gate",
+    "split_sign",
+    "tree128"
+  ]
+}

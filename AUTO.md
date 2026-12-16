@@ -94,10 +94,16 @@ python -m rigorml auto run .rigorml-runs/depth quotes.parquet examples/auto/mark
 
 - Each row is an ordered, reconstructed snapshot. Supply `session`, `ms`, `segment`, `bid`, `ask`, `bid_size` and `ask_size`. One instrument and one unit system per file. Use unique, strictly increasing integer milliseconds, contiguous sessions and nondecreasing segment numbers within each session. Increment the segment on gaps, resets or out-of-sequence updates. Never mix raw deltas with snapshots.
 - Optionally supply both `bid_five` and `ask_five` as cumulative sizes including the best level. For `signed_volume` use the incremental signed quantity since the previous row that had already become observable at this row. Do not join later trades. The included historical experiment used quotes only.
-- Fit period and check period are specified in sessions. Reserve at least one later session for audit. The recipe uses six contrasts plus abstention. It requires enough actions and positive check means in every check session for an active choice. An additional diagnostic reports the strongest rule meeting the action count alone. The receipt fixes all directions and clocks before audit.
+- Fit period and check period are specified in sessions. Reserve at least one later session for audit. The default recipe uses six contrasts plus abstention. It requires enough actions and positive check means in every check session for an active choice. An additional diagnostic reports the strongest rule meeting the action count alone. The receipt fixes all directions and clocks before audit.
 - Midpoint movement, spread crossings and explicit per-leg fees use the same opportunities. A missing, stale or undersized quote removes the clock for all methods. Counts distinguish missing histories and unresolved actions. An inactive method has no observed trading edge. The simulator cannot determine actual fills, impact, borrow or funding.
 
 Inspect `plan.json`, `choice.json` and `summary.json`. `complete.json` appears only after report creation. Do not treat an interrupted run as a completed result. [Read the four-instrument experiment](benchmarks/system/auto/README.md#five-second-order-book-check).
+
+### Choose which hypotheses to run
+
+Set the optional top-level `market_methods` list and match `trials` to its length. For example, `"market_methods": ["tree", "hurdle", "constant_gate", "tree128"], "trials": 4` isolates the chance of a nonzero move. The default list is `queue`, `opposite`, `linear`, `flow`, `tree`, `average`. Optional rules are `hurdle`, `constant_gate`, `split_sign` and `tree128`. Averages still fit their underlying estimators. Abstention is always included at no proposal cost. See [the ten-rule card](examples/auto/market-moves.json) or [a custom Python forecast](benchmarks/system/auto/move_gate/README.md#write-an-alternative-without-changing-the-engine).
+
+In Studio open **Hypotheses** to inspect development eligibility. After verification, **Models** shows midpoint movement, spread costs, the net result and stress tests on the same decisions. **Data** separates missing history from missing outcomes. [Recorded example](benchmarks/system/auto/move_gate/README.md).
 
 ### Join your own trade tape
 

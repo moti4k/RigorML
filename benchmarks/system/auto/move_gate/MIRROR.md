@@ -1,0 +1,7 @@
+# One original rule outside the supplied menu
+
+This is an exploratory follow-up **after** the ten-rule simulation. The queue-direction signal changed sign with price direction but crossing costs consumed it. Do side-symmetric forecasts reduce false entries? A useful control must have the same model capacity and inputs before enforcing symmetry.
+
+Train a ridge regression on queue, momentum, flow, pressure, lagged queue and cumulative depth imbalance with cubic terms for queue, depth, their cross-products, and their interaction with flow. Include spread, quote age and a free intercept as side-independent effects. Score a row twice with the exact same coefficients. For the second forecast negate all directional inputs while preserving spread and age. Predict half the difference. Compare raw, odd component, and the even component as a negative control. Use one fit history to keep the test short. Also score the historical flow regression. Preserve the opportunity clocks and costs.
+
+Report actions, net bp per clock, the symmetry residual and common action changes. If raw and constrained forecasts generate the same action, no decision improvement has been demonstrated. A useful candidate must improve on raw and abstention on three of four files. No transfer or promotion on reused data. Single CPU, budget 300 seconds per pass. These features require cumulative five-level depth. Price reflection is an approximation that can discard drift and genuine directional asymmetries.

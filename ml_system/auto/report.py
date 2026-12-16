@@ -33,6 +33,10 @@ def render(root, card, choice, result):
         if "windows" in d:
             windows = [str(w["sessions"]) for w in d["windows"] if w["trained"]]
             rows.append("Training histories in sessions · " + ", ".join(windows) + ".")
+        if all("moves" in r for r in d["training"]):
+            moves = sum(r["moves"] for r in d["training"])
+            rows.append(f"Fit endpoints with a nonzero change · {moves} of {d['fit_rows']}. "
+                        "A return to the starting midpoint counts as zero. Missing endpoints are excluded.")
         scheduled, history, n = (audit[k] for k in ("scheduled", "history", "matched"))
         rows += [
             "",
@@ -126,10 +130,10 @@ def render(root, card, choice, result):
         "",
         "## Local reading list",
         "",
-        "Retrieved after selection. Each transfer needs an independent check. No online review ran.",
+        "This list covers local retrieval after selection only. An unattended study records earlier research and public searches separately in its delivery report.",
     ]
     if not result["sources"]:
-        rows.append("No additional sources retrieved.")
+        rows.append("No additional sources in this step.")
     for ref in result["sources"]:
         title = text(ref["title"])
         link = (

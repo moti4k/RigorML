@@ -1,0 +1,1116 @@
+{
+  "actions": "2ef7ef49a8c1a377dad042380537163a4354f190927f1b570b76fd1fa63c4d30",
+  "audit": {
+    "history": 32404,
+    "inference": "Quote simulation only. No fills, impact, borrow, funding or portfolio returns.",
+    "matched": 32287,
+    "scheduled": 32705,
+    "scores": {
+      "average": {
+        "actions": 7,
+        "gross_bps": -0.0017443904332555323,
+        "late_net_bps": -0.0012207806122216634,
+        "midpoint_bps": -0.0017336873140157884,
+        "net_bps": -0.0019640255480290235,
+        "positive_sessions": 1,
+        "stress_fee_bps": -0.0026229308923494954,
+        "unresolved": 0
+      },
+      "constant_gate": {
+        "actions": 55,
+        "gross_bps": -0.00020912978376083836,
+        "late_net_bps": -0.001406640907022195,
+        "midpoint_bps": -0.00012401150318306617,
+        "net_bps": -0.0019530653577753585,
+        "positive_sessions": 1,
+        "stress_fee_bps": -0.007184872079818919,
+        "unresolved": 0
+      },
+      "flat": {
+        "actions": 0,
+        "gross_bps": 0.0,
+        "late_net_bps": 0.0,
+        "midpoint_bps": 0.0,
+        "net_bps": 0.0,
+        "positive_sessions": 0,
+        "stress_fee_bps": 0.0,
+        "unresolved": 0
+      },
+      "flow": {
+        "actions": 3,
+        "gross_bps": -0.00021505501617056916,
+        "late_net_bps": -0.00037812942808699944,
+        "midpoint_bps": -0.00021068258383052406,
+        "net_bps": -0.0003027249953207573,
+        "positive_sessions": 1,
+        "stress_fee_bps": -0.0005657349327713216,
+        "unresolved": 0
+      },
+      "hurdle": {
+        "actions": 65,
+        "gross_bps": 0.00037024934474483306,
+        "late_net_bps": -0.0014099286418999585,
+        "midpoint_bps": 0.00047163876896975763,
+        "net_bps": -0.0017113448502797002,
+        "positive_sessions": 1,
+        "stress_fee_bps": -0.007956127435353299,
+        "unresolved": 0
+      },
+      "linear": {
+        "actions": 1,
+        "gross_bps": -6.047209407968163e-05,
+        "late_net_bps": -4.083493337673125e-05,
+        "midpoint_bps": -5.903228231591397e-05,
+        "net_bps": -8.979098102597552e-05,
+        "positive_sessions": 0,
+        "stress_fee_bps": -0.0001777476418648572,
+        "unresolved": 0
+      },
+      "opposite": {
+        "actions": 13043,
+        "gross_bps": -0.13250532221493583,
+        "late_net_bps": -0.5051707653866822,
+        "midpoint_bps": -0.1126595011066164,
+        "net_bps": -0.5356706332259129,
+        "positive_sessions": 0,
+        "stress_fee_bps": -1.745166566258844,
+        "unresolved": 39
+      },
+      "queue": {
+        "actions": 13043,
+        "gross_bps": 0.09281367999829392,
+        "late_net_bps": -0.3406838946739211,
+        "midpoint_bps": 0.1126595011066164,
+        "net_bps": -0.31035164117747505,
+        "positive_sessions": 0,
+        "stress_fee_bps": -1.519847604704782,
+        "unresolved": 39
+      },
+      "split_sign": {
+        "actions": 95,
+        "gross_bps": -8.033254840839185e-05,
+        "late_net_bps": -0.002990568498395892,
+        "midpoint_bps": 6.415673551914895e-05,
+        "net_bps": -0.003041605250902395,
+        "positive_sessions": 1,
+        "stress_fee_bps": -0.0119254233583844,
+        "unresolved": 0
+      },
+      "tree": {
+        "actions": 75,
+        "gross_bps": 5.3213262565949757e-05,
+        "late_net_bps": -0.0023814401726460974,
+        "midpoint_bps": 0.00016993883313145284,
+        "net_bps": -0.0023133263584237144,
+        "positive_sessions": 0,
+        "stress_fee_bps": -0.009412945221392705,
+        "unresolved": 0
+      },
+      "tree128": {
+        "actions": 220,
+        "gross_bps": 0.0020950114135653117,
+        "late_net_bps": -0.005810877040952558,
+        "midpoint_bps": 0.0024347540211923143,
+        "net_bps": -0.004845455540219546,
+        "positive_sessions": 1,
+        "stress_fee_bps": -0.025666856401574116,
+        "unresolved": 0
+      }
+    },
+    "sessions": [
+      {
+        "history": 8608,
+        "insufficient_size": 0,
+        "matched": 8604,
+        "scheduled": 8626,
+        "scores": {
+          "average": {
+            "actions": 2,
+            "break_even_fee_bps": -4.2377229824239375,
+            "gross_bps": -0.0019713992447134114,
+            "late_net_bps": -0.001477505141007102,
+            "midpoint_bps": -0.0019597185373122633,
+            "net_bps": -0.0022040004851543085,
+            "stress_fee_bps": -0.002901804206476999,
+            "unresolved": 0
+          },
+          "constant_gate": {
+            "actions": 20,
+            "break_even_fee_bps": -0.3210397881578847,
+            "gross_bps": -0.0014925559430918104,
+            "late_net_bps": -0.0031501260520423076,
+            "midpoint_bps": -0.001375725832030696,
+            "net_bps": -0.003817121305622177,
+            "stress_fee_bps": -0.010790817393213276,
+            "unresolved": 0
+          },
+          "flat": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "flow": {
+            "actions": 1,
+            "break_even_fee_bps": -4.718866440608436,
+            "gross_bps": -0.0010963295572976525,
+            "late_net_bps": -0.0012723925956095777,
+            "midpoint_bps": -0.001090338685399857,
+            "net_bps": -0.001212494061113986,
+            "stress_fee_bps": -0.0015609875725629862,
+            "unresolved": 0
+          },
+          "hurdle": {
+            "actions": 20,
+            "break_even_fee_bps": -0.3210397881578847,
+            "gross_bps": -0.0014925559430918104,
+            "late_net_bps": -0.0031501260520423076,
+            "midpoint_bps": -0.001375725832030696,
+            "net_bps": -0.003817121305622177,
+            "stress_fee_bps": -0.010790817393213276,
+            "unresolved": 0
+          },
+          "linear": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "opposite": {
+            "actions": 3844,
+            "break_even_fee_bps": -0.17717111376728653,
+            "gross_bps": -0.15830912892359858,
+            "late_net_bps": -0.5777277779978905,
+            "midpoint_bps": -0.13579547555313998,
+            "net_bps": -0.605078146618935,
+            "stress_fee_bps": -1.9453851997049445,
+            "unresolved": 0
+          },
+          "queue": {
+            "actions": 3844,
+            "break_even_fee_bps": 0.12677895552067944,
+            "gross_bps": 0.11328182218268591,
+            "late_net_bps": -0.3607027341047322,
+            "midpoint_bps": 0.13579547555313998,
+            "net_bps": -0.33348720867673,
+            "stress_fee_bps": -1.6737943012549776,
+            "unresolved": 0
+          },
+          "split_sign": {
+            "actions": 31,
+            "break_even_fee_bps": -0.08440158278394697,
+            "gross_bps": -0.0006082135228996069,
+            "late_net_bps": -0.0031021396193613073,
+            "midpoint_bps": -0.00042720240035133136,
+            "net_bps": -0.004211306633466772,
+            "stress_fee_bps": -0.015020585965168259,
+            "unresolved": 0
+          },
+          "tree": {
+            "actions": 25,
+            "break_even_fee_bps": 0.21603826102703524,
+            "gross_bps": 0.0012554177878995963,
+            "late_net_bps": -0.0007801093534421105,
+            "midpoint_bps": 0.001401477571449218,
+            "net_bps": -0.0016501272343834984,
+            "stress_fee_bps": -0.010366762301232782,
+            "unresolved": 0
+          },
+          "tree128": {
+            "actions": 69,
+            "break_even_fee_bps": -0.05210017076552789,
+            "gross_bps": -0.0008356333496150817,
+            "late_net_bps": -0.007588627977286779,
+            "midpoint_bps": -0.00043305446034003496,
+            "net_bps": -0.008855120976400165,
+            "stress_fee_bps": -0.03291358385675541,
+            "unresolved": 0
+          }
+        },
+        "unknown_clock": 4
+      },
+      {
+        "history": 8429,
+        "insufficient_size": 0,
+        "matched": 8349,
+        "scheduled": 8633,
+        "scores": {
+          "average": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "constant_gate": {
+            "actions": 5,
+            "break_even_fee_bps": -0.17034873704460846,
+            "gross_bps": -0.00020404200555933588,
+            "late_net_bps": -0.0018028762051678,
+            "midpoint_bps": -0.00017506263072230587,
+            "net_bps": -0.0008029369815341338,
+            "stress_fee_bps": -0.002599621909458527,
+            "unresolved": 0
+          },
+          "flat": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "flow": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "hurdle": {
+            "actions": 5,
+            "break_even_fee_bps": -0.17034873704460846,
+            "gross_bps": -0.00020404200555933588,
+            "late_net_bps": -0.0018028762051678,
+            "midpoint_bps": -0.00017506263072230587,
+            "net_bps": -0.0008029369815341338,
+            "stress_fee_bps": -0.002599621909458527,
+            "unresolved": 0
+          },
+          "linear": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "opposite": {
+            "actions": 3152,
+            "break_even_fee_bps": -0.13868430788814493,
+            "gross_bps": -0.10471524526484943,
+            "late_net_bps": -0.4687573439619291,
+            "midpoint_bps": -0.08633080260880113,
+            "net_bps": -0.48224622501097525,
+            "stress_fee_bps": -1.6148391642493527,
+            "unresolved": 29
+          },
+          "queue": {
+            "actions": 3152,
+            "break_even_fee_bps": 0.08998779405418343,
+            "gross_bps": 0.0679463599527466,
+            "late_net_bps": -0.3230680306791703,
+            "midpoint_bps": 0.08633080260880113,
+            "net_bps": -0.30958461892553746,
+            "stress_fee_bps": -1.4421775555603895,
+            "unresolved": 29
+          },
+          "split_sign": {
+            "actions": 10,
+            "break_even_fee_bps": -0.9219414157616252,
+            "gross_bps": -0.002208712234052007,
+            "late_net_bps": -0.004257731939951538,
+            "midpoint_bps": -0.0021506683217427445,
+            "net_bps": -0.0034065715536853304,
+            "stress_fee_bps": -0.0070001495125853,
+            "unresolved": 0
+          },
+          "tree": {
+            "actions": 6,
+            "break_even_fee_bps": 0.136939818637126,
+            "gross_bps": 0.00019682345495263193,
+            "late_net_bps": -0.001713482626509393,
+            "midpoint_bps": 0.00023161247414477001,
+            "net_bps": -0.0005218260105990582,
+            "stress_fee_bps": -0.0026777744072541284,
+            "unresolved": 0
+          },
+          "tree128": {
+            "actions": 19,
+            "break_even_fee_bps": -0.15395533856528207,
+            "gross_bps": -0.0007007321838090667,
+            "late_net_bps": -0.0038233812011864363,
+            "midpoint_bps": -0.0005901595587750294,
+            "net_bps": -0.0029764966695983437,
+            "stress_fee_bps": -0.009803790126966179,
+            "unresolved": 0
+          }
+        },
+        "unknown_clock": 80
+      },
+      {
+        "history": 8557,
+        "insufficient_size": 0,
+        "matched": 8529,
+        "scheduled": 8632,
+        "scores": {
+          "average": {
+            "actions": 3,
+            "break_even_fee_bps": 1.049451321199987,
+            "gross_bps": 0.0007382233207555426,
+            "late_net_bps": 0.00045105912913672537,
+            "midpoint_bps": 0.0007552291330816031,
+            "net_bps": 0.0003865046150649218,
+            "stress_fee_bps": -0.0006686515020069404,
+            "unresolved": 0
+          },
+          "constant_gate": {
+            "actions": 12,
+            "break_even_fee_bps": 1.182893194256247,
+            "gross_bps": 0.003328541555211455,
+            "late_net_bps": 0.003136517087568446,
+            "midpoint_bps": 0.003396647091067492,
+            "net_bps": 0.0019215922332550038,
+            "stress_fee_bps": -0.0022992557326143503,
+            "unresolved": 0
+          },
+          "flat": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "flow": {
+            "actions": 2,
+            "break_even_fee_bps": 0.503398667516199,
+            "gross_bps": 0.0002361094926153759,
+            "late_net_bps": -0.00024012511673842,
+            "midpoint_bps": 0.0002476083500777608,
+            "net_bps": 1.5940798309568245e-06,
+            "stress_fee_bps": -0.0007019521585223004,
+            "unresolved": 0
+          },
+          "hurdle": {
+            "actions": 16,
+            "break_even_fee_bps": 1.0132591811254115,
+            "gross_bps": 0.0038015330858685134,
+            "late_net_bps": 0.0025607056745215063,
+            "midpoint_bps": 0.0038924762281251123,
+            "net_bps": 0.0019256393576487466,
+            "stress_fee_bps": -0.0037020418270105556,
+            "unresolved": 0
+          },
+          "linear": {
+            "actions": 1,
+            "break_even_fee_bps": -1.0312822275697902,
+            "gross_bps": -0.00024188837631872653,
+            "late_net_bps": -0.000163339733506925,
+            "midpoint_bps": -0.0002361291292636559,
+            "net_bps": -0.0003591639241039021,
+            "stress_fee_bps": -0.0007109905674594288,
+            "unresolved": 0
+          },
+          "opposite": {
+            "actions": 3375,
+            "break_even_fee_bps": -0.1669428151255136,
+            "gross_bps": -0.13212194395413285,
+            "late_net_bps": -0.5087281999373192,
+            "midpoint_bps": -0.11271690250057478,
+            "net_bps": -0.5278321272728903,
+            "stress_fee_bps": -1.7149626772291624,
+            "unresolved": 7
+          },
+          "queue": {
+            "actions": 3375,
+            "break_even_fee_bps": 0.11790429746592729,
+            "gross_bps": 0.09331186104701777,
+            "late_net_bps": -0.3216904260764284,
+            "midpoint_bps": 0.11271690250057478,
+            "net_bps": -0.302398316836802,
+            "stress_fee_bps": -1.4895288504882616,
+            "unresolved": 7
+          },
+          "split_sign": {
+            "actions": 30,
+            "break_even_fee_bps": 0.5962905722948546,
+            "gross_bps": 0.004194614616839757,
+            "late_net_bps": -0.0005414592477088133,
+            "midpoint_bps": 0.004364935782376873,
+            "net_bps": 0.0006773574173031537,
+            "stress_fee_bps": -0.009874414181306657,
+            "unresolved": 0
+          },
+          "tree": {
+            "actions": 21,
+            "break_even_fee_bps": 0.2777236757426764,
+            "gross_bps": 0.001367512747077522,
+            "late_net_bps": -0.0013919899753411296,
+            "midpoint_bps": 0.0014919789053597205,
+            "net_bps": -0.0010944897152991191,
+            "stress_fee_bps": -0.008480497102429041,
+            "unresolved": 0
+          },
+          "tree128": {
+            "actions": 65,
+            "break_even_fee_bps": 0.5594752960198359,
+            "gross_bps": 0.00852732992632756,
+            "late_net_bps": -0.0016781335796444538,
+            "midpoint_bps": 0.008902855883749344,
+            "net_bps": 0.0009065019943421334,
+            "stress_fee_bps": -0.021955981801614143,
+            "unresolved": 0
+          }
+        },
+        "unknown_clock": 28
+      },
+      {
+        "history": 6810,
+        "insufficient_size": 0,
+        "matched": 6805,
+        "scheduled": 6814,
+        "scores": {
+          "average": {
+            "actions": 2,
+            "break_even_fee_bps": -9.762041659205247,
+            "gross_bps": -0.00574438580906426,
+            "late_net_bps": -0.003856676437016277,
+            "midpoint_bps": -0.005730259851832493,
+            "net_bps": -0.006038606322026707,
+            "stress_fee_bps": -0.006921267860914042,
+            "unresolved": 0
+          },
+          "constant_gate": {
+            "actions": 18,
+            "break_even_fee_bps": -0.4665694416624994,
+            "gross_bps": -0.002468462741603662,
+            "late_net_bps": -0.0038100784584471194,
+            "midpoint_bps": -0.002341904641046755,
+            "net_bps": -0.005113795377200127,
+            "stress_fee_bps": -0.013049793283989523,
+            "unresolved": 0
+          },
+          "flat": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "flow": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "hurdle": {
+            "actions": 24,
+            "break_even_fee_bps": -0.08845105474828496,
+            "gross_bps": -0.000623937758238035,
+            "late_net_bps": -0.003247417984911233,
+            "midpoint_bps": -0.00045513268949308,
+            "net_bps": -0.004150960471611237,
+            "stress_fee_bps": -0.014732028611730836,
+            "unresolved": 0
+          },
+          "linear": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "opposite": {
+            "actions": 2672,
+            "break_even_fee_bps": -0.17174914743541134,
+            "gross_bps": -0.13487497071716248,
+            "late_net_bps": -0.4654697396495895,
+            "midpoint_bps": -0.11579482376394973,
+            "net_bps": -0.527526034000851,
+            "stress_fee_bps": -1.7054792238519165,
+            "unresolved": 3
+          },
+          "queue": {
+            "actions": 2672,
+            "break_even_fee_bps": 0.12315599972796852,
+            "gross_bps": 0.09671467681072538,
+            "late_net_bps": -0.3572743878353534,
+            "midpoint_bps": 0.11579482376394973,
+            "net_bps": -0.2959364202708309,
+            "stress_fee_bps": -1.4738897115154996,
+            "unresolved": 3
+          },
+          "split_sign": {
+            "actions": 24,
+            "break_even_fee_bps": -0.2408670673456903,
+            "gross_bps": -0.001699019053521711,
+            "late_net_bps": -0.004060943186561909,
+            "midpoint_bps": -0.0015304381182062012,
+            "net_bps": -0.005225900233760631,
+            "stress_fee_bps": -0.015806543774477388,
+            "unresolved": 0
+          },
+          "tree": {
+            "actions": 23,
+            "break_even_fee_bps": -0.38564062248007064,
+            "gross_bps": -0.0026069009396659515,
+            "late_net_bps": -0.005640178735291757,
+            "midpoint_bps": -0.002445313618427897,
+            "net_bps": -0.005986862473413183,
+            "stress_fee_bps": -0.016126747074654873,
+            "unresolved": 0
+          },
+          "tree128": {
+            "actions": 67,
+            "break_even_fee_bps": 0.07054190551966652,
+            "gross_bps": 0.0013890812613578348,
+            "late_net_bps": -0.01015336540569256,
+            "midpoint_bps": 0.001859374220134976,
+            "net_bps": -0.008456706509221812,
+            "stress_fee_bps": -0.03799406982096074,
+            "unresolved": 0
+          }
+        },
+        "unknown_clock": 5
+      }
+    ]
+  },
+  "card": "87a3d4991b2b7e33f1e2fd24b225d9772a3ada18366c27ac25f31790a2bed968",
+  "data": "58124deda2eadedc0aec54d9e6dc23aa31f5964048953b271e0db39b038fcd28",
+  "detail": {
+    "challenger": "linear",
+    "checks": [
+      {
+        "history": 8474,
+        "insufficient_size": 0,
+        "matched": 8468,
+        "scheduled": 8578,
+        "scores": {
+          "average": {
+            "actions": 2,
+            "break_even_fee_bps": 0.124555835483583,
+            "gross_bps": 5.883140268558128e-05,
+            "late_net_bps": -4.593917812175834e-05,
+            "midpoint_bps": 6.98053893675208e-05,
+            "net_bps": -0.00017733337617512298,
+            "stress_fee_bps": -0.0008858277127572358,
+            "unresolved": 0
+          },
+          "constant_gate": {
+            "actions": 76,
+            "break_even_fee_bps": 0.23783769322973605,
+            "gross_bps": 0.004269288765618207,
+            "late_net_bps": -0.006853597142343721,
+            "midpoint_bps": 0.004694372956512593,
+            "net_bps": -0.004705926028225143,
+            "stress_fee_bps": -0.0316315704097552,
+            "unresolved": 0
+          },
+          "flat": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "flow": {
+            "actions": 3,
+            "break_even_fee_bps": 0.3080649850620375,
+            "gross_bps": 0.0002182336854850024,
+            "late_net_bps": -0.00018638221839117325,
+            "midpoint_bps": 0.00023487858065302447,
+            "net_bps": -0.00013596704498921062,
+            "stress_fee_bps": -0.0011985692364118493,
+            "unresolved": 0
+          },
+          "hurdle": {
+            "actions": 94,
+            "break_even_fee_bps": 0.21770442297515957,
+            "gross_bps": 0.004833454094587095,
+            "late_net_bps": -0.008554884721158305,
+            "midpoint_bps": 0.005356491863769414,
+            "net_bps": -0.006267501110026731,
+            "stress_fee_bps": -0.03957036672386821,
+            "unresolved": 0
+          },
+          "linear": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "opposite": {
+            "actions": 3640,
+            "break_even_fee_bps": -0.2011290261261604,
+            "gross_bps": -0.17291216954789373,
+            "late_net_bps": -0.536093949417642,
+            "midpoint_bps": -0.15272898411483474,
+            "net_bps": -0.6027660123230103,
+            "stress_fee_bps": -1.89232754064836,
+            "unresolved": 5
+          },
+          "queue": {
+            "actions": 3640,
+            "break_even_fee_bps": 0.15417543204610526,
+            "gross_bps": 0.1325457986817738,
+            "late_net_bps": -0.3636764713220637,
+            "midpoint_bps": 0.15272898411483474,
+            "net_bps": -0.2973080273225431,
+            "stress_fee_bps": -1.5868695053354935,
+            "unresolved": 5
+          },
+          "split_sign": {
+            "actions": 468,
+            "break_even_fee_bps": -0.009447109123651185,
+            "gross_bps": -0.0010442511023331295,
+            "late_net_bps": -0.060376026314214216,
+            "midpoint_bps": 0.001487269195509848,
+            "net_bps": -0.05631253945727594,
+            "stress_fee_bps": -0.22211740452210435,
+            "unresolved": 0
+          },
+          "tree": {
+            "actions": 90,
+            "break_even_fee_bps": -0.2244392108220234,
+            "gross_bps": -0.004770831636443966,
+            "late_net_bps": -0.01810002808497375,
+            "midpoint_bps": -0.004090904804619333,
+            "net_bps": -0.015399169748511106,
+            "stress_fee_bps": -0.047284184084712536,
+            "unresolved": 0
+          },
+          "tree128": {
+            "actions": 301,
+            "break_even_fee_bps": -0.0027362871562977417,
+            "gross_bps": -0.00019452955394159708,
+            "late_net_bps": -0.04133643537368162,
+            "midpoint_bps": 0.001478846530533668,
+            "net_bps": -0.03574079038659484,
+            "stress_fee_bps": -0.14237957288455458,
+            "unresolved": 0
+          }
+        },
+        "unknown_clock": 6
+      },
+      {
+        "history": 8530,
+        "insufficient_size": 0,
+        "matched": 8516,
+        "scheduled": 8632,
+        "scores": {
+          "average": {
+            "actions": 2,
+            "break_even_fee_bps": -0.3265051504758359,
+            "gross_bps": -0.00015328872521822807,
+            "late_net_bps": -0.0008174995667554308,
+            "midpoint_bps": -0.00014151299063805428,
+            "net_bps": -0.00038803039008144857,
+            "stress_fee_bps": -0.00109225538467111,
+            "unresolved": 1
+          },
+          "constant_gate": {
+            "actions": 15,
+            "break_even_fee_bps": 0.08560343533943042,
+            "gross_bps": 0.0003015644864954642,
+            "late_net_bps": -0.003155970490687854,
+            "midpoint_bps": 0.0004164747813325887,
+            "net_bps": -0.0014598396283027097,
+            "stress_fee_bps": -0.00674405197269723,
+            "unresolved": 0
+          },
+          "flat": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "flow": {
+            "actions": 4,
+            "break_even_fee_bps": -0.4184442726079696,
+            "gross_bps": -0.0003930872882022435,
+            "late_net_bps": -0.0007861916654046119,
+            "midpoint_bps": -0.00036982931342697666,
+            "net_bps": -0.0008627881706546574,
+            "stress_fee_bps": -0.0022718908180118986,
+            "unresolved": 1
+          },
+          "hurdle": {
+            "actions": 28,
+            "break_even_fee_bps": 0.09668147835561912,
+            "gross_bps": 0.0006357607357563007,
+            "late_net_bps": -0.004740219118067201,
+            "midpoint_bps": 0.0008266836655326967,
+            "net_bps": -0.002652153074466019,
+            "stress_fee_bps": -0.012515894505132977,
+            "unresolved": 0
+          },
+          "linear": {
+            "actions": 1,
+            "break_even_fee_bps": 0.7069256777355424,
+            "gross_bps": 0.00016604601148744003,
+            "late_net_bps": 3.715164992534388e-05,
+            "midpoint_bps": 0.00017177173602134598,
+            "net_bps": 4.860367156613003e-05,
+            "stress_fee_bps": -0.0003037233481977999,
+            "unresolved": 0
+          },
+          "opposite": {
+            "actions": 3689,
+            "break_even_fee_bps": -0.1663370465382618,
+            "gross_bps": -0.14410922099777923,
+            "late_net_bps": -0.5312201290069142,
+            "midpoint_bps": -0.1225685104049762,
+            "net_bps": -0.5772936017383331,
+            "stress_fee_bps": -1.8768467439599943,
+            "unresolved": 7
+          },
+          "queue": {
+            "actions": 3689,
+            "break_even_fee_bps": 0.11661062295352964,
+            "gross_bps": 0.10102779981218767,
+            "late_net_bps": -0.37827054152098816,
+            "midpoint_bps": 0.1225685104049762,
+            "net_bps": -0.3321565759048006,
+            "stress_fee_bps": -1.6317097030557652,
+            "unresolved": 7
+          },
+          "split_sign": {
+            "actions": 22,
+            "break_even_fee_bps": -0.44438691026117283,
+            "gross_bps": -0.0022960826754471002,
+            "late_net_bps": -0.004127811406304652,
+            "midpoint_bps": -0.002141133872692207,
+            "net_bps": -0.004879510114947579,
+            "stress_fee_bps": -0.012629792433449008,
+            "unresolved": 1
+          },
+          "tree": {
+            "actions": 28,
+            "break_even_fee_bps": -0.14703790663614513,
+            "gross_bps": -0.0009669287985183818,
+            "late_net_bps": -0.0043110424550848875,
+            "midpoint_bps": -0.0007763439387666059,
+            "net_bps": -0.004254954385386638,
+            "stress_fee_bps": -0.014119031145991404,
+            "unresolved": 0
+          },
+          "tree128": {
+            "actions": 80,
+            "break_even_fee_bps": -0.15515523381477306,
+            "gross_bps": -0.0029152216275004274,
+            "late_net_bps": -0.013424813036693291,
+            "midpoint_bps": -0.0024206034460561177,
+            "net_bps": -0.01230975365785613,
+            "stress_fee_bps": -0.04049334974892324,
+            "unresolved": 1
+          }
+        },
+        "unknown_clock": 14
+      }
+    ],
+    "development": {
+      "average": {
+        "actions": 4,
+        "gross_bps": -4.72286612663234e-05,
+        "late_net_bps": -0.0004317193724385946,
+        "midpoint_bps": -3.585380063526674e-05,
+        "net_bps": -0.0002826818831282858,
+        "positive_sessions": 0,
+        "stress_fee_bps": -0.0009890415487141728,
+        "unresolved": 1
+      },
+      "constant_gate": {
+        "actions": 91,
+        "gross_bps": 0.002285426626056836,
+        "late_net_bps": -0.005004783816515788,
+        "midpoint_bps": 0.002555423868922591,
+        "net_bps": -0.003082882828263926,
+        "positive_sessions": 0,
+        "stress_fee_bps": -0.019187811191226214,
+        "unresolved": 0
+      },
+      "flat": {
+        "actions": 0,
+        "gross_bps": 0.0,
+        "late_net_bps": 0.0,
+        "midpoint_bps": 0.0,
+        "net_bps": 0.0,
+        "positive_sessions": 0,
+        "stress_fee_bps": 0.0,
+        "unresolved": 0
+      },
+      "flow": {
+        "actions": 7,
+        "gross_bps": -8.742680135862056e-05,
+        "late_net_bps": -0.0004862869418978926,
+        "midpoint_bps": -6.74753663869761e-05,
+        "net_bps": -0.000499377607821934,
+        "positive_sessions": 0,
+        "stress_fee_bps": -0.001735230027211874,
+        "unresolved": 1
+      },
+      "hurdle": {
+        "actions": 122,
+        "gross_bps": 0.002734607415171698,
+        "late_net_bps": -0.006647551919612754,
+        "midpoint_bps": 0.0030915877646510554,
+        "net_bps": -0.004459827092246375,
+        "positive_sessions": 0,
+        "stress_fee_bps": -0.026043130614500594,
+        "unresolved": 0
+      },
+      "linear": {
+        "actions": 1,
+        "gross_bps": 8.302300574372001e-05,
+        "late_net_bps": 1.857582496267194e-05,
+        "midpoint_bps": 8.588586801067299e-05,
+        "net_bps": 2.4301835783065016e-05,
+        "positive_sessions": 1,
+        "stress_fee_bps": -0.00015186167409889995,
+        "unresolved": 0
+      },
+      "opposite": {
+        "actions": 7329,
+        "gross_bps": -0.15851069527283648,
+        "late_net_bps": -0.5336570392122781,
+        "midpoint_bps": -0.13764874725990547,
+        "net_bps": -0.5900298070306718,
+        "positive_sessions": 0,
+        "stress_fee_bps": -1.8845871423041771,
+        "unresolved": 12
+      },
+      "queue": {
+        "actions": 7329,
+        "gross_bps": 0.11678679924698074,
+        "late_net_bps": -0.37097350642152593,
+        "midpoint_bps": 0.13764874725990547,
+        "net_bps": -0.3147323016136718,
+        "positive_sessions": 0,
+        "stress_fee_bps": -1.6092896041956295,
+        "unresolved": 12
+      },
+      "split_sign": {
+        "actions": 490,
+        "gross_bps": -0.001670166888890115,
+        "late_net_bps": -0.03225191886025944,
+        "midpoint_bps": -0.00032693233859117956,
+        "net_bps": -0.03059602478611176,
+        "positive_sessions": 0,
+        "stress_fee_bps": -0.11737359847777667,
+        "unresolved": 1
+      },
+      "tree": {
+        "actions": 118,
+        "gross_bps": -0.0028688802174811736,
+        "late_net_bps": -0.01120553527002932,
+        "midpoint_bps": -0.0024336243716929695,
+        "net_bps": -0.009827062066948873,
+        "positive_sessions": 0,
+        "stress_fee_bps": -0.03070160761535197,
+        "unresolved": 0
+      },
+      "tree128": {
+        "actions": 381,
+        "gross_bps": -0.0015548755907210123,
+        "late_net_bps": -0.027380624205187457,
+        "midpoint_bps": -0.00047087845776122485,
+        "net_bps": -0.024025272022225486,
+        "positive_sessions": 0,
+        "stress_fee_bps": -0.09143646131673891,
+        "unresolved": 1
+      }
+    },
+    "feature_rank": 8,
+    "features": [
+      "queue",
+      "spread",
+      "previous",
+      "momentum",
+      "flow",
+      "pressure",
+      "age",
+      "depth",
+      "shape"
+    ],
+    "fit_rows": 16854,
+    "fit_target_std": 3.2077921894048624,
+    "forecasts": [
+      {
+        "actions": "dda9d84355e9f49404032c6ac195b6503c28d790361b105d9f331972c2b13323",
+        "clocks": "5d4535bb635002e93b93aaff3c6b8f112e92b6cb9cb0c4d84b86e7185419743c",
+        "session": 5
+      },
+      {
+        "actions": "9a51445a370d49fb767ab0a53c3e89e3da7596f69a513059494badf5b9777df8",
+        "clocks": "55e416ca9d507a1f949cdd2b54364abb5f853107f5a6318b288214e05054f8aa",
+        "session": 6
+      },
+      {
+        "actions": "760500b58a57826f5209a117315b180701a176e2591b2fc90388adc230dca84c",
+        "clocks": "29ad40e3b22b42954f0f8c938e9c49b1b67e5ffa78e4e6e5e5129f91a71dbb23",
+        "session": 7
+      },
+      {
+        "actions": "c62ce7e1c86fcff8134b353d2866ce5c09bb031aa21907719b40670d909dd0a2",
+        "clocks": "1ca300be2b4be668663fca46b48f01401b83d6a78aed6a83956691756e16b84a",
+        "session": 8
+      }
+    ],
+    "hypotheses": {
+      "average": "Average flow and tree forecasts before applying a common spread and fee filter.",
+      "constant_gate": "Keep the conditional size model and use the fit frequency for every row.",
+      "flat": "No action. Keep this control even if every active rule loses.",
+      "flow": "Add normalized order flow, quote age, pressure and available depth or trade features.",
+      "hurdle": "Estimate the chance of a nonzero endpoint move and its conditional signed size.",
+      "linear": "Fit a ridge model on queue, spread, previous imbalance and one-second return.",
+      "opposite": "Reverse queue direction on exactly the same clocks.",
+      "queue": "Act in the direction of displayed size imbalance when its magnitude reaches 0.6.",
+      "split_sign": "Subtract expected negative magnitude from expected positive magnitude.",
+      "tree": "Use a shallow histogram tree on the same features as flow.",
+      "tree128": "Double the tree iterations on the original signed target."
+    },
+    "method_order": [
+      "flat",
+      "queue",
+      "opposite",
+      "linear",
+      "flow",
+      "tree",
+      "average",
+      "hurdle",
+      "constant_gate",
+      "split_sign",
+      "tree128"
+    ],
+    "selected": "flat",
+    "training": [
+      {
+        "history": 4726,
+        "labels": 4724,
+        "moves": 4329,
+        "rows": 454151,
+        "scheduled": 4736
+      },
+      {
+        "history": 3698,
+        "labels": 3692,
+        "moves": 3244,
+        "rows": 353000,
+        "scheduled": 3705
+      },
+      {
+        "history": 8439,
+        "labels": 8438,
+        "moves": 7636,
+        "rows": 816761,
+        "scheduled": 8631
+      }
+    ],
+    "windows": [
+      {
+        "first": 0,
+        "rows": 16854,
+        "sessions": 3,
+        "trained": true
+      },
+      {
+        "first": 1,
+        "rows": 12130,
+        "sessions": 2,
+        "trained": true
+      },
+      {
+        "first": 2,
+        "rows": 8438,
+        "sessions": 1,
+        "trained": true
+      }
+    ]
+  },
+  "plan": "5436ecaa17d1cb6dd0e36417e3294e8229d8a66bb756d7d49a23d4d1d0851172",
+  "search_seconds": 4.2428629160131095,
+  "selected": "flat",
+  "test": {
+    "gains": {
+      "constant_gate": {
+        "by_file": [
+          0.0,
+          0.0,
+          4.047124393742781e-06,
+          0.0009628349055888904
+        ],
+        "mean": 0.0002417205074956583
+      },
+      "flat": {
+        "by_file": [
+          -0.003817121305622177,
+          -0.0008029369815341338,
+          0.0019256393576487466,
+          -0.004150960471611237
+        ],
+        "mean": -0.0017113448502797002
+      },
+      "split_sign": {
+        "by_file": [
+          0.0003941853278445948,
+          0.0026036345721511967,
+          0.001248281940345593,
+          0.0010749397621493944
+        ],
+        "mean": 0.0013302604006226947
+      },
+      "tree": {
+        "by_file": [
+          -0.0021669940712386784,
+          -0.0002811109709350756,
+          0.0030201290729478655,
+          0.0018359020018019461
+        ],
+        "mean": 0.0006019815081440144
+      },
+      "tree128": {
+        "by_file": [
+          0.005037999670777988,
+          0.00217355968806421,
+          0.0010191373633066133,
+          0.004305746037610575
+        ],
+        "mean": 0.003134110689939847
+      }
+    },
+    "passed": false
+  },
+  "ticket": "ffdb3c16f90d056ae60bcb9b268c69d366b98449628aace46202aee177658fd7"
+}

@@ -217,6 +217,8 @@ The [M3 archive study](benchmarks/system/auto/blind_series/README.md) compares o
 
 ## Trading research
 
+[Ten quote rules on the same historical clock](benchmarks/system/auto/move_gate/README.md) all lost after modeled fees. The system selected no action on earlier files. A separate symmetry test changed 32,404 predictions and zero actions.
+
 [New passive and cross-venue diagnostics](benchmarks/system/LOOPS.md#execution) separate price touches from displayed depth and stress-test a delayed external feed. They use historical observations. Live execution and profitability remain unverified.
 
 [Four offline trading studies](benchmarks/system/TRADING.md) assess a blinded model request, an accounting counterexample, six portfolio rules and a follow-up timing hypothesis. The GPT-6.3 Astra request was explicit. The client did not independently verify the backend snapshot. Direct Brier was 0.251397, counterargument review 0.248211 and a fixed momentum forecast 0.240463 on the same 108 outcomes. Review won nine of 18 dates. The tests concern investing hypotheses and contain no live fills or broader agent ranking.

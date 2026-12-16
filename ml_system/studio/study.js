@@ -61,7 +61,7 @@ function studySummary(s, full = false) {
   const problems = s.attempts.filter((x) => x.outcome !== "done" && x.end != null);
   const budget = Math.max(0, s.deadline - (s.ended || state.now));
   const stats = [
-    [s.report ? s.metric : t("Development", "Разработка"), f(s.report ? s.score : search?.check, 6)],
+    [s.report ? (s.metric === "net_bps" ? t("Net · bp", "Итог · б.п.") : s.metric) : t("Development", "Разработка"), f(s.report ? s.score : search?.check, 6)],
     s.report
       ? [t("Gain over baseline", "Прирост к контролю"), sign(gain, 6), gain > 0]
       : [t("Next planned", "Далее по плану"), s.next ? studyWord(s.next) : "—"],
@@ -82,13 +82,15 @@ function studySummary(s, full = false) {
   ];
   const head =
     s.title ||
+    (s.domain === "market" && t("Order book · historical simulation", "Стакан · историческая проверка")) ||
     [s.domain, s.split, s.metric].filter(Boolean).join(" · ") ||
     t("Unattended study", "Автономное исследование");
   const lead =
     live && current && !current.end
       ? esc(studyWord(current.stage)) + (chosen ? " · " + esc(chosen.name) : "")
       : chosen
-        ? t("Frozen choice", "Выбор закреплён") + " · " + esc(chosen.name)
+        ? t("Frozen choice", "Выбор закреплён") + " · " +
+          (s.domain === "market" && chosen.name === "flat" ? t("No action", "Без сделок") : esc(chosen.name))
         : t("No decision", "Выбора пока нет");
   const issue =
     problems.length || s.skipped.length
@@ -195,11 +197,23 @@ function studyContent(page, s, r, b) {
     );
   }
   if (page === "hypotheses" && b) {
-    if (b.rules)
-      return table(
-        [t("Rule", "Правило"), t("Net bp · development", "Разработка · б.п."), t("Actions", "Действия")],
-        b.rules.map((row) => [row.id, f(row.score), row.actions]),
+    if (b.rules) {
+      const rule = t("Rule", "Правило");
+      const cutoff = t(
+        `Selection requires at least ${b.support} matched actions and positive net results in all ${b.periods} development sessions. Flat means no action.`,
+        `Для выбора нужно хотя бы ${b.support} сопоставимых действий и положительный итог в каждой сессии разработки (всего ${b.periods}). Flat означает отказ от сделки.`,
       );
+      return sheetNote(cutoff) + table(
+        [rule, t("Dev · net bp", "Разработка · б.п."), t("Actions", "Действия"),
+          t("Positive sessions", "В плюсе"), t("Decision", "Решение")],
+        b.rules.map((row) => [row.id, f(row.score, 6), row.actions,
+          row.id === "flat" ? "—" : row.positive + " / " + b.periods,
+          row.id === b.name ? t("Selected", "Выбран") :
+          row.id === "flat" ? t("Control", "Контроль") :
+          row.actions < b.support ? t("Too few actions", "Мало действий") :
+          row.positive < b.periods ? t("Unstable", "Нестабилен") : t("Eligible", "Прошёл")]),
+      );
+    }
     return (
       sheetNote(
         t("Ordinary proposals tested", "Проверено обычных гипотез") +
@@ -255,10 +269,24 @@ function studyContent(page, s, r, b) {
         "External predictions were verified against the frozen batch. Training and deployment require the original code.",
         "Внешние прогнозы сверены с зафиксированной версией. Для обучения и внедрения нужен исходный код.",
       ));
-    if (r.rules)
-      return sheetNote(
+    if (r.rules) {
+      const intro = sheetNote(
         t("Historical policy", "Историческое правило") + " · " + esc(r.name) + " · " + esc(r.effort),
       );
+      if (!r.rules.every((x) => x.audit)) return intro + sheetNote(t(
+        "Held-out results appear after verification.", "Итоги на отложенных данных появятся после проверки.",
+      ));
+      return intro + sheetNote(t(
+        "Quote simulation in basis points per matched opportunity. Delay and fee stresses change one assumption each. No fills observed.",
+        "Моделирование по котировкам, б.п. на сопоставимый момент. Задержка и комиссия меняются по отдельности. Исполнение не наблюдалось.",
+      )) + table(
+        [t("Rule", "Правило"), t("Net", "Итог"), t("Actions", "Действия"), t("Unresolved", "Неизвестно"),
+         t("Mid", "Середина"), t("After spread", "После спреда"),
+         t("Longer delay", "Задержка"), t("Higher fee", "Комиссия")],
+        r.rules.map(({id, audit: a}) => [id, f(a.net_bps, 6), a.actions, a.unresolved,
+          ...[a.midpoint_bps, a.gross_bps, a.late_net_bps, a.stress_fee_bps].map((v) => f(v, 6))]),
+      );
+    }
     const a = s.profile;
     return (
       table(
@@ -299,7 +327,11 @@ function studyContent(page, s, r, b) {
   if (page === "data" && r) {
     if (r.rules)
       return sheetStats([
+        [t("Fit labels", "Цели для обучения"), r.labels],
+        [t("Feature rank", "Ранг признаков"), r.rank + " / " + r.featureCount],
         [t("Scheduled", "Запланировано"), s.scheduled ?? "—"],
+        [t("Missing history", "Без истории"), s.history == null ? "—" : s.scheduled - s.history],
+        [t("Unresolved", "Без результата"), s.history == null ? "—" : s.history - s.matched],
         [t("Matched", "Сопоставлено"), s.matched ?? "—"],
       ]);
     let out = table(

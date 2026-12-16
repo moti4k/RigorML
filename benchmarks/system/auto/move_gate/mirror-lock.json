@@ -1,0 +1,281 @@
+{
+  "actions": "7532567c79a044d47728c73058f6f4c578656ea3f27ba9c2fc0e570a4747109b",
+  "choice": {
+    "challenger": "flow",
+    "checks": [
+      {
+        "history": 8474,
+        "insufficient_size": 0,
+        "matched": 8468,
+        "scheduled": 8578,
+        "scores": {
+          "even": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "flat": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "flow": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "odd": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "raw": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          }
+        },
+        "unknown_clock": 6
+      },
+      {
+        "history": 8530,
+        "insufficient_size": 0,
+        "matched": 8516,
+        "scheduled": 8632,
+        "scores": {
+          "even": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "flat": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "flow": {
+            "actions": 0,
+            "break_even_fee_bps": null,
+            "gross_bps": 0.0,
+            "late_net_bps": 0.0,
+            "midpoint_bps": 0.0,
+            "net_bps": 0.0,
+            "stress_fee_bps": 0.0,
+            "unresolved": 0
+          },
+          "odd": {
+            "actions": 1,
+            "break_even_fee_bps": 0.07249791568430865,
+            "gross_bps": 1.7026119046041704e-05,
+            "late_net_bps": 1.3114368195335235e-05,
+            "midpoint_bps": 2.2701492061560997e-05,
+            "net_bps": -0.0001003987674857432,
+            "stress_fee_bps": -0.00045267342708109787,
+            "unresolved": 0
+          },
+          "raw": {
+            "actions": 1,
+            "break_even_fee_bps": 0.07249791568430865,
+            "gross_bps": 1.7026119046041704e-05,
+            "late_net_bps": 1.3114368195335235e-05,
+            "midpoint_bps": 2.2701492061560997e-05,
+            "net_bps": -0.0001003987674857432,
+            "stress_fee_bps": -0.00045267342708109787,
+            "unresolved": 0
+          }
+        },
+        "unknown_clock": 14
+      }
+    ],
+    "development": {
+      "even": {
+        "actions": 0,
+        "gross_bps": 0.0,
+        "late_net_bps": 0.0,
+        "midpoint_bps": 0.0,
+        "net_bps": 0.0,
+        "positive_sessions": 0,
+        "stress_fee_bps": 0.0,
+        "unresolved": 0
+      },
+      "flat": {
+        "actions": 0,
+        "gross_bps": 0.0,
+        "late_net_bps": 0.0,
+        "midpoint_bps": 0.0,
+        "net_bps": 0.0,
+        "positive_sessions": 0,
+        "stress_fee_bps": 0.0,
+        "unresolved": 0
+      },
+      "flow": {
+        "actions": 0,
+        "gross_bps": 0.0,
+        "late_net_bps": 0.0,
+        "midpoint_bps": 0.0,
+        "net_bps": 0.0,
+        "positive_sessions": 0,
+        "stress_fee_bps": 0.0,
+        "unresolved": 0
+      },
+      "odd": {
+        "actions": 1,
+        "gross_bps": 8.513059523020852e-06,
+        "late_net_bps": 6.557184097667618e-06,
+        "midpoint_bps": 1.1350746030780498e-05,
+        "net_bps": -5.01993837428716e-05,
+        "positive_sessions": 0,
+        "stress_fee_bps": -0.00022633671354054894,
+        "unresolved": 0
+      },
+      "raw": {
+        "actions": 1,
+        "gross_bps": 8.513059523020852e-06,
+        "late_net_bps": 6.557184097667618e-06,
+        "midpoint_bps": 1.1350746030780498e-05,
+        "net_bps": -5.01993837428716e-05,
+        "positive_sessions": 0,
+        "stress_fee_bps": -0.00022633671354054894,
+        "unresolved": 0
+      }
+    },
+    "feature_rank": 8,
+    "features": [
+      "queue",
+      "spread",
+      "previous",
+      "momentum",
+      "flow",
+      "pressure",
+      "age",
+      "depth",
+      "shape"
+    ],
+    "fit_rows": 16854,
+    "fit_target_std": 3.2077921894048624,
+    "forecasts": [
+      {
+        "actions": "6f26f3bcb6cff8cd915fd53b0866d8685743f3f3ca88ab324793c85336cd6b72",
+        "clocks": "5d4535bb635002e93b93aaff3c6b8f112e92b6cb9cb0c4d84b86e7185419743c",
+        "session": 5
+      },
+      {
+        "actions": "9184af0aa79972daa4403abe594164d91963dad101be552f62b13da1c679cbdf",
+        "clocks": "55e416ca9d507a1f949cdd2b54364abb5f853107f5a6318b288214e05054f8aa",
+        "session": 6
+      },
+      {
+        "actions": "7e47a8dd30b6e1627a13921e1520a8016b5863cc5141cf9363eaf749ee1005c7",
+        "clocks": "29ad40e3b22b42954f0f8c938e9c49b1b67e5ffa78e4e6e5e5129f91a71dbb23",
+        "session": 7
+      },
+      {
+        "actions": "47c40ef721d7266fedfa7cbb1bc0ec3cb247078ee5710ab43073f7f90bebc795",
+        "clocks": "1ca300be2b4be668663fca46b48f01401b83d6a78aed6a83956691756e16b84a",
+        "session": 8
+      }
+    ],
+    "hypotheses": {
+      "even": "Custom prediction in basis points",
+      "flat": "No action. Keep this control even if every active rule loses.",
+      "flow": "Add normalized order flow, quote age, pressure and available depth or trade features.",
+      "odd": "Custom prediction in basis points",
+      "raw": "Custom prediction in basis points"
+    },
+    "method_order": [
+      "flat",
+      "flow",
+      "raw",
+      "odd",
+      "even"
+    ],
+    "selected": "flat",
+    "training": [
+      {
+        "history": 4726,
+        "labels": 4724,
+        "moves": 4329,
+        "rows": 454151,
+        "scheduled": 4736
+      },
+      {
+        "history": 3698,
+        "labels": 3692,
+        "moves": 3244,
+        "rows": 353000,
+        "scheduled": 3705
+      },
+      {
+        "history": 8439,
+        "labels": 8438,
+        "moves": 7636,
+        "rows": 816761,
+        "scheduled": 8631
+      }
+    ],
+    "windows": [
+      {
+        "first": 0,
+        "rows": 16854,
+        "sessions": 3,
+        "trained": true
+      }
+    ]
+  },
+  "inputs": {
+    "code": "fc91fbc01fd71b79184db6191249eae069a995288a5418ba7e9d50354af876c0",
+    "config": "87a3d4991b2b7e33f1e2fd24b225d9772a3ada18366c27ac25f31790a2bed968",
+    "data": "58124deda2eadedc0aec54d9e6dc23aa31f5964048953b271e0db39b038fcd28",
+    "engine": {
+      "files": {
+        "book.py": "42c6c0d9a1ed60a70b25c6d4b332e35faf90b5eb50b32af57495b4b10c423cfd",
+        "market.py": "b0bf2491604f7d219a9d4a2f17e853c17f7e90fffe82e6cdc72f8122d7cde32a",
+        "seal.py": "9cb8974a6af0cd4deec789499017758d5eb31ab51d55d49369243af3df376563"
+      },
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0"
+      }
+    },
+    "plan": "fe54793fa81e255d92303fe1d0c7e2d50f86abcad53e810a3d62ee00c0cdaf3c"
+  }
+}

@@ -62,5 +62,13 @@
     "observation": "Adding a fitted smoother lowered equal-family sMAPE by 0.3625 points. Quarterly tourism regressed and CIF tied. Removing delay correction did slightly better overall.",
     "scope": "Four held-out panels in three families, 1784 nonnegative series. M3 motivated the change and is excluded from transfer.",
     "test": "Keep a separate history origin for choosing the rule. Compare fitted vs fixed gain, remove the delay term, and check future errors by frequency."
+  },
+  {
+    "report": "benchmarks/system/auto/move_gate/results.json",
+    "sha256": "42affd40319841289f5e511796040180e5c1d69b03ddd40213cbc217800e9afb",
+    "signals": "orderbook order book queue probability hurdle microstructure movement spreads fee imbalance quotes depth crypto торговля стакан спред комиссия ликвидность",
+    "observation": "Separating the chance of a move from its signed size beat a constant gate by 0.000242 bp per matched clock. Half the file pairs tied. All ten active rules lost after modeled fees.",
+    "scope": "ETHUSDT historical quotes, four reused audit files. One positive file for the hurdle, 65 actions on 32287 matched clocks. No fills observed.",
+    "test": "Keep a no-action control. Compare a constant probability and equal tree iterations. Separate zero moves from missing labels and varying delays from fee stress."
   }
 ]

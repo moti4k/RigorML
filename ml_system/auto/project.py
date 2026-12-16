@@ -48,8 +48,9 @@ def plan(card, data="ready", *, policy="adaptive", review=True, effort="card", f
         raise ValueError("Provide a contract and bounded search budget")
     if domain == "market":
         book.check(card["contract"])
-        if policy != "adaptive" or card["trials"] != 6:
-            raise ValueError("Use the fixed six market contrasts with the default policy")
+        methods = market.menu(card.get("market_methods"))
+        if policy != "adaptive" or card["trials"] != len(methods) - 1:
+            raise ValueError("Match trials to the selected market rules and use the default policy")
         policy = "fixed"
     else:
         from ..arena.bundle import contract
@@ -92,7 +93,7 @@ def plan(card, data="ready", *, policy="adaptive", review=True, effort="card", f
             fallback="Use the native rolling evaluator for panels, sparse events, delayed labels or other losses.",
         )
     if domain == "market":
-        spec["hypotheses"] = market.METHODS
+        spec["hypotheses"] = methods
         spec["required"] = list(book.REQUIRED)
     return spec
 
@@ -129,11 +130,12 @@ def freeze(root, path, card, *, policy="adaptive", review=True, effort="card", f
     start = monotonic()
     if card["domain"] == "market":
         choice = market.freeze(
-            root, path, card["contract"], lambda stage, i: progress(root, stage, i), start + card["seconds"], effort=effort
+            root, path, card["contract"], lambda stage, i: progress(root, stage, i), start + card["seconds"], effort=effort,
+            names=card.get("market_methods"),
         )
         rank = choice["development"]
         eligible = [
-            k for k in market.METHODS if rank[k]["actions"] >= card["contract"]["min_check_actions"]
+            k for k in choice["method_order"] if k != "flat" and rank[k]["actions"] >= card["contract"]["min_check_actions"]
         ]
         outcome = dict(
             selected=choice["selected"],
@@ -212,7 +214,8 @@ def verify(root, path, card, expect):
                 raise ValueError("Changed frozen actions")
             c = card["contract"]
             replay = market.freeze(
-                root, path, c, lambda *_: None, monotonic() + card["seconds"], replay=True, effort=spec["effort"]["mode"]
+                root, path, c, lambda *_: None, monotonic() + card["seconds"], replay=True, effort=spec["effort"]["mode"],
+                names=card.get("market_methods"),
             )
             if encode(replay) != encode(choice["detail"]):
                 raise ValueError("Market refit changed")

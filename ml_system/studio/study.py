@@ -246,7 +246,7 @@ def projection(root, card_path=None):
         results = artifact(root, s, "web")
         view["web"] = {
             k: dict(status=tag(results[k]["status"]), count=len(results[k]["items"]))
-            for k in ("crossref", "github")
+            for k in ("crossref", "github", "proceedings") if k in results
         }
     candidates = {}
     for k in ("control", "search"):
@@ -268,14 +268,25 @@ def projection(root, card_path=None):
             split=tag(card["contract"]["split"]),
         )
         if view["domain"] == "market":
+            info = choice["detail"]
+            order = info.get("method_order", list(info["development"]))
+            if set(order) != set(info["development"]) or len(set(order)) != len(order):
+                raise ValueError("Invalid rule list")
             extra = dict(
+                support=number(card["contract"]["min_check_actions"]),
+                periods=number(card["contract"]["check_sessions"]),
+                labels=number(info["fit_rows"]),
+                featureCount=len(info["features"]),
+                rank=number(info["feature_rank"]),
                 rules=[
                     dict(
                         id=tag(name),
                         score=number(r["net_bps"]),
                         actions=number(r["actions"]),
+                        positive=number(r["positive_sessions"]),
                     )
-                    for name, r in choice["detail"]["development"].items()
+                    for name in order
+                    for r in [info["development"][name]]
                 ],
                 predictions=digest(choice["actions"]),
             )
@@ -419,8 +430,18 @@ def projection(root, card_path=None):
         )
         if market:
             view.update(
-                matched=number(audit["matched"]), scheduled=number(audit["scheduled"])
+                matched=number(audit["matched"]), scheduled=number(audit["scheduled"]),
+                history=number(audit["history"]),
             )
+            rules = candidates[view["pick"]]["rules"]
+            if set(audit["scores"]) != {r["id"] for r in rules}:
+                raise ValueError("Mismatched market rules")
+            for item in rules:
+                row = audit["scores"][item["id"]]
+                item["audit"] = {key: number(row[key]) for key in (
+                    "actions", "unresolved", "midpoint_bps", "gross_bps", "net_bps",
+                    "late_net_bps", "stress_fee_bps"
+                )}
         else:
             view["interval"] = [
                 number(v) for v in audit["paired"]["strong"].get("ci95") or []
