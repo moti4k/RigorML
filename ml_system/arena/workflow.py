@@ -37,8 +37,7 @@ def freeze(root, csv, cfg, *, policy="adaptive", gate="guarded", memory=None, li
     before = monotonic()
     spec = contract(cfg)
     cap, budget = cfg["trials"], cfg["seconds"]
-    if (type(cap) is not int or not 0 <= cap <= 12 or type(budget) not in (int, float)
-            or not 0 < budget <= 86400 or gate not in ("guarded", "stable", "open")):
+    if (not depth.valid_limits(budget, cap) or gate not in ("guarded", "stable", "open")):
         raise ValueError("Check time in seconds, number of proposals and gate")
     if policy in ("panel", "direct") and cap == 0:
         raise ValueError("Hosted runs need at least one proposal")
@@ -89,6 +88,9 @@ def freeze(root, csv, cfg, *, policy="adaptive", gate="guarded", memory=None, li
         from .effort import extend
         extend(bank, result, outputs, before)
     preds = {k: v[-len(d.audit):] for k, v in outputs.items()}
+    if cfg.get("save_query"):
+        with (root/"selected.npy").open("xb") as f:
+            np.save(f, outputs["selected"], allow_pickle=False)
     with (root/"forecasts.npz").open("xb") as f:
         np.savez_compressed(f, **preds)
     # Verify a cold refit before consuming evaluation labels. Keep the starter as a separate fallback.

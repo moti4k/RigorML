@@ -70,6 +70,16 @@ def investigate(root, s, card):
 def freeze(root, s, job, card, row, folder):
     from . import project
 
+    if job["native_trials"]:
+        card = dict(card, trials=card["trials"] - job["native_trials"], save_query=True)
+        if row["stage"] == "control":
+            from .open_search import export
+
+            export(
+                folder / "exchange",
+                Path(job["data"]),
+                dict(card, trials=job["native_trials"]),
+            )
     policy = "adaptive"
     if row["stage"] == "control":
         policy = "strong"
@@ -109,6 +119,14 @@ def freeze(root, s, job, card, row, folder):
     )
     if card["domain"] != "market":
         d = load(run / "arena/decision.json", choice["arena"])["decision"]
+        extra = d["effort"].get("exploration")
+        if extra:
+            result["exploration"] = dict(
+                attempts=len(extra["records"]),
+                measured=sum(r["status"] == "measured" for r in extra["records"]),
+                seconds=sum(r["seconds"] for r in extra["records"]),
+                stop=extra["stop"],
+            )
         starter = d["strong"]
         result.update(
             starter=starter,
@@ -124,6 +142,10 @@ def audit(root, s, job, card, folder):
     from . import project
     from .report import text
 
+    if "native" in s:
+        from .handoff import audit as compare
+
+        return compare(root, s, job, card, folder)
     decision = s["decision"]
     ref = s["completed"][decision["stage"]]
     # A crash can leave a partial report. Never reuse that workspace or change candidates.
@@ -170,6 +192,11 @@ def audit(root, s, job, card, folder):
                 lines += [
                     f"Ordinary proposals tested {r['trials']} · extension {r['extension']}."
                 ]
+            if "exploration" in r:
+                x = r["exploration"]
+                lines.append(
+                    f"Inner-fold proposals measured {x['measured']} / {x['attempts']} in {x['seconds']:.3f}s. Stop reason — {x['stop']}."
+                )
     if "search" in s["completed"] and card["domain"] != "market":
         search = root / s["completed"]["search"]["directory"] / "run"
         detail = read(search / "arena/decision.json")["decision"]

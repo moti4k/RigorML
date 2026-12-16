@@ -175,6 +175,7 @@ def projection(root, card_path=None):
     view = dict(
         status=activity(root, s["status"]),
         wall=number(job["wall_seconds"]),
+        reserve=number(job.get("reserve_seconds", job["wall_seconds"] * 0.30)),
         started=number(job["started"]),
         deadline=number(job["deadline"]),
         spent=number(s["search_seconds"]),
@@ -216,6 +217,13 @@ def projection(root, card_path=None):
     )
     if not math.isclose(charged, view["spent"], abs_tol=1e-6):
         raise ValueError
+    if "review_started" in s:
+        view["review_start"] = number(s["review_started"])
+        view["review_end"] = number(s["review_ended"]) if "review_ended" in s else None
+    if view["status"] == "review":
+        view["next"] = (
+            "native" if "exchange" in s and "review_ended" not in s else "audit"
+        )
     if "research" in s["completed"]:
         from .projects import curated
         from ..papers import load
@@ -317,6 +325,62 @@ def projection(root, card_path=None):
         view.update(pick=k, receipt=digest(decision["receipt"]))
     if s["status"] == "complete":
         result = artifact(root, s, "audit")
+        if "native" in s:
+            key = digest(s["native"]["receipt"])
+            choice = local(root, "native/choice.json", key)
+            compare = artifact(root, s, "audit", "comparison.json")
+            name = tag(choice["selected"])
+            selected = decision["selected"] if name == "incumbent" else name
+            if (
+                s["final"] != result
+                or result["receipt"] != key
+                or compare["receipt"] != key
+                or name != compare["selected"]
+                or result["selected"] != selected
+                or result["metric"] != view["metric"]
+                or compare["metric"] != view["metric"]
+                or result["check"] != choice["check"][name]["score"]
+                or compare["scores"][name] != result["score"]
+                or choice["data"] != view["data"]
+                or result["report_sha256"]
+                != s["completed"]["audit"]["files"]["report.md"]
+                or not artifact(root, s, "audit", "report.md", decode=False)
+            ):
+                raise ValueError
+            view.update(
+                receipt=key,
+                external=True,
+                comparison=[
+                    dict(
+                        name=tag(label),
+                        check=number(item["score"]),
+                        score=number(compare["scores"][label]),
+                        chosen=label == name,
+                    )
+                    for label, item in choice["check"].items()
+                ],
+                interval=[number(n) for n in compare["comparisons"][0]["ci95"]]
+                if compare["comparisons"][0].get("ci95")
+                else [],
+                score=number(result["score"]),
+                baseline=number(compare["scores"]["incumbent"]),
+                ended=number(s["ended"]),
+                report=digest(result["report_sha256"]),
+                folder=s["completed"]["audit"]["directory"],
+            )
+            if name != "incumbent":
+                view["pick"] = "native"
+                candidates["native"] = dict(
+                    name=name,
+                    check=number(result["check"]),
+                    effort="original",
+                    predictions=digest(choice["forecasts"]),
+                    layout=candidates[k]["layout"],
+                    traits=candidates[k]["traits"],
+                    gap=candidates[k]["gap"],
+                    quarantine=candidates[k]["quarantine"],
+                )
+            return view
         report = artifact(root, s, "audit", "run/summary.json")
         meta = s["completed"]["audit"]["files"]
         local_report = artifact(root, s, "audit", "report.md", decode=False)
@@ -458,6 +522,7 @@ def measure(root, data, expect):
     if (
         view.get("receipt") != expect
         or not view.get("report")
+        or view.get("external")
         or view["domain"] == "market"
         or sha(data) != view["data"]
     ):

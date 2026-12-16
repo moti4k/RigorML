@@ -235,9 +235,7 @@ def register(
             policy not in ("adaptive", "strong", "uniform", "random")
             or not isinstance(config["contract"]["metric"], str)
             or not isinstance(config.get("domain"), str)
-            or type(config.get("trials")) is not int
-            or type(config.get("seconds")) not in (int, float)
-            or not 0 < config["seconds"] <= 86400
+            or not budget.valid_limits(config.get("seconds"), config.get("trials"))
         ):
             raise ValueError("Check the offline policy and metric")
         if automatic:

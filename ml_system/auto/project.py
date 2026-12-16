@@ -6,7 +6,7 @@ from pathlib import Path
 from time import monotonic
 
 from .. import fieldwork
-from ..arena.budget import allocation
+from ..arena.budget import allocation, valid_limits
 from . import book, market, sources
 from .seal import encode, load, publish, save, sha, source
 
@@ -42,10 +42,7 @@ def plan(card, data="ready", *, policy="adaptive", review=True, effort="card", f
     ):
         raise ValueError("Supply the metric and split")
     if (
-        type(card.get("seconds")) not in (int, float)
-        or not 0 < card["seconds"] <= 86400
-        or type(card.get("trials")) is not int
-        or not 0 <= card["trials"] <= 12
+        not valid_limits(card.get("seconds"), card.get("trials"))
         or not isinstance(card.get("contract"), dict)
     ):
         raise ValueError("Provide a contract and bounded search budget")

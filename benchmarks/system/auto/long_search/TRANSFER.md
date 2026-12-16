@@ -1,0 +1,7 @@
+# Does position invariance help after a failed stroke classifier?
+
+The digits task is familiar. An independent edge-energy model lost on development at seed 532. This motivates an exploratory follow-up. Freeze both alternatives together on each of seeds 533, 534 and 535 before reading any of their audit results. Overlapping splits describe sensitivity on one task. They are not three independent wins.
+
+Use the same IID task as run.py, 12 Quality proposals, one core, no public data and two reserved external proposals. Compare the selected starter or built-in winner to a single choice among that incumbent and two Gaussian kernel ridge models. Each trains on fit only. Score one-hot targets and calibrate one inverse temperature by five-fold stratified fit predictions. Fixed kernel bandwidth and ridge. The second model averages kernel evaluations over horizontal and vertical translations by half a pixel before solving the same equations. Zero outside the image. No hand labels, augmentations from the evaluator or learned preprocessing on query images.
+
+Use research promotion with the paired lower bound and both candidates in the correction. Primary measure is mean held log loss of the frozen choice against the incumbent. Report both component losses separately even when rejected. Any regression counts. Require two improvements and no regression to justify transfer to a different dataset. Retain the original simple approach if evidence is weak. Only results from other tasks could warrant a general default.

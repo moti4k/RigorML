@@ -35,7 +35,7 @@ Ask *Show this run in Studio beside our chat.* From the checkout, install `pytho
 
 ## Resource and network boundaries
 
-- The required wall limit counts from request creation, including downtime, discovery, retries and audit. Search stops at 70% of this interval. Both fitting stages also share the card's `seconds` limit. Time spent in killed attempts counts. Startup validation, filesystem checks and cleanup can add overhead. Each stage runs alone with native thread hints set to one. The supervisor does not enforce a machine-wide CPU, disk or RAM quota.
+- The required wall limit counts from request creation, including downtime, discovery, retries and audit. By default 30% is held for audit. Override it with `--reserve`. Both fitting stages also share the card's `seconds` limit. Time spent in killed attempts counts. Startup validation, filesystem checks and cleanup can add overhead. Each stage runs alone with native thread hints set to one. The supervisor does not enforce a machine-wide CPU, disk or RAM quota.
 - The trial cap applies to proposals in one adaptive search. It excludes starter fits, repeated interrupted work and refits. This is a finite job. It can finish early. It does not keep searching until the deadline.
 - Default operation stays offline. To collect public leads, append `--public-topic "handwritten digit classification"` at start. Only supply words you may disclose to Crossref and GitHub. Each service can return up to five records. A service failure is recorded. No dataset, private goal or file path is appended to the request. The supervisor does not read whole papers, execute repositories, buy data, submit entries or call a hosted model.
 
@@ -53,3 +53,26 @@ Stop requests interrupt the current stage. Wait for the lock to clear. Completed
 Review `status.json` for charges, failed attempts, skipped steps and timestamps. Each numbered folder contains `worker.log`. Detached jobs also have `supervisor.log`. Missing controls, exhausted audit time and inconsistent artifacts are failures. Restore the exact input or checkout before resuming. Never edit receipts to force a resume. A trusted local directory is required. File hashes detect accidental changes and cannot defend against a writer who replaces the whole study.
 
 [Run the offline contract tests](benchmarks/system/tests/test_unattended.py) with `python -m unittest benchmarks.system.tests.test_unattended`.
+
+## Long studies
+
+Tell the agent the actual deadline, the compute you can spend, the metric and what you need delivered. For example, “I have a week, one GPU for 36 hours, no paid data. Minimize validation log loss. Deliver a reproducible CPU model by Friday at 18:00 UTC.” Let the agent derive the remaining window from the earlier deadline and [allocate work](ALLOCATION.md). For task-specific GPU training, use the project's own training loop and checkpoints. The unattended starter runs CPU jobs.
+
+**Check the two clocks.** `--wall 3d`, `--wall 1w` and `--wall 30d` mean elapsed days of 24 hours. An exact calendar deadline can be expressed in remaining seconds. The task card's `seconds` limits combined fitting time. A demo card with 300 seconds still stops after at most five minutes of supervised fitting. Choose the audit reserve from observed replay and delivery costs with `--reserve 12h`. Status includes the binding limit, time remaining for fitting and the reason a search stopped. Keep an additional margin for packaging outside the job.
+
+**Change the hypothesis while the final score stays closed.** With `--hold` the job returns in `review`. Resume preserves that choice. Use `finish` to open the audit. For a supervised problem, reserve part of the proposal count and fitting time for a custom method at launch. This implies a hold. For example, a card with 14 trials, 129600 fit seconds and these settings leaves 12 built-in trials and protects two original trials and 8 fit hours.
+
+```bash
+python -m rigorml auto unattended start "$job" "$data" "$card" \
+  --wall 1w --reserve 12h --native-trials 2 --native-time 8h
+python -m rigorml auto unattended status "$job"
+# The solver trains using only the exchange. Send all challengers in one batch.
+python -m rigorml auto unattended finish "$job" \
+  --entry first method.py first.csv --entry second alternative.py second.csv
+```
+
+Use the relative `exchange` directory in status. Give the trainer only `fit.csv`, `query.csv` and `schema.json`. Recreate the split discipline inside fit. Do not fit on the query or infer split membership from row order. Follow the [prediction format](OPEN.md) and preserve token alignment. Keep source and forecast files unchanged. The evaluator hashes external code and replays forecasts without executing that code. Train and verify deployment separately. The exchange is a data boundary in a trusted directory. Use an isolated worker for untrusted code.
+
+The review clock starts as soon as the job reaches review, including time spent waiting. Original trials can also use spare fitting time. The evaluator rejects late entries. Limit resource use by the external trainer separately. To keep the incumbent, run `finish "$job"` without entries before the audit reserve starts. After a batch is pinned, retry only that batch with `finish "$job"`. No process wakes the agent to finish a hold. Omit holds and original entries for a fully detached run. Market cards keep their cost-aware grader.
+
+[Worked study](benchmarks/system/auto/long_search/README.md) with a failed proposal and a successful change of approach.

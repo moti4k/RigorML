@@ -16,6 +16,8 @@ const studyWord = (key) =>
     research: t("Local review", "База знаний"),
     web: t("Public search", "Внешний поиск"),
     search: t("Model search", "Поиск моделей"),
+    review: t("Awaiting final choice", "Ожидает итогового выбора"),
+    native: t("Original method", "Собственный метод"),
     audit: t("Final verification", "Проверка результата"),
     unknown: t("Worker unverified", "Процесс не проверен"),
     running: t("Running", "В работе"),
@@ -64,13 +66,14 @@ function studySummary(s, full = false) {
       ? [t("Gain over baseline", "Прирост к контролю"), sign(gain, 6), gain > 0]
       : [t("Next planned", "Далее по плану"), s.next ? studyWord(s.next) : "—"],
     [
-      t("Fit time charged", "Обучение"),
+      s.review_start ? t("Fit and review", "Обучение и анализ") : t("Fit time charged", "Обучение"),
       duration(
         s.spent +
+          (s.review_start ? Math.max(0, (s.review_end ?? state.now) - s.review_start) : 0) +
           (live && !current?.end && ["control", "search"].includes(current?.stage)
             ? Math.max(0, state.now - current.start)
             : 0),
-      ) + (s.cap ? " / " + duration(Math.min(s.cap, 0.7 * s.wall)) : ""),
+      ) + (s.cap ? " / " + duration(Math.min(s.cap, s.wall - s.reserve)) : ""),
     ],
     [
       s.ended ? t("Used / wall limit", "Прошло / лимит") : t("Deadline in", "До дедлайна"),
@@ -164,10 +167,19 @@ function studyContent(page, s, r, b) {
             items,
           )
         : "") +
+      (s.comparison
+        ? table(
+            [t("Finalists", "Финалисты"), t("Development", "Разработка"), t("Held", "Итог"), t("Choice", "Выбор")],
+            s.comparison.map((x) => [
+              x.name === "incumbent" ? t("Incumbent", "Текущий контроль") : x.name,
+              f(x.check, 6), f(x.score, 6), x.chosen ? t("Selected", "Выбран") : "—",
+            ]),
+          )
+        : "") +
       sheetNote(
         t(
-          "Attempts in execution order. Search uses the earlier of the fit cap and 70% of wall time.",
-          "Попытки в порядке исполнения. Поиск ограничен бюджетом обучения и 70% общего времени.",
+          "Attempts in execution order. The fit limit and the time left before final verification both constrain search.",
+          "Попытки в порядке исполнения. Поиск ограничен бюджетом обучения и временем до начала итоговой проверки.",
         ),
       ) +
       table(
@@ -238,6 +250,11 @@ function studyContent(page, s, r, b) {
     );
   }
   if (page === "models" && r) {
+    if (r.effort === "original")
+      return sheetNote(t(
+        "External predictions were verified against the frozen batch. Training and deployment require the original code.",
+        "Внешние прогнозы сверены с зафиксированной версией. Для обучения и внедрения нужен исходный код.",
+      ));
     if (r.rules)
       return sheetNote(
         t("Historical policy", "Историческое правило") + " · " + esc(r.name) + " · " + esc(r.effort),

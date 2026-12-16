@@ -142,6 +142,9 @@ class Fold:
 
     def features(self, r):
         e, x, op = self.enc, self.enc.x, r.operator
+        if op.startswith("geometry:"):
+            from .expansion import features
+            return features(x, self.fit, op, self.d.spec.seed)
         if op == "raw":
             return x
         if op in ("local", "contrast", "word", "char"):

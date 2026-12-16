@@ -1,0 +1,327 @@
+{
+  "search": {
+    "old": {
+      "freeze": "60527c27f09e7b67eb02a398e45d20e2c0b8ddd915929bffa0a12cf9f0dd1f60",
+      "tasks": {
+        "breast_cancer": {
+          "data": "802e2d79620ebea9aaad4c4bc40e4114536eddb976585d8b02c6b8acec442f26",
+          "selected": "linear",
+          "check": 0.08569965468612963,
+          "extra": 0,
+          "fits": 6,
+          "freeze_seconds": 1.080165457999101,
+          "extra_seconds": 0,
+          "ensemble_gain": 1.4432899320127035e-15,
+          "held": {
+            "metric": "log_loss",
+            "score": 0.11081106034141958,
+            "seconds": 0.06780074999551289
+          }
+        },
+        "diabetes": {
+          "data": "3548c4a1c4ea91185d5e453bc4d77f8719c8aee241bf96dabbbb92f6f3a9f379",
+          "selected": "mean",
+          "check": 55.30342599420642,
+          "extra": 0,
+          "fits": 6,
+          "freeze_seconds": 1.1684466660008184,
+          "extra_seconds": 0,
+          "ensemble_gain": -0.005941862088192584,
+          "held": {
+            "metric": "rmse",
+            "score": 50.51462734209658,
+            "seconds": 0.09435637499700533
+          }
+        },
+        "digits": {
+          "data": "404934b00bdef1350919d79eca5d9050fe6776e4010e46edb6e89dc385d02468",
+          "selected": "local",
+          "check": 0.12482922959335695,
+          "extra": 0,
+          "fits": 6,
+          "freeze_seconds": 9.693721249997907,
+          "extra_seconds": 0,
+          "ensemble_gain": -0.022508502284737553,
+          "held": {
+            "metric": "log_loss",
+            "score": 0.059123136957062214,
+            "seconds": 0.33728891600185307
+          }
+        },
+        "wine": {
+          "data": "856518db5bb0f18445efc2367e679b60cf493d2446586132c01959d3ad272551",
+          "selected": "linear",
+          "check": 0.07866775657563817,
+          "extra": 0,
+          "fits": 6,
+          "freeze_seconds": 0.980352042002778,
+          "extra_seconds": 0,
+          "ensemble_gain": -0.009220225494164458,
+          "held": {
+            "metric": "log_loss",
+            "score": 0.05328750183547193,
+            "seconds": 0.13613925000390736
+          }
+        }
+      }
+    },
+    "new": {
+      "freeze": "42c197eab5d3676e562d1d2b29b623f07eb0b90d489d5b5cfa57c6252dea4aa5",
+      "tasks": {
+        "breast_cancer": {
+          "data": "802e2d79620ebea9aaad4c4bc40e4114536eddb976585d8b02c6b8acec442f26",
+          "selected": "linear",
+          "check": 0.08569965468612963,
+          "extra": 8,
+          "fits": 30,
+          "freeze_seconds": 1.8195515000043088,
+          "extra_seconds": 0.775426165004319,
+          "ensemble_gain": -0.018199539354930128,
+          "held": {
+            "metric": "log_loss",
+            "score": 0.11081106034141958,
+            "seconds": 0.0669887500043842
+          }
+        },
+        "diabetes": {
+          "data": "3548c4a1c4ea91185d5e453bc4d77f8719c8aee241bf96dabbbb92f6f3a9f379",
+          "selected": "mean",
+          "check": 55.30342599420642,
+          "extra": 8,
+          "fits": 30,
+          "freeze_seconds": 2.749473542004125,
+          "extra_seconds": 1.5186721670106635,
+          "ensemble_gain": 0.002418236615310043,
+          "held": {
+            "metric": "rmse",
+            "score": 50.51462734209658,
+            "seconds": 0.09463795900228433
+          }
+        },
+        "digits": {
+          "data": "404934b00bdef1350919d79eca5d9050fe6776e4010e46edb6e89dc385d02468",
+          "selected": "local",
+          "check": 0.12482922959335695,
+          "extra": 8,
+          "fits": 30,
+          "freeze_seconds": 11.57434849999845,
+          "extra_seconds": 3.379630248993635,
+          "ensemble_gain": -0.008631507733229071,
+          "held": {
+            "metric": "log_loss",
+            "score": 0.059123136957062214,
+            "seconds": 0.3377591669996036
+          }
+        },
+        "wine": {
+          "data": "856518db5bb0f18445efc2367e679b60cf493d2446586132c01959d3ad272551",
+          "selected": "linear",
+          "check": 0.07866775657563817,
+          "extra": 8,
+          "fits": 30,
+          "freeze_seconds": 1.3980499169992981,
+          "extra_seconds": 0.49671220698655816,
+          "ensemble_gain": -0.13638324865941676,
+          "held": {
+            "metric": "log_loss",
+            "score": 0.05328750183547193,
+            "seconds": 0.1254816660002689
+          }
+        }
+      }
+    }
+  },
+  "ties": 4,
+  "native": {
+    "532": {
+      "receipt": "f9bf8b93bf0c57f25a745138633eccb1f4b7b92fce8e9180f7dca80b0e8c7257",
+      "method": "local",
+      "held": {
+        "incumbent": 0.11286659550179046,
+        "stroke": 0.1329024477403436
+      },
+      "chosen": "incumbent",
+      "check": {
+        "incumbent": {
+          "changed": 0,
+          "eligible": true,
+          "gain": 0.0,
+          "lower": null,
+          "score": 0.13305164618751908
+        },
+        "stroke": {
+          "changed": 359,
+          "eligible": false,
+          "gain": -0.41597131944446786,
+          "lower": -0.96697085008569,
+          "score": 0.1883973150063999
+        }
+      },
+      "primary": {
+        "block_size": 1,
+        "candidate": "incumbent",
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "control": "incumbent",
+        "draws": 1000,
+        "gain": 0.0,
+        "method": "whole units",
+        "units": 360
+      },
+      "elapsed": 28.088969945907593,
+      "review": 4.6249470710754395
+    },
+    "533": {
+      "receipt": "454fe46de27e904bc7f8e7ce64c980cfc929d51dc5c7f557f7a148d364b3a081",
+      "method": "local",
+      "held": {
+        "incumbent": 0.12077943655834282,
+        "pixel": 0.03580293470844965,
+        "shift": 0.035913732032634066
+      },
+      "chosen": "pixel",
+      "check": {
+        "incumbent": {
+          "changed": 0,
+          "eligible": true,
+          "gain": 0.0,
+          "lower": null,
+          "score": 0.09800351835727188
+        },
+        "pixel": {
+          "changed": 359,
+          "eligible": true,
+          "gain": 0.508521171279211,
+          "lower": 0.24837717063272283,
+          "score": 0.048166654412748325
+        },
+        "shift": {
+          "changed": 359,
+          "eligible": true,
+          "gain": 0.49395729116754594,
+          "lower": 0.13118098417897106,
+          "score": 0.049593965904625004
+        }
+      },
+      "primary": {
+        "block_size": 1,
+        "candidate": "pixel",
+        "ci95": [
+          0.050478012282684614,
+          0.1228789538330342
+        ],
+        "control": "incumbent",
+        "draws": 1000,
+        "gain": 0.7035676293194584,
+        "method": "whole units",
+        "units": 360
+      },
+      "elapsed": 62.81262421607971,
+      "review": 0.6766552925109863
+    },
+    "534": {
+      "receipt": "80b538e5cb0d5ee9c664eb19451750f72705983667ec9cf429fa2924cbc37830",
+      "method": "local",
+      "held": {
+        "incumbent": 0.10743097920893463,
+        "pixel": 0.04125386704450802,
+        "shift": 0.035786583208219716
+      },
+      "chosen": "shift",
+      "check": {
+        "incumbent": {
+          "changed": 0,
+          "eligible": true,
+          "gain": 0.0,
+          "lower": null,
+          "score": 0.07784182052497685
+        },
+        "pixel": {
+          "changed": 359,
+          "eligible": true,
+          "gain": 0.6956002758953852,
+          "lower": 0.4811386685296932,
+          "score": 0.0236950286916039
+        },
+        "shift": {
+          "changed": 359,
+          "eligible": true,
+          "gain": 0.7178960066592589,
+          "lower": 0.5197851446919266,
+          "score": 0.021959488419009233
+        }
+      },
+      "primary": {
+        "block_size": 1,
+        "candidate": "shift",
+        "ci95": [
+          0.04486203725339194,
+          0.10673879261840209
+        ],
+        "control": "incumbent",
+        "draws": 1000,
+        "gain": 0.6668876754942258,
+        "method": "whole units",
+        "units": 360
+      },
+      "elapsed": 47.7474479675293,
+      "review": 0.7383160591125488
+    },
+    "535": {
+      "receipt": "3798bb0c53755caf7da47d4f1f44d9090ad3f717136b577c6bf17f2491db21ee",
+      "method": "local",
+      "held": {
+        "incumbent": 0.0874652595986123,
+        "pixel": 0.018430254392603856,
+        "shift": 0.01905580850780997
+      },
+      "chosen": "shift",
+      "check": {
+        "incumbent": {
+          "changed": 0,
+          "eligible": true,
+          "gain": 0.0,
+          "lower": null,
+          "score": 0.09818392877742091
+        },
+        "pixel": {
+          "changed": 359,
+          "eligible": true,
+          "gain": 0.7258816458519113,
+          "lower": 0.5711744939376389,
+          "score": 0.026914016960259787
+        },
+        "shift": {
+          "changed": 359,
+          "eligible": true,
+          "gain": 0.774897272119184,
+          "lower": 0.6474093915458263,
+          "score": 0.0221014702018532
+        }
+      },
+      "primary": {
+        "block_size": 1,
+        "candidate": "shift",
+        "ci95": [
+          0.04399300481635578,
+          0.09860281220962948
+        ],
+        "control": "incumbent",
+        "draws": 1000,
+        "gain": 0.7821328308489659,
+        "method": "whole units",
+        "units": 360
+      },
+      "elapsed": 28.674620151519775,
+      "review": 0.7155642509460449
+    }
+  },
+  "followup_means": {
+    "incumbent": 0.10522522512196325,
+    "pixel": 0.031829018715187174,
+    "shift": 0.030252041249554586,
+    "chosen": 0.03021510880815978
+  }
+}

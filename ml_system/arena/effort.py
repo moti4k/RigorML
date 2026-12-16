@@ -67,11 +67,7 @@ def extend(bank, result, outputs, before):
     env = {k + "_NUM_THREADS": "1" for k in ("OMP", "MKL", "OPENBLAS", "NUMEXPR")}
     manager = ProcessPoolExecutor(max_workers=workers, env=env) if workers > 1 else nullcontext()
     with manager as pool:
-        for recipe in (Recipe("deep_forest", operator), Recipe("slow_boost", operator)):
-            estimate = s["costs"].get("boost", 0) * (4 if recipe.model == "slow_boost" else 1)
-            if monotonic() - before + estimate >= limit * .60:
-                return finish("search-reserve")
-            t = monotonic()
+        def fit(recipe):
             jobs = [(d, fit, rows, domain, s["period"], recipe) for fit, rows in folds]
             if pool:
                 futures = [pool.submit(_fit, *args) for args in jobs]
@@ -79,9 +75,22 @@ def extend(bank, result, outputs, before):
             else:
                 parts = [_fit(*args) for args in jobs]
             p = np.concatenate(parts)
-            candidates[recipe] = p
             report["fold_fits"] += len(parts)
+            return p
+
+        for recipe in (Recipe("deep_forest", operator), Recipe("slow_boost", operator)):
+            estimate = s["costs"].get("boost", 0) * (4 if recipe.model == "slow_boost" else 1)
+            if monotonic() - before + estimate >= limit * .60:
+                return finish("search-reserve")
+            t = monotonic()
+            p = fit(recipe)
+            candidates[recipe] = p
             report["stages"].append(dict(recipe=recipe.key, seconds=monotonic() - t, oof=signature(p)))
+        if report.get("expansion"):
+            from .expansion import explore
+            occupied = set(candidates) | {r for _,r,_ in s["menu"].values()}
+            report["exploration"] = explore(d, domain, candidates, report["expansion"],
+                                            before + limit*.60, fit, occupied)
     with threadpool_limits(1):
         weights, objective, gap = _weights(d, domain, candidates)
     bundle = [dict(weight=w, **asdict(k)) for k, w in weights.items()]

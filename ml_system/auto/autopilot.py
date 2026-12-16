@@ -10,6 +10,7 @@ import subprocess
 import sys
 import time
 
+from ..arena.budget import duration, valid_limits
 from .seal import encode, load, publish, sha
 
 # User projects can invoke rigorml.py from outside the checkout. All job paths
@@ -26,21 +27,47 @@ def bind(cmds):
         "unattended", help="Run a bounded CPU study through delivery on Linux or macOS"
     )
     modes = group.add_subparsers(dest="operation", required=True)
-    for name in ("start", "resume", "status", "stop"):
+    for name in ("start", "resume", "status", "stop", "finish"):
         p = modes.add_parser(name)
         p.add_argument("root", type=Path)
         if name in ("start", "resume"):
             p.add_argument(
                 "--background", action="store_true", help="Detach from the terminal"
             )
+        if name == "finish":
+            p.add_argument(
+                "--entry", nargs=3, action="append", metavar=("NAME", "SOURCE", "CSV")
+            )
         if name == "start":
+            p.add_argument(
+                "--native-trials",
+                type=int,
+                default=0,
+                help="Set aside this many proposals for original forecasts. Implies --hold.",
+            )
+            p.add_argument(
+                "--native-time",
+                type=duration,
+                help="Protect this much fit time for original forecasts.",
+            )
             p.add_argument("data", type=Path)
             p.add_argument("card", type=Path)
             p.add_argument(
                 "--wall-seconds",
-                type=int,
+                "--wall",
+                type=duration,
                 required=True,
-                help="Includes retries, review and audit",
+                help="Total elapsed limit including retries, e.g. 3d, 1w, 30d",
+            )
+            p.add_argument(
+                "--reserve",
+                type=duration,
+                help="Time kept for final audit (default 30%%)",
+            )
+            p.add_argument(
+                "--hold",
+                action="store_true",
+                help="Return the frozen development choice before opening the audit",
             )
             p.add_argument(
                 "--public-topic",
@@ -73,7 +100,14 @@ def implementation():
         supervisor=sha(__file__),
         helpers={
             k: sha(Path(__file__).with_name(k + ".py"))
-            for k in ("autowork", "inquiry", "__main__")
+            for k in (
+                "autowork",
+                "inquiry",
+                "__main__",
+                "handoff",
+                "open_search",
+                "mechanisms",
+            )
         },
     )
 
@@ -81,8 +115,13 @@ def implementation():
 def initialize(a, root):
     from . import project
 
-    if a.wall_seconds <= 0:
+    if not valid_limits(a.wall_seconds, 0):
         raise ValueError("Choose a positive wall cap in seconds")
+    reserve = getattr(a, "reserve", None)
+    if reserve is None:
+        reserve = a.wall_seconds * 0.30
+    if not 0 < reserve < a.wall_seconds:
+        raise ValueError("Reserve part of the window, leaving time for search")
     if not a.card.is_file() or not a.data.is_file():
         raise ValueError(
             "Provide a local task card and input file. For missing inputs use auto plan --data missing."
@@ -100,10 +139,30 @@ def initialize(a, root):
         effort=a.effort,
         public_topic=a.public_topic,
         wall_seconds=a.wall_seconds,
+        reserve_seconds=reserve,
+        native_trials=getattr(a, "native_trials", 0),
+        native_time=getattr(a, "native_time", None) or 0,
+        hold=bool(getattr(a, "hold", False) or getattr(a, "native_trials", 0)),
     )
     job["inputs"] = inputs(job)
     card = load(a.card, job["inputs"]["card"])
-    project.plan(card, effort="card" if a.effort == "auto" else a.effort)
+    slots = job["native_trials"]
+    protected = job["native_time"]
+    if slots or protected:
+        if (
+            not (
+                0 < slots <= card["trials"]
+                and 0 < protected < min(card["seconds"], a.wall_seconds - reserve)
+            )
+            or card["domain"] == "market"
+        ):
+            raise ValueError(
+                "Reserve both time and trials within the supervised task budget"
+            )
+    project.plan(
+        dict(card, trials=card["trials"] - slots),
+        effort="card" if a.effort == "auto" else a.effort,
+    )
     job["implementation"] = implementation()
     job["started"] = time.time()
     job["deadline"] = job["started"] + a.wall_seconds
@@ -119,6 +178,18 @@ def initialize(a, root):
             completed={},
             skipped={},
             search_seconds=0.0,
+            limits=dict(
+                elapsed=a.wall_seconds,
+                reserve=reserve,
+                fit=card["seconds"],
+                trials=card["trials"],
+                native_trials=slots,
+                native_time=protected,
+                fit_window=min(a.wall_seconds - reserve, card["seconds"]),
+                binding="card"
+                if card["seconds"] < a.wall_seconds - reserve
+                else "wall",
+            ),
         ),
     )
 
@@ -145,11 +216,49 @@ def snapshot(root):
     if not s["active"] and s["status"] in ("starting", "running"):
         s["status"] = "interrupted"
     s["remaining_seconds"] = max(0, round(s["deadline"] - time.time(), 2))
+    if "limits" in s:
+        limits = s["limits"]
+        active = 0
+        if s["attempts"]:
+            last = s["attempts"][-1]
+            if "ended" not in last and last["stage"] in ("control", "search"):
+                active = max(0, min(time.time(), last["until"]) - last["started"])
+        if "review_started" in s:
+            active += max(0, s.get("review_ended", time.time()) - s["review_started"])
+        s["fit_remaining"] = max(
+            0,
+            min(
+                limits["fit"] - s["search_seconds"] - active,
+                s["remaining_seconds"] - limits["reserve"],
+            ),
+        )
+        if s["status"] == "review":
+            s["next"] = (
+                "Use fit folds to test a different explanation, then submit all entries together or keep the incumbent."
+                if "exchange" in s and "review_ended" not in s and s["fit_remaining"]
+                else "Finish the already frozen choice."
+            )
+        if s["status"] == "complete":
+            s["fit_remaining"] = 0
     return s
 
 
 def check(root, state):
     job = load(root / "request.json", state["request"])
+    if "native" not in state and (root / "native").exists():
+        # The directory rename can precede the status write. Never reopen selection.
+        if (
+            state["status"] != "review"
+            or "review_started" not in state
+            or any(a["stage"] == "audit" for a in state["attempts"])
+        ):
+            raise ValueError("Missing native decision")
+        state["native"] = read(root / "native" / "batch.json")
+        state["review_ended"] = time.time()
+    if "native" in state:
+        from .handoff import verify
+
+        verify(root, state)
     if state.get("status") == "complete" and "decision" not in state:
         raise ValueError("Missing development decision")
     if state["deadline"] != job["deadline"]:
@@ -285,19 +394,20 @@ def run_stage(root, lock, s, stage, until):
     return result
 
 
-def supervise(root, lock):
+def supervise(root, lock, *, finish=False):
     s = read(root / "status.json")
     job = check(root, s)
     if s["status"] == "complete":
         return
     s.pop("error", None)
     card = load(Path(job["card"]), job["inputs"]["card"])
+    card["trials"] -= job["native_trials"]
     market = card["domain"] == "market"
     if s["attempts"] and "ended" not in s["attempts"][-1]:
         last = s["attempts"][-1]
         charge(s, last, min(time.time(), last["until"]), "interrupted")
     end = job["deadline"]
-    reserve = job["wall_seconds"] * 0.30
+    reserve = job["reserve_seconds"]
     for stage in STAGES:
         if stage in s["completed"] or stage in s["skipped"]:
             continue
@@ -315,15 +425,26 @@ def supervise(root, lock):
             if not (root / "decision.json").exists():
                 publish(root / "decision.json", encode(s["decision"]))
             store(root, s)
+        if stage == "audit" and job["hold"] and not finish:
+            if job["native_trials"] and "review_started" not in s:
+                s.update(
+                    review_started=time.time(),
+                    exchange=s["completed"]["control"]["directory"] + "/exchange",
+                )
+            s.update(status="review", stage="audit")
+            return store(root, s)
         required = stage in ("control", "audit") or (market and stage == "search")
         while True:
             if (root / "STOP").exists():
                 s.update(status="stopped", stage=stage)
                 return store(root, s)
             now = time.time()
-            until = end if stage == "audit" else end - reserve
+            until = end if stage == "audit" else end - reserve - job["native_time"]
             if stage in ("control", "search"):
-                until = min(until, now + card["seconds"] - s["search_seconds"])
+                until = min(
+                    until,
+                    now + card["seconds"] - s["search_seconds"] - job["native_time"],
+                )
             if stage in ("research", "web"):
                 # The optional reading pass may not consume the entire remaining training window.
                 until = min(now + (until - now) * 0.30, now + 35)
@@ -376,9 +497,9 @@ def supervise(root, lock):
     store(root, s)
 
 
-def execute(root, lock):
+def execute(root, lock, *, finish=False):
     try:
-        supervise(root, lock)
+        supervise(root, lock, finish=finish)
     except BaseException as e:
         s = read(root / "status.json")
         if s["status"] != "complete":
@@ -396,16 +517,32 @@ def main(a):
     if a.operation == "stop":
         if read(root / "status.json")["status"] != "complete":
             (root / "STOP").touch()
-    if a.operation in ("start", "resume"):
+    if a.operation in ("start", "resume", "finish"):
         with writer(root) as lock:
             s = read(root / "status.json")
+            if a.operation == "finish" and s["status"] != "complete":
+                job = check(root, s)
+                if (
+                    not job["hold"]
+                    or "decision" not in s
+                    or not (root / "decision.json").is_file()
+                ):
+                    raise ValueError("Finish requires a held decision")
+                if getattr(a, "entry", None):
+                    from .handoff import pin
+
+                    pin(root, job, s, a.entry)
+                if "review_started" in s:
+                    s.setdefault("review_ended", time.time())
+                store(root, s)
+                (root / "STOP").unlink(missing_ok=True)
             if a.operation == "resume":
                 check(root, s)
                 (root / "STOP").unlink(missing_ok=True)
             if s["status"] == "complete":
                 print(json.dumps(s, ensure_ascii=False, indent=2))
                 return
-            if a.background:
+            if getattr(a, "background", False):
                 s.pop("error", None)
                 s.pop("worker", None)
                 s.update(status="starting")
@@ -424,12 +561,13 @@ def main(a):
                     json.dumps(
                         dict(
                             supervisor=p.pid,
+                            limits=s["limits"],
                             request=read(root / "status.json")["request"],
                         )
                     )
                 )
                 return
-            execute(root, lock)
+            execute(root, lock, finish=a.operation == "finish")
     print(json.dumps(snapshot(root), ensure_ascii=False, indent=2))
 
 

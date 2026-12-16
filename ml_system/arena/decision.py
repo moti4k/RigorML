@@ -10,6 +10,7 @@ from ..deep_eda.checks import interval, lower_gain, resamples
 from ..deep_eda.encoding import relative_gain
 from ..idea_memory import fingerprint
 from .agents import BRANCHES, studies
+from .budget import valid_limits
 from .discovery import masked, signature, value, risk
 from .models import Fold, Recipe, evaluate
 
@@ -131,7 +132,7 @@ def lesson(bank, trial):
 def run(bank, *, policy="adaptive", trials=5, random=0, guard=True, nominations=None,
         budget=300., overhead=0., until=None, purpose="production", quality=False):
     """Never use audit outcomes for selection or report an unfinished trial as on budget."""
-    if policy not in POLICIES or not 0 <= trials <= 12 or not np.isfinite(budget) or budget <= 0:
+    if policy not in POLICIES or not valid_limits(budget, trials):
         raise ValueError("Invalid policy, trial cap or budget")
     if guard not in (True, False, "stable"):
         raise ValueError("Invalid gate")
@@ -161,7 +162,7 @@ def run(bank, *, policy="adaptive", trials=5, random=0, guard=True, nominations=
     protected = "user" if "user" in launch else "linear"
     best = min(launch, key=lambda k: bank.error(launch[k]).mean())
     if protected == "user" and purpose == "production" and best != protected and not contrast(
-            bank, launch[protected], launch[best], len(launch)+trials*3)["clear"]:
+            bank, launch[protected], launch[best], len(launch)+min(trials, len(s['menu']))*3)["clear"]:
         best = protected
     chosen, current = best, launch[best]
     trace.append(dict(step="strong", seconds=elapsed(), incumbent=chosen))
