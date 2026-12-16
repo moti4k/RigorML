@@ -7,6 +7,10 @@ description: Start or resume ML research with a native evaluator, matched experi
 
 Use the project's own models, data contracts and grader. Let the question determine the method. A custom algorithm outside the catalog is a valid first choice. For a narrow repair, reproduce the failure directly.
 
+For a first run in Codex, check the open folder before choosing a workflow. In an existing project, preserve the user's environment, original inputs, trainer and evaluator. In an empty folder, clarify the intended task or run the offline digits example if a demo was requested. Keep demo metrics separate from results on the user's data.
+
+For a linked installation, resolve this SKILL.md through symlinks. The checkout is two directories above its containing folder. The adjacent `run.py` forwards arguments to that checkout, preferring its own `.venv` and keeping relative data and output paths in the user's project. From the project root try `python3 .agents/skills/using-rigorml/run.py doctor`. If training dependencies are missing, use the [isolated setup](../../.codex/INSTALL.md). Check the final report and receipt before reporting success.
+
 Establish what is known at prediction time, which examples are independent, the metric and direction, the strongest existing control, and the budget. Preserve a solution devised independently of retrieved recipes when comparing their value. Keep the final evaluation separate from development. Follow access and contest rules, including exclusions for blind tasks.
 
 For a consequential or long-running project, [plan back from delivery](../../ALLOCATION.md). Ask the user in one short round about unresolved deadlines, acceptable spend, machine limits, important gains and preferences for automatic or manual allocation. Infer what is already clear. Offer a concrete recommendation. Keep making reversible progress on inputs, research and checks while waiting. A small repair needs no budget interview.

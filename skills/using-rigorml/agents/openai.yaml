@@ -1,0 +1,4 @@
+interface:
+  display_name: "RigorML"
+  short_description: "Start an ML task or improve an existing model"
+  default_prompt: "Use $using-rigorml to inspect this project, identify the prediction task and test a change against a baseline. If the folder is empty, ask what I want to predict or offer the offline demo."

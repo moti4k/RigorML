@@ -3,7 +3,10 @@
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
@@ -16,19 +19,19 @@ class Routing(unittest.TestCase):
     def test_quality_reserves_room_and_responds_to_fold_disagreement(self):
         card = dict(trials=5, domain="table")
         job = dict(effort="auto")
-        for trials, uncertain, time, expected in [
+        for trials, uncertain, seconds, expected in [
             (3, True, 60, "card"),
             (5, True, 60, "quality"),
             (5, False, 60, "card"),
             (6, False, 60, "quality"),
             (6, True, 2, "card"),
         ]:
-            with self.subTest(trials=trials, time=time, uncertain=uncertain):
+            with self.subTest(trials=trials, time=seconds, uncertain=uncertain):
                 mode, _ = depth(
                     job,
                     dict(card, trials=trials),
                     dict(fold_disagreement=uncertain),
-                    time,
+                    seconds,
                     1,
                 )
                 self.assertEqual(mode, expected)
@@ -100,6 +103,68 @@ class Supervision(unittest.TestCase):
             wall_seconds=240,
             public_topic=None,
         )
+
+    def test_linked_project_can_start_and_replay_from_its_own_directory(self):
+        # Exercise the actual Codex install path without an editable install or PYTHONPATH.
+        here = self.root.parent
+        name = "first study"
+        env = os.environ.copy()
+        env.pop("PYTHONPATH", None)
+        subprocess.run(
+            [sys.executable, "-m", "rigorml", "codex", "--project", here],
+            cwd=ap.CHECKOUT,
+            env=env,
+            check=True,
+            capture_output=True,
+        )
+        (here / "card.json").write_bytes(self.a.card.read_bytes())
+        (here / "ml_system.py").write_text(
+            "raise AssertionError('project file imported')"
+        )
+        original = self.data.read_bytes()
+
+        def call(*args):
+            result = subprocess.check_output(
+                [sys.executable, ".agents/skills/using-rigorml/run.py", "auto", *args],
+                cwd=here,
+                env=env,
+                text=True,
+                timeout=100,
+            )
+            return json.loads(result)
+
+        launch = call(
+            "unattended",
+            "start",
+            name,
+            self.data.name,
+            "card.json",
+            "--wall-seconds",
+            "120",
+            "--background",
+        )
+        deadline = time.monotonic() + 130
+        while True:
+            status = ap.snapshot(here / name)
+            if not status["active"]:
+                break
+            self.assertLess(time.monotonic(), deadline)
+            time.sleep(0.25)
+        state = call("unattended", "status", name)
+        self.assertEqual(state["request"], launch["request"])
+        self.assertEqual(state["status"], "complete", state)
+        out = Path(name) / Path(state["report"]).parent
+        self.assertTrue((here / out / "report.md").is_file())
+        replay = call(
+            "verify",
+            out / "run",
+            self.data.name,
+            out / "card.json",
+            "--expect",
+            state["final"]["receipt"],
+        )
+        self.assertEqual(replay["score"], state["final"]["score"])
+        self.assertEqual(original, self.data.read_bytes())
 
     def test_reject_invalid_public_topic_before_start(self):
         self.a.public_topic = "https://private.example/item"

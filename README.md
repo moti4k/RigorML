@@ -39,7 +39,17 @@ Open a downloaded HTML file in your browser. No installation or account required
 
 ### Add RigorML to your agent
 
-**Codex** · Link the nine skills to an existing project. Keep the checkout in place.
+**Codex desktop** · Open the folder you want to work in. Paste one of these prompts into the chat. The first run may require network or installation approval.
+
+**Existing project**
+
+> Connect https://github.com/moti4k/RigorML to this project only. Follow .codex/INSTALL.md. Use a separate environment. Inspect my training code and data, reproduce the baseline, and test one improvement on the same split. Ask if the target or metric is unclear. Keep my files intact and show the verified report.
+
+**Empty folder**
+
+> Set up https://github.com/moti4k/RigorML in this folder following .codex/INSTALL.md. Run its offline handwritten digits example on CPU. Verify the result and open the report. Tell me how to use my own data next.
+
+**Manual setup** · Link the nine skills to an existing project. Keep the checkout in place.
 
 ```bash
 git clone https://github.com/moti4k/RigorML.git rigorml
@@ -47,7 +57,7 @@ cd rigorml
 python3.12 -m rigorml codex --project /path/to/your-project
 ```
 
-Open the target project and choose `$rigorml:using-rigorml` or `$using-rigorml` from the skills menu. [Global install and removal](.codex/INSTALL.md)
+In a new chat for this project, look for **RigorML** or `using-rigorml` in the skill picker. You can also ask Codex to read `.agents/skills/using-rigorml/SKILL.md` directly. [Global install and removal](.codex/INSTALL.md)
 
 **Claude Code** · Run these commands in a Claude Code session.
 

@@ -12,6 +12,9 @@ import time
 
 from .seal import encode, load, publish, sha
 
+# User projects can invoke rigorml.py from outside the checkout. All job paths
+# are absolute by the time a child starts. Resolve the package from its own tree.
+CHECKOUT = Path(__file__).resolve().parents[2]
 MODULE = "ml_system.auto.autopilot"
 WORKER = "ml_system.auto.autowork"
 STAGES = ("control", "research", "web", "search", "audit")
@@ -229,6 +232,7 @@ def run_stage(root, lock, s, stage, until):
     with (folder / "worker.log").open("xb") as log:
         proc = subprocess.Popen(
             [sys.executable, "-m", WORKER, str(root)],
+            cwd=CHECKOUT,
             env=env,
             stdin=subprocess.DEVNULL,
             stdout=log,
@@ -409,6 +413,7 @@ def main(a):
                 with (root / "supervisor.log").open("ab") as log:
                     p = subprocess.Popen(
                         [sys.executable, "-m", MODULE, str(root), str(lock.fileno())],
+                        cwd=CHECKOUT,
                         pass_fds=(lock.fileno(),),
                         start_new_session=True,
                         stdin=subprocess.DEVNULL,
