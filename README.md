@@ -51,6 +51,10 @@ Open a downloaded HTML file in your browser. No installation or account required
 
 > Connect https://github.com/moti4k/RigorML to this project only. Follow .codex/INSTALL.md. Use a separate environment. Inspect my training code and data, reproduce the baseline, and test one improvement on the same split. Ask if the target or metric is unclear. Keep my files intact and show the verified report.
 
+**Midway through a task?** [Resume from this chat](CONTINUE.md) after setup.
+
+> Use RigorML to pick up our work here. Check my changes, runs and failed ideas. Verify the best comparable result, research what we missed and run the next useful experiment. Leave the working version intact.
+
 **Empty folder**
 
 > Set up https://github.com/moti4k/RigorML in this folder following .codex/INSTALL.md. Run its offline handwritten digits example on CPU. Verify the result and open the report. Tell me how to use my own data next.
