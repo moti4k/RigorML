@@ -67,3 +67,35 @@ Open `PROGRESS.md` inside the run folder or attach the last summary with `python
 | Same proof reused | A eight times | All eight areas | One extra turn for A, then rotate |
 
 An extra turn brings confirmation forward at the cost of delaying another area. If available time admits only one pass and coverage matters more, choose an unvisited alternative. A separate [restart test](benchmarks/system/tests/test_sequence.py) exercises 36 decisions, six resumptions, cycles, stale proofs, repeated content and interrupted publication.
+
+## Audit evidence before delivery
+
+Use a receipt you saved separately. This check is read-only. It verifies
+the event chain and hashes each referenced file once. The result uses
+check IDs, event numbers and one-based evidence positions. It leaves out
+paths, notes, file contents and version labels. Keep the report private.
+
+```bash
+python -m rigorml auto track audit "$P" --head-file "$H"
+python -m rigorml auto track audit "$P" --head-file "$H" --history \
+  --commit "$(git rev-parse HEAD)" --require-complete
+```
+
+The first command checks the current evidence, even during ongoing work.
+The second is a strict option for a project that uses one Git repository.
+
+- `--history` includes superseded evidence. Reusing an output path can make
+  an earlier event unverifiable. Prefer immutable artifact directories.
+- `--commit` takes a full Git SHA-1 from the local checkout. It requires each
+  passed decision to have a resolvable commit at or before that revision.
+  Record it with `attempt --version "$(git rev-parse HEAD)"`. A later manual
+  record has its own evidence and does not inherit the previous version.
+  Shallow clones can lack necessary history. Git ancestry alone cannot
+  prove which code actually ran. Pin the environment and evaluator too.
+- `--require-complete` also fails when checks are still open. Without it,
+  `ok` can be true while `complete` is false. A failed evidence check exits
+  with code 1. Inspect the event and recover its original file or record
+  a fresh experiment. Keep the old history intact.
+
+Check whether the artifacts actually support each conclusion before
+shipping. A valid hash only establishes byte equality.

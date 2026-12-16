@@ -24,7 +24,7 @@ def init(root, spec):
     return status(root)
 
 
-def replay(root, expected=None):
+def replay(root, expected=None, *, events=None):
     spec = json.loads((root / "checks.json").read_bytes())
     head = digest(spec)
     if json.loads((root / "start.json").read_bytes()) != head:
@@ -37,6 +37,8 @@ def replay(root, expected=None):
         if f.name != f"{i:06}.json" or e["parent"] != head or digest(e) != v["hash"]:
             raise ValueError("Changed or missing event")
         plan.apply(e, i + 1)
+        if events is not None:
+            events.append(e)
         head = v["hash"]
     if expected is not None and expected != head:
         raise ValueError("Stale or unexpected tracker receipt")
@@ -183,7 +185,7 @@ def render(root, report):
 def bind(cmds):
     t = cmds.add_parser("track", help="Resume a private project across sessions")
     s = t.add_subparsers(dest="step", required=True)
-    for name in ("init", "record", "status", "revise", "attempt", "next"):
+    for name in ("init", "record", "status", "revise", "attempt", "next", "audit"):
         p = s.add_parser(name)
         p.add_argument("root", type=Path)
         p.add_argument(
@@ -194,7 +196,7 @@ def bind(cmds):
         if name == "init":
             p.add_argument("checks", type=Path)
         else:
-            p.add_argument("--expect", required=name not in ("status", "next"))
+            p.add_argument("--expect", required=name not in ("status", "next", "audit"))
             if name == "revise":
                 p.add_argument("patch", type=Path)
                 p.add_argument("note")
@@ -207,7 +209,12 @@ def bind(cmds):
                     p.add_argument("--minutes", type=int, required=True)
                     p.add_argument("--version", required=True)
                     p.add_argument("--next-test", default="")
-        p.add_argument("--full", action="store_true")
+        if name == "audit":
+            p.add_argument("--history", action="store_true", help="Check superseded evidence too")
+            p.add_argument("--commit", help="Require a Git ancestor for each passed decision")
+            p.add_argument("--require-complete", action="store_true", help="Fail for unfinished work")
+        else:
+            p.add_argument("--full", action="store_true")
 
 
 def head_check(root, path, expected, *, create=False):
@@ -241,6 +248,15 @@ def checkpoint(root, report, path=None, expected=None):
 
 def main(a):
     expected = head_check(a.root, a.head_file, getattr(a, "expect", None), create=a.step == "init")
+    if a.step == "audit":
+        from .evidence_audit import audit
+
+        result = audit(a.root, expected, history=a.history, commit=a.commit,
+                       require_complete=a.require_complete)
+        print(json.dumps(result))
+        if not result["ok"]:
+            raise SystemExit(1)
+        return
     if a.step == "next" and not expected:
         raise ValueError("Provide --expect or --head-file to resume")
     if a.step == "init":
