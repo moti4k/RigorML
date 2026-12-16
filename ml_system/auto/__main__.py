@@ -25,7 +25,13 @@ def main():
         "sources": sources,
         "review-code": omissions,
     }
-    # These commands also work in a bare Python checkout.
+    # Loading the full research stack would pull unrelated text and model packages
+    # into the event-count diagnostic. Leave the root help inventory intact.
+    if len(sys.argv) > 1 and sys.argv[1] == "intensity":
+        from . import arrival
+
+        light["intensity"] = arrival
+    # Tracker and planning commands also work in a bare Python checkout.
     if len(sys.argv) > 1 and sys.argv[1] in light:
         module = light[sys.argv[1]]
         module.bind(cmds)
@@ -34,6 +40,7 @@ def main():
         except (OSError, ValueError, TypeError, KeyError, TimeoutError) as e:
             cli.error(str(e))
     from . import (
+        arrival,
         bands,
         catalog,
         clock_review,
@@ -53,6 +60,7 @@ def main():
 
     actions = dict(
         **light,
+        intensity=arrival,
         bands=bands,
         catalog=catalog,
         friction=friction,

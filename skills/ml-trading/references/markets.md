@@ -12,6 +12,8 @@ Reconstruct the book in sequence, apply resets at gaps, and retain exchange and 
 
 Quotes alone cannot establish maker priority. Use trades, queue position or an explicitly conservative bound, observed cancellations, displayed size and partial fills. Reject reused liquidity, crossed books, stale prices and fills after acknowledgement of cancellation. Historical replay assumes negligible market impact. Run a capacity sweep and reconcile with observed fills before any execution claim. See [hftbacktest](https://hftbacktest.readthedocs.io/en/latest/order_fill.html) and [paper-trading limitations](https://docs.alpaca.markets/docs/paper-trading).
 
+When two timestamped feeds are available, compare local and cross-venue activity in both directions. The optional [intensity replay](../../../benchmarks/system/auto/venues/README.md#try-your-own-feeds) checks the receipt clock, a common latency floor and event-time leakage. Separate total activity from its timing. Check clearance as a competing risk with touch loss and censoring. Neither event prediction nor aggregate opposing volume establishes execution.
+
 ## Crypto derivatives
 
 Match contract multiplier, inverse or linear units, settlement asset, marks, collateral, maintenance brackets and funding schedule. Distinguish forecast, publication, eligibility and payment. Include borrow or recall of the hedge, partial fills on one leg, basis moves, liquidations within a bar, exchange outages and collateral concentration. Compare carry to the same hedge without a funding filter. A funding history lists cash events. It does not provide the prior forecast vintage. See [funding history](https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History).

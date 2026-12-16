@@ -2,6 +2,8 @@
 
 [Skill](../../skills/ml-trading/SKILL.md) · [Research library](../../skills/ml-trading/references/library.json) · [Input formats](../../skills/ml-trading/references/formats.md) · [Preregistered comparisons](../../experiments/journal.md) · [Quote studies](TEMPORAL.md)
 
+**Two-venue replay.** In [eight held BTC and ETH panels](auto/venues/README.md), peer data helped forecast activity five times and displayed queue clearance once at 250 ms. Only seven price signals crossed the threshold. [Check your own feeds](auto/venues/README.md#try-your-own-feeds) with the offline intensity command.
+
 **December 16, 2026.** The [paired BTC forecast study](auto/binary/README.md) kept each market’s own forecast. The blend failed on both venues. The timing control shows how five extra minutes can distort a cross-market comparison.
 
 **Decision on December 13, 2026. Keep the controls.** A prompt that asked for counterarguments changed exposure much more than forecast quality. Entry checks invalidated 34 apparent wins in a deliberately constructed accounting test. Six spot rules failed the joint screen. A follow-up timing rule lost its advantage on later dates. These are historical simulations with no order placement.
