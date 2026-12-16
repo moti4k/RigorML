@@ -108,6 +108,20 @@ def doctor():
         ("Research index", sha256((RESEARCH / bundle["file"]).read_bytes()).hexdigest() == bundle["sha256"],
          f"{coverage['method_guides']} method guides"),
     ]
+    # These two inputs are used by the evidence lookup and offline Studio.
+    # Test the original bytes just as their graders do, even on Windows.
+    from benchmarks.system.auto.portfolio_review import RESULT
+    try:
+        protocol = json.loads((RESEARCH / "reports/pizza-c73/results.json").read_bytes())["design"]["protocol"]
+        anchors = {
+            RESEARCH / "tasks/mle-pizza-c73.json": protocol,
+            ROOT / "benchmarks/system/auto/transfer.json": RESULT,
+        }
+        changed = [p.name for p, digest in anchors.items()
+                   if not p.is_file() or sha256(p.read_bytes()).hexdigest() != digest]
+    except (OSError, KeyError, ValueError, TypeError):
+        changed = ["evidence records"]
+    checks.append(("Evidence file sample", not changed, ", ".join(changed) or "2 matching SHA256 digests"))
     db = sqlite3.connect(":memory:")
     try:
         db.execute("CREATE VIRTUAL TABLE probe USING fts5(body)")
@@ -126,7 +140,10 @@ def doctor():
     for label, good, detail in checks:
         print(f"{'OK' if good else 'CHECK':5} {label:<26} {detail}")
     if not all(good for _, good, _ in checks):
-        print("Use Python 3.12 and run python -m pip install -r ml_system/requirements.txt.")
+        if changed:
+            print("Keep local changes. Retry in a fresh checkout with LF line endings or a fresh source archive.")
+        if any(not good and label != "Evidence file sample" for label, good, _ in checks):
+            print("Use Python 3.12 and run python -m pip install -r ml_system/requirements.txt.")
         return 1
     print("Core dependencies ready. The demo checks the selected isolation backend.")
     return 0

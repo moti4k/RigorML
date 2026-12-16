@@ -1,24 +1,6 @@
-# Preserve Unix line endings for hook scripts
-hooks/session-start text eol=lf
-hooks/run-hook.cmd text eol=lf
-scripts/*.sh text eol=lf
-scripts/*.py text eol=lf
-benchmarks/system/auto/fidelity/** text eol=lf
-benchmarks/system/auto/synthesis/** text eol=lf
-ml_system/auto/synthesis.py text eol=lf
-benchmarks/system/auto/horizon/cost/** text eol=lf
-benchmarks/system/auto/interactions/** text eol=lf
-ml_system/auto/interactions.py text eol=lf
-ml_system/auto/adjustment.py text eol=lf
-benchmarks/system/auto/venues/** text eol=lf
-ml_system/auto/venue.py text eol=lf
-ml_system/auto/arrival.py text eol=lf
-ml_system/auto/excitation.py text eol=lf
-ml_system/auto/intensity_review.py text eol=lf
-benchmarks/system/auto/blind_series/** text eol=lf
-ml_system/auto/panel_forecast.py text eol=lf
-ml_system/auto/angle_trial.py text eol=lf
-benchmarks/system/auto/move_gate/** text eol=lf
-examples/auto/market-moves.json text eol=lf
-benchmarks/system/auto/literature_growth/** text eol=lf
-ml_system/auto/proceedings*.json text eol=lf
+# Frozen study receipts and generated assets are checked byte for byte.
+# Keep the same bytes in Git checkouts on every host and in source archives.
+* text=auto eol=lf
+*.gz binary
+*.npz binary
+*.png binary

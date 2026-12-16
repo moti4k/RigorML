@@ -122,10 +122,10 @@ def render(include_index=False):
         ),
         allow_nan=False,
     ).replace("<", r"\u003c")
-    html = (ui / "index.html").read_text()
-    style = (ui / "ui.css").read_text()
+    html = (ui / "index.html").read_text(encoding="utf-8")
+    style = (ui / "ui.css").read_text(encoding="utf-8")
     scripts = ["charts.js", "inspector.js", "research.js", "study.js", "ui.js"]
-    js = "\n".join((ui / file).read_text() for file in scripts)
+    js = "\n".join((ui / file).read_text(encoding="utf-8") for file in scripts)
     for file in scripts:
         html = html.replace(f'<script defer src="/{file}"></script>', "")
     policy = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">"""
@@ -144,4 +144,4 @@ if __name__ == "__main__":
     cli.add_argument("out", type=Path)
     cli.add_argument("--index", action="store_true", help="Include the extended evidence catalogue")
     args = cli.parse_args()
-    args.out.write_text(render(args.index), encoding="utf-8")
+    args.out.write_bytes(render(args.index).encode("utf-8"))

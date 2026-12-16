@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from ..fit_budget import sha
-from ..sealed import read
+from .research_index import read
 from . import ideas
 
 ROOT = Path(__file__).resolve().parents[2]

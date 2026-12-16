@@ -42,3 +42,31 @@ Use [full reference verification](BENCHMARKS.md#reproduce) for changes to MLE-be
 With the core Python environment active, run `python scripts/generate_chart.py` and `node scripts/render-previews.mjs` from the repository root. Rendering uses Node.js, a local Chromium browser and a temporary profile. Set `CHROME` to your browser executable and `PYTHON` to the environment's interpreter if needed. No account or network is required.
 
 Edit `assets/icon.svg` once. The renderer copies the mark and its viewBox to all nine offline templates before taking screenshots. Inspect the plugin icon and all five previews. Commit the changed templates, PNGs and `assets/previews.json` together. The offline checks verify their hashes and dimensions, read split SVG wordmarks and compare every historical chart score to the table.
+
+## Check a source distribution
+
+Run from a trusted checkout. Pin the full commit independently before
+downloading its ZIP and tar.gz from GitHub. Both archives should contain
+the same files, executable flags and Git blob IDs. The verifier reads the
+archives without extracting their contents.
+
+```sh
+python -m benchmarks.release.distribution --commit "$SHA" --zip source.zip --tar source.tar.gz
+```
+
+For a stable release use the downloads for the tag, fetch that tag locally,
+and place the release assets alone in `assets/`. Build Studio separately
+in a fresh trusted checkout of the pinned commit. Run the verifier from a
+checkout that contains it.
+
+```sh
+python -m benchmarks.system.studio.preview /tmp/rebuilt.html --index
+python -m benchmarks.release.distribution --commit "$SHA" --zip source.zip --tar source.tar.gz \
+  --tag "$TAG" --assets assets --rebuilt /tmp/rebuilt.html
+```
+
+The stable release check expects the Studio HTML and SHA256SUMS, verifies
+the plugin versions, and compares the published HTML with the rebuild.
+Review inventory changes explicitly. This checks consistency with the pin.
+It does not authenticate whoever selected that pin. Run `bash scripts/check.sh`
+in an isolated installation and test the UI on the intended platforms too.

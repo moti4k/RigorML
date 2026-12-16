@@ -18,7 +18,7 @@ def normalize(text):
 
 
 def load(path=CATALOG):
-    items = json.loads(path.read_text())
+    items = json.loads(path.read_bytes())
     if not isinstance(items, list) or not items:
         raise ValueError("Provide a nonempty array of papers")
     result = {}

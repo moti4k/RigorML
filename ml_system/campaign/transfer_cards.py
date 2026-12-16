@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from . import ideas
-from ..sealed import read
+from .research_index import read
 
 RECORD = Path(__file__).resolve().parents[2]/"benchmarks/campaign/reports/context-c83.json"
 

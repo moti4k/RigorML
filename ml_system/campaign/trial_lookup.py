@@ -7,7 +7,7 @@ from pathlib import Path
 
 from . import ideas, research_index, temporal_cards, transfer_cards
 from ..fit_budget import sha
-from ..sealed import read
+from .research_index import read
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,14 +16,14 @@ STORE = ROOT/'benchmarks/campaign/reports/context-c75.json'
 
 def anchor(file, function):
     path = ROOT/file
-    nodes = [n for n in ast.parse(path.read_text()).body if isinstance(n,ast.FunctionDef) and n.name==function]
+    nodes = [n for n in ast.parse(path.read_bytes()).body if isinstance(n,ast.FunctionDef) and n.name==function]
     if len(nodes)!=1:
         raise ValueError('Missing or ambiguous source location')
     return dict(file=file,sha256=sha(path),function=function,lines=[nodes[0].lineno,nodes[0].end_lineno])
 
 
 def artifact(path):
-    return dict(path=str(path.relative_to(ROOT)),sha256=sha(path))
+    return dict(path=path.relative_to(ROOT).as_posix(),sha256=sha(path))
 
 
 def build():
