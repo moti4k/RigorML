@@ -1,0 +1,11 @@
+RigorPanel:
+  module: extensions.RigorPanel
+  version: 'stable'
+  description: Three fixed classifiers with validation-only convex mixing
+  project: https://github.com/moti4k/RigorML
+RigorAblate:
+  module: extensions.RigorPanel
+  version: 'stable'
+  description: Refit the two-model alternatives in the same inner folds
+  params:
+    ablate: true

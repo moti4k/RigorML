@@ -68,6 +68,23 @@ The default `--rule vote` uses bootstrap selection frequencies. For log loss, Br
 
 Use `--rule reserved-stack` if an external learner needs a separate tuning set. Give that learner only the first side returned by [partition](ml_system/auto/stacking.py) inside development. The second side supplies weights. The flag cannot undo earlier access to its labels. The [executable example](RESEARCH.md#combine-models) shows the boundary. The audit replays the saved rule.
 
+### Does a weak model help the mixture?
+
+An individual validation loss cannot tell you what another model contributes. On [micro-mass](benchmarks/system/auto/amlb_local/README.md), dropping the weakest individual raised held log loss from 0.4970 to 0.6360. On segment, dropping it helped slightly. Test the actual combination when that decision matters.
+
+After `auto open freeze` above, take this path **before any audit**. Save each printed receipt separately and substitute it in the next command. Use the same external entries as in the original run.
+
+```bash
+python -m rigorml auto mix freeze "$r/run" "$r/input.csv" --expect CHOICE --rule stack
+python -m rigorml auto contribution freeze "$r/run" "$r/input.csv" --expect ALLOCATION
+python -m rigorml auto contribution audit "$r/run" "$r/input.csv" --expect CONTRIBUTION \
+  --entry kernel examples/auto/kernel.py "$r/kernel.csv"
+```
+
+The first two steps lock the full allocation and every reduced allocation. Each removal refits the remaining weights on the same development rows. Models with identical predictions there are removed as one group. The optional `reserved-stack` rule preserves the original partition. Allow one extra weight fit per distinct group. The base learners are never retrained.
+
+The last command checks the receipts and writes the usual audits plus `contribution-audit.json`. A positive `loss_increase` means removal hurt the held metric. Report the full stack even if a reduced version wins. Each 95% paired interval describes one exploratory contrast, conditional on the fitted models. Confirm any pruning decision on fresh data and measure actual inference cost. For binary ROC AUC, use the separate [ranking study](benchmarks/system/auto/tabular_replay/README.md).
+
 Inspect `choice.json` for the formula, fit-only scaling, assumptions and each checking score. `audit.json` contains the fixed comparison and exploratory contrasts. For the mixture, read `allocation.json` and `mix-audit.json`. Positive gains mean lower error. The paired interval is in **absolute** metric units. It is conditional on the fitted models and cannot establish generalization across tasks.
 
 ### How to use original work

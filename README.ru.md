@@ -25,6 +25,8 @@
 
 **Перед новым обучением** посмотрите, [когда история задач меняет выбор модели](benchmarks/system/auto/history/README.md), [что дал ансамбль с FLAML на 20 задачах](benchmarks/system/auto/compute/README.md) и [как восстановить прерванный запуск](STUDIO.md#checkpointed-training). Для исследования рынков доступно [сопоставление объёма сделок с очередью в стакане](benchmarks/system/auto/passive/README.md).
 
+[Проверить вклад моделей в ансамбль](OPEN.md#does-a-weak-model-help-the-mixture) · [Сравнить результаты и ограничения исследований](benchmarks/system/auto/PANELS.md)
+
 ## Посмотреть примеры
 
 Скачайте HTML-файл и откройте в браузере. Установка и регистрация не нужны.

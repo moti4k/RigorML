@@ -1,0 +1,5 @@
+# Exploratory ablation after opening both score tables
+
+On micro-mass the logistic model never won the individual inner comparison but received over half the mixture weight on average. Test complementarity directly, without changing either previous evaluation. Replay all 13 tasks on the increment schedule. Inside the same inner folds also fit a stack using just the two trees when logistic regression lost individually. Generalize the test to **always removing the worst inner model** and fitting the two survivors again. Include a separate stack dropping logistic regression on every fold so the choice of ablation cannot depend on the held loss. Preserve training randomness. Require exact agreement of the original choices and outer predictions before interpreting changes.
+
+Compute task means, counts and worst losses for dropping the worst. Show the effect on micro-mass and raw true-class probabilities for high-loss rows as aggregate diagnostics. This is a retrospective investigation of a selected pattern. Estimates reuse both panels. The two-model stacks still incur all three training costs here. Neither result authorizes a new pruning default.

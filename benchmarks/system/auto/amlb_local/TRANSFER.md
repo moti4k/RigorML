@@ -1,0 +1,3 @@
+# Move to larger tasks without changing the stack
+
+After the first two schedules on ten tasks, freeze the next three. Take all remaining multiclass tasks in the exact task ID intersection between 2,400 and 7,999 rows inclusive. Same outer ten folds, same code and controls. Use the same explicit increment schedule (5151 + fold) and exact AMLB verification. Keep this transfer summary separate. No thresholds selected from the original panel. The sample is too small to establish superiority. Report the costs, losses, failed folds, and both pairwise signs. These are public, previously accessible tasks.

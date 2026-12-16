@@ -23,6 +23,8 @@
 
 **Before spending another training run**, see [when history changed a model choice](benchmarks/system/auto/history/README.md), [compare an ensemble against FLAML on 20 tables](benchmarks/system/auto/compute/README.md) or [resume a checkpointed trainer](STUDIO.md#checkpointed-training). For market research, [compare trade volume with displayed depth](benchmarks/system/auto/passive/README.md).
 
+[Check ensemble contributions](OPEN.md#does-a-weak-model-help-the-mixture) · [Compare benchmark results and limits](benchmarks/system/auto/PANELS.md)
+
 ## Explore the reports
 
 Open a downloaded HTML file in your browser. No installation or account required.

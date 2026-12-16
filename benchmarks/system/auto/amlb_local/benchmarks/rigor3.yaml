@@ -1,0 +1,9 @@
+- name: dna
+  openml_task_id: 359964
+  metric: logloss
+- name: first-order-theorem-proving
+  openml_task_id: 359969
+  metric: logloss
+- name: wine-quality-white
+  openml_task_id: 359974
+  metric: logloss

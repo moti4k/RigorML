@@ -1,0 +1,61 @@
+{
+  "changed": {
+    "359975/2": {
+      "alternative_held": 0.9946038126945496,
+      "name": "Satellite",
+      "our_held": 0.9974439144134521,
+      "ours": "NeuralNetTorch_r22_BAG_L1",
+      "published_choice": "NeuralNetTorch_r31_BAG_L1"
+    }
+  },
+  "test": {
+    "by_family": {
+      "NeuralNetTorch": 2
+    },
+    "by_task": {
+      "madeline": 2
+    },
+    "comparisons": 96213,
+    "deviations": 2,
+    "largest_excess": 0,
+    "outside_bound": 0,
+    "worst": {
+      "delta": 0.0016634138576089308,
+      "fold": 1,
+      "model": "NeuralNetTorch_r11_BAG_L1",
+      "name": "madeline",
+      "tie_bound": 0.07024910743265174
+    }
+  },
+  "val": {
+    "by_family": {
+      "CatBoost": 548,
+      "ExtraTrees": 570,
+      "FTTransformer": 19,
+      "KNeighbors": 111,
+      "LightGBM": 600,
+      "LinearModel": 155,
+      "NeuralNetFastAI": 499,
+      "NeuralNetTorch": 574,
+      "RandomForest": 528,
+      "TabPFN": 9,
+      "XGBoost": 598
+    },
+    "by_task": {
+      "Satellite": 4196,
+      "philippine": 15
+    },
+    "comparisons": 96213,
+    "deviations": 4211,
+    "largest_excess": 0.0011707185244346796,
+    "matching_top_1": 62,
+    "outside_bound": 2544,
+    "worst": {
+      "delta": 0.0014910972412703893,
+      "fold": 1,
+      "model": "KNeighbors_r46_BAG_L1",
+      "name": "Satellite",
+      "tie_bound": 0.03033047584358821
+    }
+  }
+}

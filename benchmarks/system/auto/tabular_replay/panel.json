@@ -1,0 +1,317 @@
+[
+  {
+    "name": "Australian",
+    "task": 146818,
+    "dataset": 40981,
+    "version": "4",
+    "rows": 690,
+    "license_field": "Public",
+    "lcbench": true,
+    "split": "c28cf940bf4c10a6f8a09127d57d3257b840438e31443044f3023aeb11f8df46",
+    "metadata": [
+      "383091bc4b479bf381a500ff991dbd004cfb34b46216758facd9d74ea857c32f",
+      "cb38f611c001e87ed4783853551bb540bff249bfe17f141e693740df228f8369",
+      "dd8be7bf208a9558b35f939c58ad0b7717420067c966054500d8c06de1af2068"
+    ]
+  },
+  {
+    "name": "wilt",
+    "task": 146820,
+    "dataset": 40983,
+    "version": "2",
+    "rows": 4839,
+    "license_field": "Public",
+    "lcbench": false,
+    "split": "d1b494527d139771c88e254d989fe4caeaf2d6d97350ac348486c946352598be",
+    "metadata": [
+      "853eeaa56cfaefeb8b9b9ccfaa73f084052cdcc90b1ca1c261f522953178d0b4",
+      "98511ee9c12ffa008c06ef3e336b30f7bd435eb77429798641d0484c6a9b27c9",
+      "776440f9146898798e6259c0f176ad8d6ebee5619a5cc179f003d1920bc123af"
+    ]
+  },
+  {
+    "name": "phoneme",
+    "task": 168350,
+    "dataset": 1489,
+    "version": "1",
+    "rows": 5404,
+    "license_field": "Public",
+    "lcbench": true,
+    "split": "9a119f05550ea6ccb2204dc603e39f69cb4824cbd7182be9163bdc63b6cc6a3c",
+    "metadata": [
+      "c6d5dac292763d8c44de94e48781373179b17087cc0a4411d5f346b601742b30",
+      "a2d3c9f11721b2eba3327e3556b6ccdd602ee4add49a4ddc9326964fb6921410",
+      "391008f7d99580718bd107b961ac7870efbe3c436fa986f142dddcccc2d4d94b"
+    ]
+  },
+  {
+    "name": "credit-g",
+    "task": 168757,
+    "dataset": 31,
+    "version": "1",
+    "rows": 1000,
+    "license_field": "Public",
+    "lcbench": true,
+    "split": "71a9403433b9461501ecddd9388889c519d423fbaf33a4f5832484ed8dece7b5",
+    "metadata": [
+      "e9917a5f2fb7522893bcf23d5018af5d765decad0727fe7b0bd5ba8ba03ea6f4",
+      "6300dc0ca82b013d1fb4e6f735deda98783fd62e1e58f18d7b33d920ad68d11a",
+      "79b9d3daf1659030853511f1774166c8abdc0c9c92c7bd2a8b1ea8e0bbc58c69"
+    ]
+  },
+  {
+    "name": "jasmine",
+    "task": 168911,
+    "dataset": 41143,
+    "version": "1",
+    "rows": 2984,
+    "license_field": "Public",
+    "lcbench": true,
+    "split": "765703ec2eb3f37361b8aa91c2ebac3ad9941e420c7d6dff68fd781b3e2ac48b",
+    "metadata": [
+      "fb7214c17cb47cdf3f9a2c660982e80ccfd9c0070b8a5a5aa5e2bd939518156e",
+      "5ad7d299ab021d60e4d3c7d19f093a07fefb7620e9b8269ba872f23f04349c3d",
+      "8c94644db1fe5eeb3d4961ee1822ca35d8eaf082181799c31dc1343d4659d090"
+    ]
+  },
+  {
+    "name": "gina",
+    "task": 189922,
+    "dataset": 41158,
+    "version": "1",
+    "rows": 3153,
+    "license_field": "Public",
+    "lcbench": false,
+    "split": "65da07da472873c14926161ba932231641320f4e36a70c4feec3f5e4a00935a8",
+    "metadata": [
+      "8e5cb068d373b75f26e66f17a19deaac97be3fd6d90c41f69061f0862cceb4f9",
+      "d3248475cdb99aae926ded6a0fa914029e64d8160e5c1e115539fd7b8c2de2c1",
+      "25c0ce781a482a986f2a0d4d0481e4eab2ecc99439482bd7064911891917557a"
+    ]
+  },
+  {
+    "name": "ozone-level-8hr",
+    "task": 190137,
+    "dataset": 1487,
+    "version": "1",
+    "rows": 2534,
+    "license_field": "Public",
+    "lcbench": false,
+    "split": "ede9566be8de4adcd46935655c47a7724fb067b6a526c730dbd8d0e85d23752e",
+    "metadata": [
+      "0aec6e45cc68c76a2ea6e3a57cf70c313bf0f449cac37fe608d385f8600b9e55",
+      "93945171c443ee56c01602192a49c156207582fe626da396e0231c008e64cb07",
+      "192713aaf29ba40989564e85bfd3c3239ea1c9c4dc8100490e6d0238c0dcbd4e"
+    ]
+  },
+  {
+    "name": "madeline",
+    "task": 190392,
+    "dataset": 41144,
+    "version": "1",
+    "rows": 3140,
+    "license_field": "Public",
+    "lcbench": false,
+    "split": "1b77ea33ce4f843fac5c261a6b3049de3e6f2793f623eeb2fdd06edbd915f0ef",
+    "metadata": [
+      "c15a1311d564cda7d14557ff30a5146210b6d4e5857c1ac9212e53907eba1a8e",
+      "6f570e7b8d7650d80edca498a8e3b7a08e69983f1c7de902d9e618a64071a6ff",
+      "20d52b57ca816b10effbdf07457e73f89e52a3d98810da27d8ea0036a782be73"
+    ]
+  },
+  {
+    "name": "philippine",
+    "task": 190410,
+    "dataset": 41145,
+    "version": "1",
+    "rows": 5832,
+    "license_field": "Public",
+    "lcbench": false,
+    "split": "e576ea2c8c99934497a89f47d1254af9092362b71768cfba7c390eff39418868",
+    "metadata": [
+      "c9e724d4d93b24c787724825821657fb61822f38a5a7ca17e9fead3f33487350",
+      "d38ce0ce5ae3ecb1df005960782803dce7df2f11f612571b97ffcda3c61cb63b",
+      "d2b0e56b6e15fae337849e5223e4e978eaaa28e21f625a6076dc808b6eb8c3e1"
+    ]
+  },
+  {
+    "name": "ada",
+    "task": 190411,
+    "dataset": 41156,
+    "version": "1",
+    "rows": 4147,
+    "license_field": "Public",
+    "lcbench": false,
+    "split": "1300bdcab95eb22dadd64b88bc1f6c3d7dfae7eb338539b00208873ec5542096",
+    "metadata": [
+      "72bd5137e1242f976bb8f29e251da289fa384d5282a854c12daf55c2ee0ba8f1",
+      "a8f26b7e77122591b26f30afc2a4fafa91c726d6d28a178c1dab970bde595399",
+      "e6222116906a2dde0b7d0aa3a448c442d7921f1ec07be21523d5a4a5bb3875ff"
+    ]
+  },
+  {
+    "name": "arcene",
+    "task": 190412,
+    "dataset": 41157,
+    "version": "2",
+    "rows": 100,
+    "license_field": "Public",
+    "lcbench": false,
+    "split": "e3715707953a7f5d218f3e178366aae5ed708d7e5979c36bf586a5b43806f1f4",
+    "metadata": [
+      "2d1d53e6618bf87e11e9097c5389dea2529162d67a9e60451dbd162ad16773d9",
+      "ccaaaca09699396285f1bed676ab9166a1521662f1568a7763a220c9900b5c00",
+      "7f877eea05f57696627c99850fe1e02c0d726343e2daeec8e397290840e5c524"
+    ]
+  },
+  {
+    "name": "blood-transfusion-service-center",
+    "task": 359955,
+    "dataset": 1464,
+    "version": "1",
+    "rows": 748,
+    "license_field": "Public",
+    "lcbench": true,
+    "split": "965d72fa31f34cf0ca3c3345747bb68a8b78ad614c843ee7e6479c6d60503690",
+    "metadata": [
+      "4f0a7de1d7e50cd8fbc723048250420e62b1cf37e3522f27b81cf382ba9d5f2a",
+      "e00be32c1ff198f49ac13b744cbc099a934d00f0ab8b1d3b92044b7cf5204125",
+      "01575100cde8e841bf9808477f73b83974a9569459b5cf2777cca26c20d0d113"
+    ]
+  },
+  {
+    "name": "qsar-biodeg",
+    "task": 359956,
+    "dataset": 1494,
+    "version": "1",
+    "rows": 1055,
+    "license_field": "Public",
+    "lcbench": false,
+    "split": "650f164f748492e63e8e4fc2e0903ae50024458aeccc86f303db1b62695144b0",
+    "metadata": [
+      "a58db179016731d6681f27491934c8281936267241bf2b4201b71832225bbc78",
+      "819ed42c7318682f23ea8db092cbce6e789c06aa7f2e051adaaadb876950f8b9",
+      "006459d2246ef3f5d9955cb0dd88b3bd31f99fea40a2c34aae80d7407a584511"
+    ]
+  },
+  {
+    "name": "pc4",
+    "task": 359958,
+    "dataset": 1049,
+    "version": "1",
+    "rows": 1458,
+    "license_field": "Public",
+    "lcbench": false,
+    "split": "112ccb608f6c7fee3820aa88b45bca8db0b779f9671c15c9166dfa58c84ddf29",
+    "metadata": [
+      "4587974eebbdc43dd440bab3aa871205a107b6ba4c978b4fe0055fe1b04c16e4",
+      "0c4262b77633d7cf8a31422f1f219e0545cb6e31814bc1647452d09c27f070f0",
+      "aacf57a0a59042b2c842cf26322fb6826e1448cbd2d434030d3238dd39bc3995"
+    ]
+  },
+  {
+    "name": "kc1",
+    "task": 359962,
+    "dataset": 1067,
+    "version": "1",
+    "rows": 2109,
+    "license_field": "Public",
+    "lcbench": true,
+    "split": "c7fa86d84d36f08c1eb3183a649dce8f7ab7c7d626095c27034e2fb010f767ad",
+    "metadata": [
+      "4493dd746ecfacc6e63c109252cc39a07a9233609fc70dfec8cac93e0b67435f",
+      "54c27075d042bf35c557e83770b9775db100eca579cf0133b7d54dbee2b824b1",
+      "227be6c8f28666bc2cbfac06aaf0ab9afb25b0d413bc4b6f579af32f303a9818"
+    ]
+  },
+  {
+    "name": "Internet-Advertisements",
+    "task": 359966,
+    "dataset": 40978,
+    "version": "2",
+    "rows": 3279,
+    "license_field": "Public",
+    "lcbench": false,
+    "split": "899a62a71f009e0307bd87eb55bf3d5e35ff4a04aed64f5fdcfa84db04c6b705",
+    "metadata": [
+      "be256f8cd9418fb56c37f183a2d4aebc7c365ca32ac5bddac3f4e71846c532eb",
+      "872b53813d14d870a25cd680faf0e4ef10a3dfd4849b826a143b516b00320aba",
+      "e446aea1f2b652e0f031da30e1b416ec6b746e1e8c4ec90bf8a4e5f3ec91622d"
+    ]
+  },
+  {
+    "name": "Bioresponse",
+    "task": 359967,
+    "dataset": 4134,
+    "version": "1",
+    "rows": 3751,
+    "license_field": "Public",
+    "lcbench": false,
+    "split": "cdcb97338fc41801dc3a6f1fce57ea6ed67d2d5e94f2da50a66d0c9ed61eca4a",
+    "metadata": [
+      "8591f347873cfe8571a58806784c813262d57dec0042294c243805c0c5dfca9b",
+      "80f79799b113a1015bbde3a1e688fea12d95ec88ab2c40210b58bea1539f7233",
+      "3a714c0fb914b7940f5b3b4e20b8bba11d1983f2aa5828a9ddc5c36400a87043"
+    ]
+  },
+  {
+    "name": "churn",
+    "task": 359968,
+    "dataset": 40701,
+    "version": "1",
+    "rows": 5000,
+    "license_field": "public",
+    "lcbench": false,
+    "split": "3e88871a59d3c5e340d53e47399e1eae3a7889da3bc5019857ed69c4362495f0",
+    "metadata": [
+      "244ca5130c2f6fb5e9242387e29361b48abe9f548efac6b342444c023552cba0",
+      "31014c12a4533505e82ee6255611ea7d6cc4d4e513a22db1636a9a33c23d4e03",
+      "333d00930ff128a41ec78ce6ff8a66cb3809b5b9ee92e7dc97822eb10f5417ce"
+    ]
+  },
+  {
+    "name": "sylvine",
+    "task": 359972,
+    "dataset": 41146,
+    "version": "1",
+    "rows": 5124,
+    "license_field": "Public",
+    "lcbench": true,
+    "split": "e4443e77c315c03a52e7a15f39aedbb16413011397a8aa0f353cbdaf678a02bc",
+    "metadata": [
+      "6a218de681ab5a8e1686e904ece28b75d67fc3fafc8580b2d213fc258bc8b5e1",
+      "98906b58a5fba85676278c7a2368e5e3640c8d1f468c91e0bd2e50699be1c0fc",
+      "ae8020e072a2f8c337faf9b866fcbeaa5c2c15b1cc4af866b70691999313482c"
+    ]
+  },
+  {
+    "name": "christine",
+    "task": 359973,
+    "dataset": 41142,
+    "version": "1",
+    "rows": 5418,
+    "license_field": "Public",
+    "lcbench": true,
+    "split": "119e57371c072891e7bebf13b1313ec945622d14df650294f96554a2ba83d4f3",
+    "metadata": [
+      "c3ab517527c0e22f3ee0c4ec42d96120e327e51ec435c1a7f98ddc121bcaab6f",
+      "ea82119615234d2e51a378418eb79485341ac0659f65634ce483b467ee295096",
+      "671d53b97f14f3a62e09476689aa34a0ef991f888492e48a489f57003452050d"
+    ]
+  },
+  {
+    "name": "Satellite",
+    "task": 359975,
+    "dataset": 40900,
+    "version": "1",
+    "rows": 5100,
+    "license_field": "Public",
+    "lcbench": false,
+    "split": "b4dd3a23eac05564481b375453e06705dabd755d8664393d2701f821c370c671",
+    "metadata": [
+      "e387bfde233601d0998bfe62fb74eee75db5ab6ee0a33a3a7222c12861c9d256",
+      "10c2a5d21b926b06dd2a662a1e01f572193f6ad37bdbf3e2e82735d5af490c6d",
+      "c79f2d521de7fd00d3a63bd621a882cde97b855de3e01fbde6292859b7269454"
+    ]
+  }
+]

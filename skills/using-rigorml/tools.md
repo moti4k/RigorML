@@ -18,6 +18,8 @@ Use [Deep EDA](../../examples/eda/workflow.json) on development observations wit
 
 To measure the contribution of memory, freeze a native idea, then let an independent research branch use [the idea queue](../../benchmarks/system/IDEAS.md). Compare methods on matching units with the actual inference and compute costs. A queue ranking is a reading priority. Validate any change on fresh data before promoting it.
 
+For a costly ensemble, [refit the weights without each contributor](../../OPEN.md#does-a-weak-model-help-the-mixture) before judging a model by its individual score. Lock the full and reduced choices before audit. Use fresh data to confirm pruning.
+
 ## Choose a runner
 
 | Situation | Resource |

@@ -1,0 +1,11 @@
+frameworks:
+  definition_file:
+    - '{root}/resources/frameworks.yaml'
+    - '{user}/frameworks.yaml'
+benchmarks:
+  definition_dir:
+    - '{user}/benchmarks'
+    - '{root}/resources/benchmarks'
+  constraints_file:
+    - '{root}/resources/constraints.yaml'
+    - '{user}/constraints.yaml'
