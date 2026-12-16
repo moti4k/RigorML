@@ -12,6 +12,7 @@ from unittest.mock import patch
 from types import SimpleNamespace
 
 from ml_system.auto import autopilot as ap
+from ml_system.studio import study
 from ml_system.auto.autowork import depth
 
 
@@ -185,6 +186,28 @@ class Supervision(unittest.TestCase):
                 ap.supervise(self.root, lock)
             run.assert_not_called()
 
+    def check_studio(self, state):
+        view = study.snapshot(self.root)
+        self.assertNotIn(str(self.root.parent), json.dumps(view))
+        self.assertNotIn("title", view)
+        self.assertEqual(view["score"], state["final"]["score"])
+        self.assertEqual(view["report"], state["final"]["report_sha256"])
+        self.assertEqual(view["receipt"], state["decision"]["receipt"])
+        self.assertIn("title", study.snapshot(self.root, self.a.card))
+        self.assertEqual(study.snapshot(self.root, self.data), {"error": True})
+        with self.assertRaises(ValueError):
+            study.measure(self.root, self.data, "0" * 64)
+        profile = study.measure(self.root, self.data, view["receipt"])
+        self.assertGreater(profile["rows"], 0)
+        self.assertEqual(study.snapshot(self.root)["profile"]["rows"], profile["rows"])
+        path = self.root / "studio-profile.json"
+        wrapper = json.loads(path.read_bytes())
+        wrapper["profile"]["rows"] += 1
+        path.write_text(json.dumps(wrapper))
+        self.assertEqual(study.snapshot(self.root)["profile"], {"error": True})
+        path.unlink()
+        self.assertEqual(study.snapshot(self.root), view)
+
     def test_run_stop_resume_and_reject_edits(self):
         root = self.root
         ap.initialize(self.a, root)
@@ -194,6 +217,9 @@ class Supervision(unittest.TestCase):
             (root / "STOP").touch()
             ap.supervise(root, lock)
             self.assertEqual(ap.snapshot(root)["status"], "stopped")
+            waiting = study.snapshot(root)
+            self.assertEqual(waiting["status"], "stopped")
+            self.assertNotIn("score", waiting)
             (root / "STOP").unlink()
             ap.supervise(root, lock)
             s = ap.read(root / "status.json")
@@ -207,6 +233,7 @@ class Supervision(unittest.TestCase):
             self.assertEqual(len(list(root.glob("*/run/arena/audit.json"))), 1)
             ap.supervise(root, lock)
             self.assertEqual(s, ap.read(root / "status.json"))
+            self.check_studio(s)
             original = self.data.read_bytes()
             self.data.write_bytes(original + b"\n")
             with self.assertRaisesRegex(ValueError, "Inputs"):
@@ -215,6 +242,7 @@ class Supervision(unittest.TestCase):
             (root / "decision.json").write_text(
                 json.dumps(dict(s["decision"], check=-1))
             )
+            self.assertEqual(study.snapshot(root), {"error": True})
             with self.assertRaisesRegex(ValueError, "decision"):
                 ap.check(root, s)
             (root / "decision.json").write_text(json.dumps(s["decision"]))

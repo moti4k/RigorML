@@ -12,6 +12,31 @@ python -m rigorml studio serve --work
 
 Open `http://127.0.0.1:8765/`. The dashboard starts a small synthetic manufacturing example when resources allow. Use **RU** or **EN** to change the interface. Stop with Ctrl+C. To just look, run `python -m rigorml studio`. Starting a read-only viewer leaves the queue alone. A separate `python -m rigorml studio worker` can run without a browser. Use `worker --once` for a single admission attempt. Exit code 2 means no eligible job.
 
+## Follow your own study
+
+In Codex, ask *Open the current unattended study in Studio in the side panel. Show the selected model, its baseline and any failed attempts.* You can also start the viewer directly. Use the folder containing `request.json` and `status.json` from [the unattended example](UNATTENDED.md).
+
+```bash
+job=.rigorml-runs/digit-study
+python -m rigorml studio serve --study "$job" --port 0
+```
+
+Open the loopback URL printed by the server. **Open study** shows each attempt, what the model search tried and skipped, the selected and backup recipes, data checks, sources, agent records and report hashes. The viewer can stay open during training. The next stage is an estimate. Timeouts, optional stages and recovery can change the order. The development curve shows the incumbent inside the search, which can differ from the final choice. The headline switches to the held score only after verification. Positive gain means improvement in the metric's preferred direction. Historical simulations show coverage and may select no action.
+
+- **Scope** · The attached run has its own supervisor. The Studio queue, pause button, host counters and process table have separate scopes. Use [stop and resume](UNATTENDED.md) for the attached run. Studio never starts a trainer on a browser request.
+- **Privacy** · Keep Studio on your own machine. Model identifiers, method names, aggregate diagnostics and digests are visible. Input paths, raw rows, prompts and task text stay out of the study view by default. To show the task goal and original fit cap, add `--study-card examples/research/digits.json` with the exact original card. Each metadata file is limited to 4 MiB. A changed receipt or missing required file hides the result. These checks detect inconsistency. Keep your original receipt separately to verify provenance.
+- **Agents** · Optionally add `--panel path/to/nominations.json` from a local Arena run or `--panel benchmarks/system/arena16/confirm/agents.json` for archived examples. Roles, proposals, token counts and elapsed times come from those separate records. Their costs are never attributed to the attached run. Local supervisor stages use no agent tokens.
+
+### Measure the exported recipe
+
+For a completed supervised job, take the frozen decision receipt from your independent record. Run in another terminal with the original input. Replace `RECEIPT` below.
+
+```bash
+python -m rigorml studio measure .rigorml-runs/digit-study .rigorml-runs/images.csv --expect RECEIPT
+```
+
+The command refits the recipe, compares its predictions with the stored held batch and writes `studio-profile.json` inside the job directory. **Models** shows one batch time including refit and preprocessing. File loading and online serving latency are outside this measurement. **Data** shows missingness and the target distribution on the search split only. The profile is optional. Move it out of the directory to withdraw it or repeat the command to refresh it. The browser reads small summaries and digests. Use the verification command from the report to recheck the full bundle.
+
 ![Recorded session with a validation curve, host telemetry and the run queue](benchmarks/system/studio/desktop.png)
 
 For an offline tour without Python, download the [Studio example](https://github.com/moti4k/RigorML/releases/download/v1.8.0/RigorML-Studio.html). The HTML contains a sanitized snapshot of 16 jobs, sampled host counters, four studies and a searchable index. It works offline. Opening an external citation uses the network. The same recording is available under **View example** in the local server. **Back to live** restores the local queue. A recording never controls jobs.

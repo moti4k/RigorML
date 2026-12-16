@@ -13,6 +13,8 @@ For a linked installation, resolve this SKILL.md through symlinks. The checkout 
 
 Establish what is known at prediction time, which examples are independent, the metric and direction, the strongest existing control, and the budget. Preserve a solution devised independently of retrieved recipes when comparing their value. Keep the final evaluation separate from development. Follow access and contest rules, including exclusions for blind tasks.
 
+When asked to show a running or completed unattended study, use the [read-only Studio viewer](../../.codex/INSTALL.md#show-the-live-result-in-codex) on its actual folder. Open its loopback URL in a side panel when available. Keep task text private by default. Confirm the final report independently.
+
 For a consequential or long-running project, [plan back from delivery](../../ALLOCATION.md). Ask the user in one short round about unresolved deadlines, acceptable spend, machine limits, important gains and preferences for automatic or manual allocation. Infer what is already clear. Offer a concrete recommendation. Keep making reversible progress on inputs, research and checks while waiting. A small repair needs no budget interview.
 
 For an independent first attempt, [give the solver one decision](../../DISCOVERY.md) with `auto brief --focus`. Supply constraints and the observed failure. Let the solver design its method. Preserve a separate evidence review for a new research task and return only material findings. A bundled recipe or generated formula is optional.

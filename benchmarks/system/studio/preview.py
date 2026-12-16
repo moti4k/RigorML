@@ -124,7 +124,7 @@ def render(include_index=False):
     ).replace("<", r"\u003c")
     html = (ui / "index.html").read_text()
     style = (ui / "ui.css").read_text()
-    scripts = ["charts.js", "inspector.js", "research.js", "ui.js"]
+    scripts = ["charts.js", "inspector.js", "research.js", "study.js", "ui.js"]
     js = "\n".join((ui / file).read_text() for file in scripts)
     for file in scripts:
         html = html.replace(f'<script defer src="/{file}"></script>', "")

@@ -1884,3 +1884,28 @@ footer {
   .depthToggle { flex: 1 1 100%; }
   .depthToggle button { flex: 1 0 auto; padding: 4px 6px; min-height: 40px; }
 }
+
+/* Attached studies stay separate from the local queue. */
+#studySummary:empty {display: none}
+#studySummary, #study:not([hidden]) {margin-block: 18px}
+.sheetHead, .sheetBox {min-width: 0; overflow-wrap: anywhere}
+.sheetHead h2 {margin: 6px 0; font-size: 19px}
+.sheetHead .eyebrow {color: var(--accent)}
+.sheetHeading, .sheetTabs {display:flex; align-items:center; flex-wrap:wrap; gap:8px}
+.sheetHeading {justify-content:space-between}
+.sheetHeading > div {min-width:0}
+.sheetTabs {margin:16px 0}
+.sheetTabs button[aria-pressed=true], .sheetHeading button {background:var(--accentBg);color:var(--accent);border:1px solid var(--accent)}
+.sheetStats {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr)); gap:14px; margin:18px 0 8px}
+.sheetStats .stat {min-width:0; display:grid; gap:5px}
+.sheetStats b {font-size:17px; font-variant-numeric: tabular-nums; white-space: normal}
+.sheetBox .scroll {margin:16px 0}
+.sheetBox .muted {font-size:13px;line-height:1.55}
+.sheetHash {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));align-items:center;gap:6px}
+.sheetHash code {white-space:normal;overflow-wrap:anywhere; margin:0}
+.sheetRefs {display:grid; gap:12px; margin:16px 0}
+.sheetRefs > * {justify-self:start;white-space:normal;text-align:left;height:auto}
+.sheetPlot {margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13px}
+.sheetBins {display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:10px}
+.sheetBins div {display:grid;gap:6px;min-width:0}
+.sheetBins progress {width:100%;height:8px;accent-color:var(--accent)}

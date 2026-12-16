@@ -52,6 +52,13 @@ def main():
         type=Path,
         help="Local tracker directory. Show check titles and the next test on this computer",
     )
+    web.add_argument("--study", type=Path, help="Read an unattended directory without running it")
+    web.add_argument("--study-card", type=Path, help="Opt in to display the matching card's goal and search budget")
+    web.add_argument("--panel", type=Path, help="Separate local Arena nominations.json or batched agents.json")
+    measure = subs.add_parser("measure", help="Profile a completed supervised recipe on its original held inputs")
+    measure.add_argument("study", type=Path)
+    measure.add_argument("data", type=Path)
+    measure.add_argument("--expect", required=True, help="Frozen decision receipt")
     web.add_argument("--port", type=int, default=8765)
     web.add_argument(
         "--peer", action="append", default=[], help="Existing trusted SSH destination for host telemetry"
@@ -112,6 +119,12 @@ def main():
         return route.main(a)
     if a.action == "relay":
         return relay.main(a)
+    if a.action == "measure":
+        from .study import measure as profile
+        print(json.dumps(profile(a.study, a.data, a.expect)))
+        return
+    if getattr(a, "study_card", None) and not a.study:
+        parser.error("--study-card requires --study")
     home = dbdir(a.home)
     if a.action is None or a.action == "serve":
         return serve(
@@ -120,6 +133,9 @@ def main():
             getattr(a, "peer", []),
             getattr(a, "work", False),
             getattr(a, "plan", None),
+            getattr(a, "study", None),
+            getattr(a, "study_card", None),
+            getattr(a, "panel", None),
         )
     if a.action == "worker":
         stop = threading.Event()

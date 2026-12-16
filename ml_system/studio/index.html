@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RigorML Studio</title><link rel="stylesheet" href="/ui.css">
-<script defer src="/charts.js"></script><script defer src="/inspector.js"></script><script defer src="/research.js"></script><script defer src="/ui.js"></script></head>
+<script defer src="/charts.js"></script><script defer src="/inspector.js"></script><script defer src="/research.js"></script><script defer src="/study.js"></script><script defer src="/ui.js"></script></head>
 <body>
 <!-- Icons from lucide-static 0.468.0
 ISC License
@@ -210,7 +210,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <main><div id="fail" role="alert" hidden></div>
 <div id="sub"><div class="tools" id="counter"></div><div class="tools"><select id="host" aria-label="Host"></select><button id="pause" hidden></button></div></div>
 <section id="machines"></section>
-<section id="overview"><div id="summary"></div><div class="lead"><article id="track"></article><article id="later"></article></div></section>
+<section id="overview"><div id="studySummary"></div><div id="summary"></div><div class="lead"><article id="track"></article><article id="later"></article></div></section>
+<section id="study" hidden></section>
 <section id="plan" hidden></section>
 <section id="queue" hidden></section>
 <section id="experiments"><article><div class="bar"><h2 id="listTitle"></h2><div class="tools"><label class="find"><span></span><input type="search" id="query"></label><select id="filter" aria-label="Status"></select><button id="export"></button></div></div><div id="runs"></div></article></section>

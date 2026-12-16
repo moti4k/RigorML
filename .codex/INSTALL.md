@@ -26,6 +26,16 @@ python3.12 .agents/skills/using-rigorml/run.py auto unattended start .rigorml-ru
 
 Check for `complete` and open the returned report path relative to `.rigorml-runs/first`. Follow its verification instructions from the checkout with the same environment and absolute paths. For an existing project, first identify its data, split, costs and evaluator. Preserve native training code when the card would change the task. [Unattended controls](../UNATTENDED.md) · [Other systems and workflows](../OPEN.md)
 
+## Show the live result in Codex
+
+For an unattended job, ask Codex to open Studio beside the chat. The agent can run this command from the project directory, keeping the process alive while the viewer is needed.
+
+```bash
+python3.12 .agents/skills/using-rigorml/run.py studio serve --study .rigorml-runs/first --port 0
+```
+
+Use the actual study folder for an existing run. Open the printed loopback address in the built-in browser when available, or provide the link. Verify the score against the printed report. Keep the viewer read-only. Stopping this viewer leaves training alone. For full host telemetry install the [optional Studio dependencies](../STUDIO.md) in the same private environment. A project with its own training loop can use [native monitoring](../STUDIO.md) instead.
+
 ## Link a separate checkout
 
 Clone once and link each skill directory from the checkout. The installer uses the [Codex skill discovery paths](https://developers.openai.com/codex/skills). It checks for name conflicts before adding links and leaves existing skills intact.

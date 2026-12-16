@@ -18,6 +18,10 @@ python -m rigorml auto unattended status "$job"
 
 Save the printed request hash separately. Without `--background`, the command waits and returns the status. When `status` is `complete`, open the file in `report` relative to the job directory. It links to development contrasts, source records, the held evaluation and the exact replay card. The last command in the report reruns verification against the original data. Keep the final receipt separately too. A PID confirms launch only.
 
+### Watch in Codex
+
+Ask *Show this run in Studio beside our chat.* From the checkout, run `python -m rigorml studio serve --study "$job" --port 0` and open the printed local URL. **My study** follows this run across restarts. [Read the charts and verify the recipe](STUDIO.md#follow-your-own-study).
+
 ### What the supervisor decides
 
 1. **Check the request.** Bind the original data, card, relevant code and package versions. The request and logs contain private paths. Keep this directory private.

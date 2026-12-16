@@ -15,7 +15,7 @@ import threading
 import time
 from urllib.parse import urlsplit
 
-from . import probe
+from . import probe, study
 from .exchange import exchange
 from .runtime import arrange, settings, snapshot, worker
 
@@ -25,6 +25,7 @@ FILES = {
     "/ui.css": ("ui.css", "text/css"),
     "/charts.js": ("charts.js", "text/javascript"),
     "/inspector.js": ("inspector.js", "text/javascript"),
+    "/study.js": ("study.js", "text/javascript"),
     "/research.js": ("research.js", "text/javascript"),
     "/ui.js": ("ui.js", "text/javascript"),
 }
@@ -139,7 +140,7 @@ def plan_snapshot(root):
         return {"error": True}
 
 
-def make_server(home, port, hosts, manage, plan=None):
+def make_server(home, port, hosts, manage, plan=None, experiment=None, card=None, panel=None):
     token = secrets.token_urlsafe(32)
 
     class Handler(BaseHTTPRequestHandler):
@@ -193,6 +194,7 @@ def make_server(home, port, hosts, manage, plan=None):
                         **state,
                         hosts=public,
                         plan=plan_snapshot(plan),
+                        study=study.snapshot(experiment, card, panel),
                         now=time.time(),
                         control=token if manage else None,
                     )
@@ -238,7 +240,7 @@ def make_server(home, port, hosts, manage, plan=None):
     return ThreadingHTTPServer(("127.0.0.1", port), Handler)
 
 
-def serve(home, port, peers, manage, plan=None):
+def serve(home, port, peers, manage, plan=None, experiment=None, card=None, panel=None):
     stop = threading.Event()
     histories = {"Local": deque(maxlen=240)}
     jobs = [(monitor, (histories["Local"], lambda: probe.sample(home, first=True), 3, stop))]
@@ -247,7 +249,7 @@ def serve(home, port, peers, manage, plan=None):
         jobs.append((monitor, (history, lambda h=peer: peer_sample(h), 20, stop)))
     if manage:
         jobs.append((worker, (home, stop)))
-    with make_server(home, port, histories, manage, plan) as httpd:
+    with make_server(home, port, histories, manage, plan, experiment, card, panel) as httpd:
         threads = [threading.Thread(target=f, args=a, daemon=f != worker) for f, a in jobs]
         for t in threads:
             t.start()

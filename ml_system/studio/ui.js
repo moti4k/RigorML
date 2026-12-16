@@ -46,6 +46,7 @@ const tabDefs = () => ({
   queue: ["list-ordered", t("Queue", "Очередь")],
   compare: ["git-compare-arrows", t("Compare", "Сравнение")],
   resources: ["activity", t("Resources", "Ресурсы")],
+  study: ["chart-no-axes-combined", t("My study", "Моя задача")],
   plan: ["circle-check", t("Project plan", "План проекта")],
   library: ["book-open", t("Methods", "Методы")],
   studies: ["flask-conical", t("Studies", "Исследования")],
@@ -68,7 +69,7 @@ function labels() {
         ([k, [ic, v]], i) =>
           (i === 0
             ? `<h4>${t("Workspace", "Рабочая область")}</h4>`
-            : i === 6
+            : k === "library"
               ? `<h4>${t("Knowledge", "База знаний")}</h4>`
               : "") +
           `<button data-focus="${k}" data-view="${k}" aria-current="${view === k ? "page" : "false"}">${icon(ic)}${v}${k === "queue" && state?.counts.queued ? `<em>${state.counts.queued}</em>` : ""}</button>`,
@@ -77,7 +78,7 @@ function labels() {
   );
   document.querySelector("h1").textContent = tabs[view][1];
   for (const k in tabs) $(k).hidden = k !== view && !(k === "experiments" && view === "overview");
-  $("sub").hidden = ["studies", "library", "plan"].includes(view);
+  $("sub").hidden = ["studies", "library", "plan", "study"].includes(view);
   $("machines").hidden = !["overview", "resources"].includes(view);
   $("host").hidden = view !== "resources" || Object.keys(state?.hosts || {}).length < 2;
   for (const a of document.querySelectorAll(".find span")) a.innerHTML = icon("search");
@@ -462,7 +463,7 @@ function notices() {
     content = `<div class="notice">${icon("triangle-alert")}<span>${esc(reasons.join(" · "))}</span><button class="text" data-view="queue">${t("Inspect", "Подробнее")}${icon("chevron-right")}</button></div>`;
   if (active.length)
     content += `<div class="activeStrip">${icon("activity")}<b>${t("Running", "В работе")}</b>${active.map((j) => linkRun(j) + activeProgress(j) + `<small>${esc(stageName(j.data.stage) || stageName(reported(j)?.stage) || j.kind)} · ${duration(elapsed(j))}</small>`).join("")}</div>`;
-  if (!state.jobs.length) content += help();
+  if (!state.jobs.length && !state.study) content += help();
   html("summary", content);
 }
 function notify(txt = "") {
@@ -636,11 +637,19 @@ function render() {
         .join("   ·   ");
   if (view === "overview" || view === "resources") meters();
   if (view === "overview") {
+    const studyOnly = !!state.study && !state.jobs.length;
+    $("track").parentElement.hidden = studyOnly;
+    $("experiments").hidden = studyOnly;
+    html("studySummary", studySummary(state.study));
     notices();
     html("track", headline());
     html("later", queueList(true));
   }
   if (view === "overview" || view === "experiments") rowsView();
+  if (view === "study") {
+    html("study", studyView(state.study));
+    $("foot").textContent=t("Attached records · read only · independent of the Studio queue","Подключённые записи · только чтение · отдельно от очереди Studio");
+  }
   if (view === "plan") {
     html("plan", planView(state.plan));
     $("foot").textContent = t(
@@ -804,6 +813,17 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("button,[data-row]");
   if (!a) return;
   const m = a.dataset;
+  if (m.sheet) {
+    studyPage=m.sheet;
+    if (view !== "study") return go("study");
+    render();
+    return;
+  }
+  if (m.methodId) {
+    $("search").value=m.methodId;
+    $("domain").value=""; $("source").value="";
+    return go("library");
+  }
   if (m.view) return go(m.view, m.view === "experiments" && view === "overview");
   if (m.interval != null) {
     period = Number(m.interval);
