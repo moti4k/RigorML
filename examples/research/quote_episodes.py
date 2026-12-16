@@ -49,7 +49,48 @@ def discount(up, down, fee):
     return up[3] & down[3] & (1 - u - d - cost > 1e-6)
 
 
-def episodes(up, down, *, fee, size=5., delays=(10, 50, 100, 250, 500, 1000)):
+def sampling_audit(a, b, grid, interval, fee, delays):
+    """Replay a rate-limited chart and the underlying feeds at identical cutoffs."""
+    if type(interval) is not int or interval <= 0:
+        raise ValueError("Positive integer chart interval required")
+    boundaries = np.flatnonzero(np.r_[True, grid[1:] // 300000 != grid[:-1] // 300000, True])
+    sampled = np.empty_like(grid)
+    count = 0
+    for start, stop in zip(boundaries[:-1], boundaries[1:]):
+        times = grid[start:stop]
+        i = 0
+        while i < len(times):
+            sampled[count] = times[i]
+            count += 1
+            i = times.searchsorted(times[i] + interval)
+    sampled = sampled[:count]
+    up, down = at(a, sampled), at(b, sampled)
+    edge = discount(up, down, fee)
+    selected = np.flatnonzero(edge)
+    start = sampled[selected]
+    counts = {"sampled": count, "signals": len(selected)}
+    for delay in delays:
+        target = start + delay
+        last = sampled.searchsorted(target, "right") - 1
+        x, y = at(a, target), at(b, target)
+        mask = ((start // 300000 == target // 300000) & x[2] & y[2]
+                & (target - sampled[last] <= 500) & up[2][last] & down[2][last])
+        shown = mask & edge[last]
+        observed = mask & discount(x, y, fee)
+        for key, values in {
+            "comparable": mask,
+            "reported": shown,
+            "updated_reported": shown & (last != selected),
+            "raw": observed,
+            "both": observed & shown,
+            "overcount": shown & ~observed,
+            "missed": observed & ~shown,
+        }.items():
+            counts[f"{delay}_{key}"] = int(values.sum())
+    return {"chart_" + key: value for key, value in counts.items()}
+
+
+def episodes(up, down, *, fee, size=5., chart_ms=None, delays=(10, 50, 100, 250, 500, 1000)):
     if not math.isfinite(size) or size <= 0 or not 0 <= fee <= 1:
         raise ValueError("Invalid size or fee rate")
     a, b = prepare(up, size), prepare(down, size)
@@ -99,10 +140,12 @@ def episodes(up, down, *, fee, size=5., delays=(10, 50, 100, 250, 500, 1000)):
             "continuous_refreshed_limits": continuous & refresh & buy_u & buy_d,
         }.items():
             result[f"{delay}_{key}"] = int(mask.sum())
+    if chart_ms is not None:
+        result.update(sampling_audit(a, b, grid, chart_ms, fee, delays))
     return result
 
 
-def scan(up, down, *, fee, size):
+def scan(up, down, *, fee, size, chart_ms=None):
     def days(folder):
         return {p.stem: p for p in folder.glob("[0-9]" * 8 + ".parquet")}
 
@@ -118,10 +161,10 @@ def scan(up, down, *, fee, size):
         raise ValueError("Empty or unmatched dates")
     daily, total = {}, Counter()
     for day in sorted(left):
-        counts = episodes(load(left[day]), load(right[day]), fee=fee, size=size)
+        counts = episodes(load(left[day]), load(right[day]), fee=fee, size=size, chart_ms=chart_ms)
         daily[day] = counts
         total.update(counts)
-    return dict(fee=fee, size=size, total=total, daily=daily)
+    return dict(fee=fee, size=size, chart_ms=chart_ms, total=total, daily=daily)
 
 
 if __name__ == "__main__":
@@ -130,4 +173,5 @@ if __name__ == "__main__":
     parser.add_argument("down", type=Path)
     parser.add_argument("--fee", type=float, required=True)
     parser.add_argument("--size", type=float, default=5)
+    parser.add_argument("--chart-ms", type=int, help="Also simulate a rate-limited chart")
     print(json.dumps(scan(**vars(parser.parse_args()))))

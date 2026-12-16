@@ -84,3 +84,16 @@ class Episodes(unittest.TestCase):
         self.assertEqual(r["100_continuous"], 1)
         with self.assertRaises(ValueError):
             episodes(u, u, fee=.05)
+
+    def test_chart_can_hide_both_loss_and_recovery(self):
+        from examples.research.quote_episodes import episodes
+        up = self.feed(1, (0, .45), (50, .59), (250, .59), (300, .45))
+        down = self.feed(2, (0, .45), (300, .45))
+        r = episodes(up, down, fee=.05, chart_ms=250)
+        self.assertEqual(r["chart_signals"], 1)
+        self.assertEqual(r["chart_100_overcount"], 1)
+        self.assertEqual(r["chart_100_updated_reported"], 0)
+        self.assertEqual(r["chart_500_missed"], 1)
+        self.assertEqual(r["chart_500_raw"], 1)
+        with self.assertRaises(ValueError):
+            episodes(up, down, fee=0, chart_ms=0)

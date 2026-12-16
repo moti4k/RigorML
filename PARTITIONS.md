@@ -102,3 +102,17 @@ Choose a rate from the applicable rules and repeat with stressed costs.
 
 The unit is an observation or episode. Neither audit models queue priority,
 simultaneous execution, hidden cancellations, balance constraints or returns.
+
+### Measure the effect of recording frequency
+
+If your display or training table throttles updates, try adding
+`--chart-ms 250` to the event scan. This simulates keeping the first
+receipt per market and the next receipt at least 250 ms after each saved
+one. It compares the last displayed state to the full feed at the same
+cutoff, using the same displayed signal times as the starting cohort.
+`chart_100_comparable` is the denominator at 100 ms. `chart_100_overcount`
+counts displayed discounts missing from the full feed, and
+`chart_100_missed` counts the reverse. `chart_100_updated_reported`
+excludes displayed discounts carried forward from the original sample.
+These are endpoint comparisons. For uninterrupted spells use the
+event counts. Match the actual recorder logic before transferring results.

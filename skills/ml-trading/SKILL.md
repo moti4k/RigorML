@@ -45,6 +45,8 @@ For event tables, use [time-aware EDA](../../benchmarks/system/DEEP-EDA.md#choos
 
 ## Check whether the edge survives the clock
 
+When the source is a dashboard, joined book or periodic snapshot, inspect the recorder. Track the receipt time of each leg separately. [Compare sampled and full feeds](../../PARTITIONS.md#measure-the-effect-of-recording-frequency) at identical decision times when possible. Distinguish a carried quote, a reappearing spread and a continuous opportunity. Without per-leg clocks, report the uncertainty before interpreting a backtest.
+
 When ordered best quotes and five-level sizes are available, [replay recorded crossing](../../benchmarks/system/CROSSING.md) with `python -m rigorml crossing QUOTES.csv --delay 250 --fee 0 .5 2`. Replace the scenario costs with sourced assumptions when known. Separate unavailable exits, usable displayed size, spread, fee, latency and abstention. Compare any selected rule on later sessions. Preserve adverse results. A missing exit is unresolved exposure.
 
 ## Short horizons and observable behavior
