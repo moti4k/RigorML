@@ -1,5 +1,7 @@
 # Scientific checks for an ML project
 
+[Learn a projection from training errors](benchmarks/system/auto/directions/README.md) and check it against equally sized random and blended controls. [Find alternatives](benchmarks/system/auto/frontier/README.md) when a mathematical assumption fails.
+
 A useful mathematical claim can change the next experiment. Write down what the outcome measures, what is observable at that time, what transformation the answer should survive and where it could fail. A native solver can propose any alternative. A symbolic equality, a sample association and a better model each answer a different question.
 
 [Time series checks](SOURCES.md#measure-a-source) cover lag asymmetry, spectral coherence and synchronized block resampling. [Inspect a seasonal transfer](benchmarks/system/auto/acquisition/README.md) with separate tests of level, deviation and scale.

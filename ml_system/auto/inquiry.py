@@ -36,7 +36,7 @@ def _repositories(query, limit):
     )
 
 
-def lookup(topic):
+def lookup(topic, limit=5):
     """Only the human-readable public topic leaves this function. Do not fetch returned links."""
     if (
         not isinstance(topic, str)
@@ -47,10 +47,21 @@ def lookup(topic):
     results = {}
     for name, fn in [("crossref", literature.discover), ("github", _repositories)]:
         try:
-            r = fn(topic, 5)
+            r = fn(topic, limit)
             results[name] = dict(status="unreviewed" if r["results"] else "empty", items=r["results"])
         except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as err:
             results[name] = dict(status="unavailable", reason=type(err).__name__, items=[])
+    from . import frontier
+
+    try:
+        index = frontier.explore(topic, limit=limit)
+        results["proceedings"] = dict(
+            status="unreviewed" if index["direct"] else "empty",
+            items=index.pop("direct"),
+            **index,
+        )
+    except (OSError, ValueError, TypeError, KeyError) as err:
+        results["proceedings"] = dict(status="unavailable", reason=type(err).__name__, items=[])
     return results
 
 

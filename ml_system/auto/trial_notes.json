@@ -1,0 +1,58 @@
+[
+  {
+    "report": "benchmarks/system/auto/directions/paired.json",
+    "sha256": "059ecdda6d1a303a18f61905a1ea36c5f5bd2cf86f2156575c579f14ee56f3a7",
+    "signals": "interaction quadratic projection residual nonlinear regression classification dimension reduction",
+    "observation": "Residual directions improved mean loss by 1.14% with equal mixture opportunities. Two tasks improved, six tied and four regressed.",
+    "scope": "Twelve PMLB tasks, three seeds. The interval includes harm. One task drives the mean.",
+    "test": "Keep equal random projection and mixing slots. Test a rotated relationship and remove the most influential group."
+  },
+  {
+    "report": "benchmarks/system/auto/math-panel.json",
+    "sha256": "e1db7b4f63ebd1ed22ae410ccc8d9906f06dd904e1c6ef6bbcc335009f0435bb",
+    "signals": "interaction conditional information feature boosting pair association nonlinear",
+    "observation": "Adding the selected pair unconditionally helped eleven linear tasks and six boosted tasks out of sixteen.",
+    "scope": "The same family of small tables can respond differently to a stronger incumbent.",
+    "test": "Cross-fit errors from the actual incumbent. Require a gain on new groups before adding the feature."
+  },
+  {
+    "report": "benchmarks/system/auto/long_search/results.json",
+    "sha256": "4dba4353bddb5ef8d637ee7fd672fde80c4c81113b4771077d941b0494b5991c",
+    "signals": "image calibration kernel digit transformation invariant classification",
+    "observation": "On three digit splits the selected kernel averaged 0.030215 log loss versus 0.105225. Translation beat the plain kernel once.",
+    "scope": "One familiar image task. Calibration was not isolated.",
+    "test": "Pair the estimator with and without calibration and challenge the proposed invariance separately."
+  },
+  {
+    "report": "benchmarks/system/auto/launch_clock/transfer.json",
+    "sha256": "bc6f573697429679247ab16dc337122b86f3d9acfade71677d3632a680bad309",
+    "signals": "temporal forecasting latency shift arrival missing stream overflow burst prediction",
+    "observation": "Arrival spans helped on one stream and hurt slightly on the other. Both uncertainty intervals include zero.",
+    "scope": "Two finite message feeds. Only recorded messages visible.",
+    "test": "Hold count features fixed, remove wall-clock age and replay with observation delay."
+  },
+  {
+    "report": "benchmarks/system/auto/event_depth/sign.json",
+    "sha256": "c4ede9ab10e49ac9cc564afd21906f3cdeb21b8f277361583959d53170993d55",
+    "signals": "market liquidity order book queue trade signing latency receipt",
+    "observation": "Quote matching favored the aggressor interpretation, with results sensitive to the timestamp convention.",
+    "scope": "One day of public binary markets. No confirmed fills.",
+    "test": "Compare shifted signs and both clocks on the new feed before using directional flow."
+  },
+  {
+    "report": "benchmarks/system/auto/synthesis/results.json",
+    "sha256": "e1edc67b8427fa4d299fd07cac61ac211fbf8a8e116704a4bc27d750f176b375",
+    "signals": "regression synthesis ensemble feature disagreement symbolic residual tabular",
+    "observation": "The larger menu helped by 0.95% on average versus simple selection. Extra depth changed only two tasks versus short search.",
+    "scope": "Six OpenML tables. Duplicate inputs affect the weighting.",
+    "test": "Keep the baseline eligible. Report the incremental gain of extending the search on deduplicated units."
+  },
+  {
+    "report": "benchmarks/system/auto/factor/summary.json",
+    "sha256": "9ab59d4715c0124ced9f2fb9d886aabf86785fe11a0cfff80b53e0b414332626",
+    "signals": "ranking turnover factor portfolio correlation momentum time series",
+    "observation": "One rank signal was constant across assets for all 2724 decisions.",
+    "scope": "Four September panels, one implementation. This does not invalidate ranking as a family.",
+    "test": "Reverse column order and count unique scores before measuring portfolio changes."
+  }
+]

@@ -1,0 +1,5 @@
+# Does an extra step through the index recover hidden terms?
+
+An offline stress test of topic discovery, separate from ML quality and from full text review. Index the distinct normalized title terms of ICML 2023 and 2024 (volumes 202 and 235). Score every ICML 2025 title (volume 267) containing at least three distinct terms seen in at least five indexed records each. Count excluded titles. Mask one eligible term per title by minimum SHA256 of record ID and term. No vocabulary or weights fitted to the 2025 data. Remove any exact normalized title match.
+
+Compare the top ten completion terms from corpus frequency, the highest scoring single record, and weighted feedback from up to 12 nearest documents. All receive the same visible terms. Include zero-hit queries. Report hit rate, reciprocal rank at ten and paired wins against a single record. Test the identical procedure on AISTATS 2025 (volume 258). This tests whether a paper suggests another useful search word, not whether the paper supports an intervention. Keep the direct route regardless of performance.

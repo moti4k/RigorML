@@ -27,6 +27,10 @@ def main():
         "sources": sources,
         "review-code": omissions,
     }
+    if len(sys.argv) > 1 and sys.argv[1] == "frontier":
+        from . import frontier
+
+        light["frontier"] = frontier
     # Loading the full research stack would pull unrelated text and model packages
     # into the event-count diagnostic. Leave the root help inventory intact.
     if len(sys.argv) > 1 and sys.argv[1] == "overflow":
@@ -58,6 +62,8 @@ def main():
         bands,
         catalog,
         contribution,
+        directions,
+        frontier,
         clock_review,
         friction,
         information,
@@ -84,6 +90,8 @@ def main():
         bands=bands,
         catalog=catalog,
         contribution=contribution,
+        directions=directions,
+        frontier=frontier,
         friction=friction,
         clocks=clock_review,
         graph=knowledge,

@@ -254,6 +254,8 @@ The [catalog](benchmarks/campaign/SOLUTIONS.md) includes 36 organizer summaries,
 
 [Ten archived tasks and the Wunder review](benchmarks/system/auto/retrospective/README.md) show how we compare independent plans with ranked solutions. In a [four-task transfer test](benchmarks/system/auto/focus/README.md), selecting higher-risk rows for the final model hurt probability accuracy on all four datasets.
 
+[Explore 10,448 paper leads](benchmarks/system/auto/frontier/README.md) · [Learn from model errors](benchmarks/system/auto/directions/README.md)
+
 [58 paper reviews](benchmarks/system/PAPERS.md) · [Search by meaning](benchmarks/system/SEMANTIC.md) · [MLE-bench pilot results](BENCHMARKS.md#mle-bench) · [Run the checks](CONTRIBUTING.md#verify-locally)
 
 ## Agent skills

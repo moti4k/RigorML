@@ -69,3 +69,9 @@ For an independent idea, translate a distant mechanism into an exact operator wi
 ## Convert a source into an experiment
 
 Compare a retrieved method, a diagnosis from held-out training errors and an independent analogy. Freeze the original first. Give only the research branch the bibliography and failure history. Trace the source to one executable change, expected observation and a paired refutation test. The [Arena study](../../benchmarks/system/arena16/PROTOCOL.md) separates retrieval, training, selection and improvement.
+
+## When a search keeps returning the same recipe
+
+After preserving the independent attempt, run [frontier](../../benchmarks/system/auto/frontier/README.md) with the observed failure. Compare direct and adjacent work. Follow a relevant paper with `--pivot` or add a new publisher volume. For open work, use separate public queries for the mechanism and its strongest failure case. Check the original experiment. Keep metadata out of the evidence ledger until reviewed. A missing citation never rules out an original hypothesis.
+
+After each informative result, identify which assumption changed. Extend a promising line if its advantage holds at a meaningful scale. Test a competing explanation on the same budget, including the same opportunities to ensemble. If the gain disappears, preserve the incumbent and try a different mechanism. Reopen external search when it could change the decision. For an example see the [matched residual experiment](../../benchmarks/system/auto/directions/README.md).

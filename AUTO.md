@@ -1,5 +1,7 @@
 # Run a local RigorML project
 
+[Go beyond the catalog](benchmarks/system/auto/frontier/README.md) · [Generate features from model errors](benchmarks/system/auto/directions/README.md)
+
 [Quickstart](README.md) · [Studio](STUDIO.md) · [Verification runs](benchmarks/system/auto/README.md) · [На русском](README.ru.md#проект-одной-командой)
 
 Start with the [core environment](README.md#run-a-real-experiment) in a trusted checkout. This workflow reads a task card and a local file, runs bounded CPU trials, freezes one choice and verifies it before scoring held-out rows. The runner works offline. It never submits a job to an external service.

@@ -1,0 +1,43 @@
+{
+  "index": "f87187ae8a6c6e4a7d9d9498fb2c34734e0ff16e553d7668d47b330f3f4face3",
+  "plan": "b0fab6cc0a75c37bf1ae91d5cc9fbbb270d0235d2b66e55574114cdd12741cc2",
+  "size": 4438,
+  "v258": {
+    "common_hit": 36,
+    "common_hit_rate": 0.06581352833638025,
+    "common_rr": 10.719841269841268,
+    "common_rr_rate": 0.01959751603261658,
+    "eligible": 547,
+    "excluded": 36,
+    "first_hit": 48,
+    "first_hit_rate": 0.08775137111517367,
+    "first_rr": 29.88333333333333,
+    "first_rr_rate": 0.054631322364411934,
+    "loss": 6,
+    "multi_hit": 120,
+    "multi_hit_rate": 0.21937842778793418,
+    "multi_rr": 70.07698412698417,
+    "multi_rr_rate": 0.1281114883491484,
+    "tie": 463,
+    "win": 78
+  },
+  "v267": {
+    "common_hit": 329,
+    "common_hit_rate": 0.1064380459398253,
+    "common_rr": 99.9107142857143,
+    "common_rr_rate": 0.03232310394232103,
+    "eligible": 3091,
+    "excluded": 239,
+    "first_hit": 247,
+    "first_hit_rate": 0.07990941442898739,
+    "first_rr": 126.89285714285708,
+    "first_rr_rate": 0.04105236400610064,
+    "loss": 28,
+    "multi_hit": 586,
+    "multi_hit_rate": 0.189582659333549,
+    "multi_rr": 360.44007936507927,
+    "multi_rr_rate": 0.11660953716113856,
+    "tie": 2696,
+    "win": 367
+  }
+}
