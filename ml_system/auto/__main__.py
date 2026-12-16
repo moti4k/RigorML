@@ -73,6 +73,7 @@ def main():
         mix,
         open_search,
         overflow,
+        panel_forecast,
         pilot,
         project,
         rank_risk,
@@ -105,6 +106,7 @@ def main():
         research=research,
         math=information,
     )
+    actions["panel-forecast"] = panel_forecast
     actions["rank-risk"] = rank_risk
     for module in actions.values():
         module.bind(cmds)

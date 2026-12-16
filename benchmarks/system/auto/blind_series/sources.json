@@ -1,0 +1,37 @@
+{
+  "cif_2016": {
+    "file": "cif_2016_dataset.zip",
+    "license": "CC-BY-4.0",
+    "origin": "https://doi.org/10.5281/zenodo.4656042",
+    "sha256": "e0a7d93d6fb66dd2bb3ceb23bec73c2f39fe9cec909b4599ca35fef22b8d8f59",
+    "url": "https://huggingface.co/datasets/Monash-University/monash_tsf/resolve/58aafbe2712ff481c014f562e42723f2820fd5d4/data/cif_2016_dataset.zip"
+  },
+  "hospital": {
+    "file": "hospital_dataset.zip",
+    "license": "CC-BY-4.0",
+    "origin": "https://doi.org/10.5281/zenodo.4656014",
+    "sha256": "8fd4085efb4517508e30fc69247eee9b74b300765bc6e94482c5d250efba66e5",
+    "url": "https://huggingface.co/datasets/Monash-University/monash_tsf/resolve/58aafbe2712ff481c014f562e42723f2820fd5d4/data/hospital_dataset.zip"
+  },
+  "m3": {
+    "file": "M3.rda",
+    "license": "GPL-3",
+    "origin": "https://doi.org/10.1016/S0169-2070(00)00057-1",
+    "sha256": "e2693e75fc0fc07d6379dd70f76d23ae4e04e03e5bceaf58b69fdf39b1a25c41",
+    "url": "https://raw.githubusercontent.com/cran/Mcomp/28f4e9babfe26607c9274c2c8d0e900a6aa61eec/data/M3.rda"
+  },
+  "tourism_quarterly": {
+    "file": "tourism_quarterly_dataset.zip",
+    "license": "CC-BY-4.0",
+    "origin": "https://doi.org/10.5281/zenodo.4656093",
+    "sha256": "fa16da64f29aa04df447756cb65a5d58f8bc3d860fc22751c76850a3ffb048c3",
+    "url": "https://huggingface.co/datasets/Monash-University/monash_tsf/resolve/58aafbe2712ff481c014f562e42723f2820fd5d4/data/tourism_quarterly_dataset.zip"
+  },
+  "tourism_yearly": {
+    "file": "tourism_yearly_dataset.zip",
+    "license": "CC-BY-4.0",
+    "origin": "https://doi.org/10.5281/zenodo.4656103",
+    "sha256": "20238ddb9b11465b061bbfadcc398ef01f0896a8791199381b3edc706abf0263",
+    "url": "https://huggingface.co/datasets/Monash-University/monash_tsf/resolve/58aafbe2712ff481c014f562e42723f2820fd5d4/data/tourism_yearly_dataset.zip"
+  }
+}
