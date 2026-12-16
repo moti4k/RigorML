@@ -25,6 +25,8 @@
 
 [Check ensemble contributions](OPEN.md#does-a-weak-model-help-the-mixture) · [Compare benchmark results and limits](benchmarks/system/auto/PANELS.md)
 
+[Compare two machines](OPEN.md#compare-two-machines) · [Audit project evidence](PROGRESS.md#audit-evidence-before-delivery)
+
 ## Explore the reports
 
 Open a downloaded HTML file in your browser. No installation or account required.

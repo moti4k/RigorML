@@ -27,6 +27,8 @@
 
 [Проверить вклад моделей в ансамбль](OPEN.md#does-a-weak-model-help-the-mixture) · [Сравнить результаты и ограничения исследований](benchmarks/system/auto/PANELS.md)
 
+[Сравнить чтение CSV и прогнозы двух машин](OPEN.md#compare-two-machines) · [Проверить версии и доказательства](PROGRESS.md#audit-evidence-before-delivery)
+
 ## Посмотреть примеры
 
 Скачайте HTML-файл и откройте в браузере. Установка и регистрация не нужны.

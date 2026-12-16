@@ -20,6 +20,36 @@ from . import mechanisms
 from .seal import encode, load, publish, save, sha
 
 
+def read_table(path, precision):
+    if precision not in ("default", "round_trip"):
+        raise ValueError("Choose default or round_trip for CSV precision")
+    return pd.read_csv(path, float_precision=None if precision == "default" else precision)
+
+
+def table_receipt(path, precision="round_trip"):
+    """Pin input bytes and how this host interprets the table. No raw fields in output."""
+    original = sha(path)
+    frame = read_table(path, precision)
+    schema = [(name, str(dtype)) for name, dtype in frame.dtypes.items()]
+    digest = sha256(encode(schema))
+    for _, column in frame.items():
+        digest.update(column.isna().to_numpy(dtype="u1").tobytes())
+        if column.dtype.kind in "biuf":
+            values = column.to_numpy()
+            digest.update(values.astype(values.dtype.newbyteorder("<"), copy=False).tobytes())
+        else:
+            for value in column:
+                if pd.isna(value):
+                    continue
+                raw = str(value).encode("utf-8")
+                digest.update(len(raw).to_bytes(8, "little"))
+                digest.update(raw)
+    if sha(path) != original:
+        raise ValueError("Changed source while reading table")
+    return frame, dict(file=original, parsed=digest.hexdigest(), precision=precision,
+                       rows=len(frame), columns=len(frame.columns), schema="rigorml.csv/1")
+
+
 def design(data, card):
     if not isinstance(card.get("family"), str) or not card["family"].strip():
         raise ValueError("Provide a family for transfer exclusions")
@@ -45,7 +75,16 @@ def design(data, card):
         raise ValueError("Require complete groups for ranking")
     if card["domain"] == "forecast" and spec.split != "time":
         raise ValueError("Require time for forecasting")
-    return Design(pd.read_csv(data), spec)
+    if "csv_receipt" in card:
+        expected = card["csv_receipt"]
+        if not isinstance(expected, dict):
+            raise ValueError("Supply the receipt from auto open inspect")
+        frame, actual = table_receipt(data, expected["precision"])
+        if actual != expected:
+            raise ValueError("Input bytes or parsed table changed. Check the original file and parser.")
+    else:
+        frame = pd.read_csv(data)
+    return Design(frame, spec)
 
 
 def sources():
@@ -87,11 +126,13 @@ def export(root, data, card):
     if digest != sha(data):
         raise ValueError("Changed source")
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
-    fit.to_csv(root / "fit.csv", index=False, mode="x")
-    query.to_csv(root / "query.csv", index=False, mode="x")
+    csv_options = {"lineterminator": "\n"} if "csv_receipt" in card else {}
+    fit.to_csv(root / "fit.csv", index=False, mode="x", **csv_options)
+    query.to_csv(root / "query.csv", index=False, mode="x", **csv_options)
     return save(
         root / "schema.json",
         dict(
+            **({"csv_precision": card["csv_receipt"]["precision"]} if "csv_receipt" in card else {}),
             target=d.spec.target,
             metric=card["contract"]["metric"],
             labels=d.labels.tolist() if d.width > 1 else None,
@@ -105,6 +146,44 @@ def export(root, data, card):
     )
 
 
+def predictions(csv, ids, columns):
+    data = pd.read_csv(csv, dtype={"token": str}, float_precision="round_trip")
+    if list(data) != columns or not data.token.is_unique or set(data.token) != set(ids):
+        raise ValueError("Expected one forecast for every query token and no extra columns")
+    p = data.set_index("token").loc[ids].to_numpy(dtype=float)
+    if (
+        not np.isfinite(p).all()
+        or np.max(np.abs(p)) > 1e100
+        or (
+            len(columns) > 2 and (p.min() < 0 or p.max() > 1 or not np.allclose(p.sum(1), 1.0, atol=1e-7, rtol=0))
+        )
+    ):
+        raise ValueError("Invalid prediction or probability")
+    return p
+
+
+def parity(exchange, expected, reference, candidate, atol):
+    if not np.isfinite(atol) or atol < 0:
+        raise ValueError("Choose a finite absolute tolerance >= 0")
+    schema = load(exchange / "schema.json", expected)
+    query = exchange / "query.csv"
+    ids = pd.read_csv(query, usecols=["token"], dtype={"token": str}).token
+    if (ids.empty or ids.isna().any() or not ids.is_unique
+            or sha(query) != schema["query"] or sha(exchange / "fit.csv") != schema["fit"]):
+        raise ValueError("Exchange changed or invalid tokens")
+    outputs = [reference, candidate]
+    hashes = [sha(p) for p in outputs]
+    a, b = [predictions(p, ids.tolist(), schema["columns"]) for p in outputs]
+    if hashes != [sha(p) for p in outputs]:
+        raise ValueError("Prediction changed during comparison")
+    shift = np.max(np.abs(a - b), axis=1)
+    flips = int((a.argmax(1) != b.argmax(1)).sum()) if a.shape[1] > 1 else None
+    return dict(exchange=expected, reference=hashes[0], candidate=hashes[1],
+                rows=len(shift), max_abs=float(shift.max()), p99_abs=float(np.quantile(shift, .99)),
+                changed_classes=flips, outside=int((shift > atol).sum()), atol=atol,
+                ok=bool(shift.max() <= atol and not flips))
+
+
 def native(entry, d):
     name, source, csv = entry
     if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]*", name) or name in (
@@ -116,19 +195,7 @@ def native(entry, d):
     provenance = dict(
         code=sha(source), forecast=sha(csv), status="externally supplied, no independent refit"
     )
-    data = pd.read_csv(csv, dtype={"token": str}, float_precision="round_trip")
-    ids = tokens(d)
-    if list(data) != ["token", *fields(d)] or not data.token.is_unique or set(data.token) != set(ids):
-        raise ValueError("Expected one forecast for every query token and no extra columns")
-    p = data.set_index("token").loc[ids].to_numpy(dtype=float)
-    if (
-        not np.isfinite(p).all()
-        or np.max(np.abs(p)) > 1e100
-        or (
-            d.width > 1 and (p.min() < 0 or p.max() > 1 or not np.allclose(p.sum(1), 1.0, atol=1e-7, rtol=0))
-        )
-    ):
-        raise ValueError("Invalid prediction or probability")
+    p = predictions(csv, tokens(d), ["token", *fields(d)])
     if sha(source) != provenance["code"] or sha(csv) != provenance["forecast"]:
         raise ValueError("Changed external input")
     return name, p, provenance
@@ -270,6 +337,15 @@ def audit(root, data, expected, entries=()):
 def bind(cmds):
     t = cmds.add_parser("open", help="Compare original model forecasts and generated mechanisms")
     s = t.add_subparsers(dest="step", required=True)
+    compare = s.add_parser("parity", help="Compare external forecasts without reading holdout labels")
+    compare.add_argument("exchange", type=Path)
+    compare.add_argument("reference", type=Path)
+    compare.add_argument("candidate", type=Path)
+    compare.add_argument("--expect", required=True, help="Pinned export receipt")
+    compare.add_argument("--atol", type=float, required=True, help="Max absolute difference per value")
+    inspect = s.add_parser("inspect", help="Fingerprint a CSV on this host before training")
+    inspect.add_argument("data", type=Path)
+    inspect.add_argument("--precision", choices=("default", "round_trip"), default="round_trip")
     for name in ("export", "freeze", "audit"):
         p = s.add_parser(name)
         p.add_argument("root", type=Path)
@@ -288,7 +364,15 @@ def bind(cmds):
 
 
 def main(a):
-    if a.step == "audit":
+    if a.step == "parity":
+        result = parity(a.exchange, a.expect, a.reference, a.candidate, a.atol)
+        print(json.dumps(result, indent=2))
+        if not result["ok"]:
+            raise SystemExit(1)
+        return
+    if a.step == "inspect":
+        result = {"csv_receipt": table_receipt(a.data, a.precision)[1]}
+    elif a.step == "audit":
         result = audit(a.root, a.data, a.expect, a.entry)
     else:
         card = json.loads(a.card.read_bytes())

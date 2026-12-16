@@ -14,8 +14,9 @@ from sklearn.calibration import CalibratedClassifierCV
 
 def fit_predict(root, output):
     schema = json.loads((root / "schema.json").read_bytes())
-    train = pd.read_csv(root / "fit.csv")
-    test = pd.read_csv(root / "query.csv")
+    precision = "round_trip" if schema.get("csv_precision") == "round_trip" else None
+    train = pd.read_csv(root / "fit.csv", float_precision=precision)
+    test = pd.read_csv(root / "query.csv", float_precision=precision)
     features = [k for k in train if k not in (schema["target"], "__unit", "__series")]
     scale = StandardScaler().fit(train[features])
     x = scale.transform(train[features])

@@ -39,6 +39,82 @@ class OpenTests(unittest.TestCase):
         self.x.to_csv(self.path, index=False)
         self.run = self.root / "run"
 
+    def test_table_receipt_is_private_and_bound_to_the_run(self):
+        self.x["group_label"] = "private label"
+        self.x.loc[1, "group_label"] = None
+        self.x.to_csv(self.path, index=False)
+        _, pin = engine.table_receipt(self.path)
+        self.assertNotIn("private", json.dumps(pin))
+        self.assertNotIn("group_label", json.dumps(pin))
+        self.assertNotIn(str(self.path), json.dumps(pin))
+        card = dict(self.card, csv_receipt=pin)
+        exchange = self.root / "exchange"
+        engine.export(exchange, self.path, card)
+        self.assertEqual(json.loads((exchange / "schema.json").read_bytes())["csv_precision"], "round_trip")
+        for changed in (dict(parsed="0" * 64), dict(file="0" * 64), dict(rows=0), dict(precision="fast")):
+            with self.assertRaises(ValueError):
+                engine.design(self.path, dict(card, csv_receipt=dict(pin, **changed)))
+        self.x.loc[1, "group_label"] = "new"
+        self.x.to_csv(self.path, index=False)
+        with self.assertRaisesRegex(ValueError, "parsed table"):
+            engine.freeze(self.run, self.path, card)
+        self.assertFalse(self.run.exists())
+
+    def test_table_receipt_detects_float_conversion_and_replays(self):
+        self.x.loc[0, "a"] = 0.12345678901234567
+        self.x.to_csv(self.path, index=False)
+        parsed, pin = engine.table_receipt(self.path)
+        self.assertEqual(self.x.a[0], parsed.a[0])
+        self.assertNotEqual(pin["parsed"], engine.table_receipt(self.path, "default")[1]["parsed"])
+        card = dict(self.card, csv_receipt=pin)
+        receipt = engine.freeze(self.run, self.path, card)
+        self.assertEqual(load(self.run / "choice.json", receipt)["card"]["csv_receipt"], pin)
+        self.assertIn("scores", engine.audit(self.run, self.path, receipt))
+
+    def test_parity_checks_alignment_without_targets(self):
+        exchange = self.root / "exchange"
+        pin = engine.export(exchange, self.path, self.card)
+        a = pd.read_csv(exchange / "query.csv")[["token"]]
+        a["prediction"] = np.arange(len(a)) / 10
+        first, second = self.root / "one.csv", self.root / "two.csv"
+        a.to_csv(first, index=False)
+        a.iloc[::-1].to_csv(second, index=False)
+        self.path.unlink()
+        self.assertTrue(engine.parity(exchange, pin, first, second, 0)["ok"])
+        a.loc[1, "prediction"] += .25
+        a.to_csv(second, index=False)
+        delta = engine.parity(exchange, pin, first, second, .1)
+        self.assertEqual(delta["outside"], 1)
+        self.assertFalse(delta["ok"])
+        self.assertIsNone(delta["changed_classes"])
+        for bad in [float("nan"), -1, float("inf")]:
+            with self.assertRaises(ValueError):
+                engine.parity(exchange, pin, first, second, bad)
+        a.loc[1, "token"] = a.loc[0, "token"]
+        a.to_csv(second, index=False)
+        with self.assertRaisesRegex(ValueError, "query token"):
+            engine.parity(exchange, pin, first, second, 0)
+
+    def test_class_change_fails_within_tolerance(self):
+        self.x.target = (self.x.target > 0).astype(int)
+        self.x.to_csv(self.path, index=False)
+        self.card["contract"].update(task="classification", metric="log_loss")
+        exchange = self.root / "classification"
+        pin = engine.export(exchange, self.path, self.card)
+        a = pd.read_csv(exchange / "query.csv")[["token"]].assign(p0=.49, p1=.51)
+        first, second = self.root / "one.csv", self.root / "two.csv"
+        a.to_csv(first, index=False)
+        a.loc[0, ["p0", "p1"]] = [.51, .49]
+        a.to_csv(second, index=False)
+        result = engine.parity(exchange, pin, first, second, .03)
+        self.assertFalse(result["ok"])
+        self.assertEqual((result["outside"], result["changed_classes"]), (0, 1))
+        with self.assertRaises(ValueError):
+            engine.parity(exchange, "0" * 64, first, second, 0)
+        (exchange / "fit.csv").write_bytes(b"modified")
+        with self.assertRaisesRegex(ValueError, "Exchange changed"):
+            engine.parity(exchange, pin, first, second, 0)
+
     def test_synthesis_recovers_pair_and_checks_both_ablations(self):
         r = engine.freeze(self.run, self.path, self.card)
         choice = load(self.run / "choice.json", r)

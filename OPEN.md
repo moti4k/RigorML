@@ -113,3 +113,57 @@ python -m rigorml auto track status .rigorml-runs/plan --expect LATEST_HEAD --fu
 For a staged project try the [versioned tracker](PROGRESS.md). It can start directly from a brief, account for attempts, propose a next experiment and attach to Studio. [Scientific checks](SCIENCE.md) support native predictions and exact algebraic counterexamples.
 
 Use a fresh private directory and a list of concrete tests. Preserve each new receipt separately. Read `PROGRESS.md` on restart. Checks can be open, active, blocked or passed. A changed or missing proof becomes stale. Keep immutable copies of the logs. Inspect the result before marking a check passed. A checksum can detect a change but cannot decide whether a test is meaningful. Use only a trusted local tracker. The event chain stores private file locations and should stay out of public repositories. A stale writer or a truncated history fails verification against the last independently saved receipt.
+
+## Compare two machines
+
+The same CSV can be read slightly differently across machines. For a new
+study you can pin the input before paying for training. Run on both hosts
+in the same environment as the evaluator.
+
+```bash
+python -m rigorml auto open inspect "$r/input.csv" > "$r/host.json"
+```
+
+Compare the two JSON objects. The default here is round-trip float parsing.
+Use `--precision default` to diagnose a legacy pandas workflow. Copy the
+whole `csv_receipt` field from one trusted reference into the top level of
+the **same** run card on both hosts. Keep that card for export and freeze.
+For the example above, create a new card before the first export.
+
+```bash
+python - "$r" <<'PY'
+import json
+from pathlib import Path
+import sys
+r = Path(sys.argv[1])
+card = json.loads(Path("examples/auto/open.json").read_bytes())
+card.update(json.loads((r / "host.json").read_bytes()))
+with (r / "pinned.json").open("x", encoding="utf-8") as file:
+    json.dump(card, file)
+PY
+python -m rigorml auto open export "$r/pinned-exchange" "$r/input.csv" "$r/pinned.json"
+```
+
+This checks raw bytes, types, column order, parsed values and missingness.
+The example kernel reads the precision from the exported schema. For other
+trainers match that setting, including any earlier CSV or TSV preparation.
+Cards without this field keep the existing parser. The check uses a full
+in-memory DataFrame. For large feeds see [partitioned processing](PARTITIONS.md).
+Use the original checkout and pins when replaying earlier sealed studies.
+
+Train against the same exchange on both hosts. Bring the two forecast
+files together and use the export receipt above. Pick a tolerance before
+you compare. This example uses a maximum absolute error of one millionth.
+
+```bash
+python -m rigorml auto open parity "$r/pinned-exchange" reference.csv candidate.csv \
+  --expect "$EXPORT_RECEIPT" --atol 0.000001
+```
+
+The comparison aligns rows by token, verifies the exchange and requires
+no held labels. It reports the largest value change per row, summarized
+by its maximum and 99th percentile, plus class changes for probability
+vectors. Exceeding tolerance or changing the winning class returns exit
+code 1. Keep file receipts and code versions independently. The check
+detects disagreement but cannot prove who trained a model. Small changes
+in average loss can hide large changes in individual predictions.
