@@ -214,6 +214,7 @@ python -m rigorml ideas rank "Прогноз продаж на следующу�
 | Таблицы и сигналы | [Продолжить поиск](benchmarks/system/LOOPS.md) или [изучить ошибки на 100 задачах](benchmarks/system/REPAIR.md) |
 | Прогноз временного ряда | [Проверить несколько дат прогноза](benchmarks/system/ORIGINS.md) |
 | Текст, изображения, поиск | [Выбрать способ оценки и формат данных](GUIDE.md#choose-an-adapter) |
+| Место актива в группе | [Оценить вероятности по прошлым колебаниям](benchmarks/system/auto/m6/README.ru.md) · [Проверить финансирование и закрытие контракта](benchmarks/system/auto/expiry/README.md) |
 | Рыночные данные | [Проверить задержку, очередь и неблагоприятное движение цены](benchmarks/system/LOOPS.md#execution) |
 | Самоулучшение | [Сравнить исходное решение с экспертным](benchmarks/system/REFLECT.md) и [проследить, как изменения влияют на прогноз](benchmarks/system/LOOPS.md#learning-across-tasks) |
 

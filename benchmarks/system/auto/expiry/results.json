@@ -1,0 +1,494 @@
+{
+  "candidate": false,
+  "consistent_only": {
+    "half_joint": 0.1563547350962957,
+    "independent": 0.1567211858431498,
+    "joint": 0.15582580010096234,
+    "relative_independent": 0.15585576136906942,
+    "uniform": 0.16000000000000003
+  },
+  "events": {
+    "EOS": {
+      "archive": {
+        "consistent": true,
+        "last_hour_trades": 13308,
+        "post_cutoff_funding_rows": 31,
+        "post_cutoff_mark_rows": 255,
+        "tape": {
+          "agrees_with_candles": true,
+          "groups": 0,
+          "last_aggregate_ms": null,
+          "last_ms": 24902,
+          "matched": 0,
+          "raw": 8106,
+          "unpaired": 8106,
+          "unpaired_prices": 1
+        },
+        "trades_after": 0
+      },
+      "windows": [
+        {
+          "boundary_events": 0,
+          "changed_items": 0,
+          "funded": {
+            "half_joint": 0.1606932282447815,
+            "independent": 0.16101074934005738,
+            "joint": 0.16237124562263489,
+            "relative_independent": 0.16162365555763245,
+            "uniform": 0.16000000000000003
+          },
+          "funding_events": 30,
+          "gross": {
+            "half_joint": 0.1606932282447815,
+            "independent": 0.16101074934005738,
+            "joint": 0.16237124562263489,
+            "relative_independent": 0.16162365555763245,
+            "uniform": 0.16000000000000003
+          },
+          "max_abs_bps": 9.168016934869225,
+          "max_offset_ms": 10,
+          "stress": {},
+          "winner_changed": false
+        },
+        {
+          "boundary_events": 0,
+          "changed_items": 0,
+          "funded": {
+            "half_joint": 0.15902782678604127,
+            "independent": 0.1600911009311676,
+            "joint": 0.15234771490097046,
+            "relative_independent": 0.15396483063697816,
+            "uniform": 0.16000000000000003
+          },
+          "funding_events": 30,
+          "gross": {
+            "half_joint": 0.15902782678604127,
+            "independent": 0.1600911009311676,
+            "joint": 0.15234771490097046,
+            "relative_independent": 0.15396483063697816,
+            "uniform": 0.16000000000000003
+          },
+          "max_abs_bps": 2.8749750894265826,
+          "max_offset_ms": 2,
+          "stress": {},
+          "winner_changed": false
+        },
+        {
+          "boundary_events": 0,
+          "changed_items": 0,
+          "funded": {
+            "half_joint": 0.15924690008163453,
+            "independent": 0.15961698293685914,
+            "joint": 0.1597450351715088,
+            "relative_independent": 0.15958305478096008,
+            "uniform": 0.16000000000000003
+          },
+          "funding_events": 29,
+          "gross": {
+            "half_joint": 0.15924690008163453,
+            "independent": 0.15961698293685914,
+            "joint": 0.1597450351715088,
+            "relative_independent": 0.15958305478096008,
+            "uniform": 0.16000000000000003
+          },
+          "max_abs_bps": 2.951103403475534,
+          "max_offset_ms": 1,
+          "stress": {
+            "1": {
+              "half_joint": 0.15924690008163453,
+              "independent": 0.15961698293685914,
+              "joint": 0.1597450351715088,
+              "relative_independent": 0.15958305478096008,
+              "uniform": 0.16000000000000003
+            },
+            "5": {
+              "half_joint": 0.15924690008163453,
+              "independent": 0.15961698293685914,
+              "joint": 0.1597450351715088,
+              "relative_independent": 0.15958305478096008,
+              "uniform": 0.16000000000000003
+            }
+          },
+          "winner_changed": false
+        }
+      ]
+    },
+    "FTM": {
+      "archive": {
+        "consistent": false,
+        "last_hour_trades": 20363,
+        "post_cutoff_funding_rows": 76,
+        "post_cutoff_mark_rows": 615,
+        "tape": {
+          "agrees_with_candles": true,
+          "groups": 4,
+          "last_aggregate_ms": 4023,
+          "last_ms": 31507,
+          "matched": 6,
+          "raw": 9633,
+          "unpaired": 9627,
+          "unpaired_prices": 1
+        },
+        "trades_after": 6
+      },
+      "windows": [
+        {
+          "boundary_events": 0,
+          "changed_items": 0,
+          "funded": {
+            "half_joint": 0.1690072822570801,
+            "independent": 0.16777037024497987,
+            "joint": 0.1725209605693817,
+            "relative_independent": 0.17063689947128297,
+            "uniform": 0.16000000000000003
+          },
+          "funding_events": 30,
+          "gross": {
+            "half_joint": 0.1690072822570801,
+            "independent": 0.16777037024497987,
+            "joint": 0.1725209605693817,
+            "relative_independent": 0.17063689947128297,
+            "uniform": 0.16000000000000003
+          },
+          "max_abs_bps": 6.755269948150759,
+          "max_offset_ms": 0,
+          "stress": {},
+          "winner_changed": false
+        },
+        {
+          "boundary_events": 0,
+          "changed_items": 0,
+          "funded": {
+            "half_joint": 0.15638893008232116,
+            "independent": 0.15767572402954103,
+            "joint": 0.1529660701751709,
+            "relative_independent": 0.15318541646003722,
+            "uniform": 0.16000000000000003
+          },
+          "funding_events": 30,
+          "gross": {
+            "half_joint": 0.15638893008232116,
+            "independent": 0.15767572402954103,
+            "joint": 0.1529660701751709,
+            "relative_independent": 0.15318541646003722,
+            "uniform": 0.16000000000000003
+          },
+          "max_abs_bps": 7.094032420052743,
+          "max_offset_ms": 0,
+          "stress": {},
+          "winner_changed": false
+        },
+        {
+          "boundary_events": 0,
+          "changed_items": 0,
+          "funded": {
+            "half_joint": 0.15366098284721375,
+            "independent": 0.15452476859092712,
+            "joint": 0.15190364241600038,
+            "relative_independent": 0.15301326513290406,
+            "uniform": 0.16000000000000003
+          },
+          "funding_events": 29,
+          "gross": {
+            "half_joint": 0.15366098284721375,
+            "independent": 0.15452476859092712,
+            "joint": 0.15190364241600038,
+            "relative_independent": 0.15301326513290406,
+            "uniform": 0.16000000000000003
+          },
+          "max_abs_bps": 3.150661977138758,
+          "max_offset_ms": 1,
+          "stress": {
+            "1": {
+              "half_joint": 0.15366098284721375,
+              "independent": 0.15452476859092712,
+              "joint": 0.15190364241600038,
+              "relative_independent": 0.15301326513290406,
+              "uniform": 0.16000000000000003
+            },
+            "5": {
+              "half_joint": 0.15366098284721375,
+              "independent": 0.15452476859092712,
+              "joint": 0.15190364241600038,
+              "relative_independent": 0.15301326513290406,
+              "uniform": 0.16000000000000003
+            }
+          },
+          "winner_changed": false
+        }
+      ]
+    },
+    "RNDR": {
+      "archive": {
+        "consistent": true,
+        "last_hour_trades": 36865,
+        "post_cutoff_funding_rows": 46,
+        "post_cutoff_mark_rows": 375,
+        "tape": {
+          "agrees_with_candles": true,
+          "groups": 0,
+          "last_aggregate_ms": null,
+          "last_ms": 29123,
+          "matched": 0,
+          "raw": 7256,
+          "unpaired": 7256,
+          "unpaired_prices": 1
+        },
+        "trades_after": 0
+      },
+      "windows": [
+        {
+          "boundary_events": 0,
+          "changed_items": 0,
+          "funded": {
+            "half_joint": 0.15418843388557435,
+            "independent": 0.1550937294960022,
+            "joint": 0.1527830755710602,
+            "relative_independent": 0.15284225821495057,
+            "uniform": 0.16000000000000003
+          },
+          "funding_events": 30,
+          "gross": {
+            "half_joint": 0.15418843388557435,
+            "independent": 0.1550937294960022,
+            "joint": 0.1527830755710602,
+            "relative_independent": 0.15284225821495057,
+            "uniform": 0.16000000000000003
+          },
+          "max_abs_bps": 8.497661599459454,
+          "max_offset_ms": 0,
+          "stress": {},
+          "winner_changed": false
+        },
+        {
+          "boundary_events": 0,
+          "changed_items": 0,
+          "funded": {
+            "half_joint": 0.15640109777450562,
+            "independent": 0.15640754580497743,
+            "joint": 0.15697985053062438,
+            "relative_independent": 0.15651059985160828,
+            "uniform": 0.16000000000000003
+          },
+          "funding_events": 30,
+          "gross": {
+            "half_joint": 0.15640109777450562,
+            "independent": 0.15640754580497743,
+            "joint": 0.15697985053062438,
+            "relative_independent": 0.15651059985160828,
+            "uniform": 0.16000000000000003
+          },
+          "max_abs_bps": 8.588254148830694,
+          "max_offset_ms": 0,
+          "stress": {},
+          "winner_changed": false
+        },
+        {
+          "boundary_events": 0,
+          "changed_items": 0,
+          "funded": {
+            "half_joint": 0.15467125296592713,
+            "independent": 0.15470534205436706,
+            "joint": 0.1535413682460785,
+            "relative_independent": 0.15404760718345642,
+            "uniform": 0.16000000000000003
+          },
+          "funding_events": 29,
+          "gross": {
+            "half_joint": 0.15467125296592713,
+            "independent": 0.15470534205436706,
+            "joint": 0.1535413682460785,
+            "relative_independent": 0.15404760718345642,
+            "uniform": 0.16000000000000003
+          },
+          "max_abs_bps": 7.345079777818352,
+          "max_offset_ms": 0,
+          "stress": {
+            "1": {
+              "half_joint": 0.15197594046592713,
+              "independent": 0.15250319361686707,
+              "joint": 0.1510462510585785,
+              "relative_independent": 0.15194311499595642,
+              "uniform": 0.16000000000000003
+            },
+            "5": {
+              "half_joint": 0.15197594046592713,
+              "independent": 0.15250319361686707,
+              "joint": 0.1510462510585785,
+              "relative_independent": 0.15194311499595642,
+              "uniform": 0.16000000000000003
+            }
+          },
+          "winner_changed": false
+        }
+      ]
+    },
+    "WAVES": {
+      "archive": {
+        "consistent": true,
+        "last_hour_trades": 26030,
+        "post_cutoff_funding_rows": 58,
+        "post_cutoff_mark_rows": 471,
+        "tape": {
+          "agrees_with_candles": true,
+          "groups": 0,
+          "last_aggregate_ms": null,
+          "last_ms": 23676,
+          "matched": 0,
+          "raw": 6349,
+          "unpaired": 6349,
+          "unpaired_prices": 1
+        },
+        "trades_after": 0
+      },
+      "windows": [
+        {
+          "boundary_events": 0,
+          "changed_items": 0,
+          "funded": {
+            "half_joint": 0.15595542430877685,
+            "independent": 0.15631631016731262,
+            "joint": 0.1577922797203064,
+            "relative_independent": 0.15709936380386352,
+            "uniform": 0.16000000000000003
+          },
+          "funding_events": 30,
+          "gross": {
+            "half_joint": 0.15595542430877685,
+            "independent": 0.15631631016731262,
+            "joint": 0.1577922797203064,
+            "relative_independent": 0.15709936380386352,
+            "uniform": 0.16000000000000003
+          },
+          "max_abs_bps": 3.0695839786505466,
+          "max_offset_ms": 1,
+          "stress": {},
+          "winner_changed": false
+        },
+        {
+          "boundary_events": 0,
+          "changed_items": 0,
+          "funded": {
+            "half_joint": 0.15186239957809447,
+            "independent": 0.1514076793193817,
+            "joint": 0.1526806342601776,
+            "relative_independent": 0.15309386014938353,
+            "uniform": 0.16000000000000003
+          },
+          "funding_events": 30,
+          "gross": {
+            "half_joint": 0.15186239957809447,
+            "independent": 0.1514076793193817,
+            "joint": 0.1526806342601776,
+            "relative_independent": 0.15309386014938353,
+            "uniform": 0.16000000000000003
+          },
+          "max_abs_bps": 3.013717328378511,
+          "max_offset_ms": 1,
+          "stress": {},
+          "winner_changed": false
+        },
+        {
+          "boundary_events": 0,
+          "changed_items": 0,
+          "funded": {
+            "half_joint": 0.15129261016845702,
+            "independent": 0.15044262051582336,
+            "joint": 0.15339991331100464,
+            "relative_independent": 0.15290522694587708,
+            "uniform": 0.16000000000000003
+          },
+          "funding_events": 29,
+          "gross": {
+            "half_joint": 0.15129261016845702,
+            "independent": 0.15044262051582336,
+            "joint": 0.15339991331100464,
+            "relative_independent": 0.15290522694587708,
+            "uniform": 0.16000000000000003
+          },
+          "max_abs_bps": 3.0032357900928313,
+          "max_offset_ms": 1,
+          "stress": {
+            "1": {
+              "half_joint": 0.15129261016845702,
+              "independent": 0.15044262051582336,
+              "joint": 0.15339991331100464,
+              "relative_independent": 0.15290522694587708,
+              "uniform": 0.16000000000000003
+            },
+            "5": {
+              "half_joint": 0.15344104766845704,
+              "independent": 0.15307445645332338,
+              "joint": 0.15500147581100465,
+              "relative_independent": 0.15456050038337707,
+              "uniform": 0.16000000000000003
+            }
+          },
+          "winner_changed": false
+        }
+      ]
+    }
+  },
+  "mean": {
+    "half_joint": 0.1579405778646469,
+    "independent": 0.15822165116667747,
+    "joint": 0.1575552289187908,
+    "relative_independent": 0.1573696105182171,
+    "uniform": 0.16000000000000003
+  },
+  "primary": {
+    "EOS": {
+      "half_joint": 0.15986052751541138,
+      "independent": 0.16055092513561248,
+      "joint": 0.1573594802618027,
+      "relative_independent": 0.1577942430973053,
+      "uniform": 0.16000000000000003
+    },
+    "FTM": {
+      "half_joint": 0.16269810616970062,
+      "independent": 0.16272304713726043,
+      "joint": 0.1627435153722763,
+      "relative_independent": 0.16191115796566008,
+      "uniform": 0.16000000000000003
+    },
+    "RNDR": {
+      "half_joint": 0.15529476583003998,
+      "independent": 0.1557506376504898,
+      "joint": 0.15488146305084227,
+      "relative_independent": 0.15467642903327944,
+      "uniform": 0.16000000000000003
+    },
+    "WAVES": {
+      "half_joint": 0.15390891194343564,
+      "independent": 0.15386199474334716,
+      "joint": 0.15523645699024202,
+      "relative_independent": 0.15509661197662353,
+      "uniform": 0.16000000000000003
+    }
+  },
+  "receipt": "17ec142c1d3237c1173d86d7e6178fe54aa57de2878a542e6cd2fc6d71528bc9",
+  "stress": {
+    "0": {
+      "half_joint": 0.15471793651580812,
+      "independent": 0.15482242852449415,
+      "joint": 0.15464748978614806,
+      "relative_independent": 0.15488728851079941,
+      "uniform": 0.16000000000000003
+    },
+    "1": {
+      "half_joint": 0.15404410839080812,
+      "independent": 0.15427189141511916,
+      "joint": 0.1540237104892731,
+      "relative_independent": 0.15436116546392442,
+      "uniform": 0.16000000000000003
+    },
+    "5": {
+      "half_joint": 0.1545812177658081,
+      "independent": 0.15492985039949417,
+      "joint": 0.15442410111427307,
+      "relative_independent": 0.1547749838232994,
+      "uniform": 0.16000000000000003
+    }
+  },
+  "wins": 2
+}

@@ -1,0 +1,105 @@
+{
+  "submissions": 2687,
+  "references": 2423,
+  "matched": 2423,
+  "unpaired": 264,
+  "active_unpaired": 0,
+  "periods": [
+    {
+      "period": 1,
+      "compared": 163,
+      "raw_max_abs": 5.551115123125783e-17,
+      "within_rounding": 158,
+      "max_abs": 5.480665000001661e-06
+    },
+    {
+      "period": 2,
+      "compared": 176,
+      "raw_max_abs": 5.551115123125783e-17,
+      "within_rounding": 170,
+      "max_abs": 5.445284799981964e-06
+    },
+    {
+      "period": 3,
+      "compared": 185,
+      "raw_max_abs": 5.551115123125783e-17,
+      "within_rounding": 177,
+      "max_abs": 5.416839999994316e-06
+    },
+    {
+      "period": 4,
+      "compared": 197,
+      "raw_max_abs": 5.551115123125783e-17,
+      "within_rounding": 192,
+      "max_abs": 5.488587399987699e-06
+    },
+    {
+      "period": 5,
+      "compared": 197,
+      "raw_max_abs": 5.551115123125783e-17,
+      "within_rounding": 192,
+      "max_abs": 5.3962200000090554e-06
+    },
+    {
+      "period": 6,
+      "compared": 200,
+      "raw_max_abs": 8.326672684688674e-17,
+      "within_rounding": 197,
+      "max_abs": 5.1999999999552404e-06
+    },
+    {
+      "period": 7,
+      "compared": 208,
+      "raw_max_abs": 5.551115123125783e-17,
+      "within_rounding": 203,
+      "max_abs": 5.448485200010289e-06
+    },
+    {
+      "period": 8,
+      "compared": 208,
+      "raw_max_abs": 5.551115123125783e-17,
+      "within_rounding": 198,
+      "max_abs": 5.470305400018249e-06
+    },
+    {
+      "period": 9,
+      "compared": 214,
+      "raw_max_abs": 5.551115123125783e-17,
+      "within_rounding": 210,
+      "max_abs": 5.3987500000240995e-06
+    },
+    {
+      "period": 10,
+      "compared": 223,
+      "raw_max_abs": 5.551115123125783e-17,
+      "within_rounding": 220,
+      "max_abs": 5.483688399976483e-06
+    },
+    {
+      "period": 11,
+      "compared": 226,
+      "raw_max_abs": 5.551115123125783e-17,
+      "within_rounding": 217,
+      "max_abs": 5.477159999961456e-06
+    },
+    {
+      "period": 12,
+      "compared": 226,
+      "raw_max_abs": 5.551115123125783e-17,
+      "within_rounding": 221,
+      "max_abs": 5.484219999990492e-06
+    }
+  ],
+  "archived_top_ten": [
+    0.15645,
+    0.15648,
+    0.15649,
+    0.15689,
+    0.15692,
+    0.15695,
+    0.15727,
+    0.15729,
+    0.15764,
+    0.15794
+  ]
+}

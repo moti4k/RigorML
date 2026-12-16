@@ -15,6 +15,8 @@ Check [what a small replay can establish](../../FIDELITY.md). Sample contiguous 
 
 For a ranked decision, check which items were eligible at the cutoff and which axis the code ranks. Perturb future data and reverse item order. On a table with columns `decision,item,score`, `python -m rigorml trading rank-audit scores.csv --k 3` measures top-three changes due to exact cutoff ties. A positive replay can come entirely from input order. Keep the tie rule fixed for the primary comparison.
 
+If the target is an ordered group, test a [zero-drift dispersion baseline](../../benchmarks/system/auto/m6/README.md) against uniform and directional forecasts. A symmetric forecast can improve the rank score without identifying a trade. For [contract exits](../../benchmarks/system/auto/expiry/README.md), reconcile IDs and aggregate quantities. Marks and funding rows can outlast actual trading.
+
 Use `trading research --paired` to compare pinned code locations, controls and failure cases. Keep different contests and editions separate. Verify current venue rules before applying a historical example. Treat author-reported placements separately from independently verified results.
 
 ## Select the shortest valid path

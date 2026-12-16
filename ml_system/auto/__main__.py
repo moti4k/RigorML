@@ -37,6 +37,10 @@ def main():
         from . import timecheck
 
         light["timecheck"] = timecheck
+    if len(sys.argv) > 1 and sys.argv[1] == "rank-risk":
+        from . import rank_risk
+
+        light["rank-risk"] = rank_risk
     # Tracker and planning commands also work in a bare Python checkout.
     if len(sys.argv) > 1 and sys.argv[1] in light:
         module = light[sys.argv[1]]
@@ -60,6 +64,7 @@ def main():
         open_search,
         pilot,
         project,
+        rank_risk,
         research,
         seasonal,
         synthesis,
@@ -86,6 +91,7 @@ def main():
         research=research,
         math=information,
     )
+    actions["rank-risk"] = rank_risk
     for module in actions.values():
         module.bind(cmds)
     cmds.add_parser("coverage", help="Verify the notebook archive and count evidence by type")

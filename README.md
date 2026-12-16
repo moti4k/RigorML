@@ -208,6 +208,7 @@ The local index covers **7,963 records across 875 method labels**. A clear gain 
 | Classify rows or complete signals | [Resume a search](benchmarks/system/LOOPS.md#use-it-on-your-own-data) · [Learn from 100 tasks](benchmarks/system/REPAIR.md) |
 | Forecast over time | [Rolling evaluation](benchmarks/system/ORIGINS.md) · [Time and panel models](benchmarks/system/TEMPORAL.md) |
 | Work with text, images or retrieval | [Classification](benchmarks/system/PROBABILITIES.md) · [Images](benchmarks/system/README.md#run-binary-image-classification-from-a-sealed-contract) · [Retrieval](benchmarks/system/README.md#run-a-document-retrieval-contract) |
+| Forecast relative performance | [Try rank probabilities](benchmarks/system/auto/m6/README.md) · [Check funding and contract exits](benchmarks/system/auto/expiry/README.md) |
 | Investigate execution and market data | [Queue and latency checks](benchmarks/system/LOOPS.md#execution) · [Historical costs](benchmarks/system/CROSSING.md) |
 | Revisit an earlier attempt | [Compare a sealed answer to expert solutions](benchmarks/system/REFLECT.md) · [Audit a policy update](benchmarks/system/LOOPS.md#learning-across-tasks) |
 

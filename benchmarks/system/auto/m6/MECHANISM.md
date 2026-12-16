@@ -1,0 +1,7 @@
+# Does relative volatility explain the gain?
+
+Exploratory follow-up registered after the main and crypto panels. The [third-place report](https://github.com/sebrad/M6) describes simulating a multivariate Student distribution. Without a directional forecast, multiplying each entire centered Gaussian draw by a shared positive scale cannot change its ranks. Test this identity rather than searching degrees of freedom. This does not replicate the team's conditional means, covariance estimate or input data.
+
+Another invariance suggests a cheaper baseline. Subtract the same number from every item on a given day. Any joint shock built by linearly combining the history moves by a common amount, which cannot change relative ranks. Individual volatilities do change. Demean log changes across the universe at each instant, simulate independent draws from the remaining standard deviations and compare with raw independent and raw joint probabilities. Use the same histories, periods, seeds and group definitions. Full joint is a negative control for common shifts. In the numerical check compare the ranks directly and count changes from exact ties.
+
+Register two checks before seeing these results. Does demeaning lower the independent model's loss on average for each archive? Does the joint model still beat the demeaned independent estimate on both archives? Measure the remaining difference in mean RPS, without inferring significance from individual names. This cannot select a default. Additional fresh dates are necessary for transfer.
