@@ -245,6 +245,11 @@ def run(opt):
     if opt.action == "verify":
         return verify()
     raw = opt.file.read_bytes()
+    if opt.action == "history":
+        from . import trading_history
+        points = trading_history.prices(load(raw), start=opt.start, cutoff=opt.cutoff, width=opt.width)
+        # Keep the raw response hash out of model-facing features. It changes with settlement.
+        return dict(points=points, scope="Archive observations only. Check receipt time separately.")
     if opt.action == "rank-audit":
         from . import rank_audit
         result = rank_audit.from_csv(raw, opt.k)
@@ -270,6 +275,11 @@ def main():
     research.add_argument("--include-claims", action="store_true", help="Include unverified community accounts")
     research.add_argument("--json", action="store_true")
     research.add_argument("--paired", action="store_true", help="Compare pinned source excerpts and controls")
+    history = sub.add_parser("history", help="Exclude Polymarket v2 settlement markers and late observations")
+    history.add_argument("file", type=Path, help="One complete v2 token price history response")
+    history.add_argument("--start", required=True, type=int, help="Earliest timestamp in epoch seconds")
+    history.add_argument("--cutoff", required=True, type=int, help="Information deadline in epoch seconds")
+    history.add_argument("--width", required=True, type=int, help="Expected nonzero bucket width in seconds")
     audit = sub.add_parser("rank-audit", help="Test whether input order determines top-k membership")
     audit.add_argument("file", type=Path, help="CSV with decision,item,score")
     audit.add_argument("--k", required=True, type=int)
