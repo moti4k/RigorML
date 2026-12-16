@@ -69,6 +69,25 @@ Use one `YYYYMMDD.parquet` per UTC day. The [example schema](examples/research/q
 
 Only `obs_*` and `lag_*` are feature columns in the output panel. Reserve `in_*`, `out_*` and `slow_*` for scoring. Keep the forecast and action comparison separate. Include a no-action control, fees, spread, quantity limits, adverse delay and missing exits. A displayed quote is insufficient evidence of a fill.
 
+## Which part of the delay costs accuracy?
+
+Use [the latency study](examples/research/latency.py) when one frozen model predicts the change in midpoint from +500 to +5,500 ms. A later decision can change the entry price, the exit price and the set of rows you can evaluate. Measure each effect separately.
+
+1. Save predictions **before** filtering on outcomes. The Parquet file needs integer `start` and `offset` keys from the example above and a numeric `forecast` for every row with an observation and a lag. Keep one row per key. Write row groups by UTC date for efficient filtering.
+2. Record the SHA256 of the file before evaluation. Keep the manifest and its partition paths together. Use trusted local files. Choose observed date boundaries, disclose gaps and exclude any dates used for training.
+3. Optionally add `--calibrate-from YYYYMMDD` to estimate one multiplier on earlier dates. The example uses all available later-clock outcomes from that date up to, but excluding, `--first`. Reserve separate dates for model selection if needed.
+
+```bash
+python -m examples.research.latency panels.jsonl forecasts.parquet \
+  --digest "$FORECAST_SHA256" --first 20250115 --last 20250131 \
+  --calibrate-from 20250101 --size 5 > delay.json
+```
+
+Read `fast_gain`, `fixed_exit_gain` and `slow_gain` on the same decisions. Each is the reduction in mean squared error against a zero forecast. First move only entry to +1,000 ms, then exit to +6,000 ms. Positive `entry_loss` or `exit_loss` means less predictive value. Their sum equals `total_loss`. The difference between the result on independently available rows and this matched comparison is `coverage_difference`. The optional calibration reports both samples separately. Inspect `daily_sums` for missing dates and uneven coverage. Intervals resample whole UTC dates in pairs and can be optimistic with correlated days.
+
+`visible` requires displayed size on all four relevant sides and a nonzero forecast. Compare the direction-adjusted midpoint movement with `quoted_move` after crossing the spread on that subset. Negative forecasts use a hypothetical sale and repurchase. Inventory, fees, queue position and actual fills are outside this calculation. Future quote availability must never determine a live action.
+
+
 ## Do two feeds add information?
 
 For complementary tokens on the same contract, first verify token identities,

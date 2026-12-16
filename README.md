@@ -155,7 +155,7 @@ In the recording, choose **Defects · adaptive** below the chart. Open **Details
 
 </details>
 
-[Work with data larger than RAM](PARTITIONS.md). Scan arrival times in batches, join unordered events to prediction times and resume interrupted work one partition at a time.
+[Work with data larger than RAM](PARTITIONS.md). Scan arrival times in batches, join unordered events to prediction times and resume interrupted work one partition at a time. [Measure the effect of delay](PARTITIONS.md#which-part-of-the-delay-costs-accuracy) on a saved forecast, separating changes in entry, exit and quote coverage.
 
 [Choose a batch size](STUDIO.md#choose-a-batch-for-a-custom-trainer) with a short CPU pilot. Compare training time, memory and validation quality before switching.
 
