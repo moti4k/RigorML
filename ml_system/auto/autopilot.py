@@ -1,5 +1,6 @@
 """One private job, with a durable development decision before the only audit."""
 
+from contextlib import contextmanager
 import json
 import math
 import os
@@ -24,7 +25,8 @@ THREADS = ("OMP", "OPENBLAS", "MKL", "NUMEXPR")
 
 def bind(cmds):
     group = cmds.add_parser(
-        "unattended", help="Run a bounded CPU study through delivery on Linux or macOS"
+        "unattended",
+        help="Run a bounded CPU study through delivery on Linux, macOS or Windows (experimental)",
     )
     modes = group.add_subparsers(dest="operation", required=True)
     for name in ("start", "resume", "status", "stop", "finish"):
@@ -83,7 +85,18 @@ def read(path):
 
 
 def store(root, state):
-    publish(root / "status.json", encode(state))
+    path = root / "status.json"
+    payload = encode(state)
+    # A simultaneous Studio read may briefly prevent replacement on Windows.
+    # Retry only that rename conflict. Keep the last complete status visible.
+    for delay in (.005, .01, .02, .04, .08, .16, .32, None):
+        try:
+            publish(path, payload)
+            return
+        except PermissionError as error:
+            if delay is None or getattr(error, "winerror", None) not in (5, 32, 33):
+                raise
+            time.sleep(delay)
 
 
 def inputs(job):
@@ -102,6 +115,7 @@ def implementation():
             k: sha(Path(__file__).with_name(k + ".py"))
             for k in (
                 "autowork",
+                "windows",
                 "inquiry",
                 "__main__",
                 "handoff",
@@ -195,15 +209,58 @@ def initialize(a, root):
 
 
 def writer(root):
-    import fcntl
-
-    f = (root / ".lock").open("a")
+    path = root / ".lock"
+    if path.is_symlink():
+        raise OSError("Expected a regular study lock file")
     try:
-        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if os.name == "nt":
+            from .windows import claim
+
+            return claim(path)
+        import fcntl
+
+        f = path.open("a")
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BaseException:
+            f.close()
+            raise
+        return f
     except BlockingIOError as e:
-        f.close()
         raise ValueError("A supervisor or training process is still active") from e
-    return f
+
+
+def child_options(lock):
+    if os.name == "nt":
+        # Win32 duplicates redirected standard handles into the child.
+        return dict(stdin=lock, creationflags=subprocess.CREATE_NO_WINDOW)
+    return dict(
+        stdin=subprocess.DEVNULL, start_new_session=True, pass_fds=(lock.fileno(),)
+    )
+
+
+@contextmanager
+def stage_scope(proc, folder):
+    try:
+        if os.name == "nt":
+            from .windows import stage_job
+
+            with stage_job(proc.pid):
+                (folder / ".assigned").touch(exist_ok=False)
+                yield
+        else:
+            yield
+    finally:
+        if proc.poll() is None:
+            try:
+                if os.name == "nt":
+                    # Also cover assignment failure before the gate opens.
+                    proc.kill()
+                else:
+                    os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        proc.wait()
 
 
 def snapshot(root):
@@ -343,26 +400,17 @@ def run_stage(root, lock, s, stage, until):
             [sys.executable, "-m", WORKER, str(root)],
             cwd=CHECKOUT,
             env=env,
-            stdin=subprocess.DEVNULL,
             stdout=log,
             stderr=log,
-            start_new_session=True,
-            pass_fds=(lock.fileno(),),
+            **child_options(lock),
         )
-        try:
+        with stage_scope(proc, folder):
             s["worker"] = proc.pid
             store(root, s)
             while proc.poll() is None:
                 if (root / "STOP").exists() or time.time() >= until:
                     break
                 time.sleep(min(0.15, max(0.001, until - time.time())))
-        finally:
-            if proc.poll() is None:
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-            proc.wait()
     end = time.time()
     result = (
         "stopped"
@@ -383,7 +431,7 @@ def run_stage(root, lock, s, stage, until):
         file = folder / "result.json"
         read(file)
         files = {
-            str(f.relative_to(folder)): sha(f)
+            f.relative_to(folder).as_posix(): sha(f)
             for f in folder.rglob("*")
             if f.is_file() and f.name not in ("worker.log", "result.json")
         }
@@ -509,8 +557,8 @@ def execute(root, lock, *, finish=False):
 
 
 def main(a):
-    if os.name != "posix":
-        raise ValueError("Unattended process supervision needs Linux or macOS")
+    if os.name not in ("posix", "nt"):
+        raise ValueError("Unsupported supervisor platform")
     root = a.root.resolve()
     if a.operation == "start":
         initialize(a, root)
@@ -549,11 +597,15 @@ def main(a):
                 store(root, s)
                 with (root / "supervisor.log").open("ab") as log:
                     p = subprocess.Popen(
-                        [sys.executable, "-m", MODULE, str(root), str(lock.fileno())],
+                        [
+                            sys.executable,
+                            "-m",
+                            MODULE,
+                            str(root),
+                            "0" if os.name == "nt" else str(lock.fileno()),
+                        ],
                         cwd=CHECKOUT,
-                        pass_fds=(lock.fileno(),),
-                        start_new_session=True,
-                        stdin=subprocess.DEVNULL,
+                        **child_options(lock),
                         stdout=log,
                         stderr=log,
                     )
@@ -572,5 +624,7 @@ def main(a):
 
 
 if __name__ == "__main__":
-    with os.fdopen(int(sys.argv[2]), "a") as handle:
+    with (
+        sys.stdin.buffer if os.name == "nt" else os.fdopen(int(sys.argv[2]), "a")
+    ) as handle:
         execute(Path(sys.argv[1]), handle)

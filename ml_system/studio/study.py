@@ -3,6 +3,7 @@
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import time
@@ -74,19 +75,23 @@ def artifact(root, state, stage, name="result.json", **opts):
 def activity(root, status):
     if status not in ("running", "starting"):
         return tag(status)
-    try:
-        import fcntl
-    except ImportError:
-        return "unknown"
-
     path = root / ".lock"
     if path.is_symlink() or not path.is_file():
         return "interrupted"
-    with path.open("rb") as f:
-        try:
-            fcntl.flock(f, fcntl.LOCK_SH | fcntl.LOCK_NB)
-        except BlockingIOError:
-            return status
+    try:
+        if os.name == "nt":
+            from ..auto.windows import claim
+
+            claim(path, probe=True).close()
+        else:
+            import fcntl
+
+            with path.open("rb") as f:
+                fcntl.flock(f, fcntl.LOCK_SH | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return status
+    except (ImportError, OSError):
+        return "unknown"
     return "interrupted"
 
 

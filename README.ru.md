@@ -111,7 +111,7 @@ python -m rigorml auto run .rigorml-runs/first .rigorml-runs/digits.csv examples
 
 [Форматы и повторная проверка](AUTO.md) · [Как совместить стакан и сделки](AUTO.md#join-your-own-trade-tape) · [Семь запусков и разбор издержек на четырёх инструментах](benchmarks/system/auto/README.md) · [Проверка состава базы](benchmarks/system/auto/coverage.json)
 
-**[Оставьте задачу работать в фоне](UNATTENDED.ru.md)** на Linux или macOS. Задайте лимит времени. RigorML сохранит контроль, проверит альтернативы и подготовит отчёт. Поиск статей и репозиториев можно включить отдельно.
+**[Оставьте задачу работать в фоне](UNATTENDED.ru.md)** на Linux или macOS. Для Windows доступен [экспериментальный запуск](UNATTENDED.ru.md#windows). Задайте лимит времени. RigorML сохранит контроль, проверит альтернативы и подготовит отчёт. Поиск статей и репозиториев можно включить отдельно.
 
 ## Распределите время до дедлайна
 

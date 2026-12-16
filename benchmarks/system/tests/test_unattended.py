@@ -86,7 +86,7 @@ class Routing(unittest.TestCase):
             fn.assert_called_once_with("forest calibration", 5)
 
 
-@unittest.skipUnless(os.name == "posix", "POSIX worker")
+@unittest.skipUnless(os.name in ("posix", "nt"), "Local supervisor")
 class Supervision(unittest.TestCase):
     def setUp(self):
         from examples.arena.make import example
@@ -111,13 +111,17 @@ class Supervision(unittest.TestCase):
         name = "first study"
         env = os.environ.copy()
         env.pop("PYTHONPATH", None)
-        subprocess.run(
-            [sys.executable, "-m", "rigorml", "codex", "--project", here],
-            cwd=ap.CHECKOUT,
-            env=env,
-            check=True,
-            capture_output=True,
-        )
+        # A Windows checkout may be on a volume without symlink privileges.
+        entry = ap.CHECKOUT / "rigorml.py"
+        if os.name != "nt":
+            subprocess.run(
+                [sys.executable, "-m", "rigorml", "codex", "--project", here],
+                cwd=ap.CHECKOUT,
+                env=env,
+                check=True,
+                capture_output=True,
+            )
+            entry = Path(".agents/skills/using-rigorml/run.py")
         (here / "card.json").write_bytes(self.a.card.read_bytes())
         (here / "ml_system.py").write_text(
             "raise AssertionError('project file imported')"
@@ -126,7 +130,7 @@ class Supervision(unittest.TestCase):
 
         def call(*args):
             result = subprocess.check_output(
-                [sys.executable, ".agents/skills/using-rigorml/run.py", "auto", *args],
+                [sys.executable, str(entry), "auto", *args],
                 cwd=here,
                 env=env,
                 text=True,

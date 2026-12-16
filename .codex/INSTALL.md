@@ -6,6 +6,8 @@ Open the target folder in the app and use a [starter prompt](../README.md#add-ri
 
 **For the agent doing the setup** · Remember the original project root. If a link already exists, resolve it and check its source before reusing it. For a new installation, clone the public repo into a fresh private subfolder such as `.rigorml-runs/tool` inside the project. Keep the clone, absolute links and run outputs out of commits. Never replace a user's files, environment or existing skills. Use Python 3.12 for the training example. If it is unavailable, report the missing prerequisite. Do not change global packages.
 
+On Windows, use the [experimental PowerShell instructions](../UNATTENDED.md#windows-preview) in the checkout. When local policy prevents symlinks, open `skills/using-rigorml/SKILL.md` there and invoke `rigorml.py` by absolute path with the checkout's virtual environment. Keep the user's project as the working directory for its own data. No administrator access is required for this direct invocation.
+
 From the project directory on macOS or Linux, after reviewing the checkout and its requirements, the steps for a new installation with a training environment are
 
 ```bash

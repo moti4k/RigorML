@@ -16,6 +16,16 @@ if find_spec("psutil"):
 
 
 class HostProbe(unittest.TestCase):
+    @unittest.skipUnless(find_spec("psutil"), "Studio dependency")
+    def test_disabled_swap_counter_is_not_zero_or_a_failed_sample(self):
+        with TemporaryDirectory() as d, patch.object(probe, "gpus", return_value=[]):
+            with patch("psutil.swap_memory", side_effect=RuntimeError("disabled counter")):
+                missing = probe.sample(d, first=True)
+            self.assertIsNone(missing["swap"])
+            self.assertGreater(missing["ram"], 0)
+            with patch("psutil.swap_memory", return_value=SimpleNamespace(used=0)):
+                self.assertEqual(probe.sample(d)["swap"], 0)
+
     def test_cpu_thermal_channels_are_not_interchangeable(self):
         with TemporaryDirectory() as d:
             root = Path(d)

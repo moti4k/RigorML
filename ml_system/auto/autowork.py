@@ -249,7 +249,9 @@ def audit(root, s, job, card, folder):
                         "Compare both lists before following a lead."
                     )
                 else:
-                    lines.append("  - Wider search unavailable. Inspect the core search separately.")
+                    lines.append(
+                        "  - Wider search unavailable. Inspect the core search separately."
+                    )
         lines += [
             "",
             f"[Metadata only](../{s['completed']['web']['directory']}/result.json). No external code executed.",
@@ -278,6 +280,10 @@ def audit(root, s, job, card, folder):
 def work(root):
     s = read(root / "status.json")
     row = s["attempts"][-1]
+    if os.name == "nt":
+        from .windows import wait_for_assignment
+
+        wait_for_assignment(root / row["directory"], row["until"])
     # Keep the stage bounded even when the parent process dies.
     timer = threading.Timer(max(0, row["until"] - time.time()), os._exit, args=(124,))
     timer.daemon = True

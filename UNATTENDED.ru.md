@@ -69,3 +69,23 @@ python -m rigorml auto unattended resume "$job" --background
 Отсчёт начинается с перехода в `review` и включает ожидание. Просроченные варианты отклоняются. Для сохранения исходного решения выполните `finish` без дополнительных вариантов до начала резерва. После фиксации группы повторная проверка откроет только её. Для запуска без участия агента пропустите паузу и внешние варианты. В рыночных задачах остаётся отдельный оценщик с издержками.
 
 [Пример с неудачной попыткой и сменой метода](benchmarks/system/auto/long_search/README.md).
+
+## Windows
+
+Экспериментальный запуск в PowerShell. Нужен Python 3.12 и чистая копия репозитория в личном локальном каталоге с правом записи. Выполняйте команды из корня репозитория по одной и проверяйте результат. Создавать символические ссылки для такого запуска необязательно.
+
+```powershell
+py -3.12 -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r ml_system/requirements.txt -r ml_system/studio/requirements.txt
+& $py -m rigorml doctor
+& $py examples/research/digits.py .rigorml-runs/images.csv
+$job = ".rigorml-runs/digit-study"
+& $py -m rigorml auto unattended start $job .rigorml-runs/images.csv examples/research/digits.json --wall-seconds 600 --background
+& $py -m rigorml auto unattended status $job
+& $py -m rigorml studio serve --study $job --port 0
+```
+
+Для остановки или продолжения замените `status` на `stop` или `resume` с тем же каталогом. Срок останется прежним. Сохраните исходную версию кода до завершения работы. Перед началом обучения каждый этап входит в отдельную [группу процессов Windows](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects). Если система запрещает этот шаг, запуск прервётся до обучения. Изучите журнал и выберите подходящий компьютер. Экспериментальный режим рассчитан на локальное обучение на CPU. Отдельная команда `auto launch` пока требует POSIX.
+
+Управление процессами и повторная проверка модели прошли под Wine на Linux с Windows-сборкой Python. [Проверка на настоящей Windows](.github/workflows/studio-windows.yml) ещё предстоит.

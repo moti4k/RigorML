@@ -159,12 +159,17 @@ def sample(path, *, first=False):
         if first:
             psutil.cpu_percent(percpu=True)
         ram = psutil.virtual_memory()
+        # Windows can disable page-file counters independently of memory data.
+        try:
+            swap = psutil.swap_memory().used / GIB
+        except (OSError, RuntimeError, NotImplementedError):
+            swap = None
         info = dict(
             cpu=psutil.cpu_percent(0.1 if first else None),
             per_cpu=psutil.cpu_percent(percpu=True),
             available=ram.available / GIB,
             ram=ram.total / GIB,
-            swap=psutil.swap_memory().used / GIB,
+            swap=swap,
         )
         for key, source, attrs in (
             ("disk_io", psutil.disk_io_counters, ["read_bytes", "write_bytes"]),

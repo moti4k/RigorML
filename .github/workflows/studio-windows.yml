@@ -29,3 +29,9 @@ jobs:
           python -m playwright install chromium
       - name: Test queue controls, keyboard navigation, privacy and restarts
         run: python -m benchmarks.system.studio.portable
+      - name: Test Windows worker ownership, stop, recovery and model replay
+        run: >-
+          python -m unittest -v
+          benchmarks.system.tests.test_process_scope
+          benchmarks.system.tests.test_unattended.Supervision
+          benchmarks.system.tests.test_studio_exchange.HostProbe

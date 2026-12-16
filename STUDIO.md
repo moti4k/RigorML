@@ -240,12 +240,13 @@ The interface groups runs around common evaluation settings, informed by [MLflow
 
 To test keyboard navigation, queue controls, responsive layouts and a read-only restart with a disposable workspace, install Playwright and its Chromium browser, then run `python -m benchmarks.system.studio.portable`. The command starts a temporary loopback server and puts a test job on hold without launching a worker. It verifies successful release, reprioritization and hold requests from the browser, then restarts twice to check queue persistence, redaction and rejection of the old session token. It leaves your active queue alone.
 
-The manual [Studio on Windows workflow](.github/workflows/studio-windows.yml) runs the same check in Chromium. A workflow file alone does not establish a passing Windows run. To reproduce locally from a checkout in a fresh Python 3.12 environment, run the following commands.
+The manual [Studio on Windows workflow](.github/workflows/studio-windows.yml) runs the same check in Chromium, then tests worker lifetime, recovery and replay. If Windows disables page-file counters, the swap value is unavailable and other host metrics remain visible. A workflow file alone does not establish a passing Windows run. To reproduce locally from a checkout in a fresh Python 3.12 environment, run the following commands.
 
 ```bash
 python -m pip install -r ml_system/requirements.txt -r ml_system/studio/requirements.txt playwright==1.64.0
 python -m playwright install chromium
 python -m benchmarks.system.studio.portable
+python -m unittest -v benchmarks.system.tests.test_process_scope benchmarks.system.tests.test_unattended.Supervision benchmarks.system.tests.test_studio_exchange.HostProbe
 ```
 
 ## Remote handoff

@@ -107,7 +107,7 @@ python -m rigorml auto run .rigorml-runs/first .rigorml-runs/digits.csv examples
 
 Open `.rigorml-runs/first/report.md`. [Seven supported domains and the data checklist](AUTO.md) · [Measured results and limitations](benchmarks/system/auto/README.md) · [Evidence counts](benchmarks/system/auto/coverage.json)
 
-**[Leave one task running](UNATTENDED.md)** on Linux or macOS. Set a deadline, preserve a baseline, test alternatives and return to a verified report. Public literature and repository lookup is optional.
+**[Leave one task running](UNATTENDED.md)** on Linux or macOS, with an [experimental Windows path](UNATTENDED.md#windows-preview). Set a deadline, preserve a baseline, test alternatives and return to a verified report. Public literature and repository lookup is optional.
 
 ## Plan a long search
 

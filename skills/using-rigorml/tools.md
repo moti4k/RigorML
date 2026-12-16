@@ -26,7 +26,7 @@ For a costly ensemble, [refit the weights without each contributor](../../OPEN.m
 | --- | --- |
 | Decide whether short history is informative | [Forecast checks](../../TIMECHECK.md) for a single regular pair with both levels known at decision time. Test aligned seasonal history and raw input lags before crediting a filter. |
 | Custom model or specialized output | Native loop or [forecast exchange](../../OPEN.md) |
-| Unattended local CPU task on Linux or macOS | [Start, monitor and resume](../../UNATTENDED.md) within an agreed wall cap. Keep retrieval local unless the exact public topic is shareable. Read the verified report before claiming success. |
+| Unattended local CPU task on Linux or macOS, [Windows preview](../../UNATTENDED.md#windows-preview) | [Start, monitor and resume](../../UNATTENDED.md) within an agreed wall cap. Keep retrieval local unless the exact public topic is shareable. Read the verified report before claiming success. |
 | Supported local task card | [Automatic projects](../../AUTO.md) with a frozen decision before verification |
 | Independent proposals for a single target | [Lab](../../benchmarks/system/LAB.md) or [Arena](../../benchmarks/system/ARENA.md) |
 | Decide whether multiple researchers merit their cost | [Compare independent specialists and a solo revision](../../benchmarks/system/auto/roles/README.md) with `auto meter` |

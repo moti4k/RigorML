@@ -76,3 +76,23 @@ Use the relative `exchange` directory in status. Give the trainer only `fit.csv`
 The review clock starts as soon as the job reaches review, including time spent waiting. Original trials can also use spare fitting time. The evaluator rejects late entries. Limit resource use by the external trainer separately. To keep the incumbent, run `finish "$job"` without entries before the audit reserve starts. After a batch is pinned, retry only that batch with `finish "$job"`. No process wakes the agent to finish a hold. Omit holds and original entries for a fully detached run. Market cards keep their cost-aware grader.
 
 [Worked study](benchmarks/system/auto/long_search/README.md) with a failed proposal and a successful change of approach.
+
+## Windows preview
+
+For an experimental Windows run, open PowerShell in a fresh checkout with Python 3.12 installed. Use a private, local, writable directory. Run each line after the previous command succeeds. You can use the checkout directly without creating skill symlinks.
+
+```powershell
+py -3.12 -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r ml_system/requirements.txt -r ml_system/studio/requirements.txt
+& $py -m rigorml doctor
+& $py examples/research/digits.py .rigorml-runs/images.csv
+$job = ".rigorml-runs/digit-study"
+& $py -m rigorml auto unattended start $job .rigorml-runs/images.csv examples/research/digits.json --wall-seconds 600 --background
+& $py -m rigorml auto unattended status $job
+& $py -m rigorml studio serve --study $job --port 0
+```
+
+Use `stop` or `resume` in place of `status` with the same job. A resume keeps the original deadline. Preserve the exact checkout for any ongoing study. The supervisor gives each training stage its own [Windows Job object](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects). If the host prevents assignment, the stage must stop before fitting. Inspect the supervisor log and use a supported host. Local CPU studies are the scope of this preview. The separate `auto launch` command still requires POSIX process groups.
+
+The worker and replay tests have run under Wine on Linux using Windows Python. A native Windows run of the [manual workflow](.github/workflows/studio-windows.yml) is still outstanding.
