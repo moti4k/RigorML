@@ -68,3 +68,37 @@ python -m unittest benchmarks.system.tests.test_asof benchmarks.system.tests.tes
 Use one `YYYYMMDD.parquet` per UTC day. The [example schema](examples/research/quote_parts.py) assumes one token per non-overlapping five-minute market, receipt clocks and complete book snapshots. Adapt it for your venue. Duplicate observations with matching fields collapse. Conflicting snapshots at one millisecond invalidate that observation. Missing, stale, empty or crossed books remain missing. Report coverage against the expected calendar independently.
 
 Only `obs_*` and `lag_*` are feature columns in the output panel. Reserve `in_*`, `out_*` and `slow_*` for scoring. Keep the forecast and action comparison separate. Include a no-action control, fees, spread, quantity limits, adverse delay and missing exits. A displayed quote is insufficient evidence of a fill.
+
+## Do two feeds add information?
+
+For complementary tokens on the same contract, first verify token identities,
+payout conventions, data rights and clock semantics. Use one directory per
+side with the schema above. Keep other assets and overlapping markets separate.
+
+```bash
+python -m examples.research.quote_parts up cache/up > up.jsonl
+python -m examples.research.quote_parts down cache/down > down.jsonl
+python -m examples.research.paired_quotes up.jsonl down.jsonl --fee .05 > grid.json
+python -m examples.research.quote_episodes up down --fee .05 > events.json
+```
+
+Keep these manifests beside the cache and run from the same directory.
+Here .05 is an example rate applied to p × (1 − p) per share on each side.
+Choose a rate from the applicable rules and repeat with stressed costs.
+
+* The first comparison uses the fixed decision grid. Count missing pairs,
+  synchronous updates and mirrored prices before doubling the feature set.
+  Compare models on identical rows using a later time period.
+* The event scan walks every distinct receipt millisecond in a UTC partition.
+  A new episode begins when both asks plus fees fall below one unit with
+  sufficient displayed size. A gap over 500 ms on either side, an invalid
+  state, a market change or loss of the discount ends the episode.
+* At each delay, `edge` allows repricing, `limits` requires both original
+  price limits, and `one_side` flags leg risk. Unknown quotes equal
+  `episodes - known`. A discount can disappear and return. Only
+  `continuous` requires it throughout every observed update to the cutoff.
+  `continuous_refreshed_limits` also requires new messages on both sides
+  and prices within the initial limits at the cutoff.
+
+The unit is an observation or episode. Neither audit models queue priority,
+simultaneous execution, hidden cancellations, balance constraints or returns.
