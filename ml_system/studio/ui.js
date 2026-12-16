@@ -638,6 +638,7 @@ function render() {
   if (view === "overview" || view === "resources") meters();
   if (view === "overview") {
     const studyOnly = !!state.study && !state.jobs.length;
+    $("sub").hidden = studyOnly;
     $("track").parentElement.hidden = studyOnly;
     $("experiments").hidden = studyOnly;
     html("studySummary", studySummary(state.study));
@@ -646,9 +647,12 @@ function render() {
     html("later", queueList(true));
   }
   if (view === "overview" || view === "experiments") rowsView();
-  if (view === "study") {
-    html("study", studyView(state.study));
-    $("foot").textContent=t("Attached records · read only · independent of the Studio queue","Подключённые записи · только чтение · отдельно от очереди Studio");
+  if (view === "study") html("study", studyView(state.study));
+  if (view === "study" || (view === "overview" && state.study && !state.jobs.length)) {
+    $("foot").textContent = t(
+      "Study records · read only · separate from the Studio queue",
+      "Записи исследования · только чтение · отдельно от очереди Studio",
+    );
   }
   if (view === "plan") {
     html("plan", planView(state.plan));

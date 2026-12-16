@@ -140,6 +140,12 @@ def plan_snapshot(root):
         return {"error": True}
 
 
+class StudioServer(ThreadingHTTPServer):
+    # A cold browser can request the stylesheet and five scripts together.
+    # Leave room for speculative connections and the first state poll.
+    request_queue_size = 32
+
+
 def make_server(home, port, hosts, manage, plan=None, experiment=None, card=None, panel=None):
     token = secrets.token_urlsafe(32)
 
@@ -237,7 +243,7 @@ def make_server(home, port, hosts, manage, plan=None, experiment=None, card=None
                 return self.send({}, status=404)
             self.send(settings(home, paused=self.path == "/api/pause"))
 
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    return StudioServer(("127.0.0.1", port), Handler)
 
 
 def serve(home, port, peers, manage, plan=None, experiment=None, card=None, panel=None):

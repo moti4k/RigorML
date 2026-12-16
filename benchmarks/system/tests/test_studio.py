@@ -154,6 +154,7 @@ class StudioTest(unittest.TestCase):
     def test_control_scope(self):
         self.add()
         with server.make_server(self.home, 0, {}, True) as httpd:
+            self.assertGreaterEqual(httpd.request_queue_size, len(server.FILES) + 1)
             thread = threading.Thread(target=httpd.serve_forever)
             thread.start()
             try:
