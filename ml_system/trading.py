@@ -250,7 +250,10 @@ def run(opt):
         points = trading_history.prices(load(raw), start=opt.start, cutoff=opt.cutoff, width=opt.width)
         # Keep the raw response hash out of model-facing features. It changes with settlement.
         return dict(points=points, scope="Archive observations only. Check receipt time separately.")
-    if opt.action == "rank-audit":
+    if opt.action == "tape-audit":
+        from . import tape_audit
+        result = tape_audit.audit(load(raw))
+    elif opt.action == "rank-audit":
         from . import rank_audit
         result = rank_audit.from_csv(raw, opt.k)
     elif opt.action == "barriers":
@@ -280,6 +283,8 @@ def main():
     history.add_argument("--start", required=True, type=int, help="Earliest timestamp in epoch seconds")
     history.add_argument("--cutoff", required=True, type=int, help="Information deadline in epoch seconds")
     history.add_argument("--width", required=True, type=int, help="Expected nonzero bucket width in seconds")
+    tape = sub.add_parser("tape-audit", help="Separate touches, printed size and displayed queue for one binary book")
+    tape.add_argument("file", type=Path, help="Local JSON with a normalized snapshot, clock and trade IDs")
     audit = sub.add_parser("rank-audit", help="Test whether input order determines top-k membership")
     audit.add_argument("file", type=Path, help="CSV with decision,item,score")
     audit.add_argument("--k", required=True, type=int)

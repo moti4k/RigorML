@@ -174,3 +174,11 @@ The [independent checker](trading_crosscheck.py) reads the original close column
 For an **optional new sampling experiment** with an authorized Codex account, use `python -m benchmarks.system.trading_panel ballot "$work/panel"` followed by `python -m benchmarks.system.trading_panel score "$work/panel"`. This explicitly uses a model quota, writes only in the scratch directory and resumes recorded calls. The prompt and model name alone do not guarantee identical outputs. Keep the original receipt intact.
 
 The daily studies omit market impact, venue-specific fee tiers, outages, taxes, financing and real order queues. Selecting assets that survived the full interval limits generalization. Historical candles cannot prove tradability at size. For existing high-frequency quote and event cash-flow checks see [temporal research](TEMPORAL.md) and [venue requirements](../../skills/ml-trading/references/markets.md).
+
+## When observations disappear or arrive late
+
+- [Public prints and queue assumptions](auto/event_depth/README.md) walk from a touch to sufficient timely volume under two side conventions.
+- [Overflow and sampling changes](auto/launch_clock/README.md) test seven probability forecasts and isolate a feature that tracked collector behavior.
+- [Spot activity before a derivative exits](auto/expiry/ROTATION.md) compares volumes and basis with earlier windows.
+
+Для редкого потока сначала проверьте покрытие, задержки и смысл меток. Пропажа из списка может означать переполнение окна. Сделка по цене заявки сама по себе не подтверждает исполнение.

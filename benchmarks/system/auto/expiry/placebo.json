@@ -1,0 +1,25 @@
+{
+  "events": {
+    "EOS": {
+      "placebo_change": 0.012780561922362916,
+      "placebo_joint": true,
+      "primary_exceeds": true
+    },
+    "FTM": {
+      "placebo_change": 0.047831364091585823,
+      "placebo_joint": true,
+      "primary_exceeds": true
+    },
+    "RNDR": {
+      "placebo_change": -0.016446903915569352,
+      "placebo_joint": false,
+      "primary_exceeds": true
+    },
+    "WAVES": {
+      "placebo_change": -0.03286709731207811,
+      "placebo_joint": false,
+      "primary_exceeds": true
+    }
+  },
+  "plan": "a4294a50017e114aa4264a99ef15fd69c8163503528d4d41d21d75a9db75f538"
+}

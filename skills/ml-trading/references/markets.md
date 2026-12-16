@@ -35,3 +35,7 @@ Test executable round trips for each size. Include price impact, token taxes, tr
 ## Equities, futures, FX and options
 
 Use as-released fundamentals, actual announcements and auction cutoffs. Verify tradability on holidays, suspensions, price limits and stock loan recalls. In futures and FX, use actual contracts, rolls, fix times, forward points and settlement calendars. In options, reproduce both sides of the surface at tradable expiries, contract adjustments, hedges, margin and exercise. Treat stale option marks and unquoted strikes as missing information.
+
+## Observation checks
+
+For integer-tick book snapshots and matched prints, use `python -m rigorml trading tape-audit example.json`. Check the side convention and compare event time with receipt time. For a finite rolling list, use `python -m rigorml auto overflow times.csv config.json choices.json` to test message pressure. Confirm coverage and isolate cadence shifts before interpreting missing labels. Around delistings, check absolute spot volume alongside its share and an earlier placebo window.

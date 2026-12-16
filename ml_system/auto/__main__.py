@@ -29,6 +29,10 @@ def main():
     }
     # Loading the full research stack would pull unrelated text and model packages
     # into the event-count diagnostic. Leave the root help inventory intact.
+    if len(sys.argv) > 1 and sys.argv[1] == "overflow":
+        from . import overflow
+
+        light["overflow"] = overflow
     if len(sys.argv) > 1 and sys.argv[1] == "intensity":
         from . import arrival
 
@@ -62,6 +66,7 @@ def main():
         memory,
         mix,
         open_search,
+        overflow,
         pilot,
         project,
         rank_risk,
@@ -74,6 +79,7 @@ def main():
     actions = dict(
         **light,
         intensity=arrival,
+        overflow=overflow,
         timecheck=timecheck,
         bands=bands,
         catalog=catalog,

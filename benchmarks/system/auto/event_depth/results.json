@@ -1,0 +1,768 @@
+{
+  "halves": [
+    {
+      "conditional_gap": {
+        "ask": {
+          "aggressor": -0.022580645161290314,
+          "all": 0.004748201438848918,
+          "resting": 0.19266666666666665
+        },
+        "bid": {
+          "aggressor": 0.01842105263157894,
+          "all": 0.034100719424460434,
+          "resting": 0.046250000000000006
+        }
+      },
+      "depth": {
+        "100": {
+          "buy": {
+            "complete": 139,
+            "insufficient": 0,
+            "mean_abs_difference": 0.0017744676258992802,
+            "multiple_levels": 36
+          },
+          "sell": {
+            "complete": 139,
+            "insufficient": 0,
+            "mean_abs_difference": 0.0015221294964028766,
+            "multiple_levels": 32
+          }
+        },
+        "5": {
+          "buy": {
+            "complete": 139,
+            "insufficient": 0,
+            "mean_abs_difference": 0.0,
+            "multiple_levels": 0
+          },
+          "sell": {
+            "complete": 139,
+            "insufficient": 0,
+            "mean_abs_difference": 0.0,
+            "multiple_levels": 0
+          }
+        }
+      },
+      "first": {
+        "aggressor": 80,
+        "missing": 58,
+        "resting": 1
+      },
+      "mean_close_s": 185.97363309352517,
+      "mean_resolution_s": 285.4105683453238,
+      "mean_time_cost_per_dollar": 4.525154876099122e-07,
+      "median_resolution_s": 282.374,
+      "probability": {
+        "bins": [
+          {
+            "forecast": 0.1282142857142857,
+            "n": 14,
+            "observed": 0.21428571428571427
+          },
+          {
+            "forecast": 0.3008571428571428,
+            "n": 35,
+            "observed": 0.3142857142857143
+          },
+          {
+            "forecast": 0.49360465116279073,
+            "n": 43,
+            "observed": 0.4418604651162791
+          },
+          {
+            "forecast": 0.6868333333333333,
+            "n": 30,
+            "observed": 0.7
+          },
+          {
+            "forecast": 0.8708823529411764,
+            "n": 17,
+            "observed": 1.0
+          }
+        ],
+        "eligible": 113,
+        "midpoint": 0.18553489208633092,
+        "previous_tilt": 0.18366202697841727
+      },
+      "scenarios": {
+        "0ms-5": {
+          "event": {
+            "ask": {
+              "aggressor": {
+                "alone": 112,
+                "cleared": 36,
+                "compatible": 112,
+                "partial": 1
+              },
+              "exact": 118,
+              "resting": {
+                "alone": 58,
+                "cleared": 15,
+                "compatible": 59,
+                "partial": 0
+              },
+              "touch": 122
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 107,
+                "cleared": 23,
+                "compatible": 111,
+                "partial": 1
+              },
+              "exact": 114,
+              "resting": {
+                "alone": 61,
+                "cleared": 16,
+                "compatible": 64,
+                "partial": 1
+              },
+              "touch": 117
+            },
+            "prints": 10347
+          },
+          "received": {
+            "ask": {
+              "aggressor": {
+                "alone": 112,
+                "cleared": 36,
+                "compatible": 112,
+                "partial": 1
+              },
+              "exact": 118,
+              "resting": {
+                "alone": 58,
+                "cleared": 14,
+                "compatible": 59,
+                "partial": 0
+              },
+              "touch": 121
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 106,
+                "cleared": 23,
+                "compatible": 111,
+                "partial": 1
+              },
+              "exact": 114,
+              "resting": {
+                "alone": 60,
+                "cleared": 16,
+                "compatible": 63,
+                "partial": 1
+              },
+              "touch": 117
+            },
+            "prints": 10277
+          }
+        },
+        "2000ms-5": {
+          "event": {
+            "ask": {
+              "aggressor": {
+                "alone": 85,
+                "cleared": 26,
+                "compatible": 85,
+                "partial": 0
+              },
+              "exact": 100,
+              "resting": {
+                "alone": 61,
+                "cleared": 14,
+                "compatible": 62,
+                "partial": 0
+              },
+              "touch": 111
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 75,
+                "cleared": 16,
+                "compatible": 75,
+                "partial": 0
+              },
+              "exact": 91,
+              "resting": {
+                "alone": 61,
+                "cleared": 15,
+                "compatible": 64,
+                "partial": 2
+              },
+              "touch": 106
+            },
+            "prints": 10385
+          },
+          "received": {
+            "ask": {
+              "aggressor": {
+                "alone": 85,
+                "cleared": 26,
+                "compatible": 85,
+                "partial": 0
+              },
+              "exact": 100,
+              "resting": {
+                "alone": 61,
+                "cleared": 14,
+                "compatible": 62,
+                "partial": 0
+              },
+              "touch": 111
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 75,
+                "cleared": 15,
+                "compatible": 75,
+                "partial": 0
+              },
+              "exact": 91,
+              "resting": {
+                "alone": 61,
+                "cleared": 15,
+                "compatible": 64,
+                "partial": 2
+              },
+              "touch": 106
+            },
+            "prints": 10322
+          }
+        },
+        "250ms-100": {
+          "event": {
+            "ask": {
+              "aggressor": {
+                "alone": 52,
+                "cleared": 18,
+                "compatible": 112,
+                "partial": 14
+              },
+              "exact": 118,
+              "resting": {
+                "alone": 21,
+                "cleared": 8,
+                "compatible": 61,
+                "partial": 7
+              },
+              "touch": 122
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 43,
+                "cleared": 12,
+                "compatible": 102,
+                "partial": 7
+              },
+              "exact": 110,
+              "resting": {
+                "alone": 26,
+                "cleared": 9,
+                "compatible": 64,
+                "partial": 8
+              },
+              "touch": 115
+            },
+            "prints": 10375
+          },
+          "received": {
+            "ask": {
+              "aggressor": {
+                "alone": 52,
+                "cleared": 17,
+                "compatible": 112,
+                "partial": 15
+              },
+              "exact": 118,
+              "resting": {
+                "alone": 21,
+                "cleared": 8,
+                "compatible": 61,
+                "partial": 7
+              },
+              "touch": 122
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 43,
+                "cleared": 12,
+                "compatible": 102,
+                "partial": 7
+              },
+              "exact": 110,
+              "resting": {
+                "alone": 26,
+                "cleared": 9,
+                "compatible": 64,
+                "partial": 8
+              },
+              "touch": 115
+            },
+            "prints": 10323
+          }
+        },
+        "250ms-5": {
+          "event": {
+            "ask": {
+              "aggressor": {
+                "alone": 112,
+                "cleared": 31,
+                "compatible": 112,
+                "partial": 1
+              },
+              "exact": 118,
+              "resting": {
+                "alone": 59,
+                "cleared": 15,
+                "compatible": 61,
+                "partial": 0
+              },
+              "touch": 122
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 98,
+                "cleared": 19,
+                "compatible": 102,
+                "partial": 0
+              },
+              "exact": 110,
+              "resting": {
+                "alone": 61,
+                "cleared": 16,
+                "compatible": 64,
+                "partial": 1
+              },
+              "touch": 115
+            },
+            "prints": 10375
+          },
+          "received": {
+            "ask": {
+              "aggressor": {
+                "alone": 112,
+                "cleared": 31,
+                "compatible": 112,
+                "partial": 1
+              },
+              "exact": 118,
+              "resting": {
+                "alone": 59,
+                "cleared": 15,
+                "compatible": 61,
+                "partial": 0
+              },
+              "touch": 122
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 98,
+                "cleared": 19,
+                "compatible": 102,
+                "partial": 0
+              },
+              "exact": 110,
+              "resting": {
+                "alone": 61,
+                "cleared": 16,
+                "compatible": 64,
+                "partial": 1
+              },
+              "touch": 115
+            },
+            "prints": 10323
+          }
+        }
+      },
+      "skipped": {
+        "missing": 5
+      },
+      "valid": 139
+    },
+    {
+      "conditional_gap": {
+        "ask": {
+          "aggressor": 0.012,
+          "all": 0.014732824427480912,
+          "resting": 0.041176470588235294
+        },
+        "bid": {
+          "aggressor": 0.04571428571428572,
+          "all": 0.03763358778625955,
+          "resting": 0.06111111111111113
+        }
+      },
+      "depth": {
+        "100": {
+          "buy": {
+            "complete": 131,
+            "insufficient": 0,
+            "mean_abs_difference": 0.0010918167938931314,
+            "multiple_levels": 25
+          },
+          "sell": {
+            "complete": 131,
+            "insufficient": 0,
+            "mean_abs_difference": 0.00096824427480916,
+            "multiple_levels": 19
+          }
+        },
+        "5": {
+          "buy": {
+            "complete": 131,
+            "insufficient": 0,
+            "mean_abs_difference": 0.0001077862595419849,
+            "multiple_levels": 2
+          },
+          "sell": {
+            "complete": 131,
+            "insufficient": 0,
+            "mean_abs_difference": 0.0,
+            "multiple_levels": 0
+          }
+        }
+      },
+      "first": {
+        "aggressor": 86,
+        "missing": 43,
+        "resting": 2
+      },
+      "mean_close_s": 186.60397709923663,
+      "mean_resolution_s": 291.3864427480916,
+      "mean_time_cost_per_dollar": 4.6199017432155575e-07,
+      "median_resolution_s": 290.165,
+      "probability": {
+        "bins": [
+          {
+            "forecast": 0.1209375,
+            "n": 16,
+            "observed": 0.1875
+          },
+          {
+            "forecast": 0.3105357142857143,
+            "n": 28,
+            "observed": 0.25
+          },
+          {
+            "forecast": 0.47708333333333336,
+            "n": 36,
+            "observed": 0.5833333333333334
+          },
+          {
+            "forecast": 0.7042647058823529,
+            "n": 34,
+            "observed": 0.6176470588235294
+          },
+          {
+            "forecast": 0.8676470588235294,
+            "n": 17,
+            "observed": 0.9411764705882353
+          }
+        ],
+        "eligible": 96,
+        "midpoint": 0.19164809160305343,
+        "previous_tilt": 0.19520625572519085
+      },
+      "scenarios": {
+        "0ms-5": {
+          "event": {
+            "ask": {
+              "aggressor": {
+                "alone": 94,
+                "cleared": 27,
+                "compatible": 94,
+                "partial": 1
+              },
+              "exact": 96,
+              "resting": {
+                "alone": 51,
+                "cleared": 17,
+                "compatible": 55,
+                "partial": 0
+              },
+              "touch": 98
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 114,
+                "cleared": 26,
+                "compatible": 114,
+                "partial": 4
+              },
+              "exact": 115,
+              "resting": {
+                "alone": 55,
+                "cleared": 18,
+                "compatible": 56,
+                "partial": 0
+              },
+              "touch": 117
+            },
+            "prints": 11402
+          },
+          "received": {
+            "ask": {
+              "aggressor": {
+                "alone": 94,
+                "cleared": 26,
+                "compatible": 94,
+                "partial": 1
+              },
+              "exact": 96,
+              "resting": {
+                "alone": 49,
+                "cleared": 17,
+                "compatible": 54,
+                "partial": 0
+              },
+              "touch": 98
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 112,
+                "cleared": 26,
+                "compatible": 113,
+                "partial": 3
+              },
+              "exact": 114,
+              "resting": {
+                "alone": 55,
+                "cleared": 18,
+                "compatible": 56,
+                "partial": 0
+              },
+              "touch": 116
+            },
+            "prints": 11150
+          }
+        },
+        "2000ms-5": {
+          "event": {
+            "ask": {
+              "aggressor": {
+                "alone": 64,
+                "cleared": 10,
+                "compatible": 64,
+                "partial": 1
+              },
+              "exact": 74,
+              "resting": {
+                "alone": 42,
+                "cleared": 12,
+                "compatible": 47,
+                "partial": 2
+              },
+              "touch": 88
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 68,
+                "cleared": 16,
+                "compatible": 72,
+                "partial": 0
+              },
+              "exact": 82,
+              "resting": {
+                "alone": 50,
+                "cleared": 18,
+                "compatible": 50,
+                "partial": 0
+              },
+              "touch": 95
+            },
+            "prints": 11501
+          },
+          "received": {
+            "ask": {
+              "aggressor": {
+                "alone": 63,
+                "cleared": 10,
+                "compatible": 63,
+                "partial": 1
+              },
+              "exact": 73,
+              "resting": {
+                "alone": 41,
+                "cleared": 12,
+                "compatible": 46,
+                "partial": 2
+              },
+              "touch": 87
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 65,
+                "cleared": 16,
+                "compatible": 69,
+                "partial": 0
+              },
+              "exact": 79,
+              "resting": {
+                "alone": 50,
+                "cleared": 18,
+                "compatible": 50,
+                "partial": 0
+              },
+              "touch": 92
+            },
+            "prints": 11152
+          }
+        },
+        "250ms-100": {
+          "event": {
+            "ask": {
+              "aggressor": {
+                "alone": 53,
+                "cleared": 12,
+                "compatible": 89,
+                "partial": 14
+              },
+              "exact": 92,
+              "resting": {
+                "alone": 22,
+                "cleared": 12,
+                "compatible": 55,
+                "partial": 5
+              },
+              "touch": 94
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 56,
+                "cleared": 15,
+                "compatible": 103,
+                "partial": 8
+              },
+              "exact": 107,
+              "resting": {
+                "alone": 29,
+                "cleared": 14,
+                "compatible": 55,
+                "partial": 4
+              },
+              "touch": 111
+            },
+            "prints": 11397
+          },
+          "received": {
+            "ask": {
+              "aggressor": {
+                "alone": 51,
+                "cleared": 12,
+                "compatible": 89,
+                "partial": 13
+              },
+              "exact": 92,
+              "resting": {
+                "alone": 22,
+                "cleared": 12,
+                "compatible": 54,
+                "partial": 5
+              },
+              "touch": 94
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 55,
+                "cleared": 15,
+                "compatible": 102,
+                "partial": 7
+              },
+              "exact": 106,
+              "resting": {
+                "alone": 28,
+                "cleared": 14,
+                "compatible": 55,
+                "partial": 4
+              },
+              "touch": 110
+            },
+            "prints": 11168
+          }
+        },
+        "250ms-5": {
+          "event": {
+            "ask": {
+              "aggressor": {
+                "alone": 88,
+                "cleared": 25,
+                "compatible": 89,
+                "partial": 1
+              },
+              "exact": 92,
+              "resting": {
+                "alone": 51,
+                "cleared": 17,
+                "compatible": 55,
+                "partial": 0
+              },
+              "touch": 94
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 101,
+                "cleared": 21,
+                "compatible": 103,
+                "partial": 2
+              },
+              "exact": 107,
+              "resting": {
+                "alone": 54,
+                "cleared": 18,
+                "compatible": 55,
+                "partial": 0
+              },
+              "touch": 111
+            },
+            "prints": 11397
+          },
+          "received": {
+            "ask": {
+              "aggressor": {
+                "alone": 88,
+                "cleared": 24,
+                "compatible": 89,
+                "partial": 1
+              },
+              "exact": 92,
+              "resting": {
+                "alone": 49,
+                "cleared": 17,
+                "compatible": 54,
+                "partial": 0
+              },
+              "touch": 94
+            },
+            "bid": {
+              "aggressor": {
+                "alone": 99,
+                "cleared": 21,
+                "compatible": 102,
+                "partial": 1
+              },
+              "exact": 106,
+              "resting": {
+                "alone": 54,
+                "cleared": 18,
+                "compatible": 55,
+                "partial": 0
+              },
+              "touch": 110
+            },
+            "prints": 11168
+          }
+        }
+      },
+      "skipped": {
+        "missing": 13
+      },
+      "valid": 131
+    }
+  ],
+  "inputs": {
+    "markets": "5bc119e26a3184968a518b624fb639e4e15d0c0d5f0a9b9ea714c6a4cf76dfd1",
+    "snapshots": "df6614d7b958a2f0a7980c2547359c8ca5b5aa1b2986ba60ce9db46c5ac1a55d",
+    "trades": "33f677d62398c688f8594e25c63efc352d44c36571bc8629d054c3bffa4edff1"
+  },
+  "protocol": "f66b6b1ceab52eea657b7f511a13de987541c7dcc82f8f6c41644ece31a09de4"
+}

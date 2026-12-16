@@ -1,0 +1,3 @@
+# Does a similar turnover shift appear earlier?
+
+After observing four increases in both spot share and spot volume, repeat the exact two-day comparison immediately before each primary interval, shifting the cutoff 48 hours earlier. Require complete candles again. Compare within each asset. The earlier intervals may themselves be affected by the notices. This checks temporal specificity only. Independently recompute the primary statistics from raw CSV positional fields without importing the original engine. Preserve reported volumes to exchange precision. Check that the time-unit conversion aligns both legs at the hourly opening timestamp.

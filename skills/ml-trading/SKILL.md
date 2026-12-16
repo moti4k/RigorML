@@ -78,3 +78,5 @@ Lead with the measured difference, comparison universe, dates, cost and uncertai
 ## Separate execution uncertainty from direction
 
 Use the [queue sensitivity study](../../benchmarks/system/ARENA.md#execution-sensitivity) to vary arrival latency, displayed volume ahead and mark horizon. Keep late events late. Exclude stale observations. Compare adverse moves conditional on a volume proxy. Never interpret a depleted queue proxy as a fill or a markout as realized profit.
+
+See the [observation checks](references/markets.md#observation-checks) when records arrive in bursts, trade signs are uncertain or instruments vanish.
