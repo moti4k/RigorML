@@ -7,3 +7,6 @@ benchmarks/system/auto/fidelity/** text eol=lf
 benchmarks/system/auto/synthesis/** text eol=lf
 ml_system/auto/synthesis.py text eol=lf
 benchmarks/system/auto/horizon/cost/** text eol=lf
+benchmarks/system/auto/interactions/** text eol=lf
+ml_system/auto/interactions.py text eol=lf
+ml_system/auto/adjustment.py text eol=lf

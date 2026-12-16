@@ -56,3 +56,36 @@ python -m rigorml auto synthesize correction.csv query.csv new-proposals --round
 [Six public tasks](benchmarks/system/auto/synthesis/README.md) show how validation can choose different answers. Related approaches include [symbolic regression with PySR](https://arxiv.org/abs/2305.01582), [algorithm evolution in AutoML-Zero](https://proceedings.mlr.press/v119/real20a.html) and [program search with an evaluator in AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/). This small search is an independent implementation. It has not been compared head-to-head with those systems.
 
 [Transfer to forecasting](benchmarks/system/auto/synthesis/temporal/README.md) tests a formula inspired by a materials task. With delayed outcomes, a correction beat its linear control on average while losing to a simple average on most series. Preserve a low-complexity alternative. Recheck which labels were available at model selection as well as fitting.
+
+## Follow a hypothesis into the next window
+
+Use this optional experiment for **one-step numeric forecasts with immediate feedback**. It answers a narrow question. Does the direction of a previous error become more informative when experts disagree in a particular way? For a delayed target, a different loss, an irregular clock or a different hypothesis, design your own availability-aware experiment instead. Do not mix multiple series in a file.
+
+Prepare two chronological CSVs with the same header. Use a consecutive integer tick, the eventual numeric target and at least two finite forecasts issued before seeing that target. Keep a tick with a blank target if no feedback ever arrived. The reader cannot detect leaked forecast inputs. Exclude all other columns.
+
+```csv
+tick,target,seasonal,linear,tree
+101,31,34,32,28
+102,,30,29,30
+103,32,31,28,30
+```
+
+In this example, `past.csv` contains 120 daily rows. Fit on the first 90, including seven for warmup. Search on the remaining 30. Only open `later.csv` after recording the printed receipt separately. Adjust both the fit boundary and the period to the observation process. Keep at least 24 observed fit errors after warmup and five observed errors for selection. Those are numerical minima, with no assurance of useful statistical power.
+
+```bash
+python -m rigorml auto interact propose past.csv plan.json --period 7 --fit-end 90
+python -m rigorml auto interact review past.csv later.csv plan.json review.json --expect PLAN_SHA256
+```
+
+1. **Propose.** The default search tests 30 combinations from [11 principles](benchmarks/system/auto/interactions/README.md#from-analogies-to-operations). Specify `--pair season novelty` to test a single idea. A choice is recorded even when every alternative loses. The ticket also locks a simple competitor and possible adjustments. All outputs are created exclusively.
+2. **Review.** Each prediction can use previous feedback, including earlier realized outcomes in this second window. The proposed change h improves squared error exactly when h(2e − h) is positive, where e is the signed error of the additive model. Inspect the event trace for reversals, overshooting and a few disproportionately influential events. A descriptive win here is insufficient for deployment. Keep the files private. The event trace can reveal original outcomes.
+3. **Revise.** Put all prior rows including the reviewed window in `extended.csv`. For example, with 30 reviewed rows this file now has 150 rows. Lock a reason, a second pair and another window. Keep the original and new receipts. Reusing an earlier window for a linked review or changing its prefix is rejected. This is a local integrity check. An external evaluator is still needed for a blinded claim.
+
+```bash
+python -m rigorml auto interact propose extended.csv next.json --period 7 --fit-end 120 \
+  --pair season spread --after review.json --after-receipt REVIEW_SHA256 \
+  --reason "Test whether current dispersion can replace proximity to recent patterns."
+python -m rigorml auto interact review extended.csv fresh.csv next.json fresh-review.json --expect NEXT_SHA256
+```
+
+For a mechanism outside this vocabulary, pass your own decision-time vectors to [signals](ml_system/auto/interactions.py) as `directions={"innovation": values}` or `states={"backlog": values}`. Use `panel` or `search` on those signals with targets trimmed by the warmup period. Python indices are relative to the trimmed series. Archive the custom code separately or use the [open evaluation path](OPEN.md). The CSV command uses only the built-in operators. Review the [two failed transfer checks](benchmarks/system/auto/interactions/README.md) before borrowing their ideas.

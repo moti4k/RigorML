@@ -1,0 +1,66 @@
+{
+  "nn5": {
+    "period": 7,
+    "title": "NN5 Daily Dataset (with Missing Values)",
+    "source": "https://zenodo.org/records/4656110",
+    "attribution": [
+      "Godahewa, Rakshitha",
+      "Bergmeir, Christoph",
+      "Webb, Geoff",
+      "Hyndman, Rob",
+      "Montero-Manso, Pablo"
+    ],
+    "license": "cc-by-4.0",
+    "file": "nn5_daily_dataset_with_missing_values.zip",
+    "md5": "md5:2529489455b2d9f730fbb3c65d39df88",
+    "sha256": "7022d158f6e49e323f3bd76f48fb18ba78b6d013972a97980af01c56f6f4c74b"
+  },
+  "tourism": {
+    "period": 12,
+    "title": "Tourism Monthly Dataset",
+    "source": "https://zenodo.org/records/4656096",
+    "attribution": [
+      "Godahewa, Rakshitha",
+      "Bergmeir, Christoph",
+      "Webb, Geoff",
+      "Hyndman, Rob",
+      "Montero-Manso, Pablo"
+    ],
+    "license": "cc-by-4.0",
+    "file": "tourism_monthly_dataset.zip",
+    "md5": "md5:7b9a152b2736aff87bb5155f6a650693",
+    "sha256": "6e434ad8a0ef6acb55ebee0e1d1ffe22707ea4e62c05e091326267f3a5b4a93c"
+  },
+  "fred": {
+    "period": 12,
+    "title": "FRED-MD Dataset",
+    "source": "https://zenodo.org/records/4654833",
+    "attribution": [
+      "Godahewa, Rakshitha",
+      "Bergmeir, Christoph",
+      "Webb, Geoff",
+      "Montero-Manso, Pablo",
+      "Hyndman, Rob"
+    ],
+    "license": "cc-by-4.0",
+    "file": "fred_md_dataset.zip",
+    "md5": "md5:339cc7c28d9e6358bd6ed4115f1b166d",
+    "sha256": "305c0edd2b5e97159c6339be4990ea97fdf86772c1edef2a0dfc836bf29f45c3"
+  },
+  "births": {
+    "period": 7,
+    "title": "US Births Dataset",
+    "source": "https://zenodo.org/records/4656049",
+    "attribution": [
+      "Godahewa, Rakshitha",
+      "Bergmeir, Christoph",
+      "Webb, Geoff",
+      "Hyndman, Rob",
+      "Montero-Manso, Pablo"
+    ],
+    "license": "cc-by-4.0",
+    "file": "us_births_dataset.zip",
+    "md5": "md5:6680000cb82f7db6ced6b480bde89410",
+    "sha256": "cca9ebce263e6a8cd7c776c002e01ff1f904d8bce5dd2c8103cbed8bc6f8b391"
+  }
+}

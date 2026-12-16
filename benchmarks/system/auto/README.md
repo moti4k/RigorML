@@ -2,6 +2,8 @@
 
 [Use the runner](../../../AUTO.md) · [Task results](routes.json) · [Quote results](results.json) · [Source census](coverage.json)
 
+[Forecast corrections](interactions/README.md) · Follow a seasonal error hypothesis from 30 candidates through two transfer tests. The trial includes all failures and a record of every paired comparison.
+
 ## Open-ended experiments
 
 [Study 07](OPEN.md) compares a conservative choice, direct selection, original kernel models and mixtures. Its 16 datasets and 48 splits are separate from the seven workflow checks below. [Bring a custom forecast](../../../OPEN.md) or inspect the experiments with `python -m rigorml auto graph`.

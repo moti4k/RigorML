@@ -1,0 +1,50 @@
+{
+  "m1": {
+    "period": 12,
+    "title": "M1 Monthly Dataset",
+    "source": "https://zenodo.org/records/4656159",
+    "attribution": [
+      "Godahewa, Rakshitha",
+      "Bergmeir, Christoph",
+      "Webb, Geoff",
+      "Hyndman, Rob",
+      "Montero-Manso, Pablo"
+    ],
+    "license": "cc-by-4.0",
+    "file": "m1_monthly_dataset.zip",
+    "md5": "md5:c27eadcc5a010341b43099e424504d80",
+    "sha256": "2780e591d1a0e3fb105575b413fcd218d59eac264af045356dbe5f85c9ff470f"
+  },
+  "m4": {
+    "period": 24,
+    "title": "M4 Hourly Dataset",
+    "source": "https://zenodo.org/records/4656589",
+    "attribution": [
+      "Godahewa, Rakshitha",
+      "Bergmeir, Christoph",
+      "Webb, Geoff",
+      "Hyndman, Rob",
+      "Montero-Manso, Pablo"
+    ],
+    "license": "cc-by-4.0",
+    "file": "m4_hourly_dataset.zip",
+    "md5": "md5:3983df90f60db0f4e1f4dc3fca8ef565",
+    "sha256": "18085bd3c34e41cdc07441aa61c5610dac9e916b9489a6a381f8e89fd01c8a66"
+  },
+  "electricity": {
+    "period": 48,
+    "title": "Electricity Demand (Elecdemand) Dataset",
+    "source": "https://zenodo.org/records/4656069",
+    "attribution": [
+      "Godahewa, Rakshitha",
+      "Bergmeir, Christoph",
+      "Webb, Geoff",
+      "Hyndman, Rob",
+      "Montero-Manso, Pablo"
+    ],
+    "license": "cc-by-4.0",
+    "file": "elecdemand_dataset.zip",
+    "md5": "md5:e5422d937e3d3d2885ed8d7a11f1e600",
+    "sha256": "1bec32e9bba6ada6eca5db675a981ce62817e60c909f0be007c0b7927cb5491f"
+  }
+}

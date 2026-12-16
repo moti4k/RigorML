@@ -1,0 +1,11 @@
+Python 3.14.3
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.123s
+
+OK
+0059d81d55e3aed53b54f58925fe6169f7754aa7dd7cb9f982ed93acb6615872
+23efe7eeeded6ba9a1b06f0a184a55c08620012e8e1a027d0b6f5fe9c8a7bdfd
+{"births": {"count": 12, "max_scaled_difference": 6.641190990041759e-16}, "fred": {"count": 1284, "max_scaled_difference": 3.0635371694180844e-14}, "nn5": {"count": 1296, "max_scaled_difference": 8.48526158693389e-15}, "tourism": {"count": 4392, "max_scaled_difference": 8.596415882541507e-15}}
+{"electricity": {"count": 6, "max_scaled_difference": 4.166375322838376e-15}, "m1": {"count": 1914, "max_scaled_difference": 7.879106069055855e-15}, "m4": {"count": 2484, "max_scaled_difference": 7.890609161980023e-14}}
+cleaned

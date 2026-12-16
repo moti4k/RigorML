@@ -95,6 +95,8 @@ Open `.rigorml-runs/first/report.md`. [Seven supported domains and the data chec
 
 Give the agent a deadline, available machines and the smallest gain worth pursuing. [Allocate a campaign](ALLOCATION.md) to protect the release window, reserve a new idea and choose the next fit. [Two studies on 28 additional tables](benchmarks/system/auto/allocation/README.md) kept historical priority experimental.
 
+[Track a forecast hypothesis](DISCOVERY.md#follow-a-hypothesis-into-the-next-window) from its first prediction to later errors. A [seven-dataset study](benchmarks/system/auto/interactions/README.md) shows why even a correction that improved 100 of 108 source series stayed optional.
+
 [Give the solver one open question](DISCOVERY.md) with `auto brief --focus`. Compare [one hour, six hours and a day](ALLOCATION.md#protect-the-first-meaningful-result) before starting a slow branch. On [six regression tasks](benchmarks/system/auto/synthesis/README.md), selecting a correction when supported by validation worked better on average than always using the deepest formula.
 
 [Estimate which pilot to continue](HORIZON.md) and review that forecast after training. On [35 OpenML datasets](benchmarks/system/auto/horizon/lcbench/README.md), adding history helped against a frozen archive. A validation leader remained a strong control.
