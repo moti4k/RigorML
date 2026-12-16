@@ -1,0 +1,27 @@
+{
+  "key": "a54ea545b209d103ea3d949dfad59fbfae0de3779b6ce0fdce621464e116b8a8",
+  "answer": {
+    "q6": "linear,radial,lda"
+  },
+  "receipt": {
+    "engine": "codex",
+    "requested_model": "gpt-6.3-astra",
+    "effort": "high",
+    "prompt": "d53651d866ffeb86e980bc6b695fb7de74dbe5a4bfcd3468e592d3752ef00622",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "usage": [
+      {
+        "input_tokens": 11893,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 282,
+        "reasoning_output_tokens": 259
+      }
+    ],
+    "seconds": 14.051
+  }
+}

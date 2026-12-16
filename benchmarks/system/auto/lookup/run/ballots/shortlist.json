@@ -1,0 +1,34 @@
+{
+  "key": "ae339f03817b548de7d11d62b8e86c25cac53445f1656c5aa555cc2da10da5c5",
+  "answer": {
+    "q0": "s5,s7,s4",
+    "q1": "s2,s0,s3",
+    "q2": "s0,s4,s5",
+    "q3": "s1,s7,s3",
+    "q4": "s1,s7,s5",
+    "q5": "s7,s5,s1",
+    "q6": "s6,s0,s4",
+    "q7": "s1,s5,s4"
+  },
+  "receipt": {
+    "engine": "codex",
+    "requested_model": "gpt-6.3-astra",
+    "effort": "high",
+    "prompt": "710a6d30c30a651b4ea9e3dac2c77cb6d9d7639c5f5bbcdd6a49fab3ac96903d",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "usage": [
+      {
+        "input_tokens": 12864,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 328,
+        "reasoning_output_tokens": 235
+      }
+    ],
+    "seconds": 11.5
+  }
+}

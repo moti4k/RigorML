@@ -1,0 +1,872 @@
+{
+  "bank": {
+    "17": {
+      "profile": {
+        "stats": {
+          "rows": 569.0,
+          "width": 30.0,
+          "minority": 0.37258,
+          "missing": 0.0,
+          "duplicates": 0.0,
+          "discrete": 0.0,
+          "redundant": 0.76667,
+          "separation": 1.64132,
+          "local_excess": 0.41516,
+          "outliers": 0.01236
+        },
+        "traits": [
+          "medium_rows",
+          "high_width",
+          "high_minority",
+          "low_missing",
+          "low_duplicates",
+          "low_discrete",
+          "high_redundant",
+          "high_separation",
+          "high_local_excess",
+          "medium_outliers"
+        ],
+        "text": "medium rows high width high minority low missing low duplicates low discrete high redundant high separation high local excess medium outliers"
+      },
+      "seconds": 0.031001041999843437,
+      "dev": "e3314f713ab4e725e8294f0c7f8b45beed085926a654d8c9bb2384c2909eb7fe",
+      "results": {
+        "linear": {
+          "loss": 0.08502869387397759,
+          "seconds": 0.04209350000019185,
+          "prediction": "479a6c5b464070dec80797e001987d4b7f39c1f4d646a8236543459df923d7a7"
+        },
+        "pairs": {
+          "loss": 0.13883193548603992,
+          "seconds": 0.04956733300059568,
+          "prediction": "a5b03ed14ab08e67f59afaecce69bccc3acc8139832301fd4b44df6b9a1f63c7"
+        },
+        "lda": {
+          "loss": 0.11593789079984987,
+          "seconds": 0.047414417000254616,
+          "prediction": "c5e168f79b33463c1aedfef11f8f02cd334314b2a5ed2bdc976d4eddb3e2bde2"
+        },
+        "local": {
+          "loss": 0.1327826880084756,
+          "seconds": 0.03863366599398432,
+          "prediction": "83c49a7da883365df1b259b545d6848e8c2930599c488678bcb2c674e01d6543"
+        },
+        "radial": {
+          "loss": 0.08080854273505916,
+          "seconds": 0.05437533299846109,
+          "prediction": "bf4c8f0a4841417f1422f392aecb539f050dc0ff85db5ba0f1e805a03d482944"
+        },
+        "extra": {
+          "loss": 0.11882072410748096,
+          "seconds": 0.1491364160028752,
+          "prediction": "4ecb0fdd731996091acbdb6c2b10c888f2467cba8e0253b3b8e9a9d930264d88"
+        },
+        "forest": {
+          "loss": 0.1427301126998663,
+          "seconds": 0.24545695900451392,
+          "prediction": "27341ba04730ff788a051ddc48e3e057aa46d977d9920531e019242644309331"
+        },
+        "boost": {
+          "loss": 0.10271803990850722,
+          "seconds": 0.15382233400305267,
+          "prediction": "e57225e370d589077562f7a74ae9ad19521e54489e0c9c91e7f476be6da402c9"
+        }
+      }
+    },
+    "27": {
+      "profile": {
+        "stats": {
+          "rows": 690.0,
+          "width": 46.0,
+          "minority": 0.44493,
+          "missing": 0.00647,
+          "duplicates": 0.0,
+          "discrete": 0.86957,
+          "redundant": 0.3913,
+          "separation": 1.44963,
+          "local_excess": 0.25654,
+          "outliers": 0.02546
+        },
+        "traits": [
+          "medium_rows",
+          "high_width",
+          "high_minority",
+          "medium_missing",
+          "low_duplicates",
+          "high_discrete",
+          "medium_redundant",
+          "medium_separation",
+          "high_local_excess",
+          "high_outliers"
+        ],
+        "text": "medium rows high width high minority medium missing low duplicates high discrete medium redundant medium separation high local excess high outliers"
+      },
+      "seconds": 0.010874833002162632,
+      "dev": "831998ef5aa7bb29f6c75f2edd76280f22aaff157a43a79d83b33a45ebcad5e1",
+      "results": {
+        "linear": {
+          "loss": 0.36751821690525216,
+          "seconds": 0.05212379199656425,
+          "prediction": "2075682cd75b79e0c4dc534bd0c431f763e6668ef8017470dee736e8412bb423"
+        },
+        "pairs": {
+          "loss": 0.5094466431341905,
+          "seconds": 0.11144362499908311,
+          "prediction": "af250278ff50aab730d730c9f765ffcd86db61efd895a1af49a323929274193a"
+        },
+        "lda": {
+          "loss": 0.4866377715477157,
+          "seconds": 0.05405120799696306,
+          "prediction": "5ccca7915dc1dec54c1d6dc26e83cd55daffc0aea59528c5ae0bf74aa029cf6a"
+        },
+        "local": {
+          "loss": 0.4226225022367074,
+          "seconds": 0.0508321250017616,
+          "prediction": "06a0021e2c550a27a2d38f439a3053f4af8d742028c1f238bcbdc7ee9d135899"
+        },
+        "radial": {
+          "loss": 0.35963581848702575,
+          "seconds": 0.11084583300544182,
+          "prediction": "05fe6f4f26f02c5eff5b3ab3d329277513958f03eb783bc539c038895a4fcca1"
+        },
+        "extra": {
+          "loss": 0.3389395357492463,
+          "seconds": 0.1805001250031637,
+          "prediction": "06d9f06e7736642a393f508fef4a6a1daff8688611ffc121e75fba490bf1f83e"
+        },
+        "forest": {
+          "loss": 0.33777989816496984,
+          "seconds": 0.20790575000137324,
+          "prediction": "c84b224bcae2cc7fe241a992717cde3bee20e0cc8c5b2b2b10ab0c1ca8d3c860"
+        },
+        "boost": {
+          "loss": 0.3475299811545592,
+          "seconds": 0.19830683400505222,
+          "prediction": "0c3222e635f083c1d72a0a52deec89e7a51061bb0a75ce62f7688af3482908d3"
+        }
+      }
+    },
+    "52": {
+      "profile": {
+        "stats": {
+          "rows": 351.0,
+          "width": 34.0,
+          "minority": 0.35897,
+          "missing": 0.0,
+          "duplicates": 0.00285,
+          "discrete": 0.05882,
+          "redundant": 0.05882,
+          "separation": 1.08223,
+          "local_excess": 0.28833,
+          "outliers": 0.00369
+        },
+        "traits": [
+          "low_rows",
+          "high_width",
+          "high_minority",
+          "low_missing",
+          "medium_duplicates",
+          "low_discrete",
+          "low_redundant",
+          "medium_separation",
+          "high_local_excess",
+          "medium_outliers"
+        ],
+        "text": "low rows high width high minority low missing medium duplicates low discrete low redundant medium separation high local excess medium outliers"
+      },
+      "seconds": 0.007359374998486601,
+      "dev": "5bf77124e823ef688cf6ea16841b045292a0fdc353c78a8689fc94d00f460a23",
+      "results": {
+        "linear": {
+          "loss": 0.32102164871465005,
+          "seconds": 0.028029875000356697,
+          "prediction": "b39fcb62ae92fdcda0188a2eba7efa25cd1bafe5cf967061db656952b49c0f0d"
+        },
+        "pairs": {
+          "loss": 0.197957138093897,
+          "seconds": 0.035384583003178705,
+          "prediction": "5e797bb8977dfbef3f0e04848314eaf012d2dc97fed859cac89621e65918d93c"
+        },
+        "lda": {
+          "loss": 0.3805350582397308,
+          "seconds": 0.02861329200095497,
+          "prediction": "de70297bcb85b91ed27666136590001dd5af823f56abe96ba872d4230c77118c"
+        },
+        "local": {
+          "loss": 0.7450861215741177,
+          "seconds": 0.026762665998830926,
+          "prediction": "deea55bc8f340fc90150cfb1606bd5dbedca81a5a00ca0a42e380ee4f18a931f"
+        },
+        "radial": {
+          "loss": 0.15021599368999494,
+          "seconds": 0.037738666003861,
+          "prediction": "a57e4fc50d4737b3840b06361ffaf7d7fd8f26ec82ce8bb35c1f7fe64f3d310f"
+        },
+        "extra": {
+          "loss": 0.20884342598531425,
+          "seconds": 0.12999262499943143,
+          "prediction": "09d9f19697a1e8ca19cee26655f3f3300846d0c4ddec932a557075e443984a13"
+        },
+        "forest": {
+          "loss": 0.20825819908937432,
+          "seconds": 0.21226729100453667,
+          "prediction": "45eb552d97f58bd9db576d9da974816cbfc02a41d5b7c52c6ab7e7e308ed0b6e"
+        },
+        "boost": {
+          "loss": 0.23153705315907525,
+          "seconds": 0.11193604199797846,
+          "prediction": "a18dcba2399d9655e11b0921c88adb5b8893a5cf1064c8a32688f58bad8cca25"
+        }
+      }
+    },
+    "94": {
+      "profile": {
+        "stats": {
+          "rows": 2400.0,
+          "width": 57.0,
+          "minority": 0.39625,
+          "missing": 0.0,
+          "duplicates": 0.06958,
+          "discrete": 0.0,
+          "redundant": 0.08772,
+          "separation": 0.81181,
+          "local_excess": 0.33646,
+          "outliers": 0.01663
+        },
+        "traits": [
+          "high_rows",
+          "high_width",
+          "high_minority",
+          "low_missing",
+          "high_duplicates",
+          "low_discrete",
+          "low_redundant",
+          "medium_separation",
+          "high_local_excess",
+          "medium_outliers"
+        ],
+        "text": "high rows high width high minority low missing high duplicates low discrete low redundant medium separation high local excess medium outliers"
+      },
+      "seconds": 0.03323545799503336,
+      "dev": "5eca1a754750085ad0413c9c62dac9b9190475427ad3b048391363384c7fbf4c",
+      "results": {
+        "linear": {
+          "loss": 0.25104922502983207,
+          "seconds": 0.1306229580004583,
+          "prediction": "6c9662368598c570367f383721099e5e74a1dd79a6217e6eb05c1558fdf335cf"
+        },
+        "pairs": {
+          "loss": 0.2917613578122243,
+          "seconds": 0.6294894580059918,
+          "prediction": "ac8a802a164dd870156afdcd6fe9ac6dbd3ccfc6ca5d9a166d5d9a9ad8c99411"
+        },
+        "lda": {
+          "loss": 0.33816613074435425,
+          "seconds": 0.12874237499636365,
+          "prediction": "b654fadd1448289b5039bf94d87bbeb2eeb63a3dfadd73a25c8b1acc07cfd9e8"
+        },
+        "local": {
+          "loss": 0.31153124808319804,
+          "seconds": 0.1341170419982518,
+          "prediction": "28197507c3ecd3165f52560303262ea6f5802432d5882bad3bbffd4bf8b33bb2"
+        },
+        "radial": {
+          "loss": 0.21779597153966307,
+          "seconds": 0.6093404580024071,
+          "prediction": "de65eaf660bd0463eb634e7d5f322e2fd913566f945e21ebcfdd5836a4b0301c"
+        },
+        "extra": {
+          "loss": 0.21030378131554606,
+          "seconds": 0.40326995799841825,
+          "prediction": "3f55f12e56943264024ae79c4bbb19468c11b2cf4bd715f43b34c07e8392a423"
+        },
+        "forest": {
+          "loss": 0.19222886071486528,
+          "seconds": 0.5397220410013688,
+          "prediction": "8c0966c9be8ac4111a80c250a29e4b7d54310e96304962af590b8e1539506c04"
+        },
+        "boost": {
+          "loss": 0.1432912212648071,
+          "seconds": 0.4840338329959195,
+          "prediction": "8970686854da30a4c8c0bef46e9aa0f130c3d5c4ecc5c4d2c1bf98f788a3a780"
+        }
+      }
+    },
+    "159": {
+      "profile": {
+        "stats": {
+          "rows": 2400.0,
+          "width": 10.0,
+          "minority": 0.34875,
+          "missing": 0.0,
+          "duplicates": 0.0,
+          "discrete": 0.0,
+          "redundant": 0.3,
+          "separation": 0.93939,
+          "local_excess": 0.22491,
+          "outliers": 0.01229
+        },
+        "traits": [
+          "high_rows",
+          "medium_width",
+          "medium_minority",
+          "low_missing",
+          "low_duplicates",
+          "low_discrete",
+          "medium_redundant",
+          "medium_separation",
+          "medium_local_excess",
+          "medium_outliers"
+        ],
+        "text": "high rows medium width medium minority low missing low duplicates low discrete medium redundant medium separation medium local excess medium outliers"
+      },
+      "seconds": 0.04145845799939707,
+      "dev": "4be25392defdac3afc3727b7ba341f570c62df63e49702ac838166947e756d4b",
+      "results": {
+        "linear": {
+          "loss": 0.46776094323613365,
+          "seconds": 0.12210916700132657,
+          "prediction": "906f1e508b895a6d3946637b5d8fe9298dc162e4b5f8862d174621e872b678ff"
+        },
+        "pairs": {
+          "loss": 0.37380550238970117,
+          "seconds": 0.12874866600031964,
+          "prediction": "6a2f0002b1cbee07ac05384c17838022d7a32bb4ccb2fd691ed0b843066e29bd"
+        },
+        "lda": {
+          "loss": 0.4777938279601785,
+          "seconds": 0.11966883299464826,
+          "prediction": "418116e997dc170378c23bc73db4f8a5c92cf53d7cb0b70ced1c91b25763d9eb"
+        },
+        "local": {
+          "loss": 0.514692201075051,
+          "seconds": 0.14163737499620765,
+          "prediction": "b1982d8ef4a9c25403972cbf351c4bb64a2e7ca9a6a8c9c437a7ade9e39d740b"
+        },
+        "radial": {
+          "loss": 0.3515702296976507,
+          "seconds": 0.5099817910013371,
+          "prediction": "898aca42a09a779820c89a54929f25194fe03c73c8219ede816a9279d31e915d"
+        },
+        "extra": {
+          "loss": 0.35410755310244607,
+          "seconds": 0.4025869170000078,
+          "prediction": "7b7bd7392584eec7a3e34eb1367d703651f8c72cabe15ae90473ed1347ec6300"
+        },
+        "forest": {
+          "loss": 0.34364459553521104,
+          "seconds": 0.9498423330005608,
+          "prediction": "067d8fea473cc825a1a61280c9e31c495095afc9ed93d7f801c9db3b51e1f8bd"
+        },
+        "boost": {
+          "loss": 0.3460790294684775,
+          "seconds": 0.28810212499956833,
+          "prediction": "a75ac3d84e4e496cac8962d4ac61c6c4fb59dffa2b9904312a8da145d1f11a55"
+        }
+      }
+    },
+    "176": {
+      "profile": {
+        "stats": {
+          "rows": 748.0,
+          "width": 4.0,
+          "minority": 0.23797,
+          "missing": 0.0,
+          "duplicates": 0.32888,
+          "discrete": 0.0,
+          "redundant": 0.5,
+          "separation": 0.65722,
+          "local_excess": 0.06428,
+          "outliers": 0.01036
+        },
+        "traits": [
+          "medium_rows",
+          "low_width",
+          "medium_minority",
+          "low_missing",
+          "high_duplicates",
+          "low_discrete",
+          "high_redundant",
+          "medium_separation",
+          "low_local_excess",
+          "medium_outliers"
+        ],
+        "text": "medium rows low width medium minority low missing high duplicates low discrete high redundant medium separation low local excess medium outliers"
+      },
+      "seconds": 0.006006208997860085,
+      "dev": "ba2913945c7e9323453554779c3d6ebb35981a119de155422be451d40bf642e5",
+      "results": {
+        "linear": {
+          "loss": 0.48234015062061886,
+          "seconds": 0.03972029100259533,
+          "prediction": "b3684e74e14c62f27deb74c903af86d8e8a7d2891db3e46e13caa8919ad0c5a2"
+        },
+        "pairs": {
+          "loss": 0.480296503496315,
+          "seconds": 0.043017290998250246,
+          "prediction": "f5d6117d7c81ff4ff2b795b700234e0de384497bc63949b4fd3795083d6984c4"
+        },
+        "lda": {
+          "loss": 0.4848829240044326,
+          "seconds": 0.03595816699817078,
+          "prediction": "1121dba5995ee839aa3036d4566c127e7d3e823693eb2fcc9ce5597c2f4adc2c"
+        },
+        "local": {
+          "loss": 0.5640675771092999,
+          "seconds": 0.04026383399468614,
+          "prediction": "ac8292824b39072bfdb0eeb5ca01415e9209e51b5c73241d9969e08d286ced41"
+        },
+        "radial": {
+          "loss": 0.49057999898318116,
+          "seconds": 0.09765179099485977,
+          "prediction": "6d8190943334a1a82c17465bf97358b5001ec4fe3c9a95773ad20040921c4cfe"
+        },
+        "extra": {
+          "loss": 0.4849565864154658,
+          "seconds": 0.17723975000262726,
+          "prediction": "80e4dcb94f3b4e25ea0bc881deedfc98af58fcf74618e89a31809820e7eb0a09"
+        },
+        "forest": {
+          "loss": 0.5110656851104391,
+          "seconds": 0.22132500000589062,
+          "prediction": "7285ef8d8390c9e039a9081702706efeae29899a5e7a1bf8e3a94918b807b7fe"
+        },
+        "boost": {
+          "loss": 0.49592111816150586,
+          "seconds": 0.1169574170053238,
+          "prediction": "1c46db0bb6a16405a81e9ee9963a33e62ad4657790ba26235ff976429de4f85a"
+        }
+      }
+    },
+    "267": {
+      "profile": {
+        "stats": {
+          "rows": 1372.0,
+          "width": 4.0,
+          "minority": 0.44461,
+          "missing": 0.0,
+          "duplicates": 0.01749,
+          "discrete": 0.0,
+          "redundant": 0.0,
+          "separation": 1.45867,
+          "local_excess": 0.49252,
+          "outliers": 0.00656
+        },
+        "traits": [
+          "high_rows",
+          "low_width",
+          "high_minority",
+          "low_missing",
+          "medium_duplicates",
+          "low_discrete",
+          "low_redundant",
+          "medium_separation",
+          "high_local_excess",
+          "medium_outliers"
+        ],
+        "text": "high rows low width high minority low missing medium duplicates low discrete low redundant medium separation high local excess medium outliers"
+      },
+      "seconds": 0.006824374999268912,
+      "dev": "09955db9204229e9188728cc7b02d1ba351e293c0354265ccd55bc431dd13620",
+      "results": {
+        "linear": {
+          "loss": 0.07959890820502408,
+          "seconds": 0.07931900000403402,
+          "prediction": "206593a888f9e458e0004d502dfab4bcab9ff23c189cf5299834418e59b159f1"
+        },
+        "pairs": {
+          "loss": 0.1952256423193774,
+          "seconds": 0.08282079100172268,
+          "prediction": "cf5632d02281a4bb5149a8919e6b7405ce085508723642c20c68993ab632cec6"
+        },
+        "lda": {
+          "loss": 0.06576664658437836,
+          "seconds": 0.08235754199995426,
+          "prediction": "3432d337dca86b3cf9dac645d386f6ee7301a6ad392f9c38e05807cdfbc3f811"
+        },
+        "local": {
+          "loss": 0.01740850276253289,
+          "seconds": 0.08200887499697274,
+          "prediction": "53e4d7e3f9958eef918645426f6d6b276b77278e972c53f3b64445983b1e8a3f"
+        },
+        "radial": {
+          "loss": 0.004358966065849222,
+          "seconds": 0.1035647919998155,
+          "prediction": "d4cfd9bee6652a9cb9429af37b3a1c5b164e2b4d72c1da6c35608a57f3aecfbd"
+        },
+        "extra": {
+          "loss": 0.04049541546604239,
+          "seconds": 0.21313733299757587,
+          "prediction": "ed8d9a363e14705f28622e8ad885f94497c13489335190e4f2acdea55e930969"
+        },
+        "forest": {
+          "loss": 0.042049837608528505,
+          "seconds": 0.30348049999884097,
+          "prediction": "358bc8b738337c968ba60c4aa51cd19d42c21bbb826dbfc90869e1ad0613c614"
+        },
+        "boost": {
+          "loss": 0.02209006595644802,
+          "seconds": 0.15223400000104448,
+          "prediction": "1cb2ffa6b2bec4175f0f6a6d81da9d2fe79b18d45a3ef1014445b02a1da2cac8"
+        }
+      }
+    },
+    "45": {
+      "profile": {
+        "stats": {
+          "rows": 303.0,
+          "width": 13.0,
+          "minority": 0.45875,
+          "missing": 0.00152,
+          "duplicates": 0.0,
+          "discrete": 0.61538,
+          "redundant": 0.0,
+          "separation": 1.04769,
+          "local_excess": 0.26689,
+          "outliers": 0.00228
+        },
+        "traits": [
+          "low_rows",
+          "medium_width",
+          "high_minority",
+          "medium_missing",
+          "low_duplicates",
+          "medium_discrete",
+          "low_redundant",
+          "medium_separation",
+          "high_local_excess",
+          "low_outliers"
+        ],
+        "text": "low rows medium width high minority medium missing low duplicates medium discrete low redundant medium separation high local excess low outliers"
+      },
+      "seconds": 0.005618666997179389,
+      "dev": "a51b9ec580d29d6822fecc28895c498b893e0c2785aff2cf8d37f21abce54181",
+      "results": {
+        "linear": {
+          "loss": 0.3884090891678494,
+          "seconds": 0.023368624999420717,
+          "prediction": "63f01554e5ffa335a10d5831a50a7f32c7b02a565f250fe0c8bc438690fa0b23"
+        },
+        "pairs": {
+          "loss": 0.4617978687320908,
+          "seconds": 0.026708457997301593,
+          "prediction": "a6415fea454f36667e10a5eb5d654cb36c4bc5f35370625f85e0a026c667a1e0"
+        },
+        "lda": {
+          "loss": 0.4222010930473888,
+          "seconds": 0.02591424999991432,
+          "prediction": "2fb20af57c188afa4b224fd9b82021d3a5eb56cc89e0279b25edc7d562265de9"
+        },
+        "local": {
+          "loss": 0.48156384489250914,
+          "seconds": 0.024370999999518972,
+          "prediction": "60d786d3544070f4d89b2165ce388c8e7ee11af558db86dde39fa79117a561de"
+        },
+        "radial": {
+          "loss": 0.43824656549831303,
+          "seconds": 0.03444574999593897,
+          "prediction": "711b0051f5347c047541641a8b151e1ba8e73fcbfffa8c570c2b8f5048275a7c"
+        },
+        "extra": {
+          "loss": 0.41222832314857405,
+          "seconds": 0.1284073749993695,
+          "prediction": "c18bb05223501c202c9a9333ee27560dc1f3881cd947adc4890402d6d52dbd0d"
+        },
+        "forest": {
+          "loss": 0.4086222981686399,
+          "seconds": 0.16024075000314042,
+          "prediction": "15941daef4f6503096afacee209905cb7047ce3ba92e3f9551156a99696399e8"
+        },
+        "boost": {
+          "loss": 0.4227608793702246,
+          "seconds": 0.06842270900233416,
+          "prediction": "551f43a6b9b09aa9e8df56ad8caec9c0f82328ef3ea58cc2ac561e958e1801cd"
+        }
+      }
+    }
+  },
+  "queries": {
+    "43": {
+      "profile": {
+        "stats": {
+          "rows": 228.0,
+          "width": 3.0,
+          "minority": 0.26316,
+          "missing": 0.0,
+          "duplicates": 0.07018,
+          "discrete": 0.0,
+          "redundant": 0.0,
+          "separation": 0.56866,
+          "local_excess": 0.03372,
+          "outliers": 0.00731
+        },
+        "traits": [
+          "low_rows",
+          "low_width",
+          "medium_minority",
+          "low_missing",
+          "high_duplicates",
+          "low_discrete",
+          "low_redundant",
+          "medium_separation",
+          "low_local_excess",
+          "medium_outliers"
+        ],
+        "text": "low rows low width medium minority low missing high duplicates low discrete low redundant medium separation low local excess medium outliers"
+      },
+      "seconds": 0.023257583001395687,
+      "dev": "6b550c03a9ccf9d516b00300022bf8158ffef5be0c17f36926f935f2d54b95c4"
+    },
+    "151": {
+      "profile": {
+        "stats": {
+          "rows": 156.0,
+          "width": 60.0,
+          "minority": 0.44231,
+          "missing": 0.0,
+          "duplicates": 0.0,
+          "discrete": 0.0,
+          "redundant": 0.65,
+          "separation": 0.77659,
+          "local_excess": 0.25745,
+          "outliers": 0.00844
+        },
+        "traits": [
+          "low_rows",
+          "high_width",
+          "high_minority",
+          "low_missing",
+          "low_duplicates",
+          "low_discrete",
+          "high_redundant",
+          "medium_separation",
+          "high_local_excess",
+          "medium_outliers"
+        ],
+        "text": "low rows high width high minority low missing low duplicates low discrete high redundant medium separation high local excess medium outliers"
+      },
+      "seconds": 0.020384374998684507,
+      "dev": "403634e82ca61750e891916b2bc160e397723d7014c0c1a90e2f2c5a0e3a951a"
+    },
+    "372": {
+      "profile": {
+        "stats": {
+          "rows": 1800.0,
+          "width": 8.0,
+          "minority": 0.08278,
+          "missing": 0.0,
+          "duplicates": 0.0,
+          "discrete": 0.0,
+          "redundant": 0.75,
+          "separation": 2.92395,
+          "local_excess": 0.1213,
+          "outliers": 0.0216
+        },
+        "traits": [
+          "high_rows",
+          "medium_width",
+          "low_minority",
+          "low_missing",
+          "low_duplicates",
+          "low_discrete",
+          "high_redundant",
+          "high_separation",
+          "medium_local_excess",
+          "high_outliers"
+        ],
+        "text": "high rows medium width low minority low missing low duplicates low discrete high redundant high separation medium local excess high outliers"
+      },
+      "seconds": 0.1752775830027531,
+      "dev": "f6eda9487a35cb83bf5a4e5bfb8f82dfa664f5ac1d37e326635357a92336dc69"
+    },
+    "327": {
+      "profile": {
+        "stats": {
+          "rows": 1813.0,
+          "width": 30.0,
+          "minority": 0.43243,
+          "missing": 0.0,
+          "duplicates": 0.17816,
+          "discrete": 1.0,
+          "redundant": 0.13333,
+          "separation": 1.40327,
+          "local_excess": 0.32757,
+          "outliers": 0.00438
+        },
+        "traits": [
+          "high_rows",
+          "high_width",
+          "high_minority",
+          "low_missing",
+          "high_duplicates",
+          "high_discrete",
+          "medium_redundant",
+          "medium_separation",
+          "high_local_excess",
+          "medium_outliers"
+        ],
+        "text": "high rows high width high minority low missing high duplicates high discrete medium redundant medium separation high local excess medium outliers"
+      },
+      "seconds": 0.15012750000460073,
+      "dev": "32f382dfe84a74f6af58606a0afea58a84dad01b9f4c000f1d851f890513ba73"
+    },
+    "144": {
+      "profile": {
+        "stats": {
+          "rows": 750.0,
+          "width": 61.0,
+          "minority": 0.29467,
+          "missing": 0.0,
+          "duplicates": 0.0,
+          "discrete": 0.95082,
+          "redundant": 0.09836,
+          "separation": 0.61628,
+          "local_excess": 0.07834,
+          "outliers": 0.02179
+        },
+        "traits": [
+          "medium_rows",
+          "high_width",
+          "medium_minority",
+          "low_missing",
+          "low_duplicates",
+          "high_discrete",
+          "low_redundant",
+          "medium_separation",
+          "low_local_excess",
+          "high_outliers"
+        ],
+        "text": "medium rows high width medium minority low missing low duplicates high discrete low redundant medium separation low local excess high outliers"
+      },
+      "seconds": 0.08147641699906671,
+      "dev": "de2c8194bdc9be8e97eabdcea0593f36869f4c0d5d5603d028223367b348d70a"
+    },
+    "161": {
+      "profile": {
+        "stats": {
+          "rows": 717.0,
+          "width": 5.0,
+          "minority": 0.45467,
+          "missing": 0.03403,
+          "duplicates": 0.33054,
+          "discrete": 0.8,
+          "redundant": 0.0,
+          "separation": 1.11801,
+          "local_excess": 0.22312,
+          "outliers": 0.00837
+        },
+        "traits": [
+          "medium_rows",
+          "low_width",
+          "high_minority",
+          "high_missing",
+          "high_duplicates",
+          "high_discrete",
+          "low_redundant",
+          "medium_separation",
+          "medium_local_excess",
+          "medium_outliers"
+        ],
+        "text": "medium rows low width high minority high missing high duplicates high discrete low redundant medium separation medium local excess medium outliers"
+      },
+      "seconds": 0.04944341700320365,
+      "dev": "690a659711a0c65ddc5b0120c24e05a30b0d9364c8226f35c8defe677d717d54"
+    },
+    "545": {
+      "profile": {
+        "stats": {
+          "rows": 1800.0,
+          "width": 7.0,
+          "minority": 0.42833,
+          "missing": 0.0,
+          "duplicates": 0.0,
+          "discrete": 0.0,
+          "redundant": 0.57143,
+          "separation": 1.66224,
+          "local_excess": 0.37662,
+          "outliers": 0.00159
+        },
+        "traits": [
+          "high_rows",
+          "low_width",
+          "high_minority",
+          "low_missing",
+          "low_duplicates",
+          "low_discrete",
+          "high_redundant",
+          "high_separation",
+          "high_local_excess",
+          "low_outliers"
+        ],
+        "text": "high rows low width high minority low missing low duplicates low discrete high redundant high separation high local excess low outliers"
+      },
+      "seconds": 0.1717601660056971,
+      "dev": "dc994893f646bb5dbb2c0d9b0699081da1ef1838f6770ed68504e10dc7395b7b"
+    },
+    "468": {
+      "profile": {
+        "stats": {
+          "rows": 1801.0,
+          "width": 29.0,
+          "minority": 0.16991,
+          "missing": 0.0,
+          "duplicates": 0.00333,
+          "discrete": 0.62069,
+          "redundant": 0.27586,
+          "separation": 1.35054,
+          "local_excess": 0.08672,
+          "outliers": 0.01867
+        },
+        "traits": [
+          "high_rows",
+          "high_width",
+          "medium_minority",
+          "low_missing",
+          "medium_duplicates",
+          "medium_discrete",
+          "medium_redundant",
+          "medium_separation",
+          "medium_local_excess",
+          "medium_outliers"
+        ],
+        "text": "high rows high width medium minority low missing medium duplicates medium discrete medium redundant medium separation medium local excess medium outliers"
+      },
+      "seconds": 0.18301641699508764,
+      "dev": "74094b836f590e492df592fdc8c9262a2963d9eb242a41ea57ddf871e97f6a54"
+    }
+  },
+  "splits": {
+    "43": {
+      "n": 78,
+      "audit": "11541fb4b66a583f87e247241ae8fa76aeca3767c18c17b4d25643ef786e7dcb"
+    },
+    "151": {
+      "n": 52,
+      "audit": "461dd5f705243c23fef5ad454a4bb288392681cf5db7f771c46481432d549cbb"
+    },
+    "372": {
+      "n": 600,
+      "audit": "a41c626e03dde7d5531e68d638809dc11b7d673c6c50ba954700e88959a501dd"
+    },
+    "327": {
+      "n": 587,
+      "audit": "0b489d716d559bf8df3597594982bc24d05156c86232d88619f081e6c4ff5e5a"
+    },
+    "144": {
+      "n": 250,
+      "audit": "8f225209432b3040831e4fc84bdf469753563ae1ddcbc302378880e0f665cb1d"
+    },
+    "161": {
+      "n": 244,
+      "audit": "0a4dc6891a3f61f20f4903d91530ee6f2d5005b574a843e5263c76d18c737820"
+    },
+    "545": {
+      "n": 600,
+      "audit": "524166fe18550e137c1d5ebec160bf4d3483790a6691874519a483f53746e083"
+    },
+    "468": {
+      "n": 599,
+      "audit": "d52789550259fe24bfdaa8bc323cca75f47c46b0ba436e9d1cac4100641921cf"
+    }
+  }
+}

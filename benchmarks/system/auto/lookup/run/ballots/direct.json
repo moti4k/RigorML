@@ -1,0 +1,34 @@
+{
+  "key": "9a761b442d9f1bf896a1200fa03f681e46ddb64ab262f2e2a44d53a3baaad300",
+  "answer": {
+    "q0": "linear,radial,pairs",
+    "q1": "radial,extra,forest",
+    "q2": "boost,linear,radial",
+    "q3": "boost,forest,extra",
+    "q4": "linear,forest,radial",
+    "q5": "linear,boost,radial",
+    "q6": "radial,boost,linear",
+    "q7": "boost,forest,linear"
+  },
+  "receipt": {
+    "engine": "codex",
+    "requested_model": "gpt-6.3-astra",
+    "effort": "high",
+    "prompt": "d28f6108fe22b2d2e4e6639e91edd915eb122def37fd5607f23d5c8585fd32bd",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "usage": [
+      {
+        "input_tokens": 13521,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 702,
+        "reasoning_output_tokens": 611
+      }
+    ],
+    "seconds": 28.926
+  }
+}

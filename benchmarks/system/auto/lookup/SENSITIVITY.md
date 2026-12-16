@@ -1,0 +1,3 @@
+# Does the agreement after three trials depend on the development split?
+
+Follow-up after inspecting the primary result. Hold the eight audit partitions, fitted audit predictions, profile data, all 11 ballots and method orders fixed. Recompute the three-way development choice on stratified group folds with seeds 3912 and 3922. Reuse 3902 as reported. Change only the inner split. For each reader count switches relative to its original development winner and report mean held-out loss for every seed. Compare hierarchical choices with data-only and direct reading on the same rows. Report all outcomes. These repeated partitions do not create more tasks or establish independent confirmation. Do not select a seed or change any reader.

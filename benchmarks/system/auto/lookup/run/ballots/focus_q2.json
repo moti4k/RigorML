@@ -1,0 +1,27 @@
+{
+  "key": "82767c92e0c6b81745a08aa2c71998db99e312083f7a83c76b52fb118dad238c",
+  "answer": {
+    "q2": "radial,linear,boost"
+  },
+  "receipt": {
+    "engine": "codex",
+    "requested_model": "gpt-6.3-astra",
+    "effort": "high",
+    "prompt": "6a90d8f4a8382cb7572c03db638e50f6bbff47bc22742fbf5cfbe356b1a57e95",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "usage": [
+      {
+        "input_tokens": 11895,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 596,
+        "reasoning_output_tokens": 573
+      }
+    ],
+    "seconds": 24.19
+  }
+}

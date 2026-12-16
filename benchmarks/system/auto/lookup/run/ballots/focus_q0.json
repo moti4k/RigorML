@@ -1,0 +1,27 @@
+{
+  "key": "7e293fb28f3c0056dd11a9eefa96a5aa49379d71558b6aa70a35f9806db8b4cf",
+  "answer": {
+    "q0": "linear,pairs,radial"
+  },
+  "receipt": {
+    "engine": "codex",
+    "requested_model": "gpt-6.3-astra",
+    "effort": "high",
+    "prompt": "b16857c0f636099b998eddc63d29fc2b530811034d33e10e1f57988e51e76d0a",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "usage": [
+      {
+        "input_tokens": 11894,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 120,
+        "reasoning_output_tokens": 97
+      }
+    ],
+    "seconds": 8.541
+  }
+}

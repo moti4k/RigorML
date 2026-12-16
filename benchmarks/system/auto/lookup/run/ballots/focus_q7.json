@@ -1,0 +1,27 @@
+{
+  "key": "c9191cc784c75beb1edf8336eac1f38f1d1e67fbd1423428f8badcc2ff99054a",
+  "answer": {
+    "q7": "boost,forest,linear"
+  },
+  "receipt": {
+    "engine": "codex",
+    "requested_model": "gpt-6.3-astra",
+    "effort": "high",
+    "prompt": "b4f883677a482ebb114fb2bcc7d8469d3647bfb95524ddd25aef06e12b4507c6",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "usage": [
+      {
+        "input_tokens": 11896,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 611,
+        "reasoning_output_tokens": 589
+      }
+    ],
+    "seconds": 22.018
+  }
+}

@@ -74,3 +74,18 @@ python -m benchmarks.system.reader_recall /path/to/bge-m3 /tmp/recall.json --dev
 ```
 
 [Paired experiment runner](reader_transfer.py) · [Review code](../../ml_system/readall.py) · [Original sources](pilot-sources.json). Revision `b662dc6` preserves the Lab implementation used for the paired runs.
+
+## Read in two passes
+
+On [eight held-out classification datasets](auto/lookup/README.md), selecting source reports before reading them gave the lowest mean log loss for a single fit. After three development trials the two-stage and data-only readers chose identical models on every task. For cheap fits, compare a direct attempt with another experiment before spending time on a long review.
+
+The local commands below apply a related idea to the method catalogue. The measured study used eight experiment reports, so its score does not apply directly to this interface. Export the eligible titles and constraints first. Pick any number of cards, including distant analogies. The example numbers illustrate the syntax. Use your own outline to choose the numbers.
+
+```bash
+question="What if ranking differs across sites?"
+python -m rigorml readall "$question" --exclude otto-recommender-system --outline --output outline.json
+python -m rigorml readall "$question" --exclude otto-recommender-system \
+  --focus-from outline.json --pick 11 37 97 --output detail.json
+```
+
+By default both steps work offline. The outline records the query and a digest over the eligible cards, including sources. Keep the same query, seed and exclusions. Expansion rechecks the local catalogue and renumbers the chosen cards in pick order. Keep outlines private when a query contains confidential information. You can reopen more cards or skip the outline and use full reading. Only add `--codex` to an eligible detailed request if the question and selected evidence may be shared with the configured account.

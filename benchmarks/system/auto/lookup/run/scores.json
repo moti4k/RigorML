@@ -1,0 +1,693 @@
+{
+  "lock": "ea387cb6de92cb86761842663d3494015e8e3416acc7694ba1d19a41e638cd54",
+  "tasks": {
+    "43": {
+      "development": {
+        "linear": {
+          "loss": 0.5648691762813447,
+          "seconds": 0.05189395799970953,
+          "prediction": "cd199255aad6385aabcc648e07a6357927779942901d510362622a333265ed85"
+        },
+        "pairs": {
+          "loss": 0.5857019330690548,
+          "seconds": 0.02117862500017509,
+          "prediction": "c79b21cb6788a73cad3b7f0a295e1dd7143907aecef5bda19dba411c8d024183"
+        },
+        "lda": {
+          "loss": 0.5745676719714136,
+          "seconds": 0.02929750000475906,
+          "prediction": "b93aa79c47d4ac473a5fb35c3fe603ed07bd14d40f3b16651aa91b343062d4a2"
+        },
+        "local": {
+          "loss": 0.611652196211626,
+          "seconds": 0.019596040998294484,
+          "prediction": "47b469cd2763a734d440b7fef25068bdd4c119bc3d57e5b99ffb7b58bf5b4ed3"
+        },
+        "radial": {
+          "loss": 0.576879455531496,
+          "seconds": 0.02593508300196845,
+          "prediction": "6ad000fdfa33d373a619ebd1353fa0b3599480c24b173b8697696b4298b2d949"
+        },
+        "extra": {
+          "loss": 0.5538165988694064,
+          "seconds": 0.10928983300254913,
+          "prediction": "4e907e15957821c1c6d32626d9f3a3a8568b800ab87afd5b454d26c4105a5188"
+        },
+        "forest": {
+          "loss": 0.610379263850836,
+          "seconds": 0.14275966699642595,
+          "prediction": "4d2d84458a32f20480cdd31377e3e7576406274d2e836eb5d2712646716cad08"
+        },
+        "boost": {
+          "loss": 0.6550701143651282,
+          "seconds": 0.05272812499606516,
+          "prediction": "f2f711d6ff8e21a783c4560ce143cd28c22cf61bb8845dbd9113616c4b68ac1f"
+        }
+      },
+      "audit": {
+        "linear": {
+          "loss": 0.5139939342769576,
+          "seconds": 0.0029740419995505363,
+          "prediction": "e429673d09d74577c5e4e74b55676923994448b707e7a9c1fada9daba2228905"
+        },
+        "pairs": {
+          "loss": 0.536063177001522,
+          "seconds": 0.003059041999222245,
+          "prediction": "d7cc5ad58cb89950ee97a4406b59bb47ddcd9d830b420b25579cf3205d16f01c"
+        },
+        "lda": {
+          "loss": 0.5081244676777448,
+          "seconds": 0.002973167000163812,
+          "prediction": "7dae7811be58252bdfa3f7e383de3790d103417c2af7b1c9644a7f67822d5de1"
+        },
+        "local": {
+          "loss": 0.6906174369557934,
+          "seconds": 0.002602249995106831,
+          "prediction": "666ba9b6854cc45cf5a1aefa09d83ec14f22a0edda94fdc6a2d395e56f697510"
+        },
+        "radial": {
+          "loss": 0.5498494105831933,
+          "seconds": 0.006607374998566229,
+          "prediction": "830c67d14c50e8fdebe9b988b42f4f0f8301b6d51a5c9005110de6b0b746497a"
+        },
+        "extra": {
+          "loss": 0.5226160038973043,
+          "seconds": 0.03457433300354751,
+          "prediction": "34df9e7bb39f591fe36a010d249ef851a40df8c7f3c5fa1d3bb9e89ecdc1f7d5"
+        },
+        "forest": {
+          "loss": 0.5540320687062226,
+          "seconds": 0.04735600000276463,
+          "prediction": "674c0ea3c97488a5c4bff3f715afbe2113caef0d070476df70d4d2bb1471225e"
+        },
+        "boost": {
+          "loss": 0.5416133256449535,
+          "seconds": 0.01649720800196519,
+          "prediction": "742abe2d10a9e206a61803c45012037c6267e4e44f4f065c65d6f09400c8c679"
+        }
+      }
+    },
+    "151": {
+      "development": {
+        "linear": {
+          "loss": 0.5304975391565623,
+          "seconds": 0.020738625004014466,
+          "prediction": "7fc05c9d199ac066354637f9b894c8ac0d98ba0da12346f8a3b579c40709e704"
+        },
+        "pairs": {
+          "loss": 0.4888797939219839,
+          "seconds": 0.05058133399870712,
+          "prediction": "c1e67a253c7ed3cad456e0f11d5776bcc424729c371322db41b641e5fde6f38a"
+        },
+        "lda": {
+          "loss": 0.6262878754908918,
+          "seconds": 0.0259732089980389,
+          "prediction": "1c1c407d310c63483258adf38e112ce27db4f84975a22e7c2d000bb13debc092"
+        },
+        "local": {
+          "loss": 0.5382513869343543,
+          "seconds": 0.01738900000054855,
+          "prediction": "05357c6465256c8f2b6efecfc6ab01c9411c6cf8566c508ca9a3f84402c4f80e"
+        },
+        "radial": {
+          "loss": 0.3690190198520386,
+          "seconds": 0.03478662499401253,
+          "prediction": "c647d0107d693decb39d95135b9bb1fe872a01652e87fa9a2a975f02507f2e6e"
+        },
+        "extra": {
+          "loss": 0.4475504904516833,
+          "seconds": 0.11922979199880501,
+          "prediction": "004884913a533e1003f3990d41f6da11b5e5a9e0e09043d9860d2684490f6404"
+        },
+        "forest": {
+          "loss": 0.4877098678084066,
+          "seconds": 0.1658627090000664,
+          "prediction": "4fd624fd94814b059471996e389430c56df235d66ea0e422291277b89db89163"
+        },
+        "boost": {
+          "loss": 0.45120204577440076,
+          "seconds": 0.07013441699382383,
+          "prediction": "0357737034e548adead773a35f2adb0ee614f35659a25111ab83d2b78f59f7e7"
+        }
+      },
+      "audit": {
+        "linear": {
+          "loss": 0.5467590677847372,
+          "seconds": 0.0048142910018214025,
+          "prediction": "fd9d1caf454faf7aa2705a7e4e889450b208b39492b14348693a5380f40e9e4e"
+        },
+        "pairs": {
+          "loss": 0.3104240118800841,
+          "seconds": 0.013392458000453189,
+          "prediction": "39092437d4fba7d2819c5efc71324f52afed045aebeee106ab26eb6254557ad4"
+        },
+        "lda": {
+          "loss": 0.49985863053097473,
+          "seconds": 0.004794207998202182,
+          "prediction": "7449da3b49549b64add29e7e16c6ee1514c2058f4860e4ab9f3a007bac8a9b3c"
+        },
+        "local": {
+          "loss": 0.44354696760052725,
+          "seconds": 0.0036557499988703057,
+          "prediction": "ea8eee8dfaabffddf792ef0459a7129163ac49b2fca2458672abb4b3d57f87f6"
+        },
+        "radial": {
+          "loss": 0.2612002822125618,
+          "seconds": 0.007729542005108669,
+          "prediction": "c5f57f075e6de6f5e72d7d2e4b4676d03cde3eacba132cc052f87b52c611b1dc"
+        },
+        "extra": {
+          "loss": 0.39725352816062415,
+          "seconds": 0.04031145900080446,
+          "prediction": "8a1261230ea9a93c37c41d9b266db40e20baa7422ab0d746264af93cdc705af8"
+        },
+        "forest": {
+          "loss": 0.4145380979225898,
+          "seconds": 0.0729981249969569,
+          "prediction": "f0679a6d2490fe7ae37b7f1076df4b95d86d56a09c8e433d415554d3a6cafaf8"
+        },
+        "boost": {
+          "loss": 0.37850833451690036,
+          "seconds": 0.03310779200546676,
+          "prediction": "cab42cd6605c63e3824fb99905c2075e88b75a2b345fedf583cb4557dfe1f798"
+        }
+      }
+    },
+    "372": {
+      "development": {
+        "linear": {
+          "loss": 0.07499243723645498,
+          "seconds": 0.09886854200158268,
+          "prediction": "e6e0390e9694f0fdb6d351671c0b4b8b0b7682d9cb7a294421dd6c1aa986ff36"
+        },
+        "pairs": {
+          "loss": 0.08784720090216826,
+          "seconds": 0.1290771669955575,
+          "prediction": "588e6a6683abefbe856a8780c1f43f716a7bc48491274c6e1376cd3cec5494da"
+        },
+        "lda": {
+          "loss": 0.17221516088432412,
+          "seconds": 0.09959570800128859,
+          "prediction": "2956b3dfdce156c32b29d176872a0fa362e2780215fef28cc59d3d03edbab3ba"
+        },
+        "local": {
+          "loss": 0.12674887764531842,
+          "seconds": 0.15161270899989177,
+          "prediction": "5fe1fd205c61cb9320608b9cd1c3f8b84efbce30afa8e74d2fafcaa3577be966"
+        },
+        "radial": {
+          "loss": 0.08437335594577433,
+          "seconds": 0.2539952919978532,
+          "prediction": "d8373edaae9dfe4d5ccef595ac2770acf7ec470753398251c67e516878d14865"
+        },
+        "extra": {
+          "loss": 0.07372440454200747,
+          "seconds": 0.2562192920013331,
+          "prediction": "5c9f910d6e4dd6c5ccd85f4f9243bacae079ac5acb33b8cc0c4f00e608e46a08"
+        },
+        "forest": {
+          "loss": 0.08022762803394574,
+          "seconds": 0.5795590829948196,
+          "prediction": "0a0a1f968267ee5a46baecacf647f7c0d496271155c9147917626e762898bed9"
+        },
+        "boost": {
+          "loss": 0.07451209207404476,
+          "seconds": 0.22530941700097173,
+          "prediction": "4d842778aa9ffb7bee51cac2c7788ae036c3f79757d84bd792067e475f2bacf8"
+        }
+      },
+      "audit": {
+        "linear": {
+          "loss": 0.08622383559614237,
+          "seconds": 0.005740041000535712,
+          "prediction": "e460430fe10e216bfd15a6523e75d3f14fdc8775cf014b8bde561e6ada8e9ddd"
+        },
+        "pairs": {
+          "loss": 0.10012858458821901,
+          "seconds": 0.009291667003708426,
+          "prediction": "33306b886206834b273dccafbc22a79b708c546950e87f8fe20c594d05776810"
+        },
+        "lda": {
+          "loss": 0.21859965909817816,
+          "seconds": 0.006014749997120816,
+          "prediction": "286483ad8a83a8e53be83a2b49156c8cf65e269f733a6febe2fb788edaf89c60"
+        },
+        "local": {
+          "loss": 0.17542641875468262,
+          "seconds": 0.009186875002342276,
+          "prediction": "e1db49529194ff91f67d637927c30552805eae22f3865023faa64d60f701692b"
+        },
+        "radial": {
+          "loss": 0.08269430658858748,
+          "seconds": 0.04416854099690681,
+          "prediction": "8b63d2e5820e8b5dd9c17927f3fc752482a3435fb63ba762a0575a26468f94f1"
+        },
+        "extra": {
+          "loss": 0.07882108698254257,
+          "seconds": 0.0717544170038309,
+          "prediction": "222052032b9657fd901e348ace74378aa431952bbb775443bea64ab24a7efef6"
+        },
+        "forest": {
+          "loss": 0.08578837397359082,
+          "seconds": 0.22396354099328164,
+          "prediction": "d079be1587193dd1ac312fc52b25b6cbdc1f688def29aeb1e78b2112dd30c0c3"
+        },
+        "boost": {
+          "loss": 0.09388636121170219,
+          "seconds": 0.05327633299748413,
+          "prediction": "d7dbfe957d054fcf3cf6687c36312216db319a0cd851d2207577823f1ba96b41"
+        }
+      }
+    },
+    "327": {
+      "development": {
+        "linear": {
+          "loss": 0.2100021020483741,
+          "seconds": 0.10058095800195588,
+          "prediction": "f45aa5be7c6cfafe6a010c80c98e118210e38b4318b2e7b89ce6eeaae70691f8"
+        },
+        "pairs": {
+          "loss": 0.21867080186267623,
+          "seconds": 0.157939582997642,
+          "prediction": "cf21d895c909bce2782cf012308ea7e37982cf9ae23fcd61d56c4a7cf77d8490"
+        },
+        "lda": {
+          "loss": 0.23836918536306126,
+          "seconds": 0.09686499999952503,
+          "prediction": "f7fa63b7b621f4d1ced7e7f46a3d3a4a4ef36d45e891645fc2ebba8119f3a8e4"
+        },
+        "local": {
+          "loss": 0.30254289714961863,
+          "seconds": 0.11815249999926891,
+          "prediction": "620fb43371fe357940d72d70b5239ad57dabffeb5e1062eed3301e0141f83b92"
+        },
+        "radial": {
+          "loss": 0.2120768644728736,
+          "seconds": 0.3900476249982603,
+          "prediction": "51072e6ea7c341f9bb7c7f2f35580adda620a16ae3f331b0e2341e4b0ca71026"
+        },
+        "extra": {
+          "loss": 0.1973130667487321,
+          "seconds": 0.3130958749970887,
+          "prediction": "2d61f6d2b81f250b48537412cf0ca4b76b25399dc5e7a063d6f0f0dcb05c60cc"
+        },
+        "forest": {
+          "loss": 0.2007143277080578,
+          "seconds": 0.3038871660028235,
+          "prediction": "60ec656a8bf7647a3119e94bb70b98f8e9b9de44a252b18548803e4763f3adf5"
+        },
+        "boost": {
+          "loss": 0.17140759660548688,
+          "seconds": 0.2776222090033116,
+          "prediction": "1fe09551dbe8c929b4d3cd59f00c9d37d3239058b149834865b43016c5e445f4"
+        }
+      },
+      "audit": {
+        "linear": {
+          "loss": 0.17970228517959352,
+          "seconds": 0.007396083994535729,
+          "prediction": "3ea84caaae4d478bb98110d12670797563a983e4a8cd050882c810921988d1f5"
+        },
+        "pairs": {
+          "loss": 0.15345707957571306,
+          "seconds": 0.03515837500162888,
+          "prediction": "0dc5d886bf03c3dc82e74353bcfecb41d7945f278baf9b2d97961baba805b743"
+        },
+        "lda": {
+          "loss": 0.19004939358442668,
+          "seconds": 0.006776417001674417,
+          "prediction": "8bbe6843e7bf739792056f32c20a308f0cf7986625f215bc19a09e71bbedbfa3"
+        },
+        "local": {
+          "loss": 0.2460148150518387,
+          "seconds": 0.009976166998967528,
+          "prediction": "9e74a3fd7e3790b904efe01d4dd99abe5eb678d1dda08cdca1119692e5c1cb84"
+        },
+        "radial": {
+          "loss": 0.14578515854401247,
+          "seconds": 0.1697340409955359,
+          "prediction": "ff80f530d26d3557bd519852ee7e79fcb0d9f41c2f53dc00b560d07b3eedd770"
+        },
+        "extra": {
+          "loss": 0.1585354716719029,
+          "seconds": 0.0949079999991227,
+          "prediction": "94641ace65a0e4074834e7f758e5b7295deb189942f0ebe63c90907bd60a92ef"
+        },
+        "forest": {
+          "loss": 0.16412785234966837,
+          "seconds": 0.09171891700680135,
+          "prediction": "473b91cf0891e474595e69ecabe46fbe0a02e84cdd781146abdc31b04f56d408"
+        },
+        "boost": {
+          "loss": 0.12317909257922276,
+          "seconds": 0.07996079199801898,
+          "prediction": "0bbbdb2229554db3a754632966fb33a1769f433b83bb4518f5715fc085b58a55"
+        }
+      }
+    },
+    "144": {
+      "development": {
+        "linear": {
+          "loss": 0.5346164467352291,
+          "seconds": 0.06438308399810921,
+          "prediction": "77972762ae7ebbaa8e72f4db19243ac6f7ac12a9e4f8ed039ce11fce746ea2f5"
+        },
+        "pairs": {
+          "loss": 0.6959764904923713,
+          "seconds": 0.171191290995921,
+          "prediction": "0a390129afe1bbf3b5358dc9e24744ebf3701a688956e998437b8608a7c4db18"
+        },
+        "lda": {
+          "loss": 0.5335301088202131,
+          "seconds": 0.06163108399778139,
+          "prediction": "482b0cfcc81a615d8a477bb3495d512c0748a363140bb33b39ab582acf4d9ab5"
+        },
+        "local": {
+          "loss": 0.5851773483202087,
+          "seconds": 0.060846792002848815,
+          "prediction": "d47fb7ddd4f1948e1e7490bdf7646557b029c391329f3bea0340e771baaca61a"
+        },
+        "radial": {
+          "loss": 0.523792108176108,
+          "seconds": 0.2035834159978549,
+          "prediction": "506122b1b102609009f46874f83db468ac42f1f4c3a79e8706e818ac19c3c1b6"
+        },
+        "extra": {
+          "loss": 0.5320129630512024,
+          "seconds": 0.24505725000199163,
+          "prediction": "89ebf9e6cc47e68f8ede49a489b6912ffb7113d227ae58f9046627344c15d35c"
+        },
+        "forest": {
+          "loss": 0.511072153438191,
+          "seconds": 0.25592254199727904,
+          "prediction": "50c684ffd5d9d432c7c138d567a5ff05a83aae130d745a4fafcce6875a59c0a4"
+        },
+        "boost": {
+          "loss": 0.5664944090979475,
+          "seconds": 0.3036485830016318,
+          "prediction": "d17d98c3e84fd39fb94f0015f1097df3e7536c56a5dbaa2d72e804cd56cd1a6a"
+        }
+      },
+      "audit": {
+        "linear": {
+          "loss": 0.5117588570968132,
+          "seconds": 0.009846957997069694,
+          "prediction": "fefbef266c742e8449388dab0a1242c55733c6746c03b1cd53e0ac78212fce0a"
+        },
+        "pairs": {
+          "loss": 0.6903174320647618,
+          "seconds": 0.06438912499288563,
+          "prediction": "bea6f72f14b394563cee93ea0fea70d1096ddbcbbd2db7e80d733d03b4dee8cb"
+        },
+        "lda": {
+          "loss": 0.5089545208915655,
+          "seconds": 0.012982291998923756,
+          "prediction": "f7ef792b6483a04c531d3a5dce2b52329d94e0b5f096c6095b53e270e880a9a9"
+        },
+        "local": {
+          "loss": 0.5449827089100456,
+          "seconds": 0.009295584000938106,
+          "prediction": "d375ca136dfc7250d235112e100b9cd97a97a8196221a20d6bd7e3ee832e48fd"
+        },
+        "radial": {
+          "loss": 0.4877957566153218,
+          "seconds": 0.11165058299957309,
+          "prediction": "95331be320d74ff38d3bf3bcaf0d84c0c300aad1931517dfe58521defb810914"
+        },
+        "extra": {
+          "loss": 0.4680059795365736,
+          "seconds": 0.07413133400405059,
+          "prediction": "35c060671082b54c741ef11b4c419b0bb1413088bf987d7a5254b5de8dd66dd1"
+        },
+        "forest": {
+          "loss": 0.46386195910572403,
+          "seconds": 0.09335162500065053,
+          "prediction": "b4bd398efbbaa37c8a622b822cac8c082442775cc89ef7daa1e52e8f8686280c"
+        },
+        "boost": {
+          "loss": 0.4914889143671576,
+          "seconds": 0.09171908399730455,
+          "prediction": "27164e407c1ce92a6c3b5827cd18a0602e4390eac7bb4b7f710f7f2a7f4f5872"
+        }
+      }
+    },
+    "161": {
+      "development": {
+        "linear": {
+          "loss": 0.42354429675691896,
+          "seconds": 0.03240887499850942,
+          "prediction": "a3342c465fccef02cb8dc4aca6082cf40a76f4185580a7c79c9a2043016df7db"
+        },
+        "pairs": {
+          "loss": 0.420969791747614,
+          "seconds": 0.03916291600035038,
+          "prediction": "8beafe85a501daa6e4587ec0c68b8a6be18e679039e7fcb9dcd882d780e184ab"
+        },
+        "lda": {
+          "loss": 0.44962758266471187,
+          "seconds": 0.04100341600133106,
+          "prediction": "9f1456def9bd63f5b1d0b3d508f8879c684b787da1f80b08cbad28675131729f"
+        },
+        "local": {
+          "loss": 0.6834034521322329,
+          "seconds": 0.03702783299377188,
+          "prediction": "bfbd1f6818848eaefb1775295fb68ac35201dd87d3f78289f735a49369bbd4cd"
+        },
+        "radial": {
+          "loss": 0.4346934289134945,
+          "seconds": 0.08019824999792036,
+          "prediction": "e34adb95cfe35cfa7557490dc505a96c8f4bb660472e8996f7bf4fa550518b31"
+        },
+        "extra": {
+          "loss": 0.41414378542969743,
+          "seconds": 0.14661579099629307,
+          "prediction": "147980fd29e4fad4b9d55b37daa5e064a81c062f6081524fd5f4c9bb781088a8"
+        },
+        "forest": {
+          "loss": 0.4252490596850686,
+          "seconds": 0.17475258400372695,
+          "prediction": "2b77b8cd10d81299db5d9d5b5226ee1298f4b9a459a62796a76616c019d90a2c"
+        },
+        "boost": {
+          "loss": 0.4286201258780287,
+          "seconds": 0.10332854199805297,
+          "prediction": "42c67ad87e9510b690878d62c24c9962fc5ba3ac85366ad1539508429dc31ca3"
+        }
+      },
+      "audit": {
+        "linear": {
+          "loss": 0.4074034352348937,
+          "seconds": 0.003543334001733456,
+          "prediction": "fe5e69831b217f7f57dd9635652ba4994ebea7a2652c3682e9a655fb81c6bd93"
+        },
+        "pairs": {
+          "loss": 0.41700747426101303,
+          "seconds": 0.004118041004403494,
+          "prediction": "06d83c0cbb628bb9a375221a167381271d6506fd9837708d53a2b54dbafa6f4a"
+        },
+        "lda": {
+          "loss": 0.4157266761387989,
+          "seconds": 0.0032932920003077015,
+          "prediction": "65119484044a4c39944c743996484cd420a65b8e995b4291b67e6fa62b5859c4"
+        },
+        "local": {
+          "loss": 0.8242685068023031,
+          "seconds": 0.004066791996592656,
+          "prediction": "ceec86bf2fd32cfe65264a4fcb0e2d12045745a3c224f32f426d5322a5bd3b32"
+        },
+        "radial": {
+          "loss": 0.44440343972757335,
+          "seconds": 0.037256042000080924,
+          "prediction": "4ea0cc51ace03e298476db8b8a92d73ffb3dd3bd7472ae09b9ceefd24dcad8ec"
+        },
+        "extra": {
+          "loss": 0.41721961437374244,
+          "seconds": 0.047333791000710335,
+          "prediction": "3f9d49eb34925b05a540a11b447d65f445de1afbef8b467c06b6142f8b22424f"
+        },
+        "forest": {
+          "loss": 0.44452567259598796,
+          "seconds": 0.06816845900175394,
+          "prediction": "981c742ff486a64ad34992213f4912b07c4989c6c94519eff0a73326b83ffbc7"
+        },
+        "boost": {
+          "loss": 0.4734633808173353,
+          "seconds": 0.03186858299886808,
+          "prediction": "75e36dc96829cdc1f46bba1a931b4092769eb5c69fd70ac3a9925d5ea6132681"
+        }
+      }
+    },
+    "545": {
+      "development": {
+        "linear": {
+          "loss": 0.19775177907672556,
+          "seconds": 0.09908695800550049,
+          "prediction": "7d57cd27ca2bdc825216025fffb10cb6fb8ace0801ee6da5e60c66f18337cd6d"
+        },
+        "pairs": {
+          "loss": 0.20925306737200508,
+          "seconds": 0.10027779200026998,
+          "prediction": "5402af979b5c9d889488a92239981e6aea1422bf1d96d1ade13dc772fbe03432"
+        },
+        "lda": {
+          "loss": 0.20032148519438275,
+          "seconds": 0.0973500000036438,
+          "prediction": "4bd255e9d65cf9f136009518de1db596c017b9cb98027684f9407f9b105891ff"
+        },
+        "local": {
+          "loss": 0.27680022778513186,
+          "seconds": 0.1020969170058379,
+          "prediction": "c363e93a9ea822c6d9645677fe7d86a455d8c334d71496049245adb1f40c2f66"
+        },
+        "radial": {
+          "loss": 0.22978935352753999,
+          "seconds": 0.24351966699759942,
+          "prediction": "6b50d97a1f7823daf80d759cd25aa723629d658308c651f11bd29f48c361df0c"
+        },
+        "extra": {
+          "loss": 0.20654244037739444,
+          "seconds": 0.26511225000285776,
+          "prediction": "cdd6f35718b453c3164e294d1a1be185bd8d7d475d946c6486007f13f7f5f89c"
+        },
+        "forest": {
+          "loss": 0.23888728891640834,
+          "seconds": 0.423308541001461,
+          "prediction": "2703111acd63b5f04a11fa896159fda4de9d8bb023329429de427a710238fc8c"
+        },
+        "boost": {
+          "loss": 0.23360194039298302,
+          "seconds": 0.21041654200234916,
+          "prediction": "78609227eea0099d0d6880f52dc1e8a8f9e456a3bffb32587f68f5c2415663b4"
+        }
+      },
+      "audit": {
+        "linear": {
+          "loss": 0.17396197559621182,
+          "seconds": 0.005134917002578732,
+          "prediction": "d5b2ce91bbfb52fbf1818111e60b7367af6bc10320812284940aef95217f8c7d"
+        },
+        "pairs": {
+          "loss": 0.18634349714659373,
+          "seconds": 0.006004000002576504,
+          "prediction": "1f21703ee55d771979c8301f9ab78b3039c6f574e361109960377bbf603ba49f"
+        },
+        "lda": {
+          "loss": 0.1751717647019797,
+          "seconds": 0.004666000000725035,
+          "prediction": "b1fb71d8a35ad81c7881278507c04af44dcf1d05e253312e9b50de5336694559"
+        },
+        "local": {
+          "loss": 0.3131303600778267,
+          "seconds": 0.0069345000010798685,
+          "prediction": "e5f42ff73d36ae4411091094e100886d9565c5e8887d8f7b39ad9423797c615d"
+        },
+        "radial": {
+          "loss": 0.20641438940602413,
+          "seconds": 0.0864657089987304,
+          "prediction": "e2c9981d9d6ac1a6343a6e64683c0bd260ffee883d02e8eb1fd077870b11dcdd"
+        },
+        "extra": {
+          "loss": 0.18642384139438406,
+          "seconds": 0.07332341700384859,
+          "prediction": "1154be7e4f135a0e8a36d01b259724e9b1f2ef7b42c392b07f9e5fd16f414fdd"
+        },
+        "forest": {
+          "loss": 0.18638814076417415,
+          "seconds": 0.1570528340016608,
+          "prediction": "acd3402713dec04b2870e8581d6f0a385811bad36025e31dd6287122cd00042e"
+        },
+        "boost": {
+          "loss": 0.17977352573077957,
+          "seconds": 0.04396187499514781,
+          "prediction": "beb9d08c9771497eb7a94e986ee5624fb266703ea76fd340da6635a6678cf998"
+        }
+      }
+    },
+    "468": {
+      "development": {
+        "linear": {
+          "loss": 0.30421014939997953,
+          "seconds": 0.10868495800241362,
+          "prediction": "25b7e3cbe6f1b4893bd6c011b4841a360408f580a2c0e30510b34f1bf165ec9a"
+        },
+        "pairs": {
+          "loss": 0.3551741331345302,
+          "seconds": 0.15550729099777527,
+          "prediction": "a0f7b037031614ce32a50b32266af1e89a5a74f693de8ed8cb9ae4dafa879da5"
+        },
+        "lda": {
+          "loss": 0.3320551849218077,
+          "seconds": 0.10179049999715062,
+          "prediction": "b0c4b79bad20f497916c99f03775f0398c23ff63971056848e1753ac4539f7d9"
+        },
+        "local": {
+          "loss": 0.43246071686692944,
+          "seconds": 0.11277291699661873,
+          "prediction": "609e2e78fe8d0e1aee3c5d1c3fd91827a25755ef5d30d5dcf9d357c65ce38d4f"
+        },
+        "radial": {
+          "loss": 0.32090479376528497,
+          "seconds": 0.3954887090003467,
+          "prediction": "762b43e755994021f183cff211ce8f312d7a0fa01670857b8320931e04f3f0b4"
+        },
+        "extra": {
+          "loss": 0.2898283857648394,
+          "seconds": 0.3132766669950797,
+          "prediction": "a2d4e8de1804ca619964f16a0620b4004a9259c0df0e5b394c47682de36f3863"
+        },
+        "forest": {
+          "loss": 0.2552373465428721,
+          "seconds": 0.39869179199740756,
+          "prediction": "7afd2c6480bd6510c427a235ea979bece5c9d6dad374f302c0f1334b0c8dc875"
+        },
+        "boost": {
+          "loss": 0.25623379222201204,
+          "seconds": 0.290678208002646,
+          "prediction": "08c5a256e2489717a127aa9f9721628414f677568b4d533275b5440b351278e1"
+        }
+      },
+      "audit": {
+        "linear": {
+          "loss": 0.31857149416702446,
+          "seconds": 0.011720208996848669,
+          "prediction": "222811d3877dead56ac004e91722a79127d5cde0654088dc7871bc693f13de88"
+        },
+        "pairs": {
+          "loss": 0.38218291555252853,
+          "seconds": 0.03886783300549723,
+          "prediction": "ab83fa137e4e4921754c9225abc43a9715a8595bd3d8f858cdc778a01e91192c"
+        },
+        "lda": {
+          "loss": 0.3316985312594127,
+          "seconds": 0.009106792000238784,
+          "prediction": "169a9f068c569672d712a28393b2e438bf2d732d971d45b2fdc89f974c94cabf"
+        },
+        "local": {
+          "loss": 0.4838157911688028,
+          "seconds": 0.012009916994429659,
+          "prediction": "e0152bede64701656c6ea3af2ed177b47294077b6dd31c5798950e0ff18c31ad"
+        },
+        "radial": {
+          "loss": 0.3169983475260625,
+          "seconds": 0.1949991660003434,
+          "prediction": "ef597a385c0ad6c7d3433ab6b3b04631cd8306e78dc0fb0232619d3193f3c88a"
+        },
+        "extra": {
+          "loss": 0.3035417925582331,
+          "seconds": 0.09760925000591669,
+          "prediction": "4ea66e8ee16f6b90f2b13c84b268e90e3f0b7dad86899e795ffd459c5119440f"
+        },
+        "forest": {
+          "loss": 0.25372940032359087,
+          "seconds": 0.14060991699807346,
+          "prediction": "a719525055b5a83257ea3c9c3a6b83f132f2df94f96c8311a7c3cae40b8d7aa3"
+        },
+        "boost": {
+          "loss": 0.2595506467122685,
+          "seconds": 0.08317979200364789,
+          "prediction": "e9d6d3c71713113fbf0596ef07458250350f5cfb2aa1acad1b458dcc1f3a94b2"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "docs": [
+    "medium rows high width high minority low missing low duplicates low discrete high redundant high separation high local excess medium outliers",
+    "medium rows high width high minority medium missing low duplicates high discrete medium redundant medium separation high local excess high outliers",
+    "low rows high width high minority low missing medium duplicates low discrete low redundant medium separation high local excess medium outliers",
+    "high rows high width high minority low missing high duplicates low discrete low redundant medium separation high local excess medium outliers",
+    "high rows medium width medium minority low missing low duplicates low discrete medium redundant medium separation medium local excess medium outliers",
+    "medium rows low width medium minority low missing high duplicates low discrete high redundant medium separation low local excess medium outliers",
+    "high rows low width high minority low missing medium duplicates low discrete low redundant medium separation high local excess medium outliers",
+    "low rows medium width high minority medium missing low duplicates medium discrete low redundant medium separation high local excess low outliers"
+  ],
+  "queries": [
+    "low rows low width medium minority low missing high duplicates low discrete low redundant medium separation low local excess medium outliers",
+    "low rows high width high minority low missing low duplicates low discrete high redundant medium separation high local excess medium outliers",
+    "high rows medium width low minority low missing low duplicates low discrete high redundant high separation medium local excess high outliers",
+    "high rows high width high minority low missing high duplicates high discrete medium redundant medium separation high local excess medium outliers",
+    "medium rows high width medium minority low missing low duplicates high discrete low redundant medium separation low local excess high outliers",
+    "medium rows low width high minority high missing high duplicates high discrete low redundant medium separation medium local excess medium outliers",
+    "high rows low width high minority low missing low duplicates low discrete high redundant high separation high local excess low outliers",
+    "high rows high width medium minority low missing medium duplicates medium discrete medium redundant medium separation medium local excess medium outliers"
+  ],
+  "tfidf": [
+    [
+      5,
+      6,
+      2,
+      3,
+      4,
+      7,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      3,
+      6,
+      5,
+      7,
+      1,
+      4
+    ],
+    [
+      0,
+      4,
+      3,
+      6,
+      1,
+      5,
+      2,
+      7
+    ],
+    [
+      3,
+      1,
+      0,
+      2,
+      6,
+      4,
+      5,
+      7
+    ],
+    [
+      1,
+      5,
+      2,
+      3,
+      0,
+      6,
+      4,
+      7
+    ],
+    [
+      3,
+      6,
+      5,
+      1,
+      2,
+      4,
+      0,
+      7
+    ],
+    [
+      0,
+      6,
+      3,
+      2,
+      5,
+      7,
+      1,
+      4
+    ],
+    [
+      4,
+      2,
+      6,
+      5,
+      1,
+      7,
+      3,
+      0
+    ]
+  ],
+  "bm25": [
+    [
+      2,
+      6,
+      5,
+      7,
+      0,
+      3,
+      1,
+      4
+    ],
+    [
+      2,
+      6,
+      5,
+      7,
+      0,
+      3,
+      1,
+      4
+    ],
+    [
+      2,
+      6,
+      5,
+      7,
+      0,
+      3,
+      1,
+      4
+    ],
+    [
+      2,
+      6,
+      5,
+      7,
+      0,
+      3,
+      1,
+      4
+    ],
+    [
+      2,
+      6,
+      5,
+      7,
+      0,
+      3,
+      1,
+      4
+    ],
+    [
+      2,
+      6,
+      5,
+      7,
+      0,
+      3,
+      1,
+      4
+    ],
+    [
+      0,
+      3,
+      2,
+      6,
+      5,
+      7,
+      1,
+      4
+    ],
+    [
+      2,
+      6,
+      5,
+      7,
+      0,
+      3,
+      1,
+      4
+    ]
+  ]
+}

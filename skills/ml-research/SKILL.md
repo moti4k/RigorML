@@ -62,6 +62,8 @@ For tabular data, follow the [investigation workflow](../../benchmarks/system/IN
 
 When the eligible catalogue fits the context, compare reading every card against a shortlist. Export with `python -m rigorml readall "question" --exclude SLUG --output reading.json`. Give the reader just the request and instructions. Check cited sources and unmet requirements after decoding. Keep abstention possible. Use neural pruning only after verifying candidate recall on representative tasks. A ranking improvement still needs a downstream comparison at the same fit budget. See the [reading experiment](../../benchmarks/system/READERS.md).
 
+When a full packet is too large, scan all permitted titles and prerequisites with `python -m rigorml readall "question" --exclude SLUG --outline --output outline.json`. Repeat the query and exclusions with `--focus-from outline.json --pick 11 37 97` using your chosen numbers. Include plausible cross-domain analogies and widen the selection as needed. Keep this optional. Compare the cost of more reading against another informative trial. Preserve a data-only proposal and check whether advice actually changed predictions.
+
 For an independent idea, translate a distant mechanism into an exact operator with a measurable signature, availability time, a failure condition and an ablation that removes only that operator. In Lab use `--analogy` on A and consider `--read-all` on B with an explicit hosted engine. Preserve A's separation from external ideas. Prior exposure and a plausible analogy do not establish novelty.
 
 ## Convert a source into an experiment

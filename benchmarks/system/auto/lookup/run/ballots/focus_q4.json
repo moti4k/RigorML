@@ -1,0 +1,27 @@
+{
+  "key": "e0c992a004a1a4278ec93ae57d6c9b28370a306c83c06f45ae1e0afad2005c0c",
+  "answer": {
+    "q4": "forest,extra,radial"
+  },
+  "receipt": {
+    "engine": "codex",
+    "requested_model": "gpt-6.3-astra",
+    "effort": "high",
+    "prompt": "b5d4cf58b87b4a63711b27398001ded1f9b91c8d29b044ef387fb31405e049e9",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "usage": [
+      {
+        "input_tokens": 11895,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 156,
+        "reasoning_output_tokens": 133
+      }
+    ],
+    "seconds": 10.733
+  }
+}

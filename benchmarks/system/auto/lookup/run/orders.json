@@ -1,0 +1,1179 @@
+{
+  "code": {
+    "PROTOCOL.md": "8c5a07c2422007641588f6686a6b77ffdb9d7dab16db5e94774ec20b8c0916c7",
+    "tasks.py": "5aff90e1e89693b60f93567ab4461ced53d51605dd1b48e50676f92d96211ba2",
+    "prepare.py": "1b540fb04d88b5bfda7c1a59e299e1c4e24bb532791e99bd665e0e43c05e5589",
+    "sources.json": "4cc22d0660b6dc3dda9fbe30aa324c12a31ce70f8642a16a6e59fdcfe298e9cc",
+    "readers.py": "2be60f888407d399cbb4a94bf99d0e351f4a28bae7ee0b402170c1d79105770c",
+    "similarity.py": "fe1573f3ca8404f386f57f22eaa8c1ab47e384490a806cfe15cc2e78d4a4ff92",
+    "neural.py": "9d4bbd37c2c3e062059bca0f9815c45d3266402b63c7c8fa67260c08116bc823",
+    "freeze.py": "9fa287c17f0464f755f0d57cbce8759d049e7961d79fa26cd75f9a5dc5c28db8",
+    "evaluate.py": "39d5d45842cd109e9ca93df2bbcf5d867a000ad8c1f0b50a7f011996e4dacb56",
+    "trial_reader.py": "82adb935029433de482b2b085617b57839a506676a580bb213683f64e88fac34"
+  },
+  "bank": "a3f6a2f1ebee4c1d1fb730cde8809875fadc1bde320d7e67e4c3aaa2b00b1977",
+  "gpu": "34d0ea19f674d885edc3978248307d934e8f46bf336876847d9748975746f67a",
+  "ballots": {
+    "data_only.json": "e7da9600d58ba4424fa26c12ddae64e235c78f2d99636cdf45a693f0173578f5",
+    "direct.json": "91b606c585dc5b919b71d7ffca71e602b068f68e4dd29e62b26951706d98c765",
+    "focus_q0.json": "217e8a2f0664f0b3497a075a8f718fc21d5393d6a616e2b595ad3649e94d3514",
+    "focus_q1.json": "64fb3b8e8810bc0e6435e23ca1aae81767f05bd030cb2ec484d6a34113ab75ca",
+    "focus_q2.json": "0b9770ec4cc45091eb1002825ba0a708c15f281c7b19234af72426142acdb323",
+    "focus_q3.json": "2b6dc3b36456e84b0e554cb36f89db7bea91554f1117a268da91bf1e47d0d6ef",
+    "focus_q4.json": "ff102dffd8eb03493f14c01c3b5463b46b21a9f17140e7a85292c0e6929a04ad",
+    "focus_q5.json": "3938e034458073f6614116e6cc22b0f963794d663bbb5d256c2e5367b9171d99",
+    "focus_q6.json": "14016d5aee5215ac60c6aa078046c0781a8d40e1aba6ab43a71dc0db22241d99",
+    "focus_q7.json": "1769e05db6eaded471294b4dccd05c2d466d3a7cccac1f0cba827d2bfb9388ed",
+    "shortlist.json": "c782a4026809249d86c60f4d130767d879f0a07e7644a0da0c3e36baad11da04"
+  },
+  "orders": {
+    "linear": {
+      "43": [
+        "linear"
+      ],
+      "151": [
+        "linear"
+      ],
+      "372": [
+        "linear"
+      ],
+      "327": [
+        "linear"
+      ],
+      "144": [
+        "linear"
+      ],
+      "161": [
+        "linear"
+      ],
+      "545": [
+        "linear"
+      ],
+      "468": [
+        "linear"
+      ]
+    },
+    "global": {
+      "43": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "151": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "372": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "327": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "144": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "161": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "545": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "468": [
+        "radial",
+        "boost",
+        "extra"
+      ]
+    },
+    "graph": {
+      "43": [
+        "pairs",
+        "radial",
+        "extra"
+      ],
+      "151": [
+        "radial",
+        "linear",
+        "extra"
+      ],
+      "372": [
+        "radial",
+        "boost",
+        "forest"
+      ],
+      "327": [
+        "forest",
+        "boost",
+        "extra"
+      ],
+      "144": [
+        "forest",
+        "extra",
+        "boost"
+      ],
+      "161": [
+        "forest",
+        "extra",
+        "boost"
+      ],
+      "545": [
+        "radial",
+        "linear",
+        "boost"
+      ],
+      "468": [
+        "radial",
+        "forest",
+        "boost"
+      ]
+    },
+    "learned": {
+      "43": [
+        "pairs",
+        "radial",
+        "extra"
+      ],
+      "151": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "372": [
+        "linear",
+        "radial",
+        "boost"
+      ],
+      "327": [
+        "forest",
+        "extra",
+        "radial"
+      ],
+      "144": [
+        "forest",
+        "extra",
+        "radial"
+      ],
+      "161": [
+        "linear",
+        "extra",
+        "forest"
+      ],
+      "545": [
+        "radial",
+        "boost",
+        "linear"
+      ],
+      "468": [
+        "extra",
+        "forest",
+        "radial"
+      ]
+    },
+    "dense": {
+      "43": [
+        "linear",
+        "pairs",
+        "extra"
+      ],
+      "151": [
+        "radial",
+        "boost",
+        "forest"
+      ],
+      "372": [
+        "boost",
+        "radial",
+        "extra"
+      ],
+      "327": [
+        "boost",
+        "forest",
+        "radial"
+      ],
+      "144": [
+        "linear",
+        "extra",
+        "forest"
+      ],
+      "161": [
+        "forest",
+        "extra",
+        "boost"
+      ],
+      "545": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "468": [
+        "forest",
+        "extra",
+        "boost"
+      ]
+    },
+    "fusion": {
+      "43": [
+        "radial",
+        "pairs",
+        "extra"
+      ],
+      "151": [
+        "radial",
+        "boost",
+        "forest"
+      ],
+      "372": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "327": [
+        "radial",
+        "boost",
+        "forest"
+      ],
+      "144": [
+        "radial",
+        "extra",
+        "pairs"
+      ],
+      "161": [
+        "radial",
+        "extra",
+        "boost"
+      ],
+      "545": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "468": [
+        "radial",
+        "forest",
+        "boost"
+      ]
+    },
+    "cross": {
+      "43": [
+        "linear",
+        "extra",
+        "radial"
+      ],
+      "151": [
+        "radial",
+        "boost",
+        "forest"
+      ],
+      "372": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "327": [
+        "boost",
+        "radial",
+        "extra"
+      ],
+      "144": [
+        "linear",
+        "extra",
+        "radial"
+      ],
+      "161": [
+        "radial",
+        "pairs",
+        "extra"
+      ],
+      "545": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "468": [
+        "forest",
+        "radial",
+        "boost"
+      ]
+    },
+    "tfidf": {
+      "43": [
+        "radial",
+        "pairs",
+        "extra"
+      ],
+      "151": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "372": [
+        "boost",
+        "radial",
+        "forest"
+      ],
+      "327": [
+        "boost",
+        "radial",
+        "extra"
+      ],
+      "144": [
+        "radial",
+        "extra",
+        "pairs"
+      ],
+      "161": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "545": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "468": [
+        "radial",
+        "forest",
+        "boost"
+      ]
+    },
+    "bm25": {
+      "43": [
+        "radial",
+        "pairs",
+        "extra"
+      ],
+      "151": [
+        "radial",
+        "pairs",
+        "extra"
+      ],
+      "372": [
+        "radial",
+        "pairs",
+        "extra"
+      ],
+      "327": [
+        "radial",
+        "pairs",
+        "extra"
+      ],
+      "144": [
+        "radial",
+        "pairs",
+        "extra"
+      ],
+      "161": [
+        "radial",
+        "pairs",
+        "extra"
+      ],
+      "545": [
+        "radial",
+        "boost",
+        "extra"
+      ],
+      "468": [
+        "radial",
+        "pairs",
+        "extra"
+      ]
+    },
+    "data_only": {
+      "43": [
+        "linear",
+        "pairs",
+        "radial"
+      ],
+      "151": [
+        "radial",
+        "pairs",
+        "extra"
+      ],
+      "372": [
+        "boost",
+        "linear",
+        "pairs"
+      ],
+      "327": [
+        "boost",
+        "pairs",
+        "radial"
+      ],
+      "144": [
+        "lda",
+        "forest",
+        "linear"
+      ],
+      "161": [
+        "pairs",
+        "radial",
+        "boost"
+      ],
+      "545": [
+        "linear",
+        "pairs",
+        "lda"
+      ],
+      "468": [
+        "boost",
+        "linear",
+        "forest"
+      ]
+    },
+    "direct": {
+      "43": [
+        "linear",
+        "radial",
+        "pairs"
+      ],
+      "151": [
+        "radial",
+        "extra",
+        "forest"
+      ],
+      "372": [
+        "boost",
+        "linear",
+        "radial"
+      ],
+      "327": [
+        "boost",
+        "forest",
+        "extra"
+      ],
+      "144": [
+        "linear",
+        "forest",
+        "radial"
+      ],
+      "161": [
+        "linear",
+        "boost",
+        "radial"
+      ],
+      "545": [
+        "radial",
+        "boost",
+        "linear"
+      ],
+      "468": [
+        "boost",
+        "forest",
+        "linear"
+      ]
+    },
+    "hierarchy": {
+      "43": [
+        "linear",
+        "pairs",
+        "radial"
+      ],
+      "151": [
+        "radial",
+        "extra",
+        "forest"
+      ],
+      "372": [
+        "radial",
+        "linear",
+        "boost"
+      ],
+      "327": [
+        "boost",
+        "forest",
+        "extra"
+      ],
+      "144": [
+        "forest",
+        "extra",
+        "radial"
+      ],
+      "161": [
+        "pairs",
+        "radial",
+        "boost"
+      ],
+      "545": [
+        "linear",
+        "radial",
+        "lda"
+      ],
+      "468": [
+        "boost",
+        "forest",
+        "linear"
+      ]
+    }
+  },
+  "trace": {
+    "global": {
+      "43": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "151": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "372": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "327": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "144": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "161": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "545": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "468": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      }
+    },
+    "graph": {
+      "43": {
+        "sources": [
+          "176",
+          "52",
+          "94"
+        ],
+        "fallback": false
+      },
+      "151": {
+        "sources": [
+          "17",
+          "52",
+          "45"
+        ],
+        "fallback": false
+      },
+      "372": {
+        "sources": [
+          "159",
+          "17",
+          "27"
+        ],
+        "fallback": false
+      },
+      "327": {
+        "sources": [
+          "27",
+          "94",
+          "159"
+        ],
+        "fallback": false
+      },
+      "144": {
+        "sources": [
+          "27",
+          "176",
+          "159"
+        ],
+        "fallback": false
+      },
+      "161": {
+        "sources": [
+          "27",
+          "176",
+          "159"
+        ],
+        "fallback": false
+      },
+      "545": {
+        "sources": [
+          "17",
+          "45",
+          "267"
+        ],
+        "fallback": false
+      },
+      "468": {
+        "sources": [
+          "159",
+          "267",
+          "52"
+        ],
+        "fallback": false
+      }
+    },
+    "learned": {
+      "43": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "151": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "372": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "327": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "144": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "161": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "545": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      },
+      "468": {
+        "sources": [
+          "17",
+          "27",
+          "52",
+          "94",
+          "159",
+          "176",
+          "267",
+          "45"
+        ],
+        "fallback": false
+      }
+    },
+    "dense": {
+      "43": {
+        "sources": [
+          "176",
+          "52",
+          "45"
+        ],
+        "fallback": false
+      },
+      "151": {
+        "sources": [
+          "94",
+          "52",
+          "267"
+        ],
+        "fallback": false
+      },
+      "372": {
+        "sources": [
+          "17",
+          "94",
+          "27"
+        ],
+        "fallback": false
+      },
+      "327": {
+        "sources": [
+          "94",
+          "27",
+          "267"
+        ],
+        "fallback": false
+      },
+      "144": {
+        "sources": [
+          "27",
+          "176",
+          "45"
+        ],
+        "fallback": false
+      },
+      "161": {
+        "sources": [
+          "27",
+          "176",
+          "159"
+        ],
+        "fallback": false
+      },
+      "545": {
+        "sources": [
+          "94",
+          "17",
+          "52"
+        ],
+        "fallback": false
+      },
+      "468": {
+        "sources": [
+          "159",
+          "27",
+          "176"
+        ],
+        "fallback": false
+      }
+    },
+    "fusion": {
+      "43": {
+        "sources": [
+          "176",
+          "52",
+          "267"
+        ],
+        "fallback": false
+      },
+      "151": {
+        "sources": [
+          "52",
+          "267",
+          "94"
+        ],
+        "fallback": false
+      },
+      "372": {
+        "sources": [
+          "17",
+          "267",
+          "94"
+        ],
+        "fallback": false
+      },
+      "327": {
+        "sources": [
+          "94",
+          "52",
+          "267"
+        ],
+        "fallback": false
+      },
+      "144": {
+        "sources": [
+          "176",
+          "27",
+          "52"
+        ],
+        "fallback": false
+      },
+      "161": {
+        "sources": [
+          "176",
+          "267",
+          "27"
+        ],
+        "fallback": false
+      },
+      "545": {
+        "sources": [
+          "17",
+          "94",
+          "267"
+        ],
+        "fallback": false
+      },
+      "468": {
+        "sources": [
+          "52",
+          "159",
+          "267"
+        ],
+        "fallback": false
+      }
+    },
+    "cross": {
+      "43": {
+        "sources": [
+          "176",
+          "45",
+          "267"
+        ],
+        "fallback": false
+      },
+      "151": {
+        "sources": [
+          "52",
+          "267",
+          "94"
+        ],
+        "fallback": false
+      },
+      "372": {
+        "sources": [
+          "17",
+          "27",
+          "267"
+        ],
+        "fallback": false
+      },
+      "327": {
+        "sources": [
+          "94",
+          "27",
+          "17"
+        ],
+        "fallback": false
+      },
+      "144": {
+        "sources": [
+          "27",
+          "17",
+          "45"
+        ],
+        "fallback": false
+      },
+      "161": {
+        "sources": [
+          "176",
+          "267",
+          "52"
+        ],
+        "fallback": false
+      },
+      "545": {
+        "sources": [
+          "267",
+          "94",
+          "17"
+        ],
+        "fallback": false
+      },
+      "468": {
+        "sources": [
+          "27",
+          "159",
+          "267"
+        ],
+        "fallback": false
+      }
+    },
+    "tfidf": {
+      "43": {
+        "sources": [
+          "176",
+          "267",
+          "52"
+        ],
+        "fallback": false
+      },
+      "151": {
+        "sources": [
+          "17",
+          "52",
+          "94"
+        ],
+        "fallback": false
+      },
+      "372": {
+        "sources": [
+          "17",
+          "159",
+          "94"
+        ],
+        "fallback": false
+      },
+      "327": {
+        "sources": [
+          "94",
+          "27",
+          "17"
+        ],
+        "fallback": false
+      },
+      "144": {
+        "sources": [
+          "27",
+          "176",
+          "52"
+        ],
+        "fallback": false
+      },
+      "161": {
+        "sources": [
+          "94",
+          "267",
+          "176"
+        ],
+        "fallback": false
+      },
+      "545": {
+        "sources": [
+          "17",
+          "267",
+          "94"
+        ],
+        "fallback": false
+      },
+      "468": {
+        "sources": [
+          "159",
+          "52",
+          "267"
+        ],
+        "fallback": false
+      }
+    },
+    "bm25": {
+      "43": {
+        "sources": [
+          "52",
+          "267",
+          "176"
+        ],
+        "fallback": false
+      },
+      "151": {
+        "sources": [
+          "52",
+          "267",
+          "176"
+        ],
+        "fallback": false
+      },
+      "372": {
+        "sources": [
+          "52",
+          "267",
+          "176"
+        ],
+        "fallback": false
+      },
+      "327": {
+        "sources": [
+          "52",
+          "267",
+          "176"
+        ],
+        "fallback": false
+      },
+      "144": {
+        "sources": [
+          "52",
+          "267",
+          "176"
+        ],
+        "fallback": false
+      },
+      "161": {
+        "sources": [
+          "52",
+          "267",
+          "176"
+        ],
+        "fallback": false
+      },
+      "545": {
+        "sources": [
+          "17",
+          "94",
+          "52"
+        ],
+        "fallback": false
+      },
+      "468": {
+        "sources": [
+          "52",
+          "267",
+          "176"
+        ],
+        "fallback": false
+      }
+    }
+  },
+  "usage": {
+    "linear": {
+      "seconds": 0
+    },
+    "global": {
+      "seconds": 0.0003297500006738119
+    },
+    "graph": {
+      "seconds": 0.0002791660008369945
+    },
+    "learned": {
+      "seconds": 0.029795458001899533
+    },
+    "dense": {
+      "seconds": 4.411338635611173
+    },
+    "fusion": {
+      "seconds": 4.415330178606382
+    },
+    "cross": {
+      "seconds": 7.724102091895475
+    },
+    "tfidf": {
+      "seconds": 0.0037097919994266704
+    },
+    "bm25": {
+      "seconds": 0.0006390419948729686
+    },
+    "data_only": {
+      "calls": 1,
+      "seconds": 71.724,
+      "input_tokens": 12108,
+      "output_tokens": 2101,
+      "cached_input_tokens": 0
+    },
+    "direct": {
+      "calls": 1,
+      "seconds": 28.926,
+      "input_tokens": 13521,
+      "output_tokens": 702,
+      "cached_input_tokens": 0
+    },
+    "hierarchy": {
+      "calls": 9,
+      "seconds": 151.618,
+      "input_tokens": 108034,
+      "output_tokens": 3352,
+      "cached_input_tokens": 0
+    }
+  }
+}

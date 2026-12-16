@@ -1,0 +1,27 @@
+{
+  "key": "f2772a021dba06e142e00f7e4e59108b785afb0ecd959e86dcc7ec0d8ef0fbd9",
+  "answer": {
+    "q5": "pairs,radial,boost"
+  },
+  "receipt": {
+    "engine": "codex",
+    "requested_model": "gpt-6.3-astra",
+    "effort": "high",
+    "prompt": "1d139751212bddd5e13c9aa6b669fd57bf68266ac3c4a06b34c1cbf476ea7e96",
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "usage": [
+      {
+        "input_tokens": 11899,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1073,
+        "reasoning_output_tokens": 1050
+      }
+    ],
+    "seconds": 42.715
+  }
+}
