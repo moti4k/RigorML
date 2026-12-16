@@ -1,0 +1,1343 @@
+{
+  "cases": {
+    "dc-2012-06-01": {
+      "follow_up": {
+        "calibration": {
+          "all": {
+            "bias": 1.86055182699478,
+            "extreme_rate": 0.0976882923191648,
+            "n": 1341,
+            "variance": 12808.316870388999
+          },
+          "between": 791.5911424112686,
+          "high": {
+            "bias": -83.28787878787878,
+            "extreme_rate": 0.24242424242424243,
+            "n": 132,
+            "variance": 32599.5080348944
+          },
+          "high_fraction": 0.09843400447427293,
+          "rest": {
+            "bias": 11.157154673283706,
+            "extreme_rate": 0.08188585607940446,
+            "n": 1209,
+            "variance": 9769.474061713876
+          },
+          "within": 12016.72572797773
+        },
+        "check": {
+          "all": {
+            "bias": 1.1066849816849818,
+            "conditioned": {
+              "coverage": 0.9143772893772893,
+              "mean_width": 304.1373626373626,
+              "score": 473.22161172161174
+            },
+            "extreme_rate": 0.0815018315018315,
+            "fixed": {
+              "coverage": 0.9184981684981685,
+              "mean_width": 318.0,
+              "score": 471.6904761904762
+            },
+            "n": 2184,
+            "rolling": {
+              "coverage": 0.9152930402930403,
+              "mean_width": 305.7362637362637,
+              "score": 468.6208791208791
+            },
+            "variance": 8654.470761171826
+          },
+          "between": 172.24567610340426,
+          "high": {
+            "bias": -37.24017467248908,
+            "conditioned": {
+              "coverage": 0.9213973799126638,
+              "mean_width": 478.3580786026201,
+              "score": 648.7510917030568
+            },
+            "extreme_rate": 0.14847161572052403,
+            "fixed": {
+              "coverage": 0.851528384279476,
+              "mean_width": 318.0,
+              "score": 590.4890829694323
+            },
+            "n": 229,
+            "rolling": {
+              "coverage": 0.8471615720524017,
+              "mean_width": 305.75545851528386,
+              "score": 590.7336244541485
+            },
+            "variance": 14273.632272458572
+          },
+          "high_fraction": 0.10485347985347986,
+          "rest": {
+            "bias": 5.59846547314578,
+            "conditioned": {
+              "coverage": 0.9135549872122762,
+              "mean_width": 283.7299232736573,
+              "score": 452.6608695652174
+            },
+            "extreme_rate": 0.07365728900255754,
+            "fixed": {
+              "coverage": 0.9263427109974425,
+              "mean_width": 318.0,
+              "score": 457.7749360613811
+            },
+            "n": 1955,
+            "rolling": {
+              "coverage": 0.9232736572890026,
+              "mean_width": 305.7340153452685,
+              "score": 454.31713554987215
+            },
+            "variance": 7803.845419640113
+          },
+          "within": 8482.225085068421
+        },
+        "conditioning": {
+          "fallback_rows": 0,
+          "minimum_rows": 40,
+          "score_reduction": {
+            "block": 7,
+            "comparisons": 4,
+            "draws": 5000,
+            "mean": -4.6007326007326,
+            "nominal_mass": 0.9875,
+            "percentiles": [
+              -23.809529532967034,
+              9.989995421245425
+            ],
+            "seed": 4101
+          }
+        },
+        "delay": 1,
+        "fixed_radius": 159.0,
+        "scope": "Historical audit. Coverage and block percentiles can change under shift.",
+        "score_reduction": {
+          "block": 7,
+          "comparisons": 4,
+          "draws": 5000,
+          "mean": 3.06959706959707,
+          "nominal_mass": 0.9875,
+          "percentiles": [
+            -5.050389194139194,
+            12.003353937728946
+          ],
+          "seed": 4101
+        },
+        "start": 56,
+        "thresholds": {
+          "absolute_error": 159.0,
+          "prediction": 590.0
+        },
+        "window": 56
+      },
+      "missing_calibration": 3,
+      "missing_check": 0,
+      "one_more_day": {
+        "calibration": {
+          "all": {
+            "bias": 1.463173880030372,
+            "extreme_rate": 0.09946848899012908,
+            "n": 1317,
+            "variance": 13009.089949835368
+          },
+          "between": 825.2217279652401,
+          "high": {
+            "bias": -85.71317829457364,
+            "extreme_rate": 0.24806201550387597,
+            "n": 129,
+            "variance": 33094.111531758914
+          },
+          "high_fraction": 0.0979498861047836,
+          "rest": {
+            "bias": 10.929292929292929,
+            "extreme_rate": 0.08333333333333333,
+            "n": 1188,
+            "variance": 9913.311498826652
+          },
+          "within": 12183.86822187013
+        },
+        "check": {
+          "all": {
+            "bias": 1.1066849816849818,
+            "extreme_rate": 0.0815018315018315,
+            "fixed": {
+              "coverage": 0.9212454212454212,
+              "mean_width": 324.0,
+              "score": 472.82783882783883
+            },
+            "n": 2184,
+            "rolling": {
+              "coverage": 0.9061355311355311,
+              "mean_width": 291.4945054945055,
+              "score": 476.7875457875458
+            },
+            "variance": 8654.470761171826
+          },
+          "between": 172.24567610340426,
+          "high": {
+            "bias": -37.24017467248908,
+            "extreme_rate": 0.14847161572052403,
+            "fixed": {
+              "coverage": 0.851528384279476,
+              "mean_width": 324.0,
+              "score": 587.5807860262008
+            },
+            "n": 229,
+            "rolling": {
+              "coverage": 0.8253275109170306,
+              "mean_width": 293.4759825327511,
+              "score": 618.8908296943231
+            },
+            "variance": 14273.632272458572
+          },
+          "high_fraction": 0.10485347985347986,
+          "rest": {
+            "bias": 5.59846547314578,
+            "extreme_rate": 0.07365728900255754,
+            "fixed": {
+              "coverage": 0.9294117647058824,
+              "mean_width": 324.0,
+              "score": 459.386189258312
+            },
+            "n": 1955,
+            "rolling": {
+              "coverage": 0.9156010230179028,
+              "mean_width": 291.2624040920716,
+              "score": 460.14219948849103
+            },
+            "variance": 7803.845419640113
+          },
+          "within": 8482.225085068421
+        },
+        "delay": 2,
+        "fixed_radius": 162.0,
+        "scope": "Historical audit. Coverage and block percentiles can change under shift.",
+        "score_reduction": {
+          "block": 7,
+          "comparisons": 4,
+          "draws": 5000,
+          "mean": -3.95970695970696,
+          "nominal_mass": 0.9875,
+          "percentiles": [
+            -16.830608974358974,
+            7.356524725274742
+          ],
+          "seed": 4101
+        },
+        "start": 56,
+        "thresholds": {
+          "absolute_error": 159.0,
+          "prediction": 590.0
+        },
+        "window": 28
+      },
+      "passes": false,
+      "primary": {
+        "calibration": {
+          "all": {
+            "bias": 1.86055182699478,
+            "extreme_rate": 0.0976882923191648,
+            "n": 1341,
+            "variance": 12808.316870388999
+          },
+          "between": 791.5911424112686,
+          "high": {
+            "bias": -83.28787878787878,
+            "extreme_rate": 0.24242424242424243,
+            "n": 132,
+            "variance": 32599.5080348944
+          },
+          "high_fraction": 0.09843400447427293,
+          "rest": {
+            "bias": 11.157154673283706,
+            "extreme_rate": 0.08188585607940446,
+            "n": 1209,
+            "variance": 9769.474061713876
+          },
+          "within": 12016.72572797773
+        },
+        "check": {
+          "all": {
+            "bias": 1.1066849816849818,
+            "extreme_rate": 0.0815018315018315,
+            "fixed": {
+              "coverage": 0.9184981684981685,
+              "mean_width": 318.0,
+              "score": 471.6904761904762
+            },
+            "n": 2184,
+            "rolling": {
+              "coverage": 0.9052197802197802,
+              "mean_width": 290.65934065934067,
+              "score": 475.8974358974359
+            },
+            "variance": 8654.470761171826
+          },
+          "between": 172.24567610340426,
+          "high": {
+            "bias": -37.24017467248908,
+            "extreme_rate": 0.14847161572052403,
+            "fixed": {
+              "coverage": 0.851528384279476,
+              "mean_width": 318.0,
+              "score": 590.4890829694323
+            },
+            "n": 229,
+            "rolling": {
+              "coverage": 0.8253275109170306,
+              "mean_width": 291.9301310043668,
+              "score": 620.5764192139738
+            },
+            "variance": 14273.632272458572
+          },
+          "high_fraction": 0.10485347985347986,
+          "rest": {
+            "bias": 5.59846547314578,
+            "extreme_rate": 0.07365728900255754,
+            "fixed": {
+              "coverage": 0.9263427109974425,
+              "mean_width": 318.0,
+              "score": 457.7749360613811
+            },
+            "n": 1955,
+            "rolling": {
+              "coverage": 0.9145780051150895,
+              "mean_width": 290.51048593350384,
+              "score": 458.9503836317136
+            },
+            "variance": 7803.845419640113
+          },
+          "within": 8482.225085068421
+        },
+        "delay": 1,
+        "fixed_radius": 159.0,
+        "scope": "Historical audit. Coverage and block percentiles can change under shift.",
+        "score_reduction": {
+          "block": 7,
+          "comparisons": 4,
+          "draws": 5000,
+          "mean": -4.206959706959707,
+          "nominal_mass": 0.9875,
+          "percentiles": [
+            -15.802163461538463,
+            6.6529532967032985
+          ],
+          "seed": 4101
+        },
+        "start": 56,
+        "thresholds": {
+          "absolute_error": 159.0,
+          "prediction": 590.0
+        },
+        "window": 28
+      }
+    },
+    "dc-2012-09-01": {
+      "follow_up": {
+        "calibration": {
+          "all": {
+            "bias": 3.027529761904762,
+            "extreme_rate": 0.09970238095238096,
+            "n": 1344,
+            "variance": 7637.519331397923
+          },
+          "between": 44.16078657755098,
+          "high": {
+            "bias": -16.85925925925926,
+            "extreme_rate": 0.14074074074074075,
+            "n": 135,
+            "variance": 11728.53574759945
+          },
+          "high_fraction": 0.10044642857142858,
+          "rest": {
+            "bias": 5.248138957816377,
+            "extreme_rate": 0.09511993382961124,
+            "n": 1209,
+            "variance": 7131.614192152733
+          },
+          "within": 7593.358544820372
+        },
+        "check": {
+          "all": {
+            "bias": -7.455666192508298,
+            "conditioned": {
+              "coverage": 0.869606448553817,
+              "mean_width": 299.1882408724514,
+              "score": 602.801327643433
+            },
+            "extreme_rate": 0.15789473684210525,
+            "fixed": {
+              "coverage": 0.8421052631578947,
+              "mean_width": 268.0,
+              "score": 628.7491702228544
+            },
+            "n": 2109,
+            "rolling": {
+              "coverage": 0.871977240398293,
+              "mean_width": 306.7425320056899,
+              "score": 607.9374110953058
+            },
+            "variance": 13827.062638591275
+          },
+          "between": 568.641033262211,
+          "high": {
+            "bias": -76.28761061946902,
+            "conditioned": {
+              "coverage": 0.8451327433628318,
+              "mean_width": 397.0973451327434,
+              "score": 912.8495575221239
+            },
+            "extreme_rate": 0.26548672566371684,
+            "fixed": {
+              "coverage": 0.7345132743362832,
+              "mean_width": 268.0,
+              "score": 1089.858407079646
+            },
+            "n": 226,
+            "rolling": {
+              "coverage": 0.7610619469026548,
+              "mean_width": 297.27433628318585,
+              "score": 1024.6194690265486
+            },
+            "variance": 25927.709315529803
+          },
+          "high_fraction": 0.10715979137031768,
+          "rest": {
+            "bias": 0.8056293149229952,
+            "conditioned": {
+              "coverage": 0.8725438130642592,
+              "mean_width": 287.4370685077005,
+              "score": 565.5889537971323
+            },
+            "extreme_rate": 0.1449814126394052,
+            "fixed": {
+              "coverage": 0.8550185873605948,
+              "mean_width": 268.0,
+              "score": 573.4062665958577
+            },
+            "n": 1883,
+            "rolling": {
+              "coverage": 0.8852894317578333,
+              "mean_width": 307.87891662241105,
+              "score": 557.926712692512
+            },
+            "variance": 11737.837950254521
+          },
+          "within": 13258.421605329066
+        },
+        "conditioning": {
+          "fallback_rows": 0,
+          "minimum_rows": 40,
+          "score_reduction": {
+            "block": 7,
+            "comparisons": 4,
+            "draws": 5000,
+            "mean": 5.136083451872926,
+            "nominal_mass": 0.9875,
+            "percentiles": [
+              -9.563389351530622,
+              25.015559219660645
+            ],
+            "seed": 4101
+          }
+        },
+        "delay": 1,
+        "fixed_radius": 134.0,
+        "scope": "Historical audit. Coverage and block percentiles can change under shift.",
+        "score_reduction": {
+          "block": 7,
+          "comparisons": 4,
+          "draws": 5000,
+          "mean": 20.8117591275486,
+          "nominal_mass": 0.9875,
+          "percentiles": [
+            -1.353508109050289,
+            52.060271887053425
+          ],
+          "seed": 4101
+        },
+        "start": 56,
+        "thresholds": {
+          "absolute_error": 133.0,
+          "prediction": 606.4000000000001
+        },
+        "window": 56
+      },
+      "missing_calibration": 0,
+      "missing_check": 75,
+      "one_more_day": {
+        "calibration": {
+          "all": {
+            "bias": 3.2583333333333333,
+            "extreme_rate": 0.09924242424242424,
+            "n": 1320,
+            "variance": 7675.690082070706
+          },
+          "between": 32.775625000000005,
+          "high": {
+            "bias": -13.916666666666666,
+            "extreme_rate": 0.12878787878787878,
+            "n": 132,
+            "variance": 11508.470328282827
+          },
+          "high_fraction": 0.1,
+          "rest": {
+            "bias": 5.166666666666667,
+            "extreme_rate": 0.09595959595959595,
+            "n": 1188,
+            "variance": 7213.408249158249
+          },
+          "within": 7642.914457070706
+        },
+        "check": {
+          "all": {
+            "bias": -7.455666192508298,
+            "extreme_rate": 0.15789473684210525,
+            "fixed": {
+              "coverage": 0.8421052631578947,
+              "mean_width": 266.0,
+              "score": 629.9070649596965
+            },
+            "n": 2109,
+            "rolling": {
+              "coverage": 0.8838311996206734,
+              "mean_width": 330.2494073020389,
+              "score": 610.33475580844
+            },
+            "variance": 13827.062638591275
+          },
+          "between": 575.3963166581891,
+          "high": {
+            "bias": -76.52422907488987,
+            "extreme_rate": 0.2643171806167401,
+            "fixed": {
+              "coverage": 0.73568281938326,
+              "mean_width": 266.0,
+              "score": 1089.52422907489
+            },
+            "n": 227,
+            "rolling": {
+              "coverage": 0.788546255506608,
+              "mean_width": 324.19383259911893,
+              "score": 1022.1674008810572
+            },
+            "variance": 25826.143686079686
+          },
+          "high_fraction": 0.10763394973921289,
+          "rest": {
+            "bias": 0.8751328374070139,
+            "extreme_rate": 0.14505844845908608,
+            "fixed": {
+              "coverage": 0.8549415515409139,
+              "mean_width": 266.0,
+              "score": 574.4697130712009
+            },
+            "n": 1882,
+            "rolling": {
+              "coverage": 0.8953241232731137,
+              "mean_width": 330.9798087141339,
+              "score": 560.6609989373007
+            },
+            "variance": 11734.978563345798
+          },
+          "within": 13251.666321933088
+        },
+        "delay": 2,
+        "fixed_radius": 133.0,
+        "scope": "Historical audit. Coverage and block percentiles can change under shift.",
+        "score_reduction": {
+          "block": 7,
+          "comparisons": 4,
+          "draws": 5000,
+          "mean": 19.57230915125652,
+          "nominal_mass": 0.9875,
+          "percentiles": [
+            -12.044659434014946,
+            61.034660986995135
+          ],
+          "seed": 4101
+        },
+        "start": 56,
+        "thresholds": {
+          "absolute_error": 133.0,
+          "prediction": 605.2000000000003
+        },
+        "window": 28
+      },
+      "passes": false,
+      "primary": {
+        "calibration": {
+          "all": {
+            "bias": 3.027529761904762,
+            "extreme_rate": 0.09970238095238096,
+            "n": 1344,
+            "variance": 7637.519331397923
+          },
+          "between": 44.16078657755098,
+          "high": {
+            "bias": -16.85925925925926,
+            "extreme_rate": 0.14074074074074075,
+            "n": 135,
+            "variance": 11728.53574759945
+          },
+          "high_fraction": 0.10044642857142858,
+          "rest": {
+            "bias": 5.248138957816377,
+            "extreme_rate": 0.09511993382961124,
+            "n": 1209,
+            "variance": 7131.614192152733
+          },
+          "within": 7593.358544820372
+        },
+        "check": {
+          "all": {
+            "bias": -7.455666192508298,
+            "extreme_rate": 0.15789473684210525,
+            "fixed": {
+              "coverage": 0.8421052631578947,
+              "mean_width": 268.0,
+              "score": 628.7491702228544
+            },
+            "n": 2109,
+            "rolling": {
+              "coverage": 0.8857278330962541,
+              "mean_width": 332.7453769559033,
+              "score": 609.4831673779042
+            },
+            "variance": 13827.062638591275
+          },
+          "between": 568.641033262211,
+          "high": {
+            "bias": -76.28761061946902,
+            "extreme_rate": 0.26548672566371684,
+            "fixed": {
+              "coverage": 0.7345132743362832,
+              "mean_width": 268.0,
+              "score": 1089.858407079646
+            },
+            "n": 226,
+            "rolling": {
+              "coverage": 0.7876106194690266,
+              "mean_width": 324.2566371681416,
+              "score": 1024.1681415929204
+            },
+            "variance": 25927.709315529803
+          },
+          "high_fraction": 0.10715979137031768,
+          "rest": {
+            "bias": 0.8056293149229952,
+            "extreme_rate": 0.1449814126394052,
+            "fixed": {
+              "coverage": 0.8550185873605948,
+              "mean_width": 268.0,
+              "score": 573.4062665958577
+            },
+            "n": 1883,
+            "rolling": {
+              "coverage": 0.8975039830058418,
+              "mean_width": 333.7642060541689,
+              "score": 559.7121614445034
+            },
+            "variance": 11737.837950254521
+          },
+          "within": 13258.421605329066
+        },
+        "delay": 1,
+        "fixed_radius": 134.0,
+        "scope": "Historical audit. Coverage and block percentiles can change under shift.",
+        "score_reduction": {
+          "block": 7,
+          "comparisons": 4,
+          "draws": 5000,
+          "mean": 19.266002844950215,
+          "nominal_mass": 0.9875,
+          "percentiles": [
+            -12.638943890587184,
+            61.67435187183731
+          ],
+          "seed": 4101
+        },
+        "start": 56,
+        "thresholds": {
+          "absolute_error": 133.0,
+          "prediction": 606.4000000000001
+        },
+        "window": 28
+      }
+    },
+    "seoul-2018-06-01": {
+      "follow_up": {
+        "calibration": {
+          "all": {
+            "bias": 61.330357142857146,
+            "extreme_rate": 0.10044642857142858,
+            "n": 1344,
+            "variance": 476828.5366974915
+          },
+          "between": 28418.22353742113,
+          "high": {
+            "bias": -445.23880597014926,
+            "extreme_rate": 0.19402985074626866,
+            "n": 134,
+            "variance": 667576.4802851415
+          },
+          "high_fraction": 0.09970238095238096,
+          "rest": {
+            "bias": 117.4297520661157,
+            "extreme_rate": 0.09008264462809917,
+            "n": 1210,
+            "variance": 424139.0186189467
+          },
+          "within": 448410.31316007033
+        },
+        "check": {
+          "all": {
+            "bias": -41.94826007326007,
+            "conditioned": {
+              "coverage": 0.9267399267399268,
+              "mean_width": 2137.3965201465203,
+              "score": 2899.6858974358975
+            },
+            "extreme_rate": 0.05357142857142857,
+            "fixed": {
+              "coverage": 0.9464285714285714,
+              "mean_width": 2512.0,
+              "score": 3153.7124542124543
+            },
+            "n": 2184,
+            "rolling": {
+              "coverage": 0.9258241758241759,
+              "mean_width": 2077.802197802198,
+              "score": 3003.095238095238
+            },
+            "variance": 294768.13239624
+          },
+          "between": 27733.31768499931,
+          "high": {
+            "bias": -393.645,
+            "conditioned": {
+              "coverage": 0.895,
+              "mean_width": 3390.56,
+              "score": 4732.86
+            },
+            "extreme_rate": 0.135,
+            "fixed": {
+              "coverage": 0.865,
+              "mean_width": 2512.0,
+              "score": 4508.4
+            },
+            "n": 400,
+            "rolling": {
+              "coverage": 0.85,
+              "mean_width": 2171.97,
+              "score": 4903.17
+            },
+            "variance": 538040.5939750001
+          },
+          "high_fraction": 0.18315018315018314,
+          "rest": {
+            "bias": 36.90751121076233,
+            "conditioned": {
+              "coverage": 0.9338565022421524,
+              "mean_width": 1856.4181614349775,
+              "score": 2488.6603139013455
+            },
+            "extreme_rate": 0.03531390134529148,
+            "fixed": {
+              "coverage": 0.9646860986547086,
+              "mean_width": 2512.0,
+              "score": 2849.9708520179374
+            },
+            "n": 1784,
+            "rolling": {
+              "coverage": 0.9428251121076233,
+              "mean_width": 2056.688340807175,
+              "score": 2577.0695067264573
+            },
+            "variance": 206271.18707362653
+          },
+          "within": 267034.8147112407
+        },
+        "conditioning": {
+          "fallback_rows": 0,
+          "minimum_rows": 40,
+          "score_reduction": {
+            "block": 7,
+            "comparisons": 4,
+            "draws": 5000,
+            "mean": 103.40934065934066,
+            "nominal_mass": 0.9875,
+            "percentiles": [
+              -90.31891597985347,
+              358.16208218864523
+            ],
+            "seed": 4101
+          }
+        },
+        "delay": 1,
+        "fixed_radius": 1256.0,
+        "scope": "Historical audit. Coverage and block percentiles can change under shift.",
+        "score_reduction": {
+          "block": 7,
+          "comparisons": 4,
+          "draws": 5000,
+          "mean": 150.61721611721612,
+          "nominal_mass": 0.9875,
+          "percentiles": [
+            -172.94347527472527,
+            429.69867216117285
+          ],
+          "seed": 4101
+        },
+        "start": 56,
+        "thresholds": {
+          "absolute_error": 1248.4,
+          "prediction": 1753.0
+        },
+        "window": 56
+      },
+      "missing_calibration": 0,
+      "missing_check": 0,
+      "one_more_day": {
+        "calibration": {
+          "all": {
+            "bias": 60.24848484848485,
+            "extreme_rate": 0.1,
+            "n": 1320,
+            "variance": 485304.22764921945
+          },
+          "between": 34628.69863177227,
+          "high": {
+            "bias": -498.0151515151515,
+            "extreme_rate": 0.21212121212121213,
+            "n": 132,
+            "variance": 697947.7573461891
+          },
+          "high_fraction": 0.1,
+          "rest": {
+            "bias": 122.27777777777777,
+            "extreme_rate": 0.08754208754208755,
+            "n": 1188,
+            "variance": 423200.8369809202
+          },
+          "within": 450675.52901744714
+        },
+        "check": {
+          "all": {
+            "bias": -41.94826007326007,
+            "extreme_rate": 0.052655677655677656,
+            "fixed": {
+              "coverage": 0.9482600732600732,
+              "mean_width": 2532.0,
+              "score": 3163.098901098901
+            },
+            "n": 2184,
+            "rolling": {
+              "coverage": 0.8818681318681318,
+              "mean_width": 1791.1868131868132,
+              "score": 3155.7838827838827
+            },
+            "variance": 294768.13239624
+          },
+          "between": 27552.43027578852,
+          "high": {
+            "bias": -389.837037037037,
+            "extreme_rate": 0.13333333333333333,
+            "fixed": {
+              "coverage": 0.8666666666666667,
+              "mean_width": 2532.0,
+              "score": 4477.086419753086
+            },
+            "n": 405,
+            "rolling": {
+              "coverage": 0.8024691358024691,
+              "mean_width": 1957.2197530864198,
+              "score": 5610.404938271605
+            },
+            "variance": 533456.1808504801
+          },
+          "high_fraction": 0.18543956043956045,
+          "rest": {
+            "bias": 37.25070264193367,
+            "extreme_rate": 0.034288926363125354,
+            "fixed": {
+              "coverage": 0.9668353007307476,
+              "mean_width": 2532.0,
+              "score": 2863.9617762788084
+            },
+            "n": 1779,
+            "rolling": {
+              "coverage": 0.8999437886453063,
+              "mean_width": 1753.388420460933,
+              "score": 2596.974704890388
+            },
+            "variance": 206604.46328646527
+          },
+          "within": 267215.70212045155
+        },
+        "delay": 2,
+        "fixed_radius": 1266.0,
+        "scope": "Historical audit. Coverage and block percentiles can change under shift.",
+        "score_reduction": {
+          "block": 7,
+          "comparisons": 4,
+          "draws": 5000,
+          "mean": 7.315018315018315,
+          "nominal_mass": 0.9875,
+          "percentiles": [
+            -587.2363553113553,
+            574.7167925824177
+          ],
+          "seed": 4101
+        },
+        "start": 56,
+        "thresholds": {
+          "absolute_error": 1263.3000000000004,
+          "prediction": 1738.700000000001
+        },
+        "window": 28
+      },
+      "passes": false,
+      "primary": {
+        "calibration": {
+          "all": {
+            "bias": 61.330357142857146,
+            "extreme_rate": 0.10044642857142858,
+            "n": 1344,
+            "variance": 476828.5366974915
+          },
+          "between": 28418.22353742113,
+          "high": {
+            "bias": -445.23880597014926,
+            "extreme_rate": 0.19402985074626866,
+            "n": 134,
+            "variance": 667576.4802851415
+          },
+          "high_fraction": 0.09970238095238096,
+          "rest": {
+            "bias": 117.4297520661157,
+            "extreme_rate": 0.09008264462809917,
+            "n": 1210,
+            "variance": 424139.0186189467
+          },
+          "within": 448410.31316007033
+        },
+        "check": {
+          "all": {
+            "bias": -41.94826007326007,
+            "extreme_rate": 0.05357142857142857,
+            "fixed": {
+              "coverage": 0.9464285714285714,
+              "mean_width": 2512.0,
+              "score": 3153.7124542124543
+            },
+            "n": 2184,
+            "rolling": {
+              "coverage": 0.8818681318681318,
+              "mean_width": 1773.6483516483515,
+              "score": 3092.989010989011
+            },
+            "variance": 294768.13239624
+          },
+          "between": 27733.31768499931,
+          "high": {
+            "bias": -393.645,
+            "extreme_rate": 0.135,
+            "fixed": {
+              "coverage": 0.865,
+              "mean_width": 2512.0,
+              "score": 4508.4
+            },
+            "n": 400,
+            "rolling": {
+              "coverage": 0.7875,
+              "mean_width": 1924.065,
+              "score": 5547.715
+            },
+            "variance": 538040.5939750001
+          },
+          "high_fraction": 0.18315018315018314,
+          "rest": {
+            "bias": 36.90751121076233,
+            "extreme_rate": 0.03531390134529148,
+            "fixed": {
+              "coverage": 0.9646860986547086,
+              "mean_width": 2512.0,
+              "score": 2849.9708520179374
+            },
+            "n": 1784,
+            "rolling": {
+              "coverage": 0.9030269058295964,
+              "mean_width": 1739.9226457399104,
+              "score": 2542.60201793722
+            },
+            "variance": 206271.18707362653
+          },
+          "within": 267034.8147112407
+        },
+        "delay": 1,
+        "fixed_radius": 1256.0,
+        "scope": "Historical audit. Coverage and block percentiles can change under shift.",
+        "score_reduction": {
+          "block": 7,
+          "comparisons": 4,
+          "draws": 5000,
+          "mean": 60.723443223443226,
+          "nominal_mass": 0.9875,
+          "percentiles": [
+            -487.8766483516483,
+            599.659489468866
+          ],
+          "seed": 4101
+        },
+        "start": 56,
+        "thresholds": {
+          "absolute_error": 1248.4,
+          "prediction": 1753.0
+        },
+        "window": 28
+      }
+    },
+    "seoul-2018-09-01": {
+      "follow_up": {
+        "calibration": {
+          "all": {
+            "bias": -17.695684523809526,
+            "extreme_rate": 0.10044642857142858,
+            "n": 1344,
+            "variance": 228284.51230280523
+          },
+          "between": 21378.394492571362,
+          "high": {
+            "bias": -455.2518518518518,
+            "extreme_rate": 0.2,
+            "n": 135,
+            "variance": 391308.0847187929
+          },
+          "high_fraction": 0.10044642857142858,
+          "rest": {
+            "bias": 31.16294458229942,
+            "extreme_rate": 0.08933002481389578,
+            "n": 1209,
+            "variance": 186315.32746064293
+          },
+          "within": 206906.1178102339
+        },
+        "check": {
+          "all": {
+            "bias": -12.693223443223443,
+            "conditioned": {
+              "coverage": 0.8736263736263736,
+              "mean_width": 2273.8186813186812,
+              "score": 3519.8076923076924
+            },
+            "extreme_rate": 0.2454212454212454,
+            "fixed": {
+              "coverage": 0.7559523809523809,
+              "mean_width": 1306.0,
+              "score": 4137.547619047619
+            },
+            "n": 2184,
+            "rolling": {
+              "coverage": 0.8814102564102564,
+              "mean_width": 2276.5934065934066,
+              "score": 3653.388278388278
+            },
+            "variance": 472781.2163277046
+          },
+          "between": 33929.96230079858,
+          "high": {
+            "bias": -667.8375,
+            "conditioned": {
+              "coverage": 0.86875,
+              "mean_width": 4017.75,
+              "score": 5038.125
+            },
+            "extreme_rate": 0.35625,
+            "fixed": {
+              "coverage": 0.65,
+              "mean_width": 1306.0,
+              "score": 8561.375
+            },
+            "n": 160,
+            "rolling": {
+              "coverage": 0.7,
+              "mean_width": 2092.1375,
+              "score": 7686.8875
+            },
+            "variance": 776146.1610937498
+          },
+          "high_fraction": 0.07326007326007326,
+          "rest": {
+            "bias": 39.09683794466403,
+            "conditioned": {
+              "coverage": 0.8740118577075099,
+              "mean_width": 2135.9584980237155,
+              "score": 3399.782608695652
+            },
+            "extreme_rate": 0.2366600790513834,
+            "fixed": {
+              "coverage": 0.7643280632411067,
+              "mean_width": 1306.0,
+              "score": 3787.8379446640315
+            },
+            "n": 2024,
+            "rolling": {
+              "coverage": 0.8957509881422925,
+              "mean_width": 2291.174901185771,
+              "score": 3334.534584980237
+            },
+            "variance": 412187.6250097642
+          },
+          "within": 438851.25402690604
+        },
+        "conditioning": {
+          "fallback_rows": 0,
+          "minimum_rows": 40,
+          "score_reduction": {
+            "block": 7,
+            "comparisons": 4,
+            "draws": 5000,
+            "mean": 133.58058608058607,
+            "nominal_mass": 0.9875,
+            "percentiles": [
+              -126.19361263736263,
+              554.7054372710637
+            ],
+            "seed": 4101
+          }
+        },
+        "delay": 1,
+        "fixed_radius": 653.0,
+        "scope": "Historical audit. Coverage and block percentiles can change under shift.",
+        "score_reduction": {
+          "block": 7,
+          "comparisons": 4,
+          "draws": 5000,
+          "mean": 484.15934065934067,
+          "nominal_mass": 0.9875,
+          "percentiles": [
+            -320.4396062271062,
+            1334.5544642857155
+          ],
+          "seed": 4101
+        },
+        "start": 56,
+        "thresholds": {
+          "absolute_error": 649.4000000000001,
+          "prediction": 1916.4
+        },
+        "window": 56
+      },
+      "missing_calibration": 0,
+      "missing_check": 0,
+      "one_more_day": {
+        "calibration": {
+          "all": {
+            "bias": -30.259090909090908,
+            "extreme_rate": 0.1,
+            "n": 1320,
+            "variance": 220187.44802341596
+          },
+          "between": 20324.822426538107,
+          "high": {
+            "bias": -457.95454545454544,
+            "extreme_rate": 0.19696969696969696,
+            "n": 132,
+            "variance": 387798.164600551
+          },
+          "high_fraction": 0.1,
+          "rest": {
+            "bias": 17.262626262626263,
+            "extreme_rate": 0.08922558922558922,
+            "n": 1188,
+            "variance": 178980.8990409142
+          },
+          "within": 199862.6255968779
+        },
+        "check": {
+          "all": {
+            "bias": -12.693223443223443,
+            "extreme_rate": 0.24862637362637363,
+            "fixed": {
+              "coverage": 0.7513736263736264,
+              "mean_width": 1268.0,
+              "score": 4193.375457875458
+            },
+            "n": 2184,
+            "rolling": {
+              "coverage": 0.8997252747252747,
+              "mean_width": 2441.054945054945,
+              "score": 3447.2454212454213
+            },
+            "variance": 472781.2163277046
+          },
+          "between": 33929.96230079858,
+          "high": {
+            "bias": -667.8375,
+            "extreme_rate": 0.3625,
+            "fixed": {
+              "coverage": 0.6375,
+              "mean_width": 1268.0,
+              "score": 8660.625
+            },
+            "n": 160,
+            "rolling": {
+              "coverage": 0.76875,
+              "mean_width": 2535.7,
+              "score": 6533.575
+            },
+            "variance": 776146.1610937498
+          },
+          "high_fraction": 0.07326007326007326,
+          "rest": {
+            "bias": 39.09683794466403,
+            "extreme_rate": 0.23962450592885376,
+            "fixed": {
+              "coverage": 0.7603754940711462,
+              "mean_width": 1268.0,
+              "score": 3840.2332015810275
+            },
+            "n": 2024,
+            "rolling": {
+              "coverage": 0.9100790513833992,
+              "mean_width": 2433.5731225296445,
+              "score": 3203.2667984189725
+            },
+            "variance": 412187.6250097642
+          },
+          "within": 438851.25402690604
+        },
+        "delay": 2,
+        "fixed_radius": 634.0,
+        "scope": "Historical audit. Coverage and block percentiles can change under shift.",
+        "score_reduction": {
+          "block": 7,
+          "comparisons": 4,
+          "draws": 5000,
+          "mean": 746.1300366300367,
+          "nominal_mass": 0.9875,
+          "percentiles": [
+            -177.96106913919414,
+            1775.3126488095272
+          ],
+          "seed": 4101
+        },
+        "start": 56,
+        "thresholds": {
+          "absolute_error": 632.2000000000003,
+          "prediction": 1920.1000000000001
+        },
+        "window": 28
+      },
+      "passes": false,
+      "primary": {
+        "calibration": {
+          "all": {
+            "bias": -17.695684523809526,
+            "extreme_rate": 0.10044642857142858,
+            "n": 1344,
+            "variance": 228284.51230280523
+          },
+          "between": 21378.394492571362,
+          "high": {
+            "bias": -455.2518518518518,
+            "extreme_rate": 0.2,
+            "n": 135,
+            "variance": 391308.0847187929
+          },
+          "high_fraction": 0.10044642857142858,
+          "rest": {
+            "bias": 31.16294458229942,
+            "extreme_rate": 0.08933002481389578,
+            "n": 1209,
+            "variance": 186315.32746064293
+          },
+          "within": 206906.1178102339
+        },
+        "check": {
+          "all": {
+            "bias": -12.693223443223443,
+            "extreme_rate": 0.2454212454212454,
+            "fixed": {
+              "coverage": 0.7559523809523809,
+              "mean_width": 1306.0,
+              "score": 4137.547619047619
+            },
+            "n": 2184,
+            "rolling": {
+              "coverage": 0.8997252747252747,
+              "mean_width": 2449.912087912088,
+              "score": 3429.57326007326
+            },
+            "variance": 472781.2163277046
+          },
+          "between": 33929.96230079858,
+          "high": {
+            "bias": -667.8375,
+            "extreme_rate": 0.35625,
+            "fixed": {
+              "coverage": 0.65,
+              "mean_width": 1306.0,
+              "score": 8561.375
+            },
+            "n": 160,
+            "rolling": {
+              "coverage": 0.775,
+              "mean_width": 2560.0125,
+              "score": 6507.1375
+            },
+            "variance": 776146.1610937498
+          },
+          "high_fraction": 0.07326007326007326,
+          "rest": {
+            "bias": 39.09683794466403,
+            "extreme_rate": 0.2366600790513834,
+            "fixed": {
+              "coverage": 0.7643280632411067,
+              "mean_width": 1306.0,
+              "score": 3787.8379446640315
+            },
+            "n": 2024,
+            "rolling": {
+              "coverage": 0.9095849802371542,
+              "mean_width": 2441.2084980237155,
+              "score": 3186.2875494071145
+            },
+            "variance": 412187.6250097642
+          },
+          "within": 438851.25402690604
+        },
+        "delay": 1,
+        "fixed_radius": 653.0,
+        "scope": "Historical audit. Coverage and block percentiles can change under shift.",
+        "score_reduction": {
+          "block": 7,
+          "comparisons": 4,
+          "draws": 5000,
+          "mean": 707.974358974359,
+          "nominal_mass": 0.9875,
+          "percentiles": [
+            -167.31875,
+            1670.1473328754607
+          ],
+          "seed": 4101
+        },
+        "start": 56,
+        "thresholds": {
+          "absolute_error": 649.4000000000001,
+          "prediction": 1916.4
+        },
+        "window": 28
+      }
+    }
+  },
+  "dc_sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+  "engine": "4ea00d92e3f1833adbeb3b4b3d69414ec183ea47a372b6048d120d3a7daf521b",
+  "follow_protocol": "0e8e7d17b0ce9b6d64fef90e0b078025163245bae2b7982a89ef117efaa397f2",
+  "protocol": "b53b9c9a42dfb213e0cb23be993dd1b7f09de458a613a89e7362f740e4b1d693",
+  "recommend_replication": false,
+  "replay": "2cf9e912b6be5efc50346e3791e886eeaec39160093217b3b562d951b64d5777",
+  "seoul_sha256": "139e9908f0a3544bb222386855c9ce107e96467306bb8e4ce936aab59e7baac4"
+}

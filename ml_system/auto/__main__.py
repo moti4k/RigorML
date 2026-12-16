@@ -34,6 +34,7 @@ def main():
         except (OSError, ValueError, TypeError, KeyError, TimeoutError) as e:
             cli.error(str(e))
     from . import (
+        bands,
         catalog,
         clock_review,
         friction,
@@ -51,6 +52,7 @@ def main():
 
     actions = dict(
         **light,
+        bands=bands,
         catalog=catalog,
         friction=friction,
         clocks=clock_review,

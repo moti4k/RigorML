@@ -76,3 +76,15 @@ For primary sources with page locators, use `python -m rigorml papers TOPIC`. Th
 ## When one observation decides the result
 
 Run `python -m rigorml compare --help` with aligned data. The `sensitivity` section reports the largest share of loss held by one evaluation unit, the range of paired gains after removing each unit in turn, and the number of strict reversals. It removes an entire group when a unit column is supplied. For RMSE, shares use squared error and every new score takes a fresh global root. Accuracy uses error counts. Removing observations is a diagnostic only. Keep the official population for the actual score.
+
+## How often does an interval miss the busiest periods?
+
+For a numerical forecast, first save point predictions made without access to later outcomes. Use a JSON list of rows `[batch, observed, predicted]`. Batches run from zero in consecutive order. A batch groups all predictions made before its labels arrive. Use a consistent unit such as a day. Keep missing readings out of the list and document exclusions. A completely missing batch requires a separate clock policy. The command cannot detect leakage in supplied predictions.
+
+```bash
+python -m rigorml auto bands rows.json audit.json --start 56 --window 28 --block 7 --delay 1 --condition
+```
+
+The check starts on batch 56. A delay of one makes outcomes from batch 55 available. At delay two the last available batch is 54. The fixed interval uses all initially released errors. Each rolling interval uses the last 28 released batches. Each reference needs nine observations or more. The check needs at least two blocks. Use many more for meaningful uncertainty estimates.
+
+Inspect `check.all` alongside `check.high` and `check.rest`. High forecasts exceed the initial 90th percentile. A missing slice appears as null. The extreme error threshold is also fixed on initial data. Within-group and between-group components add up to population residual variance. With `--condition`, estimate separate widths for the two groups, reverting to pooled widths below 40 available observations in a group. The optional contrast measures conditioning against rolling. The primary contrast measures rolling against fixed. Positive gain favors the change. Inspect widths, coverage and score together. Full details are in the [two-city study](benchmarks/system/auto/bands/README.md).
