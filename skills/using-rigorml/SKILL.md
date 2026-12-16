@@ -26,6 +26,7 @@ Treat the current task as the only one this user may ever bring. A budget can tr
 ## Pick the resource that changes the next decision
 
 - **Research** · Consult [fieldwork](../ml-research/references/fieldwork.md) for a new problem. Seek contrary evidence and primary implementations. Revisit sources after inspecting errors. If data are missing, specify a minimum useful sample, access options and what an additional sample would resolve.
+- **Large inputs** · [Process partitions near the data](../../PARTITIONS.md). Measure memory and throughput on a representative slice, compare with a dense reference, then resume by content hash. Check gaps, duplicate coverage and arrival times before interpreting gains.
 - **Data** · [Check gaps](../../SOURCES.md) against actual fields and errors. Explain the smallest useful sample, delay, rights and a control using existing data.
 - **Mathematics** · Use the [scientific checks](../../SCIENCE.md) for an apparent symmetry, a redundant signal or an interaction. State the assumptions and look for a counterexample. Compare predictive value with the native model.
 - **Compute** · Match [search depth](../../AUTO.md#choose-the-search-depth) to the goal. Allow costly alternatives when small gains matter. Keep each host within its own [resource budget](../../STUDIO.md#schedule-local-training). Preserve the current result while testing a slower alternative.

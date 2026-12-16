@@ -25,6 +25,14 @@ bash scripts/check.sh
 
 The offline check verifies the generated files, published summaries and historical planning receipts. It runs the CPU demo twice, checks the selected recipe, then runs the system and campaign suites. Vision and tensor loss tests require the optional `ml_system/requirements-vision.txt` packages. The [GitHub workflow](.github/workflows/checks.yml) uses the core environment on repositories with Actions enabled.
 
+To exercise Studio and the optional time-series diagnostic in the same environment, run the commands below. Check the skip reasons when comparing counts across installations. The vision and tensor tests still need their own packages.
+
+```bash
+python -m pip install -r ml_system/studio/requirements.txt -r ml_system/auto/time-requirements.txt
+python -m unittest discover -s benchmarks/system/tests -v
+python -m unittest discover -s benchmarks/campaign/tests -v
+```
+
 If skill metadata changes, use `bash scripts/publish.sh` to regenerate the README table, Gemini context and Cursor manifest. Review the diff before committing. `bash scripts/publish.sh --check` verifies them without modifying your checkout.
 
 Use [full reference verification](BENCHMARKS.md#reproduce) for changes to MLE-bench summaries. Keep the raw external downloads outside the repository. When a comparison fails, preserve the observation and explain whether the change was rejected or remains experimental.
