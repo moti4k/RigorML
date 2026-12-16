@@ -109,6 +109,8 @@ python -m rigorml auto run .rigorml-runs/first .rigorml-runs/digits.csv examples
 
 В [Studio](STUDIO.md) видно, как меняются ошибка и расход памяти во время обучения, какая задача запустится следующей и что ей мешает. В разделе **Сравнение** можно проверить, стоило ли улучшение качества дополнительного времени. Для запуска в подготовленном окружении нужны три команды.
 
+В разделе **Ресурсы** выберите удалённый узел. Studio покажет размер последнего запроса и ответа, время с учётом сбора данных и доступные датчики CPU и GPU. У AMD значение Tctl управляет охлаждением и может отличаться от температуры кристалла. График сети охватывает все интерфейсы компьютера. Для отдельных команд `studio relay` и `studio route` смотрите [поле exchanges](STUDIO.md#resource-sampling) в выводе CLI.
+
 ```bash
 python -m pip install -r ml_system/studio/requirements.txt
 python -m rigorml studio enqueue .rigorml-runs/digits.csv examples/research/digits.json --auto --name "Digits"

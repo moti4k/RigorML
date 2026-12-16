@@ -172,6 +172,26 @@ function resources() {
     [t("Swap used", "Занято swap"), gb(last.swap)],
     [t("Disk capacity", "Объём диска"), gb(last.disk)],
   ];
+  const sensors = last.cpu_sensors || {};
+  for (const [sensor, label] of [
+    ["package", t("CPU package", "Корпус CPU")],
+    ["core", t("Hottest CPU core", "Самое горячее ядро")],
+    ["die", t("CPU die", "Кристалл CPU")],
+    ["ccd", t("Hottest CPU chiplet", "Самый горячий чиплет")],
+    ["control", t("Cooling control (Tctl)", "Управление охлаждением (Tctl)")],
+    ["package_watts", t("CPU package power", "Мощность пакета CPU")],
+  ]) {
+    if (Number.isFinite(sensors[sensor]))
+      stats.push([label, f(sensors[sensor], 1) + (sensor === "package_watts" ? " W" : " °C")]);
+  }
+  const transfer = last.exchange;
+  if (transfer) {
+    stats.push(
+      [t("Probe sent", "Отправлено на узел"), f(transfer.sent_bytes, 0) + t(" B", " Б")],
+      [t("Reply received", "Получен ответ"), f(transfer.received_bytes, 0) + t(" B", " Б")],
+      [t("SSH request", "Запрос SSH"), f(transfer.elapsed_ms, 0) + t(" ms", " мс")],
+    );
+  }
   for (const g of last.gpus)
     stats.push([
       g.name,
@@ -187,7 +207,7 @@ function resources() {
       : "";
   html(
     "resources",
-    `<div class="lead"><article>${loadChart("hostLoad")}</article><article class="pad"><h2>${t("This host", "Оборудование")}</h2><dl class="hardware">${stats.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl><p class="fine">${t("The charts include all applications on this host.", "На графиках учтены все приложения на выбранной машине.")}</p></article></div>
+    `<div class="lead"><article>${loadChart("hostLoad")}</article><article class="pad"><h2>${t("This host", "Оборудование")}</h2><dl class="hardware">${stats.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl><p class="fine">${t("The charts include all applications on this host.", "На графиках учтены все приложения на выбранной машине.")} ${transfer ? t("Probe bytes exclude SSH overhead. Timing includes sampling.", "Байты запроса и ответа указаны без накладных расходов SSH. Время включает сбор данных.") : ""}</p></article></div>
  ${
    last.per_cpu?.length
      ? `<article class="pad"><div class="between"><h2>${t("Logical CPU load", "Загрузка логических ядер")}</h2><small>${time(last.ts, true)}</small></div>

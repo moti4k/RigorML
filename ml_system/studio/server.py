@@ -16,6 +16,7 @@ import time
 from urllib.parse import urlsplit
 
 from . import probe
+from .exchange import exchange
 from .runtime import arrange, settings, snapshot, worker
 
 HERE = Path(__file__).parent
@@ -46,7 +47,7 @@ def catalogue_bytes():
 def peer_sample(host):
     if not re.fullmatch(r"[a-zA-Z0-9][\w.-]*(?:@[a-zA-Z0-9][\w.-]*)?", host, re.ASCII):
         raise ValueError("Provide a trusted SSH alias or user@host")
-    output = subprocess.run(
+    reply, transfer = exchange(
         [
             "ssh",
             "-o",
@@ -57,15 +58,17 @@ def peer_sample(host):
             "ConnectTimeout=4",
             "-o",
             "ClearAllForwardings=yes",
+            "-o",
+            "ForwardAgent=no",
+            "-T",
             host,
             "python3 -",
         ],
-        input=Path(probe.__file__).read_bytes(),
-        capture_output=True,
+        Path(probe.__file__).read_bytes(),
         timeout=9,
-        check=True,
     )
-    data = json.loads(output.stdout)
+    data = json.loads(reply)
+    data["exchange"] = transfer
     data["ts"] = time.time()
     return data
 

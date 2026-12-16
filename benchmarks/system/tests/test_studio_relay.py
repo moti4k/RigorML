@@ -28,6 +28,45 @@ class Handoff(unittest.TestCase):
         self.ticket = relay.ticket(home, self.key)
         self.host = dict(cores=8, ram=8, available=6, cpu=5, free=32, gpus=[])
 
+    def test_status_payload_round_trip(self):
+        import contextlib
+        import io
+        import json
+        import sys
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        args = SimpleNamespace(
+            remote_home=str(self.home),
+            peer="lab",
+            python="/python",
+            checkout="/repo",
+            step="status",
+            output=None,
+            ticket=self.ticket,
+        )
+        output = io.StringIO()
+        with (
+            patch.object(
+                relay,
+                "command",
+                return_value=[sys.executable, "-m", "ml_system.studio.relay"],
+            ),
+            contextlib.redirect_stdout(output),
+        ):
+            relay.main(args)
+        result = json.loads(output.getvalue())
+        (record,) = result.pop("exchanges")
+        self.assertEqual(result, relay.respond(self.home, self.ticket, "status"))
+        self.assertFalse(result["released"])
+        self.assertEqual(record["action"], "status")
+        self.assertEqual(
+            record["sent_bytes"],
+            len(encode(dict(action="status", home=str(self.home), ticket=self.ticket))),
+        )
+        self.assertGreater(record["received_bytes"], 0)
+        self.assertGreater(record["elapsed_ms"], 0)
+
     def test_competing_retries_and_user_hold(self):
         self.assertIsNone(rt.claim(self.home, self.host))
 

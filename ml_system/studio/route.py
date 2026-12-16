@@ -131,8 +131,11 @@ def bind(cmds):
 
 
 def main(args):
+    transfers = []
+
     def call(action, **extra):
-        return relay.request(args, action, **extra)
+        return relay.request(args, action, transfers=transfers, **extra)
 
     peer = [args.peer, args.checkout, args.python, args.remote_home]
-    print(json.dumps(place(runtime.dbdir(Path(args.home)), args.local_ticket, args.ticket, peer, call)))
+    result = place(runtime.dbdir(Path(args.home)), args.local_ticket, args.ticket, peer, call)
+    print(json.dumps(dict(result, exchanges=transfers)))

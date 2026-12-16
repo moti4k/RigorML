@@ -35,7 +35,9 @@ def gpus():
     for line in result.stdout.splitlines():
         p = [s.strip() for s in line.split(",")]
         if len(p) == 8 and p[0].isdigit():
-            if visibility is not None and not {p[0], p[1]}.intersection(visibility.split(",")):
+            if visibility is not None and not {p[0], p[1]}.intersection(
+                visibility.split(",")
+            ):
                 continue
             cards.append(
                 dict(
@@ -50,6 +52,71 @@ def gpus():
                 )
             )
     return cards
+
+
+def cpu_sensors(root=Path("/sys/class/hwmon")):
+    """Summarize recognized CPU chips. Never treat Tctl as a die measurement."""
+    peaks = {}
+
+    def read(path):
+        try:
+            return path.read_text().strip()
+        except (OSError, UnicodeError):
+            return ""
+
+    def record(path, key, scale, low, high):
+        try:
+            value = int(read(path)) / scale
+        except (ValueError, OverflowError):
+            return
+        if low <= value <= high:
+            peaks[key] = max(peaks.get(key, low), round(value, 2))
+
+    try:
+        for hw in root.glob("hwmon*"):
+            driver = read(hw / "name")
+            if driver not in {"coretemp", "k10temp", "zenpower"}:
+                continue
+            for path in hw.glob("temp*_input"):
+                label = read(hw / path.name.replace("_input", "_label"))
+                if driver == "coretemp":
+                    key = (
+                        "package"
+                        if label.startswith("Package id ")
+                        else "core"
+                        if label.startswith("Core ")
+                        else None
+                    )
+                else:
+                    key = (
+                        "ccd"
+                        if label.startswith("Tccd")
+                        else {"Tctl": "control", "Tdie": "die"}.get(label)
+                    )
+                if key:
+                    record(path, key, 1000, -50, 180)
+            for path in hw.glob("power*_input"):
+                label = read(hw / path.name.replace("_input", "_label")).lower()
+                if label in {"package", "cpu package"}:
+                    record(path, "package_watts", 1_000_000, 0, 10000)
+    except OSError:
+        pass
+    return peaks
+
+
+def linux_net(path=Path("/proc/net/dev")):
+    """All interfaces, like the aggregate psutil counter. Includes virtual devices."""
+    try:
+        fields = [
+            line.rsplit(":", 1)[1].split()
+            for line in path.read_text().splitlines()
+            if ":" in line
+        ]
+        if fields:
+            return [sum(int(v[i]) for v in fields) for i in (0, 8)]
+    except (OSError, ValueError, IndexError):
+        pass
+    return None
 
 
 def linux():
@@ -85,6 +152,9 @@ def sample(path, *, first=False):
         import psutil
     except ImportError:
         info = linux()
+        counters = linux_net()
+        if counters:
+            info["net"] = counters
     else:
         if first:
             psutil.cpu_percent(percpu=True)
@@ -106,6 +176,8 @@ def sample(path, *, first=False):
                     info[key] = [getattr(data, a) for a in attrs]
             except (OSError, RuntimeError, NotImplementedError):
                 pass
+    if platform.system() == "Linux":
+        info["cpu_sensors"] = cpu_sensors()
     disk = shutil.disk_usage(path)
     return dict(
         info,

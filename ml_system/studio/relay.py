@@ -12,6 +12,7 @@ import sys
 import time
 
 from . import runtime
+from .exchange import exchange
 from ..auto.seal import encode, sha
 
 FILES = ("complete.json", "choice.json", "report.md", "summary.json")
@@ -178,25 +179,30 @@ def bind(cmds):
 def main(a):
     if (a.step == "collect") != (a.output is not None):
         raise ValueError("Use --output only when collecting")
-    print(json.dumps(receive(request(a, a.step), a.ticket, a.step, a.output), allow_nan=False))
+    transfers = []
+    response = request(a, a.step, transfers=transfers)
+    result = receive(response, a.ticket, a.step, a.output)
+    result["exchanges"] = transfers
+    print(json.dumps(result, allow_nan=False))
 
 
-def request(a, action, **extra):
+def request(a, action, *, transfers=None, **extra):
     if not a.remote_home.startswith("/"):
         raise ValueError("Supply the absolute remote queue directory")
     payload = encode(dict(action=action, home=a.remote_home, ticket=a.ticket, **extra))
     try:
-        p = subprocess.run(
-            command(a.peer, a.checkout, a.python), input=payload, capture_output=True, timeout=35
-        )
+        reply, count = exchange(command(a.peer, a.checkout, a.python), payload, timeout=35)
     except subprocess.TimeoutExpired as e:
         raise ValueError("No confirmation. Request status for the same ticket.") from e
-    if p.returncode:
+    except subprocess.CalledProcessError as e:
         raise ValueError(
             "Remote request failed. Check the same ticket and peer. "
-            + p.stderr.decode(errors="replace")[-200:]
-        )
-    return json.loads(p.stdout)
+            + (e.stderr or b"").decode(errors="replace")[-200:]
+        ) from e
+    message = json.loads(reply)
+    if transfers is not None:
+        transfers.append(dict(action=action, **count))
+    return message
 
 
 if __name__ == "__main__":
