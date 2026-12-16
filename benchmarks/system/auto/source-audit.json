@@ -1,0 +1,895 @@
+{
+  "baseline": "10b63ce14a1f70ff269768ed132a1b4e8809b4e1",
+  "delta": {
+    "counts": {
+      "add": 117,
+      "change": 22
+    },
+    "events": [
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:144"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:151"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:159"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:161"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:17"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:176"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:267"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:27"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:327"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:372"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:43"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:45"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:468"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:52"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:545"
+      },
+      {
+        "event": "add",
+        "group": "dataset",
+        "id": "dataset:94"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:adaptive-window-drift"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:async-rungs"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:automlbenchmark"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:conformal-holdout"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:darts"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:dowhy"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:downside-normalization"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:evidently"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:faiss"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:fidelity-population"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:finrl"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:freqtrade"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:hard-example-focal"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:hftbacktest"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:hummingbot"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:intrabar-order"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:local-global-cost"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "content"
+        ],
+        "group": "implementation",
+        "id": "implementation:mle-bench"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "content"
+        ],
+        "group": "implementation",
+        "id": "implementation:mlfinlab"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:nautilus"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "content",
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:neuralforecast"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:numerai"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "content"
+        ],
+        "group": "implementation",
+        "id": "implementation:open-clip"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:partial-order-control"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:polymarket"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:qlib"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:rd-agent"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:refit-interval"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:relative-update-norm"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:resampled-trees"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:shap"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "content",
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:skforecast"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:stack-level-time"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:study-brackets"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:tabarena"
+      },
+      {
+        "event": "change",
+        "fields": [
+          "rights"
+        ],
+        "group": "implementation",
+        "id": "implementation:tsai"
+      },
+      {
+        "event": "add",
+        "group": "implementation",
+        "id": "implementation:worst-group-metric"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:book-btcusdt-own-to-cross"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:book-btcusdt-price-to-queue"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:book-ethusdt-own-to-cross"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:book-ethusdt-price-to-queue"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:connectome-causal-distillation"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:connectome-joint-distillation"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:connectome-privileged-teacher"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:connectome-selected-label-weight"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:connectome-temporal-contrast"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:coverage-allocation"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:historical-allocation"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:kalshi-calibration"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:kalshi-context"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:m4-daily"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:m4-hourly"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:polymarket-conditional-flow"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:receipt-clock-imbalance"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:signed-volume-base"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:signed-volume-delay"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:signed-volume-stress"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:waveform-add-increments"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:waveform-kernel-bypass"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:waveform-kernel-weighting"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:waveform-levels-vs-increments"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:weekly-risk-downside"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:weekly-risk-horizons"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:weekly-risk-reframe"
+      },
+      {
+        "event": "add",
+        "group": "measurement",
+        "id": "observed:weekly-risk-selection"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1011.6402"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1103.4601"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1206.2944"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1406.3896"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1506.02629"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1509.03580"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1512.03492"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1603.05766"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1603.06560"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1607.01759"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1611.03530"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1706.03762"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1706.04599"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1708.02002"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1710.09412"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1711.05101"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1711.11560"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1803.05407"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1803.09820"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1807.01774"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1808.03668"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1902.00751"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1905.09788"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1907.06230"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1910.13051"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:1911.08731"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2002.04745"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2003.06505"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2004.10934"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2007.04074"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2010.11929"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2012.07421"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2012.08791"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2102.00457"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2102.06604"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2104.08663"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2105.09821"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2106.11959"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2111.06537"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2203.10716"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2207.08815"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2211.10435"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2303.11366"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2305.01582"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2305.02997"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2306.05685"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2306.15626"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2307.03172"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2308.07832"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2410.05080"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2410.07095"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2410.24210"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2502.18864"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2504.08066"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2504.11524"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2506.13131"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2506.19540"
+      },
+      {
+        "event": "add",
+        "group": "paper",
+        "id": "paper:2508.03613"
+      }
+    ],
+    "previous": "505f87d568fd41e0019b7cd7431e366967e4703dc0b6256a635bec0dc49d0a53"
+  },
+  "distinct_sources": 2662,
+  "entries": 7364,
+  "github": {
+    "adaptive-window-drift": "match",
+    "async-rungs": "match",
+    "automlbenchmark": "match",
+    "autoresearch": "missing",
+    "conformal-holdout": "match",
+    "darts": "match",
+    "dowhy": "match",
+    "downside-normalization": "match",
+    "evidently": "match",
+    "faiss": "match",
+    "fidelity-population": "match",
+    "finrl": "match",
+    "freqtrade": "match",
+    "hard-example-focal": "match",
+    "hftbacktest": "match",
+    "hummingbot": "match",
+    "imc-prosperity-2": "missing",
+    "imc-prosperity-3": "missing",
+    "imc-prosperity-4": "missing",
+    "intrabar-order": "match",
+    "jane-street": "missing",
+    "local-global-cost": "match",
+    "mle-bench": "unclassified",
+    "mlfinlab": "unclassified",
+    "nautilus": "match",
+    "neuralforecast": "unclassified",
+    "numerai": "match",
+    "open-clip": "unclassified",
+    "optiver-realized-volatility-prediction": "missing",
+    "optiver-trading-at-the-close": "missing",
+    "partial-order-control": "unclassified",
+    "polymarket": "match",
+    "qlib": "match",
+    "rd-agent": "match",
+    "refit-interval": "unclassified",
+    "relative-update-norm": "match",
+    "resampled-trees": "match",
+    "shap": "match",
+    "skforecast": "unclassified",
+    "stack-level-time": "match",
+    "study-brackets": "unclassified",
+    "tabarena": "match",
+    "tsai": "match",
+    "worst-group-metric": "match",
+    "wunder": "missing",
+    "wunderfund": "missing"
+  },
+  "groups": {
+    "author-report": {
+      "distinct_sources": 47,
+      "entries": 63,
+      "rights_hints": 0,
+      "version_hints": 63
+    },
+    "dataset": {
+      "distinct_sources": 16,
+      "entries": 16,
+      "rights_hints": 16,
+      "version_hints": 16
+    },
+    "implementation": {
+      "distinct_sources": 46,
+      "entries": 46,
+      "rights_hints": 29,
+      "version_hints": 46
+    },
+    "measurement": {
+      "distinct_sources": 11,
+      "entries": 28,
+      "rights_hints": 0,
+      "version_hints": 28
+    },
+    "mention": {
+      "distinct_sources": 1927,
+      "entries": 6167,
+      "rights_hints": 0,
+      "version_hints": 6167
+    },
+    "notebook": {
+      "distinct_sources": 414,
+      "entries": 414,
+      "rights_hints": 0,
+      "version_hints": 414
+    },
+    "organizer": {
+      "distinct_sources": 12,
+      "entries": 68,
+      "rights_hints": 0,
+      "version_hints": 68
+    },
+    "paper": {
+      "distinct_sources": 58,
+      "entries": 58,
+      "rights_hints": 58,
+      "version_hints": 58
+    },
+    "reviewed": {
+      "distinct_sources": 240,
+      "entries": 504,
+      "rights_hints": 0,
+      "version_hints": 191
+    }
+  },
+  "observed_on": "2026-12-16",
+  "program_archive": {
+    "distinct_versions": 1152,
+    "fingerprint": "339c5038dbc2e6ae15b300628366393e302ed83b651441242de5191a2656a2e6",
+    "programs": 85295,
+    "repeated_records": 0,
+    "source_records": 85627,
+    "with_byte_hash": 85627,
+    "with_edges": 39614,
+    "with_license_hint": 0,
+    "with_version": 1152
+  },
+  "receipt": "4bcd6d0574e31f936f58f2852a01d5872d064bebd421da8052f385eb0b1d9623",
+  "scope": "License hints require review. Missing rights remain unknown. Content hashes cover local cards only."
+}

@@ -1,6 +1,6 @@
 # From an independent model to a verified decision
 
-[Quickstart](README.md) · [Measured experiments](benchmarks/system/auto/STUDIES.md) · [Open model interface](OPEN.md) · [Progress tracking](PROGRESS.md)
+[Quickstart](README.md) · [Measured experiments](benchmarks/system/auto/STUDIES.md) · [Open model interface](OPEN.md) · [Progress tracking](PROGRESS.md) · [Source updates](benchmarks/system/auto/CATALOG.md)
 
 Use this workflow when the solver has an original model, a plausible change and a metric that the [prediction interface](OPEN.md#how-to-use-original-work) supports. The solver can be a person, a coding agent, a notebook or a training service. RigorML checks predictions without importing the solver's code.
 

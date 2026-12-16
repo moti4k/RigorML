@@ -18,7 +18,13 @@
     "url": "https://github.com/evgeniavolkova/kagglejanestreet/blob/8598feb3ae28e470d1ed65661261f6f035a6e002/janestreet/models/nn.py",
     "license": "unknown",
     "sha256": "34b4bd49b2da73f8899dfa718c0536cc918c59e401bdaca97c10560f34dd7667",
-    "bytes": 29219
+    "bytes": 29219,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "404",
+      "previous_hint": "unknown"
+    }
   },
   {
     "id": "optiver-trading-at-the-close",
@@ -39,7 +45,13 @@
     "url": "https://github.com/Null-ice/Kaggle-Gold-14th-Place-Optiver_Trading_at_the_Close/blob/63077892b5e1646b9228ad9fb22795e470fec1c3/14th-place-gold-cat-lgb-refit.ipynb",
     "license": "unknown",
     "sha256": "d127af1675360ac80c7a1359752e0fadfea02518f5439de485379cf11cc89b46",
-    "bytes": 70858
+    "bytes": 70858,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "404",
+      "previous_hint": "unknown"
+    }
   },
   {
     "id": "numerai",
@@ -60,7 +72,16 @@
     "url": "https://github.com/numerai/example-scripts/blob/f0e3f66a00af7f640c1458d311bc6b473164f18e/numerai/example_model.ipynb",
     "license": "MIT",
     "sha256": "1946fd12b7b765b53477cc5dc30d99e7faabaa6f32697b0467c06c4e29e417ac",
-    "bytes": 4098
+    "bytes": 4098,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "MIT",
+      "path": "LICENSE.txt",
+      "blob": "3d9a15c07a9dffdeb8e034c51ce19032bf7a44dd",
+      "sha256": "0f08863fb24c61a041ffe85f28711afa78d1b4438a55acaf36b99056d027d29f"
+    }
   },
   {
     "id": "hftbacktest",
@@ -81,7 +102,16 @@
     "url": "https://github.com/nkaz001/hftbacktest/blob/5f3ec40b2afb764e0fea112f941ed85523ef4e88/hftbacktest/src/backtest/models/queue.rs",
     "license": "MIT",
     "sha256": "2e1c26e4ec3cb3afeed6ca31eef7387f8b086a6520ca54834a4a9f9c53cffe1a",
-    "bytes": 47423
+    "bytes": 47423,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "MIT",
+      "path": "LICENSE",
+      "blob": "28c446419cb8488ff0825fabb0954bc4d6e8fda1",
+      "sha256": "b40367c13dfa67c617d6e8037d45581496d9f0429a3274ab19f117404b519a5a"
+    }
   },
   {
     "id": "qlib",
@@ -102,7 +132,16 @@
     "url": "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/qlib/contrib/data/loader.py",
     "license": "MIT",
     "sha256": "814b7f7ab3d418ae3c87ce352220080b239eba2670eac9e38376b794be4075cb",
-    "bytes": 16080
+    "bytes": 16080,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "MIT",
+      "path": "LICENSE",
+      "blob": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
   },
   {
     "id": "imc-prosperity-2",
@@ -123,7 +162,13 @@
     "url": "https://github.com/jimmylim0823/IMC-Prosperity-2/blob/f211349c403cbab9f499872b84a8e874292a76de/round_5.py",
     "license": "unknown",
     "sha256": "2471d7139c9219d6b2f1f4e05d5429646d4c5e44b4035812296844ea272f861b",
-    "bytes": 39325
+    "bytes": 39325,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "404",
+      "previous_hint": "unknown"
+    }
   },
   {
     "id": "imc-prosperity-3",
@@ -144,7 +189,13 @@
     "url": "https://github.com/JamesCole809/IMC-Prosperity-3/blob/ec791f149231d75da62804ace0639b257d1482c8/autotrader.py",
     "license": "unknown",
     "sha256": "396d696fa2d26cc150169fa39cf0b5d6ed300b8ad6c88a07ff8a7be5e9e71fcb",
-    "bytes": 85222
+    "bytes": 85222,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "404",
+      "previous_hint": "unknown"
+    }
   },
   {
     "id": "imc-prosperity-4",
@@ -165,7 +216,13 @@
     "url": "https://github.com/Fisjo/imc-prosperity-4/blob/1ad1de89c7b492ec2e206c2869dc874031f8c5fe/Round3/bots/V35_Delta_Split.py",
     "license": "unknown",
     "sha256": "359c72aa1dcd4c1d513f92296f299ee596b82834d7027a470515900d60cdca1b",
-    "bytes": 17778
+    "bytes": 17778,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "404",
+      "previous_hint": "unknown"
+    }
   },
   {
     "id": "wunder",
@@ -186,7 +243,13 @@
     "url": "https://github.com/mnemonik-dev/wunder/blob/006cfcb4c43ff282bf3518530d8076057d7fa58a/scripts/train_ssm.py",
     "license": "unknown",
     "sha256": "c4b7b33be906ee425b150827c09f4c9385e7e6a3cfd97babf86815600e9e2b5a",
-    "bytes": 11614
+    "bytes": 11614,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "404",
+      "previous_hint": "unknown"
+    }
   },
   {
     "id": "wunderfund",
@@ -207,7 +270,13 @@
     "url": "https://github.com/londrwus/solution_wunderfund/blob/ec13ffb7f9d7ba38d6211b74923a8bbc9f7307e3/training/train_gru.py",
     "license": "unknown",
     "sha256": "bbd572d31a9fc0237ef0e18eac3d78a64862180f3154500e3974535b9d0c48e1",
-    "bytes": 15151
+    "bytes": 15151,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "404",
+      "previous_hint": "unknown"
+    }
   },
   {
     "id": "polymarket",
@@ -228,7 +297,16 @@
     "url": "https://github.com/Polymarket/py-clob-client/blob/b076b04d61135657e25dccc1bbd6866a96bd8c6e/examples/get_orderbook.py",
     "license": "MIT",
     "sha256": "1054357afe397ec81da0075df5509fbbe1dd2e2adbb4c1de0fc1bf0e2025f1b7",
-    "bytes": 474
+    "bytes": 474,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "MIT",
+      "path": "LICENSE",
+      "blob": "fcb4f495ec3d943a6bf8a2d92b144703ca2c1ede",
+      "sha256": "d85f8c587d5e82eff9a54fdc7c58ee9c45a25cc72af802b8841242443b4db83f"
+    }
   },
   {
     "id": "nautilus",
@@ -249,7 +327,16 @@
     "url": "https://github.com/nautechsystems/nautilus_trader/blob/8a3a391cb09f82ff784808b1db1bdc9bafdb93ad/crates/execution/src/models/fill.rs",
     "license": "LGPL-3.0",
     "sha256": "5e094c8092bc752add58a01b56149060d525698a8a5e0da2351bc81a373c8630",
-    "bytes": 74732
+    "bytes": 74732,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "LGPL-3.0",
+      "path": "LICENSE",
+      "blob": "5550e2db15f239ea8d3cf54bfa3b035eab8d3174",
+      "sha256": "ee907919ec88c9c017b1f8b608db20960b6598aefcc4fe58820bde955d65ed3c"
+    }
   },
   {
     "id": "rd-agent",
@@ -270,7 +357,16 @@
     "url": "https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/app/benchmark/factor/eval.py",
     "license": "MIT",
     "sha256": "6fdeff1cc9e8ae57cf494bff789839c8b9c66d1ffd285c98ecb6886c7eb1d75c",
-    "bytes": 1255
+    "bytes": 1255,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "MIT",
+      "path": "LICENSE",
+      "blob": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
   },
   {
     "id": "mle-bench",
@@ -291,7 +387,16 @@
     "url": "https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/competitions/AI4Code/grade.py",
     "license": "NOASSERTION",
     "sha256": "1c507bf8cf086424a6e8a8feb6b22a191e7b48c0ebee30764276b158306e5b87",
-    "bytes": 3070
+    "bytes": 3070,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "NOASSERTION",
+      "path": "LICENSE",
+      "blob": "3890576107f942c74f01064997f30a3fd9f6f3b0",
+      "sha256": "8a44e3d54b33babc0c79b9c86cf9069e4c132fcd9ddf6f7e3b0f552ccc52c198"
+    }
   },
   {
     "id": "tabarena",
@@ -312,7 +417,16 @@
     "url": "https://github.com/autogluon/tabarena/blob/b43f4990856110825842ad238f8f0274f456ef21/packages/tabarena/src/tabarena/portfolio/greedy_portfolio_generator.py",
     "license": "Apache-2.0",
     "sha256": "586809d8f72c4ba0f431cb048169ded8abb513dbc943e0208bd7afdfcb133c6e",
-    "bytes": 15942
+    "bytes": 15942,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "Apache-2.0",
+      "path": "LICENSE",
+      "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
   },
   {
     "id": "automlbenchmark",
@@ -333,7 +447,16 @@
     "url": "https://github.com/openml/automlbenchmark/blob/dfe8d21871e2dec2b7cab6c9fbfe3575ce4dadc6/amlb/benchmark.py",
     "license": "MIT",
     "sha256": "a8869a794828b595a7cfecf54b8b3b0ff53606acdaf8535df5c757f5020bc35a",
-    "bytes": 28948
+    "bytes": 28948,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "MIT",
+      "path": "LICENSE",
+      "blob": "fabce264c57a75935c2628d8c98e6031674990f3",
+      "sha256": "b171b64ad1f4625db9e1091e830b0bcda59ee0fb1e506c7cb2b76fcad860f300"
+    }
   },
   {
     "id": "tsai",
@@ -354,7 +477,16 @@
     "url": "https://github.com/timeseriesAI/tsai/blob/bbb61982741d466bfa81669edc0e17f1971980af/tsai/models/MultiRocketPlus.py",
     "license": "Apache-2.0",
     "sha256": "177ef0d94d29296004684ca0aa45e6539935143f3c0d27f94456c1d8f6f17d90",
-    "bytes": 13537
+    "bytes": 13537,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "Apache-2.0",
+      "path": "LICENSE",
+      "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
   },
   {
     "id": "neuralforecast",
@@ -373,9 +505,18 @@
     "path": "neuralforecast/models/nhits.py",
     "commit": "c90d08ac34ae4cc0674088f59141babf24bbc4fb",
     "url": "https://github.com/Nixtla/neuralforecast/blob/c90d08ac34ae4cc0674088f59141babf24bbc4fb/neuralforecast/models/nhits.py",
-    "license": "Apache-2.0",
+    "license": "NOASSERTION",
     "sha256": "24ed2ed1d85463d6cad588dd16541a4a899e377044c821d410374fd475e48ddb",
-    "bytes": 18808
+    "bytes": 18808,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "Apache-2.0",
+      "path": "LICENSE",
+      "blob": "1079b0fd4d38c4d34dcfd9decdeeb7bcf6e10aef",
+      "sha256": "d392f3d2969e354d7e6aef8fc6df5590ef5c20eea4b946191bd76a6138b4e81c"
+    }
   },
   {
     "id": "freqtrade",
@@ -396,7 +537,16 @@
     "url": "https://github.com/freqtrade/freqtrade/blob/72b5ec0dd3396946d17b609daedd3ef407989d1d/freqtrade/optimize/analysis/lookahead.py",
     "license": "GPL-3.0",
     "sha256": "25b02b2d4f6e4317d8855b01976a3fef112e56280b7a33954634ed4dc51e2cca",
-    "bytes": 12470
+    "bytes": 12470,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "GPL-3.0",
+      "path": "LICENSE",
+      "blob": "9cecc1d4669ee8af2ca727a5d8cde10cd8b2d7cc",
+      "sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2"
+    }
   },
   {
     "id": "mlfinlab",
@@ -417,7 +567,16 @@
     "url": "https://github.com/hudson-and-thames/mlfinlab/blob/79dcc7120ec84110578f75b025a75850eb72fc73/mlfinlab/cross_validation/combinatorial.py",
     "license": "NOASSERTION",
     "sha256": "e8bc0ce85d4a68a66f6ebddbbe569ce89450ca98a07e082a5d9fc006d21c6816",
-    "bytes": 6162
+    "bytes": 6162,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "NOASSERTION",
+      "path": "LICENSE.txt",
+      "blob": "aa0f00a0005286072ecb161226ca97254787192a",
+      "sha256": "12db2e63dc8b23b2fb90a54d6330fdc0425af0c8d0cd3f7c52a5580dd8aaf8eb"
+    }
   },
   {
     "id": "finrl",
@@ -438,7 +597,16 @@
     "url": "https://github.com/AI4Finance-Foundation/FinRL/blob/18ac1ee242aaf69f6a3617e278208d990f47d6b7/finrl/meta/env_stock_trading/env_stocktrading.py",
     "license": "MIT",
     "sha256": "6d2673a9c0b71f0228862c6986201621f1f53980efd79e27add9463e75e6da4a",
-    "bytes": 23748
+    "bytes": 23748,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "MIT",
+      "path": "LICENSE",
+      "blob": "cbeb60a100b33079b5c90102fb89b4f9f229437c",
+      "sha256": "486a06be9075686b75b35649de0adf9076508c5d0cc5b00af7928b7a96bffe65"
+    }
   },
   {
     "id": "hummingbot",
@@ -459,7 +627,16 @@
     "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/market_making/pmm_dynamic.py",
     "license": "Apache-2.0",
     "sha256": "158442713d132ade3adc9f217cfc3b3a28efa7b12780b0049aea05af07030f54",
-    "bytes": 5910
+    "bytes": 5910,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "Apache-2.0",
+      "path": "LICENSE",
+      "blob": "e998fcfee5d9d1ba105679b6a755d10fa68cdc97",
+      "sha256": "f0dd03c14db3dfbce03c166645f88fda96599ad1a5d217fddb49134de8c72a29"
+    }
   },
   {
     "id": "optiver-realized-volatility-prediction",
@@ -480,7 +657,13 @@
     "url": "https://github.com/scottgrew/optiver-volatility/blob/89df187ef947e5afee576dadfa319f03caba7cac/volatility/book_shape.py",
     "license": "unknown",
     "sha256": "37167581e293a8fd713cb7e36739b51156a34689d75ea753de9d16f0e2f2f35d",
-    "bytes": 8489
+    "bytes": 8489,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "404",
+      "previous_hint": "unknown"
+    }
   },
   {
     "id": "darts",
@@ -501,7 +684,16 @@
     "url": "https://github.com/quark0/darts/blob/f276dd346a09ae3160f8e3aca5c7b193fda1da37/cnn/architect.py",
     "license": "Apache-2.0",
     "sha256": "5f809b240d236df9d5db50524e6a5069689f00bb4f2890476f62b210383f63b0",
-    "bytes": 3429
+    "bytes": 3429,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "Apache-2.0",
+      "path": "LICENSE",
+      "blob": "c440a8512e184343f3dbcc0a8f1a554ba05c8249",
+      "sha256": "06c9338b4787f3d6983cb323585edc8a5817122d2ec7b32ec363985dea9d639d"
+    }
   },
   {
     "id": "evidently",
@@ -522,7 +714,16 @@
     "url": "https://github.com/evidentlyai/evidently/blob/34771fe41c08ca074d96a52aaf4a45cd640cbaf5/src/evidently/legacy/calculations/data_drift.py",
     "license": "Apache-2.0",
     "sha256": "186f6f90d84fe014e300f643f837917e87eb32007a99be647c207539879f3ee5",
-    "bytes": 20530
+    "bytes": 20530,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "Apache-2.0",
+      "path": "LICENSE",
+      "blob": "f339cc7fc8fe13467e1b3f3a7afa02b29714b2bb",
+      "sha256": "379054a067cbe8e134e084287550e9391d2804636687c4723f80a2c58a463f0e"
+    }
   },
   {
     "id": "shap",
@@ -543,7 +744,16 @@
     "url": "https://github.com/shap/shap/blob/f2ce12ae88a83ce8d90ee20082f0ec0e6ba3d603/shap/explainers/_tree.py",
     "license": "MIT",
     "sha256": "79ace470756d8ccdf94ea349c0a76bf5bab9c9a90305f8ea9d901b310fb55aa7",
-    "bytes": 137168
+    "bytes": 137168,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "MIT",
+      "path": "LICENSE",
+      "blob": "10ad600d6ac6ced9c6cc4ab9798f9d1d39e4c0a0",
+      "sha256": "cf5c26305c632e5451b6eed7e0964a36c4cec1102f0c6467db063b3483a19127"
+    }
   },
   {
     "id": "dowhy",
@@ -564,7 +774,16 @@
     "url": "https://github.com/py-why/dowhy/blob/d6826290001c1436054818f476bed7e817916a38/dowhy/causal_refuters/placebo_treatment_refuter.py",
     "license": "MIT",
     "sha256": "1901a16952bf365b4c3540c4f7b7aedc6bc201b36eac8f0418a3f92bf6b50f5e",
-    "bytes": 13955
+    "bytes": 13955,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "MIT",
+      "path": "LICENSE",
+      "blob": "4c2f3418f06a299577362f7738e26662c2211849",
+      "sha256": "4be08a194b9c970bf9309ac19f09e7deaecb763957091bf08298bf0e897e7eab"
+    }
   },
   {
     "id": "open-clip",
@@ -585,7 +804,16 @@
     "url": "https://github.com/mlfoundations/open_clip/blob/ec78632c47ac8812d02c4ce720109d41dc81756e/src/open_clip/loss.py",
     "license": "NOASSERTION",
     "sha256": "2984976fddd862e2a28d4c77099154f7616b8806ad0b1cc14d8b01ce3776d56e",
-    "bytes": 34540
+    "bytes": 34540,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "NOASSERTION",
+      "path": "LICENSE",
+      "blob": "5bfbf6c09daad743dbf9a98d303c0402e4099a27",
+      "sha256": "4a5b4f13ea4792a8211a69f32d2b460b6d520e57cd23c6301e707c76a6e97a55"
+    }
   },
   {
     "id": "autoresearch",
@@ -606,7 +834,13 @@
     "url": "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/train.py",
     "license": "unknown",
     "sha256": "2954175f4ac42ad65164aef40910ef953789abcd05a5cc886ac9ba5a00814414",
-    "bytes": 26230
+    "bytes": 26230,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "404",
+      "previous_hint": "unknown"
+    }
   },
   {
     "id": "skforecast",
@@ -625,9 +859,18 @@
     "path": "skforecast/model_selection/_split.py",
     "commit": "99b846b3dcb66eade9e4d7fe30e9de21be7270fe",
     "url": "https://github.com/skforecast/skforecast/blob/99b846b3dcb66eade9e4d7fe30e9de21be7270fe/skforecast/model_selection/_split.py",
-    "license": "BSD-3-Clause",
+    "license": "NOASSERTION",
     "sha256": "33fa14eb3b19cb8fa93d68479202ef53fd046e4ca42a841a1dacb756c7cc1c10",
-    "bytes": 61037
+    "bytes": 61037,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "BSD-3-Clause",
+      "path": "LICENSE",
+      "blob": "60e18602a148e87b01e57d534def587d5d47dcc6",
+      "sha256": "e4619967f95a38705bbbaa836a0c5c2540940339d28d2a0a9df2a30d95927976"
+    }
   },
   {
     "id": "faiss",
@@ -648,7 +891,16 @@
     "url": "https://github.com/facebookresearch/faiss/blob/a1b6ea4607f6a72e8e5e522333f94f4c1d6c5441/benchs/bench_index_flat.py",
     "license": "MIT",
     "sha256": "c3867d54f24cf612a2640e6d801f88f79d5b0a93e1140d7f58b1b0a835a62606",
-    "bytes": 2280
+    "bytes": 2280,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "MIT",
+      "path": "LICENSE",
+      "blob": "b96dcb0480a0b0be0727976e5202a1e7b23edc3f",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    }
   },
   {
     "id": "order-flow",
@@ -1010,13 +1262,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L182",
     "symbol": "_get_bracket_id",
-    "license": "unknown",
+    "license": "NOASSERTION",
     "repo": "optuna/optuna",
     "path": "optuna/pruners/_hyperband.py",
     "commit": "9fa7c90e431008144a828c90b4e09c5a347df06e",
     "url": "https://github.com/optuna/optuna/blob/9fa7c90e431008144a828c90b4e09c5a347df06e/optuna/pruners/_hyperband.py",
     "sha256": "2047de89152a170b3bfce4c048dd6c572f108453b03dc03e59fc658bf97b6f93",
-    "bytes": 14213
+    "bytes": 14213,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE",
+      "blob": "6bbc1aa30fa6b9da220988c696b0750bd475c5db",
+      "sha256": "c3df8e8523cf46be4b366ee7dd11578454b10ea5ec5159e57df849513aafe059"
+    }
   },
   {
     "id": "async-rungs",
@@ -1033,13 +1294,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L240",
     "symbol": "def cutoff",
-    "license": "unknown",
+    "license": "Apache-2.0",
     "repo": "ray-project/ray",
     "path": "python/ray/tune/schedulers/async_hyperband.py",
     "commit": "43590f408155b70e40983faf1278ab494982f1e3",
     "url": "https://github.com/ray-project/ray/blob/43590f408155b70e40983faf1278ab494982f1e3/python/ray/tune/schedulers/async_hyperband.py",
     "sha256": "332abf0365db4645d3c6e487be57a5655c86c41adb57b2a7e65ea7993a8c61e7",
-    "bytes": 11312
+    "bytes": 11312,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE",
+      "blob": "c247a8575b35eea321f584a57a67cfa93db6d654",
+      "sha256": "cc68f9a408c8edf33c900f645846a7d8388a23e4b92a4a9fce7499c372b2acc0"
+    }
   },
   {
     "id": "local-global-cost",
@@ -1056,13 +1326,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L932",
     "symbol": "def _select_thread",
-    "license": "unknown",
+    "license": "MIT",
     "repo": "microsoft/FLAML",
     "path": "flaml/tune/searcher/blendsearch.py",
     "commit": "fb8cf574f46544ac18cbd6be56c7a7f9470bcae9",
     "url": "https://github.com/microsoft/FLAML/blob/fb8cf574f46544ac18cbd6be56c7a7f9470bcae9/flaml/tune/searcher/blendsearch.py",
     "sha256": "70233aa067de7c014000457b50407224b29e5fd0e47ea652c4d7fd929c448c1b",
-    "bytes": 55734
+    "bytes": 55734,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE",
+      "blob": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
   },
   {
     "id": "fidelity-population",
@@ -1079,13 +1358,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L503",
     "symbol": "_get_promotion_candidate",
-    "license": "unknown",
+    "license": "Apache-2.0",
     "repo": "automl/DEHB",
     "path": "src/dehb/optimizers/dehb.py",
     "commit": "2d3990007c53422a4c6016d70b6913ff5fe69bd2",
     "url": "https://github.com/automl/DEHB/blob/2d3990007c53422a4c6016d70b6913ff5fe69bd2/src/dehb/optimizers/dehb.py",
     "sha256": "b23baadc17908209148a004b8f267d02c32d9724b2824a353ad1e4686507b923",
-    "bytes": 55121
+    "bytes": 55121,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE",
+      "blob": "5bad67aab2bc09c7a02434980d26220fc359e029",
+      "sha256": "23ef916769035d19d3b2c18978abf293c825af4b19cdafd639d480f0ec003136"
+    }
   },
   {
     "id": "stack-level-time",
@@ -1102,13 +1390,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L617",
     "symbol": "time_limit_for_level",
-    "license": "unknown",
+    "license": "Apache-2.0",
     "repo": "autogluon/autogluon",
     "path": "tabular/src/autogluon/tabular/trainer/abstract_trainer.py",
     "commit": "a8eb17fc70098579d97139fff3c454ed93cd931c",
     "url": "https://github.com/autogluon/autogluon/blob/a8eb17fc70098579d97139fff3c454ed93cd931c/tabular/src/autogluon/tabular/trainer/abstract_trainer.py",
     "sha256": "6833859bfc299008e68a92394b78a90cabf0d5544fba79600cbb76a9e7bac75f",
-    "bytes": 290826
+    "bytes": 290826,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE",
+      "blob": "67db8588217f266eb561f75fae738656325deac9",
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    }
   },
   {
     "id": "adaptive-window-drift",
@@ -1125,13 +1422,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L3",
     "symbol": "AdaptiveWindowing",
-    "license": "unknown",
+    "license": "BSD-3-Clause",
     "repo": "online-ml/river",
     "path": "river/drift/adwin.py",
     "commit": "545241f3dd0b2c125e9caeeffbeedf75331103d4",
     "url": "https://github.com/online-ml/river/blob/545241f3dd0b2c125e9caeeffbeedf75331103d4/river/drift/adwin.py",
     "sha256": "ff0949a10c8838e74e33793e221669471533a7a48545cdf6882dc8083c3b8c0e",
-    "bytes": 5016
+    "bytes": 5016,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE",
+      "blob": "c3a351f973d0b1b38eadc6ae72917bfc5ce24f8e",
+      "sha256": "e87f2c8f1ba611702af10cba745e6ceb773d32310135ed55aa2722c55dd0d077"
+    }
   },
   {
     "id": "refit-interval",
@@ -1148,13 +1454,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L2010",
     "symbol": "should_fit = i_window",
-    "license": "unknown",
+    "license": "NOASSERTION",
     "repo": "Nixtla/mlforecast",
     "path": "mlforecast/forecast.py",
     "commit": "33d080b847fa2937a4f81693461f679fc6087f0e",
     "url": "https://github.com/Nixtla/mlforecast/blob/33d080b847fa2937a4f81693461f679fc6087f0e/mlforecast/forecast.py",
     "sha256": "ac99f6adde727bb049b5770bdf44afdd9f2d2f8b8b6e4a4767a11dea3a1cb921",
-    "bytes": 107221
+    "bytes": 107221,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE",
+      "blob": "265518a507df20ed99750e55c7ff7a55e4d5c783",
+      "sha256": "030fe23d30721acfd64bd519f6c904536106882fc64a6ea1de437dedb68386c8"
+    }
   },
   {
     "id": "resampled-trees",
@@ -1171,13 +1486,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L60",
     "symbol": "sampler.fit_resample",
-    "license": "unknown",
+    "license": "MIT",
     "repo": "scikit-learn-contrib/imbalanced-learn",
     "path": "imblearn/ensemble/_forest.py",
     "commit": "8504e95f0160f61d1b617ca66f779646d2ee609e",
     "url": "https://github.com/scikit-learn-contrib/imbalanced-learn/blob/8504e95f0160f61d1b617ca66f779646d2ee609e/imblearn/ensemble/_forest.py",
     "sha256": "324593288ebc02e23cb052858f54b26cc21b96222de9789faabff9006789654c",
-    "bytes": 33090
+    "bytes": 33090,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE",
+      "blob": "f703318e0f6bdaf9153b48adcac1b01329842119",
+      "sha256": "fbcab88e3daf0f2f9248f5a774e97915b7a1a36da76a78c6a5baaa07095ef644"
+    }
   },
   {
     "id": "conformal-holdout",
@@ -1194,13 +1518,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L197",
     "symbol": "def conformalize",
-    "license": "unknown",
+    "license": "BSD-3-Clause",
     "repo": "scikit-learn-contrib/MAPIE",
     "path": "mapie/regression/regression.py",
     "commit": "10765e4e542a5931fe8949e5433c5c0c288f7c83",
     "url": "https://github.com/scikit-learn-contrib/MAPIE/blob/10765e4e542a5931fe8949e5433c5c0c288f7c83/mapie/regression/regression.py",
     "sha256": "8c82fd0b6d4d302e45c232cdfd475c49e7b3899159e3100bb102c66bbbe68e89",
-    "bytes": 61164
+    "bytes": 61164,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE",
+      "blob": "b21fc64411494ec1f50371e8b530fd792a84a1d2",
+      "sha256": "92372faa472615c49bd4255fb56d998644e60b255b1093c7dad969ac70c1a60c"
+    }
   },
   {
     "id": "worst-group-metric",
@@ -1217,13 +1550,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L175",
     "symbol": "def worst",
-    "license": "unknown",
+    "license": "MIT",
     "repo": "p-lambda/wilds",
     "path": "wilds/common/metrics/all_metrics.py",
     "commit": "e5ee7bbc267aebe63f7215479b1635cdb9784b80",
     "url": "https://github.com/p-lambda/wilds/blob/e5ee7bbc267aebe63f7215479b1635cdb9784b80/wilds/common/metrics/all_metrics.py",
     "sha256": "4fe677510f6e7e11005e0e73f16189c5a5c8a5664fe126055426dcbe5c873d72",
-    "bytes": 15411
+    "bytes": 15411,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE",
+      "blob": "734ae21471e169e9e42d8391bd068608b6d5c0a2",
+      "sha256": "d50171d83ee8189792a89c3e79fcb2a8f94275fc8f99447b2f854bfde9fe6e27"
+    }
   },
   {
     "id": "partial-order-control",
@@ -1240,13 +1582,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L106",
     "symbol": "allow_partial",
-    "license": "unknown",
+    "license": "NOASSERTION",
     "repo": "polakowo/vectorbt",
     "path": "vectorbt/portfolio/nb.py",
     "commit": "16eae937db92ce990db544af5ac9434b1b1f4226",
     "url": "https://github.com/polakowo/vectorbt/blob/16eae937db92ce990db544af5ac9434b1b1f4226/vectorbt/portfolio/nb.py",
     "sha256": "0286cdd49b099972f850fd9d7beebd719efa8f36d9eaa9a85671def7c2321700",
-    "bytes": 290860
+    "bytes": 290860,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE.md",
+      "blob": "1ecf7675862c3caede8c26bed7150c6c41036d45",
+      "sha256": "a914859a115b70e80956a3cbd613139ad74c04e5d1bd38da8bcc16725822ec84"
+    }
   },
   {
     "id": "intrabar-order",
@@ -1263,13 +1614,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L890",
     "symbol": "is_stop_hit",
-    "license": "unknown",
+    "license": "AGPL-3.0",
     "repo": "kernc/backtesting.py",
     "path": "backtesting/backtesting.py",
     "commit": "ca2e2611621e472542ba90f7243a1fa06a7d7108",
     "url": "https://github.com/kernc/backtesting.py/blob/ca2e2611621e472542ba90f7243a1fa06a7d7108/backtesting/backtesting.py",
     "sha256": "30d8b5ed9c69e4891bd41fe6fa157dcdd9915c2aff279056c8975b0918178852",
-    "bytes": 75119
+    "bytes": 75119,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE.md",
+      "blob": "cba6f6a15a4cc3ba212e9e9059f7243e2d171090",
+      "sha256": "ad858d53cae05eed9531ecd4c467440803acffe34c69de7b88e03affc5b6a1bd"
+    }
   },
   {
     "id": "downside-normalization",
@@ -1286,13 +1646,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L94",
     "symbol": "def sortino_ratio",
-    "license": "unknown",
+    "license": "MIT",
     "repo": "jesse-ai/jesse",
     "path": "jesse/services/metrics.py",
     "commit": "db22c6cd2c4e0be5266c1496e00774562dbf9674",
     "url": "https://github.com/jesse-ai/jesse/blob/db22c6cd2c4e0be5266c1496e00774562dbf9674/jesse/services/metrics.py",
     "sha256": "1c30fd3ce81de94f45c693940ba20b5a29260c08812d09af94ed0f10d232faa0",
-    "bytes": 22264
+    "bytes": 22264,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE",
+      "blob": "436d9edffaf3dbcb9099c02d82370a21a130da46",
+      "sha256": "8985ca8447e233f34397a52fe77989c02e27b8145d43bd8c715ae9c7a96056d4"
+    }
   },
   {
     "id": "relative-update-norm",
@@ -1309,13 +1678,22 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L1062",
     "symbol": "def scale_by_trust_ratio",
-    "license": "unknown",
+    "license": "Apache-2.0",
     "repo": "google-deepmind/optax",
     "path": "optax/_src/transform.py",
     "commit": "c285edbf5f66c6a99758dda3e8a75513b6dd1cc5",
     "url": "https://github.com/google-deepmind/optax/blob/c285edbf5f66c6a99758dda3e8a75513b6dd1cc5/optax/_src/transform.py",
     "sha256": "231237efd069c01f12944676e9a332362c65caeba84cdb11b4eb2df886be29d4",
-    "bytes": 65465
+    "bytes": 65465,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
   },
   {
     "id": "hard-example-focal",
@@ -1332,12 +1710,21 @@
     "evidence": "Implementation inspected. Transfer requires a matched trial.",
     "locator": "L7",
     "symbol": "def sigmoid_focal_loss",
-    "license": "unknown",
+    "license": "BSD-3-Clause",
     "repo": "pytorch/vision",
     "path": "torchvision/ops/focal_loss.py",
     "commit": "4174d08e42fb04453a373a1208bb086913347adf",
     "url": "https://github.com/pytorch/vision/blob/4174d08e42fb04453a373a1208bb086913347adf/torchvision/ops/focal_loss.py",
     "sha256": "9966fcf7f8635a9380c822b9af2930d0a98e8e6ff4b10e2e91fa798af8650427",
-    "bytes": 2419
+    "bytes": 2419,
+    "license_check": {
+      "observed_on": "2026-12-16",
+      "scope": "repository",
+      "status": "observed",
+      "previous_hint": "unknown",
+      "path": "LICENSE",
+      "blob": "1edcf92c3317b90fedd187e2eaad101bd1c1efc5",
+      "sha256": "6502f676851cfe25f8af75531dfb32375b7325b73c37e7b43741fa422893e71d"
+    }
   }
 ]
