@@ -1,0 +1,20 @@
+{
+  "base": "b43957d5e9c95b11346e2705f1f4bd679b7680b1",
+  "tasks": [
+    "ArticularyWordRecognition", "BasicMotions", "ERing", "Epilepsy",
+    "FingerMovements", "HandMovementDirection", "Libras", "NATOPS",
+    "RacketSports", "SelfRegulationSCP1"
+  ],
+  "source": "https://www.timeseriesclassification.com/aeon-toolkit/",
+  "archive": "https://arxiv.org/abs/1811.00075",
+  "population": "Ten fixed public multivariate tasks absent by exact name in prior system benchmarks. Convenience sample. Use the supplied TRAIN and TEST. No replacements.",
+  "question": "Can supervised evidence on TRAIN alone choose whether to adopt a different program on multichannel recordings?",
+  "primary": "Three-fold train-only switch from plain to minimal versus plain. Switch on a positive pooled accuracy delta greater than one paired standard error. Secondary comparisons are descriptive.",
+  "secondary": "Always replace with minimal. Separately test a phase-insensitive second moment model. Apply the same switch to plain plus moments, and to all three choosing the eligible alternative with highest pooled accuracy, ties favor minimal.",
+  "authors": "Reuse the two hash-checked archive30 sources written for a different task family. No new author calls. Same model, effort and original limits. The moments arm is a separate engineering hypothesis, not an agent arm.",
+  "input": "Both archived programs receive the same channel-major concatenation of the original values. Moments receives the same values and channel count. No task-specific adaptation.",
+  "evaluation": "Freeze decisions for every task before evaluating TEST. One vote per dataset. Report accuracy, paired changes, wins ties losses, worst regression, switches and realized compute. Failures score zero. Inner failures disqualify an alternative. Keep plain on failed inner control.",
+  "split": "StratifiedKFold(3, shuffle=True, random_state=68), supplied TRAIN only. Standard error of rowwise correctness differences using sample variance. Heuristic, not inference.",
+  "interval": "10000 paired task resamples, numpy default_rng(68), percentile 95%. Do not promote if lower bound is not positive, any candidate fails, or transfer has not replicated separately.",
+  "budget": "One thread on Linux. Per call 15 CPU seconds, 25 wall seconds, 3 GiB. Three folds and one refit for each program on each task. Include selection costs and distinguish shared fits. No tuning."
+}

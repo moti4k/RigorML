@@ -1,0 +1,284 @@
+{
+  "manifest": {
+    "hashes.txt": "bee816cb00fe19dc9004d0c6331fdc13a424c6ebb866652d8c7b873e1e4a5d2e",
+    "minimal": "76996e71fd08aed70223ab527c569bda75dce9040117a41a57d10fbd78b4129d",
+    "moments.txt": "b002923d719b7810b24e030582643cda738fbc3e3629e543be55d3ba75a55f87",
+    "plain": "d1552cbaa812b3db2b466b6ab3c5d8cc8d754a6670a474ec52407108d67179a6",
+    "protocol.json": "0dc07978f5143530c0953e0626ebe965d53dcbfa0fac0f642518bfc45cd74b2c",
+    "runner": "ee4770cc959432576dcf10758d7ee04ac8d826361b4c399fffcca1569c33c23f",
+    "study.py": "6046bb5344fca792808010ac3d13b5b6201f253be25f74226d9c807c534a1d4f"
+  },
+  "receipt": "214521f8dca525250f85521a864644c9e085906bf31ad1e273ddf18a65244812",
+  "tasks": {
+    "ArticularyWordRecognition": {
+      "classes": 25,
+      "selected": {
+        "guide_switch": "plain",
+        "joint": "plain",
+        "moment_switch": "plain"
+      },
+      "shape": [
+        275,
+        9,
+        144
+      ],
+      "votes": {
+        "minimal": {
+          "better": 0,
+          "correct": 267,
+          "eligible": false,
+          "worse": 4
+        },
+        "moments": {
+          "better": 2,
+          "correct": 271,
+          "eligible": false,
+          "worse": 2
+        }
+      }
+    },
+    "BasicMotions": {
+      "classes": 4,
+      "selected": {
+        "guide_switch": "minimal",
+        "joint": "minimal",
+        "moment_switch": "moments"
+      },
+      "shape": [
+        40,
+        6,
+        100
+      ],
+      "votes": {
+        "minimal": {
+          "better": 3,
+          "correct": 40,
+          "eligible": true,
+          "worse": 0
+        },
+        "moments": {
+          "better": 3,
+          "correct": 40,
+          "eligible": true,
+          "worse": 0
+        }
+      }
+    },
+    "ERing": {
+      "classes": 6,
+      "selected": {
+        "guide_switch": "minimal",
+        "joint": "minimal",
+        "moment_switch": "plain"
+      },
+      "shape": [
+        30,
+        4,
+        65
+      ],
+      "votes": {
+        "minimal": {
+          "better": 1,
+          "correct": 29,
+          "eligible": true,
+          "worse": 0
+        },
+        "moments": {
+          "better": 2,
+          "correct": 24,
+          "eligible": false,
+          "worse": 6
+        }
+      }
+    },
+    "Epilepsy": {
+      "classes": 4,
+      "selected": {
+        "guide_switch": "plain",
+        "joint": "plain",
+        "moment_switch": "plain"
+      },
+      "shape": [
+        137,
+        3,
+        206
+      ],
+      "votes": {
+        "minimal": {
+          "better": 0,
+          "correct": 131,
+          "eligible": false,
+          "worse": 4
+        },
+        "moments": {
+          "better": 1,
+          "correct": 135,
+          "eligible": false,
+          "worse": 1
+        }
+      }
+    },
+    "FingerMovements": {
+      "classes": 2,
+      "selected": {
+        "guide_switch": "plain",
+        "joint": "moments",
+        "moment_switch": "moments"
+      },
+      "shape": [
+        316,
+        28,
+        50
+      ],
+      "votes": {
+        "minimal": {
+          "better": 43,
+          "correct": 167,
+          "eligible": false,
+          "worse": 47
+        },
+        "moments": {
+          "better": 63,
+          "correct": 185,
+          "eligible": true,
+          "worse": 49
+        }
+      }
+    },
+    "HandMovementDirection": {
+      "classes": 4,
+      "selected": {
+        "guide_switch": "minimal",
+        "joint": "minimal",
+        "moment_switch": "plain"
+      },
+      "shape": [
+        160,
+        10,
+        400
+      ],
+      "votes": {
+        "minimal": {
+          "better": 30,
+          "correct": 66,
+          "eligible": true,
+          "worse": 20
+        },
+        "moments": {
+          "better": 25,
+          "correct": 42,
+          "eligible": false,
+          "worse": 39
+        }
+      }
+    },
+    "Libras": {
+      "classes": 15,
+      "selected": {
+        "guide_switch": "plain",
+        "joint": "plain",
+        "moment_switch": "plain"
+      },
+      "shape": [
+        180,
+        2,
+        45
+      ],
+      "votes": {
+        "minimal": {
+          "better": 3,
+          "correct": 154,
+          "eligible": false,
+          "worse": 6
+        },
+        "moments": {
+          "better": 12,
+          "correct": 159,
+          "eligible": false,
+          "worse": 10
+        }
+      }
+    },
+    "NATOPS": {
+      "classes": 6,
+      "selected": {
+        "guide_switch": "minimal",
+        "joint": "moments",
+        "moment_switch": "moments"
+      },
+      "shape": [
+        180,
+        24,
+        51
+      ],
+      "votes": {
+        "minimal": {
+          "better": 8,
+          "correct": 142,
+          "eligible": true,
+          "worse": 4
+        },
+        "moments": {
+          "better": 22,
+          "correct": 155,
+          "eligible": true,
+          "worse": 5
+        }
+      }
+    },
+    "RacketSports": {
+      "classes": 4,
+      "selected": {
+        "guide_switch": "minimal",
+        "joint": "moments",
+        "moment_switch": "moments"
+      },
+      "shape": [
+        151,
+        6,
+        30
+      ],
+      "votes": {
+        "minimal": {
+          "better": 13,
+          "correct": 130,
+          "eligible": true,
+          "worse": 8
+        },
+        "moments": {
+          "better": 13,
+          "correct": 132,
+          "eligible": true,
+          "worse": 6
+        }
+      }
+    },
+    "SelfRegulationSCP1": {
+      "classes": 2,
+      "selected": {
+        "guide_switch": "minimal",
+        "joint": "minimal",
+        "moment_switch": "moments"
+      },
+      "shape": [
+        268,
+        6,
+        896
+      ],
+      "votes": {
+        "minimal": {
+          "better": 29,
+          "correct": 223,
+          "eligible": true,
+          "worse": 14
+        },
+        "moments": {
+          "better": 38,
+          "correct": 221,
+          "eligible": true,
+          "worse": 25
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+import numpy as np
+
+def solve(task, X, y, Q):
+    n = len(y)
+    z = np.vstack((X,Q)).reshape(n+len(Q), CHANNELS,-1)
+    blocks = []
+    for a in (z, np.diff(z, axis=-1)):
+        m = a.mean(2)
+        s = a.std(2)
+        u = (a - m[:,:,None]) / (s[:,:,None]+1.e-7)
+        blocks.extend([m, np.log(s+1.e-7)])
+        for lag in (0,1,2,4,8):
+            b = u[:,:,lag:] @ u[:,:,:u.shape[-1]-lag].transpose(0,2,1)
+            blocks.append(b.reshape(len(z),-1)/(u.shape[-1]-lag))
+    G = np.zeros((len(z),n))
+    d = np.zeros(len(z))
+    for b in blocks:
+        x = (b-b[:n].mean(0))/(b[:n].std(0)+.03)
+        G += x @ x[:n].T / x.shape[1]
+        d += np.mean(x*x,axis=1)
+    D = np.maximum(0,d[:,None]+d[None,:n]-2*G)
+    K = np.exp(-D / max(np.median(D[:n]),1.e-8))
+    labels, c = np.unique(y,return_inverse=True)
+    Y = np.eye(len(labels))[c]
+    p = Y.mean(0)
+    W = np.linalg.solve(K[:n]+.1*np.eye(n),Y-p)
+    return labels[(K[n:] @ W+p).argmax(1)]
