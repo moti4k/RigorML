@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+import sys
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -66,7 +67,7 @@ def attach(path, tape, dst, dates, download):
                 if writer is None:
                     writer = pq.ParquetWriter(out, table.schema)
                 writer.write_table(table)
-                print(date, len(raw), int(used.sum()), flush=True)
+                print(date, len(raw), int(used.sum()), file=sys.stderr, flush=True)
         finally:
             if writer is not None:
                 writer.close()
@@ -89,21 +90,37 @@ def freeze(path, tape, root, download):
     data = root / "joined.parquet"
     stats = attach(path, tape, data, [x["file"] for x in original["sessions"]], download)
     card = json.loads(CARD.read_bytes())
+    baseline = project.freeze(root / "depth", path, card)
     ticket = project.freeze(root / "treatment", data, card)
-    choice = load(root / "treatment/choice.json", ticket)["detail"]
-    base = control["choices"][SYMBOL]
-    if (
-        choice["training"] != base["training"]
-        or choice["features"] != base["features"] + ["traded"]
-        or [r["clocks"] for r in choice["forecasts"]] != [r["clocks"] for r in base["forecasts"]]
-    ):
-        raise ValueError("The matched training data or clocks changed")
+    matched(
+        control["choices"][SYMBOL],
+        load(root / "depth/choice.json", baseline)["detail"],
+        load(root / "treatment/choice.json", ticket)["detail"],
+    )
     print(
         save(
             root / "lock.json",
-            dict(source=sources(), control=review.RESULT, receipt=ticket, statistics=stats),
+            dict(source=sources(), control=review.RESULT, baseline=baseline, receipt=ticket, statistics=stats),
         )
     )
+
+
+def matched(archive, depth, treatment):
+    # The published control predates the move count. Require that count to
+    # agree across both fresh fits and preserve every historical population.
+    for old, new in zip(archive["training"], depth["training"], strict=True):
+        if set(new) != set(old) | {"moves"} or any(new[k] != v for k, v in old.items()):
+            raise ValueError("Archived training population changed")
+        if type(new["moves"]) is not int or not 0 <= new["moves"] <= new["labels"]:
+            raise ValueError("Invalid training move count")
+    clocks = [r["clocks"] for r in archive["forecasts"]]
+    if (
+        treatment["training"] != depth["training"]
+        or depth["features"] != archive["features"]
+        or treatment["features"] != depth["features"] + ["traded"]
+        or any([r["clocks"] for r in fit["forecasts"]] != clocks for fit in (depth, treatment))
+    ):
+        raise ValueError("The matched training data or clocks changed")
 
 
 def contrast(old, new):
@@ -150,6 +167,11 @@ def grade(root, expect):
     if sources() != lock["source"] or lock["control"] != review.RESULT:
         raise ValueError("Protocol changed")
     control = load(HERE / "results.json", review.RESULT)
+    baseline = load(root / "depth/choice.json", lock["baseline"])
+    if baseline["data"] != control["datasets"]["data"][SYMBOL]["data"]:
+        raise ValueError("Changed depth control")
+    matched(control["choices"][SYMBOL], baseline["detail"],
+            load(root / "treatment/choice.json", lock["receipt"])["detail"])
     report = project.verify(
         root / "treatment", root / "joined.parquet", json.loads(CARD.read_bytes()), lock["receipt"]
     )

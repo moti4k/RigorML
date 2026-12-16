@@ -84,7 +84,7 @@ We reused the ETH periods and the earlier tree because ETH had the most developm
 
 The paired change was positive on three of four files. The first file deteriorated. At higher fees the mean change reversed. Both trees lost on every file at the base fee. The frozen policy abstained. The feature met the exploratory filter and needs confirmation on new dates with observed receipt times. These observations were previously inspected. A different number of actions also changes fee exposure, so the increment alone cannot be attributed to improved direction estimates.
 
-After preparing the panel above, use identical package versions and the same prepared ETH stream. Save the hash from the first command for the second.
+After preparing the panel above, use identical package versions and the same prepared ETH stream. Save the hash printed on standard output by the first command for the second. Progress goes to standard error. The current runner refits the depth control alongside the augmented model to check the number of nonzero targets, which the archived control did not record. It retains the original population and clock checks. Use the original revision for historical receipts that pin older code.
 
 ```bash
 python -m benchmarks.system.auto.prints freeze .rigorml-runs/quotes/ETHUSDT.parquet .rigorml-runs/tape .rigorml-runs/prints --download

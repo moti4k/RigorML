@@ -112,11 +112,32 @@ python -m rigorml auto join quotes.parquet trades.csv with-volume.parquet --lag-
 python -m rigorml auto run .rigorml-runs/with-volume with-volume.parquet examples/auto/market.json
 ```
 
-Replace the example UTC millisecond boundaries with your verified tape coverage. The interval includes the start and excludes the stop. To run the market card, supply enough sessions for fit, selection and audit. Use the same instrument, time base and quantity units for both inputs. CSV and Parquet are supported. The tape must fit in memory alongside one depth session and the join requires temporary space for two copies of the output.
+Replace the example UTC millisecond boundaries with your verified tape coverage. The interval includes the start and excludes the stop. To run the market card, supply enough sessions for fit, selection and audit. Use the same instrument, time base and quantity units for both inputs. The join reads CSV, single-CSV ZIP and Parquet tapes in batches of 100,000 rows. Allow memory for the largest depth session, its input row groups and the trade batches, plus temporary disk space for two copies of the output.
 
 Supply integer `transact_time`, positive `quantity` and boolean `is_buyer_maker`. When the buyer is the maker, the seller initiates and volume is negative. Include `agg_trade_id` for feeds with contiguous identifiers. Gaps, duplicates and clock reversals stop that join. A tape without IDs needs a separate coverage check. Missing observations cannot be distinguished from quiet time by timestamps alone.
 
 At each quote, accumulate newly observable trades through the quote time minus the specified lag, including equality. Reset the increment at a session or segment change. The depth model subsequently takes a one-second difference of cumulative signed volume. The lag models information arrival. It is separate from the entry delay. Verify both before interpreting a change. Save the adjacent `.join.json` receipt with the input hashes, clock assumption, per-session row counts and output hash. [See the ETH comparison](benchmarks/system/auto/README.md#adding-trade-volume).
+
+#### Separate trading sessions
+
+If each session has its own file, use a local JSON list in book order. Each entry describes one independently verified interval. The session string must match the value in the book. Paths are relative to the list and must stay inside its directory. The two dates below are deliberately separated. Replace the sample digests with hashes of your verified files.
+
+```json
+[
+  {"session":"0","file":"day1.csv.zip","sha256":"FIRST_SHA256","start_ms":1772668800000,"stop_ms":1772755200000},
+  {"session":"1","file":"day3.parquet","sha256":"SECOND_SHA256","start_ms":1772841600000,"stop_ms":1772928000000}
+]
+```
+
+Keep the list digest separately. Use it in place of the two command-line interval bounds.
+
+```bash
+python -m rigorml auto join quotes.parquet sessions.json with-volume.parquet \
+  --lag-ms 250 --manifest-sha256 "$LIST_SHA256"
+```
+
+The join checks each file and its clocks through the last row, including trades after the final quote. ID continuity applies within each file. A gap between files carries no observations. The first signed increment resets at every session. For an uninterrupted tape spanning multiple sessions, use the single-file command instead. Neither mode can infer whether the collector dropped messages without observable gaps.
+
 
 ## Measure execution sensitivity
 
