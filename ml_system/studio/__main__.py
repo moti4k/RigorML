@@ -13,7 +13,12 @@ import uuid
 from importlib.util import find_spec
 
 if __name__ == "__main__" and not find_spec("psutil"):
-    sys.exit("Install Studio with python -m pip install -r ml_system/studio/requirements.txt")
+    import shlex
+
+    requirements = Path(__file__).resolve().with_name("requirements.txt")
+    args = [sys.executable, "-m", "pip", "install", "-r", str(requirements)]
+    command = subprocess.list2cmdline(args) if sys.platform == "win32" else shlex.join(args)
+    sys.exit("Install Studio in the linked environment with " + command)
 
 from . import relay, route
 from .probe import sample

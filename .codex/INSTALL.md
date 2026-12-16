@@ -13,7 +13,7 @@ git clone --depth 1 https://github.com/moti4k/RigorML.git .rigorml-runs/tool
 tool="$PWD/.rigorml-runs/tool"
 python3.12 "$tool/rigorml.py" codex --project "$PWD"
 python3.12 -m venv "$tool/.venv"
-"$tool/.venv/bin/python" -m pip install -r "$tool/ml_system/requirements.txt"
+"$tool/.venv/bin/python" -m pip install -r "$tool/ml_system/requirements.txt" -r "$tool/ml_system/studio/requirements.txt"
 python3.12 .agents/skills/using-rigorml/run.py doctor
 ```
 
@@ -34,7 +34,7 @@ For an unattended job, ask Codex to open Studio beside the chat. The agent can r
 python3.12 .agents/skills/using-rigorml/run.py studio serve --study .rigorml-runs/first --port 0
 ```
 
-Use the actual study folder for an existing run. Open the printed loopback address in the built-in browser when available, or provide the link. Verify the score against the printed report. Keep the viewer read-only. Stopping this viewer leaves training alone. For full host telemetry install the [optional Studio dependencies](../STUDIO.md) in the same private environment. A project with its own training loop can use [native monitoring](../STUDIO.md) instead.
+Use the actual study folder for an existing run. Open the printed loopback address in the built-in browser when available, or provide the link. Verify the score against the printed report. Keep the viewer read-only. Stopping this viewer leaves training alone. Studio needs its own [dependency](../STUDIO.md) even for a read-only viewer or a batch measurement. If the private environment was created for training alone, run `"$tool/.venv/bin/python" -m pip install -r "$tool/ml_system/studio/requirements.txt"` with `tool` set to the linked checkout. A project with its own training loop can use [native monitoring](../STUDIO.md) instead.
 
 ## Link a separate checkout
 

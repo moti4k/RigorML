@@ -20,7 +20,7 @@ Save the printed request hash separately. Without `--background`, the command wa
 
 ### Watch in Codex
 
-Ask *Show this run in Studio beside our chat.* From the checkout, run `python -m rigorml studio serve --study "$job" --port 0` and open the printed local URL. **My study** follows this run across restarts. [Read the charts and verify the recipe](STUDIO.md#follow-your-own-study).
+Ask *Show this run in Studio beside our chat.* From the checkout, install `python -m pip install -r ml_system/studio/requirements.txt` in the same environment. Run `python -m rigorml studio serve --study "$job" --port 0` and open the printed local URL. **My study** follows this run across restarts. [Read the charts and verify the recipe](STUDIO.md#follow-your-own-study).
 
 ### What the supervisor decides
 
