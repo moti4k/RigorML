@@ -1,0 +1,152 @@
+{
+  "manifest": {
+    "hashes.txt": "bee816cb00fe19dc9004d0c6331fdc13a424c6ebb866652d8c7b873e1e4a5d2e",
+    "minimal": "76996e71fd08aed70223ab527c569bda75dce9040117a41a57d10fbd78b4129d",
+    "moments.txt": "b002923d719b7810b24e030582643cda738fbc3e3629e543be55d3ba75a55f87",
+    "plain": "d1552cbaa812b3db2b466b6ab3c5d8cc8d754a6670a474ec52407108d67179a6",
+    "protocol.json": "0dc07978f5143530c0953e0626ebe965d53dcbfa0fac0f642518bfc45cd74b2c",
+    "repeat.json": "4030ca431b51f7201817640a3245de86c30fb3253d204921710355e43a59657f",
+    "repeat.py": "583c9a10e69aee7c07dbd852a554e189a5a6acd519794e5e4027ac6d15bd4d7d",
+    "replication.txt": "0ab2882c56f2e1c6030dc0e02f2bcf5945b567c3ea3d73a804dec0a5691b63b0",
+    "runner": "ee4770cc959432576dcf10758d7ee04ac8d826361b4c399fffcca1569c33c23f",
+    "study.py": "6046bb5344fca792808010ac3d13b5b6201f253be25f74226d9c807c534a1d4f"
+  },
+  "receipt": "bdb355dd5bbba44f21d62e6af78e11ffc8363ae7bf036f1f40f357b4645c5040",
+  "tasks": {
+    "AtrialFibrillation": {
+      "classes": 3,
+      "selected": {
+        "guide_switch": "plain",
+        "joint": "plain",
+        "moment_switch": "plain"
+      },
+      "shape": [
+        15,
+        2,
+        640
+      ],
+      "votes": {
+        "minimal": {
+          "better": 3,
+          "correct": 7,
+          "eligible": false,
+          "worse": 3
+        },
+        "moments": {
+          "better": 3,
+          "correct": 4,
+          "eligible": false,
+          "worse": 6
+        }
+      }
+    },
+    "Heartbeat": {
+      "classes": 2,
+      "selected": {
+        "guide_switch": "minimal",
+        "joint": "moments",
+        "moment_switch": "moments"
+      },
+      "shape": [
+        204,
+        61,
+        405
+      ],
+      "votes": {
+        "minimal": {
+          "better": 27,
+          "correct": 137,
+          "eligible": true,
+          "worse": 17
+        },
+        "moments": {
+          "better": 35,
+          "correct": 149,
+          "eligible": true,
+          "worse": 13
+        }
+      }
+    },
+    "LSST": {
+      "classes": 14,
+      "selected": {
+        "guide_switch": "minimal",
+        "joint": "minimal",
+        "moment_switch": "plain"
+      },
+      "shape": [
+        2459,
+        6,
+        36
+      ],
+      "votes": {
+        "minimal": {
+          "better": 253,
+          "correct": 1719,
+          "eligible": true,
+          "worse": 95
+        },
+        "moments": {
+          "better": 265,
+          "correct": 1442,
+          "eligible": false,
+          "worse": 384
+        }
+      }
+    },
+    "SelfRegulationSCP2": {
+      "classes": 2,
+      "selected": {
+        "guide_switch": "plain",
+        "joint": "plain",
+        "moment_switch": "plain"
+      },
+      "shape": [
+        200,
+        7,
+        1152
+      ],
+      "votes": {
+        "minimal": {
+          "better": 29,
+          "correct": 95,
+          "eligible": false,
+          "worse": 37
+        },
+        "moments": {
+          "better": 37,
+          "correct": 96,
+          "eligible": false,
+          "worse": 44
+        }
+      }
+    },
+    "StandWalkJump": {
+      "classes": 3,
+      "selected": {
+        "guide_switch": "plain",
+        "joint": "plain",
+        "moment_switch": "plain"
+      },
+      "shape": [
+        12,
+        4,
+        2500
+      ],
+      "votes": {
+        "minimal": {
+          "better": 1,
+          "correct": 3,
+          "eligible": false,
+          "worse": 0
+        },
+        "moments": {
+          "better": 1,
+          "correct": 1,
+          "eligible": false,
+          "worse": 2
+        }
+      }
+    }
+  }
+}

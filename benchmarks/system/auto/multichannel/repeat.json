@@ -1,0 +1,6 @@
+{
+ "base": "0a5d333243e0e0756526285504a6dd059d276b60",
+ "tasks":["AtrialFibrillation","Heartbeat","LSST","StandWalkJump","SelfRegulationSCP2"],
+ "access":"New archive IDs absent by exact name in prior system studies, within the original 80 MB download limit. The fifth task is related to SCP1. Report the first four separately as well as all five. No substitutions.",
+ "design":"Same training, scoring, failures and thresholds as protocol.json. Retain all policies including the moments arm. Freeze all choices before TEST. No tuning. Retain optional status if there is any failure or the lower bound is not positive."
+}
