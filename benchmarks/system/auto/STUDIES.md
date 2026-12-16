@@ -59,6 +59,10 @@ python -m benchmarks.system.auto.archive30.transfer --download "$r/raw"
 python -m benchmarks.system.auto.archive30.transfer "$r/raw" "$r/results"
 ```
 
+### A different family of recordings
+
+On [15 multivariate problems](multichannel/README.md), always taking the guide program improved one panel and hurt the next. A train-only comparison against the independent program gained 2.72 and 2.23 accuracy points on average with strict arithmetic. Both intervals touch zero. Selection required extra fits. The report preserves an initial rounding error, the corrected rule and a second model using cross-channel information.
+
 ## 2 · Nine strategies and one revision decision
 
 Target the logarithm of the root mean square of the next seven daily percentage log returns. The inputs are 56 past returns of BTC and ETH in each direction. The [data contract](risk/design.py) uses disjoint weekly targets from daily PriceUSD observations of the [Coin Metrics snapshot](https://github.com/coinmetrics/data/tree/f1a36afb962731c387bb03982758ab0103063da5). Each strategy received one independent call. We used the poorest of the first nine development averages as the starting point for two matched follow-ups. The development set had 105 weeks in 2023–24. The 72 later target weeks were scored after the programs were fixed and the models were refit through development.

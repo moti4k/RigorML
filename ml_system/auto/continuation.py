@@ -165,7 +165,7 @@ def reviewed_sites(old, review, findings, notes):
     return list(reviewed.values()), pending
 
 
-def next_check(snapshot, findings, comparison, domain):
+def next_check(snapshot, findings, comparison, domain, paired=None):
     if any(v["state"] == "inconsistent" for v in snapshot["runs"]):
         return "Reconcile mismatched local receipts with the independently retained digest before using those runs."
     if findings:
@@ -193,6 +193,16 @@ def next_check(snapshot, findings, comparison, domain):
             for row in run["development"].get("market", {}).values():
                 if row.get("midpoint_bps", 0) > 0 and row.get("net_bps", 0) < 0:
                     return "Positive development midpoint movement turned negative after costs. Separate spread, fees and delay on identical clocks. Retain no action."
+    if paired:
+        context = paired["context"]
+        for group in comparison["groups"]:
+            if any(group["contract"][k] != context[k] for k in ("data_id", "split_id")):
+                return "Reconcile the OOF table with the recorded data and split before using it."
+        if paired["negative_folds"]:
+            return "Inspect the folds where the alternative lost and verify the split against deployment before retesting."
+        if paired["next"] == "keep_control":
+            return "Keep the control. Inspect the remaining errors and test a different explanation."
+        return "Verify independent units and refit cost, then confirm the paired accuracy gain on fresh examples."
     if pairs and all(not p["wins"] for p in pairs):
         return "No matched challenger won. Inspect incumbent errors and test a different failure mechanism before repeating the same search."
     if any(p["wins"] for p in pairs):
@@ -219,6 +229,14 @@ def bind(cmds):
     p.add_argument("--domain", choices=tuple(fieldwork.DOMAINS), default="general")
     p.add_argument("--purpose", choices=tuple(routes.PURPOSES), default="general")
     p.add_argument("--metric")
+    p.add_argument(
+        "--paired-oof", type=Path, help="Inspect one matched out-of-fold accuracy CSV"
+    )
+    p.add_argument(
+        "--oof-count",
+        type=int,
+        help="Expected independent unit count from the split manifest",
+    )
     p.add_argument("--split-id", help="Focus on an exact development protocol ID")
     p.add_argument(
         "--reviewed",
@@ -354,9 +372,22 @@ def main(a):
     claims = list(dict.fromkeys([*(old["claims"] if old else []), *a.observation]))
     control = a.control or (old["comparison"]["control"] if old else None)
     comparison = contrast(review["trials"], control, a.metric, a.split_id)
+    paired = None
+    if a.paired_oof or a.oof_count is not None:
+        from .paired_oof import assess
+
+        if not a.paired_oof or a.paired_oof.resolve().is_relative_to(root):
+            raise ValueError("Provide the paired OOF table outside the project")
+        paired = assess(
+            a.paired_oof,
+            a.oof_count,
+            control=control,
+            metric=a.metric,
+            split_id=a.split_id,
+        )
     findings = diagnose(review)
     reviewed, pending = reviewed_sites(old, review, findings, a.reviewed)
-    prompt = next_check(review, pending, comparison, a.domain)
+    prompt = next_check(review, pending, comparison, a.domain, paired)
     focus = brief.focus(job, a.probe or prompt, a.minimum)
     if a.mode == "open":
         focus["web"] = (
@@ -376,11 +407,13 @@ def main(a):
             goal=old["brief"]["goal"],
             probe=old["brief"]["next"],
             context=old["context"],
+            paired_oof=old.get("paired_oof"),
             history_changed=old.get("history_sha256") != review.get("history_sha256"),
         )
         if old
         else None,
         comparison=comparison,
+        paired_oof=paired,
         inspect=findings,
         brief=focus,
         audit=job["decision"]["audit"],
@@ -435,6 +468,7 @@ def main(a):
                 for run in review["runs"][:12]
             ],
             reviewed=len(reviewed),
+            paired_oof=paired,
             trials=len(review["trials"]),
             contexts=len(comparison["groups"]),
             skipped=review["skipped"],

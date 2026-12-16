@@ -353,3 +353,47 @@ class Continue(unittest.TestCase):
         self.assertEqual(self.call(*again)["reviewed"], [])
         path.write_text("model.fit(X_test,y_test)")
         self.call(*previous, *note, ok=False)
+
+    def test_paired_accuracy(self):
+        from ml_system.auto.paired_oof import FIELDS
+
+        table = self.base / "one.csv"
+        header = ",".join(FIELDS) + "\n"
+        rows = [
+            f"d,s,1,old,new,oof,accuracy,u{i},{i % 2},cat,dog,cat\n" for i in range(10)
+        ]
+        flags = (
+            "--metric",
+            "accuracy",
+            "--control",
+            "old",
+            "--paired-oof",
+            table,
+            "--oof-count",
+            10,
+        )
+        table.write_text(header + "".join(rows))
+        result = self.call(*flags)
+        self.assertEqual(result["paired_oof"]["next"], "confirm_on_fresh_units")
+        self.assertEqual(result["paired_oof"]["delta"], 1)
+        self.assertIn("fresh examples", result["brief"]["next"])
+        self.assertNotIn("cat", json.dumps(result["paired_oof"]))
+        self.call(*flags, "--metric", "balanced_accuracy", ok=False)
+        self.call(*flags, "--split-id", "other", ok=False)
+        self.call(*flags, "--oof-count", 11, ok=False)
+        for last in (
+            rows[0],
+            rows[-1].replace("oof", "test"),
+            rows[-1].replace("d,s,1", "d,s,2"),
+            rows[-1].replace("cat", ""),
+            rows[-1].replace("new", "testmodel"),
+        ):
+            table.write_text(header + "".join(rows[:-1]) + last)
+            self.call(*flags, ok=False)
+        table.write_text(header + rows[0] + "".join(rows[1:]).replace("dog", "cat"))
+        diagnostic = self.call(*flags)["paired_oof"]
+        self.assertEqual(diagnostic["next"], "keep_control")
+        self.assertEqual(diagnostic["standard_error"], 0.1)
+        self.assertIn("Keep the control", self.call(*flags)["brief"]["next"])
+        table.write_text('"unterminated')
+        self.call(*flags, ok=False)

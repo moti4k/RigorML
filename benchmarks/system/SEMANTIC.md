@@ -24,9 +24,9 @@ on different metrics separate and evaluate adaptations on the current deployment
 
 ## Expanded index
 
-The [current replay](semantic-results.json) includes 28 matched observations, 58 paper records, 15 additional implementation reviews and 75 comparisons reported by solution authors. The source graph has 680 cards. Removing 16 duplicate guide IDs leaves 664. The [652-card replay](semantic-results-v3.json), [611-card replay](semantic-results-v2.json) and [488-card run](semantic-results-v1.json) are preserved.
+The [current replay](semantic-results.json) includes 31 matched observations, 58 paper records, 15 additional implementation reviews and 75 comparisons reported by solution authors. The source graph has 683 cards. Removing 16 duplicate guide IDs leaves 667. The [652-card replay](semantic-results-v3.json), [611-card replay](semantic-results-v2.json) and [488-card run](semantic-results-v1.json) are preserved.
 
-The current hybrid found 50/50 direct targets, 27/50 paraphrased targets and 19/50 Russian targets in five slots. The 652-card version had 50, 27 and 18. The 611-card version had 50, 27 and 20. The research workflow uses `complementary` to keep all three shortlists after exclusions. The union can contain up to three times the requested limit. The historical numbers below apply to the original inventory.
+The current hybrid found 50/50 direct targets, 25/50 paraphrased targets and 21/50 Russian targets in five slots. The [664-card version](semantic-results-v4.json) had 50, 27 and 19. The new inventory lost two paraphrase hits and gained two Russian hits overall. The 652-card version had 50, 27 and 18. The 611-card version had 50, 27 and 20. The research workflow uses `complementary` to keep all three shortlists after exclusions. The union can contain up to three times the requested limit. The historical numbers below apply to the original inventory.
 
 On [12 development prompts](auto/allocation/queries.json) for the new sources, adding Russian keywords changed top-five hits from 0 to 12. These prompts informed the tags. On other wordings of the same topics the count rose from 4 to 6. This is a local vocabulary check with narrow target IDs. Other useful answers can count as misses. Run `python -m benchmarks.system.auto.allocation.retrieval` to see the failures. No downstream performance claim follows.
 

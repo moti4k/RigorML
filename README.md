@@ -209,7 +209,7 @@ python -m rigorml ideas evidence "Forecast weekly store demand" --limit 4
 python -m rigorml ideas rank "Forecast weekly store demand" --limit 4
 ```
 
-The local index covers **7,963 records across 875 method labels**. A clear gain moves a method up, a loss moves it down and uncertain comparisons leave its score unchanged. More search can still make a particular prediction worse.
+The local index covers **7,966 records across 878 method labels**. A clear gain moves a method up, a loss moves it down and uncertain comparisons leave its score unchanged. More search can still make a particular prediction worse.
 
 [Record feedback](benchmarks/system/IDEAS.md#learn-from-a-comparison) · [Compare idea sources](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-experiment-selection.html) · [Compare trial budgets](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-trial-budget.html)
 

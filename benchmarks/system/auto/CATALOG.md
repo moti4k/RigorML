@@ -17,7 +17,7 @@ The delta lists additions, removals and changed fields. A new interpretation can
 
 ## Latest competition refresh
 
-The [December update](../../campaign/SOLUTIONS.md#refresh-the-competition-sources) brought the inventory to **8,010 records from 2,814 source keys**. The searchable index has 7,963 entries. It includes 6,801 mentions across 2,077 discussions and 75 reviewed changes from 55 reports. These categories overlap. Re-indexing added 1,067 record IDs, removed 421 and changed 102 in place. A new line locator or a changed extraction rule can change these IDs even on an old discussion.
+The [December update](../../campaign/SOLUTIONS.md#refresh-the-competition-sources) brought the inventory to **8,010 records from 2,814 source keys**. At that point the searchable index had 7,963 entries. Three more [multichannel transfer comparisons](multichannel/README.md) bring the searchable total to 7,966. It includes 6,801 mentions across 2,077 discussions and 75 reviewed changes from 55 reports. These categories overlap. Re-indexing added 1,067 record IDs, removed 421 and changed 102 in place. A new line locator or a changed extraction rule can change these IDs even on an old discussion.
 
 ## Earlier snapshot on December 16, 2026
 

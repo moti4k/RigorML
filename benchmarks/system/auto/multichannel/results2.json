@@ -1,0 +1,344 @@
+{
+  "manifest": {
+    "hashes.txt": "bee816cb00fe19dc9004d0c6331fdc13a424c6ebb866652d8c7b873e1e4a5d2e",
+    "minimal": "76996e71fd08aed70223ab527c569bda75dce9040117a41a57d10fbd78b4129d",
+    "moments.txt": "b002923d719b7810b24e030582643cda738fbc3e3629e543be55d3ba75a55f87",
+    "plain": "d1552cbaa812b3db2b466b6ab3c5d8cc8d754a6670a474ec52407108d67179a6",
+    "protocol.json": "0dc07978f5143530c0953e0626ebe965d53dcbfa0fac0f642518bfc45cd74b2c",
+    "repeat.json": "4030ca431b51f7201817640a3245de86c30fb3253d204921710355e43a59657f",
+    "repeat.py": "583c9a10e69aee7c07dbd852a554e189a5a6acd519794e5e4027ac6d15bd4d7d",
+    "replication.txt": "0ab2882c56f2e1c6030dc0e02f2bcf5945b567c3ea3d73a804dec0a5691b63b0",
+    "runner": "ee4770cc959432576dcf10758d7ee04ac8d826361b4c399fffcca1569c33c23f",
+    "study.py": "6046bb5344fca792808010ac3d13b5b6201f253be25f74226d9c807c534a1d4f"
+  },
+  "receipt": "bdb355dd5bbba44f21d62e6af78e11ffc8363ae7bf036f1f40f357b4645c5040",
+  "train_digest": "bdb355dd5bbba44f21d62e6af78e11ffc8363ae7bf036f1f40f357b4645c5040",
+  "grade_digest": "da0a32669c020a32c27f0410e5f1b69be8ab53a4f97acfa216f69a26d6350a7b",
+  "tasks": {
+    "AtrialFibrillation": {
+      "n": 15,
+      "runs": {
+        "plain": {
+          "correct": 3,
+          "digest": "4206922a8f106c0b97a4d629bb18d85abc43a8be601941fff64804e42c2aee37",
+          "cpu": 0.40857,
+          "inner": [
+            {
+              "correct": 2,
+              "digest": "09abb21ea7df951884db3c940c10866cc7949d4b93c3b498e39144e1e2e7a50e"
+            },
+            {
+              "correct": 3,
+              "digest": "371fadd86ba4e8fe3d11a1b99f4ae8a09a30807b0d9c607c20dfc522a9bf720d"
+            },
+            {
+              "correct": 2,
+              "digest": "6fe17426847ff2afa64bd3866d79dbf01944181256e2801af789938dba194b8b"
+            }
+          ],
+          "inner_cpu": 1.25063
+        },
+        "minimal": {
+          "correct": 2,
+          "digest": "bfc0cbb7ad897c48d9cb623dbec8e7b0eb11886350257896726dd18e255f254b",
+          "cpu": 0.41385,
+          "inner": [
+            {
+              "correct": 3,
+              "digest": "8abb5938b474f6f94dfacf9482b765c2026f29831370edef14c0680d523d9f5d"
+            },
+            {
+              "correct": 1,
+              "digest": "00026c99bfe39e6f7afdfa71a85dfec6909cc9210d43d230b66bc82713bc2857"
+            },
+            {
+              "correct": 3,
+              "digest": "772a68c63982d6761495babc0578ce10e79689a0ea21ff10296e55682f88008e"
+            }
+          ],
+          "inner_cpu": 1.25886
+        },
+        "moments": {
+          "correct": 2,
+          "digest": "f992637ab34f5fcf8167fff68f6712d1bc4eb6dca8d778f2090ae7d5cf36924b",
+          "cpu": 0.05189,
+          "inner": [
+            {
+              "correct": 1,
+              "digest": "8239b3a1a4d28608e64e54860f5e2328ce576acb538e688f95de2fca8ce6e54a"
+            },
+            {
+              "correct": 2,
+              "digest": "e2620d5fe2c33bcbe7073b9a8a8c7a862450e01e4ed596f0e86b0e0b81054dde"
+            },
+            {
+              "correct": 1,
+              "digest": "8060bec199c21f7770b1ca3ca329e96f753ec162dfd7e9fe202f9ed937675dba"
+            }
+          ],
+          "inner_cpu": 0.1589
+        }
+      }
+    },
+    "Heartbeat": {
+      "n": 205,
+      "runs": {
+        "plain": {
+          "correct": 134,
+          "digest": "0fa698565550cbb8cf84a919e5f13734e6c1e8200fa0e9e5f63aafadecda698a",
+          "cpu": 0.68828,
+          "inner": [
+            {
+              "correct": 37,
+              "digest": "985db74d23dc6bdb85a18d0e374793a6abcdb7a034fd773d71969b6bd864c426"
+            },
+            {
+              "correct": 47,
+              "digest": "b02abb1d7ca25f90ad07470afcad79ef753ade2b84dbb118997d8a3f90b3dbe0"
+            },
+            {
+              "correct": 43,
+              "digest": "c3cc292e3983928c3b2ea64a7cee16ac451d17b2166441eb6855d7a0605e3d8e"
+            }
+          ],
+          "inner_cpu": 1.61935
+        },
+        "minimal": {
+          "correct": 148,
+          "digest": "8671c029382a9952f4bcc2e33761fe098bb234108fe954ff1f84ad537409569c",
+          "cpu": 0.79015,
+          "inner": [
+            {
+              "correct": 45,
+              "digest": "ac463bd58314a8db938489f02d3c95d16403b39271b0fc013dd82713923a37b0"
+            },
+            {
+              "correct": 47,
+              "digest": "b3a8868d48b548d4295af56e16b65420366e6a1651c05f93a7743ef85f8e3ca7"
+            },
+            {
+              "correct": 45,
+              "digest": "929b4f88dcd50165272f86f5a40055e70c23fd4b0d321470a37998e9c70fb902"
+            }
+          ],
+          "inner_cpu": 1.82379
+        },
+        "moments": {
+          "correct": 156,
+          "digest": "e63f580f7c51d9a1a0aa3a7b7c4a96d44b167ad822573a2f40997443dafcb8fd",
+          "cpu": 1.58746,
+          "inner": [
+            {
+              "correct": 45,
+              "digest": "4d3c9fe8d9ebf030b86b76bde904258041c4277eefd4f7066d54f107c384c43a"
+            },
+            {
+              "correct": 52,
+              "digest": "0c4b7eb5bde124616e6d1cb8f126b154b1e180fc00882479dcc08f5d6eb72fb8"
+            },
+            {
+              "correct": 52,
+              "digest": "7f60a9d7f1fd144c37d8bd37e0ec48e97d9daa52064fadf55a005ed8a166d085"
+            }
+          ],
+          "inner_cpu": 0.86884
+        }
+      }
+    },
+    "LSST": {
+      "n": 2466,
+      "runs": {
+        "plain": {
+          "correct": 1631,
+          "digest": "8a05649a51737f51543e2bdb5d03269453c095b9955e6a0cf91b4f00bf813771",
+          "cpu": 1.74944,
+          "inner": [
+            {
+              "correct": 534,
+              "digest": "5be6cb355cbc39124ff9ac793e26e77fbe67c23782514c1934c93e0e14555366"
+            },
+            {
+              "correct": 509,
+              "digest": "e44248694c06f0fa50e7853203c61558942698293c9009abb894e077505fee1f"
+            },
+            {
+              "correct": 518,
+              "digest": "249f246ce59a0ddaaf4b570114d38d57995545e12da7cd628a1c5c7ddb14de5e"
+            }
+          ],
+          "inner_cpu": 2.91454
+        },
+        "minimal": {
+          "correct": 1738,
+          "digest": "bddddda13f49eb2dba5fd91917f3770dca8de099a2ac0109c87cf23bfcea8291",
+          "cpu": 6.74756,
+          "inner": [
+            {
+              "correct": 582,
+              "digest": "36f0872072efad6fe4c7205085681f6700e59f19aa6079ada18f88df7815140c"
+            },
+            {
+              "correct": 569,
+              "digest": "159770362ecd31bd4bb558258b85de4e53f888147fa49496a8b0156c6d34d5f5"
+            },
+            {
+              "correct": 568,
+              "digest": "c751d2a949500a8408a06231690aebd00ae981717645c953904aa34a8c2f8ada"
+            }
+          ],
+          "inner_cpu": 8.05032
+        },
+        "moments": {
+          "correct": 1534,
+          "digest": "8cea8a77fec130f61f3b2dcbe627b499970c198a21a26a1ddc7bff8d95156a8a",
+          "cpu": 0.66324,
+          "inner": [
+            {
+              "correct": 487,
+              "digest": "aa681a9a01d065760b43779cdb813ff450745e1d3c675672307aa280a5b91d02"
+            },
+            {
+              "correct": 489,
+              "digest": "b7e431dc5cd82e07c4a43bdae44e1aa2f53efad970ce7593d4925b351f7f97c5"
+            },
+            {
+              "correct": 466,
+              "digest": "fec5ad022323847c1820402d72dad16fa0a0782287d656065906033f1ad7e65a"
+            }
+          ],
+          "inner_cpu": 0.74215
+        }
+      }
+    },
+    "StandWalkJump": {
+      "n": 15,
+      "runs": {
+        "plain": {
+          "correct": 8,
+          "digest": "ef7dbc04c746a603a5edd8de3c1fa8ca38dffb39113e2a10ba25bc4ccbfd68b6",
+          "cpu": 0.41489,
+          "inner": [
+            {
+              "correct": 0,
+              "digest": "600970fbc9fbf307e9cbc27eb83e851f731ccefd0f115d17ec7e682beb34f53d"
+            },
+            {
+              "correct": 0,
+              "digest": "b64c0d4ec2af5aba75d0e38754bd4da29669e6bd54220441f3710964fdb4ece3"
+            },
+            {
+              "correct": 2,
+              "digest": "73d0cbf947c54ace6ea4e56d6cd16e2fd6b2cec31e1c05caa975633cf595067f"
+            }
+          ],
+          "inner_cpu": 1.22734
+        },
+        "minimal": {
+          "correct": 6,
+          "digest": "203473d46848c395d0ea3063c392c43e4be32ebc652fc2f15fbd51ac52b7da44",
+          "cpu": 0.42138,
+          "inner": [
+            {
+              "correct": 0,
+              "digest": "ed89807f09584f7c7cbe2498a7a3a1d054f4a4777818611dbc1962682999402b"
+            },
+            {
+              "correct": 1,
+              "digest": "db7f8e2aa97f8d230fc0a6c6d68184ecfee02f4bd2e94dcb331c0d3d54ca5fe8"
+            },
+            {
+              "correct": 2,
+              "digest": "73d0cbf947c54ace6ea4e56d6cd16e2fd6b2cec31e1c05caa975633cf595067f"
+            }
+          ],
+          "inner_cpu": 1.2494
+        },
+        "moments": {
+          "correct": 3,
+          "digest": "aeca46029ec7362d0d10f3f9c6b25bebd8fccb7b8919b33abea0cdcd12e4a0ab",
+          "cpu": 0.05921,
+          "inner": [
+            {
+              "correct": 0,
+              "digest": "fc53f559873b6f17b051005efa2846f2ed8485af455afeaa94f16b45865aea80"
+            },
+            {
+              "correct": 1,
+              "digest": "a33f2f050c810ebe7f7aa181a8eb9f26893eec8c06fc521973d55c83beb2e17c"
+            },
+            {
+              "correct": 0,
+              "digest": "7acccfef7a7e85ef7264470497c1a438a1f281c784c4df9658b37135ba552cc1"
+            }
+          ],
+          "inner_cpu": 0.16601
+        }
+      }
+    },
+    "SelfRegulationSCP2": {
+      "n": 180,
+      "runs": {
+        "plain": {
+          "correct": 87,
+          "digest": "b3d23d72c0c275f248769a980708d8ba413c38f03f6b935b6f28e112f13d9ba3",
+          "cpu": 0.59,
+          "inner": [
+            {
+              "correct": 34,
+              "digest": "3a57e4e2bf77b66942e8a7b4fcfc7be24100d8d16e9ff8b70ef9acf0ca3ab25b"
+            },
+            {
+              "correct": 35,
+              "digest": "a05c74b784477528457b58fbdf491747a183f353a9c3aefdddb99ec2d9c7be43"
+            },
+            {
+              "correct": 34,
+              "digest": "0fa14d535dd12446fd1b2b95bab26f41e80f899e0e653c08933cef946bee546a"
+            }
+          ],
+          "inner_cpu": 1.50047
+        },
+        "minimal": {
+          "correct": 93,
+          "digest": "6539d43d851b0f6b72b62de27cd4de933cc82a247dfd42da94d8ec64939b97a4",
+          "cpu": 0.63481,
+          "inner": [
+            {
+              "correct": 26,
+              "digest": "2943c531c33140e542eec09f5542b41996d4f66662180cab967afd7017db5f3a"
+            },
+            {
+              "correct": 36,
+              "digest": "46f2a9badeb4cb72160d019158225ec9f9bedfbe5d1cfdb920082980bcd57c63"
+            },
+            {
+              "correct": 33,
+              "digest": "dbf5656399ae77dd12d049a233deb8cf5f7180357423c21c6575a5a672687027"
+            }
+          ],
+          "inner_cpu": 1.5808
+        },
+        "moments": {
+          "correct": 96,
+          "digest": "c4c4ab4e0bce2fb64a1dac8e5e50b2bd178ef42cab4677a8ba23b170232b87b3",
+          "cpu": 0.1167,
+          "inner": [
+            {
+              "correct": 28,
+              "digest": "a922c734e60113c6a983a36937da3ce1c6ede319d3df944b36dd91899b900814"
+            },
+            {
+              "correct": 35,
+              "digest": "2c9c9df5b9c4c923689b9a001072d68b5d79446ba5dd3f95e1495362cb13909f"
+            },
+            {
+              "correct": 33,
+              "digest": "7125292b448b4768eb42eca5dabf2efd3d89a3f319e00608b035446b49c05571"
+            }
+          ],
+          "inner_cpu": 0.25924
+        }
+      }
+    }
+  }
+}

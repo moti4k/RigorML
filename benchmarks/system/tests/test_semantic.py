@@ -111,7 +111,14 @@ class SemanticTests(unittest.TestCase):
         rows = _index(())[0]
         self.assertEqual(len(added), 12)
         self.assertTrue(added <= {row["id"] for row in rows})
-        prior = [row for row in rows if row["id"] not in added]
+        transfer = {"observed:" + name for name in (
+            "paired-accuracy-switch", "multichannel-guide-replacement", "multichannel-lag-moments")}
+        self.assertTrue(transfer <= {r["id"] for r in rows})
+        previous = [row for row in rows if row["id"] not in transfer]
+        pinned = json.loads(semantic_pilot.REPORT.with_name("semantic-results-v4.json").read_bytes())
+        self.assertEqual(sha256(json.dumps(previous, sort_keys=True).encode()).hexdigest(), pinned["catalog_sha256"])
+        self.assertEqual(sha256(semantic_pilot.CASES.read_bytes()).hexdigest(), pinned["cases_sha256"])
+        prior = [row for row in previous if row["id"] not in added]
         old = json.loads(semantic_pilot.REPORT.with_name("semantic-results-v3.json").read_bytes())
         self.assertEqual(sha256(json.dumps(prior, sort_keys=True).encode()).hexdigest(), old["catalog_sha256"])
         self.assertEqual(sha256(semantic_pilot.CASES.read_bytes()).hexdigest(), old["cases_sha256"])

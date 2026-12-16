@@ -59,3 +59,17 @@ If an archived file still triggers a warning, inspect every reported site of tha
 ```
 
 This keeps the alert visible and records a judgment linked to separate evidence. It lowers the priority of that specific file and warning. Changes to either file reopen it. Reconsider manually if dependencies or data changed. The note does not prove that the issue was fixed. The split filter restricts matched comparisons to the specified protocol.
+
+## Compare predictions
+
+If you have one pair of matched, out-of-fold class predictions for independent units, a saved score alone can hide which examples changed. Use the same unit IDs and order on both sides. Check labels, source rows, fold isolation and coverage against the original manifest. A CSV outside the project can contain
+
+```csv
+data_id,split_id,seed,control,candidate,panel,metric,unit,fold,truth,before,after
+v1,kfold,42,linear,kernel,oof,accuracy,r1,0,A,A,A
+v1,kfold,42,linear,kernel,oof,accuracy,r2,1,B,A,B
+```
+
+Add `--paired-oof ../paired.csv --oof-count 2 --control linear --metric accuracy --split-id kfold` to the review command above, replacing the example count with the independent unit count from your manifest. Use an unweighted accuracy task, one seed, exact class IDs and one row per unit. The command checks completeness by count and uniqueness. It cannot verify that IDs describe the right examples. The report retains aggregate counts and a digest. Supply the CSV again to reassess it after changes.
+
+A single corrected mistake in this example is exactly at the boundary, so the control stays. A gain larger than one paired standard error suggests fresh confirmation. Review losing folds and computational cost. This optional diagnostic never replaces the model. For repeated measurements, non-additive metrics, grouped or time-dependent rows, use the native evaluation design. [Transfer test and limitations](benchmarks/system/auto/multichannel/README.md).

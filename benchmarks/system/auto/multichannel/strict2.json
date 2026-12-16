@@ -1,0 +1,92 @@
+{
+  "plain": {
+    "accuracy": 0.5063440349731965,
+    "delta": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "worst": 0.0,
+    "wins": 0,
+    "ties": 5,
+    "losses": 0,
+    "non_plain": 0,
+    "failures": 0,
+    "cpu_s": 3.85118
+  },
+  "minimal": {
+    "accuracy": 0.4953472593120091,
+    "delta": -0.010996775661187268,
+    "interval": [
+      -0.08465531224655312,
+      0.051339782010958804
+    ],
+    "worst": -0.13333333333333333,
+    "wins": 3,
+    "ties": 0,
+    "losses": 2,
+    "non_plain": 5,
+    "failures": 0,
+    "cpu_s": 9.00775
+  },
+  "moments": {
+    "accuracy": 0.44994045852867287,
+    "delta": -0.056403576444523575,
+    "interval": [
+      -0.2033333333333333,
+      0.061056910569105685
+    ],
+    "worst": -0.3333333333333333,
+    "wins": 2,
+    "ties": 0,
+    "losses": 3,
+    "non_plain": 5,
+    "failures": 0,
+    "cpu_s": 2.4785
+  },
+  "guide_switch": {
+    "accuracy": 0.5286805926453425,
+    "delta": 0.022336557672146064,
+    "interval": [
+      0.0,
+      0.04965363084287777
+    ],
+    "worst": 0.0,
+    "wins": 2,
+    "ties": 3,
+    "losses": 0,
+    "non_plain": 2,
+    "failures": 0,
+    "cpu_s": 31.42667
+  },
+  "moment_switch": {
+    "accuracy": 0.5278074496073428,
+    "delta": 0.02146341463414634,
+    "interval": [
+      0.0,
+      0.06439024390243903
+    ],
+    "worst": 0.0,
+    "wins": 1,
+    "ties": 4,
+    "losses": 0,
+    "non_plain": 1,
+    "failures": 0,
+    "cpu_s": 15.45783
+  },
+  "joint": {
+    "accuracy": 0.536485470694123,
+    "delta": 0.030141435720926552,
+    "interval": [
+      0.0,
+      0.07306826498921923
+    ],
+    "worst": 0.0,
+    "wins": 2,
+    "ties": 3,
+    "losses": 0,
+    "non_plain": 2,
+    "failures": 0,
+    "cpu_s": 34.41912
+  }
+}

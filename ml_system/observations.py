@@ -257,6 +257,38 @@ def comparisons():
         )
 
     # Exclude the entire pooled comparison when even one constituent task is held out.
+    folder = REPORTS / "auto/multichannel"
+    first, second = [json.loads((folder / f).read_bytes())["tasks"] for f in ("protocol.json", "repeat.json")]
+    if set(first) & set(second):
+        raise ValueError("Overlapping multichannel panels")
+    repeat = (folder / "strict2.json").read_bytes()
+    scores = json.loads(repeat)
+    for policy, key, change, limit in [
+        ("guide_switch", "paired-accuracy-switch",
+         "Keep an independent incumbent unless the alternative wins by more than one paired standard error on development accuracy.",
+         "The strict threshold corrects one rounded boundary after grading. Both task intervals touch zero. Check independent units and charge refits."),
+        ("minimal", "multichannel-guide-replacement",
+         "Replace the original waveform classifier with a second program written with a short research guide.",
+         "One archived author per arm. Unconditional replacement lost on average on the second panel."),
+        ("moments", "multichannel-lag-moments",
+         "Compare lagged cross-channel moments of levels and increments against concatenated waveform kernels.",
+         "Can discard phase and temporal location. Secondary comparison, not a component ablation."),
+    ]:
+        item = pair(
+            "auto/multichannel/strict.json", "", "plain/accuracy", policy + "/accuracy",
+            "accuracy", True, "uea multichannel " + " ".join(first + second), key,
+            "multivariate time series classification out of fold switch accuracy baseline временные ряды классификация выбор модели",
+            change, "Freeze the comparison on training folds. Check all methods on the same held units and charge the search.",
+            limit + " Ten UEA tasks and five follow-ups including related SCP datasets. No automatic promotion.",
+        )
+        item["follow_up"] = dict(
+            source="benchmarks/system/auto/multichannel/strict2.json",
+            digest=sha256(repeat).hexdigest(), control="plain", candidate=policy,
+            before=scores["plain"]["accuracy"], after=scores[policy]["accuracy"],
+            interval=scores[policy]["interval"], units=len(second),
+        )
+        yield item
+
     archive = (REPORTS / "auto/archive30/tasks.txt").read_text().split()
     aliases = "ucr ucr-archive ucr2018 archive30 cricket phalanx " + " ".join(archive)
     for arm, key, change, test in [
