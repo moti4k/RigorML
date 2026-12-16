@@ -6,13 +6,14 @@ from pathlib import Path
 import sys
 
 from ..arena.budget import flags
-from . import allocate, brief, fidelity, horizon, horizon_review, identity, launch, meter, omissions, sources, tracker
+from . import allocate, autopilot, brief, fidelity, horizon, horizon_review, identity, launch, meter, omissions, sources, tracker
 
 
 def main():
     cli = argparse.ArgumentParser(prog="python -m rigorml auto", description=__doc__)
     cmds = cli.add_subparsers(dest="action", required=True)
     light = {
+        "unattended": autopilot,
         "track": tracker,
         "allocate": allocate,
         "fidelity": fidelity,

@@ -91,6 +91,8 @@ python -m rigorml auto run .rigorml-runs/first .rigorml-runs/digits.csv examples
 
 Open `.rigorml-runs/first/report.md`. [Seven supported domains and the data checklist](AUTO.md) · [Measured results and limitations](benchmarks/system/auto/README.md) · [Evidence counts](benchmarks/system/auto/coverage.json)
 
+**[Leave one task running](UNATTENDED.md)** on Linux or macOS. Set a deadline, preserve a baseline, test alternatives and return to a verified report. Public literature and repository lookup is optional.
+
 ## Plan a long search
 
 Give the agent a deadline, available machines and the smallest gain worth pursuing. [Allocate a campaign](ALLOCATION.md) to protect the release window, reserve a new idea and choose the next fit. [Two studies on 28 additional tables](benchmarks/system/auto/allocation/README.md) kept historical priority experimental.

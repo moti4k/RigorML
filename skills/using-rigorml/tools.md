@@ -23,6 +23,7 @@ To measure the contribution of memory, freeze a native idea, then let an indepen
 | Situation | Resource |
 | --- | --- |
 | Custom model or specialized output | Native loop or [forecast exchange](../../OPEN.md) |
+| Unattended local CPU task on Linux or macOS | [Start, monitor and resume](../../UNATTENDED.md) within an agreed wall cap. Keep retrieval local unless the exact public topic is shareable. Read the verified report before claiming success. |
 | Supported local task card | [Automatic projects](../../AUTO.md) with a frozen decision before verification |
 | Independent proposals for a single target | [Lab](../../benchmarks/system/LAB.md) or [Arena](../../benchmarks/system/ARENA.md) |
 | Decide whether multiple researchers merit their cost | [Compare independent specialists and a solo revision](../../benchmarks/system/auto/roles/README.md) with `auto meter` |

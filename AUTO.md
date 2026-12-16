@@ -8,6 +8,8 @@ Working outside the seven built-in routes? [Start from a free-form task](OPEN.md
 
 For a longer study, [plan a campaign](ALLOCATION.md) before choosing a single run. Supply a deadline with a time zone and cost the final verification separately.
 
+**[Unattended run](UNATTENDED.md)** · Use one wall budget for training, optional public lookup, recovery and delivery on Linux or macOS.
+
 ## First project
 
 ```bash
