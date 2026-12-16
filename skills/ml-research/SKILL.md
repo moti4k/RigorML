@@ -48,6 +48,8 @@ When local results are available, run `python -m rigorml brief "task and metric"
 
 ## Forecasting and execution
 
+For an independent attempt, freeze the inputs, code, predictions and decision graph before reading the matching competition solutions. After reveal, separate incomplete coverage, compare one mechanism at a time and test it on a new family. See [the M3 study](../../benchmarks/system/auto/blind_series/README.md) only after locking a comparable task. When the horizon is long, inspect whether the intervention survived model selection. An identical prediction can hide an unselected candidate.
+
 For ordered data, run `python -m ml_system.campaign.trial_lookup 'hourly forecasting weekly residual'` or substitute the task brief. Pass the capabilities and source exclusions from the contract. Check the [temporal review](../../benchmarks/campaign/TEMPORAL-REVIEW.md) and [tested workflows](../../benchmarks/system/TEMPORAL.md). Read the matched comparator and trial scope before selecting an experiment. A period, horizon, or asset change can reverse the effect.
 
 For market tasks record event, receipt, decision, arrival and outcome availability clocks. Compare predictive error with persistence or the visible market, then compare fixed intentions after costs, delays and inventory constraints. Keep no action eligible. Report missing exits separately. Require an audited cash ledger before describing realized returns. A forecast-only result cannot establish deployable profit.

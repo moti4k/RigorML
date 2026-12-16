@@ -54,5 +54,13 @@
     "observation": "One rank signal was constant across assets for all 2724 decisions.",
     "scope": "Four September panels, one implementation. This does not invalidate ranking as a family.",
     "test": "Reverse column order and count unique scores before measuring portfolio changes."
+  },
+  {
+    "report": "benchmarks/system/auto/blind_series/transfer.json",
+    "sha256": "536ec43d441d1de52f4289bcbc5053d5aed3f949d4d19636cba37715498d0135",
+    "signals": "forecast forecasting time series exponential smoothing seasonality theta demand drift прогноз сезонность спрос временные ряды",
+    "observation": "Adding a fitted smoother lowered equal-family sMAPE by 0.3625 points. Quarterly tourism regressed and CIF tied. Removing delay correction did slightly better overall.",
+    "scope": "Four held-out panels in three families, 1784 nonnegative series. M3 motivated the change and is excluded from transfer.",
+    "test": "Keep a separate history origin for choosing the rule. Compare fitted vs fixed gain, remove the delay term, and check future errors by frequency."
   }
 ]

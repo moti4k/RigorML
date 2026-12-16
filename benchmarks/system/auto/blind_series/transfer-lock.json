@@ -1,0 +1,164 @@
+{
+  "files": {
+    "FOLLOWUP.md": "e64fc6e2a5ecba7c2f6728f8e087d9c9804f506e54006d8db2611329605e6a26",
+    "PLAN.md": "0412fc39ad29f5b81aea93debee43167343b4b2a82f16a1f5ed420d612c1d939",
+    "angle_trial.py": "63bf4bfeab694d72c90733b7353f3152d8c931f17f7af42cd40c7a686f761bba",
+    "audit.py": "767d3812c0028378390e61caca65f8b516db8b865701dc386ffd21a2b2c66927",
+    "data.py": "e2afcad56817c993824dfd3a2da67504fc0d97761f80ea8ef10c4283c0b5620e",
+    "follow.py": "eaa4e5fd95bf8cdeaff2227f97df8978b2edf55750713d1fac7330b5d2b16131",
+    "panel_forecast.py": "ecaa57e762fa0e84d9892f02f9f1c540c81f284289aaa381bebccc776de4c124",
+    "sources.json": "c7c992cdafca0e29f7387642c88b30173dcfaa0ded6a1fa2ec9ab5d0903e3f33"
+  },
+  "paths": {
+    "cif_2016": {
+      "costs": {
+        "base": {
+          "cpu": 0.09712499999999996,
+          "elapsed": 0.10912962499423884,
+          "receipt": "891d028b754cbba158d54b03def35c0dbc45ebcca9d0c117ede2fa63b6fde746"
+        },
+        "fixed_gain": {
+          "cpu": 0.14347100000000002,
+          "elapsed": 0.14455499999894528,
+          "receipt": "3581b81b1587cfb84d216b24a0b828e64d1bbfa4a4718785158b1e504efebfb8"
+        },
+        "lag": {
+          "cpu": 0.13063899999999995,
+          "elapsed": 0.1315624589988147,
+          "receipt": "c6706e695787521a7d87c4f02439335021422db70503f0923984bf15e6ececea"
+        },
+        "no_delay": {
+          "cpu": 0.130027,
+          "elapsed": 0.1312508750052075,
+          "receipt": "2e945f919aad4b6b5ad1b713198228b13a377e6b821177346a2f3f0dabf753da"
+        },
+        "no_season": {
+          "cpu": 0.125923,
+          "elapsed": 0.1275527499965392,
+          "receipt": "fb52ede9b47261af0f46716e603f11753becfe4d65f625c9ca8c374833359a56"
+        }
+      },
+      "history": "3b9a90816719b3616bc7894d00046317129e360e49672925677789a7ff05ebcd"
+    },
+    "hospital": {
+      "costs": {
+        "base": {
+          "cpu": 0.7890490000000001,
+          "elapsed": 0.7921926670023822,
+          "receipt": "b690682d0d12b51c741e8cbe11fbd6203d26a479639854278ac34b00e6b740b7"
+        },
+        "fixed_gain": {
+          "cpu": 1.2755500000000004,
+          "elapsed": 1.2801220420005848,
+          "receipt": "7ff55162709128a792b17a587d7aa83eff6facf8c041f69252c51039417ae83f"
+        },
+        "lag": {
+          "cpu": 1.1664689999999998,
+          "elapsed": 1.1712546659982763,
+          "receipt": "71681cb29dd84e253ec463fa7857a524470de469696cf43cbca50d8985a16430"
+        },
+        "no_delay": {
+          "cpu": 1.1870450000000003,
+          "elapsed": 1.2510698330006562,
+          "receipt": "fe760d71381d8fba58e12aadc44c083e15ba33a506365b29b5b9ccdd2abc00d3"
+        },
+        "no_season": {
+          "cpu": 1.0994079999999995,
+          "elapsed": 1.1055526669952087,
+          "receipt": "16c24d5f94efecd69e46ae5e0755260a222506849e4c1b9f41bac590c7fa4dc3"
+        }
+      },
+      "history": "4e2b899cad5af2a526abfbc2defea9c548367d83d1903963393aa37ea4626931"
+    },
+    "m3": {
+      "costs": {
+        "base": {
+          "cpu": 2.671474999999999,
+          "elapsed": 2.72127854199789,
+          "receipt": "1a23de1f440c41b4c08254a2bd4a0b0495127afa8b80069b467fd2e2f3bc53e9"
+        },
+        "fixed_gain": {
+          "cpu": 4.364875999999999,
+          "elapsed": 4.37077983400377,
+          "receipt": "a09801a99da4c628f5470f138771bfb10ffe15fc146a49930bdbbe080cc6e8b9"
+        },
+        "lag": {
+          "cpu": 4.142462999999999,
+          "elapsed": 4.443458207999356,
+          "receipt": "63d51e06c521961b00e01c513a5e8fa0ed63fb0879306e86880e6fbdeabf5e87"
+        },
+        "no_delay": {
+          "cpu": 4.580276000000001,
+          "elapsed": 4.6877084159932565,
+          "receipt": "cab12bbf447bdd5c45d03ef9d96d070cb97699500e3d229d46c73b0fcc06b5ff"
+        },
+        "no_season": {
+          "cpu": 4.044124,
+          "elapsed": 4.085542916000122,
+          "receipt": "b6569a8cbff79af642dc2fd87fcc77017487aefa304d923f468c14def0e095e6"
+        }
+      },
+      "history": "150b97f1b1b432b941f05f8b7d05dab3de23bbb77b6e081e7265ca7d9ec3ee2b"
+    },
+    "tourism_quarterly": {
+      "costs": {
+        "base": {
+          "cpu": 0.4932780000000001,
+          "elapsed": 0.4956638750009006,
+          "receipt": "954dfcdf26c6b82f2c4719869d7722741b5121410d80562ef199a2d5664b6d4c"
+        },
+        "fixed_gain": {
+          "cpu": 0.9154349999999996,
+          "elapsed": 0.9205472079993342,
+          "receipt": "6d8acf47bd2e29b1080ed530484bd5d4d875e8bf4f743f4997aceff55620358a"
+        },
+        "lag": {
+          "cpu": 0.828837,
+          "elapsed": 0.8508692089963006,
+          "receipt": "da5863b7b2d34f0d94440592dd1e4dd85c1b163463243cf133b3087679f341e2"
+        },
+        "no_delay": {
+          "cpu": 0.7924590000000009,
+          "elapsed": 0.7973875419993419,
+          "receipt": "e9ad2b90491ac69671c2d3270b4cf2d0aed0f2c6d102aff87fe90b123c22e1e1"
+        },
+        "no_season": {
+          "cpu": 0.741498,
+          "elapsed": 0.745168041998113,
+          "receipt": "886fe12af78d1ef491d8bff87609299e62dbe9039d3447bb2e417526fe2eebf3"
+        }
+      },
+      "history": "495913a70ac99173d7ba6b7b1234082d2c287d3121b5359899e04b46fc0b3851"
+    },
+    "tourism_yearly": {
+      "costs": {
+        "base": {
+          "cpu": 0.2544310000000003,
+          "elapsed": 0.25647299999400275,
+          "receipt": "e223e4098df6a11432a5c0a82dad21fae58e0e7c49e8e07360032dad16b3b6d8"
+        },
+        "fixed_gain": {
+          "cpu": 0.34455400000000047,
+          "elapsed": 0.3453919160019723,
+          "receipt": "b6ec917d70e554fc8c8c526b48f9dc28d0f0ca71a939ab1974f65f64cb825b49"
+        },
+        "lag": {
+          "cpu": 0.3356829999999995,
+          "elapsed": 0.3371327499990002,
+          "receipt": "bc2b3aa9761a5ee1fd61e0ca9e6cd03258470bd5b1ced6575638b414b85873f9"
+        },
+        "no_delay": {
+          "cpu": 0.3340770000000006,
+          "elapsed": 0.3347226670011878,
+          "receipt": "88a186aed1388f915a0a1d4d95d28b142e3f9c76652082db3e19265dd5eaa2ec"
+        },
+        "no_season": {
+          "cpu": 0.3332940000000004,
+          "elapsed": 0.3341233330065734,
+          "receipt": "4c7e2937f80646fa75f65fc200ff126df0b329abcca388c860d0c3f980e1b0e7"
+        }
+      },
+      "history": "53653e5a6436ea31c20871d7bf33a0684e36aa7915aa4f8da6274dcfc635a6a1"
+    }
+  }
+}

@@ -82,6 +82,10 @@ The plan lists questions to cover in a separate research pass. For the offline r
 
 Lookup happens after the decision. Its output can guide a new experiment on fresh data. `--skip-review` suppresses supplemental retrieval. The runner still includes prewritten algorithm templates. For a truly blind comparison, separate the people or processes who see historical solutions from the independent solver. To document a live literature search, use [fieldwork](ml_system/fieldwork.py) with a public description and log the sources actually read.
 
+## Forecast a group of time series
+
+For related, nonnegative series try [panel-forecast](benchmarks/system/auto/blind_series/README.md#use-on-another-panel). It holds back a training horizon to choose among individual methods and mixtures, supports a custom Python forecast and preserves each decision. Keep series with incompatible availability clocks separate. For a comparison with an optional fitted smoother use `panel-trial`. Check the result on a later period before switching.
+
 ## Five-second quote diagnostic
 
 ```bash

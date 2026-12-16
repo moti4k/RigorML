@@ -211,6 +211,10 @@ The [OpenAI MLE-bench v1 main table](https://github.com/openai/mle-bench/blob/3f
 
 The two Claude rows come from different systems and model generations. They are published results. This release ran no Claude session. The [run archive](https://github.com/openai/mle-bench/tree/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/runs) contains the underlying reports. The experiment mapping CSV at this revision contains unresolved Git LFS pointer conflict markers. The [reproduction code](benchmarks/release/compare.py) pins each group explicitly and checks that its aggregate matches the published percentage. The three MLEvolve reports contain 73, 74 and 74 tasks. Each includes the six shared tasks. The full-suite check counts absent tasks as misses. The [comparison file](benchmarks/release/comparisons.json) records every report path and SHA256.
 
+## Forecasting from a sealed history
+
+The [M3 archive study](benchmarks/system/auto/blind_series/README.md) compares one frozen forecast with 22 complete archive columns across 3,003 series. Its mean sMAPE was 12.9684 versus 12.7620 for Theta. We then tested a change on four other panels, averaging tourism frequencies together. It reduced equal-family error by 0.3625 points, with a quarterly regression and an unchanged CIF forecast. These are historical simulations. Only the original forecast preceded archive review.
+
 ## Trading research
 
 [New passive and cross-venue diagnostics](benchmarks/system/LOOPS.md#execution) separate price touches from displayed depth and stress-test a delayed external feed. They use historical observations. Live execution and profitability remain unverified.

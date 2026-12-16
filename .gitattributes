@@ -15,3 +15,6 @@ ml_system/auto/venue.py text eol=lf
 ml_system/auto/arrival.py text eol=lf
 ml_system/auto/excitation.py text eol=lf
 ml_system/auto/intensity_review.py text eol=lf
+benchmarks/system/auto/blind_series/** text eol=lf
+ml_system/auto/panel_forecast.py text eol=lf
+ml_system/auto/angle_trial.py text eol=lf

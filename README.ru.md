@@ -39,6 +39,8 @@
 | [Сравнение моделей](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-model-comparison.html) | Какие изменения помогли в четырёх исследованиях |
 | [Каталог решений](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-competition-solutions.html) | Подходы команд из 626 соревнований |
 
+[Как RigorML проверял прогнозы на 3 003 рядах M3](benchmarks/system/auto/blind_series/README.md). После сравнения с Theta проверили новый метод на четырёх других наборах. На годовых туристических рядах ошибка снизилась, на квартальных выросла.
+
 ## Как начать
 
 **Приложение Codex** · Откройте нужную папку и вставьте в чат один из запросов. При первой установке Codex может запросить доступ к сети или подтверждение установки.

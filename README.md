@@ -37,6 +37,8 @@ Open a downloaded HTML file in your browser. No installation or account required
 | [Model comparison](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-model-comparison.html) | Which changes beat the starting model in four studies |
 | [Competition solutions](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-competition-solutions.html) | How teams approached 626 competitions |
 
+[Follow one forecast from an independent attempt to four new datasets](benchmarks/system/auto/blind_series/README.md). See the original method, the gap to Theta and a change that helped yearly demand but hurt quarterly demand.
+
 ## Quickstart
 
 ### Add RigorML to your agent

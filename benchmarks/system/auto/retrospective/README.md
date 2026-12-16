@@ -4,6 +4,8 @@
 
 **A public top ten can select a completely different set of methods.** In the November fraud contest, the best public rank among the eventual ten finalists was 17. In the airline contest, only four finalists were in the public top ten. The ranking data alone cannot explain this shift.
 
+[A separate forecasting experiment](../blind_series/README.md) goes further by locking the predictions and decision graph before the archive comparison, then testing one change on four other panels.
+
 ## Ten locked Kaggle plans
 
 The earlier deadline study used GPT-6.2 Sol with anonymous briefs. The receipt and scorecard checks cover ten independent planning records and ten scoped local evaluations. They do not prove that the later implementations were blind to outside work. None of the ten has a directly comparable official RigorML placement. This is separate from tests of GPT-6.3 Astra.
@@ -51,6 +53,12 @@ Nine of the [displayed public ten](https://wundernn.io/) survived in the [archiv
 Both method attributions trace to the same author. No verified top-ten implementation was located. The [graph archive](../../../campaign/connectome-references.json) also contains eleven entries outside the top ten. In particular, the short look-ahead teacher comes from [rank 49](https://github.com/sunghyunjun/alpha-connectome-solution/blob/37dfebec7be735d48b49fc8dad63295b2ea12aa5/scripts/train.py#L158-L184). We cannot attribute that mechanism to the winner.
 
 **Joint training versus averaging.** The [existing confirmation](../../CONNECTOME.md) held out 300 components. We directly compared the jointly trained student with the equal mean of separately trained students on the same 574,917 marked rows. Both training designs use future information only inside fitting. Joint training gained **0.00630 WP** overall, with fold gains of 0.00449 and 0.00790 and target gains of 0.00661 and 0.00599. A paired bootstrap of components within folds gave [0.00554, 0.00705] across 10,000 draws. This [exploratory contrast](paired.json) uses the previously inspected panels and has no new public score. It does not isolate a causal interaction or reproduce the winner.
+
+### A separate implementation worth testing
+
+The [author's result](https://github.com/marloori/alpha-connectome-solution/blob/6c1c78c3579673beb55f3cbd484a3dde3623b776/README.md) of 0.66757 private falls below the final top-ten cutoff. Their [controlled study](https://github.com/marloori/alpha-connectome-solution/blob/6c1c78c3579673beb55f3cbd484a3dde3623b776/EXPERIMENTS.md#model-study-five-changes-against-the-hawkes-gru-and-a-hazard-head-ensemble) reports +0.0028 WP on validation half B for training-only hazard and jump supervision over three seeds, compared with +0.0031 for distillation. A slow clock and extra event counts each gave roughly zero in a single seed. These are author measurements. The private ensemble score cannot isolate the effect of hazard supervision.
+
+Follow the [label builder](https://github.com/marloori/alpha-connectome-solution/blob/6c1c78c3579673beb55f3cbd484a3dde3623b776/src/data/hazard.py) and [loss](https://github.com/marloori/alpha-connectome-solution/blob/6c1c78c3579673beb55f3cbd484a3dde3623b776/src/training/hazard_module.py). Label the time to change and the signed jump inside each fit sequence. Mask unknown jumps, count only fully observed survival intervals at the right boundary, then slice the sequences into training chunks. Drop the auxiliary heads for inference. Compare the same encoder and compute with jump alone, hazard alone, both and neither. Split before labeling and test that altering the future outside fit cannot change a training label. Inspect per-event and duration-weighted scores separately because long runs contribute more rows.
 
 ## Does evidence weighting help recover methods?
 

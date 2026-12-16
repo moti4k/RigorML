@@ -58,6 +58,7 @@ def main():
         except (OSError, ValueError, TypeError, KeyError, TimeoutError) as e:
             cli.error(str(e))
     from . import (
+        angle_trial,
         arrival,
         bands,
         catalog,
@@ -107,6 +108,7 @@ def main():
         math=information,
     )
     actions["panel-forecast"] = panel_forecast
+    actions["panel-trial"] = angle_trial
     actions["rank-risk"] = rank_risk
     for module in actions.values():
         module.bind(cmds)
