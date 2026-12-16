@@ -82,6 +82,18 @@ def plan(card, data="ready", *, policy="adaptive", review=True, effort="card", f
             "report",
         ],
     )
+    if domain == "forecast":
+        spec["temporal_review"] = dict(
+            question="Would changing history length change which ideas survive?",
+            clock="Align each stream by availability. Keep series separate. Purge training labels across origins.",
+            control="Compare same-hour seasonal lags and direct source values before crediting a filter.",
+            optional=(
+                "For a single regular pair with both levels known at decision time, try "
+                "auto timecheck --pilot-only on a separate development prefix. Use --stress "
+                "to check the controls. See TIMECHECK.md."
+            ),
+            fallback="Use the native rolling evaluator for panels, sparse events, delayed labels or other losses.",
+        )
     if domain == "market":
         spec["hypotheses"] = market.METHODS
         spec["required"] = list(book.REQUIRED)

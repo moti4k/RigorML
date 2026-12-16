@@ -1,0 +1,7 @@
+# Chronological replication on a fifth series
+
+Registered after viewing the first four archives, before retrieving this series. Check if the weekly and daily memory improvement on ETTh2 transfers to a different target and whether short-context screening loses a useful method. This is a separate replication, not a pooled fifth vote on the original panel.
+
+Use [S. Chen, Beijing PM2.5, UCI](https://doi.org/10.24432/C5JS49), CC BY 4.0, hourly 2010–2014. Pressure PRES to temperature TEMP, both known through the completed hour by assumption. Do not use the incomplete PM2.5 column. No imputation. Require regular complete observations on both inputs. Use only a separate first-half file until the pilot receipt has been saved. The full-series replay must match the prefix, settings, implementation and forecast digests for the pilot.
+
+Keep the six-hour horizon, 24-hour day, two-second single-thread allowance and same 13 contrasts. Primary check is long versus short control, with the same Holm adjustment across all 13 and positive gain in both later periods. Keep both controls regardless of the early ordering. Report whether each short list lost more than 0.1% pooled later RMSE relative to the best long recipe. The two best augmentations under each initial context are eligible alongside both controls. Report hindsight loss separately from actual performance of the early first pick. Retain all errors. No recipe changes based on any late scores.

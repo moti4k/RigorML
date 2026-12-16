@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from ..arena.budget import flags
-from . import allocate, autopilot, brief, fidelity, horizon, horizon_review, identity, launch, meter, omissions, sources, tracker
+from . import allocate, autopilot, brief, fidelity, horizon, horizon_review, identity, launch, meter, omissions, sources, time_report, tracker
 
 
 def main():
@@ -15,6 +15,7 @@ def main():
     light = {
         "unattended": autopilot,
         "track": tracker,
+        "time-report": time_report,
         "allocate": allocate,
         "fidelity": fidelity,
         "horizon": horizon,
@@ -32,6 +33,10 @@ def main():
         from . import arrival
 
         light["intensity"] = arrival
+    if len(sys.argv) > 1 and sys.argv[1] == "timecheck":
+        from . import timecheck
+
+        light["timecheck"] = timecheck
     # Tracker and planning commands also work in a bare Python checkout.
     if len(sys.argv) > 1 and sys.argv[1] in light:
         module = light[sys.argv[1]]
@@ -57,11 +62,13 @@ def main():
         research,
         seasonal,
         synthesis,
+        timecheck,
     )
 
     actions = dict(
         **light,
         intensity=arrival,
+        timecheck=timecheck,
         bands=bands,
         catalog=catalog,
         friction=friction,

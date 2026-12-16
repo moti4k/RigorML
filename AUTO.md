@@ -72,6 +72,8 @@ python -m rigorml auto coverage
 
 The second command verifies the bundled notebook archive and counts each evidence type. It can take several seconds. [Read the census](benchmarks/system/auto/coverage.json).
 
+**Forecasting.** A forecast plan includes a clock and history check. When one regularly observed pair fits the question, [freeze a short-context pilot](TIMECHECK.md) before the next periods arrive. Use a separate development file and keep the final audit untouched.
+
 ## Research boundaries
 
 The plan lists questions to cover in a separate research pass. For the offline reading list the card's `family` and optional `exclude` list restrict retrieval. Supply source aliases, URLs and IDs as needed. Optional `available` and `unavailable` lists constrain the implementation and analogy search. Check unverified prerequisites before training. The list can contain two relevant method cards, a paper with page references and one analogy from a related task. Each comes with a scope or failure condition. A failed transfer can be informative. Relative to the task, some sources may still be poor fits.

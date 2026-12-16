@@ -117,6 +117,8 @@ Give the agent a deadline, available machines and the smallest gain worth pursui
 
 [Decide how long to train before cutting a branch](FIDELITY.md). On [19 time-series classification tasks](benchmarks/system/auto/fidelity/README.md), keeping two of eight recipes after 256 updates missed the eventual 1,024-step development winner in 12 of 38 runs.
 
+[Test how much history a forecast needs](TIMECHECK.md). On four archived series, short-context screening missed three later winners. Only one miss cost more than 0.1% of the best later RMSE. [See the controls and a separate fifth replication](benchmarks/system/auto/timecheck/README.md).
+
 ## Watch an experiment
 
 **Choose the search depth.** [Fast, Card and Quality](AUTO.md#choose-the-search-depth) share the same evaluation split. Add `--hold` when enqueuing to pick a mode in Studio before starting. On [27 development tasks](benchmarks/system/auto/effort/README.md), Quality used 2.76× the CPU time of Card at eight slots. It won on six tasks, tied on 17 and lost on four. On a [second set of 12 tables](benchmarks/system/auto/effort/README.md#transfer-to-twelve-other-tables) with 11 slots, it won on eight and tied on four.

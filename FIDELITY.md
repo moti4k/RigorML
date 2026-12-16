@@ -24,6 +24,8 @@ A tiny run can reveal a broken join in five seconds. It may say very little abou
 
 For a large, unfamiliar search, preselect a small, representative set of **complete** comparisons, including a slow or unusual mechanism. Keep an independently sampled fraction of weak starters through the target horizon when possible. This helps detect missed winners. Training only the survivors creates missing outcomes precisely where the rule needs checking. Record incomplete races separately. Never manufacture final scores for them. If a necessary test cannot fit, report it as deferred and say how much more time or data it needs.
 
+**Changing context can change the winner.** [Replay a short and a long forecast](TIMECHECK.md) on identical origins. Compare the retained candidates with the entire menu. Report the cost of a miss relative to a useful improvement, plus the error of the actual early choice. Keep using full comparisons on a sample of new tasks so that methods dropped early can still supply evidence.
+
 ## Which of the surviving models should continue first?
 
 Use [a saved forecast and review](HORIZON.md) to check the historical prediction against the validation leader and measure the price of extra information. A ranking does not authorize pruning.

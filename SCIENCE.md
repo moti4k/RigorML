@@ -4,6 +4,8 @@ A useful mathematical claim can change the next experiment. Write down what the 
 
 [Time series checks](SOURCES.md#measure-a-source) cover lag asymmetry, spectral coherence and synchronized block resampling. [Inspect a seasonal transfer](benchmarks/system/auto/acquisition/README.md) with separate tests of level, deviation and scale.
 
+[Check whether a temporal pattern improves the next forecast](TIMECHECK.md). Separate short and seasonal history, nonlinear magnitude effects, directional changes, phase, trailing wavelets and optional cointegration. Test the value of the input before crediting its filter.
+
 ## Are two proposed features the same?
 
 ```bash

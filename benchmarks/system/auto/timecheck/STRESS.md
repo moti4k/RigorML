@@ -1,0 +1,8 @@
+# Exploratory stress test after viewing the five series
+
+The original long control uses last week's and yesterday's value at the decision hour. It lacks their values at the hour we want to predict. The pressure filter in the fifth series may win simply because it sees pressure at all. Test these explanations on all five archives. This is a new post hoc analysis on the same rows.
+
+1. Keep the two later periods, horizon, chronology and fit cap of the original panel. Give a stronger control all 25 most recent target readings and seven daily lags aligned to the future target hour in addition to the original long control. Add a linear trend feature from the last six observations, daily harmonics through order four and a weekly pair. Do not feed date identifiers.
+2. Add the long source lag arm and six-hour source change. Then append the pressure-style level, slope and innovation filter. Check its incremental contribution over the source arm as well as over target-only history. Test the same specification with the source delayed one full day, using common warm-up and rows for all variants.
+3. Fit fixed Ridge as before and a nonlinear control with histogram gradient boosting, 64 iterations, 15 leaves, learning rate 0.1, L2 regularization 1, no early stopping. Time both. No search. Report an overrun instead of quietly reducing training.
+4. Compare the three adjacent useful contrasts (source vs history, state vs source, delayed state vs history) across two models and five tasks. Take the larger p across both late periods and both original block lengths. Adjust across all 30 using Holm. Sensitivity results only. Comparisons among models are descriptive.
