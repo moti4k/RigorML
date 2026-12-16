@@ -15,7 +15,11 @@ python -m rigorml auto catalog --programs --previous /tmp/evidence-before.json \
 
 The delta lists additions, removals and changed fields. A new interpretation can change a local card while its source stays the same. An altered version, program digest, result file or available license notice warrants a new review. The previous receipt is checked before exporting the next file. Existing snapshots are never overwritten.
 
-## Coverage on December 16, 2026
+## Latest competition refresh
+
+The [December update](../../campaign/SOLUTIONS.md#refresh-the-competition-sources) brought the inventory to **8,010 records from 2,814 source keys**. The searchable index has 7,963 entries. It includes 6,801 mentions across 2,077 discussions and 75 reviewed changes from 55 reports. These categories overlap. Re-indexing added 1,067 record IDs, removed 421 and changed 102 in place. A new line locator or a changed extraction rule can change these IDs even on an old discussion.
+
+## Earlier snapshot on December 16, 2026
 
 [Recorded comparison](source-audit.json) · [Code](../../../ml_system/auto/catalog.py) · [Program audit](../../../ml_system/auto/programs.py)
 
@@ -31,7 +35,7 @@ The delta lists additions, removals and changed fields. A new interpretation can
 | Measurements | 28 | 11 | 28 | 0 |
 | Reader study datasets | 16 | 16 | 16 | 16 |
 
-There are **7,364 records and 2,662 source keys** across groups. Counts within groups overlap. The searchable idea index still contains 7,317 entries. Of the 46 code references, 15 also appear as extracted methods. The check joins those only when the identifier, title, source and mechanism agree. Another 31 references and 16 study datasets extend this audit beyond the idea index. No new independent votes are inferred from this join.
+There were **7,364 records and 2,662 source keys** across groups. Counts within groups overlap. The searchable idea index contained 7,317 entries. Of the 46 code references, 15 also appear as extracted methods. The check joins those only when the identifier, title, source and mechanism agree. Another 31 references and 16 study datasets extend this audit beyond the idea index. No new independent votes are inferred from this join.
 
 The baseline was reconstructed from [v1.8.0](https://github.com/moti4k/RigorML/tree/v1.8.0) by applying the same identity rules to its available search records and method cards. The audit added 117 records and changed the metadata of 22 existing references. Nineteen had changed rights hints and five gained fingerprints for unclassified license files, with two references in both counts. The 58 newly indexed paper entries include previously known readings. The previous-version check measures coverage of the index and its metadata. It cannot date discovery or prove score improvements. Rebuilding the current snapshot with a different Python hash seed returned an empty delta.
 

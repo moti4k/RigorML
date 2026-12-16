@@ -17,8 +17,8 @@ class ResearchTest(unittest.TestCase):
         out = study.coverage(self.db)
         self.assertEqual(len(self.db.ids), 85295)
         self.assertEqual(out["notebooks"]["graphs"], 39614)
-        self.assertEqual(out["contests_with_contrasts"], 334)
-        self.assertEqual(out["top_ten_posts"], 2478)
+        self.assertEqual(out["contests_with_contrasts"], 354)
+        self.assertEqual(out["top_ten_posts"], 2661)
         self.assertEqual(out["chain_scan"]["chains"], 5177)
         self.assertTrue(all(c["method"] in self.db.labels for c in study.library()))
         chains = [json.loads(line) for line in gzip.decompress(study.CHAINS.read_bytes()).splitlines()]

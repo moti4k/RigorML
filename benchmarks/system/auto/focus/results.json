@@ -1,0 +1,4261 @@
+{
+  "base_fits": 1280,
+  "code": "e031e679f5b01771c03e52815a6895fc262d799d2df12561d31b998731cb0281",
+  "cpu_s": 81.568424,
+  "design": "849f909363a7ef630e93cc09a11b7aa12c67dc7e6b940b597bad7025a10f89d0",
+  "elapsed_s": 85.50401487499767,
+  "inputs": "27f3ee61ead318ed63ec98ab208998ac4436afe04917e1722e2d5213b9d456da",
+  "paired_successes": 0,
+  "replicate": false,
+  "stack_fits": 240,
+  "tasks": [
+    {
+      "rows": 540,
+      "runs": [
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 42,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 42,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 14,
+              "selected": 194
+            }
+          },
+          "fold": 0,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.7079081632653061,
+              "auc": 0.77,
+              "log_loss": 0.2032376824862924,
+              "sha256": "c3dd4fbdde024b36c9472930c4fd7232455f0c3be8947565336bbb6fb454ee82"
+            },
+            "focus": {
+              "ap": 0.7075,
+              "auc": 0.765,
+              "log_loss": 0.21705664161652877,
+              "sha256": "469b3adefc5826e95483abe69755b014c16b25ad45ab029b0feeb59d41acae28"
+            },
+            "mean": {
+              "ap": 0.7083333333333334,
+              "auc": 0.775,
+              "log_loss": 0.8405186880706447,
+              "sha256": "e18a7a78614b45f9e17de08ff50e05b9658c83990e57c2bf372fd1eb0bd61ac7"
+            },
+            "random": {
+              "ap": 0.7083333333333334,
+              "auc": 0.775,
+              "log_loss": 0.20856505085099425,
+              "sha256": "92facc758a8135c8e485765575b07d311d2d7026f9c9adc3c5cc30fc0f1f62f0"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 42,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 14,
+              "selected": 194
+            }
+          },
+          "fold": 1,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.9166666666666666,
+              "auc": 0.99,
+              "log_loss": 0.12232158632482848,
+              "sha256": "66c03135ea22f40f93c14a5c6ab40a9e6b9eec918cf9d1a0cb0eab1964870f14"
+            },
+            "focus": {
+              "ap": 0.9166666666666666,
+              "auc": 0.99,
+              "log_loss": 0.14418691621363516,
+              "sha256": "fbf2d6c1c73c00f0ab62950ebbd49bc0728f6c75fd688989b647a44424bf64ab"
+            },
+            "mean": {
+              "ap": 0.9166666666666666,
+              "auc": 0.99,
+              "log_loss": 0.6185635375385864,
+              "sha256": "b3b1572ab480e89b974fe5cbfdc88e9856e55430b90059fdbedff545eff67c55"
+            },
+            "random": {
+              "ap": 0.9166666666666666,
+              "auc": 0.99,
+              "log_loss": 0.16662932821494905,
+              "sha256": "fa2c50f8bc26a74f82300f6f8e33e57678ad36fae99581086e9518d7bda97500"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 42,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 14,
+              "selected": 194
+            }
+          },
+          "fold": 2,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.6339285714285714,
+              "auc": 0.905,
+              "log_loss": 0.17672791235411076,
+              "sha256": "ce493cf9538ef5f017e084489aee2e2f1b126080f55074898ce251d81e9ad3f4"
+            },
+            "focus": {
+              "ap": 0.6339285714285714,
+              "auc": 0.905,
+              "log_loss": 0.19110502118162376,
+              "sha256": "b345e4ff5161326a059d602e3a3aecdd7fb9f2d3de070ee1ec1ae7e9de88127f"
+            },
+            "mean": {
+              "ap": 0.6339285714285714,
+              "auc": 0.905,
+              "log_loss": 0.6994734260499642,
+              "sha256": "4d1de97fa553b141b751aae0117127427ceb6e9b2078b64f451192ace88c22c2"
+            },
+            "random": {
+              "ap": 0.6291666666666667,
+              "auc": 0.9,
+              "log_loss": 0.20671161422669032,
+              "sha256": "d68dc9cd0d02327b9330ab14af2d15fb17af62892df4eccb7a9d33709f7f2f83"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 42,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 14,
+              "selected": 194
+            }
+          },
+          "fold": 3,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.8928571428571428,
+              "auc": 0.985,
+              "log_loss": 0.13689035951735282,
+              "sha256": "0ca26d2d6a8d3ac48c9bf589c32c3788e3d4ab0400bbcfedae4d371addd865f6"
+            },
+            "focus": {
+              "ap": 0.8928571428571428,
+              "auc": 0.985,
+              "log_loss": 0.16720532056097992,
+              "sha256": "8d7cf7f32ef38b82cb2d403cee2db269bfe9dd755936fdf4e4c44268101a9359"
+            },
+            "mean": {
+              "ap": 0.8928571428571428,
+              "auc": 0.985,
+              "log_loss": 0.8009803718125011,
+              "sha256": "5c0ff6ab343410f7d1d52d82def15165371f03b7e7b51125f5f25f2bf11e4ec5"
+            },
+            "random": {
+              "ap": 0.8928571428571428,
+              "auc": 0.985,
+              "log_loss": 0.17804751629823679,
+              "sha256": "c48cf3578d6df0b32af89bd85f4bd58cff3c33d15181c674cc100b32730deeeb"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 40,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 13,
+              "selected": 194
+            }
+          },
+          "fold": 4,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.911111111111111,
+              "auc": 0.9836734693877551,
+              "log_loss": 0.17080256027728669,
+              "sha256": "e0436a2b40d834a562b8c08c1b95a1bc3f7abce9f4d0ab97e67a1378c20dbed2"
+            },
+            "focus": {
+              "ap": 0.911111111111111,
+              "auc": 0.9836734693877551,
+              "log_loss": 0.19550517929908526,
+              "sha256": "7716a860fa5d09b8557eb2b25bbdd32d6da3741f67f6d35bc0da12dbbdd2347c"
+            },
+            "mean": {
+              "ap": 0.8909090909090909,
+              "auc": 0.9755102040816326,
+              "log_loss": 0.7495873360257335,
+              "sha256": "eccace84c1dc8bc8fef40c59365d1f872c36581565f827be749853dcd3392389"
+            },
+            "random": {
+              "ap": 0.8909090909090909,
+              "auc": 0.9755102040816326,
+              "log_loss": 0.22054472523927687,
+              "sha256": "2438dc46692f951954df95b4d47e8a314220ee3ace075790579edc6318a301b9"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 40,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 13,
+              "selected": 194
+            }
+          },
+          "fold": 5,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.7888888888888888,
+              "auc": 0.9591836734693877,
+              "log_loss": 0.1593108981833906,
+              "sha256": "18b2bfea8ecb6bf93724035c948464b18b7dd34ad1efd9a6456260bc9d5c931f"
+            },
+            "focus": {
+              "ap": 0.7888888888888888,
+              "auc": 0.9591836734693877,
+              "log_loss": 0.18030209101230407,
+              "sha256": "589aad7343d171de70bc55779a096089857ba1459c4e25d3697c978fb4f560f0"
+            },
+            "mean": {
+              "ap": 0.7888888888888888,
+              "auc": 0.9591836734693877,
+              "log_loss": 0.7046077007742335,
+              "sha256": "d0d15428f713dea76fe169a602a9af8c805dc67f1b09ec57eb145d1e3885ba27"
+            },
+            "random": {
+              "ap": 0.7888888888888888,
+              "auc": 0.9591836734693877,
+              "log_loss": 0.20434139918367755,
+              "sha256": "de0bcf518bb4421355505c23d6750e70f8f1ccc6245876c226d834ac9d1358d8"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 40,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 13,
+              "selected": 194
+            }
+          },
+          "fold": 6,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.835,
+              "auc": 0.979591836734694,
+              "log_loss": 0.1600779182637089,
+              "sha256": "cbd3980d766c3e18454b561f237711add6df513e1e8e9803bb29440d473fdbf6"
+            },
+            "focus": {
+              "ap": 0.835,
+              "auc": 0.979591836734694,
+              "log_loss": 0.18010704169203398,
+              "sha256": "55daeba0ee24fda2430142bfc716406b78108b8f83bf88e918885f1b6f7a6bca"
+            },
+            "mean": {
+              "ap": 0.8211111111111111,
+              "auc": 0.9755102040816327,
+              "log_loss": 0.581660320475209,
+              "sha256": "87297009d8d036eb1322805467525c5e010dc9456bb6b381b3f063114a558950"
+            },
+            "random": {
+              "ap": 0.835,
+              "auc": 0.979591836734694,
+              "log_loss": 0.21567366774372038,
+              "sha256": "6f76e1654f51c3b4727059241b9c476d22ad19322184588edff564d086dbd88e"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 40,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 13,
+              "selected": 194
+            }
+          },
+          "fold": 7,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.10062137780149889,
+              "sha256": "0542190ee7c8ece7f3c7c60162474134305eec6972e25b3402f536c268c58332"
+            },
+            "focus": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.13687933846903388,
+              "sha256": "a5299b874c32dec87b8b638932674bda6da9868657b6bec7dd68db8752d76b82"
+            },
+            "mean": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.5210958948053995,
+              "sha256": "3c31c884edbcfaf5a0d87a1e83f278fd6bdd77de3dbfea2e4542e5a429b15b07"
+            },
+            "random": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.17676674382272684,
+              "sha256": "313803ca21eed4e44948093a3784386eec154d7e76bb331c519eaec242c46c39"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 40,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 13,
+              "selected": 194
+            }
+          },
+          "fold": 8,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.8433333333333333,
+              "auc": 0.9673469387755103,
+              "log_loss": 0.16703906926834675,
+              "sha256": "e91fd080de3a9420242848b3770d9eee8014a6cb9554fa3744fcdc13189acbb0"
+            },
+            "focus": {
+              "ap": 0.8509090909090908,
+              "auc": 0.9714285714285714,
+              "log_loss": 0.18533954532588362,
+              "sha256": "ecb980e508ced744f9f3fba9d3a4f525f0398bffdc309d77f71f6cc79a11869a"
+            },
+            "mean": {
+              "ap": 0.7933333333333332,
+              "auc": 0.9632653061224491,
+              "log_loss": 0.5462671349138813,
+              "sha256": "6359fddd00b1952cab23cfec54b88f160aab3b48af3102f41121dcfa8c286d8a"
+            },
+            "random": {
+              "ap": 0.8509090909090908,
+              "auc": 0.9714285714285714,
+              "log_loss": 0.2276051793888796,
+              "sha256": "521c2d94bf2508d875d4c355750d3bd8be25b461cc25a52490de0355e132f2bf"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 40,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 13,
+              "selected": 194
+            }
+          },
+          "fold": 9,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.151992337773561,
+              "sha256": "eb4b3897fd086d3691f7586c714ceed26d925afa9a82b7208ced96220246b9af"
+            },
+            "focus": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.1741612813647496,
+              "sha256": "96d1ef75b17a7012bfd7ec9babdfa08b4dd60716790fd54de2785be39b8bc9ef"
+            },
+            "mean": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.5959731524392936,
+              "sha256": "e873bd25bb12c4c969606b455529a68cbe668f30fa4e7200b22395b8fa4c955e"
+            },
+            "random": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.210870880966044,
+              "sha256": "aedb002dfbd84d5e16956933ce902dde0c52e8fb6361b7c4ebe5608856add402"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 42,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 40,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 18,
+              "selected": 194
+            }
+          },
+          "fold": 0,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.7102272727272727,
+              "auc": 0.7949999999999999,
+              "log_loss": 0.1910467823614738,
+              "sha256": "81cad3fe06011822760a9295bf01a8318a9b585ec852f6e12b3bec5a2013678d"
+            },
+            "focus": {
+              "ap": 0.7102272727272727,
+              "auc": 0.7949999999999999,
+              "log_loss": 0.2063197070986005,
+              "sha256": "961c020dc554014931460f5ef4bb32520eea37ac18f0cf436f3d5ccd69b7aab1"
+            },
+            "mean": {
+              "ap": 0.7097222222222223,
+              "auc": 0.79,
+              "log_loss": 0.87267897200804,
+              "sha256": "e0307b7d53c358692336ae05459ca466d1c687d09e6634a30c679987ebd59e06"
+            },
+            "random": {
+              "ap": 0.7097222222222223,
+              "auc": 0.79,
+              "log_loss": 0.1973380022065945,
+              "sha256": "d15d9c05d3478c234632f837e251e364565fd0a33ef951930518cb344ef405be"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 42,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 39,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 18,
+              "selected": 194
+            }
+          },
+          "fold": 1,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.7333333333333333,
+              "auc": 0.975,
+              "log_loss": 0.13264185400282272,
+              "sha256": "e0fc1190db375a0fa92699a0dd312bc2c0aba48d588e07ef5dda414291ff3bbf"
+            },
+            "focus": {
+              "ap": 0.7333333333333333,
+              "auc": 0.975,
+              "log_loss": 0.15441226539874975,
+              "sha256": "77b02306f461ee9a7dfb955f2a3435598c9e3afdeec5c3cb0766d77b654934b4"
+            },
+            "mean": {
+              "ap": 0.7095238095238094,
+              "auc": 0.97,
+              "log_loss": 0.6495509122202989,
+              "sha256": "29ca2b7fb63d7fdf729aeeded49029b23cf591430e9ddcd781a63831f846b252"
+            },
+            "random": {
+              "ap": 0.7333333333333333,
+              "auc": 0.975,
+              "log_loss": 0.16920463642508282,
+              "sha256": "32f10d65497de31cb853caef0b1469ccb5738c83afcdc81906113c0964cf6343"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 42,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 18,
+              "selected": 194
+            }
+          },
+          "fold": 2,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.6464285714285714,
+              "auc": 0.915,
+              "log_loss": 0.17492785150147708,
+              "sha256": "7b50548240013d14efde29803f187e2defd4a12310946c3ea7574dd1a26e6788"
+            },
+            "focus": {
+              "ap": 0.6464285714285714,
+              "auc": 0.915,
+              "log_loss": 0.19386046692062622,
+              "sha256": "39130672a686a8435f47d7a644492bb4c44715f2ebf17051f9ef761eebad8b61"
+            },
+            "mean": {
+              "ap": 0.6547619047619048,
+              "auc": 0.92,
+              "log_loss": 0.7180703460652021,
+              "sha256": "5ecfc18ecdfc0bbb57e612202ecbb1c9bce2b854d19cda80fd1012edfb4a2cf7"
+            },
+            "random": {
+              "ap": 0.6464285714285714,
+              "auc": 0.915,
+              "log_loss": 0.20441527203720455,
+              "sha256": "73d5aacd960179f0a93936bc59ba0fc94303b4cca0fde1c93496c44911de7694"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 42,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 18,
+              "selected": 194
+            }
+          },
+          "fold": 3,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.95,
+              "auc": 0.995,
+              "log_loss": 0.12473621742677717,
+              "sha256": "9ecb8f825fdaec0b72b3a1a8b721bfae6c0cbd8e1a3744c4d5c73cbf3e96a65a"
+            },
+            "focus": {
+              "ap": 0.95,
+              "auc": 0.995,
+              "log_loss": 0.1639783844365099,
+              "sha256": "7436f228ed68b2219e4673f286e2934ffad0edb32a7e66e316da74dac90c997d"
+            },
+            "mean": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.817056818904229,
+              "sha256": "4e1ef1a54ad81f296cee87f84f39574ff087b42f05bd3b852bffe2d83b55666e"
+            },
+            "random": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.17337454660742846,
+              "sha256": "52a3ab5c83bf54d2e7385ff31d916ecb16a51709fa24527a2225678c5ed46e8e"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 40,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 18,
+              "selected": 194
+            }
+          },
+          "fold": 4,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.8909090909090909,
+              "auc": 0.9755102040816326,
+              "log_loss": 0.17158797908671206,
+              "sha256": "a0c34aa3c61c86f67d8dfba9040f825a548fdb609b85cc39b0f55f1de38a5f37"
+            },
+            "focus": {
+              "ap": 0.8909090909090909,
+              "auc": 0.9755102040816326,
+              "log_loss": 0.20169136359438758,
+              "sha256": "9a932784b4f2ec4959aca5115ab289ff714412b3fd5cd7c6e75c514dfa514837"
+            },
+            "mean": {
+              "ap": 0.8909090909090909,
+              "auc": 0.9755102040816326,
+              "log_loss": 0.7736275528713635,
+              "sha256": "88f722dc58128a2ad2fb9ef0522cb6c820e07521886e2d982fe7c6289a911381"
+            },
+            "random": {
+              "ap": 0.8909090909090909,
+              "auc": 0.9755102040816326,
+              "log_loss": 0.2152917243972413,
+              "sha256": "fca2dbe9cc4cee93228da72ada8e1b94f8d8a94030528d95f66673e12ea0f85b"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 40,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 18,
+              "selected": 194
+            }
+          },
+          "fold": 5,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.7888888888888888,
+              "auc": 0.9591836734693877,
+              "log_loss": 0.1737155183643447,
+              "sha256": "72cbccc9510cba6a98185163c67f660a755b871fc45c03089dd468ff88126b35"
+            },
+            "focus": {
+              "ap": 0.7888888888888888,
+              "auc": 0.9591836734693877,
+              "log_loss": 0.19598521481516812,
+              "sha256": "7e94559899ab1d77db0ce0d6ba3c4ebe83e7f8cd1bdcec6ef5cd75d8f64d2bfc"
+            },
+            "mean": {
+              "ap": 0.7888888888888888,
+              "auc": 0.9591836734693877,
+              "log_loss": 0.703545117450249,
+              "sha256": "d1b397fde7c5e31bfb77c6ce13d3daf11590a439db5cffcf11598f19fe07727c"
+            },
+            "random": {
+              "ap": 0.7888888888888888,
+              "auc": 0.9591836734693877,
+              "log_loss": 0.20841393198832184,
+              "sha256": "32a5709850b477d350ddea4455d8353be9b600c05bb7f1ff171baf9c19eb5287"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 40,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 18,
+              "selected": 194
+            }
+          },
+          "fold": 6,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.9666666666666666,
+              "auc": 0.9959183673469387,
+              "log_loss": 0.14211199423632895,
+              "sha256": "3bcda60b42db2129474c2e56d95420165eaff1dedf1f37f67e7955a8427f7fd4"
+            },
+            "focus": {
+              "ap": 0.9666666666666666,
+              "auc": 0.9959183673469387,
+              "log_loss": 0.16813259530318017,
+              "sha256": "294c8cfc4e0f78a3801c2a09eeae23cf0ba03d3a256d1c8ed005c4db1fc5d40c"
+            },
+            "mean": {
+              "ap": 0.9266666666666665,
+              "auc": 0.9918367346938776,
+              "log_loss": 0.5949570331938699,
+              "sha256": "5fc5e367db60bb0568ba506f77f58eeb68fc0724fe496612da4f945208df07f0"
+            },
+            "random": {
+              "ap": 0.9666666666666666,
+              "auc": 0.9959183673469387,
+              "log_loss": 0.19159835004360157,
+              "sha256": "0f75e66446d7f3afc7397c66a6c07592703f9dc6601abe56cca8ff9b362f2e62"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 40,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 18,
+              "selected": 194
+            }
+          },
+          "fold": 7,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.9666666666666666,
+              "auc": 0.9959183673469387,
+              "log_loss": 0.09802909204360238,
+              "sha256": "be5b902b9ea6d93211075943c109734f40d13e787daac04831643a5d07e48475"
+            },
+            "focus": {
+              "ap": 0.9666666666666666,
+              "auc": 0.9959183673469387,
+              "log_loss": 0.13300480088799715,
+              "sha256": "d7cd979b899ec48f562997a50cb0d407493ffd73423bed3ef009bf5ccf56dd56"
+            },
+            "mean": {
+              "ap": 0.9666666666666666,
+              "auc": 0.9959183673469387,
+              "log_loss": 0.5282855495626156,
+              "sha256": "7106416cec17ef6ef210a804ee3b9d237d2b25a00031ca4ac2b660979ca4d110"
+            },
+            "random": {
+              "ap": 0.9666666666666666,
+              "auc": 0.9959183673469387,
+              "log_loss": 0.1577657671366289,
+              "sha256": "41f4318129b0e10dcc95246527f5fbe20068196be0530bf789b1256ca3442219"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 40,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 18,
+              "selected": 194
+            }
+          },
+          "fold": 8,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 0.8909090909090909,
+              "auc": 0.9755102040816326,
+              "log_loss": 0.16102574553543084,
+              "sha256": "0aa2cf0bdb10e87f7500f20ece5991b60924ffca153d257a617294198b79b90a"
+            },
+            "focus": {
+              "ap": 0.8909090909090909,
+              "auc": 0.9755102040816326,
+              "log_loss": 0.182881578760775,
+              "sha256": "281f59b28185ee327c60be907066eb7aad22d747e6d9b5161a15dff4197eb32a"
+            },
+            "mean": {
+              "ap": 0.8833333333333333,
+              "auc": 0.9714285714285715,
+              "log_loss": 0.5659295043583618,
+              "sha256": "03fd3326626b871288fb8042fa4ff1621c91599e53249ec6284376c0d556bbd1"
+            },
+            "random": {
+              "ap": 0.8909090909090909,
+              "auc": 0.9755102040816326,
+              "log_loss": 0.20507012866403646,
+              "sha256": "fdb0a6dfb7357f93048bdd8f4da80094658d7d332a7c0c39d45d47eb4a35e170"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 41,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 40,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 18,
+              "selected": 194
+            }
+          },
+          "fold": 9,
+          "n": 54,
+          "positive": "0",
+          "scores": {
+            "all": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.15391852003977283,
+              "sha256": "6719746b687b9571f50f75c279375667e17ad8c8ff2d1cbd219370e589943650"
+            },
+            "focus": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.1829964704108242,
+              "sha256": "f823a8678f236485c23f9c34534506f00c042c0ea31ec5f9dff9ae9351f3ca1f"
+            },
+            "mean": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.5960197473759878,
+              "sha256": "e988a54a4ccea618c2db1d6e754f7a92076bc4d01ab7e4a9c76d551f50f74f01"
+            },
+            "random": {
+              "ap": 1.0,
+              "auc": 1.0,
+              "log_loss": 0.20126600301281894,
+              "sha256": "118202ef2fa2c5c98a72b659db5972cffac10f3fa819ded010d2da078fa44417"
+            }
+          },
+          "seed": 947
+        }
+      ],
+      "summary": {
+        "by_seed": [
+          {
+            "all": {
+              "ap": 0.852969387755102,
+              "auc": 0.9539795918367349,
+              "log_loss": 0.15490217022503774
+            },
+            "focus": {
+              "ap": 0.8536861471861471,
+              "auc": 0.9538877551020409,
+              "log_loss": 0.1771848376735858
+            },
+            "mean": {
+              "ap": 0.8446028138528139,
+              "auc": 0.9528469387755102,
+              "log_loss": 0.6658727562905448
+            },
+            "random": {
+              "ap": 0.851273088023088,
+              "auc": 0.9535714285714286,
+              "log_loss": 0.20157561059351953
+            }
+          },
+          {
+            "all": {
+              "ap": 0.8544029581529582,
+              "auc": 0.9582040816326531,
+              "log_loss": 0.15237415545987426
+            },
+            "focus": {
+              "ap": 0.8544029581529582,
+              "auc": 0.9582040816326531,
+              "log_loss": 0.17832628476268186
+            },
+            "mean": {
+              "ap": 0.8530472582972581,
+              "auc": 0.9573877551020408,
+              "log_loss": 0.6819721554010217
+            },
+            "random": {
+              "ap": 0.8593524531024531,
+              "auc": 0.9582040816326531,
+              "log_loss": 0.19237383625189594
+            }
+          }
+        ],
+        "failed_fits": 0,
+        "mean": {
+          "all": {
+            "ap": 0.85368617295403,
+            "auc": 0.956091836734694,
+            "log_loss": 0.153638162842456
+          },
+          "focus": {
+            "ap": 0.8540445526695526,
+            "auc": 0.9560459183673469,
+            "log_loss": 0.17775556121813382
+          },
+          "mean": {
+            "ap": 0.848825036075036,
+            "auc": 0.9551173469387754,
+            "log_loss": 0.6739224558457833
+          },
+          "random": {
+            "ap": 0.8553127705627706,
+            "auc": 0.9558877551020408,
+            "log_loss": 0.19697472342270775
+          }
+        },
+        "passed": false,
+        "rare_retention": 0.9734299516908212,
+        "row_retention": 0.3991769547325103
+      },
+      "task": 146819
+    },
+    {
+      "rows": 4839,
+      "runs": [
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 99,
+              "selected": 1742
+            }
+          },
+          "fold": 0,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.8735307856393676,
+              "auc": 0.9918542156533423,
+              "log_loss": 0.061731403853610194,
+              "sha256": "68ce2ca2e96f6f189b954e07bf6ebcf4bb1af622536a921291445e508d889a30"
+            },
+            "focus": {
+              "ap": 0.8735307856393676,
+              "auc": 0.9918542156533423,
+              "log_loss": 0.06272262855396896,
+              "sha256": "24d7c7eadaaa06b26c4147e00c56c04523c662d33b606bc87cb8c36cad26c3ac"
+            },
+            "mean": {
+              "ap": 0.8700784998053736,
+              "auc": 0.9916862613369164,
+              "log_loss": 0.7537730007481657,
+              "sha256": "4693180951703c2496356e5605b07630aa16402cc466bea989aa9d13299d0e81"
+            },
+            "random": {
+              "ap": 0.8700784998053736,
+              "auc": 0.9916862613369164,
+              "log_loss": 0.07273643888696567,
+              "sha256": "6ef9eb52170e7d4934bf6b577fb6cac8632d427ce62cf89f70dc6d5b72ac3985"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 99,
+              "selected": 1742
+            }
+          },
+          "fold": 1,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.8919284962824423,
+              "auc": 0.995045347665435,
+              "log_loss": 0.051582367656039886,
+              "sha256": "7d74f35ab7c32738b43014ba2d34e27b603ac933976d6e6cf31bba4327045555"
+            },
+            "focus": {
+              "ap": 0.8919284962824423,
+              "auc": 0.995045347665435,
+              "log_loss": 0.05270483156075467,
+              "sha256": "060532ab57f04db8f2bd09ead4efba09153042fd36ef4094ca72f3d97bed016a"
+            },
+            "mean": {
+              "ap": 0.8969925988465449,
+              "auc": 0.995045347665435,
+              "log_loss": 0.7460322362671196,
+              "sha256": "9afda8964c2bb3759d2561c286f786c5c83eaa02f7873214ceeb91a4ca479d98"
+            },
+            "random": {
+              "ap": 0.8919284962824423,
+              "auc": 0.995045347665435,
+              "log_loss": 0.06162017279368604,
+              "sha256": "fbdb07a3b5b372a0fd3c7f3025c068e7d5e8173e1ccfa2f2d9407a0364808bfb"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 233,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 99,
+              "selected": 1742
+            }
+          },
+          "fold": 2,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9313136565511946,
+              "auc": 0.9964729593550554,
+              "log_loss": 0.04778700671734361,
+              "sha256": "b9bc2645c6241f60712f6f9daeb5ff040e67a2f274eb9a168e806ebf12698562"
+            },
+            "focus": {
+              "ap": 0.9313136565511946,
+              "auc": 0.9964729593550554,
+              "log_loss": 0.048746744405448385,
+              "sha256": "a33ba7751d99581975739bdcef4dc468c985d721fe7dc5412c962025187e6022"
+            },
+            "mean": {
+              "ap": 0.9262539232539581,
+              "auc": 0.9961370507222036,
+              "log_loss": 0.7423498504369336,
+              "sha256": "6528c100142214950b41adc3d6ea21326f42f7fae825046c5c37cc271104ff16"
+            },
+            "random": {
+              "ap": 0.9235066705067053,
+              "auc": 0.9960530735639906,
+              "log_loss": 0.06010904262283746,
+              "sha256": "7bb6baafb20ceec496224a5a2afb6ff4a1bfd961a9722bf841d1ecada4ea0b3a"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 99,
+              "selected": 1742
+            }
+          },
+          "fold": 3,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9714087019473847,
+              "auc": 0.9981525025193148,
+              "log_loss": 0.039161429651826556,
+              "sha256": "ced25163b0fdab61f20502300c66a7dafb0af3775c1acf4db7dba8e51cc86479"
+            },
+            "focus": {
+              "ap": 0.9714087019473847,
+              "auc": 0.9981525025193148,
+              "log_loss": 0.04030795392386367,
+              "sha256": "f7d1fc509d54892c08bf7d9f2ee3fe1f149a1d5d37f465d23095f4297a651ea2"
+            },
+            "mean": {
+              "ap": 0.9688641672337324,
+              "auc": 0.9979005710446758,
+              "log_loss": 0.6936624798493639,
+              "sha256": "cd135b44a4040a8df585f1a1affb56ac2a917c2eec42540366fd290bc91b5569"
+            },
+            "random": {
+              "ap": 0.9705683658129309,
+              "auc": 0.9980685253611018,
+              "log_loss": 0.05026741209413777,
+              "sha256": "70d288d411ddcab310dd98949d4757ee64a421ba89def840b84cad169f844978"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 99,
+              "selected": 1742
+            }
+          },
+          "fold": 4,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.912631695831986,
+              "auc": 0.962714141753443,
+              "log_loss": 0.06192775926731709,
+              "sha256": "014852a929fa45542f5b0f494d7b0ecf8fa5da595f5b879a7bcf80d4362982d8"
+            },
+            "focus": {
+              "ap": 0.912631695831986,
+              "auc": 0.962714141753443,
+              "log_loss": 0.0629054195285604,
+              "sha256": "04d76b34c0547b253343a8b6af7399ad25ec0b093142e37769f46268f8756ffe"
+            },
+            "mean": {
+              "ap": 0.9110330495304216,
+              "auc": 0.9626301645952302,
+              "log_loss": 0.7471855159453127,
+              "sha256": "e5ecb4850bdfe1f647c66de2e8a38e7d56e6900fa853ef159753530deb9b3124"
+            },
+            "random": {
+              "ap": 0.9124542110695957,
+              "auc": 0.962798118911656,
+              "log_loss": 0.06924491213721401,
+              "sha256": "24a3aa396ca8ed0e7d8043ad83113ec91671e38ef0d7dfbf0ce4fdfbf029fc55"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 99,
+              "selected": 1742
+            }
+          },
+          "fold": 5,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9229200640565864,
+              "auc": 0.987907289217333,
+              "log_loss": 0.052950516204430996,
+              "sha256": "97f82234aeb63c68fe7289e9a0455c8f0b2e398a5da8c9c844a50998db66b6ab"
+            },
+            "focus": {
+              "ap": 0.9227315271033436,
+              "auc": 0.9877393349009069,
+              "log_loss": 0.053810122914769457,
+              "sha256": "e19cd0fe13c951fe6bb6c9b241bcd902ec695bcfa2670ec47d6ccf87465692ba"
+            },
+            "mean": {
+              "ap": 0.9258811935288721,
+              "auc": 0.9882431978501847,
+              "log_loss": 0.7297044615605875,
+              "sha256": "834df9c10928cb7e2e70dd8ac457f699a0272526c4f269f14c5b252b9cb7cf3c"
+            },
+            "random": {
+              "ap": 0.9241055543074125,
+              "auc": 0.9880752435337589,
+              "log_loss": 0.06195130241476409,
+              "sha256": "3a3ce9ee5dbdfb5d2545b6d35e69f18a29f1c708c32bb9445ac0db166f34dee9"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 99,
+              "selected": 1742
+            }
+          },
+          "fold": 6,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9624465131894386,
+              "auc": 0.9977326167282499,
+              "log_loss": 0.05190603029949335,
+              "sha256": "29770ca4075f0ac271469a72a07ae58382fa2f2453a8d3005ce38fc9c757da25"
+            },
+            "focus": {
+              "ap": 0.9624465131894386,
+              "auc": 0.9977326167282499,
+              "log_loss": 0.05308201327774995,
+              "sha256": "c4e2f3cfd134f7607bbbcd59a4bbdf5a6e6831f6e98992b65b2480255188defc"
+            },
+            "mean": {
+              "ap": 0.9633377787865866,
+              "auc": 0.9978165938864629,
+              "log_loss": 0.7304765962605898,
+              "sha256": "42f888313d771a4e4489de37c629f1ead56904e0c1225fb3034af52d14097d6f"
+            },
+            "random": {
+              "ap": 0.9633377787865866,
+              "auc": 0.9978165938864629,
+              "log_loss": 0.06358430818246512,
+              "sha256": "7f3ce9d77b855aa9d9653b04fa541996c4d0697b4956cf56a8bdd67e34b064b2"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 99,
+              "selected": 1742
+            }
+          },
+          "fold": 7,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9276247909741824,
+              "auc": 0.9956331877729258,
+              "log_loss": 0.04727540951663553,
+              "sha256": "8c07c3d6c500c829fc02dd13da372db7224d9bce93de2357260de3d8eb7ccb34"
+            },
+            "focus": {
+              "ap": 0.9276247909741824,
+              "auc": 0.9956331877729258,
+              "log_loss": 0.04841521542842272,
+              "sha256": "6873e69e91245cb40c3a4b59bbf79676b8cedefa88395d645874555aa15d9861"
+            },
+            "mean": {
+              "ap": 0.9231488575508806,
+              "auc": 0.9954652334564998,
+              "log_loss": 0.7463708928803848,
+              "sha256": "74fcb901af0bba78801ca0bc7ff8b1580e87dc9da8c3441e52082bcebaf8c2e6"
+            },
+            "random": {
+              "ap": 0.9231488575508806,
+              "auc": 0.9954652334564998,
+              "log_loss": 0.0579565403548534,
+              "sha256": "c6b66a4343d87c4beef70ca3b9d7cc8c9e02b0a03105d26a58d84f75c3c4b140"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 233,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 99,
+              "selected": 1742
+            }
+          },
+          "fold": 8,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9728843173287616,
+              "auc": 0.9982980792608801,
+              "log_loss": 0.039278432129137134,
+              "sha256": "505675ede0901560381bfad5cd3c5de5b1ca09387533078a8a56c4aed611af60"
+            },
+            "focus": {
+              "ap": 0.9728843173287616,
+              "auc": 0.9982980792608801,
+              "log_loss": 0.04065005586180815,
+              "sha256": "1019a13da131ec983ea2bd1098dde174333b2264d250a3fbc0d4a8687e7e3dc8"
+            },
+            "mean": {
+              "ap": 0.9728843173287616,
+              "auc": 0.9982980792608801,
+              "log_loss": 0.6889065437169478,
+              "sha256": "5c4497e1145e6450ca92e09b0c40007be25d4c42deae3ac2da1b739299bf4f72"
+            },
+            "random": {
+              "ap": 0.9728843173287616,
+              "auc": 0.9982980792608801,
+              "log_loss": 0.05105600305290812,
+              "sha256": "213789ca310b849daaefb51e27488b3ef01423c9755dc7237e31da99c78c42ba"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4356
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 110,
+              "selected": 1742
+            }
+          },
+          "fold": 9,
+          "n": 483,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9112714629967559,
+              "auc": 0.9963810806261573,
+              "log_loss": 0.044868625646022633,
+              "sha256": "25af445bb9e0d75870064dfc9619460dec24149e3e10e3d02dd5d1b7c1c71031"
+            },
+            "focus": {
+              "ap": 0.9112714629967559,
+              "auc": 0.9963810806261573,
+              "log_loss": 0.04618902218752247,
+              "sha256": "c60ea46a36be38ee24d2eb58bb63a9e675526d13aebe797f13240a16adedbf34"
+            },
+            "mean": {
+              "ap": 0.9013999938861563,
+              "auc": 0.996128597879145,
+              "log_loss": 0.7010695977977315,
+              "sha256": "e608cff0f1b6350f98db7ab9b6e1099bd877ec73e77fd55da7a0bcae32ac84fb"
+            },
+            "random": {
+              "ap": 0.9126817194070124,
+              "auc": 0.996465241541828,
+              "log_loss": 0.055672744160733784,
+              "sha256": "a568eb203366b0ea4a170831dc6117dcb99c36ad576c7e903fa697d9dd14b2ce"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 1742
+            }
+          },
+          "fold": 0,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.8812455328490777,
+              "auc": 0.9921901242861941,
+              "log_loss": 0.06175131033611279,
+              "sha256": "0c87a72069af691d3228ae3132b825698eccf43cfbdebf896ec37e0b5f0db62a"
+            },
+            "focus": {
+              "ap": 0.8812455328490777,
+              "auc": 0.9921901242861941,
+              "log_loss": 0.06291970204780575,
+              "sha256": "f348e3352e4ddb0fab80e555bb9ed1548e305b3ddd7fdae90d3f76f0df4c77ff"
+            },
+            "mean": {
+              "ap": 0.8789790417079062,
+              "auc": 0.9919381928115553,
+              "log_loss": 0.7862465988496734,
+              "sha256": "360d8efefd516bd10b30c79a2ae4feeba49b4d662e8019224414e26bbc56015c"
+            },
+            "random": {
+              "ap": 0.8776551844057879,
+              "auc": 0.9918542156533423,
+              "log_loss": 0.07474945925647941,
+              "sha256": "0c4170a0a07fba563fec6ab4ff62ace409d8a342ee7f6d0d72885c5f79a99c78"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 1742
+            }
+          },
+          "fold": 1,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.8911722828903593,
+              "auc": 0.994877393349009,
+              "log_loss": 0.05295668941157518,
+              "sha256": "80ada2063328ee02c050854d0b8661647a65f57d5f33fe35f47191325b3de268"
+            },
+            "focus": {
+              "ap": 0.8911722828903593,
+              "auc": 0.994877393349009,
+              "log_loss": 0.05407788511194942,
+              "sha256": "33011dee53b0f26d4ab4b34622a6d88955e52822d62ca2defc8f3424138c2c77"
+            },
+            "mean": {
+              "ap": 0.888589821068767,
+              "auc": 0.9947094390325831,
+              "log_loss": 0.7587301901627103,
+              "sha256": "f6a29df3f053ccf3d8e27e8adc5377e80ccc7ed3a19acc35920535accf065284"
+            },
+            "random": {
+              "ap": 0.8900530317711083,
+              "auc": 0.9947934161907961,
+              "log_loss": 0.06254428784056981,
+              "sha256": "1b3f99abd5ab54aaa94644353a90053c11885ac0fc3822cb3a8fb46686037318"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 1742
+            }
+          },
+          "fold": 2,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9362505179354244,
+              "auc": 0.9966409136714813,
+              "log_loss": 0.04797490820979894,
+              "sha256": "c481a9241dd5ab6a90ac90f814d41749a2ad3a346659851126511315fd9e1a88"
+            },
+            "focus": {
+              "ap": 0.9362505179354244,
+              "auc": 0.9966409136714813,
+              "log_loss": 0.04955318368041938,
+              "sha256": "b70cce32950fb9f2ff572dcb9d0602d27f2fd67921eba326a35bda059bce5718"
+            },
+            "mean": {
+              "ap": 0.9312196243364194,
+              "auc": 0.9963889821968425,
+              "log_loss": 0.7508833475847096,
+              "sha256": "c5539dbf05218f7f2c2a5e53aa08b6e93bb30f8b56e379b942adaa2973a49bea"
+            },
+            "random": {
+              "ap": 0.9312196243364194,
+              "auc": 0.9963889821968425,
+              "log_loss": 0.062423602807314287,
+              "sha256": "95d8e6bd48318133270446a55f2e6b6d5313c603fd9cf2a2ad9ab9a55136283e"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 1742
+            }
+          },
+          "fold": 3,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9678516380962032,
+              "auc": 0.9979005710446758,
+              "log_loss": 0.04060474502782473,
+              "sha256": "fa9cbaa8a0f9a96a5b53f1cc45dc036fd376ce7632deddc181efb2839a5ba9b6"
+            },
+            "focus": {
+              "ap": 0.9678516380962032,
+              "auc": 0.9979005710446758,
+              "log_loss": 0.04189556244140974,
+              "sha256": "4d18aceb9d322cdfaf893e061640e05850f4f66b9bbdd1df18639ee2ba6b806d"
+            },
+            "mean": {
+              "ap": 0.9663896497921096,
+              "auc": 0.99773261672825,
+              "log_loss": 0.7202087201923508,
+              "sha256": "f5304f7f003712461848aabde901b1a6f7c26c547546b0a03c728dcc7cacb59e"
+            },
+            "random": {
+              "ap": 0.9663896497921096,
+              "auc": 0.99773261672825,
+              "log_loss": 0.05428551767760322,
+              "sha256": "0df35a4b4014a326809761ec253d03ebc5d6f2bc2e4e41b808dc002ea8dad942"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 1742
+            }
+          },
+          "fold": 4,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9206657155265087,
+              "auc": 0.962714141753443,
+              "log_loss": 0.06321886463788573,
+              "sha256": "31810e1b3f62fdf3fddb1d1d188439eb7b5d08cca78106e8298899d2521ce8ef"
+            },
+            "focus": {
+              "ap": 0.9205209491215797,
+              "auc": 0.9626301645952301,
+              "log_loss": 0.06450052579026717,
+              "sha256": "578c8a9be22b5685ef02ce24a6db7e8cc65f70e5ce4037eeb1a853f54d8966b8"
+            },
+            "mean": {
+              "ap": 0.921960364405272,
+              "auc": 0.9633019818609337,
+              "log_loss": 0.7837476823711075,
+              "sha256": "8b2de608748c76b75ab351d2ec5fb80fa200bbec8252e00b3e9969bca90ed81e"
+            },
+            "random": {
+              "ap": 0.9212950088333397,
+              "auc": 0.9632180047027208,
+              "log_loss": 0.07256628932902369,
+              "sha256": "b23a84a49419e3302c268ad2bdb3207ec09d7e5d94077117cb4d8d3ba62452f0"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 1742
+            }
+          },
+          "fold": 5,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9268625927865949,
+              "auc": 0.9895868323815922,
+              "log_loss": 0.05267171754186978,
+              "sha256": "6b94e4b461b6b0714b1f9972ce0a858195c21ebb5b75e70107df69536379dc76"
+            },
+            "focus": {
+              "ap": 0.9268625927865949,
+              "auc": 0.9895868323815922,
+              "log_loss": 0.053622948359755035,
+              "sha256": "524e636ccfd637fdc8bfc95ebcdf862d4ae9895c153260eda8338bd53169a309"
+            },
+            "mean": {
+              "ap": 0.9260351432264264,
+              "auc": 0.9895868323815922,
+              "log_loss": 0.7377157825365561,
+              "sha256": "b138e7456001a086810b51d6f4b34a613647def064d0d01462af0d29997a14f6"
+            },
+            "random": {
+              "ap": 0.926694043283905,
+              "auc": 0.9895868323815922,
+              "log_loss": 0.06298515749011195,
+              "sha256": "fecb65c67f693d6043b33c48e45971021668706fe9a45229d60ff5e0fc808ecd"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 1742
+            }
+          },
+          "fold": 6,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9722791062763012,
+              "auc": 0.9984044339939536,
+              "log_loss": 0.05137254702192093,
+              "sha256": "93f43cee2f3fc45a34a35194a3110e7ea42d247d86fd7b9f45e1fdfb05334177"
+            },
+            "focus": {
+              "ap": 0.9722791062763012,
+              "auc": 0.9984044339939536,
+              "log_loss": 0.05257744294169795,
+              "sha256": "ca3d31358b5bc9e620a3e6583b40c9374d63fb6e0f134b4f1209714c9679ec60"
+            },
+            "mean": {
+              "ap": 0.9693479648370951,
+              "auc": 0.9982364796775277,
+              "log_loss": 0.70423515370042,
+              "sha256": "d7f1744b95306f042753e8efc0d3e4a5585a5284fa4bd6559241835a375c8f25"
+            },
+            "random": {
+              "ap": 0.9722791062763012,
+              "auc": 0.9984044339939536,
+              "log_loss": 0.06664198796099721,
+              "sha256": "14d74c10a7ed847d543e4c0131b687672d181228c4ecd5bb8d303595da07aadf"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 1742
+            }
+          },
+          "fold": 7,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9185824736294778,
+              "auc": 0.9955492106147128,
+              "log_loss": 0.049204263085078914,
+              "sha256": "f918f92aabf9229a1a592a5b46f7ed78a9e245a41f5de0e73c55408d2baa31d8"
+            },
+            "focus": {
+              "ap": 0.9185824736294778,
+              "auc": 0.9955492106147128,
+              "log_loss": 0.05048611847985362,
+              "sha256": "5de8a887b05b87a7c5c8c7f9cacab3984f6bac00b87ba186894e246718b3bf97"
+            },
+            "mean": {
+              "ap": 0.909327985427621,
+              "auc": 0.9952972791400739,
+              "log_loss": 0.7309132048098038,
+              "sha256": "e7f799a9b56b7383143232d879344189f50adf19b11dce76b2a030f08b649fd1"
+            },
+            "random": {
+              "ap": 0.9189308348375674,
+              "auc": 0.9955492106147128,
+              "log_loss": 0.06036082971901579,
+              "sha256": "e6465746af81ca67c015cee21fd47645a0835d49ffd1000fa1691f818f10e828"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 4355
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 233,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 1742
+            }
+          },
+          "fold": 8,
+          "n": 484,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9657965312554682,
+              "auc": 0.9973255531242402,
+              "log_loss": 0.040944509257782695,
+              "sha256": "e6a564822344286ab6cd2c2ef1f970202da706e705b4b6918eabd5d37a3561f0"
+            },
+            "focus": {
+              "ap": 0.9657965312554682,
+              "auc": 0.9973255531242402,
+              "log_loss": 0.0421419625752043,
+              "sha256": "ca912384989bc30c7bb598b70c1e5f6c3f5f1e70c0cf49c92caa952bcd55cc17"
+            },
+            "mean": {
+              "ap": 0.9669715309281703,
+              "auc": 0.9976497285031202,
+              "log_loss": 0.6825332002871738,
+              "sha256": "e436a378317e73d32b9a76f4a1ef9caab873c385b53d2f97f264142658a4b15c"
+            },
+            "random": {
+              "ap": 0.9657965312554682,
+              "auc": 0.9973255531242402,
+              "log_loss": 0.05530871697390312,
+              "sha256": "1daf9faba38ebeaad5b0884674745324947d03a8f15d3b9c9af9a832193d8ddc"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 235,
+              "selected": 4356
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 234,
+              "selected": 1742
+            },
+            "random": {
+              "fallback": false,
+              "positives": 91,
+              "selected": 1742
+            }
+          },
+          "fold": 9,
+          "n": 483,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.9074728918408647,
+              "auc": 0.9963810806261573,
+              "log_loss": 0.04499500870570464,
+              "sha256": "3dd63cfe1c48b1a1fc4ffd9048931190e452225cbc10e2c9e00eea895fe0c8e0"
+            },
+            "focus": {
+              "ap": 0.9074728918408647,
+              "auc": 0.9963810806261573,
+              "log_loss": 0.046236124271914224,
+              "sha256": "887de5f112c5cd8f559d34d8890287e93193ab106b8444d56b3bbe161b072572"
+            },
+            "mean": {
+              "ap": 0.8988303378136951,
+              "auc": 0.9960444369634742,
+              "log_loss": 0.7258576527360651,
+              "sha256": "b4e82ffa0c3d2fc297fabc7ce4fb8877e5c14c0a44a32a04ad2d922c1eaae775"
+            },
+            "random": {
+              "ap": 0.9019771909605484,
+              "auc": 0.996128597879145,
+              "log_loss": 0.05736328238055216,
+              "sha256": "370fcf9a434413a06dca4f928fd97785b348743d37eb4e0152497d9572a5e6c7"
+            }
+          },
+          "seed": 947
+        }
+      ],
+      "summary": {
+        "by_seed": [
+          {
+            "all": {
+              "ap": 0.92779604847981,
+              "auc": 0.9920191420552138,
+              "log_loss": 0.0498468980941857
+            },
+            "focus": {
+              "ap": 0.9277771947844858,
+              "auc": 0.9920023466235712,
+              "log_loss": 0.05095340076428688
+            },
+            "mean": {
+              "ap": 0.9259874379751288,
+              "auc": 0.9919351097697632,
+              "log_loss": 0.7279531175463138
+            },
+            "random": {
+              "ap": 0.9264694470857702,
+              "auc": 0.9919771718518529,
+              "log_loss": 0.06041988767005654
+            }
+          },
+          {
+            "all": {
+              "ap": 0.928817928308628,
+              "auc": 0.992157025484546,
+              "log_loss": 0.05056945632355543
+            },
+            "focus": {
+              "ap": 0.9288034516681349,
+              "auc": 0.9921486277687247,
+              "log_loss": 0.051801145570027664
+            },
+            "mean": {
+              "ap": 0.9257651463543481,
+              "auc": 0.9920885969295954,
+              "log_loss": 0.738107153323057
+            },
+            "random": {
+              "ap": 0.9272290205752556,
+              "auc": 0.9920981863465596,
+              "log_loss": 0.06292291314355707
+            }
+          }
+        ],
+        "failed_fits": 0,
+        "mean": {
+          "all": {
+            "ap": 0.928306988394219,
+            "auc": 0.99208808376988,
+            "log_loss": 0.05020817720887057
+          },
+          "focus": {
+            "ap": 0.9282903232263104,
+            "auc": 0.9920754871961479,
+            "log_loss": 0.05137727316715727
+          },
+          "mean": {
+            "ap": 0.9258762921647385,
+            "auc": 0.9920118533496792,
+            "log_loss": 0.7330301354346853
+          },
+          "random": {
+            "ap": 0.9268492338305127,
+            "auc": 0.9920376790992064,
+            "log_loss": 0.0616714004068068
+          }
+        },
+        "passed": false,
+        "rare_retention": 0.9959557258407833,
+        "row_retention": 0.39999081536589287
+      },
+      "task": 146820
+    },
+    {
+      "rows": 2534,
+      "runs": [
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2280
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 138,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 57,
+              "selected": 912
+            }
+          },
+          "fold": 0,
+          "n": 254,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.6652445816044703,
+              "auc": 0.9553571428571429,
+              "log_loss": 0.1268711192038234,
+              "sha256": "a3a5589828879c4d6e0e7fdfedb5c6f06e3d1380e8e4e56e53a4f1fbc18c25bc"
+            },
+            "focus": {
+              "ap": 0.6626847654472205,
+              "auc": 0.9543067226890756,
+              "log_loss": 0.13277231884607646,
+              "sha256": "966e6bc7f4f0e63209709ac94c7e40450acdb8f3411be93bf35560d1eb8ba706"
+            },
+            "mean": {
+              "ap": 0.6629753596551272,
+              "auc": 0.9548319327731092,
+              "log_loss": 0.850067276175725,
+              "sha256": "eaa73fe77d0916e84f620b8acce9eb6d343753ed0aeeced17b417f37ddd8cade"
+            },
+            "random": {
+              "ap": 0.6635668777781315,
+              "auc": 0.9556197478991597,
+              "log_loss": 0.12991669262223868,
+              "sha256": "0a6b63bae8442b4446c7c20f56649fe9bc9f9ec0cf03e26af1b4c40846c86dfa"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2280
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 140,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 57,
+              "selected": 912
+            }
+          },
+          "fold": 1,
+          "n": 254,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.6579932854112838,
+              "auc": 0.9527310924369747,
+              "log_loss": 0.13010512889624698,
+              "sha256": "ed80e7ffe851547a1b8e3a052ad5cb1617c4e642e5ec430eba575b19a8f8de08"
+            },
+            "focus": {
+              "ap": 0.6579932854112838,
+              "auc": 0.9527310924369747,
+              "log_loss": 0.13848017216899094,
+              "sha256": "02efea758a4305706a389afb9adc2122848a979861817b869254aa5cf61e9486"
+            },
+            "mean": {
+              "ap": 0.6574114713454671,
+              "auc": 0.9529936974789917,
+              "log_loss": 0.7358136544518873,
+              "sha256": "98fd268c9d74adabfb97d8210975c3e8309cb723f1656b13f2da188f292ab599"
+            },
+            "random": {
+              "ap": 0.6574114713454671,
+              "auc": 0.9529936974789917,
+              "log_loss": 0.14086232180113528,
+              "sha256": "d76fdd26d1a83a17dee6b3e37dfd5608e5c87a8eef68127674bcbce893db8e4a"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2280
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 140,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 57,
+              "selected": 912
+            }
+          },
+          "fold": 2,
+          "n": 254,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.4174054562766782,
+              "auc": 0.8878676470588236,
+              "log_loss": 0.1658088715148225,
+              "sha256": "17dd42fdd7860359fc25be70173439709de11175dc40a287a8e23da00d4f51ee"
+            },
+            "focus": {
+              "ap": 0.4165632713165697,
+              "auc": 0.8868172268907564,
+              "log_loss": 0.1694554183993404,
+              "sha256": "87511ed644bea1c3b1b845c3f9c5ca953c1573e32d97af3fc438089187fe6ac2"
+            },
+            "mean": {
+              "ap": 0.419678445797053,
+              "auc": 0.8878676470588235,
+              "log_loss": 0.8321254226449271,
+              "sha256": "e07571d204872aa328f71b044dd6c36b1aa40a9edc4aa3e6e33d532475f274af"
+            },
+            "random": {
+              "ap": 0.41917321189088824,
+              "auc": 0.8878676470588235,
+              "log_loss": 0.16838491127901886,
+              "sha256": "d05faa9d377584b9f76d764f22a69dbefe1df736a45a1d99b887fa36369b30b0"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2280
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 139,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 57,
+              "selected": 912
+            }
+          },
+          "fold": 3,
+          "n": 254,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.6490381744705775,
+              "auc": 0.9406512605042017,
+              "log_loss": 0.1355555259768758,
+              "sha256": "1fc9d5e99c53afd273907bf6d164324a6a52281f285b4e9e210c16813ddaa9cc"
+            },
+            "focus": {
+              "ap": 0.6446811044046273,
+              "auc": 0.9406512605042017,
+              "log_loss": 0.14445430319999172,
+              "sha256": "f8cd681186274da1096f949c95c98753afb60f4129c9063584aada39b05fa5c6"
+            },
+            "mean": {
+              "ap": 0.6446811044046273,
+              "auc": 0.9406512605042017,
+              "log_loss": 0.8303235107141925,
+              "sha256": "fac1b744ae573b3ec23c6313905b7772ad9f72cd5e5619de0f010b44669b1bfc"
+            },
+            "random": {
+              "ap": 0.6438542694919309,
+              "auc": 0.9411764705882353,
+              "log_loss": 0.14244325381229675,
+              "sha256": "4b42e5e91a42bda196019a46d7142e5f8bad68fe3e6f250a0a0475a0f43abccc"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2281
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 141,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 57,
+              "selected": 912
+            }
+          },
+          "fold": 4,
+          "n": 253,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.8049802910047362,
+              "auc": 0.9404008438818565,
+              "log_loss": 0.11851061581467025,
+              "sha256": "b0a3fe077b8afee1bf03f8b3603a70bbf8333c4274e5b01ae2b18de4e0b64f98"
+            },
+            "focus": {
+              "ap": 0.8049802910047362,
+              "auc": 0.9404008438818565,
+              "log_loss": 0.1317393951573513,
+              "sha256": "1e9d13773421cc660bdf59094803cb3f262f9008d6398349a3ff405950b28b36"
+            },
+            "mean": {
+              "ap": 0.8064187428098936,
+              "auc": 0.9414556962025316,
+              "log_loss": 0.8294472074224817,
+              "sha256": "73d8a13bb320e0cdd438b890254be052a8208e8ea50f0e8eea3546908f5bc570"
+            },
+            "random": {
+              "ap": 0.8054937747594794,
+              "auc": 0.9406645569620253,
+              "log_loss": 0.12599450547082897,
+              "sha256": "89a3e5970f740ab3b16a0f86ddbcfe436fede42d392449220c1061c0518616bd"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2281
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 139,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 57,
+              "selected": 912
+            }
+          },
+          "fold": 5,
+          "n": 253,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.43701118589409765,
+              "auc": 0.9311708860759493,
+              "log_loss": 0.15215960503917408,
+              "sha256": "82ac2662dacd912421f1a2d9755801d3dcfb2f7eda1adbf78c700647f981d16c"
+            },
+            "focus": {
+              "ap": 0.4367068027772146,
+              "auc": 0.9309071729957806,
+              "log_loss": 0.15824571278441663,
+              "sha256": "2ff3763ebbaa326997e7ff1584fd8cb9d56863e5f32e0a63db9b171b7dc6076c"
+            },
+            "mean": {
+              "ap": 0.4406847554393778,
+              "auc": 0.9322257383966245,
+              "log_loss": 0.8149651021421581,
+              "sha256": "721e398ede4ff79013ecce6df78bf2ef18f454c058bd67c1dabe7868d1629d52"
+            },
+            "random": {
+              "ap": 0.4389667643104254,
+              "auc": 0.9309071729957806,
+              "log_loss": 0.1565483451973684,
+              "sha256": "b43b669cbb7abf4290ca7c1dfb26671b399be00e67a952c9a59a5d36f5bd35cf"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2281
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 141,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 57,
+              "selected": 912
+            }
+          },
+          "fold": 6,
+          "n": 253,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.5283995219172288,
+              "auc": 0.9261603375527426,
+              "log_loss": 0.1491355049932585,
+              "sha256": "44a354dea758ba0bad835abe1c8650308335d34c0c1d76eaf49389765f9fb542"
+            },
+            "focus": {
+              "ap": 0.5297523357700427,
+              "auc": 0.9264240506329114,
+              "log_loss": 0.15525630771816742,
+              "sha256": "fa69709b5a67dbfd008ff4cfbfb191703ee0b2131a3f45711e56e955bf45f502"
+            },
+            "mean": {
+              "ap": 0.5285218253968254,
+              "auc": 0.9261603375527426,
+              "log_loss": 0.7914263847462655,
+              "sha256": "d2e0bba8631433faa311315596836766adb99bde194b3b458cf3205a05620255"
+            },
+            "random": {
+              "ap": 0.5256344549121188,
+              "auc": 0.9274789029535865,
+              "log_loss": 0.15213275446595445,
+              "sha256": "9fc9d1e857fb2e532710ce8193f21cb9179fd5796fffba144367b6d687146e3f"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2281
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 139,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 57,
+              "selected": 912
+            }
+          },
+          "fold": 7,
+          "n": 253,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.4451006997536919,
+              "auc": 0.9193037974683544,
+              "log_loss": 0.1585188122486044,
+              "sha256": "667b18fa530db3dcd1b32a38edd4aa8834ca3b587ef67f2f23c55f1fdd270afe"
+            },
+            "focus": {
+              "ap": 0.4463452201460769,
+              "auc": 0.9190400843881857,
+              "log_loss": 0.1633737057833755,
+              "sha256": "3b166f161c5081f614b631763c54633d364d771c474d5a04388861654d22eac1"
+            },
+            "mean": {
+              "ap": 0.4466028575330103,
+              "auc": 0.9187763713080169,
+              "log_loss": 0.8609799582713236,
+              "sha256": "4c7d3f18a25e73d2176c4c488196443226c286028a0a9fe82f42f0974013f83e"
+            },
+            "random": {
+              "ap": 0.4484852366755351,
+              "auc": 0.9187763713080168,
+              "log_loss": 0.1600691208723372,
+              "sha256": "23c5213b106f511a9b5e3bd7234e8d4b119748849fcbcc8b1b99e1aabcdd0e3a"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2281
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 136,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 57,
+              "selected": 912
+            }
+          },
+          "fold": 8,
+          "n": 253,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.5128506231894976,
+              "auc": 0.9290611814345991,
+              "log_loss": 0.14961306856589332,
+              "sha256": "d478ee7763a93fbda5f35f6196c304ba2e64fedbc12818d93affa6c5dc0fb806"
+            },
+            "focus": {
+              "ap": 0.5126819397944925,
+              "auc": 0.9295886075949367,
+              "log_loss": 0.1551711326580167,
+              "sha256": "1680a80bb0e01f99297cd09aaddd71925553d471c944569ec689ac1e1ac1caca"
+            },
+            "mean": {
+              "ap": 0.5198067762769505,
+              "auc": 0.9298523206751056,
+              "log_loss": 0.8919981206437996,
+              "sha256": "bec68c926c77c5ea9e91200953b862117018e7ca2ea95aa0a6492a91437172c6"
+            },
+            "random": {
+              "ap": 0.517840371371836,
+              "auc": 0.9285337552742617,
+              "log_loss": 0.15303487376754513,
+              "sha256": "1d322720182694bf56f9f230cbf9b62332bf4cffff76159fef01f3bd953a2fb2"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2281
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 140,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 57,
+              "selected": 912
+            }
+          },
+          "fold": 9,
+          "n": 253,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.422618363454919,
+              "auc": 0.8879219409282701,
+              "log_loss": 0.1678904323840106,
+              "sha256": "91828b3250e4ccbd64c98533e0ea71f8b886bcc30deed347fcbdde25ea85028e"
+            },
+            "focus": {
+              "ap": 0.42230066877359373,
+              "auc": 0.8871308016877637,
+              "log_loss": 0.17078512002171567,
+              "sha256": "f9d70c8979124197ded33beeb4a23953c80d9132ab11dd9fcb80711fb749df05"
+            },
+            "mean": {
+              "ap": 0.4254953697852428,
+              "auc": 0.8881856540084389,
+              "log_loss": 0.8297749324671615,
+              "sha256": "6fe3b8bb9dbd5b4b6b0f38d5fcc0dbec379a03a4699e4e374ece80d0064410b3"
+            },
+            "random": {
+              "ap": 0.4231010160541281,
+              "auc": 0.8863396624472574,
+              "log_loss": 0.17155216795738726,
+              "sha256": "06521e922a232c63ee1e3a6169cc76a0bac1486efb708c6bd1bfd8990f3077ef"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2280
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 137,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 51,
+              "selected": 912
+            }
+          },
+          "fold": 0,
+          "n": 254,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.6339779486182519,
+              "auc": 0.9535189075630253,
+              "log_loss": 0.13309389948359335,
+              "sha256": "8b7967d2d6c8d1ae5f426070b864a97185cd84b6e6567e190eace58ee61f84aa"
+            },
+            "focus": {
+              "ap": 0.6327569610062294,
+              "auc": 0.952468487394958,
+              "log_loss": 0.1391055518748671,
+              "sha256": "aececa661efdd7ecb415261fb398a0f0384f47e1fe88e81c307417e8372ffb81"
+            },
+            "mean": {
+              "ap": 0.6413069632380672,
+              "auc": 0.9561449579831932,
+              "log_loss": 0.8601495521193117,
+              "sha256": "d2a9a7a17eae396fb4c2d823fd11a69791f949b2cd7629379b5d9a4e1d2ff449"
+            },
+            "random": {
+              "ap": 0.6412273092453697,
+              "auc": 0.9548319327731093,
+              "log_loss": 0.1313954109993503,
+              "sha256": "1fd5b9d6225e4c252e72f2c4e0e85bee0b3f62fad4774f6951297d640da5a564"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2280
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 137,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 51,
+              "selected": 912
+            }
+          },
+          "fold": 1,
+          "n": 254,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.6796456884468112,
+              "auc": 0.9592962184873949,
+              "log_loss": 0.12915170136305307,
+              "sha256": "69e376b1503528c78eb46b4447f9fa1aa1d80bc2a083d284dbfd80493ad51299"
+            },
+            "focus": {
+              "ap": 0.6795409986900874,
+              "auc": 0.9582457983193278,
+              "log_loss": 0.136985040862581,
+              "sha256": "ca2446ca1b1d47e939e425d1e2abfbedae3be5572a2198f210b129622af648a7"
+            },
+            "mean": {
+              "ap": 0.6784602403136886,
+              "auc": 0.9587710084033613,
+              "log_loss": 0.7368900651428847,
+              "sha256": "93f3b40c5f3afd27d30460a7cff699117d1c49da6827ea7567da78f2b2d8af8a"
+            },
+            "random": {
+              "ap": 0.6888290528915528,
+              "auc": 0.9598214285714286,
+              "log_loss": 0.1359868579227235,
+              "sha256": "5ebcc12e9579d66dea8d5068665f996afe3187c8c92934e624e7d2fc90db9bc4"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2280
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 136,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 51,
+              "selected": 912
+            }
+          },
+          "fold": 2,
+          "n": 254,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.38252235300564164,
+              "auc": 0.889968487394958,
+              "log_loss": 0.16646125224908465,
+              "sha256": "e6fde96a1c38d63907b6a4e0fe874bfd78a9c08660f7b843bd580a62d42bab7f"
+            },
+            "focus": {
+              "ap": 0.37995055232136443,
+              "auc": 0.8886554621848739,
+              "log_loss": 0.16853971709364587,
+              "sha256": "0ca80b0a32723ed635b33e4dcecc44292dd7892870275184a909ab56567d838e"
+            },
+            "mean": {
+              "ap": 0.38315332817442493,
+              "auc": 0.8904936974789917,
+              "log_loss": 0.8448965155102999,
+              "sha256": "03e92a8c1780a2bdc8a0632008a417cd3e7b3518914ef40bf45d2e999ed042fc"
+            },
+            "random": {
+              "ap": 0.38034470938305126,
+              "auc": 0.8889180672268907,
+              "log_loss": 0.16863438666688496,
+              "sha256": "3089fc2c0a383dd8a731fcf6bdfe6676fb46efc66bc0d77fff506fcc9be4fbea"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2280
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 135,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 51,
+              "selected": 912
+            }
+          },
+          "fold": 3,
+          "n": 254,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.6561068831544995,
+              "auc": 0.9474789915966387,
+              "log_loss": 0.1325459511707411,
+              "sha256": "edae06728cff94bdadb887166e777dee744d420e15ad0d7ba355bd52553ffe8b"
+            },
+            "focus": {
+              "ap": 0.6599365822200032,
+              "auc": 0.9490546218487395,
+              "log_loss": 0.13885757922931194,
+              "sha256": "1db54b4b364195a68d583327751ad064127ae98ee095a5538cdf9e1d0037d093"
+            },
+            "mean": {
+              "ap": 0.6560219358218458,
+              "auc": 0.9472163865546219,
+              "log_loss": 0.8429331805039282,
+              "sha256": "d62f37d1d84d7d31e488f11a68d2a953f46179c56100884dd2b96fbfc8f7d45e"
+            },
+            "random": {
+              "ap": 0.658132478142499,
+              "auc": 0.9485294117647058,
+              "log_loss": 0.14185123544792663,
+              "sha256": "eacc2f7837ec54b5113c3564ba7363aa6aaa084d07407175957c30bc359f5b3c"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2281
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 137,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 47,
+              "selected": 912
+            }
+          },
+          "fold": 4,
+          "n": 253,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.8091808324550741,
+              "auc": 0.9475210970464135,
+              "log_loss": 0.11845333670259182,
+              "sha256": "e659165ed828833d99e7ada38fc5f3596db26185d94cb87b79b5e020ca7386bb"
+            },
+            "focus": {
+              "ap": 0.8093547586498714,
+              "auc": 0.9475210970464135,
+              "log_loss": 0.12913278889695948,
+              "sha256": "e7de90ae52379d12fa75e8b00518739cc93258221f1d62d8444b7f330660f9ba"
+            },
+            "mean": {
+              "ap": 0.8100384064812256,
+              "auc": 0.9475210970464135,
+              "log_loss": 0.827123083422777,
+              "sha256": "8f300a4602c1d33b7f841f52a02d3b9e8ff357087fb11ae6b32d21f53eef153b"
+            },
+            "random": {
+              "ap": 0.809384552764487,
+              "auc": 0.946993670886076,
+              "log_loss": 0.1329744540919466,
+              "sha256": "7a237e23c048e765e3fea264d736db54f56f063071e0d9e4291870c8fd71ec25"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2281
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 137,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 47,
+              "selected": 912
+            }
+          },
+          "fold": 5,
+          "n": 253,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.42390335980680666,
+              "auc": 0.9351265822784811,
+              "log_loss": 0.15152240782147322,
+              "sha256": "f3ae21b2e709048cdbddeef2e7d0cf695f844f3243f61bb878ed03ca35d87c6d"
+            },
+            "focus": {
+              "ap": 0.4157412748157793,
+              "auc": 0.9330168776371307,
+              "log_loss": 0.1558574994207275,
+              "sha256": "1c4adeb2c92a32383b69b0f2a7754830ac04b6c8203d751105c423074a3242cf"
+            },
+            "mean": {
+              "ap": 0.42422985705469834,
+              "auc": 0.935126582278481,
+              "log_loss": 0.8084081302271593,
+              "sha256": "dc625629c0830cb81de4110f01d9877b13e570704ef0109374dd816f4529d269"
+            },
+            "random": {
+              "ap": 0.42422985705469834,
+              "auc": 0.935126582278481,
+              "log_loss": 0.1616817458047423,
+              "sha256": "1bfc1c25a1fb98714fdbccf910f1646edee67d39b5dc552a550552030d30aff2"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2281
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 138,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 47,
+              "selected": 912
+            }
+          },
+          "fold": 6,
+          "n": 253,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.5273842929518808,
+              "auc": 0.9179852320675105,
+              "log_loss": 0.15107469258408568,
+              "sha256": "8b7ec4290e352a3ae2c0bc87f96d39eb8901f1ea710a32cf4b6aa68ef665f683"
+            },
+            "focus": {
+              "ap": 0.5272107461173752,
+              "auc": 0.9177215189873418,
+              "log_loss": 0.15491916863599453,
+              "sha256": "78108722ea012578ce600aeb30371d4859c328d5b0eb4e39ec047cd1658595fe"
+            },
+            "mean": {
+              "ap": 0.5205726802027681,
+              "auc": 0.917457805907173,
+              "log_loss": 0.7947539406818097,
+              "sha256": "38e552d5d49cbbd8caf09ee6dbcd0cf91b68ab995a67cadc45a728b807390fe3"
+            },
+            "random": {
+              "ap": 0.520392500022588,
+              "auc": 0.9171940928270041,
+              "log_loss": 0.16015591086599731,
+              "sha256": "d736170903877bddb22a9fabe7c5f3fa4d39297523d754f0b745137320043604"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2281
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 140,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 47,
+              "selected": 912
+            }
+          },
+          "fold": 7,
+          "n": 253,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.4310186715067271,
+              "auc": 0.9095464135021096,
+              "log_loss": 0.16067719311442172,
+              "sha256": "d16cbe2e40ab316e41e70aec61522db81d92c123a99aa851e81c61fa53588a86"
+            },
+            "focus": {
+              "ap": 0.43342021694612864,
+              "auc": 0.9098101265822784,
+              "log_loss": 0.16530170488616955,
+              "sha256": "f177dc634225c8ea3ab90bba7a74f0246bf7921b8f9613b8fac2e08f4c62754a"
+            },
+            "mean": {
+              "ap": 0.42958405533748645,
+              "auc": 0.9084915611814346,
+              "log_loss": 0.8760562406882073,
+              "sha256": "f3e8ed5f68cdd26240ed3f1167b7878c82ba9d27a85e99874548d7151e9e2dde"
+            },
+            "random": {
+              "ap": 0.45794437175967956,
+              "auc": 0.9090189873417722,
+              "log_loss": 0.16626117594673584,
+              "sha256": "39841d5e6b4bedf7911adc72bcc5b651b10b9c41458ae6b925189a10a55bde75"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2281
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 136,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 47,
+              "selected": 912
+            }
+          },
+          "fold": 8,
+          "n": 253,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.5168744478156222,
+              "auc": 0.9272151898734178,
+              "log_loss": 0.14804742389526626,
+              "sha256": "cbeb6bcc76b86b0ba9e7e16a42819d62e79eb5c550d6658047142cadb5bf88ae"
+            },
+            "focus": {
+              "ap": 0.5250608198493978,
+              "auc": 0.9277426160337552,
+              "log_loss": 0.15398194646940203,
+              "sha256": "9d0cf1c225be466529bccfc544e106c5fefc37be15707110848c3fc784c06dfa"
+            },
+            "mean": {
+              "ap": 0.5244550606632659,
+              "auc": 0.928006329113924,
+              "log_loss": 0.9049035971789735,
+              "sha256": "854a7929b724ad817e55e98c3eb22e8bb6b51bff890890c3c8be37a97fc652a5"
+            },
+            "random": {
+              "ap": 0.5172255866501139,
+              "auc": 0.9266877637130801,
+              "log_loss": 0.15756729876347478,
+              "sha256": "eaa544fdc2f06cd56795ccc270ae70072bdd462b6ba211f49600b6f3948b9bdd"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 144,
+              "selected": 2281
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 139,
+              "selected": 912
+            },
+            "random": {
+              "fallback": false,
+              "positives": 47,
+              "selected": 912
+            }
+          },
+          "fold": 9,
+          "n": 253,
+          "positive": "2",
+          "scores": {
+            "all": {
+              "ap": 0.4470900294391446,
+              "auc": 0.8823839662447257,
+              "log_loss": 0.17039334323989652,
+              "sha256": "b513040a1f17d1ba6f756d88166dfabb2494210dfa8eab075656dc023589c495"
+            },
+            "focus": {
+              "ap": 0.4438361584368723,
+              "auc": 0.8805379746835444,
+              "log_loss": 0.1739518040924517,
+              "sha256": "6d5e4dfb679ea49d6d2d2c6fbbc0e307d44addef5bbfabcfc2245b313e0d6480"
+            },
+            "mean": {
+              "ap": 0.436627916412151,
+              "auc": 0.8839662447257384,
+              "log_loss": 0.8302255301997326,
+              "sha256": "fa258f6969e7bbb467e5d576ae1e8b4f5ac52bc770652a094c9eae1de9bc3fec"
+            },
+            "random": {
+              "ap": 0.43720380294275246,
+              "auc": 0.8786919831223629,
+              "log_loss": 0.17629359948938428,
+              "sha256": "29ac8de51d504da5af7cb36e004256c604634e29a277caef37800b7cba9648b1"
+            }
+          },
+          "seed": 947
+        }
+      ],
+      "summary": {
+        "by_seed": [
+          {
+            "all": {
+              "ap": 0.554064218297718,
+              "auc": 0.9270626130198917,
+              "log_loss": 0.14541686846373797
+            },
+            "focus": {
+              "ap": 0.5534689684845858,
+              "auc": 0.9267997863702444,
+              "log_loss": 0.15197335867374429
+            },
+            "mean": {
+              "ap": 0.5552276708443575,
+              "auc": 0.9273000655958586,
+              "log_loss": 0.8266921569679923
+            },
+            "random": {
+              "ap": 0.554352744858994,
+              "auc": 0.927035798496614,
+              "log_loss": 0.1500938947246111
+            }
+          },
+          {
+            "all": {
+              "ap": 0.5507704507200459,
+              "auc": 0.9270041086054673,
+              "log_loss": 0.14614212016242073
+            },
+            "focus": {
+              "ap": 0.5506809069053109,
+              "auc": 0.9264774580718363,
+              "log_loss": 0.15166328014621105
+            },
+            "mean": {
+              "ap": 0.5504450443699623,
+              "auc": 0.9273195670673331,
+              "log_loss": 0.8326339835675085
+            },
+            "random": {
+              "ap": 0.5534914220856793,
+              "auc": 0.926581392050491,
+              "log_loss": 0.15328020759991667
+            }
+          }
+        ],
+        "failed_fits": 0,
+        "mean": {
+          "all": {
+            "ap": 0.552417334508882,
+            "auc": 0.9270333608126796,
+            "log_loss": 0.14577949431307938
+          },
+          "focus": {
+            "ap": 0.5520749376949483,
+            "auc": 0.9266386222210403,
+            "log_loss": 0.15181831940997767
+          },
+          "mean": {
+            "ap": 0.5528363576071598,
+            "auc": 0.9273098163315959,
+            "log_loss": 0.8296630702677504
+          },
+          "random": {
+            "ap": 0.5539220834723367,
+            "auc": 0.9268085952735523,
+            "log_loss": 0.15168705116226386
+          }
+        },
+        "passed": false,
+        "rare_retention": 0.9600694444444444,
+        "row_retention": 0.39989476453564854
+      },
+      "task": 9978
+    },
+    {
+      "rows": 540,
+      "runs": [
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 151,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 194
+            }
+          },
+          "fold": 0,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.9148139962203676,
+              "auc": 0.9228611500701261,
+              "log_loss": 0.36420186679079936,
+              "sha256": "11d0249f53eb7206be885a3037bce34979ed12c1d329d66fefcc18a11e6ef4ad"
+            },
+            "focus": {
+              "ap": 0.9152685967010421,
+              "auc": 0.9228611500701263,
+              "log_loss": 0.5802987727418776,
+              "sha256": "0e27ef661a70434484dc1b4b77bb1d15cfc6ebfa7e84093a660028ef859b01f2"
+            },
+            "mean": {
+              "ap": 0.9188917851068392,
+              "auc": 0.9242636746143057,
+              "log_loss": 0.3574554607162969,
+              "sha256": "0b2dc8148b8041f0d69f18bbff1a58287f22a6a7de9b53fedc78ea636733793a"
+            },
+            "random": {
+              "ap": 0.9152685967010421,
+              "auc": 0.9228611500701263,
+              "log_loss": 0.40390053747642735,
+              "sha256": "7708213c9c613eddc53da6117ead8f4986cc53ca4ad22a8b53101af735bc27ae"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 149,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 194
+            }
+          },
+          "fold": 1,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.9509451379016595,
+              "auc": 0.9495091164095371,
+              "log_loss": 0.38258857890052583,
+              "sha256": "c9bb89b9d1dd99aa1a1fac12e1a9cd6a81085c6e1fb50347966bc34346ccd35e"
+            },
+            "focus": {
+              "ap": 0.9482423623422176,
+              "auc": 0.9481065918653575,
+              "log_loss": 0.5666904096508523,
+              "sha256": "bc2c14126ccbefcfeb4e17e1ee4ec9152730311dfb2990f3b8b2f9c2b21aee1a"
+            },
+            "mean": {
+              "ap": 0.9492266295668941,
+              "auc": 0.9481065918653575,
+              "log_loss": 0.36784964217153937,
+              "sha256": "1ce00e729cfa8ec57d97b9b7de54c313cb0b655216fa28689251633017e0fcef"
+            },
+            "random": {
+              "ap": 0.9484551300408076,
+              "auc": 0.9481065918653576,
+              "log_loss": 0.43798483511587266,
+              "sha256": "81c05030841018bdd80c5e7f80b3562a827e4e43120d52d896b8a14870b70aa5"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 150,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 194
+            }
+          },
+          "fold": 2,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.956759336133074,
+              "auc": 0.967741935483871,
+              "log_loss": 0.32265299478611276,
+              "sha256": "6f4cb524b2dcaf65af70b8820bc4002225f1839e249958c84756326fd97d2134"
+            },
+            "focus": {
+              "ap": 0.9585474031385324,
+              "auc": 0.9691444600280505,
+              "log_loss": 0.5531277785380587,
+              "sha256": "4ffb3ec740634b2836cace9efa6edec682bd93ee29f093533e9393b1109c14c4"
+            },
+            "mean": {
+              "ap": 0.956759336133074,
+              "auc": 0.967741935483871,
+              "log_loss": 0.3332151607789942,
+              "sha256": "48187cc85a3c79c0db10e2dfb7789314fe1fc0e5a692f711fc3abe4b6d52c137"
+            },
+            "random": {
+              "ap": 0.9551267532150469,
+              "auc": 0.9663394109396914,
+              "log_loss": 0.37612286875810064,
+              "sha256": "786d423196afc1fd9ab2d84c8e8fa1f37fb3c5c13f7739078c29bce3f04c89ce"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 151,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 194
+            }
+          },
+          "fold": 3,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.8208453190605383,
+              "auc": 0.82328190743338,
+              "log_loss": 0.5080416316295411,
+              "sha256": "7db23ca9133502087216934edb956e296301ec18fb709f4bad0efb36e2f4be28"
+            },
+            "focus": {
+              "ap": 0.8226294256468489,
+              "auc": 0.8274894810659187,
+              "log_loss": 0.6593560259643126,
+              "sha256": "9dcd9d302160be6474f2b870314f979dddfdf64fb5461ae31a4647b82be11c93"
+            },
+            "mean": {
+              "ap": 0.8166799610790543,
+              "auc": 0.8204768583450212,
+              "log_loss": 0.5159937843837947,
+              "sha256": "9ef5e0f6b16ac8fb93142fca008b645eb4cbc44d78f727bd14d30ec1584e5438"
+            },
+            "random": {
+              "ap": 0.8226294256468489,
+              "auc": 0.8274894810659187,
+              "log_loss": 0.5280508275299274,
+              "sha256": "30d24eb441895af65a0de2a12548565df01fcf244fe568ed841254d4973ad6de"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 150,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 194
+            }
+          },
+          "fold": 4,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.8633314980114682,
+              "auc": 0.8569424964936886,
+              "log_loss": 0.48090538095030844,
+              "sha256": "6daf652a09859905ad5c39a725318023131aed91aedb367e128661ccc30078f5"
+            },
+            "focus": {
+              "ap": 0.8583358897549904,
+              "auc": 0.8499298737727911,
+              "log_loss": 0.6077422242212795,
+              "sha256": "59b5dedf9a04e3fbddca0a5f83e48dbd22dca1258b745a4ed0fc3d248831af16"
+            },
+            "mean": {
+              "ap": 0.8589512566747051,
+              "auc": 0.8513323983169705,
+              "log_loss": 0.4739797017149638,
+              "sha256": "18f46582139ccb6febc75a09ced3bbcf30eab181b09967fe2c3e86586cfe5d92"
+            },
+            "random": {
+              "ap": 0.8618257573752928,
+              "auc": 0.8541374474053296,
+              "log_loss": 0.49942245975759825,
+              "sha256": "480c26d78e840ebb1c12c46fec90da178bd5c80d53b6fad7f2fba641cc38a867"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 153,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 194
+            }
+          },
+          "fold": 5,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.802880009166647,
+              "auc": 0.8639551192145862,
+              "log_loss": 0.45688013763011004,
+              "sha256": "9d8e87860c025f5016dc2e3ba9ed4142ccf316ed5f573d56cf4cff531178dd5d"
+            },
+            "focus": {
+              "ap": 0.8020396730321933,
+              "auc": 0.8625525946704067,
+              "log_loss": 0.6651381988151847,
+              "sha256": "6c94888362134b13722139ef39bd4c8a2bef7438e9e5ff3799a551aa88fd5580"
+            },
+            "mean": {
+              "ap": 0.8033960461276969,
+              "auc": 0.8639551192145862,
+              "log_loss": 0.45896957938460714,
+              "sha256": "333024c57c7f0bcf54365c1b5a42a14d375bfaeb2220c73dedcb0c6608b303f9"
+            },
+            "random": {
+              "ap": 0.802880009166647,
+              "auc": 0.8639551192145862,
+              "log_loss": 0.5054442330499993,
+              "sha256": "eeae7b02de3569fb06e6807b422b13527aa6db75449f50cc37869999bd9b5f98"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 152,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 194
+            }
+          },
+          "fold": 6,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.9615793532239655,
+              "auc": 0.9663394109396914,
+              "log_loss": 0.30235949930404515,
+              "sha256": "8d6981cb9a061bda416e710a3da3f9c39c162a206b34b1de78a7a3e266a14c58"
+            },
+            "focus": {
+              "ap": 0.9615793532239655,
+              "auc": 0.9663394109396914,
+              "log_loss": 0.6106855156604587,
+              "sha256": "69206763d67d0927145939de805e989fe350cbda642242019c1e6a6916e7ad65"
+            },
+            "mean": {
+              "ap": 0.9635343874370642,
+              "auc": 0.9691444600280505,
+              "log_loss": 0.2957225021746433,
+              "sha256": "ff73c03ee54030560e823472e43715302adf00f1309951ba5c07add2b7b8f7f1"
+            },
+            "random": {
+              "ap": 0.9615793532239655,
+              "auc": 0.9663394109396914,
+              "log_loss": 0.36413982161537545,
+              "sha256": "d2a60da9ea00c712ea147a2489387171d4cba604119686584a5f6f3d0a49d3e2"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 156,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 194
+            }
+          },
+          "fold": 7,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.8506599709884323,
+              "auc": 0.8723702664796634,
+              "log_loss": 0.44254097658470454,
+              "sha256": "cbcf50997c8c2562814d19f00080ea5bc505233f734bc404fc9cbed31849867c"
+            },
+            "focus": {
+              "ap": 0.8471729926730787,
+              "auc": 0.8695652173913044,
+              "log_loss": 0.7267127965699397,
+              "sha256": "aeb63cb77c6d41d740f031c16155e6fd8da0105938736d993d780da0b252b1e6"
+            },
+            "mean": {
+              "ap": 0.8462964148329664,
+              "auc": 0.8681626928471249,
+              "log_loss": 0.4571554279105654,
+              "sha256": "71550a51ffc35741e0464e472ca552755945b5a099ae073ef1e51d8b9802ab17"
+            },
+            "random": {
+              "ap": 0.8506599709884323,
+              "auc": 0.8723702664796634,
+              "log_loss": 0.4802209935012788,
+              "sha256": "265662551128ba8271b7de5ac4b52a1d7037a60d8d6787d4f8f48c9effc2f66c"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 206,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 148,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 194
+            }
+          },
+          "fold": 8,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.916458454059486,
+              "auc": 0.9431818181818181,
+              "log_loss": 0.39869754232242194,
+              "sha256": "d17bfefd277f27152b5132ef406b873d9c655f8d244c534543b3c67ba295a045"
+            },
+            "focus": {
+              "ap": 0.9157751725799252,
+              "auc": 0.9417613636363636,
+              "log_loss": 0.6681774801317476,
+              "sha256": "04bef5a4ce9866d21b3b542d0139f24487a86dc7783fe9425231e00952228cfa"
+            },
+            "mean": {
+              "ap": 0.9185890253937778,
+              "auc": 0.9431818181818181,
+              "log_loss": 0.41198158546094954,
+              "sha256": "550e28ba08e78613629e56257441f6eb84c9d8ea634fb4cce63feb3b84a96f1d"
+            },
+            "random": {
+              "ap": 0.9082397208082034,
+              "auc": 0.9360795454545454,
+              "log_loss": 0.4586476302316304,
+              "sha256": "435a3e14d08f5dcf4ad82f67e7ec20bdb433d4818df16ee71cb58b8625d7ef10"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 206,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 150,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 86,
+              "selected": 194
+            }
+          },
+          "fold": 9,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.829479174193275,
+              "auc": 0.8409090909090909,
+              "log_loss": 0.4937853060978962,
+              "sha256": "7ce66f8b594ddcc1f295c4e15d5b38953988fdd592fb546d32c7f871f8f69f7a"
+            },
+            "focus": {
+              "ap": 0.8356495568409303,
+              "auc": 0.8423295454545454,
+              "log_loss": 0.7198717668495489,
+              "sha256": "e103e9f96cb5d221948785c29d0a40494e2c989bbe6121466a01914c0113edaa"
+            },
+            "mean": {
+              "ap": 0.8262395476581941,
+              "auc": 0.8380681818181819,
+              "log_loss": 0.5324157627248138,
+              "sha256": "176a5cdc19ac01cc9276a67daf14af6907145aaf92bb66d483936cff8997ae8e"
+            },
+            "random": {
+              "ap": 0.8302666542570709,
+              "auc": 0.8409090909090909,
+              "log_loss": 0.5197353505737315,
+              "sha256": "902f5c7ecd38d67abc6a9470d440cac2c0c3e27e9bebbbc736a9bbff5a17e0ee"
+            }
+          },
+          "seed": 421
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 145,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 84,
+              "selected": 194
+            }
+          },
+          "fold": 0,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.9066278857720016,
+              "auc": 0.9214586255259467,
+              "log_loss": 0.36992447760498237,
+              "sha256": "e62b78b8c9e39bf967ab1b5c78467509e9f3c785cd127af9e82fb5f395bfa85f"
+            },
+            "focus": {
+              "ap": 0.9061447939845619,
+              "auc": 0.9200561009817672,
+              "log_loss": 0.5459970632769445,
+              "sha256": "a475d46e9bbddcc86163b0311edae8cae55ffa0c99f09ab483e86730676aa55c"
+            },
+            "mean": {
+              "ap": 0.9064996508810566,
+              "auc": 0.9214586255259467,
+              "log_loss": 0.3566813903626315,
+              "sha256": "916045d39031cd92bf66937b51e460962f4a9f4642b9096b71b3f3cc5185fe17"
+            },
+            "random": {
+              "ap": 0.9049243515741883,
+              "auc": 0.9200561009817672,
+              "log_loss": 0.40187991480383217,
+              "sha256": "8062c415296d8a70691bf898bd526913145f31a6c6f0af621aa6cedc01eab506"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 138,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 84,
+              "selected": 194
+            }
+          },
+          "fold": 1,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.9270330839118812,
+              "auc": 0.9256661991584852,
+              "log_loss": 0.4062154555932011,
+              "sha256": "9ad9b9833b63769b5fecc0ca27ccab7a0abc9c5f09ac52a6b3c5bd2808fc2a3e"
+            },
+            "focus": {
+              "ap": 0.9270330839118812,
+              "auc": 0.9256661991584852,
+              "log_loss": 0.5011029880025633,
+              "sha256": "e78a0d0a6c3311df968634ed42a4da8d05ab92af150d4106782a95ce16c1ff32"
+            },
+            "mean": {
+              "ap": 0.9268064908592012,
+              "auc": 0.9256661991584852,
+              "log_loss": 0.3820136400306858,
+              "sha256": "dee76bb782caee74b73b12e8abff756d44052cc6a8bcb6a3b6b05297cfdd629b"
+            },
+            "random": {
+              "ap": 0.9238168369744066,
+              "auc": 0.9242636746143058,
+              "log_loss": 0.4455059608860302,
+              "sha256": "e39d5f987e9a45655b231940a9588cc1180fa83620d9764d1c139d28db363bc0"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 145,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 84,
+              "selected": 194
+            }
+          },
+          "fold": 2,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.9636923908444592,
+              "auc": 0.9747545582047685,
+              "log_loss": 0.3185261993075978,
+              "sha256": "f7849b807adda8354d3591b83a7411f7ba225bf9452e8708ea775de337ad2cd7"
+            },
+            "focus": {
+              "ap": 0.9641995266739511,
+              "auc": 0.9747545582047685,
+              "log_loss": 0.5159415746875685,
+              "sha256": "051c423ea74b92a594b41aa0e4dd715805e8b42b4d44b384834e22a39080be68"
+            },
+            "mean": {
+              "ap": 0.9641995266739511,
+              "auc": 0.9747545582047685,
+              "log_loss": 0.3300210698720928,
+              "sha256": "3c2e09c0270f2c9f8b6a5fdeb1970a19f1ddd896309540b6a8017d3966d28ec1"
+            },
+            "random": {
+              "ap": 0.9627750252494496,
+              "auc": 0.9733520336605891,
+              "log_loss": 0.36344199480445627,
+              "sha256": "7b7510b6ad0e41e6b65aff50211ed5249803ffd6394eb2e7f64b13efabf2f19f"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 148,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 84,
+              "selected": 194
+            }
+          },
+          "fold": 3,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.8349346081154374,
+              "auc": 0.8415147265077139,
+              "log_loss": 0.5113813678576299,
+              "sha256": "81795940fc1ab08904273dc2e24d7f110fe493343cfb60ed8c6f5adef79652c1"
+            },
+            "focus": {
+              "ap": 0.8369686787993937,
+              "auc": 0.8429172510518934,
+              "log_loss": 0.6389333079797578,
+              "sha256": "1c5dfcac7142122f6c7087eb1ba60f37fee255592d5e42d0a846fbc881caa666"
+            },
+            "mean": {
+              "ap": 0.8328033208179098,
+              "auc": 0.8401122019635343,
+              "log_loss": 0.5270145189890468,
+              "sha256": "f7f80f6cd9021507738e197fb59842be709dcaf39dd49318073607524d7f4a6f"
+            },
+            "random": {
+              "ap": 0.8290100848315791,
+              "auc": 0.8373071528751753,
+              "log_loss": 0.5276955491789953,
+              "sha256": "15accf9795c5646d8a44c4cc0d0ff81eceda75e8e9cc053b66390485613a1dd3"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 150,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 84,
+              "selected": 194
+            }
+          },
+          "fold": 4,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.8720324763972146,
+              "auc": 0.8611500701262272,
+              "log_loss": 0.4579723691666982,
+              "sha256": "a6c0e8fdba22d43084b5c548df92f79f68038c05f17af0ef3bdcdb16d1c66964"
+            },
+            "focus": {
+              "ap": 0.870997279709844,
+              "auc": 0.8597475455820477,
+              "log_loss": 0.629204950377899,
+              "sha256": "523cd346cb7a588df3f64d57c790a595a61c21b501eb748fd67a17d40cbcdef8"
+            },
+            "mean": {
+              "ap": 0.8705205674628073,
+              "auc": 0.8611500701262272,
+              "log_loss": 0.4557478036127066,
+              "sha256": "84486f81422e635d940144bf6fbf0a2dc40d008f4f4acc349ae09caa11aa9ebe"
+            },
+            "random": {
+              "ap": 0.8734362982957891,
+              "auc": 0.8653576437587658,
+              "log_loss": 0.4728574367854239,
+              "sha256": "19ac1c8e25c97093fdfc6641bf005c71dab5b9b9b817a9e4d390ed28e19b39b2"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 148,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 84,
+              "selected": 194
+            }
+          },
+          "fold": 5,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.8153295506037601,
+              "auc": 0.8723702664796634,
+              "log_loss": 0.4504448590516701,
+              "sha256": "c88151a42d46a2d38a48ca6274ad41eeaa351ed96bf024357f256cbb07412bb7"
+            },
+            "focus": {
+              "ap": 0.8106089036808448,
+              "auc": 0.8695652173913044,
+              "log_loss": 0.5999910740782352,
+              "sha256": "17984211fc6dd8c89b00d859a105d2b9d75ef34aadd1c17837d792465064faac"
+            },
+            "mean": {
+              "ap": 0.813936740515298,
+              "auc": 0.873772791023843,
+              "log_loss": 0.45238122740958375,
+              "sha256": "3938dced049b7294f1052a547ca8564a97f8eaaef1d1ffb3af4fa5eb66d936e5"
+            },
+            "random": {
+              "ap": 0.8175770321707124,
+              "auc": 0.8723702664796634,
+              "log_loss": 0.4743127224264529,
+              "sha256": "1b3176adf56d8b29d28a3ec5da4423c8b86e883f4dde5d2fac8972076fb9b216"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 151,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 84,
+              "selected": 194
+            }
+          },
+          "fold": 6,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.9609587601548599,
+              "auc": 0.967741935483871,
+              "log_loss": 0.299484228366618,
+              "sha256": "68953cf116ca60cd5b8a94e68b02f8af7a2f27b6bec831bdbff3c1ae40cbdb21"
+            },
+            "focus": {
+              "ap": 0.9596935197591847,
+              "auc": 0.9663394109396914,
+              "log_loss": 0.5788254942783503,
+              "sha256": "fb87fe24f3e93d664136adf777591143a403634589e7fbecbd34898f1297eea0"
+            },
+            "mean": {
+              "ap": 0.9618424074000631,
+              "auc": 0.967741935483871,
+              "log_loss": 0.29447824896631,
+              "sha256": "bb93060384c7b75b50903e26ff7c044cb5b9ea71b7d9a47e16d8d33e81bb0fec"
+            },
+            "random": {
+              "ap": 0.9619818492786355,
+              "auc": 0.967741935483871,
+              "log_loss": 0.33287566692879134,
+              "sha256": "70eff036c783d8b3de4fdeaf46822b531914ec7a6f589f71c0baf5863b68ce07"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 205,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 150,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 84,
+              "selected": 194
+            }
+          },
+          "fold": 7,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.8605838401967191,
+              "auc": 0.8877980364656382,
+              "log_loss": 0.4276119994394333,
+              "sha256": "ebe67efd8647240be43daa9209b17a7ecb795a8e099dbcd13169e5c086716aaf"
+            },
+            "focus": {
+              "ap": 0.8671094235588841,
+              "auc": 0.8934081346423562,
+              "log_loss": 0.6252164584877697,
+              "sha256": "324f5d202e9ac15ff75f9060f8166dbdf993043f8d3e0beec3275a40c9d3e32b"
+            },
+            "mean": {
+              "ap": 0.8576165047578485,
+              "auc": 0.8863955119214586,
+              "log_loss": 0.43607845536166656,
+              "sha256": "0e2fe453397eb7a16afbd6735522a188bb7840d35c4441bea46c5dad962c78d2"
+            },
+            "random": {
+              "ap": 0.8565456116329824,
+              "auc": 0.8849929873772792,
+              "log_loss": 0.45366695478507385,
+              "sha256": "0587068ce8f655f8e65a8206f1c18553382a7cd946e453add850dd0968835be8"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 206,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 146,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 84,
+              "selected": 194
+            }
+          },
+          "fold": 8,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.9245696011683113,
+              "auc": 0.9488636363636364,
+              "log_loss": 0.38633577103026334,
+              "sha256": "15586f09d085862f2f0005bca542cb7f40c854c372bb2b5f654f8f24a5e16bfc"
+            },
+            "focus": {
+              "ap": 0.9245696011683113,
+              "auc": 0.9488636363636364,
+              "log_loss": 0.587095204477733,
+              "sha256": "01185d434435fa3650810ef7b154edfd29b9d4f9dd1cb974e4ad2e183d8c9d3a"
+            },
+            "mean": {
+              "ap": 0.9231450997438098,
+              "auc": 0.9474431818181819,
+              "log_loss": 0.39392536015129687,
+              "sha256": "b4b05bf28c9cc64522fc2e0af49324943bceb33549d9978171078509145253a3"
+            },
+            "random": {
+              "ap": 0.9231450997438098,
+              "auc": 0.9474431818181819,
+              "log_loss": 0.4134319154832391,
+              "sha256": "8f4947bf87cf72fcf39e3c7b1cc7a82ffdca0ee310d698db90be3dbb2543d3b9"
+            }
+          },
+          "seed": 947
+        },
+        {
+          "checks": {
+            "all": {
+              "fallback": false,
+              "positives": 206,
+              "selected": 486
+            },
+            "focus": {
+              "fallback": false,
+              "positives": 149,
+              "selected": 194
+            },
+            "random": {
+              "fallback": false,
+              "positives": 84,
+              "selected": 194
+            }
+          },
+          "fold": 9,
+          "n": 54,
+          "positive": "band",
+          "scores": {
+            "all": {
+              "ap": 0.8209279089429864,
+              "auc": 0.8267045454545455,
+              "log_loss": 0.49982198338466516,
+              "sha256": "b46190188f64e657f2802aaefd13bfd92380ec764f533a7917f6a080f654ad16"
+            },
+            "focus": {
+              "ap": 0.8211915846612075,
+              "auc": 0.8267045454545455,
+              "log_loss": 0.6926878459874287,
+              "sha256": "1d6fdc6b238a02278f57f3dde2f2ea8ce29cf08fb09c13c1cd14982532f0e133"
+            },
+            "mean": {
+              "ap": 0.8165030506477098,
+              "auc": 0.8267045454545454,
+              "log_loss": 0.5276755575388408,
+              "sha256": "805922b9345aaa2bb68dffde097fbcaa5a58ebcd2294c7693f72650b9bbf5ac3"
+            },
+            "random": {
+              "ap": 0.8227231463414899,
+              "auc": 0.8295454545454546,
+              "log_loss": 0.512174166549743,
+              "sha256": "771ac350dbbfe35c2176330d228d9174b72f8f0d19fcbe5844c4539243f49355"
+            }
+          },
+          "seed": 947
+        }
+      ],
+      "summary": {
+        "by_seed": [
+          {
+            "all": {
+              "ap": 0.8867752248958911,
+              "auc": 0.9007092311615453,
+              "log_loss": 0.41526539149964653
+            },
+            "focus": {
+              "ap": 0.8865240425933724,
+              "auc": 0.9000079688894556,
+              "log_loss": 0.635780096914326
+            },
+            "mean": {
+              "ap": 0.8858564390010265,
+              "auc": 0.8994433730715287,
+              "log_loss": 0.42047386074211685
+            },
+            "random": {
+              "ap": 0.8856931371423359,
+              "auc": 0.8998587514344003,
+              "log_loss": 0.4573669557609942
+            }
+          },
+          {
+            "all": {
+              "ap": 0.8886690106107631,
+              "auc": 0.9028022599770494,
+              "log_loss": 0.41277187108027596
+            },
+            "focus": {
+              "ap": 0.8888516395908065,
+              "auc": 0.9028022599770497,
+              "log_loss": 0.591499596163425
+            },
+            "mean": {
+              "ap": 0.8873873359759654,
+              "auc": 0.9025199620680862,
+              "log_loss": 0.4156017272294861
+            },
+            "random": {
+              "ap": 0.8875935336093044,
+              "auc": 0.9022430431595053,
+              "log_loss": 0.43978422826320385
+            }
+          }
+        ],
+        "failed_fits": 0,
+        "mean": {
+          "all": {
+            "ap": 0.8877221177533272,
+            "auc": 0.9017557455692975,
+            "log_loss": 0.4140186312899613
+          },
+          "focus": {
+            "ap": 0.8876878410920895,
+            "auc": 0.9014051144332527,
+            "log_loss": 0.6136398465388755
+          },
+          "mean": {
+            "ap": 0.8866218874884961,
+            "auc": 0.9009816675698078,
+            "log_loss": 0.41803779398580143
+          },
+          "random": {
+            "ap": 0.8866433353758201,
+            "auc": 0.9010508972969529,
+            "log_loss": 0.44857559201209896
+          }
+        },
+        "passed": false,
+        "rare_retention": 0.7261208576998051,
+        "row_retention": 0.3991769547325103
+      },
+      "task": 14954
+    }
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  }
+}

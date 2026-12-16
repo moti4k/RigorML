@@ -1,0 +1,223 @@
+[
+  {
+    "contest": "playground-series-s6e11",
+    "rank": 7,
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e11/discussion/763685",
+    "lines": [
+      6,
+      10
+    ],
+    "span_sha256": "6145e6535440061c784669fbc681854392c814029376f4b4eddcc7c21bd901ec",
+    "method": "ensemble:hill-climbing",
+    "change": "Keep only the members selected by hill climbing",
+    "control": "Logistic stack over all members",
+    "outcomes": {
+      "public": "better",
+      "private": "worse",
+      "cv": "worse"
+    },
+    "scope": "The CV direction uses the nested rerun. Selection and evaluation on the same OOF table reversed it. Freeze the outer predictions before choosing members.",
+    "opener_sha256": "3ad85d5e00a00bde0f3a020a8ca2024b03b72d2c6b5cdf65a305163ebecc1dcb"
+  },
+  {
+    "contest": "playground-series-s6e11",
+    "rank": 10,
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e11/discussion/763673",
+    "lines": [
+      3,
+      21
+    ],
+    "span_sha256": "9b25cd0382da88cbe4bc171cbd032ef85c50d90c232e2758956f6242dcad961d",
+    "method": "ensemble:focused-stacking",
+    "change": "Fit a logistic stack on a higher-risk subset and score every row",
+    "control": "Same rank-logit stack on all rows",
+    "outcomes": {
+      "cv": "better",
+      "public": "better",
+      "private": "better"
+    },
+    "scope": "The author combines a prediction threshold with a zone rule. Rebuild label-derived regions inside training folds. Check coverage of positives and false positives on the full outer split.",
+    "opener_sha256": "e4cb8a541d029196b5224895ccbe43f3e0e5eaa3fb6ad446abcb860e841c0fd0"
+  },
+  {
+    "contest": "playground-series-s6e11",
+    "rank": 10,
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e11/discussion/763673",
+    "lines": [
+      23,
+      24
+    ],
+    "span_sha256": "c6f623143fad1b9b93a1485fc46596d29355b41ef2429c07417326f02c75e466",
+    "method": "ensemble:tree-stacking",
+    "change": "Replace the linear meta-model with LightGBM",
+    "control": "Plain logistic stack",
+    "outcomes": {
+      "cv": "worse"
+    },
+    "scope": "Hold base predictions and splits fixed. Inspect calibration as well as ranking.",
+    "opener_sha256": "e4cb8a541d029196b5224895ccbe43f3e0e5eaa3fb6ad446abcb860e841c0fd0"
+  },
+  {
+    "contest": "arc-prize-2026-arc-agi-2",
+    "rank": 7,
+    "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/discussion/757425",
+    "lines": [
+      3,
+      6
+    ],
+    "span_sha256": "e6f4ace7768067fcb3ca12ca8c075d6ff28e3a81463c76c0550fcf2831718099",
+    "method": "search:independent-retry",
+    "change": "Spend a second attempt on an independent program proposal",
+    "control": "Use a retry in the existing conversation",
+    "outcomes": {
+      "reported": "better"
+    },
+    "scope": "Compare recoveries and newly introduced errors at fixed total generation tokens. Training examples alone may not reveal an ambiguous rule.",
+    "opener_sha256": "bfc8f099ab585f861349f830d126d30aba41b256394130eaf1795c82ae763350"
+  },
+  {
+    "contest": "arc-prize-2026-arc-agi-2",
+    "rank": 7,
+    "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/discussion/757425",
+    "lines": [
+      3,
+      6
+    ],
+    "span_sha256": "e6f4ace7768067fcb3ca12ca8c075d6ff28e3a81463c76c0550fcf2831718099",
+    "method": "inference:throughput",
+    "change": "Increase the serving rate with the agent procedure fixed",
+    "control": "Previous serving rate",
+    "outcomes": {
+      "public": "better"
+    },
+    "scope": "Reinvest saved time under a fixed deadline and record solved cases. Faster decoding alone may leave verification as the bottleneck.",
+    "opener_sha256": "bfc8f099ab585f861349f830d126d30aba41b256394130eaf1795c82ae763350"
+  },
+  {
+    "contest": "arc-prize-2026-arc-agi-3",
+    "rank": 3,
+    "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/discussion/758386",
+    "lines": [
+      215,
+      215
+    ],
+    "span_sha256": "63e89f47fbed24046ca348d4492419e5a62a4085c44b8cbffa5c1e49d2c20dc9",
+    "method": "inference:cache-pruning",
+    "change": "Train for partial cache retention after truncating context",
+    "control": "Reference interactive solver",
+    "outcomes": {
+      "reported": "worse"
+    },
+    "scope": "Loss improved but game score declined. Measure throughput at the intended number of simultaneous environments.",
+    "opener_sha256": "4598475f99874b8343c94c19c4441c22cb3cec19ddc1929987319861da0db69c"
+  },
+  {
+    "contest": "playground-series-s6e10",
+    "rank": 1,
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e10/discussion/754683",
+    "lines": [
+      27,
+      33
+    ],
+    "span_sha256": "106fb75b383fc364b16126435b8b8cb99b3e822be0e1652a909270f3b4df3057",
+    "method": "model:class-conditional-generation",
+    "change": "Score the row under each label and apply the class prior",
+    "control": "Generate the label last",
+    "outcomes": {
+      "reported": "better"
+    },
+    "scope": "The reported scores need a matched split. Count candidate labels and feature orders in the inference budget. Compare both ways of factorizing the same inputs.",
+    "opener_sha256": "2a15fe5c920c02c069362a9b8f9228dda604bd335eba75f2f8f0500ff779a04b"
+  },
+  {
+    "contest": "playground-series-s6e10",
+    "rank": 7,
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e10/discussion/754646",
+    "lines": [
+      85,
+      85
+    ],
+    "span_sha256": "e80d1564c6c4c905c33e771b52d3641c6ba03f11128f5b9deb03e30064e3b8e0",
+    "method": "ensemble:forward-selection",
+    "change": "Forward selection of additional streams evaluated inside nested folds",
+    "control": "A stack of public predictions",
+    "outcomes": {
+      "cv": "no reported gain"
+    },
+    "scope": "The reported gain was below one millionth. Verify that every upstream model respects the outer boundary before reusing a shared bank.",
+    "opener_sha256": "7279df520202ee6e432bad7f208574d8478925a119be155f92c51d947217b455"
+  },
+  {
+    "contest": "playground-series-s6e10",
+    "rank": 7,
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e10/discussion/754646",
+    "lines": [
+      96,
+      96
+    ],
+    "span_sha256": "ac833d220477b224e28ae170b724c025d9b9c56aeed6d53bed6dd465cbb13448",
+    "method": "calibration:group-offset",
+    "change": "Shift the log odds for one travel category",
+    "control": "No category adjustment",
+    "outcomes": {
+      "cv": "unclear"
+    },
+    "scope": "Opposite directions on two folds. Predefine intervention groups and estimate their uncertainty.",
+    "opener_sha256": "7279df520202ee6e432bad7f208574d8478925a119be155f92c51d947217b455"
+  },
+  {
+    "contest": "rsna-knee-abnormality-detection",
+    "rank": 4,
+    "url": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/discussion/755401",
+    "lines": [
+      49,
+      49
+    ],
+    "span_sha256": "c908aef3bfba737c41df0bb9065fc47fd418da9ae3d55b6c16ba1972e43b837a",
+    "method": "training:bag-coverage",
+    "change": "Train on 24 sampled windows per study",
+    "control": "Sample 12 windows per study",
+    "outcomes": {
+      "public": "better",
+      "private": "better"
+    },
+    "scope": "Reported on a single fold and a small adjudicated set. Measure how often sampling misses all informative windows and isolate compute from coverage.",
+    "opener_sha256": "790e3c523c5ea4fb23bf46890b48035bf19d109b7fb09a9ba7bdef8c67090bef"
+  },
+  {
+    "contest": "rsna-knee-abnormality-detection",
+    "rank": 4,
+    "url": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/discussion/755401",
+    "lines": [
+      50,
+      50
+    ],
+    "span_sha256": "677487881d62f61aa0f10dc5b8f4fcf3fe8c1c8fc757859ffa54aa80ebd71b4d",
+    "method": "architecture:window-recurrence",
+    "change": "Add bidirectional recurrence across study windows",
+    "control": "Existing multi-instance core",
+    "outcomes": {
+      "reported": "no reported gain"
+    },
+    "scope": "Several negative tests were summarized together. Isolate recurrence while fixing the sampling policy and encoder.",
+    "opener_sha256": "790e3c523c5ea4fb23bf46890b48035bf19d109b7fb09a9ba7bdef8c67090bef"
+  },
+  {
+    "contest": "kaggriculture",
+    "rank": 8,
+    "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/754353",
+    "lines": [
+      5,
+      6
+    ],
+    "span_sha256": "eac0fee39b8f29fe00ee0ffcdd210358e025be9be8e41c806bd173dbbb75a5c1",
+    "method": "training:demonstrator-choice",
+    "change": "Clone recent games from high-ranked players",
+    "control": "Clone a hand-built policy",
+    "outcomes": {
+      "lb": "better"
+    },
+    "scope": "The live opponent pool and date changed. Compare matched replays with the same learner, date cut, maps and opponent panel.",
+    "opener_sha256": "e41eb1bd8ce0c863149cee2708d64f360789b5715a38a1673f7f305844f7c403"
+  }
+]

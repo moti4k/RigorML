@@ -33,12 +33,12 @@ Keep all crops from a scene together. If the deployment question is generalizati
 | Source | Count | What you can infer |
 |---|---:|---|
 | [DrivenData winners](https://github.com/drivendataorg/competition-winners/tree/c5daf064000f042159d11a9fe45e93db4eab4e2e) | 36 teams, 12 contests | Organizer-reported approaches for ranks 1–3, with [36 proposed controls](solutions/paths.json). The image similarity entry uses the matching track |
-| [Meta Kaggle](RANKED-WRITEUP-REVIEW.md) | 2,478 ranked primary posts | Final placement, discussion link and verified text fingerprint. The [50 patterns](solutions/methods.tsv) match 6,167 distinct post–method pairs across 1,927 posts |
+| [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle/versions/2431) | 2,661 ranked primary posts | Final placement, discussion link and verified text fingerprint. The [50 patterns](solutions/methods.tsv) match 6,801 distinct post–method pairs across 2,077 posts |
 | [Community directory](https://github.com/faridrashidi/kaggle-solutions/blob/32fd5cba5ea3e17802c56fd080f2b273b68f35c9/data/competitions.yml) | 804 additional URLs, including 278 code links | Leads with a community rank. Check the original placement, availability and licensing. [MIT notice](solutions/NOTICE.txt) |
 
-The register has **3,318 materials across 626 contests**, representing 2,944 distinct contest and rank pairs. A team can link multiple files. Teams can tie. Counts overlap with the larger research index. Do not add them up as separate implementations. The directory import encountered 55 disagreements on a reused URL. A primary rank takes precedence. Ambiguous directory-only records are dropped.
+The register has **3,501 materials across 627 contests**, representing 2,960 distinct contest and rank pairs. A team can link multiple files. Teams can tie. Counts overlap with the larger research index. Do not add them up as separate implementations. The directory import encountered 55 disagreements on a reused URL. A primary rank takes precedence. Ambiguous directory-only records are dropped.
 
-For a primary post, the first match per method has a one-based normalized line number and SHA-256. A question mark flags nearby language about failure or omission. Read the passage to determine intent. The 63 existing [reviewed comparisons](effects-c84.json) appear next to the relevant posts with their evaluation panels. The green comparison boxes propose new local experiments.
+For a primary post, one match per method has a one-based normalized line number and SHA-256. A question mark flags nearby language about failure or omission. Read the passage to determine intent. The [63 earlier comparisons](effects-c84.json) and [12 new comparisons](solutions/contrasts-2431.json) appear next to the relevant posts with their evaluation panels. The green comparison boxes propose new local experiments.
 
 ## How agents should use it
 
@@ -63,3 +63,18 @@ python -m benchmarks.campaign.solution_register openers.json competitions.yml OR
 ```
 
 The compiler verifies organizer row hashes, the directory bytes and the primary topic, placement and text hash against the existing SQLite snapshot. Compare its uncompressed digest with `solutions --verify`. The public index stores links, original analysis and fingerprints.
+
+
+## Refresh the competition sources
+
+The December release uses [Meta Kaggle version 2431](https://www.kaggle.com/datasets/kaggle/meta-kaggle/versions/2431). Download the four CSV tables listed in the [manifest](solutions/meta-2431.json) to a private directory. Keep the uncompressed names. The compiler verifies their bytes and opens the first post only when the team, competition forum and topic agree. It checks the cited spans of the new manual comparisons. Use an empty output path.
+
+```bash
+python -m benchmarks.campaign.refresh_solutions /path/to/private/tables /tmp/register-new.json.gz
+python -m rigorml solutions --verify
+python -m rigorml solutions --contest playground-series-s6e11 --json
+```
+
+Compare the two uncompressed digests. The bundled snapshot contains source links, ranks, classifications and hashes. The 2,665 qualifying links yielded 2,663 available first posts. Two normalized texts repeated an earlier text. The 2,661 retained posts include 186 new URLs. Three previously indexed URLs dropped out of the active set. The earlier index remains available via `read_catalog(historical=True)` in `ml_system.campaign.solutions`.
+
+The scanner ignores URLs and requires complete pattern matches at word boundaries. When a line flags a possible failure, that occurrence takes priority for review. A match can still refer to prior work. Check the original description before using a method. For an example, see the [ten frozen tasks and the Wunder review](../system/auto/retrospective/README.md).

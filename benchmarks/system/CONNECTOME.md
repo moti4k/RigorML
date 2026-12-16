@@ -62,6 +62,8 @@ The primary gain over the privileged teacher alone was **+0.00599**, with a 95% 
 
 The useful lesson is to test where two mechanisms interact. Changing which labels a model learns from and changing the importance of those labels can alter the same training gradient. A forecast blend cannot in general reproduce that update. Carry this forward as a hypothesis about selective evaluation and noisy targets. A single contest cannot establish a universal weighting rule.
 
+The [finalist audit and paired follow-up](auto/retrospective/README.md) compare joint training directly with averaging on these same components.
+
 ## Reproduce with authorized local files
 
 Use the original data, a compatible sequence manifest, Torch, NumPy and PyArrow. Keep data, teacher weights and splits local. The manifest must include source, row group, sequence ID, fold, regime and component. For `--check-official` put only the trusted starter pack on the import path. The default experiment uses a single CUDA device. CPU grading is separate.

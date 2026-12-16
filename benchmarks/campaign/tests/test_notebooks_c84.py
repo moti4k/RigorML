@@ -88,7 +88,7 @@ class NotebookIndexTest(unittest.TestCase):
         selected = atlas.dataset(self.catalog)
         self.assertEqual(len(selected["programs"]), 2531)
         self.assertEqual(sum(bool(row["edges"]) for row in selected["programs"]), 867)
-        self.assertEqual(len(selected["reports"]), 63)
+        self.assertEqual(len(selected["reports"]), 75)
         self.assertTrue(all(row["matches"] for row in selected["programs"]))
         payload = {"value": "</script><script>unexpected()"}
         view = atlas.render(payload, "ru")

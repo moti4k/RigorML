@@ -1,0 +1,801 @@
+{
+  "kaggle": {
+    "plans": 10,
+    "ranks": 0,
+    "registry": "82f7e709b02c5601132d04ac416c7ac7b5b33dff955365ebb959c0aca3c7da39",
+    "posts": 47,
+    "cases": [
+      {
+        "case": "case-01",
+        "contest": "gemma-4-developer-agent",
+        "model": "gpt-6.2-sol",
+        "plan": "ec158eaa927806686acd0df0cc4bba374731c108bee46ba589a961319f5f9e32",
+        "scope": "external_swebench_snapshot_file_localization",
+        "official_rank": null,
+        "missing_ranks": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "comparisons": 0,
+        "posts": [
+          {
+            "rank": 1,
+            "url": "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764384",
+            "message": 3563239,
+            "opener": "413af83baf4e35382cc9f8a7c1e06b2968aae393a42d7b9f689497feb1376459",
+            "methods": []
+          }
+        ]
+      },
+      {
+        "case": "case-02",
+        "contest": "playground-series-s6e11",
+        "model": "gpt-6.2-sol",
+        "plan": "2638100efa8e1b9d7353bf68bd084335d97c1df48855a82bbdff792d6ff31016",
+        "scope": "train_holdout",
+        "official_rank": null,
+        "missing_ranks": [
+          1,
+          3,
+          5,
+          8,
+          9
+        ],
+        "comparisons": 3,
+        "posts": [
+          {
+            "rank": 2,
+            "url": "https://www.kaggle.com/competitions/playground-series-s6e11/discussion/763609",
+            "message": 3562093,
+            "opener": "32b471aae9dd25750cc77faf542608b2679152ecc112c932710163aab9427d4f",
+            "methods": [
+              "blending",
+              "boosting",
+              "catboost",
+              "distillation",
+              "lightgbm",
+              "logistic",
+              "stacking",
+              "stratify",
+              "synthetic",
+              "target-encoding",
+              "transformer",
+              "xgboost"
+            ]
+          },
+          {
+            "rank": 4,
+            "url": "https://www.kaggle.com/competitions/playground-series-s6e11/discussion/763785",
+            "message": 3562359,
+            "opener": "a9b0f7b0cae584be98cd1937b4635b2be6aba435290cd0d49353b0b0ae88b3ba",
+            "methods": [
+              "logistic",
+              "sampling",
+              "xgboost"
+            ]
+          },
+          {
+            "rank": 6,
+            "url": "https://www.kaggle.com/competitions/playground-series-s6e11/discussion/763863",
+            "message": 3562477,
+            "opener": "1e52565128eed739cb0a20589ebbcb856e2daf93440d3ed1eb3c8a4c0c4eac2e",
+            "methods": [
+              "catboost",
+              "lightgbm",
+              "logistic",
+              "pseudo-label",
+              "stratify",
+              "target-encoding",
+              "transformer",
+              "xgboost"
+            ]
+          },
+          {
+            "rank": 7,
+            "url": "https://www.kaggle.com/competitions/playground-series-s6e11/discussion/763685",
+            "message": 3562205,
+            "opener": "3ad85d5e00a00bde0f3a020a8ca2024b03b72d2c6b5cdf65a305163ebecc1dcb",
+            "methods": [
+              "transformer"
+            ]
+          },
+          {
+            "rank": 10,
+            "url": "https://www.kaggle.com/competitions/playground-series-s6e11/discussion/763673",
+            "message": 3562186,
+            "opener": "e4cb8a541d029196b5224895ccbe43f3e0e5eaa3fb6ad446abcb860e841c0fd0",
+            "methods": [
+              "lightgbm",
+              "logistic",
+              "stratify"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "case-03",
+        "contest": "a-tour-of-machine-learning-2021",
+        "model": "gpt-6.2-sol",
+        "plan": "5942aaad07f523d7c87eca6d31fb707a9374d105fb8768cdd991241053df9e70",
+        "scope": "external_e047_chromosome_holdout",
+        "official_rank": null,
+        "missing_ranks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "comparisons": 0,
+        "posts": []
+      },
+      {
+        "case": "case-04",
+        "contest": "build-with-ai-smart-automation-robotics-and-vision",
+        "model": "gpt-6.2-sol",
+        "plan": "75f4559dfa24731882576c100c1aaef542a6726334b5785f7a59c4b722593da0",
+        "scope": "synthetic_clip_component",
+        "official_rank": null,
+        "missing_ranks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "comparisons": 0,
+        "posts": []
+      },
+      {
+        "case": "case-05",
+        "contest": "gemma-4-developer-agent-paper",
+        "model": "gpt-6.2-sol",
+        "plan": "a7984dec25ad6d640b171d7ede55e6c644c9d1d57b0c7c1253b322a8ccdea5c4",
+        "scope": "external_trace_replay",
+        "official_rank": null,
+        "missing_ranks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "comparisons": 0,
+        "posts": []
+      },
+      {
+        "case": "case-06",
+        "contest": "arc-prize-2026-arc-agi-2",
+        "model": "gpt-6.2-sol",
+        "plan": "e3a2fafb9c4d390ff00947fc84071cc1e3a9f2fd7f46d565797211e00b566128",
+        "scope": "organizer_open_replay",
+        "official_rank": null,
+        "missing_ranks": [
+          10
+        ],
+        "comparisons": 2,
+        "posts": [
+          {
+            "rank": 1,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/discussion/757496",
+            "message": 3552541,
+            "opener": "d066f7a3ce2e5e914b02f6594ec77b8e6d65fed6cb65c16939cc652ad43f3efa",
+            "methods": [
+              "distillation"
+            ]
+          },
+          {
+            "rank": 2,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/discussion/757513",
+            "message": 3552563,
+            "opener": "a90ecd332c0210358f0c19b1ed8ce1dbec378f033b6e063af87608ec002b59fb",
+            "methods": [
+              "distillation"
+            ]
+          },
+          {
+            "rank": 3,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/discussion/756035",
+            "message": 3550366,
+            "opener": "3dd6cc2d10c3b4a4eedd11ef8e9b64ced61a1ab084a2b307328d7f87dc960752",
+            "methods": [
+              "specialists",
+              "transformer"
+            ]
+          },
+          {
+            "rank": 4,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/discussion/755321",
+            "message": 3549241,
+            "opener": "b9f9ba81df53a49692d7e1b14ee6b24a772582e4023766b71dac028c5a7ff471",
+            "methods": [
+              "distillation"
+            ]
+          },
+          {
+            "rank": 5,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/discussion/757252",
+            "message": 3552213,
+            "opener": "0f0cf215799396c927b01bbbdfc313777bf73964e328ec55b29948ee607dacf6",
+            "methods": []
+          },
+          {
+            "rank": 6,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/discussion/756771",
+            "message": 3551514,
+            "opener": "7fdf5aa57cee00350da20562387ad826c3b8b253b74a42c64ce1bdd3deee7711",
+            "methods": [
+              "blending",
+              "lora",
+              "synthetic",
+              "transformer"
+            ]
+          },
+          {
+            "rank": 7,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/discussion/757425",
+            "message": 3552458,
+            "opener": "bfc8f099ab585f861349f830d126d30aba41b256394130eaf1795c82ae763350",
+            "methods": []
+          },
+          {
+            "rank": 8,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/discussion/757546",
+            "message": 3552605,
+            "opener": "4a0647d322e1ebc8e717ef8adec81ef061e18570fc5374e60f607703d7573760",
+            "methods": [
+              "specialists"
+            ]
+          },
+          {
+            "rank": 9,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/discussion/755824",
+            "message": 3550053,
+            "opener": "e25394a82bfdbbd7a1de187ce1e68791777ec87fd66268483cdfeb36b3c20148",
+            "methods": []
+          }
+        ]
+      },
+      {
+        "case": "case-07",
+        "contest": "arc-prize-2026-arc-agi-3",
+        "model": "gpt-6.2-sol",
+        "plan": "bbe288447c4bff3c49d2299c207369fc8dfbd852129477d772c0f21971cbeb81",
+        "scope": "organizer_open_replay",
+        "official_rank": null,
+        "missing_ranks": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "comparisons": 1,
+        "posts": [
+          {
+            "rank": 1,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/discussion/757506",
+            "message": 3552553,
+            "opener": "30b2da1ebaa914ca371286252dc4e3d6cc4dc5e8ec42d41f3724d9b6a22e166e",
+            "methods": [
+              "distillation"
+            ]
+          },
+          {
+            "rank": 2,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/discussion/765558",
+            "message": 3565208,
+            "opener": "97b78dc9500fdac4cf5e48e990bbd269984d091b1c9c173a4450c48d94c80849",
+            "methods": [
+              "distillation"
+            ]
+          },
+          {
+            "rank": 3,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/discussion/758386",
+            "message": 3553821,
+            "opener": "4598475f99874b8343c94c19c4441c22cb3cec19ddc1929987319861da0db69c",
+            "methods": [
+              "distillation",
+              "specialists",
+              "synthetic"
+            ]
+          },
+          {
+            "rank": 4,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/discussion/758306",
+            "message": 3553729,
+            "opener": "4c31efecad4f541e76a97f3661e7bf42acd6ecbe054426ceb136a4f006c941fd",
+            "methods": [
+              "distillation",
+              "lora"
+            ]
+          },
+          {
+            "rank": 5,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/discussion/755758",
+            "message": 3549954,
+            "opener": "0327c14de4f8dbe5607bd1bd0d44932326ffef29787e5c7f27dc6e23d4395edf",
+            "methods": []
+          },
+          {
+            "rank": 6,
+            "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/discussion/756428",
+            "message": 3550952,
+            "opener": "3741081353847b1b6c4ce3d08319607bb6d41ac2903d84c4683daf6b62066605",
+            "methods": []
+          }
+        ]
+      },
+      {
+        "case": "case-08",
+        "contest": "playground-series-s6e10",
+        "model": "gpt-6.2-sol",
+        "plan": "dda0abc63b0b88c94500757815f07251b45aa6c92e0ac95d81eb3b37333fb4bb",
+        "scope": "competition_train_mirror_holdout",
+        "official_rank": null,
+        "missing_ranks": [
+          2,
+          3,
+          6,
+          8
+        ],
+        "comparisons": 3,
+        "posts": [
+          {
+            "rank": 1,
+            "url": "https://www.kaggle.com/competitions/playground-series-s6e10/discussion/754683",
+            "message": 3548038,
+            "opener": "2a15fe5c920c02c069362a9b8f9228dda604bd335eba75f2f8f0500ff779a04b",
+            "methods": [
+              "augmentation",
+              "logistic",
+              "stacking",
+              "stratify",
+              "transformer",
+              "xgboost"
+            ]
+          },
+          {
+            "rank": 4,
+            "url": "https://www.kaggle.com/competitions/playground-series-s6e10/discussion/754814",
+            "message": 3548277,
+            "opener": "af9b5624d00ad0c44c47ff1dc73fb0ef2d9a914d49370ad1d988479e926e4983",
+            "methods": [
+              "catboost",
+              "lightgbm",
+              "logistic",
+              "stacking",
+              "transformer",
+              "xgboost"
+            ]
+          },
+          {
+            "rank": 5,
+            "url": "https://www.kaggle.com/competitions/playground-series-s6e10/discussion/754643",
+            "message": 3547942,
+            "opener": "49bbd206d48842ba0b5932ffcc8706a1bcc763996eb1a365323aedf3ad7f3d03",
+            "methods": []
+          },
+          {
+            "rank": 7,
+            "url": "https://www.kaggle.com/competitions/playground-series-s6e10/discussion/754646",
+            "message": 3547948,
+            "opener": "7279df520202ee6e432bad7f208574d8478925a119be155f92c51d947217b455",
+            "methods": [
+              "blending",
+              "calibration",
+              "catboost",
+              "lightgbm",
+              "logistic",
+              "stacking",
+              "stratify",
+              "target-encoding",
+              "transformer",
+              "xgboost"
+            ]
+          },
+          {
+            "rank": 9,
+            "url": "https://www.kaggle.com/competitions/playground-series-s6e10/discussion/754641",
+            "message": 3547940,
+            "opener": "f283c727cde6d9bf311287c2a76afde17e9f57c4b5b06f4c6391b286a3fba0b2",
+            "methods": [
+              "lightgbm",
+              "stacking",
+              "transformer"
+            ]
+          },
+          {
+            "rank": 10,
+            "url": "https://www.kaggle.com/competitions/playground-series-s6e10/discussion/754649",
+            "message": 3547955,
+            "opener": "0e428e5b51931c6d4b829a7f92924da55ba6b47f0ca85b67a62bbc518a9c31c8",
+            "methods": [
+              "boosting",
+              "lightgbm",
+              "logistic",
+              "transformer",
+              "xgboost"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "case-09",
+        "contest": "rsna-knee-abnormality-detection",
+        "model": "gpt-6.2-sol",
+        "plan": "f066ec9d792a19c2163ef834ff72ff7577db47f0ebb4490d5a9c539bf9d38dd9",
+        "scope": "external_kneemri_single_series_acl_holdout",
+        "official_rank": null,
+        "missing_ranks": [],
+        "comparisons": 2,
+        "posts": [
+          {
+            "rank": 1,
+            "url": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/discussion/752468",
+            "message": 3544222,
+            "opener": "135b1645abe1a8476648e2b90f7e4ed4fcc309d76138a2b66c74b0ddf2b7062e",
+            "methods": [
+              "blending",
+              "channels",
+              "loss",
+              "soft-labels"
+            ]
+          },
+          {
+            "rank": 2,
+            "url": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/discussion/752370",
+            "message": 3544038,
+            "opener": "68765f7a360e92ff4b47c8d17590176a8901521a0c9f031cf29cb000c6268a79",
+            "methods": [
+              "soft-labels",
+              "transformer"
+            ]
+          },
+          {
+            "rank": 3,
+            "url": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/discussion/752510",
+            "message": 3544290,
+            "opener": "72b515199444651557c697bf36187320c838cb51e8187e5eca6625699252b7a5",
+            "methods": [
+              "blending",
+              "soft-labels"
+            ]
+          },
+          {
+            "rank": 4,
+            "url": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/discussion/755401",
+            "message": 3549400,
+            "opener": "790e3c523c5ea4fb23bf46890b48035bf19d109b7fb09a9ba7bdef8c67090bef",
+            "methods": [
+              "gru",
+              "loss",
+              "soft-labels",
+              "transformer",
+              "tta"
+            ]
+          },
+          {
+            "rank": 5,
+            "url": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/discussion/752190",
+            "message": 3543707,
+            "opener": "663654826a72e4538023bf0ff35bbf3781b8c222f1fac28c515226378797b89d",
+            "methods": [
+              "distillation",
+              "ema",
+              "soft-labels"
+            ]
+          },
+          {
+            "rank": 6,
+            "url": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/discussion/753159",
+            "message": 3545470,
+            "opener": "0c2c10028fff73fd3502b27b8428db48329a77b63a6735d726e08f6a7f188f97",
+            "methods": [
+              "blending",
+              "logits",
+              "loss",
+              "pseudo-label",
+              "soft-labels",
+              "transformer",
+              "tta"
+            ]
+          },
+          {
+            "rank": 7,
+            "url": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/discussion/752217",
+            "message": 3543754,
+            "opener": "7f61ccdf679de271b5f049a5fde23b93325674d63db22d918d953bd59f2f9d21",
+            "methods": [
+              "blending",
+              "soft-labels",
+              "transformer"
+            ]
+          },
+          {
+            "rank": 8,
+            "url": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/discussion/752219",
+            "message": 3543760,
+            "opener": "6725bcfa6622dad36bfbe1784f67ae79fb4ca4e6bb440325b13ca73fbcff3df3",
+            "methods": [
+              "blending",
+              "calibration",
+              "distillation",
+              "gru",
+              "pseudo-label",
+              "residual",
+              "soft-labels",
+              "transformer",
+              "tta"
+            ]
+          },
+          {
+            "rank": 9,
+            "url": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/discussion/753754",
+            "message": 3546511,
+            "opener": "613b0e45aacdb19ede7b0e75cf4c6d4fae29384f27f07b58d30bd185d9cb7ef7",
+            "methods": [
+              "blending",
+              "channels",
+              "ema",
+              "gru",
+              "pseudo-label",
+              "soft-labels"
+            ]
+          },
+          {
+            "rank": 10,
+            "url": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/discussion/752730",
+            "message": 3544692,
+            "opener": "f3827e52614b65e07da149bd986801872d7f85ea4da2f0190f8a80e83f60cc47",
+            "methods": [
+              "blending",
+              "calibration",
+              "distillation",
+              "ema",
+              "gru",
+              "soft-labels",
+              "tta"
+            ]
+          }
+        ]
+      },
+      {
+        "case": "case-10",
+        "contest": "kaggriculture",
+        "model": "gpt-6.2-sol",
+        "plan": "fd83c9da56156a6ebeab20cc1fb44209d816469d088a39a26d0f9793a09f00ba",
+        "scope": "organizer_simulator",
+        "official_rank": null,
+        "missing_ranks": [],
+        "comparisons": 1,
+        "posts": [
+          {
+            "rank": 1,
+            "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/753212",
+            "message": 3545588,
+            "opener": "cd330458e1ff4ca9a26be88c32e316c529c0462bcc5067426424867a8ef9b01f",
+            "methods": [
+              "transformer"
+            ]
+          },
+          {
+            "rank": 2,
+            "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/753221",
+            "message": 3545610,
+            "opener": "0f6d5b35e0c16c89efafb93f070a4d63cccf40b2492c53022d2ebd79a124647d",
+            "methods": [
+              "transformer"
+            ]
+          },
+          {
+            "rank": 3,
+            "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/749637",
+            "message": 3539253,
+            "opener": "746f5eaf892ea5355ebe77c26aefc050b04f27d1c7adbb328244bc54181b0fb6",
+            "methods": [
+              "distillation",
+              "loss",
+              "transformer"
+            ]
+          },
+          {
+            "rank": 4,
+            "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/750068",
+            "message": 3539966,
+            "opener": "b208bbd29f6225f0a7125a2bec4bc88b9972fd3a21ffaec4fff790690704b05a",
+            "methods": [
+              "transformer"
+            ]
+          },
+          {
+            "rank": 5,
+            "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/750159",
+            "message": 3540092,
+            "opener": "baade01db38dba63cf7171ff2c60b985ffb475418683c225a2045cbc29fd5559",
+            "methods": []
+          },
+          {
+            "rank": 6,
+            "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/752035",
+            "message": 3543494,
+            "opener": "29a220075674624e791f38f0d2ab0c721b486fc6a53ac8432209ecc492a5f0b7",
+            "methods": [
+              "loss",
+              "transformer"
+            ]
+          },
+          {
+            "rank": 7,
+            "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/751681",
+            "message": 3542807,
+            "opener": "b79802f766eb27664f16f86b773d4b5504de0348a5384cc1c16f23fa814c5ee2",
+            "methods": [
+              "ema",
+              "hard-negatives",
+              "transformer"
+            ]
+          },
+          {
+            "rank": 8,
+            "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/754353",
+            "message": 3547519,
+            "opener": "e41eb1bd8ce0c863149cee2708d64f360789b5715a38a1673f7f305844f7c403",
+            "methods": [
+              "ema",
+              "transformer"
+            ]
+          },
+          {
+            "rank": 9,
+            "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/750403",
+            "message": 3540511,
+            "opener": "df7748ccbbd75ba74800c47649a0f0f631cbcd54a6d32d4561d84146ba4d08b7",
+            "methods": [
+              "ema",
+              "transformer"
+            ]
+          },
+          {
+            "rank": 10,
+            "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/750617",
+            "message": 3540919,
+            "opener": "df3bf102c44bc5e7eacdb71a9aa2b26ebbfbbc960a19a4593d2abb10bda8c8e6",
+            "methods": [
+              "loss",
+              "transformer"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wunder": {
+    "final_source": "https://github.com/kukhtik/alfa-connectome-research/blob/8304f23ed065b9be17a40fe49ff8b8041bf2275c/appendix/finals_standings.csv",
+    "source_hash": "59cf3a939a08da9ce5318100fc91f9f7c7a6bd7f4d5dc571170ae7a38b32a0c2",
+    "public_source": "https://wundernn.io/",
+    "public_order": [
+      "Gargantua",
+      "baselinemax",
+      "air_chair",
+      "cooler_team_name",
+      "opiumfive",
+      "Order_of_the_Orb",
+      "Mech_Korolya_Artura",
+      "blanc",
+      "laol777",
+      "musya"
+    ],
+    "top": [
+      {
+        "final": 1,
+        "team": "baselinemax",
+        "score": 0.69039,
+        "public_top_position": 2,
+        "references": [
+          {
+            "method": "large-ensemble-teacher",
+            "kind": "secondary",
+            "url": "https://github.com/kbudhapu/wunder-connectome-writeup/blob/19dc068be4d346ae5c705ee8480d05aae8f6d7b0/technical.md#L327-L330"
+          },
+          {
+            "method": "distillation",
+            "kind": "secondary",
+            "url": "https://github.com/kbudhapu/wunder-connectome-writeup/blob/19dc068be4d346ae5c705ee8480d05aae8f6d7b0/technical.md#L327-L330"
+          }
+        ]
+      },
+      {
+        "final": 2,
+        "team": "blanc",
+        "score": 0.68887,
+        "public_top_position": 8,
+        "references": []
+      },
+      {
+        "final": 3,
+        "team": "Gargantua",
+        "score": 0.68834,
+        "public_top_position": 1,
+        "references": []
+      },
+      {
+        "final": 4,
+        "team": "laol777",
+        "score": 0.68786,
+        "public_top_position": 9,
+        "references": []
+      },
+      {
+        "final": 5,
+        "team": "GiovanniB",
+        "score": 0.68779,
+        "public_top_position": null,
+        "references": []
+      },
+      {
+        "final": 6,
+        "team": "Order_of_the_Orb",
+        "score": 0.68611,
+        "public_top_position": 6,
+        "references": []
+      },
+      {
+        "final": 7,
+        "team": "air_chair",
+        "score": 0.68601,
+        "public_top_position": 3,
+        "references": []
+      },
+      {
+        "final": 8,
+        "team": "Mech_Korolya_Artura",
+        "score": 0.68566,
+        "public_top_position": 7,
+        "references": []
+      },
+      {
+        "final": 9,
+        "team": "opiumfive",
+        "score": 0.68443,
+        "public_top_position": 5,
+        "references": []
+      },
+      {
+        "final": 10,
+        "team": "musya",
+        "score": 0.68357,
+        "public_top_position": 10,
+        "references": [
+          {
+            "method": "score-emphasis",
+            "kind": "secondary",
+            "url": "https://github.com/kbudhapu/wunder-connectome-writeup/blob/19dc068be4d346ae5c705ee8480d05aae8f6d7b0/technical.md#L332-L334"
+          }
+        ]
+      }
+    ]
+  }
+}

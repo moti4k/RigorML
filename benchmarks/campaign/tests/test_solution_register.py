@@ -19,8 +19,8 @@ class SolutionRegisterTests(unittest.TestCase):
     def test_archive_counts_and_integrity(self):
         rows, rules, info = lib.catalog()
         self.assertEqual(len(rows), len({r["url"] for r in rows}))
-        self.assertEqual((len(rows), info["slots"], info["contests"]), (3318, 2944, 626))
-        self.assertEqual((len(rules), info["reported_comparisons"]), (50, 63))
+        self.assertEqual((len(rows), info["slots"], info["contests"]), (3501, 2960, 627))
+        self.assertEqual((len(rules), info["reported_comparisons"]), (50, 75))
         self.assertEqual(info["earlier_hits"] + info["newly_matched"] - info["legacy_only"], info["hits"])
         self.assertEqual(sum(len(r["methods"]) for r in rows if r["kind"] == "primary"), info["mentions"])
         for row in rows:
@@ -30,7 +30,7 @@ class SolutionRegisterTests(unittest.TestCase):
                 self.assertTrue(row["test"])
                 self.assertGreaterEqual(len(row["path"]), 2)
         with TemporaryDirectory() as folder:
-            for name in ("register.json.gz", "methods.tsv", "paths.json"):
+            for name in ("register-2431.json.gz", "meta-2431.json", "methods.tsv", "paths.json"):
                 Path(folder, name).write_bytes((lib.ROOT / name).read_bytes())
             Path(folder, "paths.json").write_text("{}")
             with self.assertRaises(ValueError):

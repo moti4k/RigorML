@@ -1,0 +1,104 @@
+[
+  {
+    "task": 146819,
+    "openml": 40994,
+    "uci": 252,
+    "version": "4",
+    "source": "https://archive.ics.uci.edu/dataset/252/climate+model+simulation+crashes",
+    "doi": "10.24432/C5HG71",
+    "name": "Climate Model Simulation Crashes",
+    "target": "outcome",
+    "title": "climate-model-simulation-crashes",
+    "credit": [
+      "D. Lucas",
+      "R. Klein",
+      "J. Tannahill",
+      "D. Ivanova",
+      "S. Brandon",
+      "D. Domyancic",
+      "Y. Zhang",
+      "D. D.",
+      "D. D.\n"
+    ],
+    "license": "CC BY 4.0",
+    "pq": {
+      "url": "https://data.openml.org/datasets/0004/40994/dataset_40994.pq",
+      "sha256": "d370be13a3f747c9a37f61f5b4f8d857c2db21765e5c7b91a00d52fa472445c7"
+    },
+    "arff": {
+      "url": "https://www.openml.org/api_splits/get/146819/Task_146819_splits.arff",
+      "sha256": "9041319312d018962c29cc68c3b34ef7bc9ded25f429498994032ab169e4196d"
+    }
+  },
+  {
+    "task": 146820,
+    "openml": 40983,
+    "uci": 285,
+    "version": "2",
+    "source": "https://archive.ics.uci.edu/dataset/285/wilt",
+    "doi": "10.24432/C5KS4M",
+    "name": "Wilt",
+    "target": "class",
+    "title": "wilt",
+    "credit": [
+      "Brian Johnson"
+    ],
+    "license": "CC BY 4.0",
+    "pq": {
+      "url": "https://data.openml.org/datasets/0004/40983/dataset_40983.pq",
+      "sha256": "382052803b0b6c7746231791bea569ba841d4538735f97ac685d3f0dfd410a70"
+    },
+    "arff": {
+      "url": "https://www.openml.org/api_splits/get/146820/Task_146820_splits.arff",
+      "sha256": "d1b494527d139771c88e254d989fe4caeaf2d6d97350ac348486c946352598be"
+    }
+  },
+  {
+    "task": 9978,
+    "openml": 1487,
+    "uci": 172,
+    "version": "1",
+    "source": "https://archive.ics.uci.edu/dataset/172/ozone+level+detection",
+    "doi": "10.24432/C5NG6W",
+    "name": "Ozone Level Detection",
+    "target": "Class",
+    "title": "ozone-level-8hr",
+    "credit": [
+      "Kun Zhang",
+      "Wei Fan",
+      "XiaoJing Yuan"
+    ],
+    "license": "CC BY 4.0",
+    "pq": {
+      "url": "https://data.openml.org/datasets/0000/1487/dataset_1487.pq",
+      "sha256": "59b128ef05e4862dbff65c0bc7e937aef5949261fdba9e5e04f8c5cb2a5a4d6a"
+    },
+    "arff": {
+      "url": "https://www.openml.org/api_splits/get/9978/Task_9978_splits.arff",
+      "sha256": "ede9566be8de4adcd46935655c47a7724fb067b6a526c730dbd8d0e85d23752e"
+    }
+  },
+  {
+    "task": 14954,
+    "openml": 6332,
+    "uci": 32,
+    "version": "2",
+    "source": "https://archive.ics.uci.edu/dataset/32/cylinder+bands",
+    "doi": "10.24432/C50C7B",
+    "name": "Cylinder Bands",
+    "target": "band_type",
+    "title": "cylinder-bands",
+    "credit": [
+      "Bob Evans"
+    ],
+    "license": "CC BY 4.0",
+    "pq": {
+      "url": "https://data.openml.org/datasets/0000/6332/dataset_6332.pq",
+      "sha256": "73229849bf329e65467d2f34f853ae992aebb0a57c0aafb9ded3173fbd4863ca"
+    },
+    "arff": {
+      "url": "https://www.openml.org/api_splits/get/14954/Task_14954_splits.arff",
+      "sha256": "11aee24b93e6232bdfa967bbeb48d071597466e9d5a41e286a94fb4acbd82dcd"
+    }
+  }
+]

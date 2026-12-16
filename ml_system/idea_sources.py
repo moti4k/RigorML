@@ -2,7 +2,7 @@
 from hashlib import sha256
 from functools import lru_cache
 
-from .campaign.effects import checked_effects
+from .campaign.effects import EFFECTS, checked_effects
 from .campaign.notebooks import Catalog, link, paths
 from .campaign.solutions import catalog
 from .semantic_catalog import allowed_rows, exclusion_keys, _key
@@ -64,7 +64,7 @@ def programs(blocked):
                    scope="Static calls. The ranks belong to the author. Placement and effect are unknown.")
 
 
-def records(exclude=()):
+def records(exclude=(), *, historical_competitions=False):
     keys = exclusion_keys(exclude)
     blocked = set(keys)
     for r in allowed_rows(keys):
@@ -78,8 +78,8 @@ def records(exclude=()):
                    source=r["source"], scope=r["scope"], requires=r["requires"],
                    conflicts=r["conflicts"], decision=r["decision"], references=r.get("sources", []),
                    caution=r["decision"] in ("failed_transfer_gate", "negative", "no_trade", "no_gain", "unconfirmed_transfer"))
-    rows, rules, _ = catalog()
-    reports = checked_effects()
+    rows, rules, _ = catalog(historical=historical_competitions)
+    reports = checked_effects(EFFECTS) if historical_competitions else checked_effects()
     cautions = set()
     for r in reports:
         if blocked.intersection(map(_key, [r["contest"], r["url"], r["span_sha256"]])):

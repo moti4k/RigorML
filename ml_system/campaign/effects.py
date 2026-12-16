@@ -7,6 +7,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[2] / "benchmarks" / "campaign"
 EFFECTS = ROOT / "effects-c84.json"
+RECENT = ROOT / "solutions" / "contrasts-2431.json"
 DIRECTIONS = ("better", "worse", "no reported gain", "unclear")
 PANELS = ("cv", "public", "private", "lb", "reported")
 ALIASES = {
@@ -30,8 +31,10 @@ def tokens(text):
     return words
 
 
-def checked_effects(path=EFFECTS):
-    data = json.loads(path.read_bytes())
+def checked_effects(path=None):
+    data = json.loads((path or EFFECTS).read_bytes())
+    if path is None:
+        data.extend(json.loads(RECENT.read_bytes()))
     for item in data:
         if (not 1 <= item["rank"] <= 10 or not item["outcomes"]
                 or set(item["outcomes"]) - set(PANELS)

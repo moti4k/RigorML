@@ -14,7 +14,8 @@ from urllib.parse import urlsplit
 from .effects import checked_effects
 
 ROOT = Path(__file__).resolve().parents[2] / "benchmarks/campaign/solutions"
-REGISTER = "7e167ac29e205d2c017834b0aaf61bea11fc0e43a41f7f20e54c9f45577cb170"
+REGISTER = "82f7e709b02c5601132d04ac416c7ac7b5b33dff955365ebb959c0aca3c7da39"
+HISTORICAL = "7e167ac29e205d2c017834b0aaf61bea11fc0e43a41f7f20e54c9f45577cb170"
 SCOPE = {
     "organizer": "DrivenData organizer summary with a proposed local test.",
     "primary": "Kaggle final rank. A text match can describe a failed attempt or a citation.",
@@ -62,11 +63,17 @@ def canonical(value):
     return slug
 
 
-def read_catalog(root=ROOT):
-    raw = gzip.decompress((root / "register.json.gz").read_bytes())
-    if sha256(raw).hexdigest() != REGISTER:
+def read_catalog(root=ROOT, *, historical=False):
+    """Use the archived index explicitly when replaying the earlier study."""
+    filename = "register.json.gz" if historical else "register-2431.json.gz"
+    raw = gzip.decompress((root / filename).read_bytes())
+    if sha256(raw).hexdigest() != (HISTORICAL if historical else REGISTER):
         raise ValueError("Changed solution register")
     index = json.loads(raw)
+    if not historical:
+        manifest = json.loads((root / "meta-2431.json").read_bytes())
+        if index["source"] != manifest or index["archive"] != HISTORICAL:
+            raise ValueError("Changed source manifest")
     paths = (root / "paths.json").read_bytes()
     methods = (root / "methods.tsv").read_bytes()
     if sha256(paths).hexdigest() != index["paths"] or sha256(methods).hexdigest() != index["methods"]:
@@ -74,7 +81,11 @@ def read_catalog(root=ROOT):
     rules = {r["method"]: r for r in csv.DictReader(methods.decode().splitlines(), delimiter="\t")}
     sources = json.loads(paths)
     effects = defaultdict(list)
-    for e in checked_effects():
+    reports = checked_effects() if not historical else checked_effects(ROOT.parent / "effects-c84.json")
+    postings = {(r["url"], r["rank"]): r.get("opener") for r in index["rows"] if r["kind"] == "primary"}
+    for e in reports:
+        if e.get("opener_sha256") and postings.get((e["url"], e["rank"])) != e["opener_sha256"]:
+            raise ValueError("Reviewed comparison does not match the ranked post")
         effects[e["url"]].append({k: e[k] for k in ("change", "control", "outcomes", "lines")})
     rows = []
     for slug, record in sources.items():
@@ -100,7 +111,7 @@ def read_catalog(root=ROOT):
     return rows, rules, counts
 
 
-catalog = lru_cache(maxsize=1)(read_catalog)
+catalog = lru_cache(maxsize=2)(read_catalog)
 
 
 def search(text="", *, contest=None, exclude=(), kind=None, stage=None, method=None, limit=6):

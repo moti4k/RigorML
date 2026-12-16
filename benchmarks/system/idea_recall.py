@@ -9,8 +9,9 @@ from ml_system.idea_sources import records
 from ml_system.campaign.solutions import catalog
 
 
-def tasks():
-    rows, rules, _ = catalog()
+def tasks(*, historical=True):
+    # The published comparison was frozen before the December corpus refresh.
+    rows, rules, _ = catalog(historical=historical)
     places, targets, titles = defaultdict(set), defaultdict(set), {}
     for r in rows:
         if r["kind"] == "primary":
@@ -35,13 +36,13 @@ def stats(rows):
                 ci95_pp=np.quantile(100*diff[ix].mean(axis=1), [.025, .975]).round(5).tolist())
 
 
-def evaluate():
-    panels, vocabulary = tasks()
+def evaluate(*, historical=True):
+    panels, vocabulary = tasks(historical=historical)
     results = {}
     for fold in range(5):
         test = [k for k in panels if int(sha256(k.encode()).hexdigest(), 16) % 5 == fold]
         # Score only labels covered by the discussion annotation rules. Hold complete source lineages out.
-        pool = [r for r in records(test) if r["method"] in vocabulary]
+        pool = [r for r in records(test, historical_competitions=historical) if r["method"] in vocabulary]
         if any(r["family"] in test for r in pool):
             raise ValueError("Held contest in index")
         x = score_queries([panels[k][0] for k in test], [document(r) for r in pool])

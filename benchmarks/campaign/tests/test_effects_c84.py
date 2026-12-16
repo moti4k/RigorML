@@ -10,10 +10,11 @@ from ml_system.campaign import effects, research_index
 
 class SourceTest(unittest.TestCase):
     def test_comparisons(self):
-        self.assertEqual(effects.summary()["reports"], 47)
+        self.assertEqual(len({r["url"] for r in effects.checked_effects(effects.EFFECTS)}), 47)
+        self.assertEqual(effects.summary()["reports"], 55)
         with research_index.materialize(research_index.DEFAULT) as p, research_index.connect(p) as db:
             known = set(db.execute("select contest, rank, url from primary_writeup where topic_status='primary_text_available'"))
-        for r in effects.checked_effects():
+        for r in effects.checked_effects(effects.EFFECTS):
             self.assertIn((r["contest"], r["rank"], r["url"]), known)
         pair = effects.search("DART", limit=2)
         self.assertEqual(Counter(r["outcomes"]["lb"] for r in pair), {"better": 1, "worse": 1})

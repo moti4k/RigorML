@@ -1,0 +1,26 @@
+{
+  "inputs": {
+    "joint": "36b63eeed35fb6b2c59ca933c08c675753b8fd7884531df1463dffc15b06ab3d",
+    "equal": "911176d01214d04f9eb0c2d6161a8e6b87604bf7b2bdfadf2bc718da2bd79467"
+  },
+  "scope": "Retrospective. Joint minus equal output mean on two development folds.",
+  "components": 300,
+  "rows": 574917,
+  "by_fold": [
+    0.0044894718703256675,
+    0.007895207916677305
+  ],
+  "by_target": [
+    0.006612837551021267,
+    0.00599497184808806
+  ],
+  "combined": {
+    "delta": 0.006303904699554663,
+    "interval": [
+      0.005540170933054023,
+      0.007054867194197056
+    ],
+    "draws": 10000,
+    "positive_fraction": 1.0
+  }
+}

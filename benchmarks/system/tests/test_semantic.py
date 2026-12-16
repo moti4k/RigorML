@@ -102,6 +102,20 @@ class SemanticTests(unittest.TestCase):
         self.assertTrue(any("expanded" in h["positions"] for h in hits))
         self.assertEqual(len(hits), len({h["id"] for h in hits}))
 
+    def test_pre_refresh_inventory(self):
+        from hashlib import sha256
+        from ml_system.campaign.effects import RECENT
+        claims = json.loads(RECENT.read_bytes())
+        added = {"claim:report-" + sha256(json.dumps(item, sort_keys=True).encode()).hexdigest()[:16]
+                 for item in claims}
+        rows = _index(())[0]
+        self.assertEqual(len(added), 12)
+        self.assertTrue(added <= {row["id"] for row in rows})
+        prior = [row for row in rows if row["id"] not in added]
+        old = json.loads(semantic_pilot.REPORT.with_name("semantic-results-v3.json").read_bytes())
+        self.assertEqual(sha256(json.dumps(prior, sort_keys=True).encode()).hexdigest(), old["catalog_sha256"])
+        self.assertEqual(sha256(semantic_pilot.CASES.read_bytes()).hexdigest(), old["cases_sha256"])
+
     def test_reproduce_frozen_pilot(self):
         self.assertEqual(semantic_pilot.evaluate(), json.loads(semantic_pilot.REPORT.read_bytes()))
 

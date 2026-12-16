@@ -11,7 +11,7 @@ python -m rigorml atlas --out atlas.html
 python -m rigorml atlas --contest house-prices-advanced-regression-techniques --out housing.html
 ```
 
-Open the file in a browser. Use `--language ru` for Russian controls or switch languages on the page. The default file contains the 2,919 programs linked to ranked authors and 63 comparisons reported by teams. Search a method, toggle **With dependencies**, pin a program, then choose another one. The view separates shared methods from methods that occur only on one side. **Team reports** has a separate filter for positive and negative outcomes. Try `DART` and pin either report.
+Open the file in a browser. Use `--language ru` for Russian controls or switch languages on the page. The default file contains the 2,919 programs linked to ranked authors and 75 comparisons reported by teams, including [12 new comparisons](solutions/contrasts-2431.json). Search a method, toggle **With dependencies**, pin a program, then choose another one. The view separates shared methods from methods that occur only on one side. **Team reports** has a separate filter for positive and negative outcomes. Try `DART` and pin either report.
 
 A competition export covers programs tagged to that competition, including authors outside the ranking sample. Repeat `--exclude` to remove protected sources before export. The file embeds derived records and works without a server or external assets. Links to the original material require a connection. A Kaggle link can download source text. Review it before considering any execution.
 
