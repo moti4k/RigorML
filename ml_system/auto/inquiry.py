@@ -1,6 +1,8 @@
 """Private diagnostics and public discovery. A lead is never an instruction or a result."""
 
 import json
+import re
+import unicodedata
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 import numpy as np
@@ -36,6 +38,20 @@ def _repositories(query, limit):
     )
 
 
+def title_groups(results):
+    """Keep distinct DOIs. Group repeated titles for review without claiming identity."""
+    grouped = {}
+    for i, row in enumerate(results):
+        name = row.get("title") if isinstance(row, dict) else None
+        key = (
+            " ".join(re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", name).casefold()))
+            if isinstance(name, str) else ""
+        )
+        if key:
+            grouped.setdefault(key,[]).append(i)
+    return [indexes for indexes in grouped.values() if len(indexes) > 1]
+
+
 def lookup(topic, limit=5):
     """Only the human-readable public topic leaves this function. Do not fetch returned links."""
     if (
@@ -51,6 +67,7 @@ def lookup(topic, limit=5):
             results[name] = dict(status="unreviewed" if r["results"] else "empty", items=r["results"])
         except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as err:
             results[name] = dict(status="unavailable", reason=type(err).__name__, items=[])
+    results["crossref"]["repeated_title_groups"] = title_groups(results["crossref"]["items"])
     from . import frontier
 
     try:
@@ -62,6 +79,12 @@ def lookup(topic, limit=5):
         )
     except (OSError, ValueError, TypeError, KeyError) as err:
         results["proceedings"] = dict(status="unavailable", reason=type(err).__name__, items=[])
+    # A suspect or missing supplement must not hide an intact core result.
+    try:
+        extra = frontier.explore(topic, limit=limit, wide=True)
+        results["proceedings"]["expanded"] = extra
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as err:
+        results["proceedings"]["expanded"] = dict(status="unavailable", reason=type(err).__name__)
     return results
 
 

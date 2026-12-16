@@ -20,3 +20,5 @@ ml_system/auto/panel_forecast.py text eol=lf
 ml_system/auto/angle_trial.py text eol=lf
 benchmarks/system/auto/move_gate/** text eol=lf
 examples/auto/market-moves.json text eol=lf
+benchmarks/system/auto/literature_growth/** text eol=lf
+ml_system/auto/proceedings*.json text eol=lf

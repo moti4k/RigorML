@@ -13,6 +13,7 @@ from . import seal
 
 HERE = Path(__file__).parent
 INDEX = HERE / "proceedings.json"
+SUPPLEMENT = HERE / "proceedings_extra.json"
 BASE = "https://proceedings.mlr.press/"
 MAX_BYTES = 16_000_000
 STOP = set(
@@ -55,9 +56,7 @@ ALIASES = {
 
 def terms(text):
     text = unicodedata.normalize("NFKC", text).casefold()
-    return {
-        w for w in re.findall(r"[^\W_]+", text) if 1 < len(w) <= 70 and not w.isdigit()
-    } - STOP
+    return {w for w in re.findall(r"[^\W_]+", text) if 1 < len(w) <= 70 and not w.isdigit()} - STOP
 
 
 def volume(number, raw):
@@ -84,9 +83,7 @@ def volume(number, raw):
         rows[key] = sorted(terms(title))
     if not rows:
         raise ValueError("No paper records")
-    return dict(
-        raw=sha256(raw).hexdigest(), listed=len(blocks), indexed=len(rows), records=rows
-    )
+    return dict(raw=sha256(raw).hexdigest(), listed=len(blocks), indexed=len(rows), records=rows)
 
 
 def build(files):
@@ -97,8 +94,7 @@ def build(files):
         out["records"].update(v.pop("records"))
         out["volumes"][str(number)] = v
     return (
-        json.dumps(out, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-        + "\n"
+        json.dumps(out, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
     ).encode()
 
 
@@ -120,9 +116,7 @@ def local_trials(text, root=HERE.parents[1]):
             continue
         path = root / row["report"]
         if not path.is_file() or seal.sha(path) != row["sha256"]:
-            found.append(
-                dict(report=row["report"], via=hit, status="missing_or_changed")
-            )
+            found.append(dict(report=row["report"], via=hit, status="missing_or_changed"))
         else:
             found.append(dict(**row, via=hit, status="local_measurement"))
     return sorted(found, key=lambda r: (r["status"], -len(r["via"]), r["report"]))
@@ -191,33 +185,67 @@ class Frontier:
             matched=len(ranked),
             direct=[record(k, q) for k, _ in ranked[:limit]],
             suggested_terms=extra,
-            adjacent=[record(k, bridges) for k, _ in second if not self.rows[k] & q][
-                :limit
-            ],
+            adjacent=[record(k, bridges) for k, _ in second if not self.rows[k] & q][:limit],
         )
 
 
-def explore(text, limit=6, pivots=(), add=()):
+def fuse(*rankings):
+    """Equal reciprocal ranks. A repeated entry within one list gets one vote."""
+    totals = Counter()
+    for ranking in rankings:
+        for i, t in enumerate(dict.fromkeys(ranking), 1):
+            totals[t] += 1 / (10 + i)
+    return sorted(totals, key=lambda t: (-totals[t], t))
+
+
+def combined(base, more):
+    if set(base["volumes"]) & set(more["volumes"]) or set(base["records"]) & set(more["records"]):
+        raise ValueError("Overlapping publisher snapshots")
+    counts = Counter()
+    for key in more["records"]:
+        m = re.fullmatch(r"v([1-9][0-9]{0,4})/[a-zA-Z0-9_-]+", key)
+        if not m:
+            raise ValueError("Bad publisher key")
+        counts[m[1]] += 1
+    if dict(counts) != {k: v["indexed"] for k, v in more["volumes"].items()}:
+        raise ValueError("Incomplete supplement")
+    return {k: {**base[k], **more[k]} for k in ("records", "volumes")}
+
+
+def explore(text, limit=6, pivots=(), add=(), *, wide=False):
     doc = json.loads(INDEX.read_bytes())
+    base = doc
+    if wide:
+        more = json.loads(SUPPLEMENT.read_bytes())
+        doc = combined(base, more)
     for number in dict.fromkeys(add):
         if not re.fullmatch(r"[1-9][0-9]{0,4}", str(number)):
             raise ValueError("Require a numeric publisher volume")
         with urlopen(f"{BASE}v{number}/", timeout=20) as r:
             v = volume(number, r.read(MAX_BYTES + 1))
-        if (
-            str(number) in doc["volumes"]
-            and v["raw"] != doc["volumes"][str(number)]["raw"]
-        ):
-            raise ValueError(
-                "Publisher revision changed, compare snapshots before replacing it"
-            )
+        if str(number) in doc["volumes"] and v["raw"] != doc["volumes"][str(number)]["raw"]:
+            raise ValueError("Publisher revision changed, compare snapshots before replacing it")
         doc["records"].update(v.pop("records"))
         doc["volumes"][str(number)] = v
-    return dict(
+    wider = Frontier(doc["records"])
+    result = dict(
         index=seal.sha(INDEX),
         added={str(n): doc["volumes"][str(n)] for n in add},
-        **Frontier(doc["records"]).explore(text, limit, pivots),
+        **wider.explore(text, limit, pivots),
     )
+
+    if wide:
+        query = expanded(text)
+        for key in pivots:
+            query.update(doc["records"][key])
+        old = Frontier(base["records"])
+        original = old.suggest(old.rank(query, omit=pivots), query)
+        # Reuse the full lists for fusion even if a term lies below the first ten.
+        widened = wider.suggest(wider.rank(query, omit=pivots), query)
+        result["supplement"] = seal.sha(SUPPLEMENT)
+        result["core_suggestions"] = original[:10]
+        result["combined_suggestions"] = fuse(original, widened)[:10]
+    return result
 
 
 def bind(cmds):
@@ -230,6 +258,11 @@ def bind(cmds):
         "--history",
         action="store_true",
         help="Include prior benchmark results. Omit for independent attempts.",
+    )
+    p.add_argument(
+        "--wide",
+        action="store_true",
+        help="Include additional PMLR volumes and compare related terms against the core index",
     )
     p.add_argument("--pivot", action="append", default=[])
     p.add_argument("--limit", type=int, default=6)
@@ -248,14 +281,13 @@ def bind(cmds):
 
 
 def main(a):
-    result = explore(a.query, a.limit, a.pivot, a.add_volume)
+    result = explore(a.query, a.limit, a.pivot, a.add_volume, wide=a.wide)
     if a.history:
         result["previous_trials"] = local_trials(a.query)
     if a.public_topic:
         from .inquiry import lookup
 
         result["open"] = {
-            topic: lookup(topic, limit=min(a.limit, 20))
-            for topic in dict.fromkeys(a.public_topic)
+            topic: lookup(topic, limit=min(a.limit, 20)) for topic in dict.fromkeys(a.public_topic)
         }
     print(json.dumps(result, ensure_ascii=False, indent=2))

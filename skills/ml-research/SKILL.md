@@ -22,6 +22,8 @@ Read the coverage and field availability notes before interpreting a [diagnostic
 
 ## Retrieve a mechanism from an observation
 
+Try `python -m rigorml auto frontier "local observation" --wide` when the initial terms miss a field. Compare unique leads in the small and large banks. Inspect agreement between versions of a paper before counting corroboration. A shared title can flag a revision. A difference in titles cannot prove independent evidence. [Measured limits of combining search results](../../benchmarks/system/auto/literature_growth/README.md).
+
 In the research branch, describe the observation, paraphrase it in terms of its cause and try a different domain with the same constraint. Use [semantic retrieval](../../benchmarks/system/SEMANTIC.md) with all held-out origins excluded. Check what each source actually measured and which assumption may fail here. Inspect linked code sites when allowed. Treat an unverified edge as a lead. If the results disagree, derive a discriminating experiment. Keep these notes out of the independent branch until both proposals are sealed.
 
 For a reader who should form an independent interpretation, use `python -m rigorml ideas evidence "task" --exclude FAMILY --json`. This packet omits priority scores, proposed tests and author rankings. Check the original passage for failed attempts and scope. Seal the reader's proposed mechanism before revealing the [ranked queue](../../benchmarks/system/IDEAS.md).

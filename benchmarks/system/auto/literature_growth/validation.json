@@ -1,0 +1,4380 @@
+{
+  "algorithm": "98ea6595a6e37e6c3dbfea6b9e7a57a5cc9fa7454359cacc48c79e50714493c7",
+  "core": "f87187ae8a6c6e4a7d9d9498fb2c34734e0ff16e553d7668d47b330f3f4face3",
+  "decision": {
+    "down": 2,
+    "passed": false,
+    "pooled": {
+      "core": {
+        "hits": 144,
+        "mrr": 0.11078245204012076,
+        "n": 815
+      },
+      "fused": {
+        "hits": 176,
+        "mrr": 0.12379929886064855,
+        "n": 815
+      },
+      "wide": {
+        "hits": 152,
+        "mrr": 0.1249858798325056,
+        "n": 815
+      }
+    },
+    "ties": 1,
+    "up": 5,
+    "worst": -0.021276595744680854
+  },
+  "extra": "363918eb084aeb20ce2bd5d2df8b0dd5cba7173b04bf61974234597f654a7341",
+  "plan": "2483fc1d5f178af3ded60471d0a45e5d3044ac784157c15e72384e7977093881",
+  "reference": "d6475844c3f42ba4f72bf3ef89b6a78f4f22fcfc7842fb20bbd853457f8bd9a3",
+  "seconds": {
+    "cpu": 1.5080019999999996,
+    "queries": {
+      "core": 0.35543100000000105,
+      "fused": 0.02324700000000074,
+      "wide": 1.0788219999999993
+    }
+  },
+  "volumes": {
+    "172": {
+      "eligible": 92,
+      "population": 98,
+      "ranks": {
+        "v172/ali22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/amiranashvili22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/asad22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/azad22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/bakker22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/bartels22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/belharbi22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/bergner22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/berman22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/bieder22a": {
+          "core": 1,
+          "fused": 2,
+          "wide": 0
+        },
+        "v172/bigalke22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/camarasa22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/carvalho22a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v172/chaitanya22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/costa22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/craley22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/dahan22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/deng22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/denzinger22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/desai22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/dmitrenko22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/dmitrenko22b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/durso-finley22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/fuchs22a": {
+          "core": 0,
+          "fused": 3,
+          "wide": 1
+        },
+        "v172/godson22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/gotkowski22a": {
+          "core": 0,
+          "fused": 8,
+          "wide": 4
+        },
+        "v172/graham22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/he22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/he22b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/horstmann22a": {
+          "core": 6,
+          "fused": 8,
+          "wide": 0
+        },
+        "v172/hosseinzadeh-taher22a": {
+          "core": 0,
+          "fused": 7,
+          "wide": 1
+        },
+        "v172/hu22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/huang22a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 8
+        },
+        "v172/huang22b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/joshi22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/kan22a": {
+          "core": 9,
+          "fused": 10,
+          "wide": 0
+        },
+        "v172/kanter22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/kascenas22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/kim22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/klein22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/knopp22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/koch22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/kock22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/leyendecker22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/lin22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/liu22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/luo22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/luo22b": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v172/lyon22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/ma22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/mahapatra22a": {
+          "core": 1,
+          "fused": 3,
+          "wide": 0
+        },
+        "v172/maleki22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/malkiel22a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v172/meissen22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/oreiller22a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 0
+        },
+        "v172/pina22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/rabbani22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/redekop22a": {
+          "core": 0,
+          "fused": 4,
+          "wide": 3
+        },
+        "v172/roy22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/saeed22a": {
+          "core": 0,
+          "fused": 6,
+          "wide": 3
+        },
+        "v172/samanta22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/schroeter22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/shahin22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/shang22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/shanmugalingam22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/sheikh22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/siegismund22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/simko22a": {
+          "core": 0,
+          "fused": 6,
+          "wide": 2
+        },
+        "v172/singla22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/sobirov22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/sun22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/susmelj22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/tomar22a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v172/tomasini22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/vadineanu22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/vasylechko-didenko22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/vodenicharski22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/vrabac22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/wagner22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/wang22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/wolleb22a": {
+          "core": 10,
+          "fused": 5,
+          "wide": 0
+        },
+        "v172/wolterink22a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v172/woo22a": {
+          "core": 4,
+          "fused": 3,
+          "wide": 8
+        },
+        "v172/wu22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/xin22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/xu22a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v172/yang22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/yao22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/yeaton22a": {
+          "core": 0,
+          "fused": 3,
+          "wide": 1
+        },
+        "v172/yu22a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v172/zhu22a": {
+          "core": 1,
+          "fused": 2,
+          "wide": 0
+        },
+        "v172/zhu22b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        }
+      },
+      "sample": 98,
+      "scores": {
+        "core": {
+          "hits": 15,
+          "losses": 0,
+          "mrr": 0.11551932367149759,
+          "rate": 0.16304347826086957,
+          "ties": 92,
+          "wins": 0
+        },
+        "fused": {
+          "hits": 22,
+          "losses": 0,
+          "mrr": 0.1261904761904762,
+          "rate": 0.2391304347826087,
+          "ties": 85,
+          "wins": 7
+        },
+        "wide": {
+          "hits": 15,
+          "losses": 7,
+          "mrr": 0.11594202898550723,
+          "rate": 0.16304347826086957,
+          "ties": 78,
+          "wins": 7
+        }
+      }
+    },
+    "195": {
+      "eligible": 164,
+      "population": 169,
+      "ranks": {
+        "v195/abbe23a": {
+          "core": 3,
+          "fused": 7,
+          "wide": 0
+        },
+        "v195/aden-ali23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/agarwal23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/agarwal23b": {
+          "core": 8,
+          "fused": 8,
+          "wide": 0
+        },
+        "v195/agarwal23c": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/agarwal23d": {
+          "core": 2,
+          "fused": 3,
+          "wide": 0
+        },
+        "v195/al-marjani23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/allen-zhu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/altschuler23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/ardeshir23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/arnaboldi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/arpino23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/asi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/assos23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/awasthi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/bairaktari23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/bao23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/bassily23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 2
+        },
+        "v195/bennett23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/bennett23b": {
+          "core": 4,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/blanca23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/blanchard23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/block23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/block23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/bosch23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/bousquet23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 2
+        },
+        "v195/bresler23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/brown23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/brunel23a": {
+          "core": 2,
+          "fused": 4,
+          "wide": 0
+        },
+        "v195/buhai23a": {
+          "core": 0,
+          "fused": 9,
+          "wide": 0
+        },
+        "v195/cao23a": {
+          "core": 4,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/cesa-bianchi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/chae23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/chakraborty23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/charikar23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/chen23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/chowdhury23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/cohen23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/criscitiello23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/criscitiello23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/cui23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/dann23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/das23a": {
+          "core": 4,
+          "fused": 5,
+          "wide": 10
+        },
+        "v195/das23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/daskalakis23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/daskalakis23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 10
+        },
+        "v195/degenne23a": {
+          "core": 3,
+          "fused": 8,
+          "wide": 0
+        },
+        "v195/delle-rose23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/derezinski23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/descours23a": {
+          "core": 1,
+          "fused": 3,
+          "wide": 0
+        },
+        "v195/dhawan23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/diakonikolas23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/diakonikolas23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/diakonikolas23c": {
+          "core": 10,
+          "fused": 3,
+          "wide": 1
+        },
+        "v195/diakonikolas23d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/diakonikolas23e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/dong23a": {
+          "core": 5,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/dwork23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/fan23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/fan23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/faw23a": {
+          "core": 6,
+          "fused": 5,
+          "wide": 8
+        },
+        "v195/fawzi23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 2
+        },
+        "v195/fikioris23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/filmus23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/foster23a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 4
+        },
+        "v195/foster23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/foster23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/frei23a": {
+          "core": 7,
+          "fused": 7,
+          "wide": 6
+        },
+        "v195/gamarnik23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/ganesh23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/garber23a": {
+          "core": 2,
+          "fused": 2,
+          "wide": 2
+        },
+        "v195/gaudio23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/gerber23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/giannou23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/gopi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/greco23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/gu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/gu23b": {
+          "core": 1,
+          "fused": 2,
+          "wide": 3
+        },
+        "v195/guan23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/gupta23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/hanna23a": {
+          "core": 4,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/hanneke23a": {
+          "core": 6,
+          "fused": 5,
+          "wide": 6
+        },
+        "v195/hanneke23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/hanneke23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/hanneke23d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/hartline23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/he23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/hoeven23a": {
+          "core": 0,
+          "fused": 7,
+          "wide": 0
+        },
+        "v195/hollender23a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/hu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/hua23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/huang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/issa23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/ito23a": {
+          "core": 7,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/jana23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/jang23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/jia23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/jiang23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/jin23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/jordan23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/kandiros23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/kane23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/kelner23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/kleinberg23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/kong23a": {
+          "core": 2,
+          "fused": 2,
+          "wide": 2
+        },
+        "v195/kook23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/kuditipudi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/larsen23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/lattimore23a": {
+          "core": 7,
+          "fused": 8,
+          "wide": 0
+        },
+        "v195/lattimore23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/lei23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/li23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/li23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/liu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/liu23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/liu23c": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v195/liu23d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/mahajan23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/mangoubi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/manoj23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/mao23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 5
+        },
+        "v195/martinez-rubio23a": {
+          "core": 4,
+          "fused": 4,
+          "wide": 4
+        },
+        "v195/martinez-rubio23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/mhammedi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/minsker23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/moran23a": {
+          "core": 2,
+          "fused": 2,
+          "wide": 3
+        },
+        "v195/mossel23a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 3
+        },
+        "v195/mourtada23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/mousavi-hosseini23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/muthukumar23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/mutreja23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/novikov23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/parulekar23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/pensia23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/pillaud-vivien23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/potechin23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/puchkin23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/reid23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/sachs23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/schechtman23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/shirani-faradonbeh23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/simchowitz23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/soltanolkotabi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/tai23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/tiegel23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/vladarean23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/wagenmaker23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/wan23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/wang23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 3
+        },
+        "v195/wang23b": {
+          "core": 2,
+          "fused": 2,
+          "wide": 2
+        },
+        "v195/wang23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/warmuth23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/wu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/wu23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/xu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/you23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/yuan23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/yue23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/yue23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/zhang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/zhang23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/zhao23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/zhao23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v195/zhou23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 2
+        }
+      },
+      "sample": 169,
+      "scores": {
+        "core": {
+          "hits": 44,
+          "losses": 0,
+          "mrr": 0.16831445993031358,
+          "rate": 0.2682926829268293,
+          "ties": 164,
+          "wins": 0
+        },
+        "fused": {
+          "hits": 42,
+          "losses": 4,
+          "mrr": 0.16777245451025938,
+          "rate": 0.25609756097560976,
+          "ties": 158,
+          "wins": 2
+        },
+        "wide": {
+          "hits": 35,
+          "losses": 11,
+          "mrr": 0.1353150406504065,
+          "rate": 0.21341463414634146,
+          "ties": 151,
+          "wins": 2
+        }
+      }
+    },
+    "209": {
+      "eligible": 30,
+      "population": 34,
+      "ranks": {
+        "v209/chen23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/chen23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/cina23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/deznabi23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v209/eric23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/hardy23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/hwang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/jeanselme23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/ji23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/jin23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/kim23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 2
+        },
+        "v209/la-cava23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/lee23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v209/liu23a": {
+          "core": 2,
+          "fused": 2,
+          "wide": 1
+        },
+        "v209/manoel23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/matton23a": {
+          "core": 7,
+          "fused": 4,
+          "wide": 2
+        },
+        "v209/merrill23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/merrill23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/pillai23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/rubin-falcone23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/tang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/tang23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/tjandra23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/vodrahalli23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/wu23a": {
+          "core": 4,
+          "fused": 1,
+          "wide": 1
+        },
+        "v209/wu23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/xu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/yang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/yoshida23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v209/zhou23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        }
+      },
+      "sample": 34,
+      "scores": {
+        "core": {
+          "hits": 5,
+          "losses": 0,
+          "mrr": 0.09642857142857143,
+          "rate": 0.16666666666666666,
+          "ties": 30,
+          "wins": 0
+        },
+        "fused": {
+          "hits": 5,
+          "losses": 0,
+          "mrr": 0.125,
+          "rate": 0.16666666666666666,
+          "ties": 30,
+          "wins": 0
+        },
+        "wide": {
+          "hits": 6,
+          "losses": 0,
+          "mrr": 0.16666666666666666,
+          "rate": 0.2,
+          "ties": 29,
+          "wins": 1
+        }
+      }
+    },
+    "211": {
+      "eligible": 109,
+      "population": 114,
+      "ranks": {
+        "v211/aasi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/achterhold23a": {
+          "core": 0,
+          "fused": 8,
+          "wide": 3
+        },
+        "v211/ahn23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/akella23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/akgun23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/aljalbout23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/aydin23a": {
+          "core": 0,
+          "fused": 7,
+          "wide": 3
+        },
+        "v211/banse23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/beckers23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/berger23a": {
+          "core": 3,
+          "fused": 5,
+          "wide": 0
+        },
+        "v211/bhan23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/campanaro23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/castaneda23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/char23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/chee23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/chen23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/chen23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/cheng23a": {
+          "core": 0,
+          "fused": 8,
+          "wide": 2
+        },
+        "v211/cheng23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/comas23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/conger23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/cui23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/cui23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/cui23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/dai23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/deglurkar23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/delecki23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/devonport23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/dey23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/ding23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/dixit23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/dolan23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/duan23a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v211/duruisseaux23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/elamvazhuthi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/enders23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v211/entesari23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/farahmandi23a": {
+          "core": 2,
+          "fused": 6,
+          "wide": 0
+        },
+        "v211/ghosh23a": {
+          "core": 2,
+          "fused": 3,
+          "wide": 9
+        },
+        "v211/goel23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/gradu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/griffioen23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/guanchun23a": {
+          "core": 0,
+          "fused": 7,
+          "wide": 1
+        },
+        "v211/guo23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/gurumurthy23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v211/gurumurthy23b": {
+          "core": 1,
+          "fused": 1,
+          "wide": 2
+        },
+        "v211/hadlaczky23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/han23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/hatch23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/hsu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/hutchinson23a": {
+          "core": 3,
+          "fused": 6,
+          "wide": 0
+        },
+        "v211/jafarpour23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/ji23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/jiang23a": {
+          "core": 0,
+          "fused": 4,
+          "wide": 1
+        },
+        "v211/kayalibay23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/kesper23a": {
+          "core": 0,
+          "fused": 4,
+          "wide": 1
+        },
+        "v211/khadiv23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/khodayi-mehr23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/kokolakis23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/le23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/leeman23a": {
+          "core": 0,
+          "fused": 8,
+          "wide": 3
+        },
+        "v211/li23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/liu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/long23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/ma23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/meng23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/miao23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/min23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/mitra23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/murthy23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/muthirayan23a": {
+          "core": 4,
+          "fused": 3,
+          "wide": 6
+        },
+        "v211/naeem23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/naeem23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/neary23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/nimara23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/pagare23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v211/pan23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/pauli23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v211/pilipovsky23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/ramesh23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v211/rani23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/ren23a": {
+          "core": 0,
+          "fused": 3,
+          "wide": 1
+        },
+        "v211/rickenbach23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/russo23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/sabau23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/salam23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/sambharya23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/sel23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/sridhar23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/sun23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/tabas23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/tan23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 3
+        },
+        "v211/tankasala23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/tian23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/veeravalli23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/wang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/wang23b": {
+          "core": 0,
+          "fused": 10,
+          "wide": 5
+        },
+        "v211/wang23c": {
+          "core": 3,
+          "fused": 1,
+          "wide": 2
+        },
+        "v211/wang23d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/wood23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/yang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 8
+        },
+        "v211/yang23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/zhang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/zhang23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/zhang23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/zhang23d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/zhao23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/zhong23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v211/zhou23a": {
+          "core": 1,
+          "fused": 3,
+          "wide": 0
+        }
+      },
+      "sample": 114,
+      "scores": {
+        "core": {
+          "hits": 15,
+          "losses": 0,
+          "mrr": 0.09862385321100918,
+          "rate": 0.13761467889908258,
+          "ties": 109,
+          "wins": 0
+        },
+        "fused": {
+          "hits": 24,
+          "losses": 0,
+          "mrr": 0.11126037570991698,
+          "rate": 0.22018348623853212,
+          "ties": 100,
+          "wins": 9
+        },
+        "wide": {
+          "hits": 21,
+          "losses": 4,
+          "mrr": 0.1232670744138634,
+          "rate": 0.1926605504587156,
+          "ties": 95,
+          "wins": 10
+        }
+      }
+    },
+    "213": {
+      "eligible": 35,
+      "population": 39,
+      "ranks": {
+        "v213/balashankar23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/castri23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/cussens23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/diepen23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/figueiredo23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/fujiwara23a": {
+          "core": 3,
+          "fused": 3,
+          "wide": 0
+        },
+        "v213/goffrier23a": {
+          "core": 4,
+          "fused": 4,
+          "wide": 5
+        },
+        "v213/gordon23a": {
+          "core": 4,
+          "fused": 3,
+          "wide": 10
+        },
+        "v213/gupta23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/gupta23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/howard23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/huang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/hwang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/jerzak23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/liu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/lopez23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/luttermann23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/massidda23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/mogensen23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/montagna23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/montagna23b": {
+          "core": 0,
+          "fused": 5,
+          "wide": 2
+        },
+        "v213/niemiro23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/padh23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v213/pena23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/sauter23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/shou23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/strobl23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/strobl23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/tangemann23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/umrawal23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/yu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/zeitler23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/zennaro23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v213/zhang23a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v213/zou23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        }
+      },
+      "sample": 39,
+      "scores": {
+        "core": {
+          "hits": 5,
+          "losses": 0,
+          "mrr": 0.06666666666666667,
+          "rate": 0.14285714285714285,
+          "ties": 35,
+          "wins": 0
+        },
+        "fused": {
+          "hits": 6,
+          "losses": 0,
+          "mrr": 0.08904761904761904,
+          "rate": 0.17142857142857143,
+          "ties": 34,
+          "wins": 1
+        },
+        "wide": {
+          "hits": 5,
+          "losses": 1,
+          "mrr": 0.08,
+          "rate": 0.14285714285714285,
+          "ties": 33,
+          "wins": 1
+        }
+      }
+    },
+    "216": {
+      "eligible": 232,
+      "population": 243,
+      "ranks": {
+        "v216/abu-el-haija23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/adamczyk23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/agarwal23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/aloui23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/andrade23a": {
+          "core": 1,
+          "fused": 2,
+          "wide": 2
+        },
+        "v216/ao23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/arora23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/arriojas23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/banerjee23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 2
+        },
+        "v216/bang23a": {
+          "core": 0,
+          "fused": 7,
+          "wide": 5
+        },
+        "v216/bauvin23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/benavoli23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/berenbrink23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/bhattacharjee23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/bieri23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/bitzer23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/boeken23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/bondugula23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/bounia23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/boyd23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/cao23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/cao23b": {
+          "core": 4,
+          "fused": 8,
+          "wide": 0
+        },
+        "v216/chakraborty23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/chandrasekaran23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/chen23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/chen23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/chen23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/chen23d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/chen23e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/chen23f": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/chen23g": {
+          "core": 2,
+          "fused": 4,
+          "wide": 0
+        },
+        "v216/cheng23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/choo23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 7
+        },
+        "v216/chowdhury23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/cisneros-velarde23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/claassen23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 3
+        },
+        "v216/clarte23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/collins23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/cui23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/cutkosky23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/dadvar23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/dai23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/das23a": {
+          "core": 3,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/das23b": {
+          "core": 4,
+          "fused": 3,
+          "wide": 0
+        },
+        "v216/de-smet23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/donnat23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/el-laham23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/fan23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/fan23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/fathullah23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/foldager23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/ganesh23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/gao23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/garg23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/garg23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/geng23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/ghalebikesabi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/gharari23a": {
+          "core": 7,
+          "fused": 3,
+          "wide": 2
+        },
+        "v216/ghosh23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/glaser23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/glazunov23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/goan23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/gorji23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/gou23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/gudovskiy23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/gultchin23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/gunther23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/guo23a": {
+          "core": 2,
+          "fused": 4,
+          "wide": 0
+        },
+        "v216/han23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/harviainen23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/harviainen23b": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/hasan23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/he23a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/he23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/hochsprung23a": {
+          "core": 0,
+          "fused": 3,
+          "wide": 1
+        },
+        "v216/hu23a": {
+          "core": 1,
+          "fused": 6,
+          "wide": 0
+        },
+        "v216/huang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/huang23b": {
+          "core": 4,
+          "fused": 3,
+          "wide": 3
+        },
+        "v216/jafarnia-jahromi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/jahn23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/jansen23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/jeong23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/jia23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/jia23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/jiang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/jiang23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/kalinke23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/kaltenpoth23a": {
+          "core": 2,
+          "fused": 4,
+          "wide": 0
+        },
+        "v216/kang23a": {
+          "core": 3,
+          "fused": 2,
+          "wide": 1
+        },
+        "v216/karimi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/karine23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/kim23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/kim23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/kivva23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/kladny23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/ko23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/kong23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/koprulu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/koprulu23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/kreacic23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/kulkarni23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/lalitha23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/lanners23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/laousy23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/lee23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/leemann23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/li23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/li23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/li23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/li23d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/lippe23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/liu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/liu23b": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/liu23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/losalka23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/luo23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/ma23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/ma23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/malinovsky23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/margossian23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/marmarelis23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/matsubara23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/mazaheri23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/mei23a": {
+          "core": 2,
+          "fused": 2,
+          "wide": 6
+        },
+        "v216/metelli23a": {
+          "core": 1,
+          "fused": 6,
+          "wide": 0
+        },
+        "v216/meyer23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/mohseni23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/morrill23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/nabi23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/nadagouda23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/nagorko23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/narayana23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/nguyen23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/nguyen23b": {
+          "core": 0,
+          "fused": 7,
+          "wide": 2
+        },
+        "v216/nguyen23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/nie23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/ober23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/oesterheld23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/opolka23a": {
+          "core": 0,
+          "fused": 9,
+          "wide": 5
+        },
+        "v216/osband23a": {
+          "core": 0,
+          "fused": 5,
+          "wide": 0
+        },
+        "v216/osselin23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 8
+        },
+        "v216/ott23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/padmanabhan23a": {
+          "core": 0,
+          "fused": 3,
+          "wide": 7
+        },
+        "v216/pan23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/pandeva23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/peng23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/pezeshki23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/piwek23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/purcell23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/radev23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/rangnekar23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/ratnayaka23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/reeb23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/richardson23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/ridderbusch23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/rodemann23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/rothfuss23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/rotman23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/sale23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/samplawski23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/sankararaman23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/sawarni23a": {
+          "core": 2,
+          "fused": 5,
+          "wide": 0
+        },
+        "v216/schmid23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/schur23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/seddik23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/seo23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/shahin-shamsabadi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/shankar23a": {
+          "core": 4,
+          "fused": 4,
+          "wide": 4
+        },
+        "v216/sharma23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/sharma23b": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/sharma23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/shekhar23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/shi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/shi23b": {
+          "core": 5,
+          "fused": 3,
+          "wide": 0
+        },
+        "v216/sidheekh23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/skalse23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/somnath23a": {
+          "core": 8,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/song23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/song23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/su23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/su23b": {
+          "core": 3,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/sun23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/sun23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/szyc23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/tailor23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/tan23a": {
+          "core": 0,
+          "fused": 4,
+          "wide": 1
+        },
+        "v216/tang23a": {
+          "core": 5,
+          "fused": 8,
+          "wide": 0
+        },
+        "v216/tarzanagh23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/thangarasa23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/tucker23a": {
+          "core": 8,
+          "fused": 2,
+          "wide": 1
+        },
+        "v216/ventola23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 3
+        },
+        "v216/vijayan23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/wald23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/wang23a": {
+          "core": 10,
+          "fused": 2,
+          "wide": 1
+        },
+        "v216/wang23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/wang23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/wang23d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/wang23e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/wang23f": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/wang23g": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/wibisono23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/wimmer23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/wu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/wu23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/wu23c": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/xiao23a": {
+          "core": 1,
+          "fused": 3,
+          "wide": 10
+        },
+        "v216/xie23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/xu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/xu23b": {
+          "core": 0,
+          "fused": 4,
+          "wide": 1
+        },
+        "v216/xu23c": {
+          "core": 0,
+          "fused": 4,
+          "wide": 2
+        },
+        "v216/yang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/yang23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/yang23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/yang23d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/ye23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/yi23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/you23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 4
+        },
+        "v216/yu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/zhang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/zhang23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/zhang23c": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v216/zhang23d": {
+          "core": 1,
+          "fused": 2,
+          "wide": 2
+        },
+        "v216/zhang23e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/zhao23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/zhao23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/zheng23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/zhou23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/zhou23b": {
+          "core": 4,
+          "fused": 5,
+          "wide": 0
+        },
+        "v216/zhu23a": {
+          "core": 0,
+          "fused": 6,
+          "wide": 10
+        },
+        "v216/zhu23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/zou23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v216/zuo23a": {
+          "core": 7,
+          "fused": 5,
+          "wide": 4
+        }
+      },
+      "sample": 243,
+      "scores": {
+        "core": {
+          "hits": 42,
+          "losses": 0,
+          "mrr": 0.11761083743842364,
+          "rate": 0.1810344827586207,
+          "ties": 232,
+          "wins": 0
+        },
+        "fused": {
+          "hits": 51,
+          "losses": 1,
+          "mrr": 0.12081964969896003,
+          "rate": 0.21982758620689655,
+          "ties": 221,
+          "wins": 10
+        },
+        "wide": {
+          "hits": 43,
+          "losses": 12,
+          "mrr": 0.124686986863711,
+          "rate": 0.1853448275862069,
+          "ties": 207,
+          "wins": 13
+        }
+      }
+    },
+    "219": {
+      "eligible": 47,
+      "population": 48,
+      "ranks": {
+        "v219/adams23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/ayad23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/behrouz23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/calhas23a": {
+          "core": 0,
+          "fused": 7,
+          "wide": 2
+        },
+        "v219/cheng23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/compton23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/do23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/elhussein23a": {
+          "core": 6,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/fayyaz23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/ferdous23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/fresacher23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/gulamali23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/he23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/ho23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/huang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/isik23a": {
+          "core": 10,
+          "fused": 2,
+          "wide": 2
+        },
+        "v219/jeong23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/jiang23a": {
+          "core": 3,
+          "fused": 1,
+          "wide": 1
+        },
+        "v219/ketenci23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/khanna23a": {
+          "core": 9,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/labach23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v219/lee23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/movva23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/nakashima23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/naseer23a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v219/nolin-lapalme23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/otles23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/palepu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/patel23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/prince23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/ramprasad23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/ranjit23a": {
+          "core": 3,
+          "fused": 1,
+          "wide": 1
+        },
+        "v219/shen23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/singh23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/sumer23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/vaid23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/wadhwa23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/wang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/wang23b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/wang23c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/wharrie23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/wong23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/wu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/xia23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/xu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/zhang23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v219/zhu23a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        }
+      },
+      "sample": 48,
+      "scores": {
+        "core": {
+          "hits": 7,
+          "losses": 0,
+          "mrr": 0.06477541371158392,
+          "rate": 0.14893617021276595,
+          "ties": 47,
+          "wins": 0
+        },
+        "fused": {
+          "hits": 6,
+          "losses": 2,
+          "mrr": 0.0987841945288754,
+          "rate": 0.1276595744680851,
+          "ties": 44,
+          "wins": 1
+        },
+        "wide": {
+          "hits": 6,
+          "losses": 2,
+          "mrr": 0.10638297872340426,
+          "rate": 0.1276595744680851,
+          "ties": 44,
+          "wins": 1
+        }
+      }
+    },
+    "222": {
+      "eligible": 106,
+      "population": 113,
+      "ranks": {
+        "v222/ahmadi24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/ali24a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v222/alquabeh24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/anjani24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/ballout24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 8
+        },
+        "v222/baykal24a": {
+          "core": 6,
+          "fused": 2,
+          "wide": 2
+        },
+        "v222/begnardi24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/bekkemoen24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/bhatt24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/bian24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/bougie24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/cevikalp24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/demir24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/deng24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/deng24b": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v222/denkovski24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/ding24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/dong24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/dutta24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/fang24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/ghebriout24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/gu24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/haotian24a": {
+          "core": 0,
+          "fused": 6,
+          "wide": 3
+        },
+        "v222/henka24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/herdt24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/ho24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/hu24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/huang24a": {
+          "core": 0,
+          "fused": 9,
+          "wide": 1
+        },
+        "v222/huang24b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/iklassov24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/jha24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/ji24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/ji24b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/ji24c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/jiang24a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 3
+        },
+        "v222/jinka24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/ju24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/kessler24a": {
+          "core": 4,
+          "fused": 1,
+          "wide": 1
+        },
+        "v222/lee24a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v222/lee24b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/lemaire24a": {
+          "core": 0,
+          "fused": 7,
+          "wide": 2
+        },
+        "v222/li24a": {
+          "core": 6,
+          "fused": 2,
+          "wide": 1
+        },
+        "v222/li24c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/li24d": {
+          "core": 0,
+          "fused": 10,
+          "wide": 5
+        },
+        "v222/li24e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/liang24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/liu24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/liu24b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/liu24c": {
+          "core": 0,
+          "fused": 8,
+          "wide": 1
+        },
+        "v222/luo24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/ma24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/mascha24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/matsumoto24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/matsuoka24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/mulc24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/nagayasu24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/ngo24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/nguyen24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/ning24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/nioche24a": {
+          "core": 0,
+          "fused": 5,
+          "wide": 2
+        },
+        "v222/nomura24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/noskov24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/palakkadavath24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/pan24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/peng24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/pourshahrokhi24a": {
+          "core": 0,
+          "fused": 5,
+          "wide": 1
+        },
+        "v222/qin24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/rad24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/roth24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/saber24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/scafarto24a": {
+          "core": 0,
+          "fused": 2,
+          "wide": 2
+        },
+        "v222/shi24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/shin24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/singh24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/sreekar24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/sun24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/sun24b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/sun24c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/tan24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/tang24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/tiwari24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/truong24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/wang24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/wang24b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/wang24c": {
+          "core": 2,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/weilbach24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/wu24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/wu24b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/yamaguchi24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/yang24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/yao24a": {
+          "core": 6,
+          "fused": 7,
+          "wide": 10
+        },
+        "v222/yao24b": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v222/yazdani24a": {
+          "core": 0,
+          "fused": 6,
+          "wide": 2
+        },
+        "v222/yu24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/yuxin24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/zhai24a": {
+          "core": 0,
+          "fused": 4,
+          "wide": 4
+        },
+        "v222/zhang24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/zhang24b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/zhang24c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/zhang24d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/zhang24e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/zhao24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/zheng24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/zheng24b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/zhou24a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v222/zhuang24a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        }
+      },
+      "sample": 113,
+      "scores": {
+        "core": {
+          "hits": 11,
+          "losses": 0,
+          "mrr": 0.054245283018867926,
+          "rate": 0.10377358490566038,
+          "ties": 106,
+          "wins": 0
+        },
+        "fused": {
+          "hits": 20,
+          "losses": 1,
+          "mrr": 0.09533168613357292,
+          "rate": 0.18867924528301888,
+          "ties": 95,
+          "wins": 10
+        },
+        "wide": {
+          "hits": 21,
+          "losses": 1,
+          "mrr": 0.13058176100628932,
+          "rate": 0.19811320754716982,
+          "ties": 94,
+          "wins": 11
+        }
+      }
+    }
+  }
+}

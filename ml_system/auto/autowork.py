@@ -236,6 +236,20 @@ def audit(root, s, job, card, folder):
         lines += ["", "## Unreviewed public leads", ""]
         for source, r in action(root, s, "web").items():
             lines.append(f"- {source} · {r['status']} · {len(r['items'])} records")
+            duplicates = r.get("repeated_title_groups", [])
+            if duplicates:
+                lines.append(
+                    f"  - {len(duplicates)} repeated title group(s). Check versions before counting independent evidence."
+                )
+            if "expanded" in r:
+                other = r["expanded"]
+                if "coverage" in other:
+                    lines.append(
+                        f"  - Wider search · {len(other['direct'])} matches shown from {other['coverage']} titles. "
+                        "Compare both lists before following a lead."
+                    )
+                else:
+                    lines.append("  - Wider search unavailable. Inspect the core search separately.")
         lines += [
             "",
             f"[Metadata only](../{s['completed']['web']['directory']}/result.json). No external code executed.",

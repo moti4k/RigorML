@@ -1,0 +1,4343 @@
+{
+  "core": "f87187ae8a6c6e4a7d9d9498fb2c34734e0ff16e553d7668d47b330f3f4face3",
+  "decision": {
+    "fused": {
+      "qualifies_for_another_test": true,
+      "volumes_up": 4,
+      "worst": 0.013745704467353959
+    },
+    "wide": {
+      "qualifies_for_another_test": false,
+      "volumes_up": 1,
+      "worst": -0.04301075268817206
+    }
+  },
+  "engine": "a6e672cebaed86f0f44783eea853a424c09aa61852583a9e14fa746c436e4725",
+  "extra": "363918eb084aeb20ce2bd5d2df8b0dd5cba7173b04bf61974234597f654a7341",
+  "old": 10448,
+  "plan": "326ae371a22501694fd7831a018643972140c82d6bbe45457ab3753c190bcbed",
+  "seconds": {
+    "cpu": 1.3141340000000001,
+    "queries": {
+      "core": 0.3550559999999995,
+      "fused": 0.021933000000000563,
+      "wide": 0.7762219999999984
+    },
+    "wall": 1.316287542009377
+  },
+  "volumes": {
+    "300": {
+      "eligible": 289,
+      "population": 588,
+      "ranks": {
+        "v300/achour26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/ajarra26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/ali26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/aliakbarpour26b": {
+          "core": 4,
+          "fused": 2,
+          "wide": 3
+        },
+        "v300/alinejad26a": {
+          "core": 0,
+          "fused": 4,
+          "wide": 3
+        },
+        "v300/alipour-vaezi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/alkhouri26a": {
+          "core": 10,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/allaoui26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/amoukou26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/arbour26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/areces26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/arora26a": {
+          "core": 5,
+          "fused": 5,
+          "wide": 4
+        },
+        "v300/atbir26a": {
+          "core": 2,
+          "fused": 8,
+          "wide": 0
+        },
+        "v300/athanasakos26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/bandyapadhyay26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/barbera26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/bayer26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/behric26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/benz26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/bernal26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/bertholom26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/bjorkman26a": {
+          "core": 0,
+          "fused": 4,
+          "wide": 2
+        },
+        "v300/blanchet26a": {
+          "core": 5,
+          "fused": 7,
+          "wide": 0
+        },
+        "v300/blaser26a": {
+          "core": 4,
+          "fused": 2,
+          "wide": 1
+        },
+        "v300/bleile26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/blum26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/bondugula26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/bougiatiotis26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/bravo26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/buenfil26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/cai26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/cao26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/cao26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/chakrabarti26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/chakraborty26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/chakraborty26b": {
+          "core": 2,
+          "fused": 2,
+          "wide": 1
+        },
+        "v300/chen26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/chen26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/chen26d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/chen26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/chen26f": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/chen26h": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/chen26i": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/chernikova26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/chidambaram26a": {
+          "core": 2,
+          "fused": 2,
+          "wide": 2
+        },
+        "v300/choi26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/chung26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/clivio26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 3
+        },
+        "v300/cohen-karlik26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/cohen26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/cohen26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/corbett-davies26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/cortinovis26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/dall-antonia26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/das26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/dash26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/deb26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/deep26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/deng26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/di-gennaro26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/do26b": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/dube26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/el-ferchichi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/el-firdoussi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/erbani26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/erraji26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/errandonea26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/eshwar26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/even26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/exenberger26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/fan26c": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/fang26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/flores26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/frutos26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/fu26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/fuentes26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/fukuchi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/gangwar26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/gao26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/gao26c": {
+          "core": 3,
+          "fused": 4,
+          "wide": 9
+        },
+        "v300/gao26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/ge26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/gkolemis26a": {
+          "core": 0,
+          "fused": 4,
+          "wide": 1
+        },
+        "v300/gleich26a": {
+          "core": 4,
+          "fused": 2,
+          "wide": 5
+        },
+        "v300/golrezaei26a": {
+          "core": 8,
+          "fused": 9,
+          "wide": 0
+        },
+        "v300/gopakumar26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/greenhut26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 9
+        },
+        "v300/guilmeau26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 3
+        },
+        "v300/guo26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 6
+        },
+        "v300/gupta26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/hamilton26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/han26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/handina26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/hashimoto26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/hayase26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/hayase26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/he26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/he26d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/hegazy26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/hegazy26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/heidarizadeh26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/hirose26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/holt26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/holzmuller26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/hongrui26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/hosseinzadeh26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/huang26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/huynh26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/ijima26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/iommazzo26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/jain26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/jang26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/jiang26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/jung26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/kang26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/karagulyan26a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 2
+        },
+        "v300/karaman26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/karami26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/karlsson26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/karwowski26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/kenny26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/kerrigan26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/kerrigan26b": {
+          "core": 4,
+          "fused": 2,
+          "wide": 2
+        },
+        "v300/khalafi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/kim26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/kim26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/ko26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/kobeissi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/kobialka26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/kohli26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/kontogiannis26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/kumar26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/lamb26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/lau26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/lazic26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/lazzaro26a": {
+          "core": 6,
+          "fused": 7,
+          "wide": 0
+        },
+        "v300/lee26d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/lee26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/leong26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/li26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/li26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/li26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/li26f": {
+          "core": 0,
+          "fused": 0,
+          "wide": 2
+        },
+        "v300/li26i": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/liang26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/liao26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/lin26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/lin26b": {
+          "core": 6,
+          "fused": 10,
+          "wide": 0
+        },
+        "v300/lin26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/lin26e": {
+          "core": 4,
+          "fused": 7,
+          "wide": 0
+        },
+        "v300/lindback26a": {
+          "core": 0,
+          "fused": 9,
+          "wide": 8
+        },
+        "v300/liu26b": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/liu26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/long26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/luong26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/luyten26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/ma26a": {
+          "core": 3,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/maiti26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/martinez-rubio26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/masoumian26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/maurya26a": {
+          "core": 0,
+          "fused": 3,
+          "wide": 1
+        },
+        "v300/maymon26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/medyakov26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/melnychuk26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/meng26b": {
+          "core": 9,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/mhaisen26a": {
+          "core": 4,
+          "fused": 2,
+          "wide": 3
+        },
+        "v300/mielniczuk26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/migliorini26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/miyauchi26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/mohanty26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/mones26a": {
+          "core": 2,
+          "fused": 2,
+          "wide": 2
+        },
+        "v300/montreuil26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/montreuil26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/munoz26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/naderi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/nakis26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/navott26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/ngo26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/nguyen26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/nguyen26d": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/nguyen26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/nika26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/nwankwo26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/onoue26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/ordonez26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/oubari26a": {
+          "core": 0,
+          "fused": 4,
+          "wide": 2
+        },
+        "v300/ozkara26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/park26a": {
+          "core": 2,
+          "fused": 2,
+          "wide": 2
+        },
+        "v300/park26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/parnas26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/patel26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/pedramfar26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/pokojovy26a": {
+          "core": 1,
+          "fused": 3,
+          "wide": 0
+        },
+        "v300/purificato26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/qin26a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 2
+        },
+        "v300/ratigan26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/rho26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/riegler26a": {
+          "core": 3,
+          "fused": 3,
+          "wide": 3
+        },
+        "v300/robnik26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/saha26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/sakho26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/samaddar26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/sami26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/sanford26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/saratchandran26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/sarkar26a": {
+          "core": 9,
+          "fused": 3,
+          "wide": 1
+        },
+        "v300/sarkar26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/sarkar26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/sasaki26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/sato26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/sawaya26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/schkoda26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/schrodter26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/sevetlidis26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/shah26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/shahverdikondori26a": {
+          "core": 4,
+          "fused": 1,
+          "wide": 2
+        },
+        "v300/shen26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/shen26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/sheshukova26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/shi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/shi26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/silva26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/somerstep26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/song26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/song26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/song26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/squires26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/srikanth26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/stewart26a": {
+          "core": 2,
+          "fused": 5,
+          "wide": 0
+        },
+        "v300/straitouri26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/suhail26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/sun26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/taga26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/tailor26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/takakura26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/takanami26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/takhanov26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/tan26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 5
+        },
+        "v300/tang26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/tang26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/tang26d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/tansley26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/thielmann26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/tinio26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/tire26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/tohidian26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/topollai26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/tran26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/trojan26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/ukita26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/velasco26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/versini26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/vijaykeerthy26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/vlasenko26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/vo26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/vo26b": {
+          "core": 8,
+          "fused": 3,
+          "wide": 1
+        },
+        "v300/vossler26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/wagner26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/wang26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/wang26f": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v300/wegel26a": {
+          "core": 2,
+          "fused": 2,
+          "wide": 6
+        },
+        "v300/wei26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/wei26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/wen26a": {
+          "core": 3,
+          "fused": 10,
+          "wide": 0
+        },
+        "v300/wenliang26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/xu26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/xu26d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/xu26f": {
+          "core": 3,
+          "fused": 3,
+          "wide": 3
+        },
+        "v300/yadav26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/yang26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/yehya26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/you26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/yu26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/yuan26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/zellinger26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/zenati26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/zeng26a": {
+          "core": 4,
+          "fused": 10,
+          "wide": 0
+        },
+        "v300/zhang26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/zhang26d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/zhang26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/zhang26f": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/zheng26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/zheng26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/zhou26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/zhou26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/zhu26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v300/zimerman26a": {
+          "core": 5,
+          "fused": 8,
+          "wide": 0
+        },
+        "v300/zisman26a": {
+          "core": 4,
+          "fused": 8,
+          "wide": 0
+        },
+        "v300/zou26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        }
+      },
+      "sample": 300,
+      "scores": {
+        "core": {
+          "hits": 52,
+          "losses": 0,
+          "mrr": 0.10007689350249903,
+          "rate": 0.17993079584775087,
+          "ties": 289,
+          "wins": 0
+        },
+        "fused": {
+          "hits": 56,
+          "losses": 2,
+          "mrr": 0.11064288460482233,
+          "rate": 0.19377162629757785,
+          "ties": 281,
+          "wins": 6
+        },
+        "wide": {
+          "hits": 49,
+          "losses": 14,
+          "mrr": 0.11302383698577471,
+          "rate": 0.1695501730103806,
+          "ties": 264,
+          "wins": 11
+        }
+      }
+    },
+    "306": {
+      "eligible": 291,
+      "population": 6552,
+      "ranks": {
+        "v306/abbas26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/altintas26a": {
+          "core": 5,
+          "fused": 4,
+          "wide": 8
+        },
+        "v306/angell26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ann26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/arike26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/arno26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/arpit26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/bacarreza26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/bado26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/baek26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/bakhtiarifard26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/baldo26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/bali26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/banayeeanzade26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/beck26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/belouadah26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/bleistein26a": {
+          "core": 10,
+          "fused": 2,
+          "wide": 2
+        },
+        "v306/blin26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/bohacek26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/boncoraglio26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/bornstein26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/brady26a": {
+          "core": 2,
+          "fused": 2,
+          "wide": 1
+        },
+        "v306/bruno26a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/buzeta26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/cai26b": {
+          "core": 3,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/cameron26a": {
+          "core": 2,
+          "fused": 2,
+          "wide": 2
+        },
+        "v306/cha26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/chae26b": {
+          "core": 3,
+          "fused": 2,
+          "wide": 2
+        },
+        "v306/chan26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/chang26d": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/chen26af": {
+          "core": 2,
+          "fused": 2,
+          "wide": 1
+        },
+        "v306/chen26da": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/chen26dq": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/chen26et": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/chen26fb": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/chen26fz": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/chen26gp": {
+          "core": 0,
+          "fused": 4,
+          "wide": 2
+        },
+        "v306/chen26gu": {
+          "core": 4,
+          "fused": 4,
+          "wide": 5
+        },
+        "v306/chen26z": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/cheng26d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/chi26d": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/cho26d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/choi26l": {
+          "core": 5,
+          "fused": 4,
+          "wide": 4
+        },
+        "v306/chung26c": {
+          "core": 0,
+          "fused": 4,
+          "wide": 2
+        },
+        "v306/clarkson26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/croissant26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/cui26l": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/dai26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/das26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/demir26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/deng26o": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/deng26x": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ding26j": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ding26l": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ding26q": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ding26t": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/diwan26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/dogani26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/doo26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/drago26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/du26f": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/du26k": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/du26t": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/du26u": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/eichin26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/erickson26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/fang26f": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/fang26t": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/feng26b": {
+          "core": 2,
+          "fused": 6,
+          "wide": 0
+        },
+        "v306/feng26u": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/feng26w": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/feng26y": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/feoktistov26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/frauen26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/fu26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/fu26g": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/fukazawa26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/gao26ab": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/gao26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/gatmiry26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ghaffari26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/guan26g": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/gundlach26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/guo26ag": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/guo26ah": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/guo26d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/guo26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/guo26p": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/gupta26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/habashy26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/han26d": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/he26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/he26i": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/hogsgaard26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/hong26j": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/hsu26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/hu26aw": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/hu26v": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/huang26an": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/huang26ar": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/huang26as": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/huang26bd": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/huang26bk": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/huang26bu": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/huang26cd": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/huang26o": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/huang26s": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ivanovic26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ivry26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/jia26i": {
+          "core": 0,
+          "fused": 0,
+          "wide": 8
+        },
+        "v306/jia26k": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/jiang26ab": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/jiang26r": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/jiao26f": {
+          "core": 2,
+          "fused": 4,
+          "wide": 0
+        },
+        "v306/jin26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/jin26h": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/jo26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/johari26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/jovanovic26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/jung26g": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/kang26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/kang26e": {
+          "core": 1,
+          "fused": 1,
+          "wide": 2
+        },
+        "v306/kao26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/karkada26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/khelifa26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/kim26ak": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/kim26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/kim26bm": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/koeppe26a": {
+          "core": 6,
+          "fused": 7,
+          "wide": 10
+        },
+        "v306/lai26e": {
+          "core": 4,
+          "fused": 4,
+          "wide": 5
+        },
+        "v306/lederer26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/lee26ap": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/li26an": {
+          "core": 2,
+          "fused": 2,
+          "wide": 2
+        },
+        "v306/li26ar": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/li26bo": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/li26ch": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/li26dm": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/li26em": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/li26gc": {
+          "core": 9,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/li26gt": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/li26ho": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/li26hw": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/li26ie": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/li26ig": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/lian26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/liang26i": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/lin26aj": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/liu26ah": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/liu26bj": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/liu26bt": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/liu26bz": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/liu26eg": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/liu26f": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/liu26fn": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/liu26fo": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/liu26fp": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/liu26gb": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/lu26an": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/luo26ai": {
+          "core": 2,
+          "fused": 6,
+          "wide": 0
+        },
+        "v306/lyu26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ma26ah": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ma26ai": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ma26j": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/ma26o": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ma26s": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/malladi26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 3
+        },
+        "v306/mancoridis26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/mao26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/marchetti26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/marone26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/martens26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/mehrpanah26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/mendes26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/mguni26a": {
+          "core": 0,
+          "fused": 6,
+          "wide": 5
+        },
+        "v306/mi26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/miao26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/natarajan26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/nguyen26o": {
+          "core": 0,
+          "fused": 4,
+          "wide": 3
+        },
+        "v306/nguyen26v": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/nurko26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/oko26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ouyang26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/pakman26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/park26z": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/penaloza26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/piskorz26a": {
+          "core": 0,
+          "fused": 9,
+          "wide": 10
+        },
+        "v306/putzky26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/qin26f": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/qiu26m": {
+          "core": 2,
+          "fused": 2,
+          "wide": 2
+        },
+        "v306/qiu26v": {
+          "core": 3,
+          "fused": 6,
+          "wide": 0
+        },
+        "v306/ran26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/real26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ren26r": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/rosseau26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/rubinstein26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ruhling-cachay26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/saegert26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/samanta26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/schulze-buschoff26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/seely26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/serov26a": {
+          "core": 3,
+          "fused": 2,
+          "wide": 4
+        },
+        "v306/shabalin26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/shi26af": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/sinha26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/solozabal26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/son26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/song26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/song26f": {
+          "core": 2,
+          "fused": 2,
+          "wide": 4
+        },
+        "v306/song26z": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/spieler26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/su26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/su26g": {
+          "core": 2,
+          "fused": 5,
+          "wide": 0
+        },
+        "v306/suhr26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/sun26ad": {
+          "core": 1,
+          "fused": 3,
+          "wide": 0
+        },
+        "v306/sun26aq": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/tang26aj": {
+          "core": 4,
+          "fused": 2,
+          "wide": 2
+        },
+        "v306/tang26n": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/teiletche26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/tenzer26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/tong26h": {
+          "core": 2,
+          "fused": 4,
+          "wide": 0
+        },
+        "v306/tong26i": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/torkamani26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/tran26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ustaomeroglu26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wan26n": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wang26bx": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wang26cd": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wang26dr": {
+          "core": 2,
+          "fused": 4,
+          "wide": 6
+        },
+        "v306/wang26em": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wang26ey": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wang26ga": {
+          "core": 5,
+          "fused": 9,
+          "wide": 0
+        },
+        "v306/wang26gc": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wang26gf": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wang26gt": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wang26gv": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wang26hf": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wang26jg": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/wang26jn": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wang26jx": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wang26k": {
+          "core": 1,
+          "fused": 9,
+          "wide": 0
+        },
+        "v306/wang26kq": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wang26li": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/wang26r": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/webber26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 8
+        },
+        "v306/wei26n": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wen26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wen26k": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/winston26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wojcik26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wu26ck": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wu26u": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/wu26z": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/xiao26h": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/xie26m": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/xie26v": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/xu26cr": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/yamada26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/yang26n": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/yao26g": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/ye26r": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/you26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/you26g": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/yu26ae": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/yu26ao": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/yu26bp": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/yu26o": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/yu26y": {
+          "core": 1,
+          "fused": 2,
+          "wide": 0
+        },
+        "v306/yue26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zaher26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zeng26x": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zhang26az": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zhang26ck": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zhang26cy": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zhang26ej": {
+          "core": 3,
+          "fused": 3,
+          "wide": 4
+        },
+        "v306/zhang26hi": {
+          "core": 2,
+          "fused": 2,
+          "wide": 2
+        },
+        "v306/zhang26ho": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zhang26jc": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zhang26o": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zhao26ag": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/zhao26aw": {
+          "core": 4,
+          "fused": 1,
+          "wide": 1
+        },
+        "v306/zhao26be": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zhao26o": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zheng26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zheng26f": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zhiren26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zhobro26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zhou26ab": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zhu26f": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zhu26u": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zou26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v306/zuo26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        }
+      },
+      "sample": 300,
+      "scores": {
+        "core": {
+          "hits": 54,
+          "losses": 0,
+          "mrr": 0.11905307369224895,
+          "rate": 0.18556701030927836,
+          "ties": 291,
+          "wins": 0
+        },
+        "fused": {
+          "hits": 58,
+          "losses": 1,
+          "mrr": 0.12202585501554572,
+          "rate": 0.19931271477663232,
+          "ties": 285,
+          "wins": 5
+        },
+        "wide": {
+          "hits": 50,
+          "losses": 11,
+          "mrr": 0.11343069873997709,
+          "rate": 0.1718213058419244,
+          "ties": 273,
+          "wins": 7
+        }
+      }
+    },
+    "336": {
+      "eligible": 186,
+      "population": 196,
+      "ranks": {
+        "v336/aamand26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/adil26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/ahmadi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/aliakbarpour26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/amsel26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/anagnostides26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 2
+        },
+        "v336/anderson26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/applebaum26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/armacki26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/arunachalam26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/arvanitakis26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/asadi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/ashlagi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/aznag26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/bahmani26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/balcan26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/barzilai26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/bateni26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/bechavod26a": {
+          "core": 4,
+          "fused": 5,
+          "wide": 0
+        },
+        "v336/bhaskara26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/blanchard26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/block26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/blondal26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/braverman26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/bressan26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/cannella26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/carpentier26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/cesa-bianchi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/charikar26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/charikar26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/chase26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/chen26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/chen26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/chen26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/chen26d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/chen26e": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/chen26f": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/chen26g": {
+          "core": 1,
+          "fused": 5,
+          "wide": 0
+        },
+        "v336/cheng26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/chewi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/compton26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/cranston26a": {
+          "core": 6,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/crawshaw26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/dandi26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v336/daskalakis26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/deng26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/derezinski26a": {
+          "core": 9,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/derezinski26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/di-gregorio26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/diakonikolas26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/diakonikolas26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/diakonikolas26c": {
+          "core": 0,
+          "fused": 8,
+          "wide": 0
+        },
+        "v336/ding26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/ding26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/dmitriev26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/doron-arad26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/dughmi26a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 3
+        },
+        "v336/dutta26a": {
+          "core": 3,
+          "fused": 3,
+          "wide": 5
+        },
+        "v336/el-cheairi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/eldowa26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v336/erez26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/essakine26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/feldman26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/filmus26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/flammarion26a": {
+          "core": 4,
+          "fused": 4,
+          "wide": 4
+        },
+        "v336/frongillo26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/gamarnik26a": {
+          "core": 2,
+          "fused": 2,
+          "wide": 4
+        },
+        "v336/garg26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/genans26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/ghazi26a": {
+          "core": 2,
+          "fused": 5,
+          "wide": 0
+        },
+        "v336/ghazi26b": {
+          "core": 3,
+          "fused": 3,
+          "wide": 6
+        },
+        "v336/gheissari26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/giapitzakis26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/gibbs26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v336/gobel26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/gobel26b": {
+          "core": 3,
+          "fused": 1,
+          "wide": 3
+        },
+        "v336/goel26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/gokhale26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/graur26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/gribling26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/gu26a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 3
+        },
+        "v336/gu26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/ha26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/han26a": {
+          "core": 7,
+          "fused": 6,
+          "wide": 0
+        },
+        "v336/hanashiro26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/harbuzova26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/harding26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/holzman26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/hou26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/hu26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/hu26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/hu26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/huang26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/huang26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/huang26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/huleihel26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/hutton26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/ito26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/iverson26a": {
+          "core": 0,
+          "fused": 4,
+          "wide": 1
+        },
+        "v336/janz26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/jia26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/jiang26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 2
+        },
+        "v336/jin26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/joseph26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/kalavasis26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/karmarkar26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/kattermann26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/khanna26a": {
+          "core": 0,
+          "fused": 6,
+          "wide": 1
+        },
+        "v336/klivans26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 2
+        },
+        "v336/koehler26a": {
+          "core": 1,
+          "fused": 2,
+          "wide": 4
+        },
+        "v336/kreisler26a": {
+          "core": 0,
+          "fused": 10,
+          "wide": 0
+        },
+        "v336/kumar26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/kumar26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/lai26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/lau26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/lee26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v336/lee26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/lee26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/lee26d": {
+          "core": 5,
+          "fused": 4,
+          "wide": 0
+        },
+        "v336/levy26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/li26a": {
+          "core": 3,
+          "fused": 6,
+          "wide": 0
+        },
+        "v336/li26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/liu26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v336/liu26b": {
+          "core": 4,
+          "fused": 6,
+          "wide": 0
+        },
+        "v336/liu26c": {
+          "core": 4,
+          "fused": 7,
+          "wide": 0
+        },
+        "v336/liu26d": {
+          "core": 9,
+          "fused": 10,
+          "wide": 0
+        },
+        "v336/luo26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/ma26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/maiti26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v336/maran26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/massoulie26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/maynard-zhang26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v336/mehrotra26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/mehrotra26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/menart26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/menon26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/moitra26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/mulayoff26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/nachum26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/nagler26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/nerem26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/nissim26a": {
+          "core": 0,
+          "fused": 6,
+          "wide": 0
+        },
+        "v336/patel26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/peng26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/prairie26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v336/qin26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v336/qiu26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/rajaraman26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/ren26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/robertson26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/rubinstein26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/safran26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/schliserman26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/schlisselberg26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/seyfried26a": {
+          "core": 0,
+          "fused": 8,
+          "wide": 3
+        },
+        "v336/silber26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/smedira26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/soleymani26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/sriraman26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/steinke26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/stradi26a": {
+          "core": 0,
+          "fused": 10,
+          "wide": 0
+        },
+        "v336/tahmasebi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/thurin26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 5
+        },
+        "v336/tianhao26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/tinati26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/tinaz26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 3
+        },
+        "v336/tkachuk26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/tsirkas26a": {
+          "core": 4,
+          "fused": 3,
+          "wide": 4
+        },
+        "v336/van-der-poel26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/vary26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/vempala26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/voitovych26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/wainwright26a": {
+          "core": 6,
+          "fused": 9,
+          "wide": 0
+        },
+        "v336/wang26a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v336/wang26b": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v336/wang26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/wang26d": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/wu26a": {
+          "core": 0,
+          "fused": 10,
+          "wide": 0
+        },
+        "v336/xie26a": {
+          "core": 10,
+          "fused": 2,
+          "wide": 1
+        },
+        "v336/yan26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/yang26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/ye26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/yu26a": {
+          "core": 0,
+          "fused": 6,
+          "wide": 1
+        },
+        "v336/yu26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v336/zamir26a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 1
+        },
+        "v336/zhao26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        }
+      },
+      "sample": 196,
+      "scores": {
+        "core": {
+          "hits": 39,
+          "losses": 0,
+          "mrr": 0.12409540877282813,
+          "rate": 0.20967741935483872,
+          "ties": 186,
+          "wins": 0
+        },
+        "fused": {
+          "hits": 46,
+          "losses": 2,
+          "mrr": 0.13846219491380782,
+          "rate": 0.24731182795698925,
+          "ties": 175,
+          "wins": 9
+        },
+        "wide": {
+          "hits": 31,
+          "losses": 12,
+          "mrr": 0.11146953405017922,
+          "rate": 0.16666666666666666,
+          "ties": 170,
+          "wins": 4
+        }
+      }
+    },
+    "340": {
+      "eligible": 70,
+      "population": 74,
+      "ranks": {
+        "v340/abbasi26a": {
+          "core": 2,
+          "fused": 1,
+          "wide": 0
+        },
+        "v340/ahmed26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/aldeia26a": {
+          "core": 0,
+          "fused": 7,
+          "wide": 3
+        },
+        "v340/arno26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v340/ashhad26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/aslam26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/baitairian26a": {
+          "core": 6,
+          "fused": 7,
+          "wide": 0
+        },
+        "v340/bakumenko26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/banerjee26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/basit26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/chan26a": {
+          "core": 0,
+          "fused": 6,
+          "wide": 1
+        },
+        "v340/chen26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/chen26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/cho26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/dronavajjala26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/du26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/du26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/dzikunu26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/han26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/huang26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 2
+        },
+        "v340/huang26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/iqbal26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/issa26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/janizek26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/jia26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/jiang26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/khan26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/kim26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/kim26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/krishnamoorthy26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/lee26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v340/li26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/li26c": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/liang26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/lin26a": {
+          "core": 1,
+          "fused": 2,
+          "wide": 0
+        },
+        "v340/liu26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/liu26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/liu26c": {
+          "core": 0,
+          "fused": 9,
+          "wide": 3
+        },
+        "v340/maddikunta26a": {
+          "core": 5,
+          "fused": 3,
+          "wide": 2
+        },
+        "v340/marshall26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/matsuura26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/mukherjee26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/munnangi26a": {
+          "core": 1,
+          "fused": 1,
+          "wide": 1
+        },
+        "v340/murali26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/ng26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/oufattole26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/pickard26a": {
+          "core": 0,
+          "fused": 1,
+          "wide": 2
+        },
+        "v340/pollet26a": {
+          "core": 1,
+          "fused": 2,
+          "wide": 6
+        },
+        "v340/porya26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/pugh26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/ren26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/rhee26a": {
+          "core": 3,
+          "fused": 3,
+          "wide": 3
+        },
+        "v340/shah26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/shen26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/shin26a": {
+          "core": 0,
+          "fused": 4,
+          "wide": 6
+        },
+        "v340/shukla26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/sondhi26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/song26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/tae26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/talbot26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 10
+        },
+        "v340/talbot26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 7
+        },
+        "v340/thukral26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/vedula26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/wang26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/wang26b": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/weng26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/xiang26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/yadav26a": {
+          "core": 1,
+          "fused": 3,
+          "wide": 0
+        },
+        "v340/zapzalka26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        },
+        "v340/zhang26a": {
+          "core": 0,
+          "fused": 0,
+          "wide": 0
+        }
+      },
+      "sample": 74,
+      "scores": {
+        "core": {
+          "hits": 11,
+          "losses": 0,
+          "mrr": 0.11714285714285713,
+          "rate": 0.15714285714285714,
+          "ties": 70,
+          "wins": 0
+        },
+        "fused": {
+          "hits": 16,
+          "losses": 0,
+          "mrr": 0.12590702947845805,
+          "rate": 0.22857142857142856,
+          "ties": 65,
+          "wins": 5
+        },
+        "wide": {
+          "hits": 14,
+          "losses": 4,
+          "mrr": 0.10108843537414966,
+          "rate": 0.2,
+          "ties": 59,
+          "wins": 7
+        }
+      }
+    }
+  },
+  "wide": 23823
+}

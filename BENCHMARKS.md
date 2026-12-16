@@ -115,6 +115,8 @@ Download the [portable HTML report](https://github.com/moti4k/RigorML/releases/d
 
 ## Does better retrieval improve predictions?
 
+A separate [vocabulary test](benchmarks/system/auto/literature_growth/README.md) measured related terms on twelve collections. Fusion recovered 176 of 815 hidden terms on the second panel versus 144 for the smaller bank. It failed the worst-collection criterion. Use the prediction studies below to assess downstream value.
+
 The [catalogue reader](benchmarks/system/READERS.md) found the annotated ID in the top five for 50 of 50 Russian prompts. The saved dense fusion run found 31. In a separate three-task comparison, the final predictions matched exactly under both full and lightweight review. The [conditional fill study](benchmarks/system/FLOW.md) reports a small gain with an uncertain final interval. The [retrospective protocol](benchmarks/system/REFLECT.md) retains the unsuccessful tests as well.
 
 ## Agent reviews

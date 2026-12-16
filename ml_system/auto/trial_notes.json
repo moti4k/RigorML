@@ -70,5 +70,13 @@
     "observation": "Separating the chance of a move from its signed size beat a constant gate by 0.000242 bp per matched clock. Half the file pairs tied. All ten active rules lost after modeled fees.",
     "scope": "ETHUSDT historical quotes, four reused audit files. One positive file for the hurdle, 65 actions on 32287 matched clocks. No fills observed.",
     "test": "Keep a no-action control. Compare a constant probability and equal tree iterations. Separate zero moves from missing labels and varying delays from fee stress."
+  },
+  {
+    "report": "benchmarks/system/auto/literature_growth/validation.json",
+    "sha256": "bfe4c57a6dac27ba7fab544f7978b52ae1531a2c279cec47f4ec36b3a90d5cff",
+    "signals": "retrieval literature review references evidence title rank fusion semantic query поиск литература статьи ранжирование",
+    "observation": "Combining two term rankings recovered 176 of 815 hidden terms versus 144 from the core. Two of eight collections lost recall. The transfer criterion failed.",
+    "scope": "Eight additional PMLR collections, English title terms, not full-text relevance or downstream model quality.",
+    "test": "Keep a separate direct search. Inspect unique suggestions from both lists and verify a source before attributing an effect."
   }
 ]

@@ -14,6 +14,10 @@ The first command works offline with the Python standard library. The second fol
 
 In a test query, [Chen et al.](https://proceedings.mlr.press/v267/chen25ap.html) suggested a nonlinear representation and [Hong et al.](https://proceedings.mlr.press/v235/hong24b.html) a dependence-based direction. These are candidate follow-ups. The [measured experiment](../directions/README.md) instead used a residual moment motivated by Li. Its second panel tempered an encouraging first result. On a new problem with a symmetric response, test whether the quadratic moment cancels before paying for another model.
 
+## Search a wider set of publications
+
+Add `--wide` to include 119 more volumes. Compare `core_suggestions`, `suggested_terms` and `combined_suggestions` before following a lead. The [comparison across twelve collections](../literature_growth/README.md) explains why automatic promotion was withheld. A public lookup includes the expanded results separately. Repeated Crossref titles are flagged for version checks.
+
 ## Search live sources
 
 Use only approved public terms. With the system dependencies, the following sends two distinct queries to Crossref and GitHub. Private task text, residuals, column names and the offline query stay local. Lookup is read-only. Responses are untrusted metadata. An unavailable provider is shown separately from an empty result. The public route in unattended runs and open research rounds also checks the local proceedings index. Direct article links never grant evidence IDs in the research ledger.
