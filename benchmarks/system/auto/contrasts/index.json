@@ -1,0 +1,99 @@
+{
+  "entries": {
+    "contrast-defi": {
+      "observation": "At fixed volume the assumed immediate fee covered inclusion costs. The stale version did not. Demand was held fixed.",
+      "performance_ceiling": null,
+      "scope": "constructed counterexample",
+      "verified_profit": false
+    },
+    "contrast-g-research": {
+      "observation": "Editing later rows changed 3570 earlier normalized values with whole-panel scaling and zero with fit-only scaling.",
+      "performance_ceiling": "E2",
+      "scope": "retrospective mechanism check",
+      "verified_profit": false
+    },
+    "contrast-imc": {
+      "observation": "Two accepted exposures of eight pass isolated limits of ten and breach a common limit of ten.",
+      "performance_ceiling": null,
+      "scope": "constructed counterexample",
+      "verified_profit": false
+    },
+    "contrast-jane-street": {
+      "observation": "A daily reset average beat the raw control in one of four September panels.",
+      "performance_ceiling": "E2",
+      "scope": "retrospective mechanism check",
+      "verified_profit": false
+    },
+    "contrast-kalshi": {
+      "observation": "A repeated page was removed. Last receipt beat midpoint on 262 matched Polymarket observations. The separate Kalshi blend lost over 380 intervals.",
+      "performance_ceiling": "E2",
+      "scope": "retrospective mechanism check",
+      "verified_profit": false
+    },
+    "contrast-numerai": {
+      "observation": "Removing the current move reduced raw cross-sectional correlation in some months and raised it in another.",
+      "performance_ceiling": "E2",
+      "scope": "retrospective mechanism check",
+      "verified_profit": false
+    },
+    "contrast-optiver": {
+      "observation": "Inserting a redundant snapshot changed 119 of 122 event means and no duration means. Latest midpoint had lower Brier here.",
+      "performance_ceiling": "E2",
+      "scope": "retrospective mechanism check",
+      "verified_profit": false
+    },
+    "contrast-polymarket": {
+      "observation": "The volume-weighted price differed from the marginal level on 112 of 540 sides at size 100.",
+      "performance_ceiling": "E2",
+      "scope": "retrospective mechanism check",
+      "verified_profit": false
+    },
+    "contrast-quantconnect": {
+      "observation": "Rescaling prices changed a mixed-unit signal. A dimensionless signal stayed unchanged.",
+      "performance_ceiling": null,
+      "scope": "constructed counterexample",
+      "verified_profit": false
+    },
+    "contrast-quantopian": {
+      "observation": "Three rules with positive mean rank correlation had negative simulated net averages at five basis points per side.",
+      "performance_ceiling": "E2",
+      "scope": "retrospective mechanism check",
+      "verified_profit": false
+    },
+    "contrast-rotman": {
+      "observation": "A gross gap of one turned negative after costs of 1.2. Losing a hedge leg left exposure of fifty.",
+      "performance_ceiling": null,
+      "scope": "constructed counterexample",
+      "verified_profit": false
+    },
+    "contrast-two-sigma": {
+      "observation": "Fit-only entity means worsened Brier in four months. The held-entity check split two ways.",
+      "performance_ceiling": "E2",
+      "scope": "retrospective mechanism check",
+      "verified_profit": false
+    },
+    "contrast-ubiquant": {
+      "observation": "All ten peers beat the first three four times. Against both the average of all triples and raw, June replicated in only two of four years.",
+      "performance_ceiling": "E2",
+      "scope": "retrospective mechanism check",
+      "verified_profit": false
+    },
+    "contrast-worldquant": {
+      "observation": "A constant factor allowed a change of column order to replace every selected position in 2724 decisions.",
+      "performance_ceiling": "E2",
+      "scope": "retrospective mechanism check",
+      "verified_profit": false
+    },
+    "contrast-wunder": {
+      "observation": "The fixed decay bank improved once in four panels. A deterministic surprise gate also improved once. Learned GRUs remain untested here.",
+      "performance_ceiling": "E2",
+      "scope": "retrospective mechanism check",
+      "verified_profit": false
+    }
+  },
+  "reports": {
+    "peers.json": "ec75a0cbc775710b8f44460e54cd44a1a7bb31ee64826d7da44718cc52c69cfc",
+    "results.json": "b95df9002bee5c64c10c2ef1566cd684f882ad771cd36155ddb8c91c407fad43"
+  },
+  "sources": "cd95e5da6934ed34c440e8eba555a1ea95153fadcad9c9432a8ec92048dca248"
+}

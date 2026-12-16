@@ -1,0 +1,297 @@
+{
+  "constructed": {
+    "defi": {
+      "current_oracle_after_cost": 2.0,
+      "fixed_after_cost": -1.0,
+      "lagged_after_cost": -2.0,
+      "volume": 1000.0
+    },
+    "imc": {
+      "available_after_first_fill": 2,
+      "both_buy_delta": 16,
+      "delta_budget": 10,
+      "individual_only": 8,
+      "product_limit": 10
+    },
+    "quantconnect": {
+      "original": {
+        "mixed_units": true,
+        "standardized": true
+      },
+      "scaled": {
+        "mixed_units": false,
+        "standardized": true
+      }
+    },
+    "rotman": {
+      "after_cost": -0.19999999999999996,
+      "missing_second_leg_exposure": 50,
+      "raw_gap": 1
+    }
+  },
+  "depth": 112,
+  "execution": {
+    "changed_duration": 0,
+    "changed_event_mean": 119,
+    "duplicate_prints_removed": 1000,
+    "prints": {
+      "brier": {
+        "last_received": 0.18208358778625955,
+        "mid": 0.18612242366412216
+      },
+      "n": 262
+    },
+    "snapshots": {
+      "brier": {
+        "duration": 0.20863471116690702,
+        "event": 0.1974010557925356,
+        "mid": 0.19444467213114755
+      },
+      "n": 122
+    }
+  },
+  "files": {
+    "locations": 44,
+    "unique_files": 40
+  },
+  "library": "cd95e5da6934ed34c440e8eba555a1ea95153fadcad9c9432a8ec92048dca248",
+  "locations": {
+    "defi": 3,
+    "g-research": 3,
+    "imc": 4,
+    "jane-street": 3,
+    "kalshi": 2,
+    "numerai": 2,
+    "optiver": 3,
+    "polymarket": 2,
+    "quantconnect": 2,
+    "quantopian": 2,
+    "rotman": 3,
+    "two-sigma": 3,
+    "ubiquant": 4,
+    "worldquant": 4,
+    "wunder": 4
+  },
+  "months": {
+    "2023": {
+      "brier": {
+        "daily": 0.24990698459411312,
+        "entity": 0.2510250258984469,
+        "fixed": 0.24986277731058631,
+        "full_peer": 0.24990603224545505,
+        "gate": 0.24986808840828267,
+        "partial_peer": 0.24992176766763258,
+        "raw": 0.24996338429160547
+      },
+      "correlation": {
+        "neutral": 4.016624630591752e-05,
+        "raw": 0.06852236242713722
+      },
+      "future_changes": {
+        "fit": 0,
+        "invalid": 3570
+      },
+      "unseen": {
+        "entity": 0.24984706607796694,
+        "raw": 0.2498478295955424
+      }
+    },
+    "2024": {
+      "brier": {
+        "daily": 0.2500021960017476,
+        "entity": 0.2504718985360409,
+        "fixed": 0.25006390779845145,
+        "full_peer": 0.2500005734876515,
+        "gate": 0.2501145503512918,
+        "partial_peer": 0.25000165451669526,
+        "raw": 0.2499957981380673
+      },
+      "correlation": {
+        "neutral": -0.01817838590265282,
+        "raw": -0.011316680747785881
+      },
+      "future_changes": {
+        "fit": 0,
+        "invalid": 3570
+      },
+      "unseen": {
+        "entity": 0.2500946023628717,
+        "raw": 0.2500900878265535
+      }
+    },
+    "2025": {
+      "brier": {
+        "daily": 0.24981825920392334,
+        "entity": 0.2505727304971235,
+        "fixed": 0.25046956439645696,
+        "full_peer": 0.249436704328155,
+        "gate": 0.25047509786236943,
+        "partial_peer": 0.2495641056464756,
+        "raw": 0.24981632964506034
+      },
+      "correlation": {
+        "neutral": 0.012651783845939183,
+        "raw": 0.04810901823838493
+      },
+      "future_changes": {
+        "fit": 0,
+        "invalid": 3570
+      },
+      "unseen": {
+        "entity": 0.24942317287052668,
+        "raw": 0.24943948372345945
+      }
+    },
+    "2026": {
+      "brier": {
+        "daily": 0.25064902447157267,
+        "entity": 0.25059951406740183,
+        "fixed": 0.25005045156705413,
+        "full_peer": 0.249940675689905,
+        "gate": 0.25002820348167565,
+        "partial_peer": 0.24995736002265492,
+        "raw": 0.2499743691619353
+      },
+      "correlation": {
+        "neutral": 0.027977533717111796,
+        "raw": 0.02081846270266957
+      },
+      "future_changes": {
+        "fit": 0,
+        "invalid": 3570
+      },
+      "unseen": {
+        "entity": 0.2504017259701926,
+        "raw": 0.2503863451444042
+      }
+    }
+  },
+  "paired": {
+    "daily": {
+      "base": "raw",
+      "mean": -0.00015664575867208042,
+      "reductions": [
+        5.6399697492354184e-05,
+        -6.397863680313032e-06,
+        -1.9295588629952842e-06,
+        -0.0006746553096373675
+      ],
+      "revisit": false
+    },
+    "entity": {
+      "base": "raw",
+      "mean": -0.00072982194058617,
+      "reductions": [
+        -0.0010616416068414125,
+        -0.0004761003979736056,
+        -0.0007564008520631327,
+        -0.0006251449054665292
+      ],
+      "revisit": false
+    },
+    "fixed": {
+      "base": "raw",
+      "mean": -0.0001742049589701089,
+      "reductions": [
+        0.00010060698101915788,
+        -6.81096603841469e-05,
+        -0.0006532347513966141,
+        -7.608240511883246e-05
+      ],
+      "revisit": false
+    },
+    "full_peer": {
+      "base": "partial_peer",
+      "mean": 4.0225525572958054e-05,
+      "reductions": [
+        1.5735422177531877e-05,
+        1.0810290437812675e-06,
+        0.00012740131832059132,
+        1.6684332749927755e-05
+      ],
+      "revisit": true
+    },
+    "gate": {
+      "base": "fixed",
+      "mean": -9.809757767681448e-06,
+      "reductions": [
+        -5.311097696358846e-06,
+        -5.064255284037422e-05,
+        -5.533465912477276e-06,
+        2.224808537848455e-05
+      ],
+      "revisit": false
+    }
+  },
+  "protocol": "8cb0da78e962dd1f8aa850662dba5384846f11ed6e42c53f8d0c5d33cad1e842",
+  "ranking": {
+    "2_cross": {
+      "bps": {
+        "0": 1.0613277769431733,
+        "15": -8.3710557427861,
+        "5": -2.082800062966584
+      },
+      "excess5": -3.405354131623842,
+      "ic": 0.0024209813274179816,
+      "positive_months": 0,
+      "replicate": false
+    },
+    "2_trailing": {
+      "bps": {
+        "0": 1.177827174099388,
+        "15": -8.379873719337471,
+        "5": -2.008073123712899
+      },
+      "excess5": -3.330627192370157,
+      "ic": 0.005287753471858443,
+      "positive_months": 0,
+      "replicate": false
+    },
+    "3_cross": {
+      "bps": {
+        "0": 0.9812871716347509,
+        "15": 0.9195094470984809,
+        "5": 0.9606945967893277
+      },
+      "excess5": -0.3618594718679302,
+      "ic": 0.0,
+      "positive_months": 0,
+      "replicate": false
+    },
+    "3_trailing": {
+      "bps": {
+        "0": 1.4009791886483085,
+        "15": -6.373374700164838,
+        "5": -1.1904721076227407
+      },
+      "excess5": -2.513026176279998,
+      "ic": 0.002227630388306636,
+      "positive_months": 0,
+      "replicate": false
+    }
+  },
+  "venue": {
+    "kalshi": {
+      "brier": {
+        "blend": 0.19456725493421054,
+        "neutral": 0.25,
+        "other": 0.19511467105263158,
+        "own": 0.19416308552631578,
+        "shrink": 0.19451162559210528
+      },
+      "gain": -0.00040416940789475553,
+      "n": 380
+    },
+    "polymarket": {
+      "brier": {
+        "blend": 0.19567251809210529,
+        "neutral": 0.25,
+        "other": 0.1953472960526316,
+        "own": 0.1961409868421053,
+        "shrink": 0.19621959407894737
+      },
+      "gain": 0.0004684687500000062,
+      "n": 380
+    }
+  }
+}

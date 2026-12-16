@@ -217,11 +217,31 @@ def verify():
                 scope="Offline receipts, paired statistics and counts. Use raw replay for price and feature checks.")
 
 
+def contrast_results(records, checksum, root=ROOT / "benchmarks/system/auto/contrasts"):
+    """Fail closed on changed reports while leaving the source search usable."""
+    path = root / "index.json"
+    try:
+        index = load(path.read_bytes())
+        if (index["sources"] != checksum
+                or set(index["reports"]) != {"results.json", "peers.json"}
+                or any(sha256((root / key).read_bytes()).hexdigest() != h for key, h in index["reports"].items())
+                or set(index["entries"]) != {r["id"] for r in records}):
+            return {}
+        return index["entries"]
+    except (OSError, KeyError, TypeError, ValueError):
+        return {}
+
+
 def run(opt):
     if opt.action == "research":
         records, checksum = library()
         if opt.paired:
             records = [r for r in records if "contrast" in r]
+            results = contrast_results(records, checksum)
+            records = [
+                dict(r, local_check=results.get(r["id"], {"scope": "missing or changed report"}))
+                for r in records
+            ]
         cards = search(records, opt.query, opt.kind, opt.include_claims, opt.limit)
         if opt.json:
             return dict(catalog_sha256=checksum, results=cards)
@@ -237,6 +257,10 @@ def run(opt):
                     start, end = ref["span"]
                     print(f"  {ref['view']} {start}–{end}  {ref['observation']}  {ref['url']}")
                 print("  Scope  " + card["contrast"]["scope"])
+            if "local_check" in card:
+                check = card["local_check"]
+                print("  Local check (" + check["scope"] + ")  " + check.get("observation", ""))
+                print("  See benchmarks/system/auto/contrasts/README.md for scope and controls.")
             print("  Control  " + card["control"])
             print("  Reject if  " + card["reject_if"])
         return None

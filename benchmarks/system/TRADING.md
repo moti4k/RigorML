@@ -182,3 +182,5 @@ The daily studies omit market impact, venue-specific fee tiers, outages, taxes, 
 - [Spot activity before a derivative exits](auto/expiry/ROTATION.md) compares volumes and basis with earlier windows.
 
 Для редкого потока сначала проверьте покрытие, задержки и смысл меток. Пропажа из списка может означать переполнение окна. Сделка по цене заявки сама по себе не подтверждает исполнение.
+
+[Follow the transfer of 15 source comparisons](auto/contrasts/README.md). A full peer mean beat the initial subset in all four months, then failed the second study's threshold. The report includes all 120 subsets, the no-peer control and an algebraic check for duplicate features.

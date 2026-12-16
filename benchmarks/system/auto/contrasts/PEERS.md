@@ -1,0 +1,7 @@
+# Does a full cross section help beyond a favorable choice of three symbols?
+
+Only the full peer mean improved against its registered comparison in at least three September panels. It beat the first three names each time. This raises two alternative explanations. The subset may be unrepresentative. Even a better peer mean may be worse than omitting peers.
+
+Before fetching the June files for 2023 through 2026, keep the same exchange, names, hourly clocks, fit interval, purge, target, scoring rule and logistic settings as [the main study](PROTOCOL.md). Use every one of the 120 three-asset subsets, fitting and scoring each separately. Evaluate the full mean against the average of these losses, the first three and raw. Also test a full peer mean delayed one hour, with zero at the first bar, and a cross-sectional median instead of a mean. As a sensitivity, replace the mean with the average over the other nine. All features are fit only on training examples or computed from information assumed synchronous at bar close. Test all ten symbols on the same labels.
+
+Primary decision requires a lower mean Brier score against both average subset and raw in at least three of the same four months and on average. Clear that hurdle only for further prospective investigation. Report all four months, count better subsets without selecting one, and compare the measurements with September. Equal-weight months. No assertion about real-time availability, trading profit or generality beyond these survivor-conditioned panels.
