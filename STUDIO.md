@@ -213,7 +213,15 @@ To test feedback, pass `--context context.json --memory history.jsonl` using the
 
 The interface groups runs around common evaluation settings, informed by [MLflow tracking](https://www.mlflow.org/docs/latest/ml/tracking) and [Ray task monitoring](https://docs.ray.io/en/latest/ray-observability/getting-started.html). It separates host saturation from job outcomes following [Grafana's monitoring guidance](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/) and treats [resource requests](https://docs.ray.io/en/latest/ray-core/scheduling/resources.html) as scheduling decisions. When testing strategies, compare actual executions with simulated fills and costs before interpreting returns. [QuantConnect reconciliation](https://www.quantconnect.com/docs/v2/cloud-platform/live-trading/reconciliation) describes a separate verification step.
 
-To test keyboard navigation, queue controls, responsive layouts and a read-only restart with a disposable workspace, install Playwright and its Chromium browser, then run `python -m benchmarks.system.studio.portable`. The command starts its own loopback server and leaves your active queue alone.
+To test keyboard navigation, queue controls, responsive layouts and a read-only restart with a disposable workspace, install Playwright and its Chromium browser, then run `python -m benchmarks.system.studio.portable`. The command starts a temporary loopback server and puts a test job on hold without launching a worker. It verifies successful release, reprioritization and hold requests from the browser, then restarts twice to check queue persistence, redaction and rejection of the old session token. It leaves your active queue alone.
+
+The manual [Studio on Windows workflow](.github/workflows/studio-windows.yml) runs the same check in Chromium. A workflow file alone does not establish a passing Windows run. To reproduce locally from a checkout in a fresh Python 3.12 environment, run the following commands.
+
+```bash
+python -m pip install -r ml_system/requirements.txt -r ml_system/studio/requirements.txt playwright==1.64.0
+python -m playwright install chromium
+python -m benchmarks.system.studio.portable
+```
 
 ## Remote handoff
 

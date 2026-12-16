@@ -6,7 +6,7 @@ import re
 from playwright.sync_api import sync_playwright, expect
 
 
-def check(page, base, out, width, offline):
+def check(page, base, out, width, offline, *, require_queue=False):
     page.set_default_timeout(5000)
     page.goto(base)
     button = lambda name: page.get_by_role("button", name=name, exact=True)
@@ -26,11 +26,14 @@ def check(page, base, out, width, offline):
         expect(button("Pause queue")).to_be_visible()
         button("Pause queue").click()
         expect(button("Resume queue")).to_be_visible()
-        if page.locator("[data-action='release']").count() and width == 1440:
+        if width == 1440 and (require_queue or page.locator("[data-action='release']").count()):
             nav("Queue")
-            page.locator("[data-action='release']").first.click()
-            page.locator("[data-action='first']").first.click()
-            page.locator("[data-action='hold']").first.click()
+            for action in ("release", "first", "hold"):
+                with page.expect_response(
+                    lambda r: r.request.method == "POST" and r.url.endswith("/" + action)
+                ) as reply:
+                    page.locator(f"[data-action='{action}']").first.click()
+                assert reply.value.ok, action
             expect(page.locator("[data-action='release']").first).to_be_visible()
         button("Resume queue").click()
         expect(button("Pause queue")).to_be_visible()
@@ -202,7 +205,7 @@ def check(page, base, out, width, offline):
         expect(button("Пауза очереди")).to_be_visible()
 
 
-def main():
+def main(*, require_queue=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", type=Path)
     parser.add_argument("--engine", choices=["chromium", "firefox", "webkit"], default="chromium")
@@ -230,7 +233,7 @@ def main():
                 ),
             )
             try:
-                check(page, base, args.out, width, bool(args.file))
+                check(page, base, args.out, width, bool(args.file), require_queue=require_queue)
             except Exception:
                 if args.out:
                     page.screenshot(path=args.out / "error.png")
