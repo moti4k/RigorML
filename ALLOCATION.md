@@ -12,7 +12,10 @@ Use `python -m rigorml auto brief "Your goal" --purpose competition`. The respon
 
 | Decision | What to set |
 |---|---|
-| Maximum quality | `mode: quality` maximizes the sum of estimated gains inside the cap. A slow fit can displace several cheap ones. |
+| Maximum quality | `mode: maximum` or the original `quality` starts with the largest expected gain in the selected portfolio. A slow fit can displace several cheap ones. |
+| Balanced | `mode: balanced` starts with expected gain per second, including protected continuation costs. |
+| Deep | `mode: deep` starts selected protected paths before isolated trials so slow starters can reach a meaningful test. |
+| Adaptive | `mode: adaptive` favors one follow-up to a measured win if the last two attempts did not already use that branch. It then prefers a branch with no previous attempt, breaking ties by expected value. |
 | Early answer | `mode: fast` schedules one short positive-value fit. Required work has priority. |
 | Manual | `mode: manual` includes only required experiments. Set per-branch ceilings with `branch_caps` in seconds. |
 | Non-negotiable pilot | Mark `required: true`. Give each mandatory comparison a distinct branch. A conflict returns `resolve-required` or a contract error. |
@@ -22,6 +25,15 @@ Use `python -m rigorml auto brief "Your goal" --purpose competition`. The respon
 For [early ranking checks](FIDELITY.md), pin development scores with `--screen` and `--screen-sha`. Only opt in after measuring how well the small experiment represents the large one. Use one transition type per dependency. A conditional job can compete for remaining time once unlocked. Price an essential comparison as one required job if its whole budget must be available from the start.
 
 Compare a [continuation forecast](HORIZON.md) with the simple validation order in a separate log. Price any deliberate collection of complete trajectories. Only previously unseen tasks can test a change to the allocation strategy.
+
+## Compare search intensity
+
+```bash
+python -m rigorml auto brief "Forecast demand" --intensity adaptive --budget-minutes 180
+python -m rigorml auto allocate examples/allocation/study.json --compare-modes
+```
+
+The brief records the preference. Put the matching mode in the actual plan. The preview compares five starting queues at one clock reading with one active budget and one reserve. It creates no job. Modes can agree. Balanced, deep, adaptive and maximum change **ordering within the feasible portfolio**. They never add time, relax a required pilot, force a weak option into the portfolio or authorize additional hosts. Manual caps continue to apply. Use protected paths for indispensable slow trials. If a new idea warrants changing the plan, pin a new version carrying the remaining budget. A ranking policy is a hypothesis about search efficiency. Compare final task performance before treating any one order as superior.
 
 ## Inspect an allocation
 

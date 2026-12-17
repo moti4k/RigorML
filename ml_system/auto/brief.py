@@ -289,6 +289,8 @@ def bind(cmds):
     t.add_argument(
         "--minimum", help="Earliest meaningful observation for the proposed test"
     )
+    t.add_argument("--intensity", choices=tuple(allocate.INTENSITIES),
+                   help="Preferred allocation mode. The same active budget and delivery reserve apply.")
     t.add_argument("--purpose", choices=tuple(routes.PURPOSES), default=None)
     t.add_argument(
         "--metric", help="Exact score name. Unrecognized metrics keep their own grader."
@@ -335,6 +337,13 @@ def main(a):
         short = focus(job, a.probe, a.minimum)
         if a.focus:
             view = short
+    if a.intensity:
+        policy = allocate.INTENSITIES[a.intensity]
+        view["intensity"] = dict(mode=a.intensity, policy=policy,
+                                 next="Apply this mode to the allocation plan with the same cap and delivery reserve.")
+        job["research"]["experiment"] += " " + policy
+        job["budget_questions"][1] = "Which metric and minimum gain matter?"
+        job["allocation"]["mode"] = a.intensity
     view["intake"] = hints
     view["input_policy"] = "Suggestions only. Verify inputs, labels, rights and metric before fitting. Explicit options override guesses."
     if a.track:

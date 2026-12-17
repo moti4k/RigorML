@@ -9,6 +9,37 @@ import json
 from .. import idea_memory as memory
 from . import odds, seal
 
+INTENSITIES = {
+    "fast": "Return one short positive-value fit. Keep required work first.",
+    "balanced": "Prioritize benefit per second in the selected portfolio.",
+    "deep": "Start selected protected paths first so slow hypotheses reach a meaningful test.",
+    "maximum": "Start with the largest expected benefit in the selected portfolio.",
+    "adaptive": "Follow a measured win once, then prefer an unexplored branch when available.",
+}
+
+
+def priority(mode, done, branches):
+    """Order the feasible portfolio. Never relax a dependency or required job."""
+    if mode == "fast":
+        return lambda x: (_price(x), -x["utility"])
+    if mode == "balanced":
+        return lambda x: (-x["utility"] / _price(x), -x["utility"], _price(x))
+    if mode == "deep":
+        return lambda x: (not x.get("path"), -x["utility"], _price(x))
+    if mode == "adaptive":
+        seen = [branches[row["id"]] for row in done]
+        follow = None
+        if seen and done[-1]["outcome"] == "win" and (len(seen) == 1 or seen[-2] != seen[-1]):
+            follow = seen[-1]
+
+        def order(item):
+            branch = item["branch"]
+            return (branch != follow, branch in seen, -item["utility"], _price(item))
+
+        return order
+    return lambda x: (-x["utility"], _price(x))
+
+
 RESOURCES = ("threads", "ram_gib", "gpus", "vram_gib")
 FIELDS = {
     "id",
@@ -41,7 +72,7 @@ def questions(domain, purpose, *, time_known=False):
         "When is delivery due, in which time zone?"
         if time_known
         else "When is delivery due, in which time zone, and how much active compute is available?",
-        "Which metric and minimum gain matter? Choose maximum quality, a fast first answer or fixed branch limits.",
+        "Which metric and minimum gain matter? Choose fast, balanced, deep, maximum, adaptive or fixed branch limits.",
         "Which hosts, CPU threads, RAM, GPUs and VRAM are available? Which time or cost limits are hard?",
         f"How much time must remain to {delivery}? Which branches need a guaranteed pilot?",
     ]
@@ -247,7 +278,7 @@ def allocate(plan, rows, *, previous=None, result=None, now=None, screen=None):
     if not isinstance(plan.get("exclude", []), list):
         raise ValueError("Use a list of excluded families and reports")
     mode = plan.get("mode", "quality")
-    if mode not in ("quality", "fast", "manual"):
+    if mode not in (*INTENSITIES, "quality", "manual"):
         raise ValueError("Unknown allocation objective")
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
@@ -410,11 +441,7 @@ def allocate(plan, rows, *, previous=None, result=None, now=None, screen=None):
     if chosen is None or unmet:
         unmet = sorted(set(unmet) | {i["id"] for i in available if i.get("required")})
         chosen = []
-    order = (
-        (lambda x: (_price(x), -x["utility"]))
-        if mode == "fast"
-        else (lambda x: (-x["utility"], _price(x)))
-    )
+    order = priority(mode, done, branches)
     chosen.sort(key=lambda i: (not i.get("required"), *order(i), i["id"]))
     if mode == "fast":
         chosen = chosen[:1]
@@ -485,6 +512,20 @@ def scenarios(plan, rows, hours, *, now=None, screen=None):
     )
 
 
+def compare_modes(plan, rows, *, screen=None, now=None):
+    """What-if views share one clock. They carry no runnable wave receipts."""
+    now = now or datetime.now(timezone.utc)
+    options = []
+    for mode, description in INTENSITIES.items():
+        proposal = allocate(dict(plan, mode=mode), rows, screen=screen, now=now)
+        options.append(dict(mode=mode, purpose=description, status=proposal["status"],
+                            queue=[j["id"] for j in proposal["queue"]],
+                            unmet=proposal["unmet"], planned_seconds=proposal["planned_seconds"]))
+    return dict(hypothetical=True, active_seconds=plan["active_seconds"],
+                deadline=plan.get("deadline"), reserve_seconds=plan["reserve_seconds"],
+                search_seconds=proposal["search_seconds"], options=options)
+
+
 def bind(cmds):
     p = cmds.add_parser("allocate", help=__doc__)
     p.add_argument("plan", type=Path)
@@ -495,6 +536,7 @@ def bind(cmds):
         type=float,
         help="Compare hypothetical initial budgets without changing the plan",
     )
+    p.add_argument("--compare-modes", action="store_true", help="Compare five initial queues on one budget")
     p.add_argument("--previous", type=Path)
     p.add_argument("--expect")
     p.add_argument("--result", type=Path)
@@ -520,6 +562,12 @@ def main(a):
     rows = odds.corpus() if policy == "bundled" else []
     if a.ledger:
         rows.extend(memory.ledger(a.ledger, expected=a.head)[0])
+    if a.compare_modes:
+        if a.save or a.previous or a.result or a.compare_hours:
+            raise ValueError("Compare only fresh modes without saving, resuming or varying budgets")
+        view = compare_modes(plan, rows, screen=seal.load(a.screen, a.screen_sha) if a.screen else None)
+        print(json.dumps(view, indent=2))
+        return
     if a.compare_hours:
         if a.save or a.previous or a.result:
             raise ValueError(
