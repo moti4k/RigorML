@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 
 from .. import fieldwork
-from . import brief, prior_work, routes, seal
+from . import brief, prior_work, routes, seal, split_audit
 
 MATCH = ("data_id", "split_id", "evaluator", "metric", "direction")
 ALERTS = {
@@ -237,6 +237,8 @@ def next_check(snapshot, findings, comparison, domain, paired=None):
         for group in comparison["groups"]:
             if any(group["contract"][k] != context[k] for k in ("data_id", "split_id")):
                 return "Reconcile the OOF table with the recorded data and split before using it."
+        if paired["next"] == "verify_blocks":
+            return "Check errors by group or time block. Use independent groups or contiguous blocks for uncertainty."
         if paired["negative_folds"]:
             return "Inspect the folds where the alternative lost and verify the split against deployment before retesting."
         if paired["next"] == "keep_control":
@@ -275,6 +277,21 @@ def bind(cmds):
         "--oof-count",
         type=int,
         help="Expected independent unit count from the split manifest",
+    )
+    p.add_argument(
+        "--assignments",
+        type=Path,
+        help="Local CSV of the actual fit and development assignments",
+    )
+    p.add_argument(
+        "--boundary",
+        choices=split_audit.BOUNDARIES,
+        help="Deployment requirement for the supplied assignments",
+    )
+    p.add_argument(
+        "--assignment-count",
+        type=int,
+        help="Expected rows in the original assignment export",
     )
     p.add_argument("--split-id", help="Focus on an exact development protocol ID")
     p.add_argument(
@@ -410,10 +427,35 @@ def main(a):
         review["trials"].extend(t for t in old["trials"] if t["path"] == "<supplement>")
     claims = list(dict.fromkeys([*(old["claims"] if old else []), *a.observation]))
     control = a.control or (old["comparison"]["control"] if old else None)
-    comparison = contrast(
-        review["trials"], control, a.metric, a.split_id, include_setbacks=True
-    )
-    setbacks = comparison.pop("setbacks")
+    audit, units = None, None
+    prior = old.get("split_audit") if old else None
+    if a.assignments:
+        if a.assignments.resolve().is_relative_to(root):
+            raise ValueError("Keep the assignment manifest outside the scanned project")
+        audit, units = split_audit.audit(
+            a.assignments, a.assignment_count, a.boundary, a.split_id, review["trials"]
+        )
+        if (
+            prior
+            and prior["split_id"] == a.split_id
+            and any(prior[k] != audit[k] for k in ("sha256", "boundary"))
+        ):
+            raise ValueError(
+                "Use a new split ID for changed assignments or requirements"
+            )
+    elif a.boundary or a.assignment_count is not None or prior:
+        raise ValueError(
+            "Provide the original --assignments, --boundary and --assignment-count again or audit the replacement split"
+        )
+    invalid = audit and audit["violations"]
+    if invalid:
+        comparison = split_audit.blocked_comparison(review["trials"], control)
+        setbacks = []
+    else:
+        comparison = contrast(
+            review["trials"], control, a.metric, a.split_id, include_setbacks=True
+        )
+        setbacks = comparison.pop("setbacks")
     paired = None
     if a.paired_oof or a.oof_count is not None:
         from .paired_oof import assess
@@ -426,11 +468,29 @@ def main(a):
             control=control,
             metric=a.metric,
             split_id=a.split_id,
+            assignments=units,
         )
+        if audit:
+            split_audit.check_oof(audit, units, paired)
+            if invalid:
+                paired = None
+            elif audit["dependent"]:
+                paired.update(
+                    standard_error=None,
+                    next="verify_blocks",
+                    scope="Descriptive counts only. Check uncertainty across independent groups or time blocks.",
+                )
     findings = diagnose(review)
     reviewed, pending = reviewed_sites(old, review, findings, a.reviewed)
     prompt = next_check(review, pending, comparison, a.domain, paired)
     focus = brief.focus(job, a.probe or prompt, a.minimum)
+    if invalid:
+        if a.probe:
+            focus["deferred"] = dict(test=a.probe, minimum=a.minimum)
+        prompt = focus["next"] = split_audit.REPAIR
+        focus["check"] = (
+            "Inspect the reported folds and verify a fresh export of the repaired assignments."
+        )
     if a.mode == "open":
         focus["web"] = (
             "Use a public reformulation. Never send local paths, private facts or identifiers to search services."
@@ -455,6 +515,7 @@ def main(a):
         if old
         else None,
         comparison=comparison,
+        split_audit=audit,
         setbacks=setbacks,
         paired_oof=paired,
         inspect=findings,
@@ -515,6 +576,7 @@ def main(a):
             trials=len(review["trials"]),
             contexts=len(comparison["groups"]),
             comparisons_with_losses=len(setbacks),
+            split_audit=audit,
             skipped=review["skipped"],
             next=focus["next"],
             changes=report["changes"],

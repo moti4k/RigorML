@@ -496,7 +496,11 @@ function historyView(h, full = false) {
     : h.linked === false
       ? t("No verified match for the open decision. Treat these histories separately.", "Совпадение с открытым решением не подтверждено. Рассматривайте результаты отдельно.")
       : t("Saved development results", "Сохранённые результаты разработки");
-  const lead = h.inconsistent
+  const audit = h.boundary;
+  const unsafe = !!audit?.violations;
+  const lead = unsafe
+    ? t("Repair the split before comparing models.", "Исправьте разбиение перед сравнением моделей.")
+    : h.inconsistent
     ? t("Resolve conflicting records before reusing a result.", "Сверьте противоречивые записи перед использованием результата.")
     : pending
       ? t("Check the flagged code and logs before comparing models.", "Проверьте отмеченные участки кода и журналы перед сравнением.")
@@ -505,7 +509,9 @@ function historyView(h, full = false) {
         : o?.negative || h.pairs.some((p) => p.losses && p.wins)
           ? t("Investigate where the alternative lost.", "Изучите случаи, где альтернатива проиграла.")
           : o
-            ? o.confirm
+            ? o.se == null
+              ? t("Check uncertainty by group or time block.", "Оцените неопределённость по группам или блокам времени.")
+              : o.confirm
               ? t("Confirm the gain on fresh examples.", "Проверьте прирост на новых примерах.")
               : t("Keep the control and inspect the errors.", "Сохраните контроль и разберите ошибки.")
             : t("Verify the split and reproduce the strongest control.", "Проверьте разбиение и воспроизведите лучший контроль.");
@@ -564,7 +570,7 @@ function historyView(h, full = false) {
   const accuracy = o ? studyBox(t("Out-of-fold accuracy", "Точность вне обучения"),
     sheetStats([[control,pct(o.before)],[o.method || t("Alternative","Альтернатива"),pct(o.after)],
       [t("Change", "Изменение"),sign(o.gain*100,2)+t(" pp"," п.п.")],
-      [t("Standard error", "Стандартная ошибка"),f(o.se*100,2)+t(" pp"," п.п.")]]) +
+      ...(o.se == null ? [] : [[t("Standard error", "Стандартная ошибка"),f(o.se*100,2)+t(" pp"," п.п.")]])]) +
     sheetStats([[t("Examples","Примеров"),o.n],[t("Losing folds","Проиграно фолдов"),o.negative+" / "+o.folds]]) +
     `<div class="priorBreakdown"><span>${t("Outcome per example","Результат по примерам")}</span>
       <svg viewBox="0 0 ${o.n} 1" preserveAspectRatio="none" aria-hidden="true">
@@ -572,6 +578,15 @@ function historyView(h, full = false) {
         <rect class="prior1" x="${o.better}" width="${o.n-o.better-o.worse}" height="1" />
         <rect class="prior2" x="${o.n-o.worse}" width="${o.worse}" height="1" />
       </svg><div><span>${t("Improved","Лучше")} ${o.better}</span><span>${t("Tied","Так же")} ${o.n-o.better-o.worse}</span><span>${t("Worse","Хуже")} ${o.worse}</span></div></div>` +
-    sheetNote(t("One development comparison. Verify independent units before interpreting the change.", "Одна проверка на разработке. Убедитесь в независимости примеров."))) : "";
-  return head + accuracy + (h.trials ? tests : "") + summary;
+    sheetNote(o.se == null ? t("Rows may be dependent. Estimate uncertainty by group or time block.", "Наблюдения могут быть зависимы. Оцените неопределённость по группам или блокам времени.") : t("One development comparison. Verify independent units before interpreting the change.", "Одна проверка на разработке. Убедитесь в независимости примеров."))) : "";
+  const checks = audit ? studyBox(t("Development split", "Разбиение данных"),
+    sheetStats([
+      [t("Flagged folds","Фолдов с нарушениями"),audit.violations+" / "+audit.folds],
+      [t("Reused rows","Общие строки"),audit.reused],
+      ...(audit.groups == null ? [] : [[t("Rows from groups seen in training","Строк из знакомых групп"),audit.groups]]),
+      ...(audit.late == null ? [] : [[t("Training labels arriving too late","Запоздавших ответов в обучении"),audit.late]]),
+    ]) + sheetNote(unsafe
+      ? t("Scores withheld. Rerun both methods on the corrected split.", "Оценки скрыты. Повторите оба опыта на исправленном разбиении.")
+      : t("Only the supplied assignments were checked. Verify the training code and feature availability.", "Проверен только состав переданных разбиений. Сверьте код обучения и доступность признаков."))) : "";
+  return head + checks + accuracy + (h.trials && !unsafe ? tests : "") + summary;
 }

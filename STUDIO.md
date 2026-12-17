@@ -31,6 +31,8 @@ Open the loopback URL printed by the server. **Open study** shows each attempt, 
 
 Ask Codex to [review the existing project](CONTINUE.md#show-the-history-in-studio). Supply the original snapshot and the SHA256 kept separately at creation with `--review FILE --review-receipt DIGEST`. These options work with or without `--study`. Open **Inspect history**. The viewer reads a regular file up to 16 MiB and checks its hash on each refresh. It hides changed or inconsistent comparisons. The hash identifies the reviewed bytes. It cannot certify the original experiments.
 
+If a [split audit](CONTINUE.md#check-the-training-boundary) finds overlap or late labels, the panel shows counts and withholds the affected comparison. Rebuild both arms under a new split ID.
+
 The history panel shows up to 50 development comparisons, failed runs, missing pairs and code or log warnings. Means give each matched seed and fold equal weight. Positive gain always means better. Check the task's pooled score separately. A falling fold can deserve attention even when average accuracy improves. Use the private [regression pointers](CONTINUE.md#find-a-regression) to investigate.
 
 The review sends counts, aggregate scores, known metric labels and a digest to the browser. Paths, source excerpts, observations and individual predictions stay local to the report. Enable `--review-names` only if method IDs can be displayed. Other panels retain their own visibility settings.

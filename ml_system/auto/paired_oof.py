@@ -18,7 +18,7 @@ def clears_threshold(better, worse):
     return better > worse and (better - worse) ** 2 > better + worse
 
 
-def assess(path, count, *, control, metric, split_id=None):
+def assess(path, count, *, control, metric, split_id=None, assignments=None):
     if metric != "accuracy" or not control or not count or count < 2:
         raise ValueError(
             "Supply --metric accuracy, --control and --oof-count for one complete OOF comparison"
@@ -61,6 +61,10 @@ def assess(path, count, *, control, metric, split_id=None):
             context = current
             if row["unit"] in seen or len(seen) >= count:
                 raise ValueError("Expected one OOF prediction per independent unit")
+            if assignments is not None and row["unit"] not in assignments.get(
+                (row["seed"], row["fold"]), ()
+            ):
+                raise ValueError("OOF unit assigned to a different development fold")
             seen.add(row["unit"])
             a, b = (row[key] == row["truth"] for key in ("before", "after"))
             stats = folds.setdefault(

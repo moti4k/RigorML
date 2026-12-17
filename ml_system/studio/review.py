@@ -33,7 +33,7 @@ def count(n):
     return n
 
 
-def paired(r):
+def paired(r, dependent=False):
     from ..auto.paired_oof import clears_threshold
 
     if r is None:
@@ -57,12 +57,12 @@ def paired(r):
         raise ValueError("Mismatched paired counts")
     delta = (b - w) / n
     se = math.sqrt((n * (b + w) - (b - w) ** 2) / (n * n * (n - 1)))
-    ok = clears_threshold(b, w)
-    if (
-        r["delta"] != delta
-        or r["standard_error"] != se
-        or r["next"] != ("confirm_on_fresh_units" if ok else "keep_control")
-    ):
+    ok = not dependent and clears_threshold(b, w)
+    expected = "confirm_on_fresh_units" if ok else "keep_control"
+    if dependent:
+        se = None
+        expected = "verify_blocks"
+    if r["delta"] != delta or r["standard_error"] != se or r["next"] != expected:
         raise ValueError("Inconsistent recommendation")
     return dict(
         n=n,
@@ -92,14 +92,45 @@ def project(data, receipt, names, current):
             type(row["score"]) not in (int, float) or not math.isfinite(row["score"])
         ):
             raise ValueError("Invalid trial score")
-    cmp = contrast(
-        trials,
-        context["control"],
-        context["metric"],
-        context.get("split_id"),
-        include_scores=True,
-        include_setbacks="setbacks" in data,
-    )
+    split = data.get("split_audit")
+    boundary = None
+    if split is not None:
+        from ..auto.split_audit import BOUNDARIES, blocked_comparison
+
+        digest(split["sha256"])
+        name = split["boundary"]
+        if name not in BOUNDARIES or context["split_id"] != split["split_id"]:
+            raise ValueError("Invalid split context")
+        counts = split["counts"]
+        boundary = dict(
+            kind=name,
+            folds=count(split["folds"]),
+            violations=count(split["violations"]),
+            reused=count(counts["reused_units"]),
+            groups=count(counts["seen_group_rows"]) if name != "forward" else None,
+            late=count(counts["late_fit_labels"]) if name != "grouped" else None,
+        )
+        if (
+            not boundary["folds"]
+            or boundary["violations"] > boundary["folds"]
+            or bool(boundary["violations"])
+            != any((boundary["reused"], boundary["groups"], boundary["late"]))
+        ):
+            raise ValueError("Invalid split counts")
+    if boundary and boundary["violations"]:
+        if data.get("paired_oof"):
+            raise ValueError("Unusable paired results")
+        cmp = blocked_comparison(trials, context["control"])
+        cmp["setbacks"] = []
+    else:
+        cmp = contrast(
+            trials,
+            context["control"],
+            context["metric"],
+            context.get("split_id"),
+            include_scores=True,
+            include_setbacks="setbacks" in data,
+        )
     if cmp.pop("setbacks", None) != data.get("setbacks"):
         raise ValueError("Inconsistent setback locations")
 
@@ -155,7 +186,7 @@ def project(data, receipt, names, current):
     if current and current.get("receipt"):
         linked = current["receipt"] in verified
     changes = data["changes"]
-    oof = paired(data.get("paired_oof"))
+    oof = paired(data.get("paired_oof"), bool(split and split["dependent"]))
     if oof:
         ids = data["paired_oof"]["context"]
         if (
@@ -168,6 +199,7 @@ def project(data, receipt, names, current):
     return dict(
         receipt=receipt,
         linked=linked,
+        boundary=boundary,
         files=len(data["files"]),
         trials=len(trials),
         groups=len(cmp["groups"]),

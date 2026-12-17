@@ -87,3 +87,28 @@ python3 "$runner" studio serve --review ../before.json --review-receipt "$digest
 ```
 
 Add `--study PATH` to follow an existing run. Studio checks whether the open decision's digest occurs in a locally matched run. Verify the original inputs and evaluator separately. The review stays fixed while the study updates. Keep the receipt separately. If the file changes, restore the original or start a new review. See [coverage and privacy](STUDIO.md#prior-experiments).
+
+## Check the training boundary
+
+Use the trainer's actual indices when the goal is prediction for new entities, future periods or both. Export the assignments once per seed and fold, shared by all methods. Keep the CSV outside the scanned project. Use pseudonymous IDs and never include target values. For example, two fit rows and one development row give three assignments.
+
+```csv
+data_id,split_id,seed,fold,role,unit,group,decision,label_ready
+d,s1,7,0,fit,r1,A,1,2
+d,s1,7,0,fit,r2,A,2,4
+d,s1,7,0,dev,r3,B,5,6
+```
+
+```bash
+python3 "$runner" auto continue . --goal "Reduce error on future customers" \
+  --control baseline --split-id s1 --boundary grouped-forward \
+  --assignments ../assignments.csv --assignment-count 3 --save ../checked.json
+```
+
+- `grouped` checks that development groups never occur in the corresponding fit. Leave unused timing columns empty.
+- `forward` requires all fit labels to be available strictly before the first development decision in each fold. Use integer ticks on one clock, with a tie-break only if event order is known. Leave the group column empty if unused. Use a fold per refit.
+- `grouped-forward` checks both. All modes detect reused row IDs. Counts are per assignment across folds and may overlap.
+
+Use the original export count including repeated training rows. Limit each audit to one dataset and split, 250,000 assignments, 5,000 seed/fold pairs and 64 MiB. Check larger studies with the native evaluator. Verify actual post-filter indices, coverage, label availability and preprocessing in the code. A consistent CSV alone cannot establish that the code used it.
+
+When violations occur the report retains raw trial records privately and withholds comparisons for selection. Inspect the first 20 affected folds in `split_audit.examples`. Refit all methods under a fresh split ID. Supply the manifest, count and boundary again with `--previous`. Changed assignments or requirements need a new ID. Paired accuracy checks exact unit and fold membership. With repeated validation groups or temporal dependence it reports descriptive outcomes and defers uncertainty to a group or block analysis. See [two worked recoveries](benchmarks/system/auto/recovery/README.md).

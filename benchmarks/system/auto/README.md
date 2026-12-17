@@ -2,6 +2,8 @@
 
 [Use the runner](../../../AUTO.md) · [Task results](routes.json) · [Quote results](results.json) · [Source census](coverage.json)
 
+[Recover an invalid split](recovery/README.md) · Revisit two existing model choices with repeated subjects and delayed outcomes.
+
 [Forecast corrections](interactions/README.md) · Follow a seasonal error hypothesis from 30 candidates through two transfer tests. The trial includes all failures and a record of every paired comparison.
 
 [Two venues and four clocks](venues/README.md) · Distinguish event intensity, price response, volume clearance and conditional adverse selection.
