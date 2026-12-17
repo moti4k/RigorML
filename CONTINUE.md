@@ -94,6 +94,25 @@ A single corrected mistake in this example is exactly at the boundary, so the co
 
 For each development comparison with losses, `setbacks` points to the worst matched seed and fold. Follow `group` into `comparison.groups` and the two `record` numbers into the original trial files. Both start at one. `<supplement>` denotes the external trial index supplied with `--history`. Compare the split, inputs, logs and errors against a winning fold. For paired accuracy, `paired_oof.worst_loss` identifies the fold with the largest drop in accuracy and the counts of changed predictions. Small folds can be noisy. Test your explanation on fresh units before changing the recipe.
 
+## Investigate a loss
+
+Pick a one-based entry in `setbacks` from a saved review. Inspect both original records and check the same slice on other folds. Save a separate local diagnostic such as recall by class in `recall.md`. On the next review add the following options, using the previous snapshot and its independently saved digest.
+
+```bash
+--previous ../before.json --expect "$digest" --save ../plan.json \
+  --loss-study 1 recall.md "Rare classes may be underserved" \
+  "Compare class weights on identical folds" "No gain in pooled balanced accuracy"
+```
+
+Read `loss_studies` in the new private snapshot. Inspect the proposal and its evidence before choosing the next test. Keep your own alternative. The command records the proposal only. After running the chosen test, write new evidence in the project. On the next review reference the one-based **study** number in `plan.json`.
+
+```bash
+--previous ../plan.json --expect "$plan_digest" --save ../after.json \
+  --loss-outcome 1 followup.md refuted
+```
+
+Use `supported`, `refuted` or `inconclusive` for the registered prediction. Neither a note nor its hash proves a cause. Conclusions do not vote on models. A change to the matched setback, purpose, assignment receipt or supporting file retires the study. `retired_studies` points to its previous index. A change of group position alone preserves the link. Verify code and data separately if a project reuses identifiers. Keep annotations private. They are excluded from retrieval queries and the Studio summary. [Worked comparison on classification tables](benchmarks/system/auto/loss_review/README.md).
+
 ## Show the history in Studio
 
 With the [Studio dependencies](STUDIO.md) installed, use the receipt saved at review time. Ask Codex to open the printed local URL and select **Inspect history**.
