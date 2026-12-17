@@ -1,5 +1,7 @@
 # Research a new ML task
 
+[Investigate an unfamiliar topic across fields](exploration.md) with a rival explanation, citation trail and matched transfer test.
+
 [Field guide](../../../GUIDE.md) · [Measured examples](../../../benchmarks/system/LOOPS.md) · [Research ledger](../../../benchmarks/system/loops/reading)
 
 ## Open two lines of work

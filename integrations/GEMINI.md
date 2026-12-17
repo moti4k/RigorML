@@ -14,7 +14,7 @@ each recommendation and record failed experiments as well as improvements.
   Source · `skills/ml-iterate/SKILL.md`
 - **ml-plan** — Design ML training and deployment workflows with explicit data boundaries, checks, and resource limits.
   Source · `skills/ml-plan/SKILL.md`
-- **ml-research** — Research ML techniques and compare approaches using primary sources and project evidence.
+- **ml-research** — Investigate ML decisions and related questions across disciplines using primary sources, rival explanations and reproducible tests.
   Source · `skills/ml-research/SKILL.md`
 - **ml-trading** — Research and test trading signals, forecast probabilities, portfolio rules and execution in HFT, crypto, prediction markets and other financial markets. Use for an offline backtest, signal audit or paper ledger.
   Source · `skills/ml-trading/SKILL.md`

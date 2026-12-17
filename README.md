@@ -287,7 +287,7 @@ The [catalog](benchmarks/campaign/SOLUTIONS.md) includes 36 organizer summaries,
 | [ml-experiment](skills/ml-experiment/SKILL.md) | Register a controlled ML comparison, record successes and failures, and carry scoped lessons into later experiments. |
 | [ml-iterate](skills/ml-iterate/SKILL.md) | Rank the next ML experiments from prior results, uncertainty, and deployment constraints. |
 | [ml-plan](skills/ml-plan/SKILL.md) | Design ML training and deployment workflows with explicit data boundaries, checks, and resource limits. |
-| [ml-research](skills/ml-research/SKILL.md) | Research ML techniques and compare approaches using primary sources and project evidence. |
+| [ml-research](skills/ml-research/SKILL.md) | Investigate ML decisions and related questions across disciplines using primary sources, rival explanations and reproducible tests. |
 | [ml-trading](skills/ml-trading/SKILL.md) | Research and test trading signals, forecast probabilities, portfolio rules and execution in HFT, crypto, prediction markets and other financial markets. Use for an offline backtest, signal audit or paper ledger. |
 | [ml-verify](skills/ml-verify/SKILL.md) | Verify ML code, loss math, configurations, evaluation, and inference before expensive runs. |
 | [using-rigorml](skills/using-rigorml/SKILL.md) | Start or resume ML research with a native evaluator, matched experiments and a verifiable handoff. |

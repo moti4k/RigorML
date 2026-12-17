@@ -163,9 +163,13 @@ def main():
     a = cli.add_parser("audit")
     a.add_argument("folder", type=Path)
     a.add_argument("--expect")
+    from . import explore
+    explore.register(cli)
     args = parser.parse_args()
     try:
-        if args.action == "start":
+        if args.action == "explore":
+            result = explore.run(args)
+        elif args.action == "start":
             result = start(args.folder, plan(args.topic, args.data, args.domain, args.mode))
         else:
             if args.action == "record":

@@ -1,0 +1,673 @@
+{
+  "retrieval": {
+    "scifact": {
+      "archive": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+      "model": "5617a9f61b028005a4858fdac845db406aefb181",
+      "documents": 5183,
+      "queries": 300,
+      "metrics": {
+        "words": {
+          "hits": 240,
+          "misses": 60,
+          "recall10": 0.7785000000000001,
+          "ndcg10": 0.632695291810751,
+          "rescued": 0,
+          "lost": 0
+        },
+        "structure": {
+          "hits": 236,
+          "misses": 64,
+          "recall10": 0.766,
+          "ndcg10": 0.6195636293181153,
+          "rescued": 6,
+          "lost": 10
+        },
+        "feedback": {
+          "hits": 248,
+          "misses": 52,
+          "recall10": 0.8051666666666667,
+          "ndcg10": 0.6409680833082715,
+          "rescued": 13,
+          "lost": 5
+        },
+        "dense": {
+          "hits": 236,
+          "misses": 64,
+          "recall10": 0.7677777777777777,
+          "ndcg10": 0.6340721272204206,
+          "rescued": 23,
+          "lost": 27
+        },
+        "combined": {
+          "hits": 251,
+          "misses": 49,
+          "recall10": 0.8183333333333334,
+          "ndcg10": 0.685788286678085,
+          "rescued": 12,
+          "lost": 1
+        },
+        "hybrid": {
+          "hits": 258,
+          "misses": 42,
+          "recall10": 0.8416666666666667,
+          "ndcg10": 0.6950116232617654,
+          "rescued": 20,
+          "lost": 2
+        }
+      },
+      "seconds": {
+        "words": 0.37250794004648924,
+        "structure_extra": 1.180500061251223,
+        "feedback_extra": 0.13963157311081886,
+        "dense_search": 0.11112553253769875,
+        "fusion_extra": 0.01086968369781971,
+        "encode": 20.888378049246967
+      }
+    },
+    "fiqa": {
+      "archive": "32c7df99ed21252fdfb2cf3f5673502a8d245ee0c44c4a133570d92ce2b3ad02",
+      "model": "5617a9f61b028005a4858fdac845db406aefb181",
+      "documents": 57638,
+      "queries": 648,
+      "metrics": {
+        "words": {
+          "hits": 256,
+          "misses": 392,
+          "recall10": 0.24411568369901704,
+          "ndcg10": 0.17881809943371493,
+          "rescued": 0,
+          "lost": 0
+        },
+        "structure": {
+          "hits": 259,
+          "misses": 389,
+          "recall10": 0.2485843674501082,
+          "ndcg10": 0.19046326804738942,
+          "rescued": 20,
+          "lost": 17
+        },
+        "feedback": {
+          "hits": 254,
+          "misses": 394,
+          "recall10": 0.24466796064018287,
+          "ndcg10": 0.177689414684131,
+          "rescued": 16,
+          "lost": 18
+        },
+        "dense": {
+          "hits": 440,
+          "misses": 208,
+          "recall10": 0.467475027544472,
+          "ndcg10": 0.40312292109513587,
+          "rescued": 207,
+          "lost": 23
+        },
+        "combined": {
+          "hits": 324,
+          "misses": 324,
+          "recall10": 0.3189841322943175,
+          "ndcg10": 0.2582544232281267,
+          "rescued": 73,
+          "lost": 5
+        },
+        "hybrid": {
+          "hits": 412,
+          "misses": 236,
+          "recall10": 0.43378293088941233,
+          "ndcg10": 0.34376539455923355,
+          "rescued": 165,
+          "lost": 9
+        }
+      },
+      "seconds": {
+        "words": 4.170680864714086,
+        "structure_extra": 8.211338533088565,
+        "feedback_extra": 3.817463280633092,
+        "dense_search": 3.1860350910574198,
+        "fusion_extra": 0.022476219572126865,
+        "encode": 155.38616025540978
+      }
+    },
+    "gis": {
+      "archive": "f58d8931868a7daf64c24f98b3f46e03355ab558dce54cc312564dbe0ecc4c67",
+      "model": "5617a9f61b028005a4858fdac845db406aefb181",
+      "documents": 37637,
+      "queries": 885,
+      "metrics": {
+        "words": {
+          "hits": 327,
+          "misses": 558,
+          "recall10": 0.34230024213075055,
+          "ndcg10": 0.2460175283547385,
+          "rescued": 0,
+          "lost": 0
+        },
+        "structure": {
+          "hits": 355,
+          "misses": 530,
+          "recall10": 0.3744094700026903,
+          "ndcg10": 0.27864369880717965,
+          "rescued": 55,
+          "lost": 27
+        },
+        "feedback": {
+          "hits": 322,
+          "misses": 563,
+          "recall10": 0.3374226526768899,
+          "ndcg10": 0.240818187539177,
+          "rescued": 7,
+          "lost": 12
+        },
+        "dense": {
+          "hits": 473,
+          "misses": 412,
+          "recall10": 0.5038202851762174,
+          "ndcg10": 0.37450134408578106,
+          "rescued": 197,
+          "lost": 51
+        },
+        "combined": {
+          "hits": 389,
+          "misses": 496,
+          "recall10": 0.4083938660209846,
+          "ndcg10": 0.31170656848728295,
+          "rescued": 64,
+          "lost": 2
+        },
+        "hybrid": {
+          "hits": 468,
+          "misses": 417,
+          "recall10": 0.4949125638956147,
+          "ndcg10": 0.358385753070052,
+          "rescued": 147,
+          "lost": 6
+        }
+      },
+      "seconds": {
+        "words": 3.462496384046972,
+        "structure_extra": 6.861355083994567,
+        "feedback_extra": 3.180740963667631,
+        "dense_search": 2.8276385525241494,
+        "fusion_extra": 0.03125209920108318,
+        "encode": 143.86322981026024
+      }
+    },
+    "english": {
+      "archive": "249c287844f7ca56499fe3a0fc76c41c2393fed5c79566e8a59f78aafb1cbfc4",
+      "model": "5617a9f61b028005a4858fdac845db406aefb181",
+      "documents": 40221,
+      "queries": 1570,
+      "metrics": {
+        "words": {
+          "hits": 705,
+          "misses": 865,
+          "recall10": 0.3781267637217896,
+          "ndcg10": 0.3057391775168036,
+          "rescued": 0,
+          "lost": 0
+        },
+        "structure": {
+          "hits": 777,
+          "misses": 793,
+          "recall10": 0.41586077182752823,
+          "ndcg10": 0.3400489715824991,
+          "rescued": 103,
+          "lost": 31
+        },
+        "feedback": {
+          "hits": 699,
+          "misses": 871,
+          "recall10": 0.3754905308073133,
+          "ndcg10": 0.3027971691502425,
+          "rescued": 18,
+          "lost": 24
+        },
+        "dense": {
+          "hits": 974,
+          "misses": 596,
+          "recall10": 0.5398803735240593,
+          "ndcg10": 0.4446397645383922,
+          "rescued": 344,
+          "lost": 75
+        },
+        "combined": {
+          "hits": 818,
+          "misses": 752,
+          "recall10": 0.44364596482233165,
+          "ndcg10": 0.3708504579321388,
+          "rescued": 123,
+          "lost": 10
+        },
+        "hybrid": {
+          "hits": 973,
+          "misses": 597,
+          "recall10": 0.5339549538417996,
+          "ndcg10": 0.4229210453093556,
+          "rescued": 287,
+          "lost": 19
+        }
+      },
+      "seconds": {
+        "words": 4.595280540175736,
+        "structure_extra": 7.788723886944354,
+        "feedback_extra": 5.648567223921418,
+        "dense_search": 5.4798977971076965,
+        "fusion_extra": 0.06277343723922968,
+        "encode": 216.0993677834049
+      }
+    },
+    "physics": {
+      "archive": "f52175edefd44f6ffb6b3621ba9bbc6d7d3e13afd32942373e404b44848704fa",
+      "model": "5617a9f61b028005a4858fdac845db406aefb181",
+      "documents": 38316,
+      "queries": 1039,
+      "metrics": {
+        "words": {
+          "hits": 469,
+          "misses": 570,
+          "recall10": 0.3769285934348494,
+          "ndcg10": 0.28853403428585456,
+          "rescued": 0,
+          "lost": 0
+        },
+        "structure": {
+          "hits": 497,
+          "misses": 542,
+          "recall10": 0.40565159607508017,
+          "ndcg10": 0.30620833606576325,
+          "rescued": 53,
+          "lost": 25
+        },
+        "feedback": {
+          "hits": 464,
+          "misses": 575,
+          "recall10": 0.37753888304898897,
+          "ndcg10": 0.2858455749284895,
+          "rescued": 17,
+          "lost": 22
+        },
+        "dense": {
+          "hits": 653,
+          "misses": 386,
+          "recall10": 0.5434717658009285,
+          "ndcg10": 0.4211396784560562,
+          "rescued": 224,
+          "lost": 40
+        },
+        "combined": {
+          "hits": 544,
+          "misses": 495,
+          "recall10": 0.4443602246297145,
+          "ndcg10": 0.3499388236891969,
+          "rescued": 77,
+          "lost": 2
+        },
+        "hybrid": {
+          "hits": 640,
+          "misses": 399,
+          "recall10": 0.5238875067797109,
+          "ndcg10": 0.396457520281533,
+          "rescued": 181,
+          "lost": 10
+        }
+      },
+      "seconds": {
+        "words": 3.524245571345091,
+        "structure_extra": 6.672823357395828,
+        "feedback_extra": 3.6966775143519044,
+        "dense_search": 3.359917914494872,
+        "fusion_extra": 0.03883278276771307,
+        "encode": 169.09372108243406
+      }
+    }
+  },
+  "metadata": {
+    "gis": {
+      "queries": 885,
+      "different": 885,
+      "distinct_top_level": 1,
+      "distinct_by_id": 801,
+      "metrics": {
+        "top_level": {
+          "hits": 0,
+          "recall10": 0.0
+        },
+        "by_id": {
+          "hits": 154,
+          "recall10": 0.16107434310824142
+        },
+        "words": {
+          "hits": 327,
+          "recall10": 0.34230024213075055
+        },
+        "words_and_tags": {
+          "hits": 363,
+          "recall10": 0.3799255672137028
+        }
+      },
+      "read_seconds": 2.593672312796116,
+      "both_tag_searches_seconds": 0.6459217192605138,
+      "total_seconds": 6.811597174964845
+    },
+    "english": {
+      "queries": 1570,
+      "different": 1570,
+      "distinct_top_level": 1,
+      "distinct_by_id": 1066,
+      "metrics": {
+        "top_level": {
+          "hits": 0,
+          "recall10": 0.0
+        },
+        "by_id": {
+          "hits": 178,
+          "recall10": 0.07625484966334009
+        },
+        "words": {
+          "hits": 705,
+          "recall10": 0.3781267637217896
+        },
+        "words_and_tags": {
+          "hits": 706,
+          "recall10": 0.3725653796871885
+        }
+      },
+      "read_seconds": 5.179803851991892,
+      "both_tag_searches_seconds": 3.9861835464835167,
+      "total_seconds": 13.799769525416195
+    },
+    "physics": {
+      "queries": 1039,
+      "different": 1039,
+      "distinct_top_level": 1,
+      "distinct_by_id": 952,
+      "metrics": {
+        "top_level": {
+          "hits": 0,
+          "recall10": 0.0
+        },
+        "by_id": {
+          "hits": 251,
+          "recall10": 0.18894663150735166
+        },
+        "words": {
+          "hits": 469,
+          "recall10": 0.3769285934348494
+        },
+        "words_and_tags": {
+          "hits": 538,
+          "recall10": 0.4278947608549035
+        }
+      },
+      "read_seconds": 3.145167715847492,
+      "both_tag_searches_seconds": 1.5547564402222633,
+      "total_seconds": 8.321036364883184
+    }
+  },
+  "sampling": {
+    "gis": {
+      "routes": [
+        "words",
+        "structure",
+        "feedback",
+        "dense",
+        "combined",
+        "hybrid"
+      ],
+      "development": 590,
+      "audit": 295,
+      "repeats": 1000,
+      "held_means": [
+        0.21362868485550876,
+        0.26036023397612473,
+        0.20662552071510126,
+        0.3408014203388552,
+        0.2724419835435358,
+        0.32144616778921964
+      ],
+      "designs": {
+        "independent": {
+          "gap_mse": 0.012035282551242003,
+          "mean_distinct_queries": 130.17,
+          "choices": [
+            26,
+            50,
+            17,
+            429,
+            154,
+            324
+          ],
+          "held_regret": 0.026407995826868445
+        },
+        "paired": {
+          "gap_mse": 0.0022766815587533357,
+          "mean_distinct_queries": 24.0,
+          "choices": [
+            0,
+            12,
+            1,
+            620,
+            29,
+            338
+          ],
+          "held_regret": 0.009623969164817597
+        },
+        "stratified": {
+          "gap_mse": 0.01155472582757158,
+          "mean_distinct_queries": 130.109,
+          "choices": [
+            19,
+            53,
+            27,
+            400,
+            155,
+            346
+          ],
+          "held_regret": 0.027595044226698052
+        },
+        "both": {
+          "gap_mse": 0.002208278777494038,
+          "mean_distinct_queries": 24.0,
+          "choices": [
+            1,
+            3,
+            1,
+            632,
+            22,
+            341
+          ],
+          "held_regret": 0.00860672092311804
+        },
+        "mirror": {
+          "gap_mse": 0.0022361654455571134,
+          "mean_distinct_queries": 24.0,
+          "choices": [
+            0,
+            5,
+            0,
+            604,
+            20,
+            371
+          ],
+          "held_regret": 0.008950193363634827
+        }
+      }
+    },
+    "english": {
+      "routes": [
+        "words",
+        "structure",
+        "feedback",
+        "dense",
+        "combined",
+        "hybrid"
+      ],
+      "development": 1046,
+      "audit": 524,
+      "repeats": 1000,
+      "held_means": [
+        0.27710915895638916,
+        0.3179450303304353,
+        0.2765969329066556,
+        0.4325043699137489,
+        0.33864072872771345,
+        0.39936475043258757
+      ],
+      "designs": {
+        "independent": {
+          "gap_mse": 0.014217942810820701,
+          "mean_distinct_queries": 135.936,
+          "choices": [
+            35,
+            80,
+            42,
+            384,
+            142,
+            317
+          ],
+          "held_regret": 0.044985588328415774
+        },
+        "paired": {
+          "gap_mse": 0.0024623891239894504,
+          "mean_distinct_queries": 24.0,
+          "choices": [
+            0,
+            11,
+            1,
+            635,
+            31,
+            322
+          ],
+          "held_regret": 0.014996790522124595
+        },
+        "stratified": {
+          "gap_mse": 0.011887711663281267,
+          "mean_distinct_queries": 135.976,
+          "choices": [
+            40,
+            57,
+            20,
+            410,
+            144,
+            329
+          ],
+          "held_regret": 0.04028313867477631
+        },
+        "both": {
+          "gap_mse": 0.00255824016340978,
+          "mean_distinct_queries": 24.0,
+          "choices": [
+            0,
+            14,
+            1,
+            603,
+            35,
+            347
+          ],
+          "held_regret": 0.01654441359264771
+        },
+        "mirror": {
+          "gap_mse": 0.0023901500369084435,
+          "mean_distinct_queries": 24.0,
+          "choices": [
+            0,
+            18,
+            0,
+            620,
+            28,
+            334
+          ],
+          "held_regret": 0.015758882972416524
+        }
+      }
+    },
+    "physics": {
+      "routes": [
+        "words",
+        "structure",
+        "feedback",
+        "dense",
+        "combined",
+        "hybrid"
+      ],
+      "development": 692,
+      "audit": 347,
+      "repeats": 1000,
+      "held_means": [
+        0.29248871388626657,
+        0.316921254504238,
+        0.29302282872230295,
+        0.42029345653542416,
+        0.34932604802334927,
+        0.39343191627290697
+      ],
+      "designs": {
+        "independent": {
+          "gap_mse": 0.012315832757767957,
+          "mean_distinct_queries": 132.181,
+          "choices": [
+            35,
+            46,
+            34,
+            456,
+            138,
+            291
+          ],
+          "held_regret": 0.031165699222860034
+        },
+        "paired": {
+          "gap_mse": 0.0020700514238920324,
+          "mean_distinct_queries": 24.0,
+          "choices": [
+            1,
+            2,
+            0,
+            683,
+            27,
+            287
+          ],
+          "held_regret": 0.009959931231879986
+        },
+        "stratified": {
+          "gap_mse": 0.01167474083911151,
+          "mean_distinct_queries": 132.112,
+          "choices": [
+            38,
+            43,
+            22,
+            443,
+            137,
+            317
+          ],
+          "held_regret": 0.03033918194926987
+        },
+        "both": {
+          "gap_mse": 0.002169709076346081,
+          "mean_distinct_queries": 24.0,
+          "choices": [
+            1,
+            3,
+            1,
+            709,
+            25,
+            261
+          ],
+          "held_regret": 0.009350239197874696
+        },
+        "mirror": {
+          "gap_mse": 0.0021888144524315855,
+          "mean_distinct_queries": 24.0,
+          "choices": [
+            0,
+            4,
+            4,
+            696,
+            20,
+            276
+          ],
+          "held_regret": 0.009755704602073471
+        }
+      }
+    }
+  }
+}

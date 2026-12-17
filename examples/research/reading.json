@@ -1,0 +1,19 @@
+{
+  "mechanism": "validation variance adaptive selection repeated holdout",
+  "rival": "distribution shift between domains changes method ranking",
+  "traits": ["paired evaluations", "query groups", "noisy selection"],
+  "transfers": [
+    {
+      "field": "simulation",
+      "relation": "common random numbers reduce variance of paired differences",
+      "breaks": "Negative covariance increases comparison noise.",
+      "test": "Compare the error of method gaps using shared and disjoint draws at fixed cost."
+    },
+    {
+      "field": "survey design",
+      "relation": "stratified sampling with proportional allocation",
+      "breaks": "Similarity between retrieval lists can be unrelated to score differences.",
+      "test": "Remove overlap strata while preserving pairing. Measure the error of the gaps and the regret on fresh queries."
+    }
+  ]
+}

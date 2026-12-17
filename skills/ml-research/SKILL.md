@@ -1,9 +1,11 @@
 ---
 name: ml-research
-description: Research ML techniques and compare approaches using primary sources and project evidence.
+description: Investigate ML decisions and related questions across disciplines using primary sources, rival explanations and reproducible tests.
 ---
 
-# Research an ML mechanism
+# Research a decision across disciplines
+
+For a substantial question use [cross-disciplinary search](references/exploration.md). Start from the decision, map the mechanism into another field, seek counterevidence and compare what each search path missed. Use the host’s authorized research tools for fresh sources. Keep private details local. Return the change in the decision, the evidence and its limits.
 
 After the first development errors, reopen the question in three ways. Search for the mechanism, a failed transfer and an analogous constraint in another discipline. Record the original experiment behind each result, overlap between sources, what the evidence changed and the cheapest refutation. Check whether a stronger simple control explains the apparent gain. See [a case where validation missed the best method](../../benchmarks/system/auto/intake/README.md).
 
