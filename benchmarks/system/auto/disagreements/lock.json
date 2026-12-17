@@ -1,0 +1,340 @@
+{
+  "choices": {
+    "ACSF1": {
+      "combined": {
+        "better": 5,
+        "both_wrong": 5,
+        "switch": false,
+        "worse": 22
+      },
+      "incumbent": "plain",
+      "proposal": {
+        "better": 31,
+        "both_wrong": 12,
+        "switch": true,
+        "worse": 9
+      },
+      "winner": "analogy"
+    },
+    "Adiac": {
+      "combined": {
+        "better": 6,
+        "both_wrong": 4,
+        "switch": false,
+        "worse": 11
+      },
+      "incumbent": "plain",
+      "proposal": {
+        "better": 21,
+        "both_wrong": 20,
+        "switch": true,
+        "worse": 14
+      },
+      "winner": "analogy"
+    },
+    "BME": {
+      "combined": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 0
+      },
+      "incumbent": "plain",
+      "proposal": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 0
+      },
+      "winner": "plain"
+    },
+    "CBF": {
+      "combined": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 1
+      },
+      "incumbent": "minimal",
+      "proposal": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 1
+      },
+      "winner": "minimal"
+    },
+    "Chinatown": {
+      "combined": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 0
+      },
+      "incumbent": "plain",
+      "proposal": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 0
+      },
+      "winner": "plain"
+    },
+    "EOGVerticalSignal": {
+      "combined": {
+        "better": 6,
+        "both_wrong": 2,
+        "switch": false,
+        "worse": 8
+      },
+      "incumbent": "minimal",
+      "proposal": {
+        "better": 11,
+        "both_wrong": 15,
+        "switch": false,
+        "worse": 38
+      },
+      "winner": "minimal"
+    },
+    "FaceAll": {
+      "combined": {
+        "better": 4,
+        "both_wrong": 1,
+        "switch": false,
+        "worse": 3
+      },
+      "incumbent": "plain",
+      "proposal": {
+        "better": 5,
+        "both_wrong": 3,
+        "switch": false,
+        "worse": 7
+      },
+      "winner": "plain"
+    },
+    "HouseTwenty": {
+      "combined": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 0
+      },
+      "incumbent": "plain",
+      "proposal": {
+        "better": 2,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 1
+      },
+      "winner": "plain"
+    },
+    "InsectEPGSmallTrain": {
+      "combined": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 2
+      },
+      "incumbent": "minimal",
+      "proposal": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 4
+      },
+      "winner": "minimal"
+    },
+    "Lightning7": {
+      "combined": {
+        "better": 1,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 2
+      },
+      "incumbent": "minimal",
+      "proposal": {
+        "better": 3,
+        "both_wrong": 1,
+        "switch": false,
+        "worse": 8
+      },
+      "winner": "minimal"
+    },
+    "MoteStrain": {
+      "combined": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 1
+      },
+      "incumbent": "plain",
+      "proposal": {
+        "better": 3,
+        "both_wrong": 0,
+        "switch": true,
+        "worse": 0
+      },
+      "winner": "analogy"
+    },
+    "PowerCons": {
+      "combined": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 6
+      },
+      "incumbent": "minimal",
+      "proposal": {
+        "better": 1,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 8
+      },
+      "winner": "minimal"
+    },
+    "SemgHandSubjectCh2": {
+      "combined": {
+        "better": 1,
+        "both_wrong": 4,
+        "switch": false,
+        "worse": 6
+      },
+      "incumbent": "minimal",
+      "proposal": {
+        "better": 6,
+        "both_wrong": 8,
+        "switch": false,
+        "worse": 35
+      },
+      "winner": "minimal"
+    },
+    "ShapeletSim": {
+      "combined": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 1
+      },
+      "incumbent": "plain",
+      "proposal": {
+        "better": 1,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 7
+      },
+      "winner": "plain"
+    },
+    "SmoothSubspace": {
+      "combined": {
+        "better": 2,
+        "both_wrong": 1,
+        "switch": false,
+        "worse": 4
+      },
+      "incumbent": "minimal",
+      "proposal": {
+        "better": 4,
+        "both_wrong": 2,
+        "switch": false,
+        "worse": 9
+      },
+      "winner": "minimal"
+    },
+    "SonyAIBORobotSurface1": {
+      "combined": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 0
+      },
+      "incumbent": "plain",
+      "proposal": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 1
+      },
+      "winner": "plain"
+    },
+    "Symbols": {
+      "combined": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 0
+      },
+      "incumbent": "plain",
+      "proposal": {
+        "better": 1,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 0
+      },
+      "winner": "plain"
+    },
+    "ToeSegmentation1": {
+      "combined": {
+        "better": 1,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 1
+      },
+      "incumbent": "plain",
+      "proposal": {
+        "better": 1,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 3
+      },
+      "winner": "plain"
+    },
+    "TwoLeadECG": {
+      "combined": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 0
+      },
+      "incumbent": "plain",
+      "proposal": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 0
+      },
+      "winner": "plain"
+    },
+    "UMD": {
+      "combined": {
+        "better": 0,
+        "both_wrong": 0,
+        "switch": false,
+        "worse": 0
+      },
+      "incumbent": "plain",
+      "proposal": {
+        "better": 1,
+        "both_wrong": 1,
+        "switch": false,
+        "worse": 0
+      },
+      "winner": "plain"
+    }
+  },
+  "excluded": [
+    "ECG5000",
+    "PigArtPressure"
+  ],
+  "receipt": "aca1c49a17071c61c1ff3d233a918a6120027ec977916b029056c7fe30038ab4",
+  "source": {
+    "PROTOCOL.md": "d5f733e6c0a5284c86ad70b41b48a14bab98425d1780bdbf3e370a40431c55d2",
+    "analogy": "1887f504826eddcd288ce75f5ffa264bdea4a5a2b2febad2403b080bede7d1cf",
+    "evaluate.py": "d047d7d98a1f38d1865438cba3ec852496bdd929b9dc64cf6bb2e980086b3294",
+    "hashes.txt": "be4bed03fc3fe1ce669f99bb43e0039d330a2caba1797cfb179df3f05ac56e58",
+    "minimal": "76996e71fd08aed70223ab527c569bda75dce9040117a41a57d10fbd78b4129d",
+    "plain": "d1552cbaa812b3db2b466b6ab3c5d8cc8d754a6670a474ec52407108d67179a6",
+    "runner.py": "ee4770cc959432576dcf10758d7ee04ac8d826361b4c399fffcca1569c33c23f",
+    "study.py": "45f0e2c997d7c03f7837e5721bd3634bd74e32c8f04a0699afef51b7f44e6565",
+    "threshold": "6e771325427dd13191d1427b3c37298d992d75d733296aa90a87a63b2dbb5380"
+  }
+}
