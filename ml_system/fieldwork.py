@@ -1,4 +1,4 @@
-"""Build a private research plan and audit what a reader actually covered. No network calls."""
+"""Plan and audit private research. Only explicit public searches access external services."""
 import argparse
 from hashlib import sha256
 import json
@@ -163,11 +163,14 @@ def main():
     a = cli.add_parser("audit")
     a.add_argument("folder", type=Path)
     a.add_argument("--expect")
-    from . import explore
+    from . import explore, gather
     explore.register(cli)
+    gather.register(cli)
     args = parser.parse_args()
     try:
-        if args.action == "explore":
+        if args.action == "gather":
+            result = gather.run(args)
+        elif args.action == "explore":
             result = explore.run(args)
         elif args.action == "start":
             result = start(args.folder, plan(args.topic, args.data, args.domain, args.mode))

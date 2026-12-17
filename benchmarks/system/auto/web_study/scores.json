@@ -1,0 +1,1236 @@
+{
+  "predictions": {
+    "plain": "6b530dd4d1f3147ae0329160f801390ccb8acae8addcd23b05613a3d6ca7d010",
+    "core": "a248b43246493a30b3535fcc814954a80948080d80f5ca2b7454c0b89e06bdca",
+    "expanded": "a6bb7d9fb8a9096b1c606293953211df3baa12f508eddbe343408be7942d0ccf",
+    "web": "9b38fae93cafd746bf964ac67a65c6fea8013c603891e8b599b21a7bfa5f6e88",
+    "ranked": "caa36d8f527977f3be063551a166b36880721280638663f133d17e57d0917d77",
+    "read": "6ab426def6c4dbd7de24f2ee37c9153ecb4ffa9f9eb760a362d67981d6874c46"
+  },
+  "results": {
+    "plain": {
+      "tasks": {
+        "iris": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "neighbors",
+            "forest",
+            "forest",
+            "logistic"
+          ],
+          "scores": [
+            0.9743589743589745,
+            0.8974358974358975,
+            0.9209401709401709,
+            0.9465811965811967,
+            0.9487179487179488
+          ],
+          "mean": 0.9376068376068376,
+          "fit_seconds": 0.6905367253348231,
+          "total_seconds": 0.6905367253348231
+        },
+        "wine": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic"
+          ],
+          "scores": [
+            0.9629629629629629,
+            0.9814814814814815,
+            0.9722222222222222,
+            0.9814814814814815,
+            1.0
+          ],
+          "mean": 0.9796296296296296,
+          "fit_seconds": 0.6368433581665158,
+          "total_seconds": 0.6368433581665158
+        },
+        "breast": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic"
+          ],
+          "scores": [
+            0.960587002096436,
+            0.9716981132075472,
+            0.9944444444444445,
+            0.9944444444444445,
+            0.9567085953878407
+          ],
+          "mean": 0.9755765199161426,
+          "fit_seconds": 0.9256725292652845,
+          "total_seconds": 0.9256725292652845
+        },
+        "digits": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "neighbors",
+            "neighbors",
+            "neighbors",
+            "forest",
+            "neighbors"
+          ],
+          "scores": [
+            0.977467700258398,
+            0.9797910857819858,
+            0.9797932816537468,
+            0.9687282838496186,
+            0.9729682058195708
+          ],
+          "mean": 0.975749711472664,
+          "fit_seconds": 1.8722892673686147,
+          "total_seconds": 1.8722892673686147
+        },
+        "seeds": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "forest",
+            "logistic",
+            "neighbors"
+          ],
+          "scores": [
+            0.9226579520697168,
+            0.9237472766884531,
+            0.943355119825708,
+            0.9248366013071895,
+            0.9237472766884531
+          ],
+          "mean": 0.9276688453159041,
+          "fit_seconds": 0.6596015449613333,
+          "total_seconds": 0.6596015449613333
+        },
+        "glass": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.8389376218323586,
+            0.6848196881091617,
+            0.7431773879142299,
+            0.6950536062378166,
+            0.6357212475633528
+          ],
+          "mean": 0.7195419103313838,
+          "fit_seconds": 0.8945788005366921,
+          "total_seconds": 0.8945788005366921
+        },
+        "ionosphere": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.9508928571428572,
+            0.9441964285714286,
+            0.9241071428571428,
+            0.9040178571428572,
+            0.9174107142857143
+          ],
+          "mean": 0.928125,
+          "fit_seconds": 1.133766820654273,
+          "total_seconds": 1.133766820654273
+        },
+        "sonar": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.8184523809523809,
+            0.8482142857142857,
+            0.8779761904761905,
+            0.7559523809523809,
+            0.8005952380952381
+          ],
+          "mean": 0.8202380952380952,
+          "fit_seconds": 1.0172924045473337,
+          "total_seconds": 1.0172924045473337
+        }
+      },
+      "mean": 0.9080170686888321,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0
+    },
+    "core": {
+      "tasks": {
+        "iris": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "neighbors",
+            "forest",
+            "forest",
+            "logistic"
+          ],
+          "scores": [
+            0.9743589743589745,
+            0.8974358974358975,
+            0.9209401709401709,
+            0.9465811965811967,
+            0.9487179487179488
+          ],
+          "mean": 0.9376068376068376,
+          "fit_seconds": 0.6670184098184109,
+          "total_seconds": 0.7046023678176425
+        },
+        "wine": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic"
+          ],
+          "scores": [
+            0.9629629629629629,
+            0.9814814814814815,
+            0.9722222222222222,
+            0.9814814814814815,
+            1.0
+          ],
+          "mean": 0.9796296296296296,
+          "fit_seconds": 0.6243179999291897,
+          "total_seconds": 0.6609975839292019
+        },
+        "breast": {
+          "panel": [
+            "logistic",
+            "radial",
+            "forest"
+          ],
+          "choices": [
+            "radial",
+            "logistic",
+            "radial",
+            "radial",
+            "radial"
+          ],
+          "scores": [
+            0.9644654088050315,
+            0.9716981132075472,
+            0.9850104821802935,
+            0.9905660377358491,
+            0.9850104821802935
+          ],
+          "mean": 0.979350104821803,
+          "fit_seconds": 0.9326896471902728,
+          "total_seconds": 0.9755202301894315
+        },
+        "digits": {
+          "panel": [
+            "logistic",
+            "boost",
+            "forest"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.9735748792270531,
+            0.9801381867205933,
+            0.9819099488310814,
+            0.9687282838496186,
+            0.9798415908324907
+          ],
+          "mean": 0.9768385778921674,
+          "fit_seconds": 13.148056834936142,
+          "total_seconds": 13.186686625935181
+        },
+        "seeds": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "forest",
+            "logistic",
+            "neighbors"
+          ],
+          "scores": [
+            0.9226579520697168,
+            0.9237472766884531,
+            0.943355119825708,
+            0.9248366013071895,
+            0.9237472766884531
+          ],
+          "mean": 0.9276688453159041,
+          "fit_seconds": 0.6590777076780796,
+          "total_seconds": 0.6972111246777786
+        },
+        "glass": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.8389376218323586,
+            0.6848196881091617,
+            0.7431773879142299,
+            0.6950536062378166,
+            0.6357212475633528
+          ],
+          "mean": 0.7195419103313838,
+          "fit_seconds": 0.8956378726288676,
+          "total_seconds": 0.9390697896287747
+        },
+        "ionosphere": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.9508928571428572,
+            0.9441964285714286,
+            0.9241071428571428,
+            0.9040178571428572,
+            0.9174107142857143
+          ],
+          "mean": 0.928125,
+          "fit_seconds": 1.1341002518311143,
+          "total_seconds": 1.170191501831141
+        },
+        "sonar": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.8184523809523809,
+            0.8482142857142857,
+            0.8779761904761905,
+            0.7559523809523809,
+            0.8005952380952381
+          ],
+          "mean": 0.8202380952380952,
+          "fit_seconds": 1.0252220500260592,
+          "total_seconds": 1.0633107170251606
+        }
+      },
+      "mean": 0.9086248751044776,
+      "delta": 0.0006078064156454788,
+      "interval": [
+        0.0,
+        0.001551202642060573
+      ],
+      "wins": 2,
+      "losses": 0
+    },
+    "expanded": {
+      "tasks": {
+        "iris": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "neighbors",
+            "forest",
+            "forest",
+            "logistic"
+          ],
+          "scores": [
+            0.9743589743589745,
+            0.8974358974358975,
+            0.9209401709401709,
+            0.9465811965811967,
+            0.9487179487179488
+          ],
+          "mean": 0.9376068376068376,
+          "fit_seconds": 0.6778951063752174,
+          "total_seconds": 0.8469811473751179
+        },
+        "wine": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic"
+          ],
+          "scores": [
+            0.9629629629629629,
+            0.9814814814814815,
+            0.9722222222222222,
+            0.9814814814814815,
+            1.0
+          ],
+          "mean": 0.9796296296296296,
+          "fit_seconds": 0.6285747522488236,
+          "total_seconds": 0.7902052112494857
+        },
+        "breast": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic"
+          ],
+          "scores": [
+            0.960587002096436,
+            0.9716981132075472,
+            0.9944444444444445,
+            0.9944444444444445,
+            0.9567085953878407
+          ],
+          "mean": 0.9755765199161426,
+          "fit_seconds": 0.9319036416709423,
+          "total_seconds": 1.1082386006710294
+        },
+        "digits": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "neighbors",
+            "neighbors",
+            "neighbors",
+            "forest",
+            "neighbors"
+          ],
+          "scores": [
+            0.977467700258398,
+            0.9797910857819858,
+            0.9797932816537468,
+            0.9687282838496186,
+            0.9729682058195708
+          ],
+          "mean": 0.975749711472664,
+          "fit_seconds": 1.8997833356261253,
+          "total_seconds": 2.075983627626556
+        },
+        "seeds": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "forest",
+            "logistic",
+            "neighbors"
+          ],
+          "scores": [
+            0.9226579520697168,
+            0.9237472766884531,
+            0.943355119825708,
+            0.9248366013071895,
+            0.9237472766884531
+          ],
+          "mean": 0.9276688453159041,
+          "fit_seconds": 0.6877350164577365,
+          "total_seconds": 0.8527247664587776
+        },
+        "glass": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.8389376218323586,
+            0.6848196881091617,
+            0.7431773879142299,
+            0.6950536062378166,
+            0.6357212475633528
+          ],
+          "mean": 0.7195419103313838,
+          "fit_seconds": 0.899787325412035,
+          "total_seconds": 1.0751547424115415
+        },
+        "ionosphere": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.9508928571428572,
+            0.9441964285714286,
+            0.9241071428571428,
+            0.9040178571428572,
+            0.9174107142857143
+          ],
+          "mean": 0.928125,
+          "fit_seconds": 1.1371452128514647,
+          "total_seconds": 1.311240587850989
+        },
+        "sonar": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.8184523809523809,
+            0.8482142857142857,
+            0.8779761904761905,
+            0.7559523809523809,
+            0.8005952380952381
+          ],
+          "mean": 0.8202380952380952,
+          "fit_seconds": 1.0352220991626382,
+          "total_seconds": 1.198035515162701
+        }
+      },
+      "mean": 0.9080170686888321,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0
+    },
+    "web": {
+      "tasks": {
+        "iris": {
+          "panel": [
+            "logistic",
+            "boost",
+            "forest"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "forest",
+            "boost",
+            "logistic"
+          ],
+          "scores": [
+            0.9743589743589745,
+            0.9487179487179488,
+            0.9209401709401709,
+            0.9465811965811967,
+            0.9487179487179488
+          ],
+          "mean": 0.9478632478632478,
+          "fit_seconds": 0.8645726507529616,
+          "total_seconds": 4.429238024751612
+        },
+        "wine": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic"
+          ],
+          "scores": [
+            0.9629629629629629,
+            0.9814814814814815,
+            0.9722222222222222,
+            0.9814814814814815,
+            1.0
+          ],
+          "mean": 0.9796296296296296,
+          "fit_seconds": 0.6392151797190309,
+          "total_seconds": 4.290029721720202
+        },
+        "breast": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic"
+          ],
+          "scores": [
+            0.960587002096436,
+            0.9716981132075472,
+            0.9944444444444445,
+            0.9944444444444445,
+            0.9567085953878407
+          ],
+          "mean": 0.9755765199161426,
+          "fit_seconds": 0.934484357945621,
+          "total_seconds": 3.9547291919479903
+        },
+        "digits": {
+          "panel": [
+            "logistic",
+            "neighbors",
+            "forest"
+          ],
+          "choices": [
+            "neighbors",
+            "neighbors",
+            "neighbors",
+            "forest",
+            "neighbors"
+          ],
+          "scores": [
+            0.977467700258398,
+            0.9797910857819858,
+            0.9797932816537468,
+            0.9687282838496186,
+            0.9729682058195708
+          ],
+          "mean": 0.975749711472664,
+          "fit_seconds": 1.8702792143449187,
+          "total_seconds": 4.5834414643450145
+        },
+        "seeds": {
+          "panel": [
+            "logistic",
+            "boost",
+            "forest"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "boost",
+            "logistic",
+            "logistic"
+          ],
+          "scores": [
+            0.9226579520697168,
+            0.9237472766884531,
+            0.9444444444444445,
+            0.9248366013071895,
+            0.9237472766884531
+          ],
+          "mean": 0.9278867102396514,
+          "fit_seconds": 0.9434580961242318,
+          "total_seconds": 3.8949365971257066
+        },
+        "glass": {
+          "panel": [
+            "logistic",
+            "radial",
+            "forest"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.8389376218323586,
+            0.6848196881091617,
+            0.7431773879142299,
+            0.6950536062378166,
+            0.6357212475633528
+          ],
+          "mean": 0.7195419103313838,
+          "fit_seconds": 0.9033897398039699,
+          "total_seconds": 3.7054426988052
+        },
+        "ionosphere": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.9508928571428572,
+            0.9441964285714286,
+            0.9241071428571428,
+            0.9040178571428572,
+            0.9174107142857143
+          ],
+          "mean": 0.928125,
+          "fit_seconds": 1.1470406418666244,
+          "total_seconds": 3.688734724868482
+        },
+        "sonar": {
+          "panel": [
+            "logistic",
+            "radial",
+            "forest"
+          ],
+          "choices": [
+            "radial",
+            "radial",
+            "radial",
+            "radial",
+            "radial"
+          ],
+          "scores": [
+            0.8809523809523809,
+            0.8660714285714286,
+            0.8482142857142857,
+            0.8541666666666667,
+            0.8571428571428572
+          ],
+          "mean": 0.8613095238095237,
+          "fit_seconds": 0.7655147248879075,
+          "total_seconds": 3.3998099748878303
+        }
+      },
+      "mean": 0.9144602816577804,
+      "delta": 0.006443212968948259,
+      "interval": [
+        2.7233115468414115e-05,
+        0.016711070111805393
+      ],
+      "wins": 3,
+      "losses": 0
+    },
+    "ranked": {
+      "tasks": {
+        "iris": {
+          "panel": [
+            "logistic",
+            "boost",
+            "forest"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "forest",
+            "boost",
+            "logistic"
+          ],
+          "scores": [
+            0.9743589743589745,
+            0.9487179487179488,
+            0.9209401709401709,
+            0.9465811965811967,
+            0.9487179487179488
+          ],
+          "mean": 0.9478632478632478,
+          "fit_seconds": 0.854583672247827,
+          "total_seconds": 4.419237296246138
+        },
+        "wine": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic"
+          ],
+          "scores": [
+            0.9629629629629629,
+            0.9814814814814815,
+            0.9722222222222222,
+            0.9814814814814815,
+            1.0
+          ],
+          "mean": 0.9796296296296296,
+          "fit_seconds": 0.6269653607159853,
+          "total_seconds": 4.277768027717684
+        },
+        "breast": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic",
+            "logistic"
+          ],
+          "scores": [
+            0.960587002096436,
+            0.9716981132075472,
+            0.9944444444444445,
+            0.9944444444444445,
+            0.9567085953878407
+          ],
+          "mean": 0.9755765199161426,
+          "fit_seconds": 0.9228336056694388,
+          "total_seconds": 3.9430648556717642
+        },
+        "digits": {
+          "panel": [
+            "logistic",
+            "neighbors",
+            "forest"
+          ],
+          "choices": [
+            "neighbors",
+            "neighbors",
+            "neighbors",
+            "forest",
+            "neighbors"
+          ],
+          "scores": [
+            0.977467700258398,
+            0.9797910857819858,
+            0.9797932816537468,
+            0.9687282838496186,
+            0.9729682058195708
+          ],
+          "mean": 0.975749711472664,
+          "fit_seconds": 1.8470265520736575,
+          "total_seconds": 4.560176759072419
+        },
+        "seeds": {
+          "panel": [
+            "logistic",
+            "boost",
+            "forest"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "boost",
+            "logistic",
+            "logistic"
+          ],
+          "scores": [
+            0.9226579520697168,
+            0.9237472766884531,
+            0.9444444444444445,
+            0.9248366013071895,
+            0.9237472766884531
+          ],
+          "mean": 0.9278867102396514,
+          "fit_seconds": 0.9097076477482915,
+          "total_seconds": 3.861193314749471
+        },
+        "glass": {
+          "panel": [
+            "logistic",
+            "radial",
+            "forest"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.8389376218323586,
+            0.6848196881091617,
+            0.7431773879142299,
+            0.6950536062378166,
+            0.6357212475633528
+          ],
+          "mean": 0.7195419103313838,
+          "fit_seconds": 0.8915305435657501,
+          "total_seconds": 3.6935596685671044
+        },
+        "ionosphere": {
+          "panel": [
+            "logistic",
+            "forest",
+            "neighbors"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.9508928571428572,
+            0.9441964285714286,
+            0.9241071428571428,
+            0.9040178571428572,
+            0.9174107142857143
+          ],
+          "mean": 0.928125,
+          "fit_seconds": 1.1370771890506148,
+          "total_seconds": 3.678780396052389
+        },
+        "sonar": {
+          "panel": [
+            "logistic",
+            "radial",
+            "forest"
+          ],
+          "choices": [
+            "radial",
+            "radial",
+            "radial",
+            "radial",
+            "radial"
+          ],
+          "scores": [
+            0.8809523809523809,
+            0.8660714285714286,
+            0.8482142857142857,
+            0.8541666666666667,
+            0.8571428571428572
+          ],
+          "mean": 0.8613095238095237,
+          "fit_seconds": 0.75766771286726,
+          "total_seconds": 3.3919476708670118
+        }
+      },
+      "mean": 0.9144602816577804,
+      "delta": 0.006443212968948259,
+      "interval": [
+        2.7233115468414115e-05,
+        0.016711070111805393
+      ],
+      "wins": 3,
+      "losses": 0
+    },
+    "read": {
+      "tasks": {
+        "iris": {
+          "panel": [
+            "logistic",
+            "forest",
+            "radial"
+          ],
+          "choices": [
+            "radial",
+            "radial",
+            "radial",
+            "forest",
+            "logistic"
+          ],
+          "scores": [
+            0.9743589743589745,
+            0.9487179487179488,
+            0.9722222222222222,
+            0.9465811965811967,
+            0.9487179487179488
+          ],
+          "mean": 0.9581196581196583,
+          "fit_seconds": 0.6259830864146352,
+          "total_seconds": 0.6259830864146352
+        },
+        "wine": {
+          "panel": [
+            "logistic",
+            "forest",
+            "radial"
+          ],
+          "choices": [
+            "logistic",
+            "logistic",
+            "logistic",
+            "radial",
+            "radial"
+          ],
+          "scores": [
+            0.9629629629629629,
+            0.9814814814814815,
+            0.9722222222222222,
+            0.9814814814814815,
+            1.0
+          ],
+          "mean": 0.9796296296296296,
+          "fit_seconds": 0.6232846919447184,
+          "total_seconds": 0.6232846919447184
+        },
+        "breast": {
+          "panel": [
+            "logistic",
+            "forest",
+            "radial"
+          ],
+          "choices": [
+            "radial",
+            "logistic",
+            "radial",
+            "radial",
+            "radial"
+          ],
+          "scores": [
+            0.9644654088050315,
+            0.9716981132075472,
+            0.9850104821802935,
+            0.9905660377358491,
+            0.9850104821802935
+          ],
+          "mean": 0.979350104821803,
+          "fit_seconds": 0.9361362708732486,
+          "total_seconds": 0.9361362708732486
+        },
+        "digits": {
+          "panel": [
+            "logistic",
+            "forest",
+            "radial"
+          ],
+          "choices": [
+            "radial",
+            "radial",
+            "radial",
+            "radial",
+            "radial"
+          ],
+          "scores": [
+            0.9843343444556792,
+            0.9820616171829519,
+            0.9821649763560785,
+            0.975500505561173,
+            0.9887304797213796
+          ],
+          "mean": 0.9825583846554524,
+          "fit_seconds": 2.1094995820894837,
+          "total_seconds": 2.1094995820894837
+        },
+        "seeds": {
+          "panel": [
+            "logistic",
+            "forest",
+            "radial"
+          ],
+          "choices": [
+            "logistic",
+            "radial",
+            "forest",
+            "logistic",
+            "radial"
+          ],
+          "scores": [
+            0.9226579520697168,
+            0.9422657952069716,
+            0.943355119825708,
+            0.9248366013071895,
+            0.9052287581699346
+          ],
+          "mean": 0.9276688453159041,
+          "fit_seconds": 0.6593092046678066,
+          "total_seconds": 0.6593092046678066
+        },
+        "glass": {
+          "panel": [
+            "logistic",
+            "forest",
+            "radial"
+          ],
+          "choices": [
+            "forest",
+            "forest",
+            "forest",
+            "forest",
+            "forest"
+          ],
+          "scores": [
+            0.8389376218323586,
+            0.6848196881091617,
+            0.7431773879142299,
+            0.6950536062378166,
+            0.6357212475633528
+          ],
+          "mean": 0.7195419103313838,
+          "fit_seconds": 0.9029081389307976,
+          "total_seconds": 0.9029081389307976
+        },
+        "ionosphere": {
+          "panel": [
+            "logistic",
+            "forest",
+            "radial"
+          ],
+          "choices": [
+            "radial",
+            "forest",
+            "radial",
+            "radial",
+            "radial"
+          ],
+          "scores": [
+            0.9441964285714286,
+            0.9441964285714286,
+            0.9665178571428572,
+            0.9040178571428572,
+            0.9441964285714286
+          ],
+          "mean": 0.940625,
+          "fit_seconds": 0.8947234256193042,
+          "total_seconds": 0.8947234256193042
+        },
+        "sonar": {
+          "panel": [
+            "logistic",
+            "forest",
+            "radial"
+          ],
+          "choices": [
+            "radial",
+            "radial",
+            "radial",
+            "radial",
+            "radial"
+          ],
+          "scores": [
+            0.8809523809523809,
+            0.8660714285714286,
+            0.8482142857142857,
+            0.8541666666666667,
+            0.8571428571428572
+          ],
+          "mean": 0.8613095238095237,
+          "fit_seconds": 0.7609560433775187,
+          "total_seconds": 0.7609560433775187
+        }
+      },
+      "mean": 0.9186003820854194,
+      "delta": 0.01058331339658726,
+      "interval": [
+        0.00288528226105611,
+        0.02053571428571427
+      ],
+      "wins": 5,
+      "losses": 0
+    }
+  }
+}

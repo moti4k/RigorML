@@ -1,0 +1,10 @@
+{
+  "iris": "plant species classification morphological features",
+  "wine": "chemical composition classification machine learning",
+  "breast": "binary classification high dimensional correlated features",
+  "digits": "handwritten digit classification small training sample",
+  "seeds": "grain variety classification shape features",
+  "glass": "multiclass classification imbalanced chemical composition",
+  "ionosphere": "radar signal classification small samples",
+  "sonar": "acoustic signal classification spectral features"
+}

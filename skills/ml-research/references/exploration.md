@@ -1,5 +1,7 @@
 # Follow a question across fields
 
+[Search the web and follow citations](web.md) across paper, code, dataset and discussion indexes.
+
 [Reading protocol](fieldwork.md) · [Measured retrieval and transfer](../../../benchmarks/system/auto/literature/README.md)
 
 **Start with a decision that could change.** What observable outcome would make a different action preferable? Write down the current choice, the independent unit, the consequence of an error and one competing explanation. Record the cheapest test you would actually run. In ML, use a measured failure on development data. In another discipline, start with an observation or discrepancy and the relevant standard of evidence. A narrow repair may need just one authoritative source.

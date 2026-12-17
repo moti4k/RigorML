@@ -1,0 +1,1337 @@
+{
+  "plain": {
+    "iris": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ]
+    },
+    "wine": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ]
+    },
+    "breast": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ]
+    },
+    "digits": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ]
+    },
+    "seeds": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ]
+    },
+    "glass": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ]
+    },
+    "ionosphere": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ]
+    },
+    "sonar": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ]
+    }
+  },
+  "core": {
+    "iris": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {},
+      "signals": [],
+      "index_size": 10448,
+      "seconds": 0.03758395799923164
+    },
+    "wine": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {},
+      "signals": [],
+      "index_size": 10448,
+      "seconds": 0.036679584000012255
+    },
+    "breast": {
+      "panel": [
+        "logistic",
+        "radial",
+        "forest"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {
+        "radial": 2
+      },
+      "signals": [
+        {
+          "provider": "pmlr",
+          "origin": "v206/wesel23a",
+          "methods": [
+            "radial"
+          ]
+        },
+        {
+          "provider": "pmlr",
+          "origin": "v235/tang24j",
+          "methods": [
+            "radial"
+          ]
+        }
+      ],
+      "index_size": 10448,
+      "seconds": 0.04283058299915865
+    },
+    "digits": {
+      "panel": [
+        "logistic",
+        "boost",
+        "forest"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {
+        "boost": 1
+      },
+      "signals": [
+        {
+          "provider": "pmlr",
+          "origin": "v267/ghai25a",
+          "methods": [
+            "boost"
+          ]
+        }
+      ],
+      "index_size": 10448,
+      "seconds": 0.03862979099903896
+    },
+    "seeds": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {},
+      "signals": [],
+      "index_size": 10448,
+      "seconds": 0.038133416999698966
+    },
+    "glass": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {},
+      "signals": [],
+      "index_size": 10448,
+      "seconds": 0.043431916999907116
+    },
+    "ionosphere": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {},
+      "signals": [],
+      "index_size": 10448,
+      "seconds": 0.036091250000026776
+    },
+    "sonar": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {},
+      "signals": [],
+      "index_size": 10448,
+      "seconds": 0.038088666999101406
+    }
+  },
+  "expanded": {
+    "iris": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {},
+      "signals": [],
+      "index_size": 31233,
+      "seconds": 0.16908604099990043
+    },
+    "wine": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {},
+      "signals": [],
+      "index_size": 31233,
+      "seconds": 0.16163045900066209
+    },
+    "breast": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {},
+      "signals": [],
+      "index_size": 31233,
+      "seconds": 0.1763349590000871
+    },
+    "digits": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {},
+      "signals": [],
+      "index_size": 31233,
+      "seconds": 0.17620029200043064
+    },
+    "seeds": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {},
+      "signals": [],
+      "index_size": 31233,
+      "seconds": 0.1649897500010411
+    },
+    "glass": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {
+        "forest": 1,
+        "neighbors": 1,
+        "boost": 1
+      },
+      "signals": [
+        {
+          "provider": "pmlr",
+          "origin": "v245/shan24a",
+          "methods": [
+            "forest"
+          ]
+        },
+        {
+          "provider": "pmlr",
+          "origin": "v32/kontorovichb14",
+          "methods": [
+            "neighbors"
+          ]
+        },
+        {
+          "provider": "pmlr",
+          "origin": "v89/zhang19e",
+          "methods": [
+            "boost"
+          ]
+        }
+      ],
+      "index_size": 31233,
+      "seconds": 0.17536741699950653
+    },
+    "ionosphere": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {},
+      "signals": [],
+      "index_size": 31233,
+      "seconds": 0.1740953749995242
+    },
+    "sonar": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80
+      },
+      "votes": {},
+      "signals": [],
+      "index_size": 31233,
+      "seconds": 0.16281341600006272
+    }
+  },
+  "web": {
+    "iris": {
+      "panel": [
+        "logistic",
+        "boost",
+        "forest"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12,
+        "github": 3
+      },
+      "votes": {
+        "boost": 2
+      },
+      "signals": [
+        {
+          "provider": "crossref",
+          "origin": "10.1109/access.2019.2952176",
+          "methods": [
+            "boost"
+          ]
+        },
+        {
+          "provider": "github",
+          "origin": "github:jayashalakshani/medicinal-plant-leaf-classification-using-xgboost",
+          "methods": [
+            "boost"
+          ]
+        }
+      ],
+      "snapshot": "e6d28b232590af99225eae90874a97c2dd65cd61305a725cad35e7dd4fddf4cf",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.8787438339986693,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.7855616670003656,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "leads",
+          "returned": 3,
+          "seconds": 1.2371209579996503,
+          "http": null
+        },
+        {
+          "provider": "stats",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.49385570800041023,
+          "http": null
+        }
+      ],
+      "seconds": 3.5646653739986505
+    },
+    "wine": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12,
+        "github": 12
+      },
+      "votes": {},
+      "signals": [],
+      "snapshot": "d5ad275c835d700b55c75bb05a8394248e49fc2444fec74af4d203b882632b56",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.6377550830002292,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.9690997919988149,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 1.3147311249995255,
+          "http": null
+        },
+        {
+          "provider": "stats",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.5672845830013102,
+          "http": null
+        }
+      ],
+      "seconds": 3.6508145420011715
+    },
+    "breast": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12,
+        "stats": 1
+      },
+      "votes": {},
+      "signals": [],
+      "snapshot": "31f948719840c80a672e8d737db848c758d0488b884a2f2a3fcb7b875ad31de3",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.8914594580000994,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.8870373330009897,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.6143764999997074,
+          "http": null
+        },
+        {
+          "provider": "stats",
+          "status": "leads",
+          "returned": 1,
+          "seconds": 0.4507486250004149,
+          "http": null
+        }
+      ],
+      "seconds": 3.0202448340023693
+    },
+    "digits": {
+      "panel": [
+        "logistic",
+        "neighbors",
+        "forest"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12
+      },
+      "votes": {
+        "neighbors": 2
+      },
+      "signals": [
+        {
+          "provider": "crossref",
+          "origin": "10.59350/bc6x1-yd569",
+          "methods": [
+            "neighbors"
+          ]
+        },
+        {
+          "provider": "crossref",
+          "origin": "10.59350/ghpvv-dh286",
+          "methods": [
+            "neighbors"
+          ]
+        }
+      ],
+      "snapshot": "6f9e3973d9470a3990c6586efcf208c467b7aaed72185ad5529ce0a1648621bd",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.9217303749992425,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.7398442909998266,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "unavailable",
+          "returned": 0,
+          "seconds": 0.35146912500022154,
+          "http": 403
+        },
+        {
+          "provider": "stats",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.523632832999283,
+          "http": null
+        }
+      ],
+      "seconds": 2.713162250000096
+    },
+    "seeds": {
+      "panel": [
+        "logistic",
+        "boost",
+        "forest"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12
+      },
+      "votes": {
+        "boost": 1
+      },
+      "signals": [
+        {
+          "provider": "europepmc",
+          "origin": "10.3389/fpls.2026.1909987",
+          "methods": [
+            "boost"
+          ]
+        }
+      ],
+      "snapshot": "0698ec934d126467c304dc6afa6028e02c9c5e089fed36aa22ed0f1d9a0893df",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 1.0411942499995348,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.7735101670004951,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "unavailable",
+          "returned": 0,
+          "seconds": 0.42281829200146603,
+          "http": 403
+        },
+        {
+          "provider": "stats",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.5486767499987764,
+          "http": null
+        }
+      ],
+      "seconds": 2.951478501001475
+    },
+    "glass": {
+      "panel": [
+        "logistic",
+        "radial",
+        "forest"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12
+      },
+      "votes": {
+        "forest": 1,
+        "neighbors": 1,
+        "boost": 1,
+        "radial": 2
+      },
+      "signals": [
+        {
+          "provider": "pmlr",
+          "origin": "v245/shan24a",
+          "methods": [
+            "forest"
+          ]
+        },
+        {
+          "provider": "pmlr",
+          "origin": "v32/kontorovichb14",
+          "methods": [
+            "neighbors"
+          ]
+        },
+        {
+          "provider": "pmlr",
+          "origin": "v89/zhang19e",
+          "methods": [
+            "boost"
+          ]
+        },
+        {
+          "provider": "crossref",
+          "origin": "10.1109/grc.2012.6468599",
+          "methods": [
+            "radial"
+          ]
+        },
+        {
+          "provider": "europepmc",
+          "origin": "10.1038/s41598-026-60975-z",
+          "methods": [
+            "radial"
+          ]
+        }
+      ],
+      "snapshot": "4aa49ccac9358f4d48f7e8a6e3df2f1af1ecb517e963b2b059b4220a69901d6d",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.9024165000009816,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.7492735830001038,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "unavailable",
+          "returned": 0,
+          "seconds": 0.3495737499997631,
+          "http": 403
+        },
+        {
+          "provider": "stats",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.6251213750001625,
+          "http": null
+        }
+      ],
+      "seconds": 2.80205295900123
+    },
+    "ionosphere": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12
+      },
+      "votes": {},
+      "signals": [],
+      "snapshot": "bd81b2d4ca8f12234d712e683962525b1d88a196852662c222e8017e61dbfac1",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.6847086249999847,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.7720673750009155,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "unavailable",
+          "returned": 0,
+          "seconds": 0.4432159580010193,
+          "http": 403
+        },
+        {
+          "provider": "stats",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.46730366600058915,
+          "http": null
+        }
+      ],
+      "seconds": 2.5416940830018575
+    },
+    "sonar": {
+      "panel": [
+        "logistic",
+        "radial",
+        "forest"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12,
+        "stats": 1
+      },
+      "votes": {
+        "radial": 1
+      },
+      "signals": [
+        {
+          "provider": "stats",
+          "origin": "stats:172556",
+          "methods": [
+            "radial"
+          ]
+        }
+      ],
+      "snapshot": "397098acc619b4a05c998288b38986356a49e74b8afd512be57fad9138b17fc8",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.8787216670007183,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.7610569999997097,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "unavailable",
+          "returned": 0,
+          "seconds": 0.3625727079997887,
+          "http": 403
+        },
+        {
+          "provider": "stats",
+          "status": "leads",
+          "returned": 1,
+          "seconds": 0.4688363749992277,
+          "http": null
+        }
+      ],
+      "seconds": 2.634295249999923
+    }
+  },
+  "ranked": {
+    "iris": {
+      "panel": [
+        "logistic",
+        "boost",
+        "forest"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12,
+        "github": 3
+      },
+      "votes": {
+        "boost": 0.5
+      },
+      "signals": [
+        {
+          "provider": "crossref",
+          "origin": "10.1109/access.2019.2952176",
+          "methods": [
+            "boost"
+          ]
+        },
+        {
+          "provider": "github",
+          "origin": "github:jayashalakshani/medicinal-plant-leaf-classification-using-xgboost",
+          "methods": [
+            "boost"
+          ]
+        }
+      ],
+      "snapshot": "e6d28b232590af99225eae90874a97c2dd65cd61305a725cad35e7dd4fddf4cf",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.8787438339986693,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.7855616670003656,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "leads",
+          "returned": 3,
+          "seconds": 1.2371209579996503,
+          "http": null
+        },
+        {
+          "provider": "stats",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.49385570800041023,
+          "http": null
+        }
+      ],
+      "seconds": 3.5646536239983106
+    },
+    "wine": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12,
+        "github": 12
+      },
+      "votes": {},
+      "signals": [],
+      "snapshot": "d5ad275c835d700b55c75bb05a8394248e49fc2444fec74af4d203b882632b56",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.6377550830002292,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.9690997919988149,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 1.3147311249995255,
+          "http": null
+        },
+        {
+          "provider": "stats",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.5672845830013102,
+          "http": null
+        }
+      ],
+      "seconds": 3.650802667001699
+    },
+    "breast": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12,
+        "stats": 1
+      },
+      "votes": {},
+      "signals": [],
+      "snapshot": "31f948719840c80a672e8d737db848c758d0488b884a2f2a3fcb7b875ad31de3",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.8914594580000994,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.8870373330009897,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.6143764999997074,
+          "http": null
+        },
+        {
+          "provider": "stats",
+          "status": "leads",
+          "returned": 1,
+          "seconds": 0.4507486250004149,
+          "http": null
+        }
+      ],
+      "seconds": 3.0202312500023254
+    },
+    "digits": {
+      "panel": [
+        "logistic",
+        "neighbors",
+        "forest"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12
+      },
+      "votes": {
+        "neighbors": 0.3333333333333333
+      },
+      "signals": [
+        {
+          "provider": "crossref",
+          "origin": "10.59350/bc6x1-yd569",
+          "methods": [
+            "neighbors"
+          ]
+        },
+        {
+          "provider": "crossref",
+          "origin": "10.59350/ghpvv-dh286",
+          "methods": [
+            "neighbors"
+          ]
+        }
+      ],
+      "snapshot": "6f9e3973d9470a3990c6586efcf208c467b7aaed72185ad5529ce0a1648621bd",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.9217303749992425,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.7398442909998266,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "unavailable",
+          "returned": 0,
+          "seconds": 0.35146912500022154,
+          "http": 403
+        },
+        {
+          "provider": "stats",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.523632832999283,
+          "http": null
+        }
+      ],
+      "seconds": 2.713150206998762
+    },
+    "seeds": {
+      "panel": [
+        "logistic",
+        "boost",
+        "forest"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12
+      },
+      "votes": {
+        "boost": 0.16666666666666666
+      },
+      "signals": [
+        {
+          "provider": "europepmc",
+          "origin": "10.3389/fpls.2026.1909987",
+          "methods": [
+            "boost"
+          ]
+        }
+      ],
+      "snapshot": "0698ec934d126467c304dc6afa6028e02c9c5e089fed36aa22ed0f1d9a0893df",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 1.0411942499995348,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.7735101670004951,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "unavailable",
+          "returned": 0,
+          "seconds": 0.42281829200146603,
+          "http": 403
+        },
+        {
+          "provider": "stats",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.5486767499987764,
+          "http": null
+        }
+      ],
+      "seconds": 2.9514856670011795
+    },
+    "glass": {
+      "panel": [
+        "logistic",
+        "radial",
+        "forest"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12
+      },
+      "votes": {
+        "forest": 0.025,
+        "neighbors": 0.025,
+        "boost": 0.025,
+        "radial": 0.3333333333333333
+      },
+      "signals": [
+        {
+          "provider": "pmlr",
+          "origin": "v245/shan24a",
+          "methods": [
+            "forest"
+          ]
+        },
+        {
+          "provider": "pmlr",
+          "origin": "v32/kontorovichb14",
+          "methods": [
+            "neighbors"
+          ]
+        },
+        {
+          "provider": "pmlr",
+          "origin": "v89/zhang19e",
+          "methods": [
+            "boost"
+          ]
+        },
+        {
+          "provider": "crossref",
+          "origin": "10.1109/grc.2012.6468599",
+          "methods": [
+            "radial"
+          ]
+        },
+        {
+          "provider": "europepmc",
+          "origin": "10.1038/s41598-026-60975-z",
+          "methods": [
+            "radial"
+          ]
+        }
+      ],
+      "snapshot": "4aa49ccac9358f4d48f7e8a6e3df2f1af1ecb517e963b2b059b4220a69901d6d",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.9024165000009816,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.7492735830001038,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "unavailable",
+          "returned": 0,
+          "seconds": 0.3495737499997631,
+          "http": 403
+        },
+        {
+          "provider": "stats",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.6251213750001625,
+          "http": null
+        }
+      ],
+      "seconds": 2.8020291250013543
+    },
+    "ionosphere": {
+      "panel": [
+        "logistic",
+        "forest",
+        "neighbors"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12
+      },
+      "votes": {},
+      "signals": [],
+      "snapshot": "bd81b2d4ca8f12234d712e683962525b1d88a196852662c222e8017e61dbfac1",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.6847086249999847,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.7720673750009155,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "unavailable",
+          "returned": 0,
+          "seconds": 0.4432159580010193,
+          "http": 403
+        },
+        {
+          "provider": "stats",
+          "status": "empty",
+          "returned": 0,
+          "seconds": 0.46730366600058915,
+          "http": null
+        }
+      ],
+      "seconds": 2.541703207001774
+    },
+    "sonar": {
+      "panel": [
+        "logistic",
+        "radial",
+        "forest"
+      ],
+      "counts": {
+        "pmlr": 80,
+        "crossref": 12,
+        "europepmc": 12,
+        "stats": 1
+      },
+      "votes": {
+        "radial": 1.0
+      },
+      "signals": [
+        {
+          "provider": "stats",
+          "origin": "stats:172556",
+          "methods": [
+            "radial"
+          ]
+        }
+      ],
+      "snapshot": "397098acc619b4a05c998288b38986356a49e74b8afd512be57fad9138b17fc8",
+      "services": [
+        {
+          "provider": "crossref",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.8787216670007183,
+          "http": null
+        },
+        {
+          "provider": "europepmc",
+          "status": "leads",
+          "returned": 12,
+          "seconds": 0.7610569999997097,
+          "http": null
+        },
+        {
+          "provider": "github",
+          "status": "unavailable",
+          "returned": 0,
+          "seconds": 0.3625727079997887,
+          "http": 403
+        },
+        {
+          "provider": "stats",
+          "status": "leads",
+          "returned": 1,
+          "seconds": 0.4688363749992277,
+          "http": null
+        }
+      ],
+      "seconds": 2.634279957999752
+    }
+  },
+  "read": {
+    "iris": {
+      "panel": [
+        "logistic",
+        "forest",
+        "radial"
+      ]
+    },
+    "wine": {
+      "panel": [
+        "logistic",
+        "forest",
+        "radial"
+      ]
+    },
+    "breast": {
+      "panel": [
+        "logistic",
+        "forest",
+        "radial"
+      ]
+    },
+    "digits": {
+      "panel": [
+        "logistic",
+        "forest",
+        "radial"
+      ]
+    },
+    "seeds": {
+      "panel": [
+        "logistic",
+        "forest",
+        "radial"
+      ]
+    },
+    "glass": {
+      "panel": [
+        "logistic",
+        "forest",
+        "radial"
+      ]
+    },
+    "ionosphere": {
+      "panel": [
+        "logistic",
+        "forest",
+        "radial"
+      ]
+    },
+    "sonar": {
+      "panel": [
+        "logistic",
+        "forest",
+        "radial"
+      ]
+    }
+  }
+}

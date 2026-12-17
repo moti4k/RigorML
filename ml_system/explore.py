@@ -35,6 +35,9 @@ def register(actions):
     p.add_argument("--limit", type=int, default=10)
     p.add_argument("--expect")
     p.add_argument(
+        "--expect-sources", help="Verify a gathered catalog digest before ranking"
+    )
+    p.add_argument(
         "--save-catalog",
         type=Path,
         help="Save an exclusive local JSONL snapshot for replay",
@@ -100,9 +103,7 @@ def questions(topic, brief):
     return lanes
 
 
-def collect(mode, public, catalog):
-    if mode == "blind" or (public and mode != "open"):
-        raise ValueError("Research boundary forbids this lookup")
+def validate_public(public):
     if len(public) > 8 or any(
         not 3 <= len(s.strip()) <= 180
         or re.search(
@@ -114,6 +115,12 @@ def collect(mode, public, catalog):
         raise ValueError(
             "Use up to eight short public terms without paths or credentials"
         )
+
+
+def collect(mode, public, catalog):
+    if mode == "blind" or (public and mode != "open"):
+        raise ValueError("Research boundary forbids this lookup")
+    validate_public(public)
     rows = []
     if catalog:
         with catalog.open(encoding="utf-8") as f:
@@ -132,6 +139,7 @@ def collect(mode, public, catalog):
                         origin=r["doi"],
                         text="",
                         lookup=query,
+                        provider="crossref",
                         has_update_metadata=r["has_update_metadata"],
                     )
                     for r in found
@@ -164,6 +172,12 @@ def group(rows, reviewed):
         alias = "origin:" + key(row["origin"])
         url = "url:" + address(row["url"], ledger=ledger)
         parents[root(url)] = root(alias)
+        if "pubmed" in row:
+            if not isinstance(row["pubmed"], str) or not re.fullmatch(
+                "[1-9][0-9]{0,9}", row["pubmed"]
+            ):
+                raise ValueError("Invalid PubMed number")
+            parents[root("origin:pmc:med/" + row["pubmed"])] = root(alias)
         return alias
 
     seen = [connect(r, True) for r in reviewed if r["status"] in ("primary", "counter")]
@@ -174,6 +188,9 @@ def group(rows, reviewed):
         key(r["title"])
         strings(r, "traits")
         strings(r, "references")
+        for field in ("provider", "cited_by", "lookup"):
+            if field in r:
+                key(r[field])
         pending.append((connect(r), r))
     known = {root(k) for k in seen}
     groups = {}
@@ -218,7 +235,11 @@ def bridges(titles, bodies, lanes, seeds):
 
 
 def rank(groups, lanes, traits, reviewed, encoder, device, limit, route):
-    titles = [" ".join(dict.fromkeys(r["title"] for r in g)) for g in groups]
+    titles = [
+        " ".join(dict.fromkeys(r["title"] for r in g if not r.get("title_missing")))
+        or g[0]["title"]
+        for g in groups
+    ]
     bodies = [" ".join(dict.fromkeys(r.get("text", "") for r in g)) for g in groups]
     vectors = None
     qs = list(lanes.values())
@@ -250,7 +271,19 @@ def rank(groups, lanes, traits, reviewed, encoder, device, limit, route):
     constant = set.intersection(*map(set, matches)) if len(groups) > 1 else set()
     absent = traits.difference(*matches)
     informative = [sorted(set(row) - constant) for row in matches]
-    for label, rows in [("citations", links), ("data_traits", informative)]:
+    graph = [
+        {key(r["cited_by"]) for r in g if r.get("cited_by")}
+        | set.union(
+            *(strings(r, "references") for r in g if r.get("provider") == "citing"),
+            set(),
+        )
+        for g in groups
+    ]
+    for label, rows in [
+        ("citations", links),
+        ("data_traits", informative),
+        ("citation_walk", graph),
+    ]:
         if any(rows):
             orders[label] = sorted(
                 (i for i, v in enumerate(rows) if v), key=lambda i: -len(rows[i])
@@ -274,13 +307,20 @@ def rank(groups, lanes, traits, reviewed, encoder, device, limit, route):
         return dict(
             lane=lane,
             ranks=ranks,
-            title=g[0]["title"],
+            title=next(
+                (r["title"] for r in g if not r.get("title_missing")), g[0]["title"]
+            ),
+            needs_title=all(r.get("title_missing") for r in g),
+            follows=sorted(graph[i]),
+            pubmed_ids=sorted({r["pubmed"] for r in g if "pubmed" in r}),
             via_terms=(
                 dict(seed=groups[via[i][0]][0]["url"], terms=via[i][1])
                 if i in via
                 else None
             ),
             origin=g[0]["origin"],
+            providers=sorted({r.get("provider", "local") for r in g}),
+            cited_by=sorted({r["cited_by"] for r in g if r.get("cited_by")}),
             via_public_queries=list(
                 dict.fromkeys(r["lookup"] for r in g if r.get("lookup"))
             ),
@@ -297,9 +337,31 @@ def rank(groups, lanes, traits, reviewed, encoder, device, limit, route):
         )
         if first is not None:
             extras[label] = groups[first][0]["url"]
+    provider_check = {}
+    for lane, order in orders.items():
+        shortlist = order[:limit]
+        channels = [{r.get("provider", "local") for r in groups[i]} for i in shortlist]
+        all_channels = sorted(set().union(*channels))
+        provider_check[lane] = dict(
+            candidates=len(shortlist),
+            unique_to={
+                provider: sum(s == {provider} for s in channels)
+                for provider in all_channels
+            },
+            next_step=(
+                "Rephrase or change indexes"
+                if not shortlist
+                else (
+                    "Look for independent evidence before generalizing"
+                    if len(shortlist) == 1 or len(all_channels) == 1
+                    else "Check for shared studies across indexes"
+                )
+            ),
+        )
     return dict(
         route=route,
         queue=[item(i, lane) for i, lane in selected.items()],
+        provider_check=provider_check,
         unrepresented=[k for k in orders if k not in selected.values()],
         alternate_leads_outside_budget=extras,
         trait_audit=dict(
@@ -329,7 +391,12 @@ def run(args):
     if args.route in ("hybrid", "dense") and not args.encoder:
         raise ValueError("This route requires a local encoder")
     route = args.route or ("hybrid" if args.encoder else "words")
+    digest = getattr(args, "expect_sources", None)
+    if digest and args.public:
+        raise ValueError("Verify a fixed catalog without public calls")
     rows, log = collect(spec["mode"], args.public, args.catalog)
+    if digest and fieldwork.checksum(rows) != digest:
+        raise ValueError("Source snapshot changed")
     groups, seen = group(rows, reviewed)
     if args.save_catalog:
         with args.save_catalog.open("x", encoding="utf-8") as f:

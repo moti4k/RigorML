@@ -1,0 +1,95 @@
+{
+  "pmlr": {
+    "changed": {},
+    "covered": 8,
+    "mean": 0.9144602816577804
+  },
+  "crossref": {
+    "changed": {
+      "digits": {
+        "before": [
+          "logistic",
+          "neighbors",
+          "forest"
+        ],
+        "after": [
+          "logistic",
+          "forest",
+          "neighbors"
+        ],
+        "observed": true
+      },
+      "glass": {
+        "before": [
+          "logistic",
+          "radial",
+          "forest"
+        ],
+        "after": [
+          "logistic",
+          "forest",
+          "neighbors"
+        ],
+        "observed": true
+      }
+    },
+    "covered": 8,
+    "mean": 0.9144602816577804
+  },
+  "europepmc": {
+    "changed": {
+      "seeds": {
+        "before": [
+          "logistic",
+          "boost",
+          "forest"
+        ],
+        "after": [
+          "logistic",
+          "forest",
+          "neighbors"
+        ],
+        "observed": true
+      },
+      "glass": {
+        "before": [
+          "logistic",
+          "radial",
+          "forest"
+        ],
+        "after": [
+          "logistic",
+          "forest",
+          "neighbors"
+        ],
+        "observed": true
+      }
+    },
+    "covered": 8,
+    "mean": 0.914433048542312
+  },
+  "github": {
+    "changed": {},
+    "covered": 8,
+    "mean": 0.9144602816577804
+  },
+  "stats": {
+    "changed": {
+      "sonar": {
+        "before": [
+          "logistic",
+          "radial",
+          "forest"
+        ],
+        "after": [
+          "logistic",
+          "forest",
+          "neighbors"
+        ],
+        "observed": true
+      }
+    },
+    "covered": 8,
+    "mean": 0.9093263530863518
+  }
+}
