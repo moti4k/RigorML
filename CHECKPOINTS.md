@@ -1,0 +1,59 @@
+# Resume a long Python experiment
+
+[Short unattended jobs](UNATTENDED.md) · [Choosing a training scale](FIDELITY.md) · [Русский](CHECKPOINTS.ru.md)
+
+Use [stages](ml_system/auto/stages.py) with a trusted Python solver on a local Linux or macOS filesystem supporting hard links, advisory locks and directory sync. Keep the existing task, model and evaluator. Make each expensive unit restartable, for example a data shard, a validation fold or eight trees in an ensemble. Give an independent method enough training before comparing it. Use [the rolling example](examples/research/rolling_quotes.py) for a complete application.
+
+## Save a receipt before starting
+
+Choose a deadline including validation and delivery. Pin inputs, split, code, environment, methods and metric in the design. Keep the returned digest outside the run folder. The deadline starts at initialization, even if no worker is active.
+
+```python
+from pathlib import Path
+from ml_system.auto import stages
+
+root = Path(".rigorml-runs/project")
+design = {"dataset": "example-v1", "split": "by group", "metric": "loss"}
+receipt = stages.initialize(root, design=design, seconds=3600, reserve=600)
+print(receipt)
+```
+
+Run the following block with the same design and receipt after an interruption. This small example demonstrates the interface with placeholder bytes. Substitute fresh, deterministic callbacks returning a JSON result and optionally bytes. After a successful call, the same step ID returns the saved result. Never reuse an ID for changed work.
+
+```python
+with stages.writer(root, receipt, design=design) as job:
+    job.step("control", lambda: ({"loss": 0.4}, b"checkpoint"))
+    print(job.head)
+    job.step("frozen", lambda: ({"choice": "control"}, None), phase="delivery")
+    job.step("grade", lambda: ({"verified": True}, None), phase="audit")
+    print(job.report())
+```
+
+Keep the printed event receipt separately. Pass it as `prefix=` to the writer to detect rollback behind the retained event. The read-only command verifies the chain, retained prefix and artifacts without loading models. Replace the two shell variables with the digests above.
+
+```bash
+python -m rigorml auto checkpoints .rigorml-runs/project \
+  --expect "$INITIAL" --prefix "$EARLIER_HEAD"
+```
+
+A pending event alone gives no liveness guarantee. Check the original process handle before resuming. A second cooperating writer is refused. The next owner closes an interrupted attempt once. That interval includes downtime, so it is an upper bound on active training. Completed steps retain their original costs. Uncommitted work can run again. Callbacks must tolerate this and must never perform irreversible actions. Integrity requires independently held receipts and a trusted working directory. Checkpoints do not sandbox a solver or authenticate an untrusted file.
+
+Search stops admitting work inside the delivery reserve. Supply a conservative `estimate=` in seconds for large steps. Late returns are rejected. Set a process-level timeout for hard enforcement during a blocking fit. Use a supervisor that respects the original deadline and bounded retries. The writer does not start a daemon. Once delivery starts, search stays closed. An audit needs a completed delivery step, may only retry the same ID and closes the study on success. Use a separate evaluator with independent data access where blindness is required.
+
+## Try a rolling study
+
+Provide 45 permitted daily `YYYYMMDD.parquet` files. Each contains one side of disjoint five-minute markets with epoch-aligned start seconds (`start`), local receipt milliseconds (`ts`), one `asset` per market, unit-scale bid and ask (`b`, `a`), corresponding sizes (`bs`, `az`) and cumulative five-level depths (`bd`, `ad`). Do not combine sides. Review [the feature code](examples/research/quote_flow.py) and the resource requirements before launching. The first command only initializes the job. The second runs the worker in the foreground.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+job=.rigorml-runs/quotes
+pin=$(python -m examples.research.rolling_quotes "$DATA" "$job")
+echo "$pin"
+python -m examples.research.rolling_quotes "$DATA" "$job" --resume "$pin"
+```
+
+The solver ranks completed panels by equally weighted daily mean squared error over eight forward folds. It predicts one-second changes of the last retained midpoint in cents. Conflicting snapshots at one timestamp are excluded. Features assume the millisecond has closed. No subsequent update means a carried-forward quote. Feed outages can bias this label. Check the reported no-refresh counts. The last five available days are evaluated after selection. Windows count available days, so inspect gaps separately.
+
+The comparison starts with static queue imbalance, history and changes in pressure. [Gould and Bonart](https://arxiv.org/abs/1512.03492) study the next move. [Cont, Kukanov and Stoikov](https://arxiv.org/pdf/1011.6402) relate order flow to contemporaneous changes. This example tests a transfer to future changes using observed snapshots, including a proposed interaction between persistent top and deeper pressure. It measures forecast error only. It cannot establish execution quality or profit.
+
+Trees are built in reproducible blocks. Development saves block predictions and delivery saves trusted model bytes. Preserve model files privately. Only load artifacts you produced and trust. Inspect the chosen recipe, columns, versions and chronology before reuse. This example reserves four hours after up to 24 h 15 min of search. It can stop earlier. It checks free space before building each shard and model block. RAM and total storage depend on event density. Profile your own data first. Use a new directory when the data or code changes.

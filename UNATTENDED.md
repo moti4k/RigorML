@@ -1,6 +1,6 @@
 # Leave one experiment running
 
-[Русский](UNATTENDED.ru.md) · [Task cards](AUTO.md) · [Free-form work](OPEN.md)
+[Русский](UNATTENDED.ru.md) · [Task cards](AUTO.md) · [Free-form work](OPEN.md) · [Checkpoints for longer experiments](CHECKPOINTS.md)
 
 Use this command on **Linux or macOS** for a supported task with a local dataset, a trusted checkout and the [core environment](README.md#run-a-real-experiment). It can run after you close the terminal. The computer must remain awake. No ongoing chat, subscription, GPU or scheduler is required.
 
