@@ -64,6 +64,8 @@ For earlier `auto open` runs, inspect `runs[].development.candidates` in the sav
 
 Add `--open-receipt SHA256` for each independently retained choice digest. On `--previous`, pinned decisions must still match at the original path. This verifies choice bytes only. Verify the input, forecasts, implementation and evaluator separately. The review does not import audit scores or mix these choices into paired comparisons. An adjacent `audit.json` flags possible prior exposure. Its absence cannot establish blindness. Reserve fresh confirmation data.
 
+[In a 20-task study](benchmarks/system/auto/disagreements/README.md), a rule using rejected forecasts never changed the winner. Check how often a recovered idea changes the decision. Record unchanged choices separately from measured improvements.
+
 ## Keep a past failure without repeating the investigation
 
 If an archived file still triggers a warning, inspect every reported site of that kind in the file. On a subsequent review, add for example

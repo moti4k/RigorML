@@ -1,0 +1,1145 @@
+{
+  "receipt": "aca1c49a17071c61c1ff3d233a918a6120027ec977916b029056c7fe30038ab4",
+  "results": {
+    "ACSF1": {
+      "choice": {
+        "combined": {
+          "better": 5,
+          "both_wrong": 5,
+          "switch": false,
+          "worse": 22
+        },
+        "incumbent": "plain",
+        "proposal": {
+          "better": 31,
+          "both_wrong": 12,
+          "switch": true,
+          "worse": 9
+        },
+        "winner": "analogy"
+      },
+      "cpu": 4.37437,
+      "elapsed": 4.67013,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 85,
+          "incumbent": 69,
+          "majority": 77,
+          "plain": 69,
+          "winner": 85
+        },
+        "corrected": 0,
+        "n": 100
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 85,
+          "incumbent": 69,
+          "majority": 77,
+          "plain": 69,
+          "winner": 85
+        },
+        "corrected": 0,
+        "n": 100
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "e4ceb38a1790cacbec47723f9ed7b8575fc047638168064177c67ac98407a149",
+        "minimal": "e1ebfcb457a72e5941a1a49ae18c33b3d3adf783aa113b802abdbd4651945736",
+        "plain": "a5cb7c71f30fb20a4a34520e2ebf1e2ce7c809eba11aef2358966d61d47d5c4f"
+      },
+      "refit_cpu": {
+        "analogy": 0.1866,
+        "minimal": 0.49839,
+        "plain": 0.4876
+      }
+    },
+    "Adiac": {
+      "choice": {
+        "combined": {
+          "better": 6,
+          "both_wrong": 4,
+          "switch": false,
+          "worse": 11
+        },
+        "incumbent": "plain",
+        "proposal": {
+          "better": 21,
+          "both_wrong": 20,
+          "switch": true,
+          "worse": 14
+        },
+        "winner": "analogy"
+      },
+      "cpu": 5.30899,
+      "elapsed": 5.62103,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 326,
+          "incumbent": 314,
+          "majority": 324,
+          "plain": 314,
+          "winner": 326
+        },
+        "corrected": 0,
+        "n": 391
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 326,
+          "incumbent": 314,
+          "majority": 324,
+          "plain": 314,
+          "winner": 326
+        },
+        "corrected": 0,
+        "n": 391
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "90208a1c0de893e4f4c43895ae49929604d5ece6fa96558000014f8b814f4d91",
+        "minimal": "fcfbc9e767e5a21ddb28c1c23328ead96e0d8a2c25802d51255679246782b21e",
+        "plain": "c363781b53f710d5cee3e0a6f74b5d2efbd0c9c85d25f9a7711a105046ce0121"
+      },
+      "refit_cpu": {
+        "analogy": 0.2996,
+        "minimal": 0.62776,
+        "plain": 0.52333
+      }
+    },
+    "BME": {
+      "choice": {
+        "combined": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 0
+        },
+        "incumbent": "plain",
+        "proposal": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 0
+        },
+        "winner": "plain"
+      },
+      "cpu": 3.82964,
+      "elapsed": 4.14671,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 148,
+          "incumbent": 148,
+          "majority": 146,
+          "plain": 148,
+          "winner": 148
+        },
+        "corrected": 0,
+        "n": 150
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 148,
+          "incumbent": 148,
+          "majority": 146,
+          "plain": 148,
+          "winner": 148
+        },
+        "corrected": 0,
+        "n": 150
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "fcf02ca6c547aacb1208c1c24c00550c341db1241a6c352ae09086ad64f1c6fe",
+        "minimal": "75b6e57ad9d4412cda7c30b6f7e90ea665d750b204aee1cf794c2d0af10e3f26",
+        "plain": "1c719b0816cfaab03781995ea46621f0c62a623750dfad5684106b047dc7bcc9"
+      },
+      "refit_cpu": {
+        "analogy": 0.15153,
+        "minimal": 0.43543,
+        "plain": 0.41748
+      }
+    },
+    "CBF": {
+      "choice": {
+        "combined": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 1
+        },
+        "incumbent": "minimal",
+        "proposal": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 1
+        },
+        "winner": "minimal"
+      },
+      "cpu": 4.11978,
+      "elapsed": 4.45002,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 894,
+          "incumbent": 894,
+          "majority": 894,
+          "plain": 894,
+          "winner": 894
+        },
+        "corrected": 0,
+        "n": 900
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 894,
+          "incumbent": 894,
+          "majority": 894,
+          "plain": 894,
+          "winner": 894
+        },
+        "corrected": 0,
+        "n": 900
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "40b538aafb8f33b4ab800a2f0e0c6d04f143ac013a10d6b63672583e31f9dfd7",
+        "minimal": "03b30884aa9c0cb910ae7e7602e93909f09c2c067cb0078285e63f85c0c6e292",
+        "plain": "218560a8ea578dc3022f250eefb56426e13b4212866109702d15b8ae5a1abaec"
+      },
+      "refit_cpu": {
+        "analogy": 0.25312,
+        "minimal": 0.55403,
+        "plain": 0.5007
+      }
+    },
+    "Chinatown": {
+      "choice": {
+        "combined": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 0
+        },
+        "incumbent": "plain",
+        "proposal": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 0
+        },
+        "winner": "plain"
+      },
+      "cpu": 3.64158,
+      "elapsed": 3.89534,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 334,
+          "incumbent": 334,
+          "majority": 334,
+          "plain": 334,
+          "winner": 334
+        },
+        "corrected": 0,
+        "n": 343
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 334,
+          "incumbent": 334,
+          "majority": 334,
+          "plain": 334,
+          "winner": 334
+        },
+        "corrected": 0,
+        "n": 343
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "09d85c54c60962f784d2b82609b1477d4b1d61c8b23024491cdced891b54ee92",
+        "minimal": "19eb5a28729439579ebf19c994206284f7b8fd87f6960491cb1548aa803d994d",
+        "plain": "05772bd0920001f4232e7470012e7932317ea5c4d952ad26a080c8d1698c8548"
+      },
+      "refit_cpu": {
+        "analogy": 0.11903,
+        "minimal": 0.42709,
+        "plain": 0.39024
+      }
+    },
+    "EOGVerticalSignal": {
+      "choice": {
+        "combined": {
+          "better": 6,
+          "both_wrong": 2,
+          "switch": false,
+          "worse": 8
+        },
+        "incumbent": "minimal",
+        "proposal": {
+          "better": 11,
+          "both_wrong": 15,
+          "switch": false,
+          "worse": 38
+        },
+        "winner": "minimal"
+      },
+      "cpu": 5.90228,
+      "elapsed": 6.30055,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 199,
+          "incumbent": 199,
+          "majority": 190,
+          "plain": 189,
+          "winner": 199
+        },
+        "corrected": 0,
+        "n": 362
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 199,
+          "incumbent": 199,
+          "majority": 190,
+          "plain": 189,
+          "winner": 199
+        },
+        "corrected": 0,
+        "n": 362
+      },
+      "group": "follow",
+      "predictions": {
+        "analogy": "98b84ed736095cd4c2822b44786b4ed5981409d2472dcad2fef5cbdf4117a1ce",
+        "minimal": "63f39c120c3344e4fccd85f1da27ae6a65bcea446f2c94976a5db99efbb5ed3c",
+        "plain": "9b7fded9dd2af18eda804320e8e39e792ff909cc39a4698afe4fd9d3a33a45c6"
+      },
+      "refit_cpu": {
+        "analogy": 0.3216,
+        "minimal": 0.7612,
+        "plain": 0.71414
+      }
+    },
+    "FaceAll": {
+      "choice": {
+        "combined": {
+          "better": 4,
+          "both_wrong": 1,
+          "switch": false,
+          "worse": 3
+        },
+        "incumbent": "plain",
+        "proposal": {
+          "better": 5,
+          "both_wrong": 3,
+          "switch": false,
+          "worse": 7
+        },
+        "winner": "plain"
+      },
+      "cpu": 5.97123,
+      "elapsed": 6.31714,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 1532,
+          "incumbent": 1532,
+          "majority": 1575,
+          "plain": 1532,
+          "winner": 1532
+        },
+        "corrected": 0,
+        "n": 1689
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 1533,
+          "incumbent": 1533,
+          "majority": 1576,
+          "plain": 1533,
+          "winner": 1533
+        },
+        "corrected": 0,
+        "n": 1690
+      },
+      "group": "follow",
+      "predictions": {
+        "analogy": "32e30b45e5ee9a52bae26296a2c6afa69a3dacb90f625d55439ecc8d1f3cbacc",
+        "minimal": "dd72fdce6e281f7a9b45e8a8d267ed5c29543c21b93f203df74bb2211137f31e",
+        "plain": "49167b6e3efe80bdbba757dfe0ae8584d8f2df26f8983918e8320d1008bf2e79"
+      },
+      "refit_cpu": {
+        "analogy": 0.54727,
+        "minimal": 0.91784,
+        "plain": 0.6947
+      }
+    },
+    "HouseTwenty": {
+      "choice": {
+        "combined": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 0
+        },
+        "incumbent": "plain",
+        "proposal": {
+          "better": 2,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 1
+        },
+        "winner": "plain"
+      },
+      "cpu": 4.12303,
+      "elapsed": 4.56851,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 115,
+          "incumbent": 115,
+          "majority": 113,
+          "plain": 115,
+          "winner": 115
+        },
+        "corrected": 0,
+        "n": 119
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 115,
+          "incumbent": 115,
+          "majority": 113,
+          "plain": 115,
+          "winner": 115
+        },
+        "corrected": 0,
+        "n": 119
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "9f6f024dd408f530e6b4bec6ff3a129c7dba05aa4fd78290891f01634feee459",
+        "minimal": "a034729f9312382423c6e9cc50cf2618596dd1c8c35c1d7e01e3076b62cd920a",
+        "plain": "bf3ff516f3d7ac2c754328671fad4601e5d2e4cc9afdcf5e9171e806399d817a"
+      },
+      "refit_cpu": {
+        "analogy": 0.17919,
+        "minimal": 0.48136,
+        "plain": 0.46887
+      }
+    },
+    "InsectEPGSmallTrain": {
+      "choice": {
+        "combined": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 2
+        },
+        "incumbent": "minimal",
+        "proposal": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 4
+        },
+        "winner": "minimal"
+      },
+      "cpu": 4.04076,
+      "elapsed": 4.35768,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 234,
+          "incumbent": 234,
+          "majority": 228,
+          "plain": 223,
+          "winner": 234
+        },
+        "corrected": 0,
+        "n": 234
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 249,
+          "incumbent": 249,
+          "majority": 243,
+          "plain": 238,
+          "winner": 249
+        },
+        "corrected": 0,
+        "n": 249
+      },
+      "group": "follow",
+      "predictions": {
+        "analogy": "1b630eee3871d5bdd87977c16d400ab9b5fe1e00a22cf3527e38d8dc8dc9ae4c",
+        "minimal": "a0eac10711d11755638e3ad737d41792e1f2cc38bde0115c9574d42a4a33976f",
+        "plain": "b2e94fd286d0c1a533782f571885b0f55afba812618db4db4cc0c99181923d2a"
+      },
+      "refit_cpu": {
+        "analogy": 0.18378,
+        "minimal": 0.52024,
+        "plain": 0.51143
+      }
+    },
+    "Lightning7": {
+      "choice": {
+        "combined": {
+          "better": 1,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 2
+        },
+        "incumbent": "minimal",
+        "proposal": {
+          "better": 3,
+          "both_wrong": 1,
+          "switch": false,
+          "worse": 8
+        },
+        "winner": "minimal"
+      },
+      "cpu": 4.0832,
+      "elapsed": 4.35717,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 55,
+          "incumbent": 55,
+          "majority": 56,
+          "plain": 53,
+          "winner": 55
+        },
+        "corrected": 0,
+        "n": 73
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 55,
+          "incumbent": 55,
+          "majority": 56,
+          "plain": 53,
+          "winner": 55
+        },
+        "corrected": 0,
+        "n": 73
+      },
+      "group": "follow",
+      "predictions": {
+        "analogy": "44cbc82c601dc3d81fc449c3b73ecc22d333d1446818dfed83988456ecc59761",
+        "minimal": "c7b24397309b1a4eb15dea892771b3ee30e1ffeac10c8bcd89764e37aa91ff5b",
+        "plain": "64c15007ae9d523ceb6cda63b00aa0799d25ce3651867c017bfc3a4602b6ea6e"
+      },
+      "refit_cpu": {
+        "analogy": 0.1657,
+        "minimal": 0.45911,
+        "plain": 0.44164
+      }
+    },
+    "MoteStrain": {
+      "choice": {
+        "combined": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 1
+        },
+        "incumbent": "plain",
+        "proposal": {
+          "better": 3,
+          "both_wrong": 0,
+          "switch": true,
+          "worse": 0
+        },
+        "winner": "analogy"
+      },
+      "cpu": 4.05731,
+      "elapsed": 4.39802,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 1126,
+          "incumbent": 1140,
+          "majority": 1152,
+          "plain": 1140,
+          "winner": 1126
+        },
+        "corrected": 0,
+        "n": 1252
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 1126,
+          "incumbent": 1140,
+          "majority": 1152,
+          "plain": 1140,
+          "winner": 1126
+        },
+        "corrected": 0,
+        "n": 1252
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "db30ffeabf8d3636e138a86479ce28d669e177b2f99871a12a131bff1b2c94ad",
+        "minimal": "6096d2559fc1e9e77a912730179781b7d011b63b510d79342fe96c94bb7f01e0",
+        "plain": "e964630b95dd9e3aaddca62c1439cf485fb3d189ec15f426bfa7fd022122032c"
+      },
+      "refit_cpu": {
+        "analogy": 0.2518,
+        "minimal": 0.55715,
+        "plain": 0.50764
+      }
+    },
+    "PowerCons": {
+      "choice": {
+        "combined": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 6
+        },
+        "incumbent": "minimal",
+        "proposal": {
+          "better": 1,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 8
+        },
+        "winner": "minimal"
+      },
+      "cpu": 4.2031,
+      "elapsed": 4.45658,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 113,
+          "incumbent": 113,
+          "majority": 111,
+          "plain": 104,
+          "winner": 113
+        },
+        "corrected": 0,
+        "n": 113
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 180,
+          "incumbent": 180,
+          "majority": 178,
+          "plain": 171,
+          "winner": 180
+        },
+        "corrected": 0,
+        "n": 180
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "4a2b0eb14dfc59d76eeb522c7a0a06af92a2ad4475ca2cace6928e09a5dbbecd",
+        "minimal": "6d2e77c894f85976f3f88715409c546ab26a8dba90e7389ca964f272b15c63f9",
+        "plain": "43caf84fd282247ae0a3d5a7b633804e3db0f438b0561ae37fdea842dc24ec06"
+      },
+      "refit_cpu": {
+        "analogy": 0.20221,
+        "minimal": 0.47746,
+        "plain": 0.44666
+      }
+    },
+    "SemgHandSubjectCh2": {
+      "choice": {
+        "combined": {
+          "better": 1,
+          "both_wrong": 4,
+          "switch": false,
+          "worse": 6
+        },
+        "incumbent": "minimal",
+        "proposal": {
+          "better": 6,
+          "both_wrong": 8,
+          "switch": false,
+          "worse": 35
+        },
+        "winner": "minimal"
+      },
+      "cpu": 6.50185,
+      "elapsed": 6.9183900000000005,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 429,
+          "incumbent": 429,
+          "majority": 416,
+          "plain": 378,
+          "winner": 429
+        },
+        "corrected": 0,
+        "n": 450
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 429,
+          "incumbent": 429,
+          "majority": 416,
+          "plain": 378,
+          "winner": 429
+        },
+        "corrected": 0,
+        "n": 450
+      },
+      "group": "follow",
+      "predictions": {
+        "analogy": "fa082143f08051867d54ee49330950fa8a06d0393038834f049d55649e0bd881",
+        "minimal": "19ade73c9015a72761f0b830cc44413efaa0289bdcacaf8cdee5d98b51faad72",
+        "plain": "23099b42d66b10f919e04eef1e7612e925e6ddc971e2094c932fa244b53b5224"
+      },
+      "refit_cpu": {
+        "analogy": 0.38525,
+        "minimal": 0.86206,
+        "plain": 0.79146
+      }
+    },
+    "ShapeletSim": {
+      "choice": {
+        "combined": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 1
+        },
+        "incumbent": "plain",
+        "proposal": {
+          "better": 1,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 7
+        },
+        "winner": "plain"
+      },
+      "cpu": 3.97622,
+      "elapsed": 4.30751,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 175,
+          "incumbent": 175,
+          "majority": 176,
+          "plain": 175,
+          "winner": 175
+        },
+        "corrected": 0,
+        "n": 180
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 175,
+          "incumbent": 175,
+          "majority": 176,
+          "plain": 175,
+          "winner": 175
+        },
+        "corrected": 0,
+        "n": 180
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "c00ac45860e6ca1d5ea4e20789edc00ca029d59a21cf3c694e975bc45791c77e",
+        "minimal": "a922b525912e24e94e39cd4633eafa9daf5736d619b2f8cbcbecc633d66ad80d",
+        "plain": "1236f3f33d4d5b08dbcfe29fa4d14fe086e34cf413a68c859132273aab360bc4"
+      },
+      "refit_cpu": {
+        "analogy": 0.15988,
+        "minimal": 0.49592,
+        "plain": 0.48398
+      }
+    },
+    "SmoothSubspace": {
+      "choice": {
+        "combined": {
+          "better": 2,
+          "both_wrong": 1,
+          "switch": false,
+          "worse": 4
+        },
+        "incumbent": "minimal",
+        "proposal": {
+          "better": 4,
+          "both_wrong": 2,
+          "switch": false,
+          "worse": 9
+        },
+        "winner": "minimal"
+      },
+      "cpu": 3.86614,
+      "elapsed": 4.33416,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 144,
+          "incumbent": 144,
+          "majority": 143,
+          "plain": 139,
+          "winner": 144
+        },
+        "corrected": 0,
+        "n": 150
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 144,
+          "incumbent": 144,
+          "majority": 143,
+          "plain": 139,
+          "winner": 144
+        },
+        "corrected": 0,
+        "n": 150
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "5ca1a983161ff880d1ef3e2f588a1f8293aeb62e3a179d6c46211e63b5f08dc8",
+        "minimal": "57caccef130b5ec223e3093b29d0484b68d4c10498155d5f403c65b5896bdafd",
+        "plain": "a1f66752af1d0cd787ead42b20303ca2be8d26e27ad7e53bf2047cacfcf695af"
+      },
+      "refit_cpu": {
+        "analogy": 0.11614,
+        "minimal": 0.42726,
+        "plain": 0.38632
+      }
+    },
+    "SonyAIBORobotSurface1": {
+      "choice": {
+        "combined": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 0
+        },
+        "incumbent": "plain",
+        "proposal": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 1
+        },
+        "winner": "plain"
+      },
+      "cpu": 3.8317,
+      "elapsed": 3.99602,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 556,
+          "incumbent": 556,
+          "majority": 554,
+          "plain": 556,
+          "winner": 556
+        },
+        "corrected": 0,
+        "n": 601
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 556,
+          "incumbent": 556,
+          "majority": 554,
+          "plain": 556,
+          "winner": 556
+        },
+        "corrected": 0,
+        "n": 601
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "4c26ff00904e74d9d900810a485ce4ce131b0071c63e98a63f854a8ef662359f",
+        "minimal": "1921b01751af57ff6aee68ae32444bf5ed6320deafbd715ab2133cd8563ed004",
+        "plain": "51757e0dba494491bb55eed821138d28422a087efe18d246429b8acedf7abdad"
+      },
+      "refit_cpu": {
+        "analogy": 0.16621,
+        "minimal": 0.46858,
+        "plain": 0.44649
+      }
+    },
+    "Symbols": {
+      "choice": {
+        "combined": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 0
+        },
+        "incumbent": "plain",
+        "proposal": {
+          "better": 1,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 0
+        },
+        "winner": "plain"
+      },
+      "cpu": 4.65984,
+      "elapsed": 5.0135,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 976,
+          "incumbent": 976,
+          "majority": 970,
+          "plain": 976,
+          "winner": 976
+        },
+        "corrected": 0,
+        "n": 995
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 976,
+          "incumbent": 976,
+          "majority": 970,
+          "plain": 976,
+          "winner": 976
+        },
+        "corrected": 0,
+        "n": 995
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "402bfb7dfc2570317f362500d51b2896f8f730e450e2c984fe9836f8fbf21860",
+        "minimal": "4e6dee9e2239a2f09aca0a1063d9d23d97ab5312bd9adc4ad2f30e305c1a0f76",
+        "plain": "592a35d3766440eb9bedfa5b0d3a8fcab875f60a013eb4c118dbe41e45a33c4b"
+      },
+      "refit_cpu": {
+        "analogy": 0.27363,
+        "minimal": 0.82091,
+        "plain": 0.72962
+      }
+    },
+    "ToeSegmentation1": {
+      "choice": {
+        "combined": {
+          "better": 1,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 1
+        },
+        "incumbent": "plain",
+        "proposal": {
+          "better": 1,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 3
+        },
+        "winner": "plain"
+      },
+      "cpu": 4.03575,
+      "elapsed": 4.30679,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 211,
+          "incumbent": 211,
+          "majority": 216,
+          "plain": 211,
+          "winner": 211
+        },
+        "corrected": 0,
+        "n": 224
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 215,
+          "incumbent": 215,
+          "majority": 220,
+          "plain": 215,
+          "winner": 215
+        },
+        "corrected": 0,
+        "n": 228
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "0909d3115f5177cfe841f5c1cbde3f31deedf02cf837ed1e0cdc86e688752740",
+        "minimal": "8c6ca6e4f466e6fdd4f11c1bbd726a8eb8d4c458076939db9e1e3772715b978b",
+        "plain": "c676df326352f138ea23d86f5641aa3516f88c285723c5ea152914d03eae32db"
+      },
+      "refit_cpu": {
+        "analogy": 0.18698,
+        "minimal": 0.49481,
+        "plain": 0.47044
+      }
+    },
+    "TwoLeadECG": {
+      "choice": {
+        "combined": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 0
+        },
+        "incumbent": "plain",
+        "proposal": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 0
+        },
+        "winner": "plain"
+      },
+      "cpu": 4.03482,
+      "elapsed": 4.39818,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 1138,
+          "incumbent": 1138,
+          "majority": 1136,
+          "plain": 1138,
+          "winner": 1138
+        },
+        "corrected": 0,
+        "n": 1139
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 1138,
+          "incumbent": 1138,
+          "majority": 1136,
+          "plain": 1138,
+          "winner": 1138
+        },
+        "corrected": 0,
+        "n": 1139
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "41308416a244378c029343b4b8f07d33df2998540ff009828564a37c1d43c903",
+        "minimal": "a96b1dcb8d51084174d9a541f9201a25fd33cdd9eb11d532cdbf9e614a00d3ed",
+        "plain": "384d1ab7997fbc6293d80dfadb956a37834c5155dd4af0db84d8d3ef77c1b5d2"
+      },
+      "refit_cpu": {
+        "analogy": 0.23411,
+        "minimal": 0.54367,
+        "plain": 0.49423
+      }
+    },
+    "UMD": {
+      "choice": {
+        "combined": {
+          "better": 0,
+          "both_wrong": 0,
+          "switch": false,
+          "worse": 0
+        },
+        "incumbent": "plain",
+        "proposal": {
+          "better": 1,
+          "both_wrong": 1,
+          "switch": false,
+          "worse": 0
+        },
+        "winner": "plain"
+      },
+      "cpu": 4.07931,
+      "elapsed": 4.35549,
+      "failures": [],
+      "fits": 12,
+      "fresh": {
+        "broken": 0,
+        "correct": {
+          "history": 143,
+          "incumbent": 143,
+          "majority": 143,
+          "plain": 143,
+          "winner": 143
+        },
+        "corrected": 0,
+        "n": 144
+      },
+      "full": {
+        "broken": 0,
+        "correct": {
+          "history": 143,
+          "incumbent": 143,
+          "majority": 143,
+          "plain": 143,
+          "winner": 143
+        },
+        "corrected": 0,
+        "n": 144
+      },
+      "group": "history",
+      "predictions": {
+        "analogy": "92ba611fc564a2295a768a9eddcc41603b2d283520e9551dcaac0ae6c1fec5c6",
+        "minimal": "72a08de1600512c2aef8a485edf0922b6298dfe6e15093213ca665ce9e5bccc8",
+        "plain": "92ba611fc564a2295a768a9eddcc41603b2d283520e9551dcaac0ae6c1fec5c6"
+      },
+      "refit_cpu": {
+        "analogy": 0.16058,
+        "minimal": 0.44069,
+        "plain": 0.41879
+      }
+    }
+  }
+}
