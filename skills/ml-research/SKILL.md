@@ -12,6 +12,8 @@ Use the [research protocol](references/fieldwork.md) for every new task. Investi
 3. For each candidate, describe its mechanism, what was compared, scope of the evidence, and prerequisites for transfer. Separate author reports from your interpretation. Flag claims that could not be verified and avoid assigning a joint gain to one component.
 4. Choose the simplest check that could disprove the transfer hypothesis. Record matched controls, metric and split, key costs, and stop conditions. Use `ml-competition` for competition solutions and `ml-experiment` for registration.
 
+On the evidence branch, use [scout](../../SCOUT.md) to compare a task query with a mechanism query and inspect source types separately. Use the host's search for primary methods, implementations and counterexamples. Follow relevant references and keep an explicit record of changed decisions, inaccessible evidence and unresolved counterexamples. Stop widening when the next discriminating experiment is more valuable. Reopen after a consequential surprise.
+
 ## Read past the abstract
 
 Use [paired paper reviews](../../benchmarks/system/PAPERS.md) where applicable. Open the relevant methods, ablations and limitations. Identify the most informative negative result and the assumption most likely to fail here. Check the original population, reference, evaluation unit and budget. A locator confirms where text occurs. Verify what the table actually compares before transferring a claim. Use `python -m rigorml papers TOPIC` and register a separate, unmeasured test. Keep task-specific sources out of blind attempts.

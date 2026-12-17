@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://arxiv.org/abs/1512.03492",
+    "kind": "paper",
+    "locator": "Abstract, prediction horizon and market",
+    "finding": "The prediction concerns direction of the next price move for Nasdaq equities.",
+    "limit": "Different venue and horizon. This does not establish a fill or a return on a binary contract.",
+    "decision": "retain"
+  },
+  {
+    "url": "https://arxiv.org/abs/1511.04116",
+    "kind": "paper",
+    "locator": "Abstract, competing explanations for liquidity supply",
+    "finding": "The authors discuss adverse selection and waiting costs together.",
+    "limit": "Displayed queues cannot identify our position or fill probability.",
+    "decision": "retain"
+  },
+  {
+    "url": "https://energyplus.net/assets/nrel_custom/pdfs/pdfs_v22.2.0/EngineeringReference.pdf#page=107",
+    "kind": "paper",
+    "locator": "Engineering Reference, surface heat balance",
+    "finding": "Surface heat balance combines several mechanisms including conduction and radiation.",
+    "limit": "The UCI buildings use a different simulator. The feature design is a proxy derived here.",
+    "decision": "change",
+    "before": "Compare trees and a standardized linear model.",
+    "after": "Include the same linear model with interactions of building envelope variables.",
+    "test": "Hold out whole geometries and score the same heating-load targets."
+  },
+  {
+    "url": "https://archive.ics.uci.edu/dataset/242/energy%2Befficiency",
+    "kind": "rules",
+    "locator": "Dataset information, variables table and license",
+    "finding": "Twelve building shapes and two simulated outcomes are provided under CC BY 4.0.",
+    "limit": "Performance on unseen construction sites is unknown.",
+    "decision": "retain"
+  },
+  {
+    "url": "https://arxiv.org/abs/1502.04585",
+    "kind": "counterexample",
+    "locator": "Abstract, adaptive reuse of leaderboard feedback",
+    "finding": "Repeated feedback can allow a solver to exploit a fixed evaluation set.",
+    "limit": "A test on new observations does not decontaminate prior leaderboard feedback.",
+    "decision": "reject"
+  }
+]

@@ -1,0 +1,196 @@
+{
+  "development": [
+    {
+      "query": "стакан и цена через секунду",
+      "target": [
+        "optiver-"
+      ],
+      "prior": {
+        "contests": [],
+        "rank": null
+      },
+      "literal": {
+        "contests": [],
+        "rank": null
+      },
+      "expanded": {
+        "contests": [
+          "two-sigma-financial-modeling",
+          "optiver-trading-at-the-close",
+          "principles-of-financial-engineering-20210509",
+          "optiver-realized-volatility-prediction",
+          "optiver-trading-at-the-close"
+        ],
+        "rank": 2
+      }
+    },
+    {
+      "query": "спрос магазина на завтра",
+      "target": [
+        "m5-",
+        "store-sales"
+      ],
+      "prior": {
+        "contests": [
+          "power-laws-cold-start",
+          "power-laws-forecasting",
+          "avito-demand-prediction",
+          "grupo-bimbo-inventory-demand",
+          "bike-sharing-demand"
+        ],
+        "rank": null
+      },
+      "literal": {
+        "contests": [
+          "avito-demand-prediction",
+          "power-laws-cold-start",
+          "power-laws-forecasting",
+          "grupo-bimbo-inventory-demand",
+          "bike-sharing-demand"
+        ],
+        "rank": null
+      },
+      "expanded": {
+        "contests": [
+          "walmart-recruiting-store-sales-forecasting",
+          "favorita-grocery-sales-forecasting",
+          "rossmann-store-sales",
+          "power-laws-cold-start",
+          "power-laws-forecasting"
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "query": "риски невозврата кредита",
+      "target": [
+        "home-credit"
+      ],
+      "prior": {
+        "contests": [],
+        "rank": null
+      },
+      "literal": {
+        "contests": [],
+        "rank": null
+      },
+      "expanded": {
+        "contests": [
+          "home-credit-default-risk",
+          "iiitb2020-home-credit-default-risk",
+          "home-credit-credit-risk-model-stability",
+          "loan-default-prediction",
+          "playground-series-s4e10"
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "query": "где на снимке очаг",
+      "target": [
+        "siim-"
+      ],
+      "prior": {
+        "contests": [
+          "cloud-cover",
+          "image-similarity-challenge",
+          "kelp-wanted",
+          "mars-spectrometry-gcms",
+          "wind-dependent-variables"
+        ],
+        "rank": null
+      },
+      "literal": {
+        "contests": [
+          "physionet-ecg-image-digitization",
+          "cloud-cover",
+          "image-similarity-challenge",
+          "kelp-wanted",
+          "mars-spectrometry-gcms"
+        ],
+        "rank": null
+      },
+      "expanded": {
+        "contests": [
+          "siim-acr-pneumothorax-segmentation",
+          "cloud-cover",
+          "kelp-wanted",
+          "uw-madison-gi-tract-image-segmentation",
+          "open-images-2019-instance-segmentation"
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "query": "личные нападки в комментариях",
+      "target": [
+        "jigsaw-"
+      ],
+      "prior": {
+        "contests": [],
+        "rank": null
+      },
+      "literal": {
+        "contests": [],
+        "rank": null
+      },
+      "expanded": {
+        "contests": [
+          "jigsaw-multilingual-toxic-comment-classification",
+          "jigsaw-toxic-comment-classification-challenge",
+          "iiitb-toxic-comment",
+          "jigsaw-unintended-bias-in-toxicity-classification",
+          "toxic-comments-classification-apdl-2022"
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "query": "распознать голос птицы",
+      "target": [
+        "birdclef-"
+      ],
+      "prior": {
+        "contests": [],
+        "rank": null
+      },
+      "literal": {
+        "contests": [],
+        "rank": null
+      },
+      "expanded": {
+        "contests": [
+          "mlsp-2013-birds",
+          "multilabel-bird-species-classification-nips2013",
+          "rfcx-species-audio-detection",
+          "birdsong-recognition",
+          "bengaliai-speech"
+        ],
+        "rank": null
+      }
+    }
+  ],
+  "simulation": [
+    {
+      "p": 0.5,
+      "runs": 2000,
+      "horizon": 120,
+      "any_crossing": 63,
+      "last_crossing": 3
+    },
+    {
+      "p": 0.6,
+      "runs": 2000,
+      "horizon": 120,
+      "any_crossing": 726,
+      "last_crossing": 402
+    },
+    {
+      "p": 0.7,
+      "runs": 2000,
+      "horizon": 120,
+      "any_crossing": 1926,
+      "last_crossing": 1856
+    }
+  ]
+}

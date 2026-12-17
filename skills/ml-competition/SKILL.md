@@ -5,6 +5,8 @@ description: Analyze a competition solution, audit its evidence, and turn promis
 
 # Review a competition solution
 
+When starting from a contest link, inspect permitted rules, metric, deadlines, data access, sample submission and quota in the user's connected session. Use public task terms only for external search. Check that the local command or download has its own authorized access. Ask for the one missing action if the user must join or accept terms. Save a valid local submission and verify the metric on the correct units. Before a requested upload, verify authorization, account, file digest, duplicates and remaining quota. Record returned ID and score separately from development. For [outside comparisons](../../SCOUT.md), separate verified ranks, unranked code paths and community links.
+
 1. **Recover the task contract.** Record the target, metric and its aggregation, split unit, prediction horizon, inference inputs, and when labels become available. Identify the actual evaluation window before recommending a holdout.
 2. **Build an evidence table.** For each material technique, identify what changed, the control, the evaluation population, and the reported result. Cite the source or supplied evidence label. Use `reported`, `inferred`, or `untested` to distinguish evidence from interpretation. Do not treat a leaderboard rank, an ensemble score, or a bundle of changes as an individual ablation.
 3. **Record the decision trail.** Capture why an author chose or discarded a method when the source explains it. Include negative results. Mark missing decisions or motivations as unknown. Compare numbers only within equivalent metrics, folds, and conditions.

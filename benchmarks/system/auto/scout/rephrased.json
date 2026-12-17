@@ -1,0 +1,306 @@
+[
+  {
+    "task": "нужны советы что клиент купит повторно",
+    "reformulation": "basket purchase order prediction recommendations",
+    "prior": {
+      "hit": false,
+      "contests": []
+    },
+    "scout": {
+      "hit": false,
+      "contests": []
+    },
+    "combined": {
+      "hit": true,
+      "contests": [
+        "allstate-purchase-prediction-challenge",
+        "coupon-purchase-prediction",
+        "santander-product-recommendation",
+        "basket-analysis",
+        "h-and-m-personalized-fashion-recommendations"
+      ]
+    }
+  },
+  {
+    "task": "Классифицировать облака из космоса",
+    "reformulation": "cloud segmentation satellite",
+    "prior": {
+      "hit": true,
+      "contests": [
+        "cloud-cover",
+        "mens-machine-learning-competition-2019",
+        "womens-machine-learning-competition-2018",
+        "womens-machine-learning-competition-2019",
+        "youtube8m"
+      ]
+    },
+    "scout": {
+      "hit": true,
+      "contests": [
+        "cloud-cover",
+        "mens-machine-learning-competition-2019",
+        "womens-machine-learning-competition-2018",
+        "womens-machine-learning-competition-2019",
+        "youtube8m"
+      ]
+    },
+    "combined": {
+      "hit": true,
+      "contests": [
+        "cloud-cover",
+        "kelp-wanted",
+        "understanding_cloud_organization",
+        "blood-vessel-segmentation",
+        "hubmap-kidney-segmentation"
+      ]
+    }
+  },
+  {
+    "task": "как оценить срок жизни пациента",
+    "reformulation": "mortality survival hazard",
+    "prior": {
+      "hit": false,
+      "contests": []
+    },
+    "scout": {
+      "hit": false,
+      "contests": []
+    },
+    "combined": {
+      "hit": true,
+      "contests": [
+        "predict-impact-of-air-quality-on-death-rates",
+        "equity-post-HCT-survival-predictions",
+        "equity-post-HCT-survival-predictions",
+        "equity-post-HCT-survival-predictions",
+        "equity-post-HCT-survival-predictions"
+      ]
+    }
+  },
+  {
+    "task": "запись звуков из тропического леса",
+    "reformulation": "audio rainforest species call detection",
+    "prior": {
+      "hit": false,
+      "contests": []
+    },
+    "scout": {
+      "hit": false,
+      "contests": []
+    },
+    "combined": {
+      "hit": true,
+      "contests": [
+        "rfcx-species-audio-detection",
+        "dont-call-me-turkey",
+        "invasive-species-monitoring",
+        "multilabel-bird-species-classification-nips2013",
+        "freesound-audio-tagging-2019"
+      ]
+    }
+  },
+  {
+    "task": "catboost tabular fraud detection with temporal drift",
+    "reformulation": "fraud anomaly temporal drift",
+    "prior": {
+      "hit": true,
+      "contests": [
+        "nasa-airport-pushback",
+        "playground-series-s3e4",
+        "ieee-fraud-detection",
+        "talkingdata-adtracking-fraud-detection",
+        "playground-series-s6e11"
+      ]
+    },
+    "scout": {
+      "hit": true,
+      "contests": [
+        "ieee-fraud-detection",
+        "playground-series-s3e4",
+        "talkingdata-adtracking-fraud-detection",
+        "mars-spectrometry-gcms",
+        "playground-series-s6e11"
+      ]
+    },
+    "combined": {
+      "hit": true,
+      "contests": [
+        "energy-anomaly-detection",
+        "anomaly-detection",
+        "ieee-fraud-detection",
+        "playground-series-s3e4",
+        "talkingdata-adtracking-fraud-detection"
+      ]
+    }
+  },
+  {
+    "task": "intraday limit order book forecasting",
+    "reformulation": "equities trading volatility forecasting",
+    "prior": {
+      "hit": false,
+      "contests": [
+        "bluebook-for-bulldozers",
+        "nasa-airport-pushback",
+        "power-laws-cold-start",
+        "power-laws-forecasting",
+        "rinse-over-run"
+      ]
+    },
+    "scout": {
+      "hit": true,
+      "contests": [
+        "two-sigma-financial-modeling",
+        "optiver-trading-at-the-close",
+        "optiver-realized-volatility-prediction",
+        "principles-of-financial-engineering-20210509",
+        "jane-street-real-time-market-data-forecasting"
+      ]
+    },
+    "combined": {
+      "hit": true,
+      "contests": [
+        "optiver-trading-at-the-close",
+        "optiver-realized-volatility-prediction",
+        "two-sigma-financial-modeling",
+        "principles-of-financial-engineering-20210509",
+        "jane-street-real-time-market-data-forecasting"
+      ]
+    }
+  },
+  {
+    "task": "energy consumption forecasting buildings",
+    "reformulation": "buildings energy demand forecasting",
+    "prior": {
+      "hit": true,
+      "contests": [
+        "power-laws-cold-start",
+        "power-laws-forecasting",
+        "GEF2012-wind-forecasting",
+        "ams-2014-solar-energy-prediction-contest",
+        "ashrae-energy-prediction"
+      ]
+    },
+    "scout": {
+      "hit": true,
+      "contests": [
+        "power-laws-cold-start",
+        "power-laws-forecasting",
+        "GEF2012-wind-forecasting",
+        "ams-2014-solar-energy-prediction-contest",
+        "ashrae-energy-prediction"
+      ]
+    },
+    "combined": {
+      "hit": false,
+      "contests": [
+        "power-laws-cold-start",
+        "power-laws-forecasting",
+        "GEF2012-wind-forecasting",
+        "avito-demand-prediction",
+        "grupo-bimbo-inventory-demand"
+      ]
+    }
+  },
+  {
+    "task": "fleet taxi trip duration traffic",
+    "reformulation": "urban taxi transport duration",
+    "prior": {
+      "hit": true,
+      "contests": [
+        "nyc-taxi-trip-duration",
+        "pkdd-15-taxi-trip-time-prediction-ii",
+        "pkdd-15-predict-taxi-service-trajectory-i",
+        "web-traffic-time-series-forecasting",
+        "pkdd-15-taxi-trip-time-prediction-ii"
+      ]
+    },
+    "scout": {
+      "hit": true,
+      "contests": [
+        "nyc-taxi-trip-duration",
+        "pkdd-15-taxi-trip-time-prediction-ii",
+        "pkdd-15-predict-taxi-service-trajectory-i",
+        "web-traffic-time-series-forecasting",
+        "walmart-recruiting-trip-type-classification"
+      ]
+    },
+    "combined": {
+      "hit": true,
+      "contests": [
+        "nyc-taxi-trip-duration",
+        "pkdd-15-taxi-trip-time-prediction-ii",
+        "nasa-airport-pushback",
+        "pkdd-15-predict-taxi-service-trajectory-i",
+        "web-traffic-time-series-forecasting"
+      ]
+    }
+  },
+  {
+    "task": "регрессия стоимости квартиры",
+    "reformulation": "housing apartment price prediction",
+    "prior": {
+      "hit": false,
+      "contests": [
+        "box-plots-for-education",
+        "nasa-airport-pushback",
+        "power-laws-forecasting",
+        "rinse-over-run",
+        "playground-series-s3e1"
+      ]
+    },
+    "scout": {
+      "hit": false,
+      "contests": [
+        "box-plots-for-education",
+        "nasa-airport-pushback",
+        "power-laws-forecasting",
+        "rinse-over-run",
+        "playground-series-s3e1"
+      ]
+    },
+    "combined": {
+      "hit": true,
+      "contests": [
+        "playground-series-s3e6",
+        "playground-series-s3e1",
+        "playground-series-s3e8",
+        "sberbank-russian-housing-market",
+        "nasa-airport-pushback"
+      ]
+    }
+  },
+  {
+    "task": "transformer question answering multiple languages",
+    "reformulation": "multilingual question answering",
+    "prior": {
+      "hit": true,
+      "contests": [
+        "tensorflow2-question-answering",
+        "image-similarity-challenge",
+        "mars-spectrometry-gcms",
+        "chaii-hindi-and-tamil-question-answering",
+        "wind-dependent-variables"
+      ]
+    },
+    "scout": {
+      "hit": true,
+      "contests": [
+        "tensorflow2-question-answering",
+        "chaii-hindi-and-tamil-question-answering",
+        "mars-spectrometry-gcms",
+        "wind-dependent-variables",
+        "kelp-wanted"
+      ]
+    },
+    "combined": {
+      "hit": true,
+      "contests": [
+        "tensorflow2-question-answering",
+        "chaii-hindi-and-tamil-question-answering",
+        "mars-spectrometry-gcms",
+        "wind-dependent-variables",
+        "kelp-wanted"
+      ]
+    }
+  }
+]
