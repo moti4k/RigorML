@@ -107,3 +107,26 @@ python -m rigorml auto interact review extended.csv fresh.csv next.json fresh-re
 ```
 
 For a mechanism outside this vocabulary, pass your own decision-time vectors to [signals](ml_system/auto/interactions.py) as `directions={"innovation": values}` or `states={"backlog": values}`. Use `panel` or `search` on those signals with targets trimmed by the warmup period. Python indices are relative to the trimmed series. Archive the custom code separately or use the [open evaluation path](OPEN.md). The CSV command uses only the built-in operators. Review the [two failed transfer checks](benchmarks/system/auto/interactions/README.md) before borrowing their ideas.
+
+## Check for indistinguishable splits
+
+Do alternative feature cuts partition every training example identically but separate new entities? Check numeric midpoint splits on **development** inputs, then test the actual trainer. Use only inputs allowed for the experiment.
+
+```bash
+python -m rigorml auto split-twins fit.csv dev.csv --features size height age
+python -m rigorml auto split-twins fit.csv dev.csv --features size height age --stress-target y
+```
+
+The first command requires no labels. It checks pairs of columns in both directions. Each side must contain at least 5% of fit rows and at least two rows by default. Change the count with `--min-side`. Cost grows quadratically with feature count. Start with plausible substitutes. The output shows up to ten examples, one per affected oriented pair. A match may come from an unused split. Local tree nodes and histogram bins can introduce other ties.
+
+The second command reads y only from fit. For d inputs it trains d+1 histogram boosters, including one repeat and d cyclic orders with aligned query columns. A failed repeat check points to nondeterminism. A stable fit with changing forecasts warrants a review of the affected observations. For a native trainer, pass a callable `trainer(X, y)` returning a fresh estimator with `predict(X)` to `ml_system.auto.split_twins.stress`. Keep transformed features and any feature-specific constraints aligned. Avoid selecting a favorable permutation from revealed outcomes.
+
+## Learn weights on aligned development forecasts
+
+```bash
+python -m rigorml auto regimes oof.csv query.csv proposals.csv --id row --target y --models tree ridge net
+```
+
+The first file has exactly the columns row, y, tree, ridge and net. The second omits y. Use one unique ID per observation with no shared IDs between files. All columns except the ID must be finite numeric values. Verify that every development prediction excludes the relevant unit, group and future observations. The command can check keys and shapes only. It never replaces an existing output.
+
+Use 2–8 models predicting the same scalar on its original scale. For squared loss, `pooled` learns a single convex mixture on the development rows. `conditional` tests two mixtures separated by the median prediction range. Retain the single-model and equal-weight controls. On [eight tasks](benchmarks/system/auto/regimes/README.md) the conditional rule lost on average to the common mixture. Treat both as hypotheses to freeze before independent confirmation.

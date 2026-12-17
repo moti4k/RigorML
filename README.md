@@ -15,7 +15,7 @@
 
 **[Follow an experiment from first fit to audit](RESEARCH.md)** · Preserve an independent model, inspect evidence and compare revisions before opening the final data. [New studies](benchmarks/system/auto/STUDIES.md) cover 30 time series datasets and volatility forecasts on five assets, plus a replay of eight order book files. Open Studies 08–11 in Studio from this checkout.
 
-**[Check what changes the winner](DISCOVERY.md#check-what-changes-the-winner)** · Compare familiar and unseen groups, audit preprocessing and test hidden interactions against noise.
+**[Check what changes the winner](DISCOVERY.md#check-what-changes-the-winner)** · Audit preprocessing, hidden interactions and [different forecasts from identical training fits](benchmarks/system/auto/regimes/README.md).
 
 **Choose the next experiment.** [Search across competitions and code](SCOUT.md), give the solver an independent attempt, and check a stream of fresh comparisons without repeatedly tuning on the same holdout.
 

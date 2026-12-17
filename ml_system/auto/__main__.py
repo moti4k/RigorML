@@ -61,6 +61,14 @@ def main():
         from . import pair_scan
 
         light["pair-scan"] = pair_scan
+    if len(sys.argv) > 1 and sys.argv[1] == "regimes":
+        from . import regimes
+
+        light["regimes"] = regimes
+    if len(sys.argv) > 1 and sys.argv[1] == "split-twins":
+        from . import split_twins
+
+        light["split-twins"] = split_twins
     # Tracker and planning commands also work in a bare Python checkout.
     if len(sys.argv) > 1 and sys.argv[1] in light:
         module = light[sys.argv[1]]
@@ -91,6 +99,8 @@ def main():
         project,
         pair_scan,
         rank_risk,
+        regimes,
+        split_twins,
         support,
         research,
         seasonal,
@@ -124,6 +134,8 @@ def main():
     actions["panel-forecast"] = panel_forecast
     actions["panel-trial"] = angle_trial
     actions["pair-scan"] = pair_scan
+    actions["regimes"] = regimes
+    actions["split-twins"] = split_twins
     actions["rank-risk"] = rank_risk
     actions["support"] = support
     for module in actions.values():

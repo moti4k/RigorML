@@ -26,6 +26,8 @@ For a large, unfamiliar search, preselect a small, representative set of **compl
 
 **Changing context can change the winner.** [Replay a short and a long forecast](TIMECHECK.md) on identical origins. Compare the retained candidates with the entire menu. Report the cost of a miss relative to a useful improvement, plus the error of the actual early choice. Keep using full comparisons on a sample of new tasks so that methods dropped early can still supply evidence.
 
+On [eight small regression tasks](benchmarks/system/auto/regimes/README.md), keeping two of four models at step 4 dropped the final development winner on five tasks. At step 16 it still dropped three. At 48 it retained all eight. These checkpoints mix trees, boosting stages and neural epochs. They do not represent equal cost or a universal stopping rule. Keep a complete trajectory for each distinct mechanism before adopting a shortcut.
+
 ## Which of the surviving models should continue first?
 
 Use [a saved forecast and review](HORIZON.md) to check the historical prediction against the validation leader and measure the price of extra information. A ranking does not authorize pruning.

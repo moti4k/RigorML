@@ -1,0 +1,440 @@
+{
+  "estate": {
+    "audit": {
+      "fit": 331,
+      "query": 83,
+      "minimum": 17,
+      "matching_partitions": 0,
+      "disagreeing_partitions": 0,
+      "affected": 0,
+      "examples": [],
+      "scope": "Raw midpoint splits only. Verify actual model thresholds before attributing an error."
+    },
+    "roots": [],
+    "max_fit_range": 0.0,
+    "max_query_range": 0.0,
+    "changed_queries": 0,
+    "original": 8.866444633499103,
+    "median": 8.866444633499103
+  },
+  "mpg": {
+    "audit": {
+      "fit": 307,
+      "query": 85,
+      "minimum": 16,
+      "matching_partitions": 1,
+      "disagreeing_partitions": 1,
+      "affected": 1,
+      "examples": [
+        {
+          "first": 0,
+          "second": 1,
+          "le": 7.0,
+          "other_rule": "<=",
+          "other_cut": 259.0,
+          "fit_left": 205,
+          "affected": 1
+        }
+      ],
+      "scope": "Raw midpoint splits only. Verify actual model thresholds before attributing an error."
+    },
+    "roots": [],
+    "max_fit_range": 0.0,
+    "max_query_range": 0.2161408282714845,
+    "changed_queries": 1,
+    "original": 5.092683271631186,
+    "median": 5.092683271631186
+  },
+  "wine": {
+    "audit": {
+      "fit": 1279,
+      "query": 320,
+      "minimum": 64,
+      "matching_partitions": 0,
+      "disagreeing_partitions": 0,
+      "affected": 0,
+      "examples": [],
+      "scope": "Raw midpoint splits only. Verify actual model thresholds before attributing an error."
+    },
+    "roots": [],
+    "max_fit_range": 0.0,
+    "max_query_range": 0.0,
+    "changed_queries": 0,
+    "original": 0.6119204258260745,
+    "median": 0.6119204258260745
+  },
+  "abalone": {
+    "audit": {
+      "fit": 3341,
+      "query": 836,
+      "minimum": 168,
+      "matching_partitions": 0,
+      "disagreeing_partitions": 0,
+      "affected": 0,
+      "examples": [],
+      "scope": "Raw midpoint splits only. Verify actual model thresholds before attributing an error."
+    },
+    "roots": [],
+    "max_fit_range": 0.0,
+    "max_query_range": 0.0,
+    "changed_queries": 0,
+    "original": 1.993156222964966,
+    "median": 1.993156222964966
+  },
+  "power": {
+    "audit": {
+      "fit": 7654,
+      "query": 1914,
+      "minimum": 383,
+      "matching_partitions": 0,
+      "disagreeing_partitions": 0,
+      "affected": 0,
+      "examples": [],
+      "scope": "Raw midpoint splits only. Verify actual model thresholds before attributing an error."
+    },
+    "roots": [],
+    "max_fit_range": 0.0,
+    "max_query_range": 0.0,
+    "changed_queries": 0,
+    "original": 3.5703688501885633,
+    "median": 3.5703688501885633
+  },
+  "solar": {
+    "audit": {
+      "fit": 14980,
+      "query": 3746,
+      "minimum": 749,
+      "matching_partitions": 38,
+      "disagreeing_partitions": 26,
+      "affected": 3709,
+      "examples": [
+        {
+          "first": 3,
+          "second": 4,
+          "le": 0.8611343110378133,
+          "other_rule": ">",
+          "other_cut": 0.5055575073888168,
+          "fit_left": 6090,
+          "affected": 3709
+        }
+      ],
+      "scope": "Raw midpoint splits only. Verify actual model thresholds before attributing an error."
+    },
+    "roots": [],
+    "max_fit_range": 0.0,
+    "max_query_range": 38.48628382606739,
+    "changed_queries": 198,
+    "original": 58.05989466211069,
+    "median": 58.05989466211069
+  },
+  "steel": {
+    "audit": {
+      "fit": 27493,
+      "query": 6874,
+      "minimum": 1375,
+      "matching_partitions": 0,
+      "disagreeing_partitions": 0,
+      "affected": 0,
+      "examples": [],
+      "scope": "Raw midpoint splits only. Verify actual model thresholds before attributing an error."
+    },
+    "roots": [],
+    "max_fit_range": 0.0,
+    "max_query_range": 6.776927436002225,
+    "changed_queries": 1974,
+    "original": 9.695840657889608,
+    "median": 9.695840657889608
+  },
+  "bike": {
+    "audit": {
+      "fit": 578,
+      "query": 145,
+      "minimum": 29,
+      "matching_partitions": 0,
+      "disagreeing_partitions": 0,
+      "affected": 0,
+      "examples": [],
+      "scope": "Raw midpoint splits only. Verify actual model thresholds before attributing an error."
+    },
+    "roots": [],
+    "max_fit_range": 0.0,
+    "max_query_range": 531.9652515550351,
+    "changed_queries": 103,
+    "original": 1305.5963139429923,
+    "median": 1305.5963139429923
+  },
+  "heating": {
+    "audit": {
+      "fit": 576,
+      "query": 192,
+      "minimum": 29,
+      "matching_partitions": 16,
+      "disagreeing_partitions": 6,
+      "affected": 192,
+      "examples": [
+        {
+          "first": 0,
+          "second": 1,
+          "le": 0.64,
+          "other_rule": ">",
+          "other_cut": 784.0,
+          "fit_left": 64,
+          "affected": 64
+        },
+        {
+          "first": 0,
+          "second": 3,
+          "le": 0.735,
+          "other_rule": ">",
+          "other_cut": 183.75,
+          "fit_left": 256,
+          "affected": 64
+        },
+        {
+          "first": 0,
+          "second": 4,
+          "le": 0.735,
+          "other_rule": "<=",
+          "other_cut": 5.25,
+          "fit_left": 256,
+          "affected": 64
+        },
+        {
+          "first": 1,
+          "second": 3,
+          "le": 686.0,
+          "other_rule": "<=",
+          "other_cut": 183.75,
+          "fit_left": 320,
+          "affected": 64
+        },
+        {
+          "first": 1,
+          "second": 4,
+          "le": 686.0,
+          "other_rule": ">",
+          "other_cut": 5.25,
+          "fit_left": 320,
+          "affected": 64
+        }
+      ],
+      "scope": "Raw midpoint splits only. Verify actual model thresholds before attributing an error."
+    },
+    "roots": [
+      {
+        "first_column": 0,
+        "column": 0,
+        "cut": 0.735,
+        "gain": 51009.20863260592,
+        "changed_fit": 0,
+        "changed_test": 0,
+        "group_five_mean": 35.50695250579295
+      },
+      {
+        "first_column": 1,
+        "column": 1,
+        "cut": 686.0,
+        "gain": 51009.20863260592,
+        "changed_fit": 0,
+        "changed_test": 0,
+        "group_five_mean": 36.07607798678079
+      },
+      {
+        "first_column": 2,
+        "column": 3,
+        "cut": 183.75,
+        "gain": 51009.20863260592,
+        "changed_fit": 0,
+        "changed_test": 64,
+        "group_five_mean": 12.066677165664629
+      },
+      {
+        "first_column": 3,
+        "column": 3,
+        "cut": 183.75,
+        "gain": 51009.20863260592,
+        "changed_fit": 0,
+        "changed_test": 64,
+        "group_five_mean": 12.066677165664629
+      },
+      {
+        "first_column": 4,
+        "column": 4,
+        "cut": 5.25,
+        "gain": 51009.20863260592,
+        "changed_fit": 0,
+        "changed_test": 64,
+        "group_five_mean": 12.067757803876413
+      },
+      {
+        "first_column": 5,
+        "column": 0,
+        "cut": 0.735,
+        "gain": 51009.20863260592,
+        "changed_fit": 0,
+        "changed_test": 0,
+        "group_five_mean": 35.50695250579295
+      },
+      {
+        "first_column": 6,
+        "column": 0,
+        "cut": 0.735,
+        "gain": 51009.20863260592,
+        "changed_fit": 0,
+        "changed_test": 0,
+        "group_five_mean": 35.50695250579295
+      },
+      {
+        "first_column": 7,
+        "column": 0,
+        "cut": 0.735,
+        "gain": 51009.20863260592,
+        "changed_fit": 0,
+        "changed_test": 0,
+        "group_five_mean": 35.50695250579295
+      }
+    ],
+    "max_fit_range": 0.0,
+    "max_query_range": 26.386280753302614,
+    "changed_queries": 192,
+    "original": 13.840171244860501,
+    "median": 13.840171244860501
+  },
+  "cooling": {
+    "audit": {
+      "fit": 576,
+      "query": 192,
+      "minimum": 29,
+      "matching_partitions": 16,
+      "disagreeing_partitions": 6,
+      "affected": 192,
+      "examples": [
+        {
+          "first": 0,
+          "second": 1,
+          "le": 0.64,
+          "other_rule": ">",
+          "other_cut": 784.0,
+          "fit_left": 64,
+          "affected": 64
+        },
+        {
+          "first": 0,
+          "second": 3,
+          "le": 0.735,
+          "other_rule": ">",
+          "other_cut": 183.75,
+          "fit_left": 256,
+          "affected": 64
+        },
+        {
+          "first": 0,
+          "second": 4,
+          "le": 0.735,
+          "other_rule": "<=",
+          "other_cut": 5.25,
+          "fit_left": 256,
+          "affected": 64
+        },
+        {
+          "first": 1,
+          "second": 3,
+          "le": 686.0,
+          "other_rule": "<=",
+          "other_cut": 183.75,
+          "fit_left": 320,
+          "affected": 64
+        },
+        {
+          "first": 1,
+          "second": 4,
+          "le": 686.0,
+          "other_rule": ">",
+          "other_cut": 5.25,
+          "fit_left": 320,
+          "affected": 64
+        }
+      ],
+      "scope": "Raw midpoint splits only. Verify actual model thresholds before attributing an error."
+    },
+    "roots": [
+      {
+        "first_column": 0,
+        "column": 0,
+        "cut": 0.735,
+        "gain": 47081.78628813416,
+        "changed_fit": 0,
+        "changed_test": 0,
+        "group_five_mean": 36.055277741097164
+      },
+      {
+        "first_column": 1,
+        "column": 1,
+        "cut": 686.0,
+        "gain": 47081.78628813416,
+        "changed_fit": 0,
+        "changed_test": 0,
+        "group_five_mean": 37.07040168587862
+      },
+      {
+        "first_column": 2,
+        "column": 3,
+        "cut": 183.75,
+        "gain": 47081.78628813416,
+        "changed_fit": 0,
+        "changed_test": 64,
+        "group_five_mean": 15.043470396311932
+      },
+      {
+        "first_column": 3,
+        "column": 3,
+        "cut": 183.75,
+        "gain": 47081.78628813416,
+        "changed_fit": 0,
+        "changed_test": 64,
+        "group_five_mean": 15.043470396311932
+      },
+      {
+        "first_column": 4,
+        "column": 4,
+        "cut": 5.25,
+        "gain": 47081.78628813416,
+        "changed_fit": 0,
+        "changed_test": 64,
+        "group_five_mean": 15.043470396311932
+      },
+      {
+        "first_column": 5,
+        "column": 0,
+        "cut": 0.735,
+        "gain": 47081.78628813416,
+        "changed_fit": 0,
+        "changed_test": 0,
+        "group_five_mean": 36.055277741097164
+      },
+      {
+        "first_column": 6,
+        "column": 0,
+        "cut": 0.735,
+        "gain": 47081.78628813416,
+        "changed_fit": 0,
+        "changed_test": 0,
+        "group_five_mean": 36.055277741097164
+      },
+      {
+        "first_column": 7,
+        "column": 0,
+        "cut": 0.735,
+        "gain": 47081.78628813416,
+        "changed_fit": 0,
+        "changed_test": 0,
+        "group_five_mean": 36.055277741097164
+      }
+    ],
+    "max_fit_range": 0.0,
+    "max_query_range": 24.177183659085514,
+    "changed_queries": 192,
+    "original": 12.650665030804227,
+    "median": 12.650665030804227
+  }
+}

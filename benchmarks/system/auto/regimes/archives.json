@@ -1,0 +1,38 @@
+{
+  "estate": {
+    "url": "https://archive.ics.uci.edu/static/public/477/real+estate+valuation+data+set.zip",
+    "sha256": "aa437bdac3ca23200258a0a58d251c0af90651aeaf7c7a07aaa714f0f9f25e2c"
+  },
+  "mpg": {
+    "url": "https://archive.ics.uci.edu/static/public/9/auto+mpg.zip",
+    "sha256": "5fc1507522b73b8050d3aa45df51eefe1b666ae5f428a5f1347b6483339f1003"
+  },
+  "wine": {
+    "url": "https://archive.ics.uci.edu/static/public/186/wine+quality.zip",
+    "sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4"
+  },
+  "abalone": {
+    "url": "https://archive.ics.uci.edu/static/public/1/abalone.zip",
+    "sha256": "755a6a67c5b266961a3f149ea13be2cfb6e6c727e48cee3c83bc0b4526210ee4"
+  },
+  "power": {
+    "url": "https://archive.ics.uci.edu/static/public/294/combined+cycle+power+plant.zip",
+    "sha256": "cc7b2a4977c0a44e8221c91d9a7e5746b3c68186cff7e5c61c70af6432b98c7a"
+  },
+  "solar": {
+    "url": "https://archive.ics.uci.edu/static/public/374/appliances+energy+prediction.zip",
+    "sha256": "2fccf354445d886e7917620b0195db1f3e3e34d5a067a93b844694a4c561255a"
+  },
+  "steel": {
+    "url": "https://archive.ics.uci.edu/static/public/851/steel+industry+energy+consumption.zip",
+    "sha256": "d82d28b33780ff1582507fcf08ae764ff648af459d58234370c551e62aadeaef"
+  },
+  "bike": {
+    "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+    "sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401"
+  },
+  "energy": {
+    "url": "https://archive.ics.uci.edu/static/public/242/energy+efficiency.zip",
+    "sha256": "499441eee27929a4b00417f58fd8c63c9cc14b8a71520cd0dd27fcb626738351"
+  }
+}

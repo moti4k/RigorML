@@ -129,7 +129,7 @@ python -m rigorml auto run .rigorml-runs/first .rigorml-runs/digits.csv examples
 
 [Проверьте гипотезу на следующих прогнозах](DISCOVERY.ru.md). В [опыте на семи наборах](benchmarks/system/auto/interactions/README.md) одна поправка помогла в 100 из 108 исходных рядов и ухудшила 224 из 366 туристических рядов. Поэтому её можно проверить отдельно, автоматической замены модели нет.
 
-[Когда меняется лучший метод](benchmarks/system/auto/intake/README.md) · Проверьте незнакомые группы, утечки при подготовке данных и случайные находки при поиске взаимодействий.
+[Когда меняется лучший метод](benchmarks/system/auto/intake/README.md) · Проверьте утечки, случайные находки и [зависимость прогнозов от порядка столбцов](benchmarks/system/auto/regimes/README.md).
 
 [Начните с одного исследовательского вопроса](DISCOVERY.md) через `auto brief --focus`. Сравните [бюджеты на час, шесть часов и сутки](ALLOCATION.md#protect-the-first-meaningful-result). На [шести задачах регрессии](benchmarks/system/auto/synthesis/README.md) выбор по валидации дал лучший средний результат, чем обязательное применение самой глубокой формулы.
 
