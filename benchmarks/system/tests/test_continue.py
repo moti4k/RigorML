@@ -544,3 +544,88 @@ class Continue(unittest.TestCase):
         self.call(*args, ok=False)
         self.call("--open-receipt", bad, ok=False)
         self.assertEqual(self.call()["runs"][0]["state"], "inconsistent")
+
+    def loss_project(self):
+        rows = [row(), row("challenger", 0.9)]
+        (self.project / "trials.json").write_text(json.dumps(rows))
+        (self.project / "evidence.md").write_text("Private observations")
+        (self.project / "old.md").write_text("Old interpretation")
+        start = self.base / "start.json"
+        ticket = self.call(
+            "--control", "old", "--purpose", "production", "--save", start
+        )
+        prior = ["--previous", start, "--expect", ticket["receipt"]]
+        note = [
+            "--loss-study",
+            "1",
+            "evidence.md",
+            "private explanation",
+            "try a feature",
+            "no change",
+        ]
+        return rows, prior, note
+
+    def test_loss_study_and_outcome(self):
+        _, prior, note = self.loss_project()
+        plan = self.base / "plan.json"
+        proposal = self.call(*prior, *note, "--save", plan)
+        self.assertEqual(proposal["study_counts"], {"pending": 1})
+        self.assertNotIn("private explanation", json.dumps(proposal))
+        args = ["--previous", plan, "--expect", proposal["receipt"]]
+        again = self.call(*args, "--probe", "Another approach")
+        self.assertEqual(again["brief"]["next"], "Another approach")
+        self.assertEqual(again["context"]["purpose"], "production")
+        self.assertIn("loss_review", again["brief"])
+        (study,) = again["loss_studies"]
+        self.assertEqual(study["proposed_from"], prior[-1])
+        self.assertEqual(study["setback"], 1)
+        self.call(*args, *note, ok=False)
+        self.call(*args, "--loss-outcome", "1", "old.md", "supported", ok=False)
+        self.call(*args, "--loss-outcome", "1", "evidence.md", "supported", ok=False)
+        final = self.base / "final.json"
+        result = self.project / "outcome.md"
+        result.write_text("Test contradicted prediction")
+        opts = ["--loss-outcome", "1", "outcome.md", "refuted"]
+        self.call(*args, *opts[:-1], "winner", ok=False)
+        end = self.call(*args, *opts, "--save", final)
+        self.assertEqual(end["study_counts"], {"refuted": 1})
+        after = ["--previous", final, "--expect", end["receipt"]]
+        restored = self.call(*after)
+        self.assertEqual(restored["comparison"], again["comparison"])
+        self.assertNotIn("loss_review", restored["brief"])
+        self.assertEqual(
+            restored["loss_studies"][0]["outcome"]["conclusion"], "refuted"
+        )
+        self.call(*after, *opts, ok=False)
+        result.write_text("Changed")
+        self.assertEqual(self.call(*after)["retired_studies"], [1])
+
+    def test_loss_study_tracks_real_records(self):
+        rows, prior, note = self.loss_project()
+        for bad in ("0", "2", "-1", "1.0"):
+            self.call(*prior, note[0], bad, *note[2:], ok=False)
+        self.call(*note, ok=False)
+        self.call(*prior, *note[:2], "trials.json", *note[3:], ok=False)
+        self.call(*prior, *note[:-1], "", ok=False)
+        out = self.base / "second.json"
+        second = self.call(*prior, *note, "--save", out)
+        opts = ["--previous", out, "--expect", second["receipt"]]
+        self.assertEqual(
+            self.call(*opts, "--purpose", "competition")["retired_studies"], [1]
+        )
+        rows.extend([row(data_id="a"), row("second", 0.6, data_id="a")])
+        log = self.project / "trials.json"
+        log.write_text(json.dumps(rows))
+        now = self.call(*opts)
+        self.assertEqual(now["loss_studies"][0]["setback"], 2)
+        self.assertEqual(now["setbacks"][1]["method"], "challenger")
+        rows[1]["score"] = 0.75
+        log.write_text(json.dumps(rows))
+        self.assertEqual(self.call(*opts)["retired_studies"], [1])
+        self.call(*prior, *note, ok=False)
+        rows[1]["score"] = 0.9
+        log.write_text(json.dumps(rows))
+        (self.project / "evidence.md").write_text("Overwritten")
+        self.assertEqual(self.call(*opts)["retired_studies"], [1])
+        (self.project / "outcome.md").write_text("New result")
+        self.call(*opts, "--loss-outcome", "1", "outcome.md", "supported", ok=False)

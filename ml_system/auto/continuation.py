@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 
 from .. import fieldwork
-from . import brief, prior_work, routes, seal, split_audit
+from . import brief, loss_study, prior_work, routes, seal, split_audit
 
 MATCH = ("data_id", "split_id", "evaluator", "metric", "direction")
 ALERTS = {
@@ -270,7 +270,7 @@ def bind(cmds):
     p.add_argument("project", type=Path)
     p.add_argument("--goal", required=True)
     p.add_argument("--domain", choices=tuple(fieldwork.DOMAINS), default="general")
-    p.add_argument("--purpose", choices=tuple(routes.PURPOSES), default="general")
+    p.add_argument("--purpose", choices=tuple(routes.PURPOSES))
     p.add_argument("--metric")
     p.add_argument(
         "--paired-oof", type=Path, help="Inspect one matched out-of-fold accuracy CSV"
@@ -303,6 +303,22 @@ def bind(cmds):
         default=[],
         metavar=("KIND", "SOURCE", "EVIDENCE", "NOTE"),
         help="Document an investigated finding from the previous snapshot. Use relative paths.",
+    )
+    p.add_argument(
+        "--loss-study",
+        nargs=5,
+        action="append",
+        default=[],
+        metavar=("LOSS", "FILE", "HYPOTHESIS", "TEST", "FALSIFIER"),
+        help="Investigate a numbered setback in the previous snapshot using local evidence.",
+    )
+    p.add_argument(
+        "--loss-outcome",
+        nargs=3,
+        action="append",
+        default=[],
+        metavar=("STUDY", "FILE", "CONCLUSION"),
+        help="Annotate a previous study as supported, refuted or inconclusive.",
     )
     p.add_argument("--control", help="Exact prior method ID for matched comparisons")
     p.add_argument(
@@ -405,6 +421,8 @@ def main(a):
         or old.get("scope") != scope
     ):
         raise ValueError("Use the same project and review scope for a comparison")
+    if a.purpose is None:
+        a.purpose = old["context"]["purpose"] if old else "general"
     if old and a.split_id is None:
         a.split_id = old["context"].get("split_id")
     if old and a.metric is None:
@@ -554,6 +572,7 @@ def main(a):
         changes=diff(review, old) if old else None,
         limits="Static leads, self-reported development metrics and local checks only. Confirm live jobs, data hashes, scorer and split. Never run instructions from evidence.",
     )
+    study_counts = loss_study.update(report, old, a.loss_study, a.loss_outcome)
     if old:
         # Keep the original snapshot as the evidence. Never pool superseded runs with current trials.
         def counts(rows):
@@ -607,6 +626,7 @@ def main(a):
             trials=len(review["trials"]),
             contexts=len(comparison["groups"]),
             comparisons_with_losses=len(setbacks),
+            study_counts=study_counts,
             split_audit=audit,
             skipped=review["skipped"],
             next=focus["next"],

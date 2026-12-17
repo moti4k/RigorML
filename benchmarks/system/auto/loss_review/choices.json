@@ -1,0 +1,661 @@
+{
+  "sources": {
+    "PROTOCOL.md": "b1cfb6d333476a1df81c9b1537419bf4013bf0a8e4581736992be9add61511b5",
+    "continuation.py": "7ff809975808f63b7a131afcbe2b12d3c1649380d21039dcca04b7daabb8e05b",
+    "loss_study.py": "ea8a67b1936ada7a51976936116bd0f2eeb0540ff6c5d4f615eec64f93e4ebba",
+    "pmlb.json": "b948733d17511574bc3d3c6eb6c7849d8751039cac7ce34df5e940dce0db4b08",
+    "prior_work.py": "a6e52340098b1b13b81bbd82c6f21813527c15e5d79d23cf0d7f3765b7a9da72",
+    "study.py": "44c49c7250c2fd7fca706b5e077fd655ecf5720ec5565258fc929e6f5e6e97bd",
+    "transfer.py": "b576e5de1d2a26314b372b01404c523bf6830dc944de149f2a525f4199591831"
+  },
+  "tasks": {
+    "biomed-731": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "original"
+      },
+      "cpu": {
+        "linear": 0.005691917999999907,
+        "rbf": 0.003927027999999999,
+        "shrink": 0.0056315650000000606,
+        "weight": 0.004951438999999946
+      },
+      "development": {
+        "linear": 0.8713119899560577,
+        "rbf": 0.8713119899560577,
+        "shrink": 0.837413684871312,
+        "weight": 0.8612680477087257
+      },
+      "fit": "bc73db0533a57e66729a5f9b165ccffdec914571913928a9f1fdc50296925dca",
+      "gap": 0.18330194601381034,
+      "incumbent": "linear",
+      "loss": true,
+      "name": "biomed",
+      "proposal": "weight",
+      "review_seconds": 0.3203642126172781,
+      "seed": 731
+    },
+    "biomed-732": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "original"
+      },
+      "cpu": {
+        "linear": 0.00531056299999999,
+        "rbf": 0.0038812419999999515,
+        "shrink": 0.004666072999999993,
+        "weight": 0.004546438999999958
+      },
+      "development": {
+        "linear": 0.8563084112149533,
+        "rbf": 0.8443146417445483,
+        "shrink": 0.8396417445482867,
+        "weight": 0.8496105919003115
+      },
+      "fit": "f45a0d67ead75eccbb22cb06a24b6ca282f6a93400904c2f47fe7fd80e36cbb7",
+      "gap": 0.21261682242990654,
+      "incumbent": "linear",
+      "loss": true,
+      "name": "biomed",
+      "proposal": "weight",
+      "review_seconds": 0.3204090157523751,
+      "seed": 732
+    },
+    "bupa-731": {
+      "choices": {
+        "history": "shrink",
+        "shrink": "shrink",
+        "weight": "original"
+      },
+      "cpu": {
+        "linear": 0.004768675999999972,
+        "rbf": 0.0059878620000000105,
+        "shrink": 0.004316929000000025,
+        "weight": 0.004493670000000005
+      },
+      "development": {
+        "linear": 0.6273433807698368,
+        "rbf": 0.6242188730767211,
+        "shrink": 0.6345376253741533,
+        "weight": 0.6237462584676785
+      },
+      "fit": "7f5fe709f7172299483659f9ca88ad1544e4f06be63f6010f2c3f631422dd947",
+      "gap": -0.1467730924749252,
+      "incumbent": "linear",
+      "loss": true,
+      "name": "bupa",
+      "proposal": "shrink",
+      "review_seconds": 0.30516124330461025,
+      "seed": 731
+    },
+    "bupa-732": {
+      "choices": {
+        "history": "weight",
+        "shrink": "shrink",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.004580432999999995,
+        "rbf": 0.005773289999999931,
+        "shrink": 0.005346791999999989,
+        "weight": 0.0055712830000000935
+      },
+      "development": {
+        "linear": 0.605026455026455,
+        "rbf": 0.6301587301587301,
+        "shrink": 0.6412698412698412,
+        "weight": 0.6343915343915344
+      },
+      "fit": "acd429da066f701beb998aa6146ff5b3fe45314df263d26f2038bb674dacb2b8",
+      "gap": 0.2825396825396826,
+      "incumbent": "rbf",
+      "loss": true,
+      "name": "bupa",
+      "proposal": "weight",
+      "review_seconds": 0.30036825221031904,
+      "seed": 732
+    },
+    "haberman-731": {
+      "choices": {
+        "history": "weight",
+        "shrink": "original",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.00427383800000003,
+        "rbf": 0.004861590999999943,
+        "shrink": 0.004289676999999936,
+        "weight": 0.0048713589999999085
+      },
+      "development": {
+        "linear": 0.552280496956558,
+        "rbf": 0.5662886683898941,
+        "shrink": 0.4972067039106145,
+        "weight": 0.6364545985158009
+      },
+      "fit": "f906b4b36d8a3dc6973b8b760453735aaaeec998a46da1d91b817e932f6ea8c7",
+      "gap": 0.7445176352872509,
+      "incumbent": "rbf",
+      "loss": true,
+      "name": "haberman",
+      "proposal": "weight",
+      "review_seconds": 0.30087275244295597,
+      "seed": 731
+    },
+    "haberman-732": {
+      "choices": {
+        "history": "weight",
+        "shrink": "original",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.0044842210000000104,
+        "rbf": 0.0046695709999999835,
+        "shrink": 0.00404116099999996,
+        "weight": 0.004666332999999967
+      },
+      "development": {
+        "linear": 0.5751648351648352,
+        "rbf": 0.5848351648351648,
+        "shrink": 0.5096703296703297,
+        "weight": 0.672967032967033
+      },
+      "fit": "e49da71eab6e30f7f447b1f0a4bfe3eab960f9d530c617336420880001ed21ad",
+      "gap": 0.7389010989010989,
+      "incumbent": "rbf",
+      "loss": true,
+      "name": "haberman",
+      "proposal": "weight",
+      "review_seconds": 0.32594438921660185,
+      "seed": 732
+    },
+    "ionosphere-731": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.006654021999999982,
+        "rbf": 0.005614393000000106,
+        "shrink": 0.005776457000000068,
+        "weight": 0.005226814000000024
+      },
+      "development": {
+        "linear": 0.8587877774060444,
+        "rbf": 0.9329485892717743,
+        "shrink": 0.9305787888926063,
+        "weight": 0.9431526709044273
+      },
+      "fit": "21cb974d666dd4e698d51ae35aed6baf1537b3d9500cb7095bb4c02bb798e943",
+      "gap": 0.0903869744619159,
+      "incumbent": "rbf",
+      "loss": false,
+      "name": "ionosphere",
+      "proposal": "shrink",
+      "review_seconds": 0.0775361554697156,
+      "seed": 731
+    },
+    "ionosphere-732": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.006243282000000017,
+        "rbf": 0.00551714900000011,
+        "shrink": 0.005843172000000063,
+        "weight": 0.005262413000000077
+      },
+      "development": {
+        "linear": 0.8326606305225265,
+        "rbf": 0.9208028798952765,
+        "shrink": 0.90623977309916,
+        "weight": 0.9325569979273481
+      },
+      "fit": "9d5b1e1db1d62675079dfd633ca5145c8fc766cd72f6182abc8d0cc8903ef2b7",
+      "gap": 0.11345041998472782,
+      "incumbent": "rbf",
+      "loss": false,
+      "name": "ionosphere",
+      "proposal": "shrink",
+      "review_seconds": 0.07404755987226963,
+      "seed": 732
+    },
+    "mfeat_karhunen-731": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "original"
+      },
+      "cpu": {
+        "linear": 0.025906859999999865,
+        "rbf": 0.14587330099999996,
+        "shrink": 0.16020711399999987,
+        "weight": 0.14474107000000003
+      },
+      "development": {
+        "linear": 0.9465058526947324,
+        "rbf": 0.9753379137124181,
+        "shrink": 0.9578338053856885,
+        "weight": 0.9753379137124181
+      },
+      "fit": "a2305e5004078dae14fbf4352fdc9925ae0bf6a54fe418e6f5ae6d7562c95464",
+      "gap": 0.02083327715321337,
+      "incumbent": "rbf",
+      "loss": false,
+      "name": "mfeat_karhunen",
+      "proposal": "shrink",
+      "review_seconds": 0.07274509500712156,
+      "seed": 731
+    },
+    "mfeat_karhunen-732": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.027946233999999848,
+        "rbf": 0.1468182699999998,
+        "shrink": 0.16077173899999986,
+        "weight": 0.1461440989999998
+      },
+      "development": {
+        "linear": 0.9427642236761183,
+        "rbf": 0.9702724891991815,
+        "shrink": 0.9539203162225656,
+        "weight": 0.9708936072116039
+      },
+      "fit": "816367d9870a1442ee9815b35c3cb2d6646e358d5b94a4ea8c8b4f63779cede6",
+      "gap": -0.018803152843664628,
+      "incumbent": "rbf",
+      "loss": false,
+      "name": "mfeat_karhunen",
+      "proposal": "shrink",
+      "review_seconds": 0.07699674181640148,
+      "seed": 732
+    },
+    "new_thyroid-731": {
+      "choices": {
+        "history": "weight",
+        "shrink": "original",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.005813175000000115,
+        "rbf": 0.0036487350000000696,
+        "shrink": 0.0049421320000000435,
+        "weight": 0.0052702259999999335
+      },
+      "development": {
+        "linear": 0.8716049382716049,
+        "rbf": 0.8582716049382716,
+        "shrink": 0.8202469135802469,
+        "weight": 0.9393209876543209
+      },
+      "fit": "97a0842881e45de8ddb803ce363e30045a98fe3a7988f36e714dc7fa7a5f8bf9",
+      "gap": 0.19259259259259265,
+      "incumbent": "linear",
+      "loss": true,
+      "name": "new_thyroid",
+      "proposal": "weight",
+      "review_seconds": 0.30271533969789743,
+      "seed": 731
+    },
+    "new_thyroid-732": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.005857751000000189,
+        "rbf": 0.0036624800000000235,
+        "shrink": 0.0032780279999999884,
+        "weight": 0.003346779000000133
+      },
+      "development": {
+        "linear": 0.8974358974358975,
+        "rbf": 0.9102564102564102,
+        "shrink": 0.8461538461538461,
+        "weight": 0.9403846153846155
+      },
+      "fit": "683059d8b62025ff654735c942af2617875445551ca414377ca1a99f4cf42d0e",
+      "gap": 0.13461538461538458,
+      "incumbent": "rbf",
+      "loss": false,
+      "name": "new_thyroid",
+      "proposal": "shrink",
+      "review_seconds": 0.07443804387003183,
+      "seed": 732
+    },
+    "prnn_crabs-731": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "original"
+      },
+      "cpu": {
+        "linear": 0.005394732000000069,
+        "rbf": 0.003979324000000339,
+        "shrink": 0.004281022999999884,
+        "weight": 0.005140083999999767
+      },
+      "development": {
+        "linear": 0.974025974025974,
+        "rbf": 0.8789704271631983,
+        "shrink": 0.8469723048036302,
+        "weight": 0.974025974025974
+      },
+      "fit": "0e3e36c8c0d719c1c01bd8d5ee5286583752b5f9a52c3663f8dd825eddc9c8c4",
+      "gap": 0.051948051948051965,
+      "incumbent": "linear",
+      "loss": true,
+      "name": "prnn_crabs",
+      "proposal": "shrink",
+      "review_seconds": 0.29759399220347404,
+      "seed": 731
+    },
+    "prnn_crabs-732": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "original"
+      },
+      "cpu": {
+        "linear": 0.005266249000000389,
+        "rbf": 0.003931396000000031,
+        "shrink": 0.004354680000000055,
+        "weight": 0.005029927000000267
+      },
+      "development": {
+        "linear": 0.9873417721518987,
+        "rbf": 0.880528207532427,
+        "shrink": 0.8431786216596343,
+        "weight": 0.9873417721518987
+      },
+      "fit": "bb3b6531ec05a26ee62f06fa3a9be9334c68f24e00e071171a33a1de31ca3e66",
+      "gap": 0.025316455696202556,
+      "incumbent": "linear",
+      "loss": true,
+      "name": "prnn_crabs",
+      "proposal": "shrink",
+      "review_seconds": 0.29299050848931074,
+      "seed": 732
+    },
+    "prnn_synth-731": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.004436694000000241,
+        "rbf": 0.0037430299999998695,
+        "shrink": 0.0033583200000002478,
+        "weight": 0.0034508740000003257
+      },
+      "development": {
+        "linear": 0.8395556000400359,
+        "rbf": 0.8550195175658092,
+        "shrink": 0.8453107797017315,
+        "weight": 0.8553197878090282
+      },
+      "fit": "5c0272617328351806bc04ce77a88e5955f8e4c0b3d93a3747c7db0377fcc534",
+      "gap": -0.0013011710539485577,
+      "incumbent": "rbf",
+      "loss": true,
+      "name": "prnn_synth",
+      "proposal": "shrink",
+      "review_seconds": 0.30527736712247133,
+      "seed": 731
+    },
+    "prnn_synth-732": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "original"
+      },
+      "cpu": {
+        "linear": 0.004351274000000238,
+        "rbf": 0.0037369600000003445,
+        "shrink": 0.003351460000000195,
+        "weight": 0.003389638999999889
+      },
+      "development": {
+        "linear": 0.8548354835483548,
+        "rbf": 0.8851385138513852,
+        "shrink": 0.83998399839984,
+        "weight": 0.8851385138513852
+      },
+      "fit": "fa0b46a89c3e758c640f9ff958fce02adbd213f9055839beedc5afa8620bc8a0",
+      "gap": -0.027702770277027722,
+      "incumbent": "rbf",
+      "loss": false,
+      "name": "prnn_synth",
+      "proposal": "shrink",
+      "review_seconds": 0.07344554457813501,
+      "seed": 732
+    },
+    "saheart-731": {
+      "choices": {
+        "history": "weight",
+        "shrink": "shrink",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.00488875199999983,
+        "rbf": 0.0079406070000001,
+        "shrink": 0.004481147000000352,
+        "weight": 0.0047087129999998645
+      },
+      "development": {
+        "linear": 0.6718043081909649,
+        "rbf": 0.6007495441960969,
+        "shrink": 0.6777804038084948,
+        "weight": 0.6858498210547639
+      },
+      "fit": "f4a7399105d4d9c00b4a371c17225b488cf16835719943cd57b261daa0cb6f6c",
+      "gap": 0.3775069214666757,
+      "incumbent": "linear",
+      "loss": true,
+      "name": "saheart",
+      "proposal": "weight",
+      "review_seconds": 0.3021712973713875,
+      "seed": 731
+    },
+    "saheart-732": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "original"
+      },
+      "cpu": {
+        "linear": 0.004905152999999718,
+        "rbf": 0.007833774999999932,
+        "shrink": 0.004300827000000229,
+        "weight": 0.004958261000000075
+      },
+      "development": {
+        "linear": 0.6797472075249853,
+        "rbf": 0.6502057613168724,
+        "shrink": 0.6778365667254556,
+        "weight": 0.67445620223398
+      },
+      "fit": "00a77b354ca43af58a2cd0e48caa963429e0f3882e7a544074d4c9c2ff0f93c1",
+      "gap": 0.32774838330393885,
+      "incumbent": "linear",
+      "loss": true,
+      "name": "saheart",
+      "proposal": "weight",
+      "review_seconds": 0.2998893139883876,
+      "seed": 732
+    },
+    "segmentation-731": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "original"
+      },
+      "cpu": {
+        "linear": 0.039115602000000305,
+        "rbf": 0.06165538599999998,
+        "shrink": 0.08516232199999996,
+        "weight": 0.06240105199999979
+      },
+      "development": {
+        "linear": 0.9245644120399554,
+        "rbf": 0.926743785564563,
+        "shrink": 0.900822985559478,
+        "weight": 0.9262157027199568
+      },
+      "fit": "b9287d3becca50e9172c3eafe1bc90f7a92f8686e976fcc5f852f1bbe8c3925f",
+      "gap": 0.11522749260027176,
+      "incumbent": "rbf",
+      "loss": true,
+      "name": "segmentation",
+      "proposal": "weight",
+      "review_seconds": 0.29778177477419376,
+      "seed": 731
+    },
+    "segmentation-732": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.03892482399999997,
+        "rbf": 0.06146782399999973,
+        "shrink": 0.02777976399999993,
+        "weight": 0.039902026000000035
+      },
+      "development": {
+        "linear": 0.932665226809905,
+        "rbf": 0.9309361492837123,
+        "shrink": 0.9179591555324526,
+        "weight": 0.9337702060066654
+      },
+      "fit": "fc42c591f95718f364286307a4b3321e16fc8e8bb575123f220d877315abf616",
+      "gap": 0.06942771834243677,
+      "incumbent": "linear",
+      "loss": true,
+      "name": "segmentation",
+      "proposal": "shrink",
+      "review_seconds": 0.2984797768294811,
+      "seed": 732
+    },
+    "sonar-731": {
+      "choices": {
+        "history": "weight",
+        "shrink": "original",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.006783818999999802,
+        "rbf": 0.005218129999999377,
+        "shrink": 0.0047528070000000255,
+        "weight": 0.004808108999999838
+      },
+      "development": {
+        "linear": 0.734465737514518,
+        "rbf": 0.7883275261324041,
+        "shrink": 0.73301393728223,
+        "weight": 0.7944250871080138
+      },
+      "fit": "d17856d7fea70d4a8d0e01f24035aebbdeda6c232f69c231232cd38a26b1d749",
+      "gap": 0.1376306620209059,
+      "incumbent": "rbf",
+      "loss": true,
+      "name": "sonar",
+      "proposal": "weight",
+      "review_seconds": 0.3035124922171235,
+      "seed": 731
+    },
+    "sonar-732": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.00728152900000012,
+        "rbf": 0.005344405999999857,
+        "shrink": 0.004690498999999626,
+        "weight": 0.004744531000000052
+      },
+      "development": {
+        "linear": 0.7552631578947369,
+        "rbf": 0.8042397660818713,
+        "shrink": 0.7409356725146199,
+        "weight": 0.8052631578947369
+      },
+      "fit": "827f1237abe7eceefd720a068bc58a0eaf1bfb52cf281305644c1e81a45c2d54",
+      "gap": 0.21374269005847957,
+      "incumbent": "rbf",
+      "loss": false,
+      "name": "sonar",
+      "proposal": "shrink",
+      "review_seconds": 0.07247704081237316,
+      "seed": 732
+    },
+    "vehicle-731": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "original"
+      },
+      "cpu": {
+        "linear": 0.017701780999999528,
+        "rbf": 0.022017001000000036,
+        "shrink": 0.012752951999999596,
+        "weight": 0.01759430400000017
+      },
+      "development": {
+        "linear": 0.7935706625458108,
+        "rbf": 0.7717212595632568,
+        "shrink": 0.773153425883704,
+        "weight": 0.7921171741737177
+      },
+      "fit": "2728266c952766dd60e6d1439df0ccb5173c4bff7970baf0b976ee26880a4f73",
+      "gap": -0.2423173059059971,
+      "incumbent": "linear",
+      "loss": true,
+      "name": "vehicle",
+      "proposal": "shrink",
+      "review_seconds": 0.2945559034124017,
+      "seed": 731
+    },
+    "vehicle-732": {
+      "choices": {
+        "history": "original",
+        "shrink": "original",
+        "weight": "weight"
+      },
+      "cpu": {
+        "linear": 0.01774969199999976,
+        "rbf": 0.022013922000000186,
+        "shrink": 0.012734138999999978,
+        "weight": 0.017621829999999505
+      },
+      "development": {
+        "linear": 0.7724902092134247,
+        "rbf": 0.7496223099418637,
+        "shrink": 0.7592764147880784,
+        "weight": 0.7805172643459166
+      },
+      "fit": "0b458cc331d9f1c892e576172109ed975c76274c91e4ea9f18a28b3f75ff97b3",
+      "gap": 0.006154660851091731,
+      "incumbent": "linear",
+      "loss": true,
+      "name": "vehicle",
+      "proposal": "shrink",
+      "review_seconds": 0.30452706199139357,
+      "seed": 732
+    }
+  }
+}
