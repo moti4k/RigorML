@@ -50,6 +50,20 @@ kernel,complete,dev,error,min,0.09,d1,s1,eval1,7,0
 
 Use stable short identifiers. Set `--control` to an exact method ID. Pair completed finite results only within identical data, split, evaluator, metric, direction (`min` or `max`), development panel (`dev`, `development`, `validation` or `oof`), seed and fold. Duplicates invalidate that pair. Counts are diagnostic. Recompute the task metric on matched predictions before changing the incumbent.
 
+## Resume a search
+
+Codex can use an existing CSV, JSON or JSONL export directly. For example, if the table above uses `model` and `val loss` for `method` and `score`, add these options to `auto continue`.
+
+```bash
+--history ../experiments.csv --history-column method model --history-column score "val loss"
+```
+
+Check each mapping against the code that wrote the log. It applies only to the supplement. Keep panel, direction, protocol and unit identifiers explicit. Missing context prevents matching. If you resupply the export, supply its mappings again. Use `--exclude` for a project copy already included in the export.
+
+For earlier `auto open` runs, inspect `runs[].development.candidates` in the saved snapshot. Each candidate retains its development score, gain, lower bound when available, eligibility, number of changed predictions and external origin flag. Compare with the recorded control on that run. A gain that failed the original selection rule can motivate a better powered test. Check whether unchanged predictions explain a tie. Inspect losses before repeating a search. The summary counts records across files, including copies. These counts do not measure independent wins.
+
+Add `--open-receipt SHA256` for each independently retained choice digest. On `--previous`, pinned decisions must still match at the original path. This verifies choice bytes only. Verify the input, forecasts, implementation and evaluator separately. The review does not import audit scores or mix these choices into paired comparisons. An adjacent `audit.json` flags possible prior exposure. Its absence cannot establish blindness. Reserve fresh confirmation data.
+
 ## Keep a past failure without repeating the investigation
 
 If an archived file still triggers a warning, inspect every reported site of that kind in the file. On a subsequent review, add for example

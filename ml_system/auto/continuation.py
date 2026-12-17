@@ -248,6 +248,8 @@ def next_check(snapshot, findings, comparison, domain, paired=None):
         return "No matched challenger won. Inspect incumbent errors and test a different failure mechanism before repeating the same search."
     if any(p["wins"] for p in pairs):
         return "Reproduce the promising development result on unseen units before replacing the incumbent."
+    if snapshot.get("open_summary"):
+        return "Review each prior development choice against its control. Verify the forecasts and grader, explain rejected gains and reserve fresh examples for confirmation."
     return routes.CHALLENGE[domain]
 
 
@@ -332,6 +334,21 @@ def bind(cmds):
     )
     p.add_argument("--available", action="append", default=[])
     p.add_argument("--unavailable", action="append", default=[])
+    p.add_argument(
+        "--history-column",
+        nargs=2,
+        action="append",
+        default=[],
+        metavar=("FIELD", "SOURCE"),
+        help="Rename one supplementary trial column. Repeat as needed.",
+    )
+    p.add_argument(
+        "--open-receipt",
+        action="append",
+        default=[],
+        metavar="SHA256",
+        help="Check a separately retained auto open choice digest. Repeat for more runs.",
+    )
     p.add_argument("--probe", help="Override the suggested test with your own idea")
     p.add_argument("--minimum")
     p.add_argument("--budget-minutes", type=int)
@@ -404,7 +421,12 @@ def main(a):
         budget_minutes=a.budget_minutes,
     )
     review = prior_work.inspect(root, a.domain, exclude)
+    review["open_summary"] = prior_work.open_summary(review, a.open_receipt, old)
+    if a.history_column and not a.history:
+        raise ValueError("Provide the history export when mapping its columns")
     if a.history:
+        columns = prior_work.history_columns(a.history_column)
+        review["history_columns"] = columns
         if (
             a.history.is_symlink()
             or not a.history.is_file()
@@ -420,9 +442,14 @@ def main(a):
         for number, row in enumerate(rows, 1):
             if number > 10000:
                 raise ValueError("Too many supplementary records")
-            review["trials"].append(prior_work.trial(row, "<supplement>", number))
+            review["trials"].append(
+                prior_work.trial(
+                    prior_work.renamed(row, columns), "<supplement>", number
+                )
+            )
         review["history_sha256"] = hashlib.sha256(raw).hexdigest()
     elif old and old.get("history_sha256"):
+        review["history_columns"] = old.get("history_columns", {})
         review["history_sha256"] = old["history_sha256"]
         review["trials"].extend(t for t in old["trials"] if t["path"] == "<supplement>")
     claims = list(dict.fromkeys([*(old["claims"] if old else []), *a.observation]))
@@ -510,7 +537,10 @@ def main(a):
             probe=old["brief"]["next"],
             context=old["context"],
             paired_oof=old.get("paired_oof"),
-            history_changed=old.get("history_sha256") != review.get("history_sha256"),
+            history_changed=(
+                old.get("history_sha256") != review.get("history_sha256")
+                or old.get("history_columns", {}) != review.get("history_columns", {})
+            ),
         )
         if old
         else None,
@@ -571,6 +601,7 @@ def main(a):
                 {k: v for k, v in run.items() if k != "development"}
                 for run in review["runs"][:12]
             ],
+            open_summary=review["open_summary"],
             reviewed=len(reviewed),
             paired_oof=paired,
             trials=len(review["trials"]),

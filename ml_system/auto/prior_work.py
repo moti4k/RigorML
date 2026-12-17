@@ -257,9 +257,60 @@ def role(path):
         return "data"
 
 
+FIELDS = (
+    "method",
+    "metric",
+    "direction",
+    "status",
+    "panel",
+    "data_id",
+    "split_id",
+    "evaluator",
+    "seed",
+    "fold",
+    "score",
+)
+
+
+def history_columns(pairs):
+    """Only explicit renames. Never infer a split, direction or validation panel."""
+    columns = {}
+    for key, name in pairs:
+        if (
+            key not in FIELDS
+            or key in columns
+            or name in columns.values()
+            or name in FIELDS
+            or not name.strip()
+            or len(name) > 128
+            or not name.isprintable()
+            or SECRET.search(name)
+        ):
+            raise ValueError(
+                "Use distinct noncanonical source columns and known trial fields"
+            )
+        columns[key] = name
+    return columns
+
+
+def renamed(row, columns):
+    if not isinstance(row, dict) or any(
+        name not in row or key in row for key, name in columns.items()
+    ):
+        raise ValueError("Missing or conflicting trial columns")
+    return {**row, **{key: row[name] for key, name in columns.items()}}
+
+
 def records(text, suffix):
     if suffix == ".csv":
-        yield from csv.DictReader(io.StringIO(text))
+        reader = csv.DictReader(io.StringIO(text, newline=""))
+        header = reader.fieldnames or []
+        if len(set(header)) != len(header):
+            raise ValueError("Duplicate history columns")
+        for row in reader:
+            if None in row:
+                raise ValueError("Extra history cells")
+            yield row
     elif suffix == ".jsonl":
         for line in text.splitlines():
             if line.strip():
@@ -277,18 +328,7 @@ def trial(row, path, index):
     if not isinstance(row, dict):
         raise ValueError("Invalid trial")
     out = dict(path=path, record=index)
-    for k in (
-        "method",
-        "metric",
-        "direction",
-        "status",
-        "panel",
-        "data_id",
-        "split_id",
-        "evaluator",
-        "seed",
-        "fold",
-    ):
+    for k in FIELDS[:-1]:
         out[k] = identifier(row.get(k))
     score = row.get("score")
     if out["panel"] in DEV and type(score) in (str, int, float):
@@ -340,6 +380,102 @@ def development(obj):
     return result
 
 
+def open_history(obj):
+    """Read only the development choice. Ignore free text, formulas and audit outcomes."""
+    base = development(obj)
+    check, external = obj.get("check"), obj.get("external")
+    if not (
+        base
+        and base["metric"]
+        and base["split"]
+        and isinstance(check, dict)
+        and 2 <= len(check) <= 1000
+        and isinstance(external, dict)
+        and external.keys() <= check.keys()
+    ):
+        return None
+    for digest in (obj.get("data"), obj.get("forecasts")):
+        if not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest):
+            return None
+    control, selected = obj.get("control"), obj.get("selected")
+    if not all(isinstance(k, str) and k in check for k in (control, selected)):
+        return None
+    candidates = {}
+    for key, row in check.items():
+        if not key or identifier(key) != key or not isinstance(row, dict):
+            return None
+        values = {k: row.get(k) for k in ("score", "gain", "lower")}
+        if values["score"] is None or any(
+            x is not None and (type(x) not in (int, float) or not abs(x) < float("inf"))
+            for x in values.values()
+        ):
+            return None
+        if (
+            type(row.get("eligible")) is not bool
+            or type(row.get("changed")) is not int
+            or row["changed"] < 0
+        ):
+            return None
+        candidates[key] = dict(
+            **values,
+            eligible=row["eligible"],
+            changed=row["changed"],
+            external=key in external,
+        )
+    if (
+        not all(candidates[k]["eligible"] for k in (control, selected))
+        or candidates[control]["changed"]
+    ):
+        return None
+    card = obj["card"]
+    return dict(
+        **{k: base[k] for k in ("metric", "split", "domain", "data_id")},
+        seed=identifier(card["contract"].get("seed")),
+        purpose=identifier(card.get("purpose")),
+        forecasts=obj["forecasts"],
+        control=control,
+        candidates=candidates,
+    )
+
+
+def open_summary(snapshot, receipts, old):
+    """Pin each requested choice to one path. A receipt authenticates bytes only."""
+    saved = {
+        r["receipt"]: r["path"] for r in (old or {}).get("runs", []) if r.get("pinned")
+    }
+    expected = set(receipts) | saved.keys()
+    counts = Counter()
+    found = set()
+    for run in snapshot["runs"]:
+        if run["kind"] != "open":
+            continue
+        counts["choices"] += 1
+        counts["audit_files"] += int(run["audit_present"])
+        digest = run["receipt"]
+        if run["state"] == "inconsistent":
+            counts["inconsistent"] += 1
+            continue
+        if digest in expected:
+            if digest in found or saved.get(digest, run["path"]) != run["path"]:
+                raise ValueError("Ambiguous or moved open choice")
+            found.add(digest)
+            run["pinned"] = True
+            counts["pinned"] += 1
+        details = run["development"]
+        for name, row in details["candidates"].items():
+            counts["candidates"] += 1
+            if name != details["control"] and row["gain"] is not None:
+                if row["gain"] < 0:
+                    counts["worse"] += 1
+                elif row["gain"] > 0 and not row["eligible"]:
+                    counts["positive_but_ineligible"] += 1
+    if found != expected:
+        raise ValueError(
+            "Missing, malformed or changed open choice for the supplied receipt"
+        )
+    return dict(counts)
+
+
 def runs(files, docs):
     """Check local run consistency only. A matching pair of local hashes is not external trust."""
     found = []
@@ -356,6 +492,21 @@ def runs(files, docs):
         def nearby(name):
             return (path.parent / name).as_posix()
 
+        if obj.get("schema") == "rigorml.open/1":
+            details = open_history(obj)
+            found.append(
+                dict(
+                    kind="open",
+                    path=key,
+                    state="unconfirmed" if details else "inconsistent",
+                    receipt=files[key]["sha256"],
+                    selected=identifier(obj.get("selected")),
+                    audit_present=nearby("audit.json") in files,
+                    pinned=False,
+                    development=details or {},
+                )
+            )
+            continue
         stamp = docs.get(nearby("complete.json"))
         summary = docs.get(nearby("summary.json"), {})
         state = "unconfirmed"

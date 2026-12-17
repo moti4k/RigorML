@@ -444,3 +444,103 @@ class Continue(unittest.TestCase):
         )
         table.write_text('"unterminated')
         self.call(*flags, ok=False)
+
+    def test_import_export_without_assuming_the_split(self):
+        csv = self.base / "export.csv"
+        csv.write_text(
+            "model,metric,direction,status,panel,data_id,split_id,evaluator,seed,fold,val loss\n"
+            "old,loss,min,ok,dev,d,s,e,1,1,0.2\n"
+            "new,loss,min,ok,dev,d,s,e,1,1,0.4\n"
+            "new,loss,min,ok,test,d,s,e,1,1,91234\n"
+        )
+        saved = self.base / "before.json"
+        opts = [
+            "--history",
+            csv,
+            "--control",
+            "old",
+            "--history-column",
+            "method",
+            "model",
+            "--history-column",
+            "score",
+            "val loss",
+        ]
+        first = self.call(*opts, "--save", saved)
+        self.assertEqual(first["comparisons_with_losses"], 1)
+        second = self.call("--previous", saved, "--expect", first["receipt"])
+        self.assertEqual(second["setbacks"][0]["candidate"]["record"], 2)
+        self.assertEqual(second["history_columns"]["score"], "val loss")
+        self.assertNotIn("91234", json.dumps(second))
+        for key, name in [
+            ("score", "model"),
+            ("fold", "val loss"),
+            ("wrong", "name"),
+            ("panel", "metric"),
+            ("seed", "missing"),
+        ]:
+            self.call(*opts, "--history-column", key, name, ok=False)
+        self.call("--history-column", "method", "model", ok=False)
+        csv.write_text("model,val loss,val loss\nold,1,2")
+        self.call(*opts, ok=False)
+        csv.write_text("model,val loss,score\nold,1,2")
+        self.call(*opts, ok=False)
+
+    def test_previous_open_choices(self):
+        choice = self.project / "choice.json"
+        record = dict(
+            schema="rigorml.open/1",
+            control="base",
+            selected="base",
+            data="1" * 64,
+            forecasts="2" * 64,
+            external={"x": {"note": "private"}},
+            card=dict(
+                domain="table", contract=dict(metric="loss", split="iid", seed=7)
+            ),
+            check=dict(
+                base=dict(score=1, gain=0, eligible=True, changed=0),
+                x=dict(score=0.8, gain=0.2, lower=-0.2, eligible=False, changed=12),
+                y=dict(score=2, gain=-1, lower=-2, eligible=False, changed=11),
+            ),
+        )
+        digest = seal.save(choice, record)
+        (self.project / "audit.json").write_text('{"score": 999123}')
+        plain = self.call()
+        self.assertFalse(plain["runs"][0]["pinned"])
+        self.assertNotIn("999123", json.dumps(plain))
+        self.assertNotIn("private", json.dumps(plain["runs"]))
+        self.assertFalse(plain["comparison"]["groups"])
+        before = self.base / "pinned.json"
+        info = self.call("--open-receipt", digest, "--save", before)
+        self.assertEqual(
+            info["open_summary"],
+            dict(
+                choices=1,
+                candidates=3,
+                pinned=1,
+                worse=1,
+                positive_but_ineligible=1,
+                audit_files=1,
+            ),
+        )
+        args = ["--previous", before, "--expect", info["receipt"]]
+        resumed = self.call(*args, "--probe", "A different mechanism")
+        data = resumed["runs"][0]
+        self.assertTrue(data["pinned"])
+        self.assertTrue(data["development"]["candidates"]["x"]["external"])
+        self.assertEqual(data["state"], "unconfirmed")
+        self.assertEqual(resumed["brief"]["next"], "A different mechanism")
+        self.call("--open-receipt", "0" * 64, ok=False)
+        (self.project / "copy").mkdir()
+        other = self.project / "copy/choice.json"
+        other.write_bytes(choice.read_bytes())
+        self.call(*args, ok=False)
+        choice.unlink()
+        self.call(*args, ok=False)
+        other.unlink()
+        record["check"]["x"]["score"] = False
+        bad = seal.save(choice, record)
+        self.call(*args, ok=False)
+        self.call("--open-receipt", bad, ok=False)
+        self.assertEqual(self.call()["runs"][0]["state"], "inconsistent")
