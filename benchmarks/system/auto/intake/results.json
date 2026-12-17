@@ -1,0 +1,2630 @@
+{
+  "sha256": "4340c01cc07cf6f932d27c2c30d0ec1e0ca115b783de6d4caf63a624d1f554c2",
+  "previous": {
+    "counts": {
+      "ru": {
+        "domain": 9,
+        "purpose": 14,
+        "data": 13,
+        "joint": 2,
+        "n": 50,
+        "missing_called_ready": 13,
+        "no_signal": {
+          "domain": 0,
+          "purpose": 0,
+          "data": 0
+        },
+        "per_label": {
+          "domain": {
+            "general": {
+              "general": 9
+            },
+            "market": {
+              "general": 8
+            },
+            "retrieval": {
+              "general": 8
+            },
+            "series": {
+              "general": 8
+            },
+            "text": {
+              "general": 8
+            },
+            "vision": {
+              "general": 9
+            }
+          },
+          "purpose": {
+            "competition": {
+              "general": 12
+            },
+            "general": {
+              "general": 14
+            },
+            "production": {
+              "general": 12
+            },
+            "research": {
+              "general": 12
+            }
+          },
+          "data": {
+            "missing": {
+              "ready": 13
+            },
+            "ready": {
+              "ready": 13
+            },
+            "thin": {
+              "ready": 12
+            },
+            "unknown": {
+              "ready": 12
+            }
+          }
+        }
+      },
+      "en": {
+        "domain": 8,
+        "purpose": 14,
+        "data": 13,
+        "joint": 0,
+        "n": 50,
+        "missing_called_ready": 12,
+        "no_signal": {
+          "domain": 0,
+          "purpose": 0,
+          "data": 0
+        },
+        "per_label": {
+          "domain": {
+            "general": {
+              "general": 8
+            },
+            "market": {
+              "general": 9
+            },
+            "retrieval": {
+              "general": 8
+            },
+            "series": {
+              "general": 8
+            },
+            "text": {
+              "general": 9
+            },
+            "vision": {
+              "general": 8
+            }
+          },
+          "purpose": {
+            "competition": {
+              "general": 12
+            },
+            "general": {
+              "general": 14
+            },
+            "production": {
+              "general": 12
+            },
+            "research": {
+              "general": 12
+            }
+          },
+          "data": {
+            "missing": {
+              "ready": 12
+            },
+            "ready": {
+              "ready": 13
+            },
+            "thin": {
+              "ready": 12
+            },
+            "unknown": {
+              "ready": 13
+            }
+          }
+        }
+      },
+      "all": {
+        "domain": 17,
+        "purpose": 28,
+        "data": 26,
+        "joint": 2,
+        "n": 100,
+        "missing_called_ready": 25,
+        "no_signal": {
+          "domain": 0,
+          "purpose": 0,
+          "data": 0
+        },
+        "per_label": {
+          "domain": {
+            "general": {
+              "general": 17
+            },
+            "market": {
+              "general": 17
+            },
+            "retrieval": {
+              "general": 16
+            },
+            "series": {
+              "general": 16
+            },
+            "text": {
+              "general": 17
+            },
+            "vision": {
+              "general": 17
+            }
+          },
+          "purpose": {
+            "competition": {
+              "general": 24
+            },
+            "general": {
+              "general": 28
+            },
+            "production": {
+              "general": 24
+            },
+            "research": {
+              "general": 24
+            }
+          },
+          "data": {
+            "missing": {
+              "ready": 25
+            },
+            "ready": {
+              "ready": 26
+            },
+            "thin": {
+              "ready": 24
+            },
+            "unknown": {
+              "ready": 25
+            }
+          }
+        }
+      }
+    },
+    "by_true_label": {
+      "domain": {
+        "general": {
+          "general": 17
+        },
+        "market": {
+          "general": 17
+        },
+        "retrieval": {
+          "general": 16
+        },
+        "series": {
+          "general": 16
+        },
+        "text": {
+          "general": 17
+        },
+        "vision": {
+          "general": 17
+        }
+      },
+      "purpose": {
+        "competition": {
+          "general": 24
+        },
+        "general": {
+          "general": 28
+        },
+        "production": {
+          "general": 24
+        },
+        "research": {
+          "general": 24
+        }
+      },
+      "data": {
+        "missing": {
+          "ready": 25
+        },
+        "ready": {
+          "ready": 26
+        },
+        "thin": {
+          "ready": 24
+        },
+        "unknown": {
+          "ready": 25
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": 1,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 2,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 3,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 4,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 5,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 6,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 7,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 8,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 9,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 10,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 11,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 12,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 13,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 14,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 15,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 16,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 17,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 18,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 19,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 20,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 21,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 22,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 23,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 24,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 25,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 26,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 27,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 28,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 29,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 30,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 31,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 32,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 33,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 34,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 35,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 36,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 37,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 38,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 39,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 40,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 41,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 42,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 43,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 44,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 45,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 46,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 47,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 48,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 49,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 50,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 51,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 52,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 53,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 54,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 56,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 58,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 59,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 60,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 61,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 62,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 63,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 64,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 65,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 66,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 67,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 68,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 69,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 70,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 71,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 72,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 73,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 74,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 75,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 76,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 77,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 78,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 79,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 80,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 81,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 82,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 83,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 84,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 85,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 86,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 87,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 88,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 89,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 90,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 91,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 92,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 93,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 94,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 95,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 96,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 97,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 98,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 99,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 100,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      }
+    ]
+  },
+  "first": {
+    "counts": {
+      "ru": {
+        "domain": 35,
+        "purpose": 38,
+        "data": 31,
+        "joint": 16,
+        "n": 50,
+        "missing_called_ready": 1,
+        "no_signal": {
+          "domain": 19,
+          "purpose": 26,
+          "data": 25
+        },
+        "per_label": {
+          "domain": {
+            "general": {
+              "general": 8,
+              "series": 1
+            },
+            "market": {
+              "general": 2,
+              "market": 6
+            },
+            "retrieval": {
+              "retrieval": 7,
+              "general": 1
+            },
+            "series": {
+              "general": 3,
+              "series": 4,
+              "retrieval": 1
+            },
+            "text": {
+              "text": 5,
+              "general": 3
+            },
+            "vision": {
+              "retrieval": 2,
+              "vision": 5,
+              "general": 2
+            }
+          },
+          "purpose": {
+            "competition": {
+              "competition": 9,
+              "general": 3
+            },
+            "general": {
+              "general": 14
+            },
+            "production": {
+              "general": 8,
+              "production": 4
+            },
+            "research": {
+              "research": 11,
+              "general": 1
+            }
+          },
+          "data": {
+            "missing": {
+              "missing": 3,
+              "unknown": 9,
+              "ready": 1
+            },
+            "ready": {
+              "ready": 11,
+              "unknown": 2
+            },
+            "thin": {
+              "ready": 1,
+              "thin": 7,
+              "unknown": 4
+            },
+            "unknown": {
+              "unknown": 10,
+              "ready": 2
+            }
+          }
+        }
+      },
+      "en": {
+        "domain": 42,
+        "purpose": 35,
+        "data": 30,
+        "joint": 15,
+        "n": 50,
+        "missing_called_ready": 4,
+        "no_signal": {
+          "domain": 14,
+          "purpose": 27,
+          "data": 29
+        },
+        "per_label": {
+          "domain": {
+            "general": {
+              "general": 7,
+              "retrieval": 1
+            },
+            "market": {
+              "general": 2,
+              "market": 7
+            },
+            "retrieval": {
+              "retrieval": 6,
+              "general": 2
+            },
+            "series": {
+              "series": 8
+            },
+            "text": {
+              "text": 6,
+              "general": 3
+            },
+            "vision": {
+              "vision": 8
+            }
+          },
+          "purpose": {
+            "competition": {
+              "research": 1,
+              "competition": 8,
+              "general": 3
+            },
+            "general": {
+              "general": 14
+            },
+            "production": {
+              "general": 8,
+              "production": 4
+            },
+            "research": {
+              "research": 9,
+              "general": 2,
+              "competition": 1
+            }
+          },
+          "data": {
+            "missing": {
+              "unknown": 5,
+              "missing": 3,
+              "ready": 4
+            },
+            "ready": {
+              "unknown": 9,
+              "ready": 4
+            },
+            "thin": {
+              "unknown": 2,
+              "thin": 10
+            },
+            "unknown": {
+              "unknown": 13
+            }
+          }
+        }
+      },
+      "all": {
+        "domain": 77,
+        "purpose": 73,
+        "data": 61,
+        "joint": 31,
+        "n": 100,
+        "missing_called_ready": 5,
+        "no_signal": {
+          "domain": 33,
+          "purpose": 53,
+          "data": 54
+        },
+        "per_label": {
+          "domain": {
+            "general": {
+              "general": 15,
+              "series": 1,
+              "retrieval": 1
+            },
+            "market": {
+              "general": 4,
+              "market": 13
+            },
+            "retrieval": {
+              "retrieval": 13,
+              "general": 3
+            },
+            "series": {
+              "general": 3,
+              "series": 12,
+              "retrieval": 1
+            },
+            "text": {
+              "text": 11,
+              "general": 6
+            },
+            "vision": {
+              "retrieval": 2,
+              "vision": 13,
+              "general": 2
+            }
+          },
+          "purpose": {
+            "competition": {
+              "competition": 17,
+              "research": 1,
+              "general": 6
+            },
+            "general": {
+              "general": 28
+            },
+            "production": {
+              "general": 16,
+              "production": 8
+            },
+            "research": {
+              "research": 20,
+              "general": 3,
+              "competition": 1
+            }
+          },
+          "data": {
+            "missing": {
+              "unknown": 14,
+              "missing": 6,
+              "ready": 5
+            },
+            "ready": {
+              "ready": 15,
+              "unknown": 11
+            },
+            "thin": {
+              "ready": 1,
+              "thin": 17,
+              "unknown": 6
+            },
+            "unknown": {
+              "unknown": 23,
+              "ready": 2
+            }
+          }
+        }
+      }
+    },
+    "by_true_label": {
+      "domain": {
+        "general": {
+          "general": 15,
+          "series": 1,
+          "retrieval": 1
+        },
+        "market": {
+          "general": 4,
+          "market": 13
+        },
+        "retrieval": {
+          "retrieval": 13,
+          "general": 3
+        },
+        "series": {
+          "general": 3,
+          "series": 12,
+          "retrieval": 1
+        },
+        "text": {
+          "text": 11,
+          "general": 6
+        },
+        "vision": {
+          "retrieval": 2,
+          "vision": 13,
+          "general": 2
+        }
+      },
+      "purpose": {
+        "competition": {
+          "competition": 17,
+          "research": 1,
+          "general": 6
+        },
+        "general": {
+          "general": 28
+        },
+        "production": {
+          "general": 16,
+          "production": 8
+        },
+        "research": {
+          "research": 20,
+          "general": 3,
+          "competition": 1
+        }
+      },
+      "data": {
+        "missing": {
+          "unknown": 14,
+          "missing": 6,
+          "ready": 5
+        },
+        "ready": {
+          "ready": 15,
+          "unknown": 11
+        },
+        "thin": {
+          "ready": 1,
+          "thin": 17,
+          "unknown": 6
+        },
+        "unknown": {
+          "unknown": 23,
+          "ready": 2
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": 1,
+        "guess": {
+          "domain": "text",
+          "purpose": "research",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 3,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "competition",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 5,
+        "guess": {
+          "domain": "general",
+          "purpose": "research",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 6,
+        "guess": {
+          "domain": "general",
+          "purpose": "research",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 9,
+        "guess": {
+          "domain": "market",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 10,
+        "guess": {
+          "domain": "general",
+          "purpose": "research",
+          "data": "missing"
+        }
+      },
+      {
+        "id": 11,
+        "guess": {
+          "domain": "vision",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 12,
+        "guess": {
+          "domain": "text",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 13,
+        "guess": {
+          "domain": "vision",
+          "purpose": "competition",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 14,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 15,
+        "guess": {
+          "domain": "text",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 16,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 18,
+        "guess": {
+          "domain": "general",
+          "purpose": "research",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 21,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 22,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 24,
+        "guess": {
+          "domain": "vision",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 27,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "missing"
+        }
+      },
+      {
+        "id": 28,
+        "guess": {
+          "domain": "general",
+          "purpose": "competition",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 29,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 30,
+        "guess": {
+          "domain": "vision",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 33,
+        "guess": {
+          "domain": "market",
+          "purpose": "competition",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 34,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 35,
+        "guess": {
+          "domain": "vision",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 36,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 37,
+        "guess": {
+          "domain": "vision",
+          "purpose": "competition",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 38,
+        "guess": {
+          "domain": "series",
+          "purpose": "competition",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 40,
+        "guess": {
+          "domain": "market",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 41,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 44,
+        "guess": {
+          "domain": "text",
+          "purpose": "general",
+          "data": "missing"
+        }
+      },
+      {
+        "id": 45,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 46,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 47,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 48,
+        "guess": {
+          "domain": "general",
+          "purpose": "competition",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 49,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 52,
+        "guess": {
+          "domain": "vision",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 53,
+        "guess": {
+          "domain": "vision",
+          "purpose": "research",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 54,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 55,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 56,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 58,
+        "guess": {
+          "domain": "vision",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 61,
+        "guess": {
+          "domain": "market",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 62,
+        "guess": {
+          "domain": "general",
+          "purpose": "production",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 63,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 68,
+        "guess": {
+          "domain": "text",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 69,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 70,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 71,
+        "guess": {
+          "domain": "market",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 72,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 74,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 75,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 76,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 77,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "production",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 78,
+        "guess": {
+          "domain": "series",
+          "purpose": "research",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 79,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 80,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 81,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "research",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 82,
+        "guess": {
+          "domain": "market",
+          "purpose": "production",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 83,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 86,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 87,
+        "guess": {
+          "domain": "general",
+          "purpose": "competition",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 88,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 90,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 91,
+        "guess": {
+          "domain": "general",
+          "purpose": "competition",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 93,
+        "guess": {
+          "domain": "general",
+          "purpose": "research",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 94,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "production",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 95,
+        "guess": {
+          "domain": "market",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 97,
+        "guess": {
+          "domain": "market",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 98,
+        "guess": {
+          "domain": "market",
+          "purpose": "research",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 99,
+        "guess": {
+          "domain": "general",
+          "purpose": "research",
+          "data": "ready"
+        }
+      }
+    ]
+  },
+  "development": {
+    "counts": {
+      "ru": {
+        "domain": 36,
+        "purpose": 38,
+        "data": 43,
+        "joint": 21,
+        "n": 50,
+        "missing_called_ready": 0,
+        "no_signal": {
+          "domain": 18,
+          "purpose": 26,
+          "data": 17
+        },
+        "per_label": {
+          "domain": {
+            "general": {
+              "general": 8,
+              "series": 1
+            },
+            "market": {
+              "general": 2,
+              "market": 6
+            },
+            "retrieval": {
+              "retrieval": 7,
+              "general": 1
+            },
+            "series": {
+              "series": 5,
+              "general": 2,
+              "retrieval": 1
+            },
+            "text": {
+              "text": 5,
+              "general": 3
+            },
+            "vision": {
+              "retrieval": 2,
+              "vision": 5,
+              "general": 2
+            }
+          },
+          "purpose": {
+            "competition": {
+              "competition": 9,
+              "general": 3
+            },
+            "general": {
+              "general": 14
+            },
+            "production": {
+              "general": 8,
+              "production": 4
+            },
+            "research": {
+              "research": 11,
+              "general": 1
+            }
+          },
+          "data": {
+            "missing": {
+              "missing": 10,
+              "unknown": 3
+            },
+            "ready": {
+              "ready": 11,
+              "unknown": 2
+            },
+            "thin": {
+              "thin": 11,
+              "unknown": 1
+            },
+            "unknown": {
+              "unknown": 11,
+              "ready": 1
+            }
+          }
+        }
+      },
+      "en": {
+        "domain": 43,
+        "purpose": 38,
+        "data": 41,
+        "joint": 26,
+        "n": 50,
+        "missing_called_ready": 0,
+        "no_signal": {
+          "domain": 13,
+          "purpose": 24,
+          "data": 22
+        },
+        "per_label": {
+          "domain": {
+            "general": {
+              "general": 7,
+              "retrieval": 1
+            },
+            "market": {
+              "market": 8,
+              "general": 1
+            },
+            "retrieval": {
+              "retrieval": 6,
+              "general": 2
+            },
+            "series": {
+              "series": 8
+            },
+            "text": {
+              "text": 6,
+              "general": 3
+            },
+            "vision": {
+              "vision": 8
+            }
+          },
+          "purpose": {
+            "competition": {
+              "research": 1,
+              "competition": 11
+            },
+            "general": {
+              "general": 14
+            },
+            "production": {
+              "general": 8,
+              "production": 4
+            },
+            "research": {
+              "research": 9,
+              "general": 2,
+              "competition": 1
+            }
+          },
+          "data": {
+            "missing": {
+              "missing": 10,
+              "unknown": 2
+            },
+            "ready": {
+              "ready": 8,
+              "unknown": 5
+            },
+            "thin": {
+              "thin": 10,
+              "unknown": 2
+            },
+            "unknown": {
+              "unknown": 13
+            }
+          }
+        }
+      },
+      "all": {
+        "domain": 79,
+        "purpose": 76,
+        "data": 84,
+        "joint": 47,
+        "n": 100,
+        "missing_called_ready": 0,
+        "no_signal": {
+          "domain": 31,
+          "purpose": 50,
+          "data": 39
+        },
+        "per_label": {
+          "domain": {
+            "general": {
+              "general": 15,
+              "series": 1,
+              "retrieval": 1
+            },
+            "market": {
+              "market": 14,
+              "general": 3
+            },
+            "retrieval": {
+              "retrieval": 13,
+              "general": 3
+            },
+            "series": {
+              "series": 13,
+              "general": 2,
+              "retrieval": 1
+            },
+            "text": {
+              "text": 11,
+              "general": 6
+            },
+            "vision": {
+              "retrieval": 2,
+              "vision": 13,
+              "general": 2
+            }
+          },
+          "purpose": {
+            "competition": {
+              "competition": 20,
+              "research": 1,
+              "general": 3
+            },
+            "general": {
+              "general": 28
+            },
+            "production": {
+              "general": 16,
+              "production": 8
+            },
+            "research": {
+              "research": 20,
+              "general": 3,
+              "competition": 1
+            }
+          },
+          "data": {
+            "missing": {
+              "missing": 20,
+              "unknown": 5
+            },
+            "ready": {
+              "ready": 19,
+              "unknown": 7
+            },
+            "thin": {
+              "thin": 21,
+              "unknown": 3
+            },
+            "unknown": {
+              "unknown": 24,
+              "ready": 1
+            }
+          }
+        }
+      }
+    },
+    "by_true_label": {
+      "domain": {
+        "general": {
+          "general": 15,
+          "series": 1,
+          "retrieval": 1
+        },
+        "market": {
+          "market": 14,
+          "general": 3
+        },
+        "retrieval": {
+          "retrieval": 13,
+          "general": 3
+        },
+        "series": {
+          "series": 13,
+          "general": 2,
+          "retrieval": 1
+        },
+        "text": {
+          "text": 11,
+          "general": 6
+        },
+        "vision": {
+          "retrieval": 2,
+          "vision": 13,
+          "general": 2
+        }
+      },
+      "purpose": {
+        "competition": {
+          "competition": 20,
+          "research": 1,
+          "general": 3
+        },
+        "general": {
+          "general": 28
+        },
+        "production": {
+          "general": 16,
+          "production": 8
+        },
+        "research": {
+          "research": 20,
+          "general": 3,
+          "competition": 1
+        }
+      },
+      "data": {
+        "missing": {
+          "missing": 20,
+          "unknown": 5
+        },
+        "ready": {
+          "ready": 19,
+          "unknown": 7
+        },
+        "thin": {
+          "thin": 21,
+          "unknown": 3
+        },
+        "unknown": {
+          "unknown": 24,
+          "ready": 1
+        }
+      }
+    },
+    "errors": [
+      {
+        "id": 3,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "competition",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 10,
+        "guess": {
+          "domain": "general",
+          "purpose": "research",
+          "data": "missing"
+        }
+      },
+      {
+        "id": 11,
+        "guess": {
+          "domain": "vision",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 12,
+        "guess": {
+          "domain": "text",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 14,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 15,
+        "guess": {
+          "domain": "text",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 17,
+        "guess": {
+          "domain": "vision",
+          "purpose": "research",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 18,
+        "guess": {
+          "domain": "general",
+          "purpose": "research",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 21,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 22,
+        "guess": {
+          "domain": "general",
+          "purpose": "competition",
+          "data": "missing"
+        }
+      },
+      {
+        "id": 27,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "missing"
+        }
+      },
+      {
+        "id": 28,
+        "guess": {
+          "domain": "general",
+          "purpose": "competition",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 29,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 32,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "research",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 33,
+        "guess": {
+          "domain": "market",
+          "purpose": "competition",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 34,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "missing"
+        }
+      },
+      {
+        "id": 35,
+        "guess": {
+          "domain": "vision",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 36,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "missing"
+        }
+      },
+      {
+        "id": 39,
+        "guess": {
+          "domain": "text",
+          "purpose": "production",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 40,
+        "guess": {
+          "domain": "market",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 41,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 44,
+        "guess": {
+          "domain": "text",
+          "purpose": "general",
+          "data": "missing"
+        }
+      },
+      {
+        "id": 45,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 47,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 48,
+        "guess": {
+          "domain": "general",
+          "purpose": "competition",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 52,
+        "guess": {
+          "domain": "vision",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 53,
+        "guess": {
+          "domain": "vision",
+          "purpose": "research",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 54,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 55,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 56,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 58,
+        "guess": {
+          "domain": "vision",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 61,
+        "guess": {
+          "domain": "market",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 63,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 68,
+        "guess": {
+          "domain": "text",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 69,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 70,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 71,
+        "guess": {
+          "domain": "market",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 72,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 74,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "missing"
+        }
+      },
+      {
+        "id": 75,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 76,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 77,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "production",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 79,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 80,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 83,
+        "guess": {
+          "domain": "general",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 86,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 87,
+        "guess": {
+          "domain": "general",
+          "purpose": "competition",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 90,
+        "guess": {
+          "domain": "series",
+          "purpose": "general",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 91,
+        "guess": {
+          "domain": "general",
+          "purpose": "competition",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 93,
+        "guess": {
+          "domain": "general",
+          "purpose": "research",
+          "data": "unknown"
+        }
+      },
+      {
+        "id": 94,
+        "guess": {
+          "domain": "retrieval",
+          "purpose": "production",
+          "data": "ready"
+        }
+      },
+      {
+        "id": 95,
+        "guess": {
+          "domain": "market",
+          "purpose": "general",
+          "data": "thin"
+        }
+      },
+      {
+        "id": 97,
+        "guess": {
+          "domain": "market",
+          "purpose": "general",
+          "data": "missing"
+        }
+      }
+    ]
+  }
+}

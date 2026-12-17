@@ -21,6 +21,24 @@ python -m rigorml auto brief "Forecast outages after restarts" \
 
 When data are missing, specify `--data missing`. The output surfaces the gap and defers the probe. For a narrow repair, reproduce it directly. For a substantial new study, use the [research workflow](RESEARCH.md) to investigate evidence and alternatives in a separate context. Carry back the few observations that could change the next experiment.
 
+## Check what changes the winner
+
+With no flags, `auto brief` suggests a domain, purpose and data state from the request. Inspect `intake` for competing signals. Explicit options override the suggestions. A reference to a file does not establish access to training labels. Inspect project evidence before fitting. With unknown data, a focused brief points to input inspection or preserves the user's own proposed test with a separate input check.
+
+Start with a frozen control. Use **development data only**. Trace timestamps and fitted transforms in the [training boundary](CONTINUE.md#check-the-training-boundary). Then choose checks that can change the next experiment.
+
+```bash
+python -m rigorml auto support dev.csv --target y --group site --features size temperature speed
+python -m rigorml auto pair-scan iid_fit.csv --target y --features size temperature speed --iid
+```
+
+- **Repeated groups.** Use `support` for small finite numeric regression panels with at least four entities. Expect 24 tree ensembles plus linear fits over two four-fold schemes. Compare the pooled RMSE, worst held group, shared entities, distant feature slice, and frequency of a change in leader. If scores disagree, use the future unit to design confirmation. For known groups in a future period, build a chronological evaluation with observed label delays. Neither built-in scheme enforces time.
+- **Hidden products.** Use `pair-scan` only when the labels are exchangeable under the global independence null. Select a finite numeric panel before inspection. The tool repeats the best-pair search on every permutation. Repeated searches over panels need a separate correction. High correlation can be explained by main effects or proxies. Confirm by adding only the selected product to the same control on new units. Keep the product centering fixed from fit rows. For time series or clustered observations, derive an appropriate block or model-based null instead.
+- **An unsuccessful correction.** On squared loss, [separate direction and magnitude](benchmarks/system/auto/intake/README.md#is-a-candidate-wrong-or-just-too-strong) with matched predictions. Learn any shrinkage factor inside development. Keep the original solution until the change survives confirmation.
+- **Conflicting evidence.** Record what would reverse the choice. Query a public mechanism, a competing failure explanation and an analogous field when permitted. Open the source methods and executable changes. Count shared datasets once. Preserve useful negative transfers, actual cost and which decision changed. Offline and blind runs retain their own boundaries.
+
+[Reproduce the request audit, group experiments and noise controls](benchmarks/system/auto/intake/README.md).
+
 ## What counts as a new solution?
 
 1. **Independently proposed.** Record the failure, a suspected cause and the predicted effect before reading similar solutions. State which data and code were already seen. An independent derivation may rediscover existing work.

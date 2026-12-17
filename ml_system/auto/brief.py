@@ -2,7 +2,7 @@
 
 import json
 from pathlib import Path
-from . import allocate, routes, sources, tracker
+from . import allocate, intake, routes, sources, tracker
 from .. import fieldwork
 
 
@@ -42,6 +42,20 @@ def start(
     if mode == "offline":
         plan["evidence"] = (
             "Review permitted local materials only. Record gaps and competing explanations."
+        )
+    plan["discovery"] = {
+        "market": "Replay receipt and decision clocks with actual outages, unfilled orders, fees and a no-action control.",
+        "series": "Replay label release and revision clocks. Inspect errors across horizons and unseen series.",
+        "retrieval": "Check eligible candidates, missing exposure, repeated users and the cost of excluding new items.",
+        "text": "Audit near copies, source and author splits, annotation disagreement and changing vocabularies.",
+        "vision": "Group near copies by scene or subject. Test whether metadata and backgrounds alone predict the label.",
+        "general": "Contrast main effects and interactions. Test redundant columns and previously unseen entities.",
+    }[domain]
+    plan["discovery"] += " Derive a counterexample and a negative control. Confirm on new units. See DISCOVERY.md."
+    if mode == "open":
+        plan["evidence"] += (
+            " Reopen the search after error analysis. Use a sanitized mechanism query, a failure case and a distant analogy."
+            " Trace the original split and executable change. Count independent experiments, cost and decisions changed."
         )
     plan["decision"] = route["audit"] + " " + plan["decision"]
     if mode != "open" and data != "ready":
@@ -90,7 +104,10 @@ def start(
     elif route["path"] == "auto open":
         job["routes"] = [job["routes"][1], job["routes"][0]]
     job["questions"] = []
-    if data != "ready":
+    if data == "unknown":
+        job["next"] = "Inspect the permitted project for a sample, labels and evaluator. Ask only if their location is unclear."
+        job["questions"] = ["Which inputs and labels are available at prediction and evaluation time?"]
+    elif data != "ready":
         job["questions"] = [
             "Which representative inputs and labels can be made available, and at what decision time?",
             "Which access rights, retention and acquisition costs apply?",
@@ -124,7 +141,12 @@ def focus(job, probe=None, minimum=None):
     result = dict(goal=job["topic"], contract=decision["contract"], boundary=boundary)
     if "budget_minutes" in job:
         result["budget_minutes"] = job["budget_minutes"]
-    if job["data"] != "ready":
+    if job["data"] == "unknown":
+        result["input_check"] = job["next"]
+        if not probe:
+            result.update(next=job["next"], questions=job["questions"])
+            return result
+    if job["data"] in ("missing", "thin"):
         result.update(
             next=job["acquisition"][0],
             gap=fieldwork.DOMAINS[job["domain"]],
@@ -208,7 +230,7 @@ def scaffold(job, root, limit=None, head_file=None):
         contract=decision["contract"] + " " + decision["reason"],
         mechanism=decision["mechanism"],
         delivery=decision["delivery"],
-        inputs=job["acquisition"][-2],
+        inputs=job["acquisition"][-2] + " " + job["research"]["discovery"],
         native=job["research"]["independent"],
         sources=job["research"]["evidence"],
         trial=job["research"]["experiment"],
@@ -267,7 +289,7 @@ def bind(cmds):
     t.add_argument(
         "--minimum", help="Earliest meaningful observation for the proposed test"
     )
-    t.add_argument("--purpose", choices=tuple(routes.PURPOSES), default="general")
+    t.add_argument("--purpose", choices=tuple(routes.PURPOSES), default=None)
     t.add_argument(
         "--metric", help="Exact score name. Unrecognized metrics keep their own grader."
     )
@@ -287,20 +309,22 @@ def bind(cmds):
         type=int,
         help="Active time available for this task. Works with or without a tracker.",
     )
-    t.add_argument("--data", choices=tuple(fieldwork.DATA), default="ready")
-    t.add_argument("--domain", choices=tuple(fieldwork.DOMAINS), default="general")
+    t.add_argument("--data", choices=tuple(fieldwork.DATA), default=None)
+    t.add_argument("--domain", choices=tuple(fieldwork.DOMAINS), default=None)
     t.add_argument("--mode", choices=("open", "blind", "offline"), default="offline")
 
 
 def main(a):
     if a.head_file and not a.track:
         raise ValueError("Use --track with a receipt")
+    hints = intake.hints(a.goal, domain=a.domain, purpose=a.purpose, data=a.data)
+    state = hints["data"]["value"]
     job = start(
         a.goal,
-        a.data,
-        a.domain,
+        state,
+        hints["domain"]["value"],
         a.mode,
-        purpose=a.purpose,
+        purpose=hints["purpose"]["value"],
         metric=a.metric,
         native=a.native,
         focused=a.focus,
@@ -311,6 +335,8 @@ def main(a):
         short = focus(job, a.probe, a.minimum)
         if a.focus:
             view = short
+    view["intake"] = hints
+    view["input_policy"] = "Suggestions only. Verify inputs, labels, rights and metric before fitting. Explicit options override guesses."
     if a.track:
         view["progress"] = scaffold(job, a.track, head_file=a.head_file)
     print(json.dumps(view, ensure_ascii=False, indent=2))

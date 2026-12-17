@@ -5,6 +5,8 @@ description: Design ML training and deployment workflows with explicit data boun
 
 # Plan an ML workflow
 
+On unfamiliar data, preserve a first idea and ask which observations would invalidate it. Compare a new entity with a familiar entity where both are relevant. Audit a feature's receipt clock and the actual rows used by transforms. Use [development diagnostics](../../DISCOVERY.md#check-what-changes-the-winner) only when their assumptions fit. Prefer a task-specific test for unrepresented risks.
+
 For substantial new studies preserve independent thinking alongside [research](../ml-research/references/fieldwork.md). The solver can pursue its own method immediately. Keep hints separate until the independent idea is recorded. For narrow work reproduce the concrete failure first. Record what a stronger existing model already solves. For missing or thin data compare free, collected, partner and licensed routes on the relevant observation unit. Require an untouched evaluation sample before claiming gains. Never infer permission to purchase or disclose data.
 
 - Define the task contract: target, metric and aggregation, expected deployment behavior, data availability, compute, and limits.

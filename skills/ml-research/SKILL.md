@@ -5,6 +5,8 @@ description: Research ML techniques and compare approaches using primary sources
 
 # Research an ML mechanism
 
+After the first development errors, reopen the question in three ways. Search for the mechanism, a failed transfer and an analogous constraint in another discipline. Record the original experiment behind each result, overlap between sources, what the evidence changed and the cheapest refutation. Check whether a stronger simple control explains the apparent gain. See [a case where validation missed the best method](../../benchmarks/system/auto/intake/README.md).
+
 Use the [research protocol](references/fieldwork.md) for every new task. Investigate primary literature, competitions, code, evaluation, lab reports, documentation, specialist discussions, public posts, general search and analogies. Compare conflicting results and verify what actually changed. Return a coverage ledger and the smallest discriminating experiment. Keep solution-blind attempts isolated.
 
 1. Recover the decision the research must inform. Record available inputs, baseline, evaluation protocol, and runtime constraints.

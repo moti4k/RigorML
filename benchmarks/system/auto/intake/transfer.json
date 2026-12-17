@@ -1,0 +1,106 @@
+{
+  "code": {
+    "transfer.py": "5948b37cafa3cfbaa23105f123c87bf22a93904e177cf766ab4dd2a53b8bfa99",
+    "support.py": "e8e0cdac302db470584465880e67f3abe40fbc17495efd599cce8c0a5a79106e",
+    "squared_gain.py": "ba6c4ec3576387db2167e349eb5b45a10ee89ee89dbb357f65e9d70c77a2eeaf"
+  },
+  "receipt": "0a081753da01e6e22946c3aea5f2d614b664b7794862a86b6263b1368eb74d92",
+  "rows": 1030,
+  "groups": 428,
+  "folds": [
+    {
+      "rule": {
+        "twice_alignment": 1.2391633803362643,
+        "size_cost": 1.9108193334426604,
+        "mse_reduction": -0.6716559531063961,
+        "diagnosis": "overshoot",
+        "development_factor": 0.32424922614313945
+      },
+      "rmse": {
+        "trees": 5.656128289561972,
+        "within": 5.641941157044471,
+        "ridge": 11.114266583922777,
+        "switch": 5.656128289561972,
+        "partial": 5.621745352874123
+      }
+    },
+    {
+      "rule": {
+        "twice_alignment": 0.2249666302719332,
+        "size_cost": 2.109775460300847,
+        "mse_reduction": -1.884808830028914,
+        "diagnosis": "overshoot",
+        "development_factor": 0.05331530167666603
+      },
+      "rmse": {
+        "trees": 4.274077448073348,
+        "within": 4.4262826950889185,
+        "ridge": 9.524795679081802,
+        "switch": 4.274077448073348,
+        "partial": 4.270140085261819
+      }
+    },
+    {
+      "rule": {
+        "twice_alignment": 3.5490554552236433,
+        "size_cost": 2.5192529010286333,
+        "mse_reduction": 1.02980255419501,
+        "diagnosis": "improves",
+        "development_factor": 0.7043864976347814
+      },
+      "rmse": {
+        "trees": 6.128459284566887,
+        "within": 6.223220717228016,
+        "ridge": 10.973876164045862,
+        "switch": 6.223220717228016,
+        "partial": 6.1751608060192344
+      }
+    },
+    {
+      "rule": {
+        "twice_alignment": 2.126088547746236,
+        "size_cost": 1.9984778613423744,
+        "mse_reduction": 0.12761068640386175,
+        "diagnosis": "improves",
+        "development_factor": 0.5319269702387761
+      },
+      "rmse": {
+        "trees": 4.98464412243053,
+        "within": 5.042920407826844,
+        "ridge": 10.948499955217681,
+        "switch": 5.042920407826844,
+        "partial": 4.989802006439738
+      }
+    },
+    {
+      "rule": {
+        "twice_alignment": 0.619947090564214,
+        "size_cost": 1.5879367240037745,
+        "mse_reduction": -0.9679896334395605,
+        "diagnosis": "overshoot",
+        "development_factor": 0.19520522486598163
+      },
+      "rmse": {
+        "trees": 6.1340335500361,
+        "within": 6.031583934402743,
+        "ridge": 9.569693799195031,
+        "switch": 6.1340335500361,
+        "partial": 6.0922447973822385
+      }
+    }
+  ],
+  "rmse": {
+    "trees": 5.482528305133612,
+    "within": 5.512948496206973,
+    "ridge": 10.451060263631868,
+    "switch": 5.514443130327727,
+    "partial": 5.4769389055423785
+  },
+  "groups_better_than_trees": {
+    "trees": 0,
+    "within": 215,
+    "ridge": 54,
+    "switch": 86,
+    "partial": 242
+  }
+}

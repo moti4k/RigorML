@@ -1,0 +1,83 @@
+{
+  "coefficients": [
+    0,
+    2,
+    -1
+  ],
+  "rational_checks": 4225,
+  "receipt": "388265f457f253d8c707a39973bc47ccaa13a282ec19d04b7325299409c9772f",
+  "tasks": {
+    "air": {
+      "within": {
+        "twice_alignment": -1.045772365344044,
+        "size_cost": 1.8222283690952494,
+        "mse_reduction": -2.8680007344392937,
+        "groups_better": 2,
+        "groups_total": 8,
+        "worst_group": -14.435138777597555
+      },
+      "surfaces": {
+        "twice_alignment": -0.49859104060680226,
+        "size_cost": 6.70691372683222,
+        "mse_reduction": -7.205504767439023,
+        "groups_better": 0,
+        "groups_total": 8,
+        "worst_group": -13.742187779143812
+      }
+    },
+    "heating": {
+      "within": {
+        "twice_alignment": 0.6805229719645768,
+        "size_cost": 0.10786619899791618,
+        "mse_reduction": 0.5726567729666606,
+        "groups_better": 3,
+        "groups_total": 3,
+        "worst_group": 0.08228054405625908
+      },
+      "surfaces": {
+        "twice_alignment": 4.5391983517060295,
+        "size_cost": 2.4185695620770065,
+        "mse_reduction": 2.120628789629023,
+        "groups_better": 3,
+        "groups_total": 3,
+        "worst_group": 0.6470541719362242
+      }
+    },
+    "cooling": {
+      "within": {
+        "twice_alignment": 1.4005008606250116,
+        "size_cost": 0.2327658392708368,
+        "mse_reduction": 1.1677350213541748,
+        "groups_better": 2,
+        "groups_total": 3,
+        "worst_group": -0.28055886000000474
+      },
+      "surfaces": {
+        "twice_alignment": 5.952323126383551,
+        "size_cost": 3.7563606189961156,
+        "mse_reduction": 2.195962507387436,
+        "groups_better": 2,
+        "groups_total": 3,
+        "worst_group": -4.672300298693051
+      }
+    },
+    "yacht": {
+      "within": {
+        "twice_alignment": 0.07058426619047779,
+        "size_cost": 0.028160259166666674,
+        "mse_reduction": 0.04242400702381112,
+        "groups_better": 4,
+        "groups_total": 6,
+        "worst_group": -0.1046249064285775
+      },
+      "surfaces": {
+        "twice_alignment": 0.5946682066184293,
+        "size_cost": 5.392413421573947,
+        "mse_reduction": -4.797745214955517,
+        "groups_better": 0,
+        "groups_total": 6,
+        "worst_group": -6.066572064569963
+      }
+    }
+  }
+}

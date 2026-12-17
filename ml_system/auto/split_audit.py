@@ -19,6 +19,7 @@ FIELDS = (
     "decision",
     "label_ready",
 )
+TRACE = ("features_ready", "preprocess_fit")
 BOUNDARIES = ("grouped", "forward", "grouped-forward")
 LIMIT = 64 * 1024**2
 MAX_ROWS = 250000
@@ -58,7 +59,8 @@ def audit(path, expected, boundary, split, trials):
     n = 0
     try:
         table = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), strict=True)
-        if sorted(table.fieldnames or []) != sorted(FIELDS):
+        traced = sorted(table.fieldnames or []) == sorted(FIELDS + TRACE)
+        if not traced and sorted(table.fieldnames or []) != sorted(FIELDS):
             raise ValueError("Unexpected columns for split assignments")
         for n, row in enumerate(table, 1):
             if n > expected or None in row or None in row.values():
@@ -99,6 +101,13 @@ def audit(path, expected, boundary, split, trials):
             if unit in arm:
                 raise ValueError("Duplicate assignment within a role")
             arm.add(unit)
+            if traced:
+                if row["preprocess_fit"] not in ("0", "1"):
+                    raise ValueError("preprocess_fit must be 0 or 1 for every unit")
+                if row["preprocess_fit"] == "1" and row["role"] == "dev":
+                    folds[key].setdefault("leaked", set()).add(unit)
+                if forward and tick(row["features_ready"]) > decision:
+                    folds[key].setdefault("future", set()).add(unit)
     except csv.Error as e:
         raise ValueError("Malformed assignment CSV") from e
     if n != expected:
@@ -132,6 +141,10 @@ def audit(path, expected, boundary, split, trials):
         if forward:
             start = min(metadata[u][1] for u in dev)
             issues["late_fit_labels"] = sum(metadata[u][2] >= start for u in fit)
+        if traced:
+            issues["preprocess_dev_rows"] = len(parts.get("leaked", ()))
+            if forward:
+                issues["late_feature_units"] = len(parts.get("future", ()))
         if any(issues.values()):
             details.append(
                 dict(seed=seed, fold=fold, fit=len(fit), dev=len(dev), **issues)
@@ -148,7 +161,9 @@ def audit(path, expected, boundary, split, trials):
         violations=len(details),
         counts=dict(counts),
         examples=details[:20],
-        scope="Only the supplied assignments. Verify native indices, coverage, features and preprocessing separately.",
+        scope=("Declared fit membership and feature clocks only. Verify against native traces."
+               if traced and forward else "Declared fit membership only. Feature time unchecked."
+               if traced else "Only the supplied assignments. Verify native indices, coverage, features and preprocessing separately."),
     )
     return report, {k: v["dev"] for k, v in folds.items()}
 

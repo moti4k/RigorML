@@ -585,6 +585,8 @@ function historyView(h, full = false) {
       [t("Reused rows","Общие строки"),audit.reused],
       ...(audit.groups == null ? [] : [[t("Rows from groups seen in training","Строк из знакомых групп"),audit.groups]]),
       ...(audit.late == null ? [] : [[t("Training labels arriving too late","Запоздавших ответов в обучении"),audit.late]]),
+      ...(audit.features == null ? [] : [[t("Units with late features","Объекты с запоздавшими признаками"),audit.features]]),
+      ...(audit.preprocessing == null ? [] : [[t("Validation rows used to fit transforms","Строки валидации при обучении преобразований"),audit.preprocessing]]),
     ]) + sheetNote(unsafe
       ? t("Scores withheld. Rerun both methods on the corrected split.", "Оценки скрыты. Повторите оба опыта на исправленном разбиении.")
       : t("Only the supplied assignments were checked. Verify the training code and feature availability.", "Проверен только состав переданных разбиений. Сверьте код обучения и доступность признаков."))) : "";

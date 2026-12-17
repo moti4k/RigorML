@@ -53,6 +53,14 @@ def main():
         from . import rank_risk
 
         light["rank-risk"] = rank_risk
+    if len(sys.argv) > 1 and sys.argv[1] == "support":
+        from . import support
+
+        light["support"] = support
+    if len(sys.argv) > 1 and sys.argv[1] == "pair-scan":
+        from . import pair_scan
+
+        light["pair-scan"] = pair_scan
     # Tracker and planning commands also work in a bare Python checkout.
     if len(sys.argv) > 1 and sys.argv[1] in light:
         module = light[sys.argv[1]]
@@ -81,7 +89,9 @@ def main():
         panel_forecast,
         pilot,
         project,
+        pair_scan,
         rank_risk,
+        support,
         research,
         seasonal,
         synthesis,
@@ -113,7 +123,9 @@ def main():
     )
     actions["panel-forecast"] = panel_forecast
     actions["panel-trial"] = angle_trial
+    actions["pair-scan"] = pair_scan
     actions["rank-risk"] = rank_risk
+    actions["support"] = support
     for module in actions.values():
         module.bind(cmds)
     cmds.add_parser("coverage", help="Verify the notebook archive and count evidence by type")

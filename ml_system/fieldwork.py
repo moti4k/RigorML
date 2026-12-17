@@ -18,6 +18,10 @@ CHANNELS = {
     "analogy": ("Another discipline with the same constraint", "dynamics feedback adaptation control invariant"),
 }
 DATA = {
+    "unknown": [
+        "Check the project for permitted examples, labels and the evaluator before assuming access.",
+        "If missing, identify the smallest representative sample and its availability time.",
+    ],
     "missing": [
         "Define outcome, unit, reference population and decision time before sourcing.",
         "Check licensed public benchmarks, partner access and prospective collection. Compare dates and label coverage.",

@@ -110,11 +110,16 @@ def project(data, receipt, names, current):
             groups=count(counts["seen_group_rows"]) if name != "forward" else None,
             late=count(counts["late_fit_labels"]) if name != "grouped" else None,
         )
+        if "preprocess_dev_rows" in counts:
+            boundary["preprocessing"] = count(counts["preprocess_dev_rows"])
+            if name != "grouped":
+                boundary["features"] = count(counts["late_feature_units"])
         if (
             not boundary["folds"]
             or boundary["violations"] > boundary["folds"]
             or bool(boundary["violations"])
-            != any((boundary["reused"], boundary["groups"], boundary["late"]))
+            != any((boundary["reused"], boundary["groups"], boundary["late"],
+                    boundary.get("features"), boundary.get("preprocessing")))
         ):
             raise ValueError("Invalid split counts")
     if boundary and boundary["violations"]:

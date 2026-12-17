@@ -1,0 +1,600 @@
+{
+  "code": {
+    "study.py": "d71e7b36bbdc15f6335a94c844031d4c7bac041776e0fedff67f35cc6037092e",
+    "support.py": "e8e0cdac302db470584465880e67f3abe40fbc17495efd599cce8c0a5a79106e",
+    "group_surfaces.py": "29296b239beaeb8f51f53807a4e87e262247ab7bc5f1acfd892e8f12da7dbab4"
+  },
+  "numpy": "2.5.5",
+  "sklearn": "1.7.2",
+  "tasks": {
+    "air": {
+      "profile": {
+        "rows": 1146,
+        "groups": 25,
+        "features": 5,
+        "rank": 5,
+        "redundant_rows": 0,
+        "repeated_patterns_across_groups": 0
+      },
+      "rmse": {
+        "rows": {
+          "trees": 1.6244562702434766,
+          "ridge": 4.90265008514486,
+          "within": 1.5613971712392438,
+          "surfaces": 4.091446883251646
+        },
+        "groups": {
+          "trees": 3.550765190383568,
+          "ridge": 5.135395656339732,
+          "within": 4.235649211988089,
+          "surfaces": 4.590667540721247
+        },
+        "far": {
+          "trees": 5.056401044524959,
+          "ridge": 6.258550285736023,
+          "within": 6.142440017953443,
+          "surfaces": 5.653974975908758
+        }
+      },
+      "diagnostics": {
+        "rows": {
+          "overlapping_groups": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "distance_quantiles": [
+            0.12143031458443518,
+            0.2656682356023087,
+            0.5530243439910859
+          ],
+          "far_rows": 336,
+          "far_rmse": {
+            "trees": 1.6766590929779044,
+            "ridge": 4.663773983810985,
+            "within": 1.2134321040483618,
+            "surfaces": 3.3924952682650438
+          },
+          "win_share": {
+            "ridge": 0.0,
+            "surfaces": 0.0,
+            "trees": 0.09,
+            "within": 0.91
+          },
+          "strict_switch": 0.08999999999999997,
+          "leader_minus_trees": [
+            -0.1755672260379704,
+            0.026971857034601684
+          ]
+        },
+        "groups": {
+          "overlapping_groups": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "distance_quantiles": [
+            0.5642147334593042,
+            0.8410838115672337,
+            1.7262048834184844
+          ],
+          "far_rows": 311,
+          "far_rmse": {
+            "trees": 5.056401044524959,
+            "ridge": 6.258550285736023,
+            "within": 6.142440017953443,
+            "surfaces": 5.653974975908758
+          },
+          "win_share": {
+            "ridge": 0.0,
+            "surfaces": 0.01,
+            "trees": 0.983,
+            "within": 0.007
+          },
+          "strict_switch": 0.017000000000000015,
+          "leader_minus_trees": [
+            0.0,
+            0.0
+          ],
+          "worst_group_rmse": {
+            "trees": 8.814909829360495,
+            "ridge": 8.426701711957342,
+            "within": 12.345948353281766,
+            "surfaces": 8.625901309481216
+          }
+        }
+      },
+      "worst_relative_regret": {
+        "trees": 0.040386328453627385,
+        "ridge": 2.139912237226447,
+        "within": 0.21478497529471885,
+        "surfaces": 1.6203754935743624
+      },
+      "choices": {
+        "rows": "within",
+        "groups": "trees",
+        "far": "trees",
+        "minimax": "trees",
+        "cautious_new_groups": "trees"
+      },
+      "scope": "Development only. Match the split to deployment. No time guarantees.",
+      "seconds": {
+        "load": 0.002539939247071743,
+        "cv": 1.2466892506927252,
+        "refit": 0.18014582712203264
+      },
+      "outer_rows": 357,
+      "outer_groups": 8,
+      "outer_rmse": {
+        "trees": 3.1579932971976628,
+        "ridge": 4.675036528252946,
+        "within": 3.5834232794333216,
+        "surfaces": 4.1446865300749085
+      },
+      "outer_bootstrap": {
+        "win_share": {
+          "ridge": 0.0,
+          "surfaces": 0.0,
+          "trees": 0.999,
+          "within": 0.001
+        },
+        "strict_switch": 0.0010000000000000009,
+        "leader_minus_trees": [
+          0.0,
+          0.0
+        ]
+      },
+      "hindsight_gap": {
+        "rows": 0.42542998223565887,
+        "groups": 0.0,
+        "far": 0.0,
+        "minimax": 0.0,
+        "cautious_new_groups": 0.0
+      }
+    },
+    "heating": {
+      "profile": {
+        "rows": 576,
+        "groups": 9,
+        "features": 8,
+        "rank": 7,
+        "redundant_rows": 0,
+        "repeated_patterns_across_groups": 0
+      },
+      "rmse": {
+        "rows": {
+          "trees": 0.5124311022286315,
+          "ridge": 3.2428505962706233,
+          "within": 0.45129519673473634,
+          "surfaces": 2.958514357277771
+        },
+        "groups": {
+          "trees": 5.266412512071391,
+          "ridge": 6.932384517118741,
+          "within": 5.380724774929254,
+          "surfaces": 7.026867980322763
+        },
+        "far": {
+          "trees": 6.76684858118894,
+          "ridge": 8.804453544935537,
+          "within": 6.844804300801718,
+          "surfaces": 8.718298423668884
+        }
+      },
+      "diagnostics": {
+        "rows": {
+          "overlapping_groups": [
+            9,
+            9,
+            9,
+            9
+          ],
+          "distance_quantiles": [
+            0.645100979148329,
+            0.6484184459684996,
+            0.8983191735069531
+          ],
+          "far_rows": 413,
+          "far_rmse": {
+            "trees": 0.5003373713137695,
+            "ridge": 3.2376560671124257,
+            "within": 0.44354576556894265,
+            "surfaces": 2.9197159437222684
+          },
+          "win_share": {
+            "ridge": 0.0,
+            "surfaces": 0.0,
+            "trees": 0.003,
+            "within": 0.997
+          },
+          "strict_switch": 0.0030000000000000027,
+          "leader_minus_trees": [
+            -0.11950937667154783,
+            -0.012724665622612586
+          ]
+        },
+        "groups": {
+          "overlapping_groups": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "distance_quantiles": [
+            0.6800965401950467,
+            1.6197832907686986,
+            3.27459130700613
+          ],
+          "far_rows": 320,
+          "far_rmse": {
+            "trees": 6.76684858118894,
+            "ridge": 8.804453544935537,
+            "within": 6.844804300801718,
+            "surfaces": 8.718298423668884
+          },
+          "win_share": {
+            "ridge": 0.011,
+            "surfaces": 0.022,
+            "trees": 0.852,
+            "within": 0.115
+          },
+          "strict_switch": 0.14800000000000002,
+          "leader_minus_trees": [
+            0.0,
+            0.0
+          ],
+          "worst_group_rmse": {
+            "trees": 10.505682368128216,
+            "ridge": 11.681680307094059,
+            "within": 10.851065828410581,
+            "surfaces": 11.681680307094163
+          }
+        }
+      },
+      "worst_relative_regret": {
+        "trees": 0.1354676627099797,
+        "ridge": 6.185652804934938,
+        "within": 0.021705907502658033,
+        "surfaces": 5.555607900734506
+      },
+      "choices": {
+        "rows": "within",
+        "groups": "trees",
+        "far": "trees",
+        "minimax": "within",
+        "cautious_new_groups": "trees"
+      },
+      "scope": "Development only. Match the split to deployment. No time guarantees.",
+      "seconds": {
+        "load": 0.02001998759806156,
+        "cv": 0.7005973262712359,
+        "refit": 0.1023817639797926
+      },
+      "outer_rows": 192,
+      "outer_groups": 3,
+      "outer_rmse": {
+        "trees": 2.18974906111979,
+        "ridge": 2.227313804822347,
+        "within": 2.054834343130448,
+        "surfaces": 1.635350776147423
+      },
+      "outer_bootstrap": {
+        "win_share": {
+          "ridge": 0.0,
+          "surfaces": 0.845,
+          "trees": 0.0,
+          "within": 0.155
+        },
+        "strict_switch": 0.15500000000000003,
+        "leader_minus_trees": [
+          -0.9631479149864468,
+          -0.22011495475577614
+        ]
+      },
+      "hindsight_gap": {
+        "rows": 0.419483566983025,
+        "groups": 0.554398284972367,
+        "far": 0.554398284972367,
+        "minimax": 0.419483566983025,
+        "cautious_new_groups": 0.554398284972367
+      }
+    },
+    "cooling": {
+      "profile": {
+        "rows": 576,
+        "groups": 9,
+        "features": 8,
+        "rank": 7,
+        "redundant_rows": 0,
+        "repeated_patterns_across_groups": 0
+      },
+      "rmse": {
+        "rows": {
+          "trees": 1.8753460858700723,
+          "ridge": 3.352856105564513,
+          "within": 0.9614084410013063,
+          "surfaces": 3.1523918176100487
+        },
+        "groups": {
+          "trees": 5.716636739081341,
+          "ridge": 7.156134518694492,
+          "within": 5.840533553677431,
+          "surfaces": 7.534659836924584
+        },
+        "far": {
+          "trees": 7.18983935298844,
+          "ridge": 8.93745586322365,
+          "within": 7.440164904304876,
+          "surfaces": 9.069520877061532
+        }
+      },
+      "diagnostics": {
+        "rows": {
+          "overlapping_groups": [
+            9,
+            9,
+            9,
+            9
+          ],
+          "distance_quantiles": [
+            0.645100979148329,
+            0.6484184459684996,
+            0.8983191735069531
+          ],
+          "far_rows": 413,
+          "far_rmse": {
+            "trees": 1.856200708338625,
+            "ridge": 3.173940763440792,
+            "within": 0.9172936394868896,
+            "surfaces": 2.9217373770258765
+          },
+          "win_share": {
+            "ridge": 0.0,
+            "surfaces": 0.0,
+            "trees": 0.005,
+            "within": 0.995
+          },
+          "strict_switch": 0.0050000000000000044,
+          "leader_minus_trees": [
+            -1.5772399567870068,
+            -0.19473399029266594
+          ]
+        },
+        "groups": {
+          "overlapping_groups": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "distance_quantiles": [
+            0.6800965401950467,
+            1.6197832907686986,
+            3.27459130700613
+          ],
+          "far_rows": 320,
+          "far_rmse": {
+            "trees": 7.18983935298844,
+            "ridge": 8.93745586322365,
+            "within": 7.440164904304876,
+            "surfaces": 9.069520877061532
+          },
+          "win_share": {
+            "ridge": 0.042,
+            "surfaces": 0.026,
+            "trees": 0.657,
+            "within": 0.275
+          },
+          "strict_switch": 0.34299999999999997,
+          "leader_minus_trees": [
+            0.0,
+            0.0
+          ],
+          "worst_group_rmse": {
+            "trees": 10.473587136235249,
+            "ridge": 11.688662454514393,
+            "within": 11.072442036192543,
+            "surfaces": 12.167335136163988
+          }
+        }
+      },
+      "worst_relative_regret": {
+        "trees": 0.9506236952911508,
+        "ridge": 2.487441926422568,
+        "within": 0.03481657086154339,
+        "surfaces": 2.278930871801827
+      },
+      "choices": {
+        "rows": "within",
+        "groups": "trees",
+        "far": "trees",
+        "minimax": "within",
+        "cautious_new_groups": "trees"
+      },
+      "scope": "Development only. Match the split to deployment. No time guarantees.",
+      "seconds": {
+        "load": 0.018483172170817852,
+        "cv": 0.7034772634506226,
+        "refit": 0.10172578226774931
+      },
+      "outer_rows": 192,
+      "outer_groups": 3,
+      "outer_rmse": {
+        "trees": 3.220750744084496,
+        "ridge": 3.1048959715769597,
+        "within": 3.034056745376833,
+        "surfaces": 2.859593126326436
+      },
+      "outer_bootstrap": {
+        "win_share": {
+          "ridge": 0.0,
+          "surfaces": 0.627,
+          "trees": 0.0,
+          "within": 0.373
+        },
+        "strict_switch": 0.373,
+        "leader_minus_trees": [
+          -1.2451601144733375,
+          0.9085135400262527
+        ]
+      },
+      "hindsight_gap": {
+        "rows": 0.17446361905039698,
+        "groups": 0.3611576177580602,
+        "far": 0.3611576177580602,
+        "minimax": 0.17446361905039698,
+        "cautious_new_groups": 0.3611576177580602
+      }
+    },
+    "yacht": {
+      "profile": {
+        "rows": 224,
+        "groups": 16,
+        "features": 6,
+        "rank": 6,
+        "redundant_rows": 0,
+        "repeated_patterns_across_groups": 0
+      },
+      "rmse": {
+        "rows": {
+          "trees": 1.1823999365130557,
+          "ridge": 9.248841517103642,
+          "within": 1.1578146850246291,
+          "surfaces": 2.7957411784638997
+        },
+        "groups": {
+          "trees": 1.315317714215986,
+          "ridge": 8.93035500875401,
+          "within": 1.279342185338821,
+          "surfaces": 2.9546219281258277
+        },
+        "far": {
+          "trees": 1.0163622141525879,
+          "ridge": 7.997299967060358,
+          "within": 0.973890474004726,
+          "surfaces": 2.978775108123152
+        }
+      },
+      "diagnostics": {
+        "rows": {
+          "overlapping_groups": [
+            16,
+            15,
+            16,
+            16
+          ],
+          "distance_quantiles": [
+            0.24990372804476493,
+            0.2515491562738805,
+            0.4998074560895305
+          ],
+          "far_rows": 66,
+          "far_rmse": {
+            "trees": 1.6932853925002016,
+            "ridge": 12.861623031486277,
+            "within": 1.6847597230654712,
+            "surfaces": 3.9001235659758127
+          },
+          "win_share": {
+            "ridge": 0.0,
+            "surfaces": 0.0,
+            "trees": 0.142,
+            "within": 0.858
+          },
+          "strict_switch": 0.14200000000000002,
+          "leader_minus_trees": [
+            -0.07344180743739444,
+            0.01803575406657235
+          ]
+        },
+        "groups": {
+          "overlapping_groups": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "distance_quantiles": [
+            1.7410266450711331,
+            2.1133913197608236,
+            3.2039846865745236
+          ],
+          "far_rows": 56,
+          "far_rmse": {
+            "trees": 1.0163622141525879,
+            "ridge": 7.997299967060358,
+            "within": 0.973890474004726,
+            "surfaces": 2.978775108123152
+          },
+          "win_share": {
+            "ridge": 0.0,
+            "surfaces": 0.0,
+            "trees": 0.001,
+            "within": 0.999
+          },
+          "strict_switch": 0.0010000000000000009,
+          "leader_minus_trees": [
+            -0.06383294353354155,
+            -0.0131089909685696
+          ],
+          "worst_group_rmse": {
+            "trees": 2.290885565826954,
+            "ridge": 11.468657158567655,
+            "within": 2.26959960896191,
+            "surfaces": 4.854439717097258
+          }
+        }
+      },
+      "worst_relative_regret": {
+        "trees": 0.04361038667234753,
+        "ridge": 7.21170365716253,
+        "within": 0.0,
+        "surfaces": 2.0586346079289166
+      },
+      "choices": {
+        "rows": "within",
+        "groups": "within",
+        "far": "within",
+        "minimax": "within",
+        "cautious_new_groups": "within"
+      },
+      "scope": "Development only. Match the split to deployment. No time guarantees.",
+      "seconds": {
+        "load": 0.00043034832924604416,
+        "cv": 0.5026770578697324,
+        "refit": 0.06927235145121813
+      },
+      "outer_rows": 84,
+      "outer_groups": 6,
+      "outer_rmse": {
+        "trees": 0.721802503162346,
+        "ridge": 8.745382929582021,
+        "within": 0.6917910425465317,
+        "surfaces": 2.3062402451884636
+      },
+      "outer_bootstrap": {
+        "win_share": {
+          "ridge": 0.0,
+          "surfaces": 0.0,
+          "trees": 0.183,
+          "within": 0.817
+        },
+        "strict_switch": 0.18300000000000005,
+        "leader_minus_trees": [
+          -0.08033443962361463,
+          0.025582676195795923
+        ]
+      },
+      "hindsight_gap": {
+        "rows": 0.0,
+        "groups": 0.0,
+        "far": 0.0,
+        "minimax": 0.0,
+        "cautious_new_groups": 0.0
+      }
+    }
+  },
+  "receipt": "388265f457f253d8c707a39973bc47ccaa13a282ec19d04b7325299409c9772f"
+}
