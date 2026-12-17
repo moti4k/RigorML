@@ -18,6 +18,23 @@ Use this workflow when the solver has an original model, a plausible change and 
 
 For generation, detection, segmentation, custom rewards or larger datasets, keep the project's own grader. Use [the research brief and task ledger](OPEN.md) independently. For executions and costs use [market replay](AUTO.md#five-second-quote-diagnostic). A risk forecast alone cannot establish profitability.
 
+## From a citation to a delivered model
+
+[Read a specific source file, arXiv article, Europe PMC paper or local document](skills/ml-research/references/web.md#inspect-a-source-and-test-a-claim) with `research inspect`. Record the proposition, experiment and contrary evidence. Use `research weigh` to see whether removing a study family changes the assessment. Inspect the sources and remaining uncertainties before deciding.
+
+Try an [adaptive example](examples/research/waves.py) from a checkout with the core dependencies. Use a fresh private directory. No web access is needed for this example.
+
+```bash
+python examples/research/digits.py .rigorml-runs/waves.csv
+python -m examples.research.waves .rigorml-runs/waves.csv .rigorml-runs/waves
+```
+
+The solver keeps the independent logistic control and registers a [source on SVC probabilities](https://scikit-learn.org/1.7/modules/svm.html#scores-and-probabilities). Each round compares all frozen candidates on development images. Two consecutive challenges in one family without a selected improvement exceeding 1% relative loss trigger a switch. This threshold controls scheduling only. The existing grader selects the model. The [scheduler](ml_system/auto/waves.py) accepts new ordered proposals every round. Use it for nonnegative losses where smaller is better. Set patience and the minimum informative scale for your task. Do not compare incomplete fits against fully trained alternatives. The example uses a finite list, a five-minute budget and a one-minute delivery reserve checked between rounds. It cannot interrupt a slow fit.
+
+A Linux run on scikit-learn 1.7.2 completed seven challenges. The first two linear variants lost, so the solver skipped a third, selected a radial SVM and retained it through two more kernels with the same form and two forest trials. On 360 audit images, log loss went from 0.18649 to 0.11073, matching the existing two-model example. This tests autonomous switching and delivery on a familiar problem. It cannot establish the advantage of extra rounds on new tasks.
+
+`delivery.json` pins the model, input order, classes, study decision and switch history before the final evaluation. `result.json` links the delivery hash and audit. `model.pkl` takes raw pixel columns in the recorded order. Keep it private and load only trusted local artifacts in a matching environment. The restored probabilities matched all 719 unlabeled query rows exactly. On four rows the most probable class differed from `predict`. Use the actual probability matrix for log loss. The two API paths are different decisions.
+
 ## Run an actual experiment
 
 For offline image classification, run the [two-classifier study](examples/research/classify.py) from a checkout with the [core dependencies](README.md#run-a-real-experiment). Use fresh paths for each run.

@@ -163,12 +163,18 @@ def main():
     a = cli.add_parser("audit")
     a.add_argument("folder", type=Path)
     a.add_argument("--expect")
-    from . import explore, gather
+    from . import claims, explore, gather, passages
     explore.register(cli)
     gather.register(cli)
+    passages.register(cli)
+    claims.register(cli, r)
     args = parser.parse_args()
     try:
-        if args.action == "gather":
+        if args.action == "weigh":
+            result = claims.weigh(args)
+        elif args.action == "inspect":
+            result = passages.run(args)
+        elif args.action == "gather":
             result = gather.run(args)
         elif args.action == "explore":
             result = explore.run(args)
@@ -176,7 +182,7 @@ def main():
             result = start(args.folder, plan(args.topic, args.data, args.domain, args.mode))
         else:
             if args.action == "record":
-                record(args.folder, {k:v for k,v in vars(args).items() if k not in ("folder", "action")})
+                claims.add(args)
             result = audit(args.folder, getattr(args, "expect", None))
     except (ValueError, KeyError, OSError) as exc:
         parser.error(str(exc))

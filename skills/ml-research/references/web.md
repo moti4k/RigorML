@@ -63,3 +63,45 @@ python -m rigorml research explore "$study" examples/research/reading.json \
 Use `sources_digest` from the **second** gather for `SOURCES_DIGEST`. The ledger head for `--expect` is separate. The agent can pass these values directly. Digests detect changes relative to a retained receipt, without authenticating authorship. Local-only work can use `--mode offline` on start and `--include` on gather without network queries. Blind reviews reject imports.
 
 Inspect `provider_check` by question. It measures concentration in the candidate lists before interleaving. Two indexes may point to a single experiment. Trace `cited_by`, `follows` and `via_terms`, including the direction of each citation. Investigate `possible_reprints` and `check_updates` manually. The heuristic cannot establish independence, recency or reliability. Use `research record` only after verifying a claim or explicitly mark it as a lead. Keep gaps and failed transfers visible.
+
+## Inspect a source and test a claim
+
+For a high-impact decision, write the precise proposition and the observation that would overturn it. Trace the decisive paragraph, table, theorem or implementation in the primary source. A second index or republication can identify the same experiment. See [DeepResearch Bench, Appendix E](https://arxiv.org/html/2506.11763v1) for the distinction between citation support and the amount of information retrieved. The workflow below records a reader's judgment. It does not evaluate factual correctness automatically.
+
+Use the host's document, web and PDF tools to inspect originals and figures. For supported sources `inspect` can retain a private snapshot with its byte hash and indexed passages. Each call reads a single explicitly requested source. Reading questions stay local. Keep each receipt SHA256 outside the working folder.
+
+```bash
+study=.rigorml-runs/probability
+python -m rigorml research start "cost of probability estimates" "$study"
+python -m rigorml research inspect "$study" "$study/svc" \
+  --github scikit-learn/scikit-learn 25dee604bae18205b01548348388baf7a1cdfe0e sklearn/svm/_classes.py \
+  --find "probability estimates" --find "5-fold cross-validation" > "$study/result.json"
+pin=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["receipt_sha256"])' "$study/result.json")
+```
+
+Read lines 679–682 of [the original](https://github.com/scikit-learn/scikit-learn/blob/25dee604bae18205b01548348388baf7a1cdfe0e/sklearn/svm/_classes.py#L679-L682). Check that passage 565 in `svc/passages.json` corresponds to L681 before using this example. Retain the same origin for a guide describing this implementation. For another file, take the passage number from your own snapshot.
+
+```bash
+python -m rigorml research record "$study" code primary \
+  "This option adds a five-fold calibration step during training" \
+  --claim "Training SVC probabilities in scikit-learn 1.7.2 adds internal validation" \
+  --reading "$study/svc" "$pin" 565 --origin sklearn-svc-1.7.2 \
+  --limit "Cost on these inputs remains unknown" \
+  --test "Time matched fits with and without probability estimates"
+python -m rigorml research weigh "$study"
+python -m rigorml research inspect "$study" "$study/second" \
+  --replay "$study/svc" "$pin" --find "inconsistent"
+```
+
+| Reading route | Example argument | Check before using |
+| --- | --- | --- |
+| [arXiv HTML](https://arxiv.org/html/2506.11763v1) | `--arxiv 2506.11763v1` | Version, later revisions and PDF tables |
+| [Europe PMC](https://europepmc.org/RestfulWebService) | `--pmc PMC8371605` | Open full text availability and reuse rights |
+| [GitHub](https://docs.github.com/en/rest/repos/contents) | `--github OWNER/REPO FULL_COMMIT FILE` | Public path, license, callers and actual runtime |
+| Browser, PDF reader, standards, archives | `--local notes.txt --url https://example.org/study` | Supply a permitted UTF-8 export and its true citation. The URL is reader-declared. Add `--format article` for HTML or JATS with an article element |
+
+Use explicit public IDs and permitted source paths only. Keep full texts private and respect rate limits. No redirects, link traversal or code execution. A failed fetch leaves an open question. Record the gap with `record ... blocked`. Check access before using another route. Local snapshots and replays work offline. Blind work rejects readings. Each document is bounded at 6 MB. Split larger permitted exports. Text ranking uses local term overlap. Reformulate using terms from the source language and inspect the surrounding paragraphs. Tables, layout, equations and code context can be lost. Missing terms cannot establish absence of evidence.
+
+Use the same `--claim` for records about the same proposition, comparator, population and horizon. Use `primary` for supporting evidence, `counter` for contrary evidence and `lead` for an unverified suggestion. A source may supply evidence on both sides. Use a separate claim for different conditions. Links in the original research ledger can also be added with `--url` and `--locator`. These remain unpinned.
+
+`weigh` removes each linked family in turn. It groups shared origins, normalized links and matching document hashes transitively. Review the underlying studies for reused datasets, republications and accidental merges. A change in the balance of judgments is a reason to investigate. The number of records cannot determine truth or effect size. Retain conflicting measurements, gaps and the specific next test. For a transfer from another field, separately test the structural assumption in the destination data. End with the decision before and after the review, the strongest objection, the next falsifier and the cost of resolving it.
