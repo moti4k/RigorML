@@ -73,3 +73,17 @@ v1,kfold,42,linear,kernel,oof,accuracy,r2,1,B,A,B
 Add `--paired-oof ../paired.csv --oof-count 2 --control linear --metric accuracy --split-id kfold` to the review command above, replacing the example count with the independent unit count from your manifest. Use an unweighted accuracy task, one seed, exact class IDs and one row per unit. The command checks completeness by count and uniqueness. It cannot verify that IDs describe the right examples. The report retains aggregate counts and a digest. Supply the CSV again to reassess it after changes.
 
 A single corrected mistake in this example is exactly at the boundary, so the control stays. A gain larger than one paired standard error suggests fresh confirmation. Review losing folds and computational cost. This optional diagnostic never replaces the model. For repeated measurements, non-additive metrics, grouped or time-dependent rows, use the native evaluation design. [Transfer test and limitations](benchmarks/system/auto/multichannel/README.md).
+
+## Find a regression
+
+For each development comparison with losses, `setbacks` points to the worst matched seed and fold. Follow `group` into `comparison.groups` and the two `record` numbers into the original trial files. Both start at one. `<supplement>` denotes the external trial index supplied with `--history`. Compare the split, inputs, logs and errors against a winning fold. For paired accuracy, `paired_oof.worst_loss` identifies the fold with the largest drop in accuracy and the counts of changed predictions. Small folds can be noisy. Test your explanation on fresh units before changing the recipe.
+
+## Show the history in Studio
+
+With the [Studio dependencies](STUDIO.md) installed, use the receipt saved at review time. Ask Codex to open the printed local URL and select **Inspect history**.
+
+```bash
+python3 "$runner" studio serve --review ../before.json --review-receipt "$digest" --port 0
+```
+
+Add `--study PATH` to follow an existing run. Studio checks whether the open decision's digest occurs in a locally matched run. Verify the original inputs and evaluator separately. The review stays fixed while the study updates. Keep the receipt separately. If the file changes, restore the original or start a new review. See [coverage and privacy](STUDIO.md#prior-experiments).

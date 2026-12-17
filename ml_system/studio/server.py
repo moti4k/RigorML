@@ -15,7 +15,7 @@ import threading
 import time
 from urllib.parse import urlsplit
 
-from . import probe, study
+from . import probe, study, review
 from .exchange import exchange
 from .runtime import arrange, settings, snapshot, worker
 
@@ -146,7 +146,7 @@ class StudioServer(ThreadingHTTPServer):
     request_queue_size = 32
 
 
-def make_server(home, port, hosts, manage, plan=None, experiment=None, card=None, panel=None):
+def make_server(home, port, hosts, manage, plan=None, experiment=None, card=None, panel=None, history=None):
     token = secrets.token_urlsafe(32)
 
     class Handler(BaseHTTPRequestHandler):
@@ -190,6 +190,7 @@ def make_server(home, port, hosts, manage, plan=None, experiment=None, card=None
                 streams = {k: list(v.copy()) for k, v in hosts.items()}
                 local = streams.get("Local")
                 state = snapshot(home, local[-1] if local else None)
+                active = study.snapshot(experiment, card, panel)
                 public = copy.deepcopy(streams)
                 for stream in public.values():
                     for sample in stream:
@@ -200,7 +201,8 @@ def make_server(home, port, hosts, manage, plan=None, experiment=None, card=None
                         **state,
                         hosts=public,
                         plan=plan_snapshot(plan),
-                        study=study.snapshot(experiment, card, panel),
+                        study=active,
+                        history=review.snapshot(history, active),
                         now=time.time(),
                         control=token if manage else None,
                     )
@@ -246,16 +248,16 @@ def make_server(home, port, hosts, manage, plan=None, experiment=None, card=None
     return StudioServer(("127.0.0.1", port), Handler)
 
 
-def serve(home, port, peers, manage, plan=None, experiment=None, card=None, panel=None):
+def serve(home, port, peers, manage, plan=None, experiment=None, card=None, panel=None, history=None):
     stop = threading.Event()
     histories = {"Local": deque(maxlen=240)}
     jobs = [(monitor, (histories["Local"], lambda: probe.sample(home, first=True), 3, stop))]
     for n, peer in enumerate(peers, 1):
-        history = histories[f"SSH {n}"] = deque(maxlen=40)
-        jobs.append((monitor, (history, lambda h=peer: peer_sample(h), 20, stop)))
+        remote = histories[f"SSH {n}"] = deque(maxlen=40)
+        jobs.append((monitor, (remote, lambda h=peer: peer_sample(h), 20, stop)))
     if manage:
         jobs.append((worker, (home, stop)))
-    with make_server(home, port, histories, manage, plan, experiment, card, panel) as httpd:
+    with make_server(home, port, histories, manage, plan, experiment, card, panel, history) as httpd:
         threads = [threading.Thread(target=f, args=a, daemon=f != worker) for f, a in jobs]
         for t in threads:
             t.start()

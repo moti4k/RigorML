@@ -85,6 +85,16 @@ def assess(path, count, *, control, metric, split_id=None):
     se = math.sqrt((count * (b + w) - (b - w) ** 2) / (count * count * (count - 1)))
     # An exact integer comparison keeps a one-error gain at the boundary.
     follow = clears_threshold(b, w)
+    losses = [key for key, f in folds.items() if f["before"] > f["after"]]
+    setback = None
+    if losses:
+
+        def change(key):
+            f = folds[key]
+            return (f["better"] - f["worse"]) / f["n"]
+
+        key = min(losses, key=lambda k: (change(k), k))
+        setback = dict(fold=key, delta=change(key), **folds[key])
     return dict(
         sha256=hashlib.sha256(raw).hexdigest(),
         context=context,
@@ -96,7 +106,8 @@ def assess(path, count, *, control, metric, split_id=None):
         delta=delta,
         standard_error=se,
         folds=len(folds),
-        negative_folds=sum(f["before"] > f["after"] for f in folds.values()),
+        negative_folds=len(losses),
+        worst_loss=setback,
         next="confirm_on_fresh_units" if follow else "keep_control",
         scope="One paired accuracy heuristic. Verify unit identities and training isolation. No significance claim or automatic promotion.",
     )

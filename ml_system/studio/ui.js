@@ -463,7 +463,7 @@ function notices() {
     content = `<div class="notice">${icon("triangle-alert")}<span>${esc(reasons.join(" · "))}</span><button class="text" data-view="queue">${t("Inspect", "Подробнее")}${icon("chevron-right")}</button></div>`;
   if (active.length)
     content += `<div class="activeStrip">${icon("activity")}<b>${t("Running", "В работе")}</b>${active.map((j) => linkRun(j) + activeProgress(j) + `<small>${esc(stageName(j.data.stage) || stageName(reported(j)?.stage) || j.kind)} · ${duration(elapsed(j))}</small>`).join("")}</div>`;
-  if (!state.jobs.length && !state.study) content += help();
+  if (!state.jobs.length && !state.study && !state.history) content += help();
   html("summary", content);
 }
 function notify(txt = "") {
@@ -637,18 +637,18 @@ function render() {
         .join("   ·   ");
   if (view === "overview" || view === "resources") meters();
   if (view === "overview") {
-    const studyOnly = !!state.study && !state.jobs.length;
+    const studyOnly = !!(state.study || state.history) && !state.jobs.length;
     $("sub").hidden = studyOnly;
     $("track").parentElement.hidden = studyOnly;
     $("experiments").hidden = studyOnly;
-    html("studySummary", studySummary(state.study));
+    html("studySummary", studySummary(state.study) + historyView(state.history));
     notices();
     html("track", headline());
     html("later", queueList(true));
   }
   if (view === "overview" || view === "experiments") rowsView();
   if (view === "study") html("study", studyView(state.study));
-  if (view === "study" || (view === "overview" && state.study && !state.jobs.length)) {
+  if (view === "study" || (view === "overview" && (state.study || state.history) && !state.jobs.length)) {
     $("foot").textContent = t(
       "Study records · read only · separate from the Studio queue",
       "Записи исследования · только чтение · отдельно от очереди Studio",

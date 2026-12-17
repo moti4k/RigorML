@@ -29,9 +29,19 @@ ALERTS = {
 }
 
 
-def contrast(rows, control, metric=None, split_id=None):
+def contrast(
+    rows,
+    control,
+    metric=None,
+    split_id=None,
+    *,
+    include_scores=False,
+    include_setbacks=False,
+):
     """No pooling across metrics, protocols or unmatched seeds. No automatic promotion."""
     counts = Counter()
+    locations = {}
+    setbacks = []
     groups = defaultdict(lambda: defaultdict(dict))
     for row in rows:
         if row["status"] in ("failed", "error", "interrupted", "timeout", "cancelled"):
@@ -62,6 +72,10 @@ def contrast(rows, control, metric=None, split_id=None):
             arm[unit] = None
         else:
             arm[unit] = row["score"]
+            if include_setbacks:
+                locations[key, row["method"], unit] = {
+                    k: row[k] for k in ("path", "record", "score")
+                }
     results = []
     for key, arms in sorted(groups.items()):
         group = dict(zip((*MATCH, "panel"), key))
@@ -89,8 +103,33 @@ def contrast(rows, control, metric=None, split_id=None):
                         unmatched=len(scores.keys() | ref.keys()) - len(common),
                     )
                 )
+                if include_setbacks and pairs[-1]["losses"]:
+                    # Minimize directional gain within each comparison only.
+                    worst = min(common, key=lambda u: sign * (scores[u] - ref[u]))
+                    setbacks.append(
+                        dict(
+                            group=len(results) + 1,
+                            method=name,
+                            seed=worst[0],
+                            fold=worst[1],
+                            control=locations[key, control, worst],
+                            candidate=locations[key, name, worst],
+                        )
+                    )
+                if include_scores and common:
+                    # Each matched seed/fold has one vote. Never pool across contracts.
+                    from statistics import fmean
+
+                    pairs[-1]["scores"] = dict(
+                        before=fmean(ref[u] for u in common),
+                        after=fmean(scores[u] for u in common),
+                        worst=min(sign * (scores[u] - ref[u]) for u in common),
+                    )
         results.append(dict(contract=group, methods=sorted(arms), comparisons=pairs))
-    return dict(control=control, groups=results, excluded=dict(counts))
+    result = dict(control=control, groups=results, excluded=dict(counts))
+    if include_setbacks:
+        result["setbacks"] = setbacks
+    return result
 
 
 def diagnose(snapshot):
@@ -371,7 +410,10 @@ def main(a):
         review["trials"].extend(t for t in old["trials"] if t["path"] == "<supplement>")
     claims = list(dict.fromkeys([*(old["claims"] if old else []), *a.observation]))
     control = a.control or (old["comparison"]["control"] if old else None)
-    comparison = contrast(review["trials"], control, a.metric, a.split_id)
+    comparison = contrast(
+        review["trials"], control, a.metric, a.split_id, include_setbacks=True
+    )
+    setbacks = comparison.pop("setbacks")
     paired = None
     if a.paired_oof or a.oof_count is not None:
         from .paired_oof import assess
@@ -413,6 +455,7 @@ def main(a):
         if old
         else None,
         comparison=comparison,
+        setbacks=setbacks,
         paired_oof=paired,
         inspect=findings,
         brief=focus,
@@ -471,6 +514,7 @@ def main(a):
             paired_oof=paired,
             trials=len(review["trials"]),
             contexts=len(comparison["groups"]),
+            comparisons_with_losses=len(setbacks),
             skipped=review["skipped"],
             next=focus["next"],
             changes=report["changes"],

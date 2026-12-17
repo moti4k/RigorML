@@ -113,6 +113,12 @@ function studySummary(s, full = false) {
 }
 
 function studyView(s) {
+  const review = state.history;
+  if (review && (!s || s.error || !s.request)) return historyView(review,true) + (s ? studyViewFallback(s) : "");
+  return studyViewFallback(s);
+}
+
+function studyViewFallback(s) {
   if (!s)
     return studyBox(
       t("Follow a local study", "Откройте своё исследование"),
@@ -125,12 +131,15 @@ function studyView(s) {
     );
   if (s.error) return sheetProblem();
   const sections = studySections();
+  if (state.history && s.request) sections.history = t("Prior experiments", "Предыдущие эксперименты");
+  if (!(studyPage in sections)) studyPage = "runs";
   if (!s.request) studyPage = "agents";
   const tabs = s.request
     ? `<div class="sheetTabs">${Object.entries(sections)
         .map(([k, v]) => sheetButton(k, v, k === studyPage))
         .join("")}</div>`
     : "";
+  if (studyPage === "history") return tabs + historyView(state.history,true);
   const source = s.candidates?.[s.pick],
     search = s.candidates?.search;
   const recent = source || search || s.candidates?.control;
@@ -471,4 +480,98 @@ function studyContent(page, s, r, b) {
     );
   }
   return "";
+}
+
+function historyView(h, full = false) {
+  if (!h) return "";
+  const title = t("Prior experiments", "Предыдущие эксперименты");
+  if (h.error) return studyBox(title, sheetNote(t(
+    "Review unavailable. Restore the original snapshot or reopen Studio with its new receipt.",
+    "История недоступна. Восстановите исходный снимок или откройте Studio с новым отпечатком.",
+  )));
+  const o = h.oof;
+  const pending = Object.values(h.pending).reduce((n, k) => n + k, 0);
+  const studyLink = h.linked === true
+    ? t("The open decision also appears in this snapshot.", "Решение открытого исследования есть в снимке.")
+    : h.linked === false
+      ? t("No verified match for the open decision. Treat these histories separately.", "Совпадение с открытым решением не подтверждено. Рассматривайте результаты отдельно.")
+      : t("Saved development results", "Сохранённые результаты разработки");
+  const lead = h.inconsistent
+    ? t("Resolve conflicting records before reusing a result.", "Сверьте противоречивые записи перед использованием результата.")
+    : pending
+      ? t("Check the flagged code and logs before comparing models.", "Проверьте отмеченные участки кода и журналы перед сравнением.")
+      : h.failed
+        ? t("Review failed runs before repeating the search.", "Изучите сбои перед повторным поиском.")
+        : o?.negative || h.pairs.some((p) => p.losses && p.wins)
+          ? t("Investigate where the alternative lost.", "Изучите случаи, где альтернатива проиграла.")
+          : o
+            ? o.confirm
+              ? t("Confirm the gain on fresh examples.", "Проверьте прирост на новых примерах.")
+              : t("Keep the control and inspect the errors.", "Сохраните контроль и разберите ошибки.")
+            : t("Verify the split and reproduce the strongest control.", "Проверьте разбиение и воспроизведите лучший контроль.");
+  const stats = o && !h.trials && !pending ? (full ? [] : [
+    [t("OOF examples","Примеров вне обучения"),o.n],
+    [t("Accuracy change","Изменение точности"),sign(o.gain*100,2)+t(" pp"," п.п.")],
+    [t("Losing folds","Проиграно фолдов"),o.negative+" / "+o.folds],
+  ]) : [
+    [t("Files inventoried", "Учтено файлов"), h.files],
+    [t("Trial records", "Записей об опытах"), h.trials],
+    [t("Failed or stopped", "Сбоев и остановок"), h.failed],
+    [t("Sites to check", "Мест для проверки"), pending],
+  ];
+  const head = `<article class="pad sheetHead priorWork">
+    <div class="sheetHeading"><div><div class="eyebrow">${title}</div>
+    <h2>${lead}</h2><small>${studyLink}</small></div>
+    ${full ? "" : sheetButton("history",t("Inspect history","Открыть историю")+" "+icon("arrow-right"))}</div>
+    ${stats.length ? sheetStats(stats) : ""}</article>`;
+  if (!full) return head;
+  const control = h.control || t("Control", "Контроль");
+  const changes = h.changes ? sheetNote(t("File changes", "Изменения файлов") + " · " +
+    [t("added ", "добавлено ") + h.changes.added, t("modified ", "изменено ") + h.changes.changed,
+     t("removed ", "удалено ") + h.changes.removed].join(" · ")) : "";
+  const inventory = [
+    [t("Distinct matching decisions", "Совпадений по хешам"), h.matched_runs],
+    [t("Unconfirmed records", "Без подтверждения"), h.unchecked],
+    [t("Conflicts", "Противоречий"), h.inconsistent],
+    [t("Review notes", "Разборов"), h.reviewed],
+  ];
+  const summary = studyBox(t("Snapshot coverage", "Состав снимка"),
+    changes + (inventory.some(([,n])=>n) ? sheetStats(inventory) : "") + (h.partial ? sheetNote(t("Partial scan. Check skipped files locally.", "Обзор неполный. Проверьте пропущенные файлы локально.")) : "") +
+    (pending ? sheetNote(Object.entries(h.pending).map(([k,v])=>esc(k)+" × "+v).join(" · ")) : "") +
+    sheetNote(t("Verify source data and the evaluator separately.",
+      "Отдельно проверьте данные и оценщик.")) +
+    `<div class="sheetHash"><small>SHA256</small><code>${esc(h.receipt)}</code></div>`);
+  const pairs = h.total ? h.pairs.map((p,i) => {
+    const name = p.method || t("Alternative ", "Вариант ") + (i+1);
+    const split = t("Group ", "Группа ") + p.group + (p.metric ? " · " + esc(p.metric) : "");
+    const labels = [t("Wins", "Победы"), t("Ties", "Ничьи"), t("Losses", "Поражения")];
+    const counts = [p.wins,p.ties,p.losses];
+    const score = counts.map((n,j) => labels[j]+" "+n).join(" · ");
+    const bar = p.matched ? `<svg viewBox="0 0 ${p.matched} 1" preserveAspectRatio="none" aria-hidden="true">${counts.map((n,j) =>
+      `<rect class="prior${j}" x="${[0,p.wins,p.wins+p.ties][j]}" width="${n}" height="1" />`).join("")}</svg>` : "";
+    const avg = p.scores ? `<div class="priorMean">${t("Mean", "Среднее")} ${f(p.scores.before, 6)} → <b>${f(p.scores.after, 6)}</b></div>
+      <span>${t("Worst gain", "Худший прирост")} ${sign(p.scores.worst, 6)}</span>` : "";
+    return `<li><div><b>${esc(name)}</b> <small>${split} ${p.higher ? "↑" : "↓"}</small></div><div class="priorBar">${bar}</div>
+      <span>${score}</span><small>${t("Matched", "Пар")} ${p.matched} · ${t("Unmatched", "Без пары")} ${p.unmatched}</small>${avg}</li>`;
+  }).join("") : "";
+  const tests = studyBox(h.control ? t("Compared with ", "Сравнение с моделью «") + esc(control) + t("","»") : t("Against the baseline", "Сравнение с контролем"),
+    sheetNote(t("Equal weight per matched seed and fold. Positive gain means improvement. Check the combined score separately.",
+      "Каждая пара с одинаковыми seed и фолдом имеет один вес. Плюс означает улучшение. Общую метрику проверьте отдельно.")) +
+    (pairs ? `<ul class="priorPairs">${pairs}</ul>` : sheetNote(t("No comparable trials. Check method IDs and split metadata.", "Сопоставимых опытов нет. Сверьте методы и разбиения."))) +
+    sheetNote(t("Excluded records", "Исключено записей") + " · " + h.excluded +
+      (h.total>h.pairs.length ? t(" · Showing the first 50 comparisons", " · Первые 50 сравнений") : "")));
+  const pct = (n) => f(n*100,2)+"%";
+  const accuracy = o ? studyBox(t("Out-of-fold accuracy", "Точность вне обучения"),
+    sheetStats([[control,pct(o.before)],[o.method || t("Alternative","Альтернатива"),pct(o.after)],
+      [t("Change", "Изменение"),sign(o.gain*100,2)+t(" pp"," п.п.")],
+      [t("Standard error", "Стандартная ошибка"),f(o.se*100,2)+t(" pp"," п.п.")]]) +
+    sheetStats([[t("Examples","Примеров"),o.n],[t("Losing folds","Проиграно фолдов"),o.negative+" / "+o.folds]]) +
+    `<div class="priorBreakdown"><span>${t("Outcome per example","Результат по примерам")}</span>
+      <svg viewBox="0 0 ${o.n} 1" preserveAspectRatio="none" aria-hidden="true">
+        <rect class="prior0" width="${o.better}" height="1" />
+        <rect class="prior1" x="${o.better}" width="${o.n-o.better-o.worse}" height="1" />
+        <rect class="prior2" x="${o.n-o.worse}" width="${o.worse}" height="1" />
+      </svg><div><span>${t("Improved","Лучше")} ${o.better}</span><span>${t("Tied","Так же")} ${o.n-o.better-o.worse}</span><span>${t("Worse","Хуже")} ${o.worse}</span></div></div>` +
+    sheetNote(t("One development comparison. Verify independent units before interpreting the change.", "Одна проверка на разработке. Убедитесь в независимости примеров."))) : "";
+  return head + accuracy + (h.trials ? tests : "") + summary;
 }

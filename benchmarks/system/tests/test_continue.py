@@ -193,6 +193,41 @@ class Continue(unittest.TestCase):
             [dict(method="new", matched=3, wins=1, ties=1, losses=1, unmatched=1)],
         )
 
+    def test_locate_a_setback_across_files(self):
+        rows = [row(), row(seed=2), row(seed=3), row(seed=4), row(seed=5)]
+        (self.project / "trials.json").write_text(json.dumps(rows))
+        extra = self.base / "prior.json"
+        extra.write_text(
+            json.dumps(
+                [
+                    row("new", 0.2),
+                    row("new", 0.8, seed=2),
+                    row("new", 0.5, seed=3),
+                    row("new", 8, seed=4),
+                    row("new", 7, seed=4),
+                    row("new", 10, seed=5, panel="test"),
+                    row("new", 9, seed=5, evaluator="other"),
+                ]
+            )
+        )
+        report = self.call("--history", extra, "--control", "old")
+        self.assertEqual(len(report["setbacks"]), 1)
+        loss = report["setbacks"][0]
+        self.assertEqual((loss["seed"], loss["fold"]), ("2", "0"))
+        self.assertEqual(loss["control"], dict(path="trials.json", record=2, score=0.4))
+        self.assertEqual(
+            loss["candidate"], dict(path="<supplement>", record=2, score=0.8)
+        )
+        for r in rows:
+            r["direction"] = "max"
+        rows += [
+            dict(r, method="new", score=0.1 if i == 4 else 0.5)
+            for i, r in enumerate(rows)
+        ]
+        (self.project / "trials.json").write_text(json.dumps(rows))
+        loss = self.call("--control", "old")["setbacks"][0]
+        self.assertEqual(loss["candidate"]["record"], 10)
+
     def test_duplicates_and_maximization(self):
         rows = [row(direction="max"), row("new", 0.6, direction="max")]
 
@@ -395,5 +430,17 @@ class Continue(unittest.TestCase):
         self.assertEqual(diagnostic["next"], "keep_control")
         self.assertEqual(diagnostic["standard_error"], 0.1)
         self.assertIn("Keep the control", self.call(*flags)["brief"]["next"])
+        self.assertIsNone(diagnostic["worst_loss"])
+        table.write_text(
+            header
+            + "".join(
+                line if i % 2 else line.replace("cat,dog,cat", "cat,cat,dog")
+                for i, line in enumerate(rows)
+            )
+        )
+        loss = self.call(*flags)["paired_oof"]["worst_loss"]
+        self.assertEqual(
+            loss, dict(fold="0", n=5, before=5, after=0, better=0, worse=5, delta=-1)
+        )
         table.write_text('"unterminated')
         self.call(*flags, ok=False)

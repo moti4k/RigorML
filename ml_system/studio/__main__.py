@@ -57,6 +57,9 @@ def main():
         type=Path,
         help="Local tracker directory. Show check titles and the next test on this computer",
     )
+    web.add_argument("--review", type=Path, help="Local snapshot from auto continue")
+    web.add_argument("--review-receipt", help="SHA256 printed when saving the review")
+    web.add_argument("--review-names", action="store_true", help="Show method IDs in the local browser")
     web.add_argument("--study", type=Path, help="Read an unattended directory without running it")
     web.add_argument("--study-card", type=Path, help="Opt in to display the matching card's goal and search budget")
     web.add_argument("--panel", type=Path, help="Separate local Arena nominations.json or batched agents.json")
@@ -128,6 +131,15 @@ def main():
         from .study import measure as profile
         print(json.dumps(profile(a.study, a.data, a.expect)))
         return
+    history = None
+    if getattr(a, "review", None):
+        from .study import digest
+        try:
+            history = (a.review, digest(a.review_receipt), a.review_names)
+        except ValueError:
+            parser.error("--review requires --review-receipt with the saved SHA256")
+    elif getattr(a, "review_receipt", None) or getattr(a, "review_names", False):
+        parser.error("Supply --review and --review-receipt together")
     if getattr(a, "study_card", None) and not a.study:
         parser.error("--study-card requires --study")
     home = dbdir(a.home)
@@ -141,6 +153,7 @@ def main():
             getattr(a, "study", None),
             getattr(a, "study_card", None),
             getattr(a, "panel", None),
+            history,
         )
     if a.action == "worker":
         stop = threading.Event()

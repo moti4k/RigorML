@@ -40,6 +40,8 @@ python3.12 .agents/skills/using-rigorml/run.py studio serve --study .rigorml-run
 
 Use the actual study folder for an existing run. Open the printed loopback address in the built-in browser when available, or provide the link. Verify the score against the printed report. Keep the viewer read-only. Stopping this viewer leaves training alone. Studio needs its own [dependency](../STUDIO.md) even for a read-only viewer or a batch measurement. If the private environment was created for training alone, run `"$tool/.venv/bin/python" -m pip install -r "$tool/ml_system/studio/requirements.txt"` with `tool` set to the linked checkout. A project with its own training loop can use [native monitoring](../STUDIO.md) instead.
 
+If earlier work matters, [open its saved review](../CONTINUE.md#show-the-history-in-studio) alongside the study. Use the receipt retained when Codex made the snapshot.
+
 ## Link a separate checkout
 
 Clone once and link each skill directory from the checkout. The installer uses the [Codex skill discovery paths](https://developers.openai.com/codex/skills). It checks for name conflicts before adding links and leaves existing skills intact.

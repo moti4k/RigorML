@@ -27,6 +27,14 @@ Open the loopback URL printed by the server. **Open study** shows each attempt, 
 - **Privacy** · Keep Studio on your own machine. Model identifiers, method names, aggregate diagnostics and digests are visible. Input paths, raw rows, prompts and task text stay out of the study view by default. To show the task goal and original fit cap, add `--study-card examples/research/digits.json` with the exact original card. Each metadata file is limited to 4 MiB. A changed receipt or missing required file hides the result. These checks detect inconsistency. Keep your original receipt separately to verify provenance.
 - **Agents** · Optionally add `--panel path/to/nominations.json` from a local Arena run or `--panel benchmarks/system/arena16/confirm/agents.json` for archived examples. Roles, proposals, token counts and elapsed times come from those separate records. Their costs are never attributed to the attached run. Local supervisor stages use no agent tokens.
 
+### Prior experiments
+
+Ask Codex to [review the existing project](CONTINUE.md#show-the-history-in-studio). Supply the original snapshot and the SHA256 kept separately at creation with `--review FILE --review-receipt DIGEST`. These options work with or without `--study`. Open **Inspect history**. The viewer reads a regular file up to 16 MiB and checks its hash on each refresh. It hides changed or inconsistent comparisons. The hash identifies the reviewed bytes. It cannot certify the original experiments.
+
+The history panel shows up to 50 development comparisons, failed runs, missing pairs and code or log warnings. Means give each matched seed and fold equal weight. Positive gain always means better. Check the task's pooled score separately. A falling fold can deserve attention even when average accuracy improves. Use the private [regression pointers](CONTINUE.md#find-a-regression) to investigate.
+
+The review sends counts, aggregate scores, known metric labels and a digest to the browser. Paths, source excerpts, observations and individual predictions stay local to the report. Enable `--review-names` only if method IDs can be displayed. Other panels retain their own visibility settings.
+
 ### Measure the exported recipe
 
 For a completed supervised job, take the frozen decision receipt from your independent record. Run in another terminal with the original input. Replace `RECEIPT` below.
