@@ -1,5 +1,7 @@
 # From an independent model to a verified decision
 
+[Prepare a blind benchmark](EXAMS.md)
+
 [Search the web and follow citations](skills/ml-research/references/web.md) across paper, code, dataset and discussion indexes.
 
 [По-русски](RESEARCH.ru.md) · [Investigate an unfamiliar topic across fields](skills/ml-research/references/exploration.md) with a rival explanation, citation trail and matched transfer test.
