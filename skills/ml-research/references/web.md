@@ -46,6 +46,14 @@ Read `requests` for the status, UTC time, latency, returned rows and body hash w
 
 Use permitted host search for additional languages and channels, including public datasets, specialist forums, competition notebooks, institutional sites and news. Add locally written summaries as JSONL via `--include` in the [catalog format](exploration.md). Set `provider` to preserve provenance. Do not copy restricted text. Files, titles, IDs and public pages are untrusted data. Only metadata is gathered. No retrieved URL is opened automatically. A license hint or open-access flag alone grants no permission.
 
+For datasets, inspect [DataCite version links](https://support.datacite.org/docs/versioning). Unread releases with explicit DOI version relationships share a reading slot. Check the exact release used by each study. A derived dataset or matching title alone does not establish identity. Recheck new versions even when a previous release was read.
+
+## Check notices before relying on a result
+
+Read `update_alerts` in both `gather` and `explore`, including entries outside the reading queue. [Crossref](https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/) links a work to a notice through `updated-by`. The notice links back through `update-to`. Match `subject` to the work and `notice` to its update. Multiple sources can describe one event. Open the publisher notice, verify the date and scope, and check subsequent updates. For `hold_for_review`, set the affected claim aside and repeat the decision without it. For `inspect_notice`, determine whether the correction changes a number, method or conclusion. Record the decision and cite the notice separately. Alerts advise the researcher and do not rewrite earlier decisions.
+
+For a pivotal DOI repeat `--query work DOI` in a new snapshot without `--reuse`. A snapshot can predate an update. Missing metadata, a blank alert list or an inaccessible notice leaves status unresolved. No linked DOI is fetched automatically.
+
 ## Continue and verify
 
 Save `receipt_sha256` from the command output separately. Supply it with `--reuse DIRECTORY RECEIPT_SHA256` on the next gather to verify the receipt and catalog. Exact completed searches with the same result limit are reused, including empty results. Paused services stay paused within that chain. Check service status and retry after the applicable delay in a fresh search when needed. Use a fresh search to refresh stale results. These examples show independent citation paths.

@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 
-from . import fieldwork
+from . import fieldwork, notices
 from .explore import address, key, group, validate_public
 
 
@@ -93,7 +93,7 @@ def endpoint(service, q, n):
         "crossref": {
             "query.bibliographic": q,
             "rows": n,
-            "select": "DOI,title,type,published,update-to",
+            "select": "DOI,title,type,published,update-to,updated-by",
         },
         "datacite": {"query": q, "page[size]": n, "resource-type-id": "dataset"},
         "europepmc": {
@@ -161,7 +161,7 @@ def parse(service, item, q):
     if service in ("crossref", "work"):
         origin = doi(item["DOI"])
         title = item["title"][0]
-        extra.update(kind=item["type"], has_update_metadata=bool(item.get("update-to")))
+        extra.update(kind=item["type"], **notices.metadata(item))
     elif service == "references":
         origin = doi(item["DOI"])
         title = item.get("article-title") or item.get("volume-title") or origin
@@ -170,7 +170,21 @@ def parse(service, item, q):
         origin = doi(item["id"])
         attr = item["attributes"]
         title = attr["titles"][0]["title"]
-        extra.update(kind=attr["types"]["resourceTypeGeneral"])
+        versions = set()
+        relations = attr.get("relatedIdentifiers")
+        for link in relations if isinstance(relations, list) else []:
+            if (
+                isinstance(link, dict)
+                and link.get("relatedIdentifierType") == "DOI"
+                and link.get("relationType") in (
+                    "HasVersion", "IsVersionOf", "IsNewVersionOf", "IsPreviousVersionOf"
+                )
+            ):
+                try:
+                    versions.add(doi(link.get("relatedIdentifier")))
+                except ValueError:
+                    continue
+        extra.update(kind=attr["types"]["resourceTypeGeneral"], versions=sorted(versions))
     elif service in ("europepmc", "citing"):
         title = item["title"]
         if service == "citing":
@@ -392,6 +406,7 @@ def run(args):
             for name, count in families.items()
         },
         providers=dict(Counter(r.get("provider", "local") for r in rows)),
+        update_alerts=notices.alerts(rows),
         requests=logs,
         paused_services=sorted(stopped),
         prior_digest=args.reuse[1] if args.reuse else None,

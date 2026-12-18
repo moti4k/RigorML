@@ -7,6 +7,7 @@ from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 from .method_graph import IDENTIFIER
+from ..notices import metadata
 
 
 DOI = re.compile(r"10\.\d{4,9}/[^\s]+")
@@ -47,7 +48,7 @@ def discover(query, limit):
         "query.bibliographic": query,
         "filter": ",".join(f"type:{kind}" for kind in sorted(WORK_TYPES)),
         "rows": limit,
-        "select": "DOI,title,type,published,container-title,update-to",
+        "select": "DOI,title,type,published,container-title,update-to,updated-by",
     }
     request = Request(f"{CROSSREF}?{urlencode(parameters)}", headers={
         "Accept": "application/json",
@@ -65,7 +66,7 @@ def discover(query, limit):
         results.setdefault(doi, {
             "doi": doi, "title": titles[0], "year": year,
             "venue": next(iter(work.get("container-title", [])), None), "publication_type": work["type"],
-            "url": f"https://doi.org/{quote(doi, safe='/')}", "has_update_metadata": bool(work.get("update-to")),
+            "url": f"https://doi.org/{quote(doi, safe='/')}", **metadata(work),
         })
     return {"scope": "bibliographic_leads_require_full_text_review", "provider": "crossref",
             "query": query, "results": list(results.values())}

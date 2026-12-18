@@ -8,7 +8,7 @@ import unicodedata
 import time
 from urllib.parse import unquote, urlsplit
 
-from . import fieldwork, literature
+from . import fieldwork, literature, notices
 
 
 def register(actions):
@@ -141,6 +141,7 @@ def collect(mode, public, catalog):
                         lookup=query,
                         provider="crossref",
                         has_update_metadata=r["has_update_metadata"],
+                        update_links=r.get("update_links", []),
                     )
                     for r in found
                 )
@@ -193,10 +194,18 @@ def group(rows, reviewed):
                 key(r[field])
         pending.append((connect(r), r))
     known = {root(k) for k in seen}
+    # First remove exact reads. Another version may change the result, so keep
+    # it visible even if the canonical record has already been reviewed.
+    unread = [(k, r) for k, r in pending if root(k) not in known]
+    for k, r in unread:
+        if r.get("provider") == "datacite":
+            for related in strings(r, "versions"):
+                if not re.fullmatch(r"10\.\d{4,9}/[a-z0-9._();:+/-]{1,180}", related):
+                    raise ValueError("Invalid version DOI")
+                parents[root("origin:" + related)] = root(k)
     groups = {}
-    for k, r in pending:
-        if root(k) not in known:
-            groups.setdefault(root(k), []).append(r)
+    for k, r in unread:
+        groups.setdefault(root(k), []).append(r)
     return list(groups.values()), len(known)
 
 
@@ -320,6 +329,10 @@ def rank(groups, lanes, traits, reviewed, encoder, device, limit, route):
             ),
             origin=g[0]["origin"],
             providers=sorted({r.get("provider", "local") for r in g}),
+            version_links=sorted({
+                v for r in g if r.get("provider") == "datacite"
+                for v in strings(r, "versions")
+            }),
             cited_by=sorted({r["cited_by"] for r in g if r.get("cited_by")}),
             via_public_queries=list(
                 dict.fromkeys(r["lookup"] for r in g if r.get("lookup"))
@@ -425,6 +438,7 @@ def run(args):
         brief_digest=fieldwork.checksum(brief),
         sources_digest=fieldwork.checksum(rows),
         crossref=log,
+        update_alerts=notices.alerts(rows),
         local_questions=lanes,
         transfer_checks=brief["transfers"],
         missing_channels=fieldwork.audit(args.folder, head)["unvisited"],

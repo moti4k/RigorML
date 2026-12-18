@@ -63,6 +63,63 @@ class OnlineResearch(unittest.TestCase):
             )
         )
 
+    def test_reverse_updates_survive_catalog_replay(self):
+        self.start()
+        self.assertIn("updated-by", gather.endpoint("crossref", "public terms", 2))
+        paper = {
+            "DOI": "10.0000/a", "title": ["Original article"], "type": "journal-article",
+            "updated-by": [{"DOI": "10.0000/B", "type": "retraction", "source": "publisher"}],
+        }
+        notice = {
+            "DOI": "10.0000/b", "title": ["Notice"], "type": "journal-article",
+            "update-to": [{"DOI": "10.0000/a", "type": "retraction", "source": "retraction-watch"}],
+        }
+        with patch.object(gather, "fetch", return_value=(
+            {"message": {"items": [paper, notice]}}, "0" * 64
+        )) as send:
+            result = self.call("--query", "crossref", "public terms")
+            send.assert_called_once()
+        alert, = result["update_alerts"]
+        self.assertEqual((alert["subject"], alert["notice"]), ("10.0000/a", "10.0000/b"))
+        self.assertEqual(alert["action"], "hold_for_review")
+        self.assertEqual(set(alert["sources"]), {"publisher", "retraction-watch"})
+        self.assertEqual(self.queue(result["sources_digest"])["update_alerts"], [alert])
+
+    def test_partial_notice_and_correction(self):
+        self.start()
+        paper = {
+            "DOI": "10.0000/a", "title": ["Article"], "type": "journal-article",
+            "updated-by": [{"DOI": "https://invalid", "type": "correction"}, None],
+        }
+        with patch.object(gather, "fetch", return_value=({"message": paper}, "0" * 64)):
+            result = self.call("--query", "work", "10.0000/a")
+        self.assertEqual(result["rows"], 1)
+        self.assertEqual([x["kind"] for x in result["update_alerts"]], ["correction", "unknown"])
+        for alert in result["update_alerts"]:
+            self.assertIsNone(alert["notice"])
+            self.assertEqual(alert["action"], "inspect_notice")
+
+    def test_versions_group_without_suppressing_new_releases(self):
+        def row(name, relation):
+            return gather.parse("datacite", dict(
+                id="10.0000/" + name,
+                attributes=dict(
+                    titles=[dict(title="Similar name")],
+                    types=dict(resourceTypeGeneral="Dataset"),
+                    relatedIdentifiers=[dict(relatedIdentifierType="DOI",
+                                             relatedIdentifier="10.0000/parent",
+                                             relationType=relation)],
+                ),
+            ), "data")
+        a = row("a", "IsVersionOf")
+        b = row("b", "IsVersionOf")
+        c = row("c", "IsDerivedFrom")
+        groups, _ = explore.group([a, b, c], [])
+        self.assertEqual(groups, [[a, b], [c]])
+        groups, known = explore.group([a, b, c], [dict(a, status="primary")])
+        self.assertEqual(known, 1)
+        self.assertEqual(groups, [[b], [c]])
+
     def test_blind_before_file(self):
         self.start("blind")
         with self.assertRaisesRegex(ValueError, "boundary"):
