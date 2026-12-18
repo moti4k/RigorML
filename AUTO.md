@@ -1,5 +1,7 @@
 # Run a local RigorML project
 
+[Compare boosting methods on a development CSV](benchmarks/system/auto/BOOST.md#run-on-your-data) and inspect how much each day or fold influences the decision.
+
 [Go beyond the catalog](benchmarks/system/auto/frontier/README.md) · [Generate features from model errors](benchmarks/system/auto/directions/README.md)
 
 [Quickstart](README.md) · [Studio](STUDIO.md) · [Verification runs](benchmarks/system/auto/README.md) · [На русском](README.ru.md#проект-одной-командой)

@@ -1,5 +1,7 @@
 # From an independent model to a verified decision
 
+[Study forecasting and tabular errors](benchmarks/system/auto/BOOST.md) by changing one of the cutoff, target representation, category order or feedback schedule at a time.
+
 [Prepare a blind benchmark](EXAMS.md)
 
 [Search the web and follow citations](skills/ml-research/references/web.md) across paper, code, dataset and discussion indexes.

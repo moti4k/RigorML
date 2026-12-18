@@ -1,0 +1,137 @@
+"""Replay selected public development studies from local UCI exports."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from ml_system.auto import boost_study as b
+
+STUDIES = (
+    "275",
+    "560",
+    "374",
+    "long275",
+    "long560",
+    "long374",
+    "19",
+    "186",
+    "294",
+    "597",
+    "222",
+    "2220",
+    "frequent",
+)
+
+
+def go(folder, key):
+    frequent = key == "frequent"
+    long = key.startswith("long")
+    n = 2220 if frequent else int(key.removeprefix("long"))
+    path = folder / f"{222 if n==2220 else n}.csv"
+    d = pd.read_csv(path)
+    kw = dict(engines=list(b.ENGINES))
+    if n in (275, 560, 374):
+        if n == 275:
+            t = pd.to_datetime(d.dteday) + pd.to_timedelta(d.hr, unit="h")
+            y = pd.Series(d.cnt.to_numpy(), index=t).asfreq("h")
+        if n == 560:
+            t = pd.to_datetime(d.Date, dayfirst=True) + pd.to_timedelta(
+                d.Hour, unit="h"
+            )
+            y = pd.Series(d["Rented Bike Count"].to_numpy(), index=t).asfreq("h")
+        if n == 374:
+            t = pd.to_datetime(d.date, format="%Y-%m-%d%H:%M:%S")
+            y = (
+                pd.Series(d.Appliances.to_numpy(), index=t)
+                .resample("h")
+                .sum(min_count=6)
+            )
+            y = y.loc[y.index < y.index[-1].floor("D")]
+        if y.index[-1].hour != 23 or not t.is_unique:
+            raise ValueError("Check timestamps and the last day")
+        result = b.run(
+            pd.DataFrame({"timestamp": y.index, "value": y.to_numpy()}),
+            dict(
+                task="series",
+                time="timestamp",
+                step_seconds=3600,
+                target="value",
+                period=24,
+                cycle=7,
+                horizon=24,
+                folds=64 if long else 8,
+                stride=24 if long else 216,
+                refresh=long,
+                engines=["hist"] if long else kw["engines"],
+            ),
+        )
+        result["start"] = str(y.index.min())
+    else:
+        target = {
+            19: "class",
+            186: "quality",
+            294: "PE",
+            597: "actual_productivity",
+            222: "y",
+            2220: "y",
+        }[n]
+        features = [c for c in d if c not in (target, "duration")]
+        cats = d[features].select_dtypes(include="object").columns.tolist()
+        if n == 19:
+            cats = features
+            kw.update(
+                orders=dict(
+                    buying=["low", "med", "high", "vhigh"],
+                    maint=["low", "med", "high", "vhigh"],
+                    doors=["2", "3", "4", "5more"],
+                    persons=["2", "4", "more"],
+                    lug_boot=["small", "med", "big"],
+                    safety=["low", "med", "high"],
+                )
+            )
+        if n == 597:
+            d["date"] = pd.to_datetime(d.date, format="%m/%d/%Y")
+            cats = ["quarter", "department", "day", "team"]
+            features = cats + ["targeted_productivity", "smv"]
+            kw.update(time="date")
+        if n == 2220:
+            d["sequence"] = np.arange(len(d))
+            kw.update(time="sequence", recent_ticks=5652)
+        result = b.run(
+            d,
+            dict(
+                task="classification" if n in [19, 222, 2220] else "regression",
+                target=target,
+                features=features,
+                categorical=cats,
+                folds=16 if frequent else 4,
+                **kw,
+            ),
+        )
+    result["data_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("studies", choices=STUDIES, nargs="+")
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    for key in args.studies:
+        dest = args.output / f"{key}.json"
+        if dest.exists():
+            raise FileExistsError(dest)
+        result = go(args.folder, key)
+        with dest.open("x") as stream:
+            json.dump(result, stream, allow_nan=False, indent=2)
+        print(key, result["pooled"], flush=True)
+
+
+if __name__ == "__main__":
+    main()

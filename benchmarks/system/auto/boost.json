@@ -1,0 +1,2849 @@
+{
+  "scope": "Adaptive development only. Overlapping rows. No independent ranking.",
+  "code_sha256": "42deecd8797c9ad60cab0ec7e30d90f5053f46ff70f9ca4305f4c472ba99174e",
+  "studies": {
+    "186": {
+      "metric": "rmse",
+      "rows": 6497,
+      "blocks": 4,
+      "pooled": {
+        "ordinal": 0.6916866246837827,
+        "reversed": 0.6916866246837827,
+        "shuffled": 0.6916866246837827,
+        "hist": 0.6916866246837827,
+        "catboost": 0.6977935308795336,
+        "lightgbm": 0.6927257259331308,
+        "catboost_onehot": 0.6977935308795336,
+        "native_mean": 0.6902383117683395
+      },
+      "comparisons": [
+        {
+          "method": "ordinal",
+          "control": "hist",
+          "change": 0.0,
+          "wins": 0,
+          "ties": 4,
+          "losses": 0,
+          "omitted_change": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "method": "reversed",
+          "control": "hist",
+          "change": 0.0,
+          "wins": 0,
+          "ties": 4,
+          "losses": 0,
+          "omitted_change": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "method": "shuffled",
+          "control": "hist",
+          "change": 0.0,
+          "wins": 0,
+          "ties": 4,
+          "losses": 0,
+          "omitted_change": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "method": "catboost",
+          "control": "hist",
+          "change": 0.0061069061957508275,
+          "wins": 1,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            0.004373932585766238,
+            0.008961362805002704
+          ]
+        },
+        {
+          "method": "lightgbm",
+          "control": "hist",
+          "change": 0.001039101249348029,
+          "wins": 1,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            0.0003592174136219928,
+            0.0016686810860777612
+          ]
+        },
+        {
+          "method": "catboost_onehot",
+          "control": "hist",
+          "change": 0.0061069061957508275,
+          "wins": 1,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            0.004373932585766238,
+            0.008961362805002704
+          ]
+        },
+        {
+          "method": "catboost_onehot",
+          "control": "catboost",
+          "change": 0.0,
+          "wins": 0,
+          "ties": 4,
+          "losses": 0,
+          "omitted_change": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "method": "native_mean",
+          "control": "hist",
+          "change": -0.0014483129154432284,
+          "wins": 2,
+          "ties": 0,
+          "losses": 2,
+          "omitted_change": [
+            -0.0022825604765354113,
+            -0.00032598295848074166
+          ]
+        }
+      ],
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "catboost": "1.2.8",
+        "lightgbm": "4.6.0"
+      },
+      "card": {
+        "task": "regression",
+        "target": "quality",
+        "features": [
+          "fixed_acidity",
+          "volatile_acidity",
+          "citric_acid",
+          "residual_sugar",
+          "chlorides",
+          "free_sulfur_dioxide",
+          "total_sulfur_dioxide",
+          "density",
+          "pH",
+          "sulphates",
+          "alcohol",
+          "color"
+        ],
+        "categorical": [
+          "color"
+        ],
+        "folds": 4,
+        "engines": [
+          "hist",
+          "catboost",
+          "lightgbm"
+        ]
+      },
+      "data_sha256": "428bd8df7313b159988405ae5e3be6d363993d73f7ffc2adedfdc1d496508191",
+      "seconds": 1.9084300491958857
+    },
+    "19": {
+      "metric": "log_loss",
+      "rows": 1728,
+      "blocks": 4,
+      "pooled": {
+        "ordinal": 0.03811312471369958,
+        "reversed": 0.03811312471369958,
+        "shuffled": 0.046599996576947786,
+        "domain_order": 0.03359947587401666,
+        "hist": 0.03989870809179218,
+        "catboost": 0.28112822274328425,
+        "lightgbm": 0.08074965238850246,
+        "catboost_onehot": 0.189774961238065,
+        "native_mean": 0.11183568915098342
+      },
+      "comparisons": [
+        {
+          "method": "ordinal",
+          "control": "hist",
+          "change": -0.0017855833780926061,
+          "wins": 1,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            -0.003955072346655358,
+            0.0028221368930338234
+          ]
+        },
+        {
+          "method": "reversed",
+          "control": "hist",
+          "change": -0.0017855833780926061,
+          "wins": 1,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            -0.003955072346655358,
+            0.0028221368930338234
+          ]
+        },
+        {
+          "method": "shuffled",
+          "control": "hist",
+          "change": 0.006701288485155603,
+          "wins": 1,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            0.003434776206896431,
+            0.01381906468775427
+          ]
+        },
+        {
+          "method": "domain_order",
+          "control": "hist",
+          "change": -0.006299232217775522,
+          "wins": 3,
+          "ties": 0,
+          "losses": 1,
+          "omitted_change": [
+            -0.00905275420504286,
+            -0.002614223215440706
+          ]
+        },
+        {
+          "method": "catboost",
+          "control": "hist",
+          "change": 0.24122951465149206,
+          "wins": 0,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.22628616164920837,
+            0.2606312356854014
+          ]
+        },
+        {
+          "method": "lightgbm",
+          "control": "hist",
+          "change": 0.040850944296710275,
+          "wins": 0,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.03244183672893792,
+            0.052711469066294626
+          ]
+        },
+        {
+          "method": "catboost_onehot",
+          "control": "hist",
+          "change": 0.14987625314627281,
+          "wins": 0,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.14109400243524825,
+            0.16705622637218814
+          ]
+        },
+        {
+          "method": "catboost_onehot",
+          "control": "catboost",
+          "change": -0.09135326150521925,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0,
+          "omitted_change": [
+            -0.09639167312796737,
+            -0.08519215921396012
+          ]
+        },
+        {
+          "method": "native_mean",
+          "control": "hist",
+          "change": 0.07193698105919125,
+          "wins": 0,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.06670484852674077,
+            0.08398938554967333
+          ]
+        }
+      ],
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "catboost": "1.2.8",
+        "lightgbm": "4.6.0"
+      },
+      "card": {
+        "task": "classification",
+        "target": "class",
+        "features": [
+          "buying",
+          "maint",
+          "doors",
+          "persons",
+          "lug_boot",
+          "safety"
+        ],
+        "categorical": [
+          "buying",
+          "maint",
+          "doors",
+          "persons",
+          "lug_boot",
+          "safety"
+        ],
+        "folds": 4,
+        "engines": [
+          "hist",
+          "catboost",
+          "lightgbm"
+        ],
+        "orders": {
+          "buying": [
+            "low",
+            "med",
+            "high",
+            "vhigh"
+          ],
+          "maint": [
+            "low",
+            "med",
+            "high",
+            "vhigh"
+          ],
+          "doors": [
+            "2",
+            "3",
+            "4",
+            "5more"
+          ],
+          "persons": [
+            "2",
+            "4",
+            "more"
+          ],
+          "lug_boot": [
+            "small",
+            "med",
+            "big"
+          ],
+          "safety": [
+            "low",
+            "med",
+            "high"
+          ]
+        }
+      },
+      "data_sha256": "0023b86e0dd3502aaa0e4a610ef4d8aebbba7ff40f53fa7c2f0543c68bee5114",
+      "seconds": 4.658737103454769
+    },
+    "222": {
+      "metric": "log_loss",
+      "rows": 45211,
+      "blocks": 4,
+      "pooled": {
+        "ordinal": 0.28726315989720447,
+        "reversed": 0.2872565586983416,
+        "shuffled": 0.28682347417875725,
+        "hist": 0.28392223196622635,
+        "catboost": 0.29228812058819204,
+        "lightgbm": 0.284385539363219,
+        "catboost_onehot": 0.29028868404793196,
+        "native_mean": 0.28501346446650777
+      },
+      "comparisons": [
+        {
+          "method": "ordinal",
+          "control": "hist",
+          "change": 0.0033409279309781215,
+          "wins": 0,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.003113014923724511,
+            0.003750186635086694
+          ]
+        },
+        {
+          "method": "reversed",
+          "control": "hist",
+          "change": 0.003334326732115256,
+          "wins": 0,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.003104065160767999,
+            0.003742868512848274
+          ]
+        },
+        {
+          "method": "shuffled",
+          "control": "hist",
+          "change": 0.002901242212530908,
+          "wins": 0,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.002675530052869579,
+            0.0032344179712491816
+          ]
+        },
+        {
+          "method": "catboost",
+          "control": "hist",
+          "change": 0.00836588862196569,
+          "wins": 0,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.007816054044057774,
+            0.008894462698818661
+          ]
+        },
+        {
+          "method": "lightgbm",
+          "control": "hist",
+          "change": 0.00046330739699262935,
+          "wins": 1,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            0.00019692006350130464,
+            0.0006699222321017717
+          ]
+        },
+        {
+          "method": "catboost_onehot",
+          "control": "hist",
+          "change": 0.006366452081705609,
+          "wins": 0,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.005904909397696501,
+            0.0068354953822564735
+          ]
+        },
+        {
+          "method": "catboost_onehot",
+          "control": "catboost",
+          "change": -0.00199943654026008,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0,
+          "omitted_change": [
+            -0.002284160099691568,
+            -0.0016605999850124453
+          ]
+        },
+        {
+          "method": "native_mean",
+          "control": "hist",
+          "change": 0.001091232500281425,
+          "wins": 0,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.0007599467787357539,
+            0.001263055206508823
+          ]
+        }
+      ],
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "catboost": "1.2.8",
+        "lightgbm": "4.6.0"
+      },
+      "card": {
+        "task": "classification",
+        "target": "y",
+        "features": [
+          "age",
+          "job",
+          "marital",
+          "education",
+          "default",
+          "balance",
+          "housing",
+          "loan",
+          "contact",
+          "day_of_week",
+          "month",
+          "campaign",
+          "pdays",
+          "previous",
+          "poutcome"
+        ],
+        "categorical": [
+          "job",
+          "marital",
+          "education",
+          "default",
+          "housing",
+          "loan",
+          "contact",
+          "month",
+          "poutcome"
+        ],
+        "folds": 4,
+        "engines": [
+          "hist",
+          "catboost",
+          "lightgbm"
+        ]
+      },
+      "data_sha256": "94a5cb4b7d461dab12f7f6123723054911fbdd28d84a2c4ec92378af019be686",
+      "seconds": 10.847225906327367
+    },
+    "2220": {
+      "metric": "log_loss",
+      "rows": 22605,
+      "blocks": 4,
+      "pooled": {
+        "ordinal": 0.4573093241594842,
+        "reversed": 0.46741218830504055,
+        "shuffled": 0.4771400503255628,
+        "hist": 0.4959138008576452,
+        "catboost": 0.45854637302621093,
+        "lightgbm": 0.5003763161842717,
+        "catboost_onehot": 0.4677878953670488,
+        "native_mean": 0.4738517518200869,
+        "hist_recent": 0.4563570285352057,
+        "catboost_recent": 0.43181216099192354,
+        "lightgbm_recent": 0.46095586427044605,
+        "prior_full": 0.560538123299617,
+        "prior_recent": 0.5088515683471038
+      },
+      "comparisons": [
+        {
+          "method": "ordinal",
+          "control": "hist",
+          "change": -0.03860447669816097,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0,
+          "omitted_change": [
+            -0.05138323292429392,
+            -0.012787753742304286
+          ]
+        },
+        {
+          "method": "reversed",
+          "control": "hist",
+          "change": -0.028501612552604638,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0,
+          "omitted_change": [
+            -0.0379124245941207,
+            -0.010065403155259278
+          ]
+        },
+        {
+          "method": "shuffled",
+          "control": "hist",
+          "change": -0.01877375053208241,
+          "wins": 3,
+          "ties": 0,
+          "losses": 1,
+          "omitted_change": [
+            -0.02563925331936162,
+            -0.009470499936485632
+          ]
+        },
+        {
+          "method": "catboost",
+          "control": "hist",
+          "change": -0.03736742783143426,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0,
+          "omitted_change": [
+            -0.04809757335740383,
+            -0.024714574105856812
+          ]
+        },
+        {
+          "method": "lightgbm",
+          "control": "hist",
+          "change": 0.004462515326626504,
+          "wins": 1,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            -0.00026266830504084737,
+            0.006351688433068325
+          ]
+        },
+        {
+          "method": "catboost_onehot",
+          "control": "hist",
+          "change": -0.028125905490596403,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0,
+          "omitted_change": [
+            -0.03625732331518572,
+            -0.015278719079749647
+          ]
+        },
+        {
+          "method": "catboost_onehot",
+          "control": "catboost",
+          "change": 0.00924152234083786,
+          "wins": 1,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            0.0024873464444223337,
+            0.01320279113169942
+          ]
+        },
+        {
+          "method": "native_mean",
+          "control": "hist",
+          "change": -0.022062049037558318,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0,
+          "omitted_change": [
+            -0.028420506717841354,
+            -0.01647138761200201
+          ]
+        },
+        {
+          "method": "hist_recent",
+          "control": "hist",
+          "change": -0.03955677232243948,
+          "wins": 3,
+          "ties": 0,
+          "losses": 1,
+          "omitted_change": [
+            -0.05307557935138807,
+            -0.014110690361975597
+          ]
+        },
+        {
+          "method": "catboost_recent",
+          "control": "hist",
+          "change": -0.06410163986572165,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0,
+          "omitted_change": [
+            -0.08406657235400172,
+            -0.027717497904989896
+          ]
+        },
+        {
+          "method": "catboost_recent",
+          "control": "catboost",
+          "change": -0.026734212034287386,
+          "wins": 2,
+          "ties": 0,
+          "losses": 2,
+          "omitted_change": [
+            -0.03678925892340673,
+            -0.0030029237991330837
+          ]
+        },
+        {
+          "method": "lightgbm_recent",
+          "control": "hist",
+          "change": -0.034957936587199145,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0,
+          "omitted_change": [
+            -0.04650618506038007,
+            -0.013887975650703266
+          ]
+        },
+        {
+          "method": "lightgbm_recent",
+          "control": "lightgbm",
+          "change": -0.03942045191382565,
+          "wins": 3,
+          "ties": 0,
+          "losses": 1,
+          "omitted_change": [
+            -0.05285787349344839,
+            -0.013625307345662419
+          ]
+        },
+        {
+          "method": "prior_full",
+          "control": "hist",
+          "change": 0.06462432244197186,
+          "wins": 1,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            0.0020556592802405405,
+            0.08726760638455833
+          ]
+        },
+        {
+          "method": "prior_recent",
+          "control": "hist",
+          "change": 0.012937767489458574,
+          "wins": 3,
+          "ties": 0,
+          "losses": 1,
+          "omitted_change": [
+            -0.00713242925527513,
+            0.020917512827497764
+          ]
+        }
+      ],
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "catboost": "1.2.8",
+        "lightgbm": "4.6.0"
+      },
+      "card": {
+        "task": "classification",
+        "target": "y",
+        "features": [
+          "age",
+          "job",
+          "marital",
+          "education",
+          "default",
+          "balance",
+          "housing",
+          "loan",
+          "contact",
+          "day_of_week",
+          "month",
+          "campaign",
+          "pdays",
+          "previous",
+          "poutcome"
+        ],
+        "categorical": [
+          "job",
+          "marital",
+          "education",
+          "default",
+          "housing",
+          "loan",
+          "contact",
+          "month",
+          "poutcome"
+        ],
+        "folds": 4,
+        "engines": [
+          "hist",
+          "catboost",
+          "lightgbm"
+        ],
+        "time": "sequence",
+        "recent_ticks": 5652
+      },
+      "data_sha256": "94a5cb4b7d461dab12f7f6123723054911fbdd28d84a2c4ec92378af019be686",
+      "seconds": 9.274450751952827
+    },
+    "275": {
+      "metric": "rmse",
+      "rows": 169,
+      "blocks": 8,
+      "pooled": {
+        "season": 129.90361128487564,
+        "shift": 104.16019585424404,
+        "coherent": 104.15614839595295,
+        "ridge": 100.25812436584609,
+        "hist": 93.62166129524704,
+        "hist_season": 97.05208069003335,
+        "hist_coherent": 102.79574288064119,
+        "hist_blend": 94.91947087778932,
+        "catboost": 95.78741574042522,
+        "catboost_season": 96.67500816860748,
+        "catboost_blend": 95.75570781558618,
+        "lightgbm": 93.75711212633962,
+        "lightgbm_season": 98.47399287811065,
+        "lightgbm_blend": 95.67678621062697,
+        "linear_mean": 96.30007285731075,
+        "past_blend": 95.18960235756744
+      },
+      "comparisons": [
+        {
+          "method": "season",
+          "control": "hist",
+          "change": 36.2819499896286,
+          "wins": 0,
+          "ties": 0,
+          "losses": 8,
+          "omitted_change": [
+            29.35763838369563,
+            39.302583721407004
+          ]
+        },
+        {
+          "method": "shift",
+          "control": "hist",
+          "change": 10.538534558997,
+          "wins": 2,
+          "ties": 0,
+          "losses": 6,
+          "omitted_change": [
+            6.402463320421774,
+            13.849498576393586
+          ]
+        },
+        {
+          "method": "coherent",
+          "control": "hist",
+          "change": 10.534487100705917,
+          "wins": 2,
+          "ties": 0,
+          "losses": 6,
+          "omitted_change": [
+            6.310961633576326,
+            13.785543563324438
+          ]
+        },
+        {
+          "method": "ridge",
+          "control": "hist",
+          "change": 6.636463070599049,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.7074944011943813,
+            9.469265271437294
+          ]
+        },
+        {
+          "method": "hist_season",
+          "control": "hist",
+          "change": 3.4304193947863126,
+          "wins": 2,
+          "ties": 0,
+          "losses": 6,
+          "omitted_change": [
+            -1.7189701773298367,
+            8.147886091811714
+          ]
+        },
+        {
+          "method": "hist_coherent",
+          "control": "hist",
+          "change": 9.174081585394148,
+          "wins": 2,
+          "ties": 0,
+          "losses": 6,
+          "omitted_change": [
+            5.684360536233356,
+            14.5176827531848
+          ]
+        },
+        {
+          "method": "hist_blend",
+          "control": "hist",
+          "change": 1.2978095825422855,
+          "wins": 2,
+          "ties": 0,
+          "losses": 6,
+          "omitted_change": [
+            -1.1466086803789892,
+            3.8043453824100197
+          ]
+        },
+        {
+          "method": "catboost",
+          "control": "hist",
+          "change": 2.1657544451781803,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -0.9564256197549525,
+            5.427477435437012
+          ]
+        },
+        {
+          "method": "catboost_season",
+          "control": "hist",
+          "change": 3.0533468733604394,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.07924190441093515,
+            6.444327216324211
+          ]
+        },
+        {
+          "method": "catboost_season",
+          "control": "catboost",
+          "change": 0.8875924281822591,
+          "wins": 6,
+          "ties": 0,
+          "losses": 2,
+          "omitted_change": [
+            -2.77065172332037,
+            4.604817567452045
+          ]
+        },
+        {
+          "method": "catboost_blend",
+          "control": "hist",
+          "change": 2.1340465203391403,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.5250638196226163,
+            4.342479017575698
+          ]
+        },
+        {
+          "method": "catboost_blend",
+          "control": "catboost",
+          "change": -0.03170792483903995,
+          "wins": 6,
+          "ties": 0,
+          "losses": 2,
+          "omitted_change": [
+            -1.772930925755304,
+            1.8228345149793768
+          ]
+        },
+        {
+          "method": "lightgbm",
+          "control": "hist",
+          "change": 0.1354508310925837,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -0.8417119574629623,
+            1.4562399128641204
+          ]
+        },
+        {
+          "method": "lightgbm_season",
+          "control": "hist",
+          "change": 4.852331582863613,
+          "wins": 3,
+          "ties": 0,
+          "losses": 5,
+          "omitted_change": [
+            1.3029066740517266,
+            7.237510851126018
+          ]
+        },
+        {
+          "method": "lightgbm_season",
+          "control": "lightgbm",
+          "change": 4.716880751771029,
+          "wins": 2,
+          "ties": 0,
+          "losses": 6,
+          "omitted_change": [
+            2.103800177341057,
+            8.07922280858898
+          ]
+        },
+        {
+          "method": "lightgbm_blend",
+          "control": "hist",
+          "change": 2.0551249153799347,
+          "wins": 3,
+          "ties": 0,
+          "losses": 5,
+          "omitted_change": [
+            -0.20737213436459,
+            3.2732121764304054
+          ]
+        },
+        {
+          "method": "lightgbm_blend",
+          "control": "lightgbm",
+          "change": 1.919674084287351,
+          "wins": 2,
+          "ties": 0,
+          "losses": 6,
+          "omitted_change": [
+            0.5935213689247405,
+            3.6694181820242164
+          ]
+        },
+        {
+          "method": "linear_mean",
+          "control": "hist",
+          "change": 2.6784115620637152,
+          "wins": 5,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            -0.06598266397244856,
+            4.103633002263365
+          ]
+        },
+        {
+          "method": "linear_mean",
+          "control": "ridge",
+          "change": -3.958051508535334,
+          "wins": 5,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            -5.365632269173929,
+            -0.7734770651668299
+          ]
+        },
+        {
+          "method": "past_blend",
+          "control": "hist",
+          "change": 1.5679410623204006,
+          "wins": 4,
+          "ties": 2,
+          "losses": 2,
+          "omitted_change": [
+            -0.8992536268570177,
+            2.797797063443298
+          ]
+        },
+        {
+          "method": "past_blend",
+          "control": "ridge",
+          "change": -5.068522008278649,
+          "wins": 4,
+          "ties": 1,
+          "losses": 3,
+          "omitted_change": [
+            -6.820452922086901,
+            1.201749483085564
+          ]
+        }
+      ],
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "catboost": "1.2.8",
+        "lightgbm": "4.6.0"
+      },
+      "card": {
+        "task": "series",
+        "time": "timestamp",
+        "step_seconds": 3600,
+        "target": "value",
+        "period": 24,
+        "cycle": 7,
+        "horizon": 24,
+        "folds": 8,
+        "stride": 216,
+        "refresh": false,
+        "engines": [
+          "hist",
+          "catboost",
+          "lightgbm"
+        ]
+      },
+      "data_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+      "seconds": 7.428908389061689
+    },
+    "294": {
+      "metric": "rmse",
+      "rows": 9568,
+      "blocks": 4,
+      "pooled": {
+        "hist": 3.718686898501663,
+        "catboost": 3.993068284372095,
+        "lightgbm": 3.708715850485299,
+        "native_mean": 3.7669385927312002
+      },
+      "comparisons": [
+        {
+          "method": "catboost",
+          "control": "hist",
+          "change": 0.27438138587043204,
+          "wins": 0,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.2657876508044468,
+            0.28270010981807214
+          ]
+        },
+        {
+          "method": "lightgbm",
+          "control": "hist",
+          "change": -0.009971048016363948,
+          "wins": 3,
+          "ties": 0,
+          "losses": 1,
+          "omitted_change": [
+            -0.027347615982789453,
+            0.0021042549270271493
+          ]
+        },
+        {
+          "method": "native_mean",
+          "control": "hist",
+          "change": 0.048251694229537456,
+          "wins": 0,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.04419076523231347,
+            0.054112561322985364
+          ]
+        }
+      ],
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "catboost": "1.2.8",
+        "lightgbm": "4.6.0"
+      },
+      "card": {
+        "task": "regression",
+        "target": "PE",
+        "features": [
+          "AT",
+          "V",
+          "AP",
+          "RH"
+        ],
+        "categorical": [],
+        "folds": 4,
+        "engines": [
+          "hist",
+          "catboost",
+          "lightgbm"
+        ]
+      },
+      "data_sha256": "3c1fc11025f8424f8d95802d8b7086dffd3f73a552c6dcab3d973620986194b2",
+      "seconds": 0.633752684108913
+    },
+    "374": {
+      "metric": "rmse",
+      "rows": 192,
+      "blocks": 8,
+      "pooled": {
+        "season": 467.7149684013402,
+        "shift": 477.22004955203255,
+        "coherent": 471.38911669185796,
+        "ridge": 406.3963343897237,
+        "hist": 486.0714050273415,
+        "hist_season": 461.4810341979532,
+        "hist_coherent": 490.15961363403727,
+        "hist_blend": 468.8850055788057,
+        "catboost": 451.16946263393334,
+        "catboost_season": 444.2735855923542,
+        "catboost_blend": 445.5526442560765,
+        "lightgbm": 472.6143101558153,
+        "lightgbm_season": 455.3742100282458,
+        "lightgbm_blend": 459.15502392181384,
+        "linear_mean": 430.64057697285256,
+        "past_blend": 421.9953556248672
+      },
+      "comparisons": [
+        {
+          "method": "season",
+          "control": "hist",
+          "change": -18.35643662600131,
+          "wins": 5,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            -73.3105194402911,
+            52.265556717588254
+          ]
+        },
+        {
+          "method": "shift",
+          "control": "hist",
+          "change": -8.851355475308935,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -76.2593469365213,
+            68.99123603264763
+          ]
+        },
+        {
+          "method": "coherent",
+          "control": "hist",
+          "change": -14.68228833548352,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -78.52109224898481,
+            61.50961368212069
+          ]
+        },
+        {
+          "method": "ridge",
+          "control": "hist",
+          "change": -79.67507063761781,
+          "wins": 5,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            -116.91328796453598,
+            -11.791591728495689
+          ]
+        },
+        {
+          "method": "hist_season",
+          "control": "hist",
+          "change": -24.59037082938829,
+          "wins": 3,
+          "ties": 0,
+          "losses": 5,
+          "omitted_change": [
+            -42.1520140496944,
+            9.894217517882737
+          ]
+        },
+        {
+          "method": "hist_coherent",
+          "control": "hist",
+          "change": 4.088208606695787,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -14.167474455617253,
+            14.24780624785842
+          ]
+        },
+        {
+          "method": "hist_blend",
+          "control": "hist",
+          "change": -17.18639944853578,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -26.755710655698238,
+            0.31248778456563286
+          ]
+        },
+        {
+          "method": "catboost",
+          "control": "hist",
+          "change": -34.90194239340815,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -51.02026750872619,
+            1.9645374370959416
+          ]
+        },
+        {
+          "method": "catboost_season",
+          "control": "hist",
+          "change": -41.797819434987275,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -63.27530751388332,
+            3.6728731527703644
+          ]
+        },
+        {
+          "method": "catboost_season",
+          "control": "catboost",
+          "change": -6.895877041579126,
+          "wins": 5,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            -12.255040005157127,
+            1.7083357156744228
+          ]
+        },
+        {
+          "method": "catboost_blend",
+          "control": "hist",
+          "change": -40.518760771264965,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -59.37625641908858,
+            0.8466594717863813
+          ]
+        },
+        {
+          "method": "catboost_blend",
+          "control": "catboost",
+          "change": -5.616818377856816,
+          "wins": 5,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            -8.355988910362385,
+            -1.1178779653095603
+          ]
+        },
+        {
+          "method": "lightgbm",
+          "control": "hist",
+          "change": -13.45709487152618,
+          "wins": 8,
+          "ties": 0,
+          "losses": 0,
+          "omitted_change": [
+            -14.793700278739891,
+            -10.968849322719336
+          ]
+        },
+        {
+          "method": "lightgbm_season",
+          "control": "hist",
+          "change": -30.6971949990957,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -47.4672974625592,
+            5.096398419111665
+          ]
+        },
+        {
+          "method": "lightgbm_season",
+          "control": "lightgbm",
+          "change": -17.24010012756952,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -36.498448139839866,
+            19.8170168825896
+          ]
+        },
+        {
+          "method": "lightgbm_blend",
+          "control": "hist",
+          "change": -26.91638110552765,
+          "wins": 5,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            -34.58791394483859,
+            -8.992695820538245
+          ]
+        },
+        {
+          "method": "lightgbm_blend",
+          "control": "lightgbm",
+          "change": -13.459286234001468,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -23.619064622119254,
+            5.727922642939689
+          ]
+        },
+        {
+          "method": "linear_mean",
+          "control": "hist",
+          "change": -55.43082805448893,
+          "wins": 5,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            -76.37943090122849,
+            -17.071174754940103
+          ]
+        },
+        {
+          "method": "linear_mean",
+          "control": "ridge",
+          "change": 24.24424258312888,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -5.2795830264444135,
+            40.533857063307494
+          ]
+        },
+        {
+          "method": "past_blend",
+          "control": "hist",
+          "change": -64.07604940247427,
+          "wins": 5,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            -95.18736460039509,
+            -8.31624287588528
+          ]
+        },
+        {
+          "method": "past_blend",
+          "control": "ridge",
+          "change": 15.599021235143539,
+          "wins": 1,
+          "ties": 5,
+          "losses": 2,
+          "omitted_change": [
+            3.4753488526104093,
+            21.725923364140897
+          ]
+        }
+      ],
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "catboost": "1.2.8",
+        "lightgbm": "4.6.0"
+      },
+      "card": {
+        "task": "series",
+        "time": "timestamp",
+        "step_seconds": 3600,
+        "target": "value",
+        "period": 24,
+        "cycle": 7,
+        "horizon": 24,
+        "folds": 8,
+        "stride": 216,
+        "refresh": false,
+        "engines": [
+          "hist",
+          "catboost",
+          "lightgbm"
+        ]
+      },
+      "data_sha256": "df49e914acd72504f1109bd9fdb4a6970cb0effc8c7e977c92f95295af350e24",
+      "seconds": 2.4622836438938975
+    },
+    "560": {
+      "metric": "rmse",
+      "rows": 192,
+      "blocks": 8,
+      "pooled": {
+        "season": 856.0886678911634,
+        "shift": 956.0426736030145,
+        "coherent": 954.454826776509,
+        "ridge": 728.1555367015733,
+        "hist": 690.030289580021,
+        "hist_season": 669.5787937064988,
+        "hist_coherent": 742.6623835883688,
+        "hist_blend": 677.9416539314846,
+        "catboost": 666.7965810610044,
+        "catboost_season": 693.2909165262704,
+        "catboost_blend": 678.9310272538953,
+        "lightgbm": 696.2395779264159,
+        "lightgbm_season": 689.0750965627182,
+        "lightgbm_blend": 691.1438407183015,
+        "linear_mean": 703.9654585811766,
+        "past_blend": 714.2989286480398
+      },
+      "comparisons": [
+        {
+          "method": "season",
+          "control": "hist",
+          "change": 166.0583783111424,
+          "wins": 3,
+          "ties": 0,
+          "losses": 5,
+          "omitted_change": [
+            63.78091182165133,
+            232.98631950100867
+          ]
+        },
+        {
+          "method": "shift",
+          "control": "hist",
+          "change": 266.0123840229935,
+          "wins": 3,
+          "ties": 0,
+          "losses": 5,
+          "omitted_change": [
+            167.1241264122549,
+            325.73092032323336
+          ]
+        },
+        {
+          "method": "coherent",
+          "control": "hist",
+          "change": 264.424537196488,
+          "wins": 3,
+          "ties": 0,
+          "losses": 5,
+          "omitted_change": [
+            165.15051851412193,
+            323.4312993619711
+          ]
+        },
+        {
+          "method": "ridge",
+          "control": "hist",
+          "change": 38.12524712155232,
+          "wins": 2,
+          "ties": 0,
+          "losses": 6,
+          "omitted_change": [
+            9.984353132484898,
+            70.67094594104935
+          ]
+        },
+        {
+          "method": "hist_season",
+          "control": "hist",
+          "change": -20.451495873522163,
+          "wins": 6,
+          "ties": 0,
+          "losses": 2,
+          "omitted_change": [
+            -32.371298312783324,
+            -10.442354899631596
+          ]
+        },
+        {
+          "method": "hist_coherent",
+          "control": "hist",
+          "change": 52.63209400834785,
+          "wins": 3,
+          "ties": 0,
+          "losses": 5,
+          "omitted_change": [
+            17.917777278937592,
+            68.75734741710016
+          ]
+        },
+        {
+          "method": "hist_blend",
+          "control": "hist",
+          "change": -12.08863564853641,
+          "wins": 6,
+          "ties": 0,
+          "losses": 2,
+          "omitted_change": [
+            -18.270081401347852,
+            -7.591659517463654
+          ]
+        },
+        {
+          "method": "catboost",
+          "control": "hist",
+          "change": -23.233708519016545,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -38.03140790450266,
+            -2.509389550363153
+          ]
+        },
+        {
+          "method": "catboost_season",
+          "control": "hist",
+          "change": 3.260626946249431,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -21.21108615759192,
+            27.202682885761874
+          ]
+        },
+        {
+          "method": "catboost_season",
+          "control": "catboost",
+          "change": 26.494335465265976,
+          "wins": 1,
+          "ties": 0,
+          "losses": 7,
+          "omitted_change": [
+            16.820321746910736,
+            29.71892643375213
+          ]
+        },
+        {
+          "method": "catboost_blend",
+          "control": "hist",
+          "change": -11.099262326125654,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -30.37014769592963,
+            10.994551388790455
+          ]
+        },
+        {
+          "method": "catboost_blend",
+          "control": "catboost",
+          "change": 12.134446192890891,
+          "wins": 1,
+          "ties": 0,
+          "losses": 7,
+          "omitted_change": [
+            7.661260208573026,
+            13.559737888377526
+          ]
+        },
+        {
+          "method": "lightgbm",
+          "control": "hist",
+          "change": 6.209288346394942,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            2.4317029889932655,
+            12.301684228705994
+          ]
+        },
+        {
+          "method": "lightgbm_season",
+          "control": "hist",
+          "change": -0.955193017302804,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -5.732726552241047,
+            2.6212074650878776
+          ]
+        },
+        {
+          "method": "lightgbm_season",
+          "control": "lightgbm",
+          "change": -7.164481363697746,
+          "wins": 6,
+          "ties": 0,
+          "losses": 2,
+          "omitted_change": [
+            -18.03441078094704,
+            0.18950447609461207
+          ]
+        },
+        {
+          "method": "lightgbm_blend",
+          "control": "hist",
+          "change": 1.1135511382805134,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -1.9735749680504568,
+            2.288495599001294
+          ]
+        },
+        {
+          "method": "lightgbm_blend",
+          "control": "lightgbm",
+          "change": -5.0957372081144285,
+          "wins": 6,
+          "ties": 0,
+          "losses": 2,
+          "omitted_change": [
+            -11.006569855344537,
+            -1.0099455825265977
+          ]
+        },
+        {
+          "method": "linear_mean",
+          "control": "hist",
+          "change": 13.9351690011556,
+          "wins": 2,
+          "ties": 0,
+          "losses": 6,
+          "omitted_change": [
+            0.8040654532558165,
+            28.960464199615217
+          ]
+        },
+        {
+          "method": "linear_mean",
+          "control": "ridge",
+          "change": -24.19007812039672,
+          "wins": 6,
+          "ties": 0,
+          "losses": 2,
+          "omitted_change": [
+            -41.71048174143414,
+            -9.180287679229082
+          ]
+        },
+        {
+          "method": "past_blend",
+          "control": "hist",
+          "change": 24.268639068018842,
+          "wins": 1,
+          "ties": 6,
+          "losses": 1,
+          "omitted_change": [
+            -6.2568602081329345,
+            44.01849992329426
+          ]
+        },
+        {
+          "method": "past_blend",
+          "control": "ridge",
+          "change": -13.856608053533478,
+          "wins": 5,
+          "ties": 1,
+          "losses": 2,
+          "omitted_change": [
+            -26.652446017755096,
+            0.9282777625309109
+          ]
+        }
+      ],
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "catboost": "1.2.8",
+        "lightgbm": "4.6.0"
+      },
+      "card": {
+        "task": "series",
+        "time": "timestamp",
+        "step_seconds": 3600,
+        "target": "value",
+        "period": 24,
+        "cycle": 7,
+        "horizon": 24,
+        "folds": 8,
+        "stride": 216,
+        "refresh": false,
+        "engines": [
+          "hist",
+          "catboost",
+          "lightgbm"
+        ]
+      },
+      "data_sha256": "e392e3be042e7c0e58b48329a777206acb7f3400da95ee7cf405da5eb99d283e",
+      "seconds": 4.591104052960873
+    },
+    "597": {
+      "metric": "rmse",
+      "rows": 579,
+      "blocks": 4,
+      "pooled": {
+        "ordinal": 0.1606234100907702,
+        "reversed": 0.16056396327259817,
+        "shuffled": 0.16216006648818437,
+        "hist": 0.16190393011280554,
+        "catboost": 0.15595552873309732,
+        "lightgbm": 0.161894705491394,
+        "catboost_onehot": 0.15699603502680787,
+        "native_mean": 0.1576532217890058
+      },
+      "comparisons": [
+        {
+          "method": "ordinal",
+          "control": "hist",
+          "change": -0.001280520022035353,
+          "wins": 2,
+          "ties": 0,
+          "losses": 2,
+          "omitted_change": [
+            -0.0023722248862555473,
+            0.0002933767273845811
+          ]
+        },
+        {
+          "method": "reversed",
+          "control": "hist",
+          "change": -0.0013399668402073739,
+          "wins": 2,
+          "ties": 0,
+          "losses": 2,
+          "omitted_change": [
+            -0.002449009980151573,
+            0.0002933767273845811
+          ]
+        },
+        {
+          "method": "shuffled",
+          "control": "hist",
+          "change": 0.0002561363753788293,
+          "wins": 2,
+          "ties": 0,
+          "losses": 2,
+          "omitted_change": [
+            -0.002171812895567893,
+            0.002600377931949921
+          ]
+        },
+        {
+          "method": "catboost",
+          "control": "hist",
+          "change": -0.005948401379708229,
+          "wins": 3,
+          "ties": 0,
+          "losses": 1,
+          "omitted_change": [
+            -0.010843567456799402,
+            -0.0030067086111350283
+          ]
+        },
+        {
+          "method": "lightgbm",
+          "control": "hist",
+          "change": -9.22462141153546e-06,
+          "wins": 2,
+          "ties": 0,
+          "losses": 2,
+          "omitted_change": [
+            -0.0019235444426465298,
+            0.0014450114072769027
+          ]
+        },
+        {
+          "method": "catboost_onehot",
+          "control": "hist",
+          "change": -0.004907895085997677,
+          "wins": 3,
+          "ties": 0,
+          "losses": 1,
+          "omitted_change": [
+            -0.009512505483970063,
+            -0.0019891868180774153
+          ]
+        },
+        {
+          "method": "catboost_onehot",
+          "control": "catboost",
+          "change": 0.0010405062937105525,
+          "wins": 0,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            0.0005009401557176385,
+            0.0013431182029452482
+          ]
+        },
+        {
+          "method": "native_mean",
+          "control": "hist",
+          "change": -0.004250708323799757,
+          "wins": 3,
+          "ties": 0,
+          "losses": 1,
+          "omitted_change": [
+            -0.006383335036180132,
+            -0.003277976091549867
+          ]
+        }
+      ],
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "catboost": "1.2.8",
+        "lightgbm": "4.6.0"
+      },
+      "card": {
+        "task": "regression",
+        "target": "actual_productivity",
+        "features": [
+          "quarter",
+          "department",
+          "day",
+          "team",
+          "targeted_productivity",
+          "smv"
+        ],
+        "categorical": [
+          "quarter",
+          "department",
+          "day",
+          "team"
+        ],
+        "folds": 4,
+        "engines": [
+          "hist",
+          "catboost",
+          "lightgbm"
+        ],
+        "time": "date"
+      },
+      "data_sha256": "2cd10add9f5a0f0ff79aec7a71e1a2f19c69a571b471c3b5a09189c6881321e1",
+      "seconds": 0.8314847908914089
+    },
+    "frequent": {
+      "metric": "log_loss",
+      "rows": 22605,
+      "blocks": 16,
+      "pooled": {
+        "ordinal": 0.42355060235128345,
+        "reversed": 0.4291729965523149,
+        "shuffled": 0.43427737428714164,
+        "hist": 0.4375131020438594,
+        "catboost": 0.44265885286998263,
+        "lightgbm": 0.4412224870536056,
+        "catboost_onehot": 0.4281562635828389,
+        "native_mean": 0.43316112100829746,
+        "hist_recent": 0.421002080195696,
+        "catboost_recent": 0.4290841587762609,
+        "lightgbm_recent": 0.4332103659718007,
+        "prior_full": 0.536734715336549,
+        "prior_recent": 0.4533583327199797
+      },
+      "comparisons": [
+        {
+          "method": "ordinal",
+          "control": "hist",
+          "change": -0.013962499692575958,
+          "wins": 11,
+          "ties": 0,
+          "losses": 5,
+          "omitted_change": [
+            -0.01612477551856406,
+            -0.004275960672738777
+          ]
+        },
+        {
+          "method": "reversed",
+          "control": "hist",
+          "change": -0.008340105491544514,
+          "wins": 11,
+          "ties": 0,
+          "losses": 5,
+          "omitted_change": [
+            -0.010062643620691258,
+            -0.0040886593364600765
+          ]
+        },
+        {
+          "method": "shuffled",
+          "control": "hist",
+          "change": -0.0032357277567177656,
+          "wins": 7,
+          "ties": 0,
+          "losses": 9,
+          "omitted_change": [
+            -0.005736966530397014,
+            0.0001144675565875608
+          ]
+        },
+        {
+          "method": "catboost",
+          "control": "hist",
+          "change": 0.00514575082612323,
+          "wins": 9,
+          "ties": 0,
+          "losses": 7,
+          "omitted_change": [
+            -0.007956082465021497,
+            0.009215437106295965
+          ]
+        },
+        {
+          "method": "lightgbm",
+          "control": "hist",
+          "change": 0.0037093850097462133,
+          "wins": 6,
+          "ties": 0,
+          "losses": 10,
+          "omitted_change": [
+            0.0015738858960214208,
+            0.005397625561234687
+          ]
+        },
+        {
+          "method": "catboost_onehot",
+          "control": "hist",
+          "change": -0.009356838461020478,
+          "wins": 13,
+          "ties": 0,
+          "losses": 3,
+          "omitted_change": [
+            -0.010211474040795976,
+            -0.007674003328146273
+          ]
+        },
+        {
+          "method": "catboost_onehot",
+          "control": "catboost",
+          "change": -0.014502589287143708,
+          "wins": 12,
+          "ties": 0,
+          "losses": 4,
+          "omitted_change": [
+            -0.017491941686687273,
+            -0.0019987262448803444
+          ]
+        },
+        {
+          "method": "native_mean",
+          "control": "hist",
+          "change": -0.004351981035561947,
+          "wins": 10,
+          "ties": 0,
+          "losses": 6,
+          "omitted_change": [
+            -0.008442095183593401,
+            -0.0019092323246223675
+          ]
+        },
+        {
+          "method": "hist_recent",
+          "control": "hist",
+          "change": -0.016511021848163387,
+          "wins": 11,
+          "ties": 0,
+          "losses": 5,
+          "omitted_change": [
+            -0.021503830617932207,
+            -0.008171279766072403
+          ]
+        },
+        {
+          "method": "catboost_recent",
+          "control": "hist",
+          "change": -0.008428943267598521,
+          "wins": 9,
+          "ties": 0,
+          "losses": 7,
+          "omitted_change": [
+            -0.023700617753396713,
+            0.001784608668333576
+          ]
+        },
+        {
+          "method": "catboost_recent",
+          "control": "catboost",
+          "change": -0.01357469409372175,
+          "wins": 9,
+          "ties": 0,
+          "losses": 7,
+          "omitted_change": [
+            -0.017105756861380383,
+            -0.004236069616697924
+          ]
+        },
+        {
+          "method": "lightgbm_recent",
+          "control": "hist",
+          "change": -0.0043027360720587216,
+          "wins": 8,
+          "ties": 0,
+          "losses": 8,
+          "omitted_change": [
+            -0.013067593553546197,
+            0.005517984829275235
+          ]
+        },
+        {
+          "method": "lightgbm_recent",
+          "control": "lightgbm",
+          "change": -0.008012121081804935,
+          "wins": 9,
+          "ties": 0,
+          "losses": 7,
+          "omitted_change": [
+            -0.014641479449567618,
+            0.00012035926804054853
+          ]
+        },
+        {
+          "method": "prior_full",
+          "control": "hist",
+          "change": 0.09922161329268964,
+          "wins": 3,
+          "ties": 0,
+          "losses": 13,
+          "omitted_change": [
+            0.0743506345052507,
+            0.1068755771566346
+          ]
+        },
+        {
+          "method": "prior_recent",
+          "control": "hist",
+          "change": 0.015845230676120314,
+          "wins": 5,
+          "ties": 0,
+          "losses": 11,
+          "omitted_change": [
+            0.010641244409843487,
+            0.020102977557711954
+          ]
+        }
+      ],
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2",
+        "catboost": "1.2.8",
+        "lightgbm": "4.6.0"
+      },
+      "card": {
+        "task": "classification",
+        "target": "y",
+        "features": [
+          "age",
+          "job",
+          "marital",
+          "education",
+          "default",
+          "balance",
+          "housing",
+          "loan",
+          "contact",
+          "day_of_week",
+          "month",
+          "campaign",
+          "pdays",
+          "previous",
+          "poutcome"
+        ],
+        "categorical": [
+          "job",
+          "marital",
+          "education",
+          "default",
+          "housing",
+          "loan",
+          "contact",
+          "month",
+          "poutcome"
+        ],
+        "folds": 16,
+        "engines": [
+          "hist",
+          "catboost",
+          "lightgbm"
+        ],
+        "time": "sequence",
+        "recent_ticks": 5652
+      },
+      "data_sha256": "94a5cb4b7d461dab12f7f6123723054911fbdd28d84a2c4ec92378af019be686",
+      "seconds": 37.76961710024625
+    },
+    "long275": {
+      "metric": "rmse",
+      "rows": 1496,
+      "blocks": 64,
+      "pooled": {
+        "season": 116.50064191028315,
+        "shift": 114.1619783882582,
+        "coherent": 114.09069956864059,
+        "ridge": 92.76926602122828,
+        "hist": 87.52771229687959,
+        "hist_season": 87.9922210932674,
+        "hist_coherent": 92.70762650092821,
+        "hist_blend": 87.27242247100071,
+        "linear_mean": 88.84168284350382,
+        "past_blend": 88.28312102307754
+      },
+      "comparisons": [
+        {
+          "method": "season",
+          "control": "hist",
+          "change": 28.972929613403565,
+          "wins": 16,
+          "ties": 0,
+          "losses": 48,
+          "omitted_change": [
+            25.475155391630125,
+            31.19000282624893
+          ]
+        },
+        {
+          "method": "shift",
+          "control": "hist",
+          "change": 26.63426609137862,
+          "wins": 11,
+          "ties": 0,
+          "losses": 53,
+          "omitted_change": [
+            22.802439522104777,
+            28.738477353243184
+          ]
+        },
+        {
+          "method": "coherent",
+          "control": "hist",
+          "change": 26.562987271761003,
+          "wins": 13,
+          "ties": 0,
+          "losses": 51,
+          "omitted_change": [
+            22.727872592956217,
+            28.663686977919724
+          ]
+        },
+        {
+          "method": "ridge",
+          "control": "hist",
+          "change": 5.241553724348691,
+          "wins": 27,
+          "ties": 0,
+          "losses": 37,
+          "omitted_change": [
+            3.363760721568397,
+            6.4356528006068885
+          ]
+        },
+        {
+          "method": "hist_season",
+          "control": "hist",
+          "change": 0.4645087963878183,
+          "wins": 24,
+          "ties": 0,
+          "losses": 40,
+          "omitted_change": [
+            -0.13184951730580963,
+            1.682563634409334
+          ]
+        },
+        {
+          "method": "hist_coherent",
+          "control": "hist",
+          "change": 5.179914204048629,
+          "wins": 21,
+          "ties": 0,
+          "losses": 43,
+          "omitted_change": [
+            3.561250412240227,
+            6.523140782089882
+          ]
+        },
+        {
+          "method": "hist_blend",
+          "control": "hist",
+          "change": -0.25528982587887583,
+          "wins": 30,
+          "ties": 0,
+          "losses": 34,
+          "omitted_change": [
+            -0.540656791845592,
+            0.3734509947952489
+          ]
+        },
+        {
+          "method": "linear_mean",
+          "control": "hist",
+          "change": 1.3139705466242333,
+          "wins": 33,
+          "ties": 0,
+          "losses": 31,
+          "omitted_change": [
+            0.4632093205695895,
+            1.86110013042601
+          ]
+        },
+        {
+          "method": "linear_mean",
+          "control": "ridge",
+          "change": -3.9275831777244576,
+          "wins": 45,
+          "ties": 0,
+          "losses": 19,
+          "omitted_change": [
+            -4.5745526701808785,
+            -2.9005514009988076
+          ]
+        },
+        {
+          "method": "past_blend",
+          "control": "hist",
+          "change": 0.7554087261979561,
+          "wins": 28,
+          "ties": 1,
+          "losses": 35,
+          "omitted_change": [
+            0.15134054847396783,
+            1.4295859092852936
+          ]
+        },
+        {
+          "method": "past_blend",
+          "control": "ridge",
+          "change": -4.486144998150735,
+          "wins": 29,
+          "ties": 23,
+          "losses": 12,
+          "omitted_change": [
+            -5.006066891321595,
+            -2.8439838062293887
+          ]
+        }
+      ],
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2"
+      },
+      "card": {
+        "task": "series",
+        "time": "timestamp",
+        "step_seconds": 3600,
+        "target": "value",
+        "period": 24,
+        "cycle": 7,
+        "horizon": 24,
+        "folds": 64,
+        "stride": 24,
+        "refresh": true,
+        "engines": [
+          "hist"
+        ]
+      },
+      "data_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+      "seconds": 39.13639081362635,
+      "after_first": {
+        "metric": "rmse",
+        "rows": 1433,
+        "blocks": 63,
+        "pooled": {
+          "original": 89.09112055858854,
+          "refit": 88.92979094285505,
+          "observed": 88.86118919997608,
+          "zero_gate": 89.09112055858854
+        },
+        "comparisons": [
+          {
+            "method": "refit",
+            "control": "original",
+            "change": -0.16132961573349291,
+            "wins": 25,
+            "ties": 0,
+            "losses": 38,
+            "omitted_change": [
+              -0.5586624610966737,
+              0.3117272006242473
+            ]
+          },
+          {
+            "method": "observed",
+            "control": "original",
+            "change": -0.22993135861246117,
+            "wins": 32,
+            "ties": 0,
+            "losses": 31,
+            "omitted_change": [
+              -0.8342487528165066,
+              0.546496120970346
+            ]
+          },
+          {
+            "method": "observed",
+            "control": "refit",
+            "change": -0.06860174287896825,
+            "wins": 34,
+            "ties": 0,
+            "losses": 29,
+            "omitted_change": [
+              -0.4051272162997037,
+              0.48451468579095547
+            ]
+          },
+          {
+            "method": "zero_gate",
+            "control": "original",
+            "change": 0.0,
+            "wins": 0,
+            "ties": 63,
+            "losses": 0,
+            "omitted_change": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "skipped_empty": 1
+      }
+    },
+    "long374": {
+      "metric": "rmse",
+      "rows": 1536,
+      "blocks": 64,
+      "pooled": {
+        "season": 444.86443101147864,
+        "shift": 510.8213850390315,
+        "coherent": 500.1870429323284,
+        "ridge": 413.8126834640693,
+        "hist": 419.29821388236,
+        "hist_season": 408.43897127847254,
+        "hist_coherent": 428.34548838683327,
+        "hist_blend": 410.30148116112866,
+        "linear_mean": 405.83841035781177,
+        "past_blend": 411.1031021216234
+      },
+      "comparisons": [
+        {
+          "method": "season",
+          "control": "hist",
+          "change": 25.566217129118627,
+          "wins": 25,
+          "ties": 0,
+          "losses": 39,
+          "omitted_change": [
+            20.030757140092476,
+            34.912823213780484
+          ]
+        },
+        {
+          "method": "shift",
+          "control": "hist",
+          "change": 91.52317115667148,
+          "wins": 13,
+          "ties": 0,
+          "losses": 51,
+          "omitted_change": [
+            82.05039898297144,
+            102.43468731368586
+          ]
+        },
+        {
+          "method": "coherent",
+          "control": "hist",
+          "change": 80.88882904996836,
+          "wins": 17,
+          "ties": 0,
+          "losses": 47,
+          "omitted_change": [
+            71.06270122176323,
+            91.56460583843779
+          ]
+        },
+        {
+          "method": "ridge",
+          "control": "hist",
+          "change": -5.485530418290693,
+          "wins": 33,
+          "ties": 0,
+          "losses": 31,
+          "omitted_change": [
+            -8.978366949457154,
+            3.997732505648287
+          ]
+        },
+        {
+          "method": "hist_season",
+          "control": "hist",
+          "change": -10.85924260388748,
+          "wins": 32,
+          "ties": 0,
+          "losses": 32,
+          "omitted_change": [
+            -12.474449716711774,
+            -6.427927700287171
+          ]
+        },
+        {
+          "method": "hist_coherent",
+          "control": "hist",
+          "change": 9.04727450447325,
+          "wins": 30,
+          "ties": 0,
+          "losses": 34,
+          "omitted_change": [
+            6.585396409725718,
+            12.575359969325177
+          ]
+        },
+        {
+          "method": "hist_blend",
+          "control": "hist",
+          "change": -8.996732721231353,
+          "wins": 38,
+          "ties": 0,
+          "losses": 26,
+          "omitted_change": [
+            -9.88446449469302,
+            -6.71871098532398
+          ]
+        },
+        {
+          "method": "linear_mean",
+          "control": "hist",
+          "change": -13.45980352454825,
+          "wins": 40,
+          "ties": 0,
+          "losses": 24,
+          "omitted_change": [
+            -15.568930087113642,
+            -7.871540322528631
+          ]
+        },
+        {
+          "method": "linear_mean",
+          "control": "ridge",
+          "change": -7.974273106257556,
+          "wins": 40,
+          "ties": 0,
+          "losses": 24,
+          "omitted_change": [
+            -11.869272828176918,
+            -6.438680279694381
+          ]
+        },
+        {
+          "method": "past_blend",
+          "control": "hist",
+          "change": -8.195111760736609,
+          "wins": 41,
+          "ties": 1,
+          "losses": 22,
+          "omitted_change": [
+            -11.664919700877306,
+            -6.265771174564634
+          ]
+        },
+        {
+          "method": "past_blend",
+          "control": "ridge",
+          "change": -2.709581342445915,
+          "wins": 39,
+          "ties": 0,
+          "losses": 25,
+          "omitted_change": [
+            -10.26350368021292,
+            -1.1354234060696058
+          ]
+        }
+      ],
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2"
+      },
+      "card": {
+        "task": "series",
+        "time": "timestamp",
+        "step_seconds": 3600,
+        "target": "value",
+        "period": 24,
+        "cycle": 7,
+        "horizon": 24,
+        "folds": 64,
+        "stride": 24,
+        "refresh": true,
+        "engines": [
+          "hist"
+        ]
+      },
+      "data_sha256": "df49e914acd72504f1109bd9fdb4a6970cb0effc8c7e977c92f95295af350e24",
+      "seconds": 15.242831273935735,
+      "after_first": {
+        "metric": "rmse",
+        "rows": 1472,
+        "blocks": 64,
+        "pooled": {
+          "original": 428.2330157405761,
+          "refit": 426.069144067035,
+          "observed": 427.71711874934425,
+          "zero_gate": 428.2330157405761
+        },
+        "comparisons": [
+          {
+            "method": "refit",
+            "control": "original",
+            "change": -2.1638716735411094,
+            "wins": 32,
+            "ties": 0,
+            "losses": 32,
+            "omitted_change": [
+              -3.1609655693701484,
+              -1.0802365920012562
+            ]
+          },
+          {
+            "method": "observed",
+            "control": "original",
+            "change": -0.5158969912318412,
+            "wins": 31,
+            "ties": 0,
+            "losses": 33,
+            "omitted_change": [
+              -3.440219199078456,
+              1.248786827036895
+            ]
+          },
+          {
+            "method": "observed",
+            "control": "refit",
+            "change": 1.6479746823092682,
+            "wins": 28,
+            "ties": 0,
+            "losses": 36,
+            "omitted_change": [
+              -0.7946257616663388,
+              4.2410314546341965
+            ]
+          },
+          {
+            "method": "zero_gate",
+            "control": "original",
+            "change": 0.0,
+            "wins": 0,
+            "ties": 64,
+            "losses": 0,
+            "omitted_change": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "skipped_empty": 0
+      }
+    },
+    "long560": {
+      "metric": "rmse",
+      "rows": 1536,
+      "blocks": 64,
+      "pooled": {
+        "season": 605.1096808938511,
+        "shift": 860.7404477431488,
+        "coherent": 857.9314702090106,
+        "ridge": 496.24822261649535,
+        "hist": 475.19610568986957,
+        "hist_season": 482.24196904955744,
+        "hist_coherent": 522.3088810263806,
+        "hist_blend": 474.0491575572942,
+        "linear_mean": 472.57524378399967,
+        "past_blend": 474.50338264891997
+      },
+      "comparisons": [
+        {
+          "method": "season",
+          "control": "hist",
+          "change": 129.9135752039815,
+          "wins": 26,
+          "ties": 0,
+          "losses": 38,
+          "omitted_change": [
+            105.02003811930098,
+            151.9822389115244
+          ]
+        },
+        {
+          "method": "shift",
+          "control": "hist",
+          "change": 385.54434205327925,
+          "wins": 15,
+          "ties": 0,
+          "losses": 49,
+          "omitted_change": [
+            361.8796374105871,
+            409.4614861291453
+          ]
+        },
+        {
+          "method": "coherent",
+          "control": "hist",
+          "change": 382.73536451914106,
+          "wins": 15,
+          "ties": 0,
+          "losses": 49,
+          "omitted_change": [
+            360.06456972858206,
+            406.6557725215131
+          ]
+        },
+        {
+          "method": "ridge",
+          "control": "hist",
+          "change": 21.052116926625786,
+          "wins": 26,
+          "ties": 0,
+          "losses": 38,
+          "omitted_change": [
+            5.6566075099213435,
+            33.55092801387809
+          ]
+        },
+        {
+          "method": "hist_season",
+          "control": "hist",
+          "change": 7.045863359687871,
+          "wins": 30,
+          "ties": 0,
+          "losses": 34,
+          "omitted_change": [
+            1.5845352247129654,
+            11.458516282006826
+          ]
+        },
+        {
+          "method": "hist_coherent",
+          "control": "hist",
+          "change": 47.11277533651105,
+          "wins": 23,
+          "ties": 0,
+          "losses": 41,
+          "omitted_change": [
+            36.46366898587917,
+            53.80881517441384
+          ]
+        },
+        {
+          "method": "hist_blend",
+          "control": "hist",
+          "change": -1.1469481325753463,
+          "wins": 33,
+          "ties": 0,
+          "losses": 31,
+          "omitted_change": [
+            -4.008358901745453,
+            1.07283279466958
+          ]
+        },
+        {
+          "method": "linear_mean",
+          "control": "hist",
+          "change": -2.6208619058699014,
+          "wins": 31,
+          "ties": 0,
+          "losses": 33,
+          "omitted_change": [
+            -8.407094883542413,
+            3.9599020779451166
+          ]
+        },
+        {
+          "method": "linear_mean",
+          "control": "ridge",
+          "change": -23.672978832495687,
+          "wins": 42,
+          "ties": 0,
+          "losses": 22,
+          "omitted_change": [
+            -29.591025935932976,
+            -14.063702393463757
+          ]
+        },
+        {
+          "method": "past_blend",
+          "control": "hist",
+          "change": -0.6927230409496019,
+          "wins": 33,
+          "ties": 8,
+          "losses": 23,
+          "omitted_change": [
+            -3.4043557295211713,
+            1.3419559483235162
+          ]
+        },
+        {
+          "method": "past_blend",
+          "control": "ridge",
+          "change": -21.744839967575388,
+          "wins": 38,
+          "ties": 1,
+          "losses": 25,
+          "omitted_change": [
+            -34.281260582859204,
+            -6.3576352242041025
+          ]
+        }
+      ],
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.7.2"
+      },
+      "card": {
+        "task": "series",
+        "time": "timestamp",
+        "step_seconds": 3600,
+        "target": "value",
+        "period": 24,
+        "cycle": 7,
+        "horizon": 24,
+        "folds": 64,
+        "stride": 24,
+        "refresh": true,
+        "engines": [
+          "hist"
+        ]
+      },
+      "data_sha256": "e392e3be042e7c0e58b48329a777206acb7f3400da95ee7cf405da5eb99d283e",
+      "seconds": 25.458659440279007,
+      "after_first": {
+        "metric": "rmse",
+        "rows": 1472,
+        "blocks": 64,
+        "pooled": {
+          "original": 482.06968310059347,
+          "refit": 473.1595540720367,
+          "observed": 351.1534007923645,
+          "zero_gate": 350.0130523315716
+        },
+        "comparisons": [
+          {
+            "method": "refit",
+            "control": "original",
+            "change": -8.910129028556753,
+            "wins": 31,
+            "ties": 0,
+            "losses": 33,
+            "omitted_change": [
+              -12.546556947664726,
+              -5.558105154006682
+            ]
+          },
+          {
+            "method": "observed",
+            "control": "original",
+            "change": -130.91628230822897,
+            "wins": 48,
+            "ties": 0,
+            "losses": 16,
+            "omitted_change": [
+              -148.13540112623616,
+              -100.22381966883677
+            ]
+          },
+          {
+            "method": "observed",
+            "control": "refit",
+            "change": -122.00615327967222,
+            "wins": 47,
+            "ties": 0,
+            "losses": 17,
+            "omitted_change": [
+              -142.57729597222948,
+              -92.61488748727834
+            ]
+          },
+          {
+            "method": "zero_gate",
+            "control": "original",
+            "change": -132.05663076902187,
+            "wins": 8,
+            "ties": 55,
+            "losses": 1,
+            "omitted_change": [
+              -150.94537797427523,
+              -101.47136750471236
+            ]
+          }
+        ],
+        "skipped_empty": 0
+      }
+    }
+  }
+}

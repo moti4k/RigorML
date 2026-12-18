@@ -92,6 +92,20 @@ def plan(card, data="ready", *, policy="adaptive", review=True, effort="card", f
             ),
             fallback="Use the native rolling evaluator for panels, sparse events, delayed labels or other losses.",
         )
+    if domain in ("table", "forecast"):
+        spec["boost_review"] = dict(
+            command="python -m rigorml auto boost-study dev.csv study.json",
+            guide="benchmarks/system/auto/BOOST.md",
+            scope="Optional development data only. Keep the task metric, split and final audit unchanged.",
+            question=(
+                "On a regular single series, compare level and seasonal residuals at the same origin. "
+                "Check missing ticks and dominant days. Treat later observations as a separate decision."
+                if domain == "forecast" else
+                "Check unseen categories and sensitivity to coding order. For shifts in class rates, "
+                "separate a new calibration rule from getting labels sooner."
+            ),
+            stop="Skip when the development split, data availability or loss cannot be matched.",
+        )
     if domain == "market":
         spec["hypotheses"] = methods
         spec["required"] = list(book.REQUIRED)

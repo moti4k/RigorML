@@ -46,6 +46,10 @@ def main():
         from . import arrival
 
         light["intensity"] = arrival
+    if len(sys.argv) > 1 and sys.argv[1] == "boost-study":
+        from . import boost_study
+
+        light["boost-study"] = boost_study
     if len(sys.argv) > 1 and sys.argv[1] == "timecheck":
         from . import timecheck
 
@@ -82,6 +86,7 @@ def main():
         angle_trial,
         arrival,
         bands,
+        boost_study,
         catalog,
         contribution,
         directions,
@@ -132,6 +137,7 @@ def main():
         research=research,
         math=information,
     )
+    actions["boost-study"] = boost_study
     actions["panel-forecast"] = panel_forecast
     actions["panel-trial"] = angle_trial
     actions["pair-scan"] = pair_scan
