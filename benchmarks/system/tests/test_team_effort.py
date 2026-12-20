@@ -53,6 +53,22 @@ class EffortTests(unittest.TestCase):
         self.assertTrue(plan["notices"])
         self.assertNotIn("catalog", team.compact(team.request(plan, "solver", {})))
 
+    def test_reserve_max_for_combined_signals(self):
+        for signals, expected in (
+            ([], "high"),
+            (["novel"], "xhigh"),
+            (["stalled"], "xhigh"),
+            (["novel", "routine"], "xhigh"),
+            (["novel", "expensive"], "max"),
+            (["stalled", "conflict"], "max"),
+        ):
+            self.card["signals"] = signals
+            plan = self.plan(profile="team")
+            self.assertEqual(plan["settings"]["lead"]["reasoning"], expected)
+            self.assertNotIn(
+                "ultra", [s["reasoning"] for s in plan["settings"].values()]
+            )
+
     def test_explicit_and_unsupported(self):
         self.card["roles"] = dict(lead=dict(reasoning="ultra"))
         plan = self.plan(reasoning="medium")

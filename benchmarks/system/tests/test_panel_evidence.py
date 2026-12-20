@@ -28,6 +28,39 @@ class Panels(unittest.TestCase):
             pooled=dict(a=(25 / 13) ** 0.5, b=(85 / 13) ** 0.5, c=4),
         )
 
+    def test_prefix_replay_cannot_choose_with_future_scores(self):
+        from ml_system.auto.panel_evidence import pilot_replay
+
+        rows = [dict(rows=3, scores={"a": 1, "b": 2})] * 4
+        later = [dict(rows=3, scores={"a": 3, "b": 0})] * 2
+        a = pilot_replay("rmse", ["a", "b"], rows + later, [2, 4])
+        self.assertEqual(a["stable_misses"], [2, 4])
+        self.assertEqual(a["common_tail"]["rows"], 6)
+        self.assertEqual([x["winner"] for x in a["picks"]], ["a", "a"])
+        self.assertTrue(all(x["excess_percent"] is None for x in a["picks"]))
+        self.assertEqual([x["excess"] for x in a["picks"]], [3, 3])
+        self.assertIn(
+            "shift", risks(dict(development(self.report, ["a", "b"]), pilot_replay=a))
+        )
+        for lengths in ([], [1], [4, 2], [2, 2], [2, 5], [2, True]):
+            with self.assertRaises(ValueError):
+                pilot_replay("rmse", ["a", "b"], rows + later, lengths)
+
+    def test_largest_loss_and_paired_contribution_are_distinct(self):
+        rows = [
+            dict(rows=1, scores={"a": 100, "b": 100}),
+            dict(rows=2, scores={"a": 1, "b": 3}),
+        ]
+        hit = summarize("rmse", ["a", "b"], rows)["influence"]
+        self.assertEqual(hit["leader_loss"]["block"], 1)
+        self.assertAlmostEqual(hit["leader_loss"]["absolute_share"], 10000 / 10002)
+        self.assertEqual(hit["lead_over_runner_up"]["block"], 2)
+        self.assertEqual(hit["lead_over_runner_up"]["absolute_share"], 1)
+        zero = [dict(rows=1, scores={"a": 0, "b": 0})] * 2
+        hit = summarize("log_loss", ["a", "b"], zero)["influence"]
+        self.assertIsNone(hit["leader_loss"])
+        self.assertIsNone(hit["lead_over_runner_up"])
+
     def test_pooled_against_block_and_omissions(self):
         summary = development(self.report, ["a", "b", "c"])
         self.assertEqual(summary["winner"], "a")

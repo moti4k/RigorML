@@ -1,0 +1,350 @@
+[
+  {
+    "model": "gpt-6-luna",
+    "effort": "high",
+    "guide": "short",
+    "result": {
+      "case1": "BNB",
+      "case2": "BYB",
+      "case3": "DND",
+      "case4": "DYD",
+      "case5": "AYC",
+      "case6": "BNB",
+      "case7": "AYA",
+      "case8": "AYA"
+    },
+    "usage": [
+      {
+        "input_tokens": 12665,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2303,
+        "reasoning_output_tokens": 2244
+      }
+    ],
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt_sha": "50594b9d7bd8c1a2fa6475d49a68143ddba8d7250fd463f11bfbaa1fc63540d2",
+    "seconds": 46.24
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "effort": "ultra",
+    "guide": "full",
+    "result": {
+      "case1": "BYB",
+      "case2": "BYB",
+      "case3": "DND",
+      "case4": "DYA",
+      "case5": "AYA",
+      "case6": "BNB",
+      "case7": "AYA",
+      "case8": "AYA"
+    },
+    "usage": [
+      {
+        "input_tokens": 13577,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11340,
+        "reasoning_output_tokens": 11282
+      }
+    ],
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt_sha": "d703702d7e7d48850ecadc638cdec93beb40caae9192a94550f51a107c906ced",
+    "seconds": 398.63
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "effort": "max",
+    "guide": "full",
+    "error": "TimeoutExpired",
+    "seconds": 420.03
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "guide": "short",
+    "result": {
+      "case1": "BYB",
+      "case2": "BYB",
+      "case3": "DND",
+      "case4": "DYA",
+      "case5": "AYA",
+      "case6": "BNB",
+      "case7": "AYA",
+      "case8": "AYA"
+    },
+    "usage": [
+      {
+        "input_tokens": 12828,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2664,
+        "reasoning_output_tokens": 2606
+      }
+    ],
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt_sha": "50594b9d7bd8c1a2fa6475d49a68143ddba8d7250fd463f11bfbaa1fc63540d2",
+    "seconds": 93.35
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "guide": "full",
+    "result": {
+      "case1": "BYC",
+      "case2": "BYB",
+      "case3": "DND",
+      "case4": "DYA",
+      "case5": "AYA",
+      "case6": "BNB",
+      "case7": "AYA",
+      "case8": "AYA"
+    },
+    "usage": [
+      {
+        "input_tokens": 13575,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3373,
+        "reasoning_output_tokens": 3315
+      }
+    ],
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt_sha": "d703702d7e7d48850ecadc638cdec93beb40caae9192a94550f51a107c906ced",
+    "seconds": 129.24
+  },
+  {
+    "model": "gpt-6-luna",
+    "effort": "high",
+    "guide": "full",
+    "result": {
+      "case1": "BYC",
+      "case2": "BYC",
+      "case3": "DND",
+      "case4": "DYA",
+      "case5": "AYC",
+      "case6": "BNB",
+      "case7": "AYA",
+      "case8": "AYA"
+    },
+    "usage": [
+      {
+        "input_tokens": 13412,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2866,
+        "reasoning_output_tokens": 2807
+      }
+    ],
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt_sha": "d703702d7e7d48850ecadc638cdec93beb40caae9192a94550f51a107c906ced",
+    "seconds": 56.12
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "effort": "ultra",
+    "guide": "short",
+    "result": {
+      "case1": "BYC",
+      "case2": "BYB",
+      "case3": "DND",
+      "case4": "DYA",
+      "case5": "AYA",
+      "case6": "BNB",
+      "case7": "AYA",
+      "case8": "AYC"
+    },
+    "usage": [
+      {
+        "input_tokens": 12828,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8738,
+        "reasoning_output_tokens": 8679
+      }
+    ],
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt_sha": "50594b9d7bd8c1a2fa6475d49a68143ddba8d7250fd463f11bfbaa1fc63540d2",
+    "seconds": 320.8
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "guide": "short",
+    "result": {
+      "case1": "BYC",
+      "case2": "BYB",
+      "case3": "DND",
+      "case4": "DYA",
+      "case5": "AYA",
+      "case6": "BNB",
+      "case7": "AYA",
+      "case8": "AYA"
+    },
+    "usage": [
+      {
+        "input_tokens": 12826,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4858,
+        "reasoning_output_tokens": 4800
+      }
+    ],
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt_sha": "50594b9d7bd8c1a2fa6475d49a68143ddba8d7250fd463f11bfbaa1fc63540d2",
+    "seconds": 158.4
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "effort": "max",
+    "guide": "short",
+    "result": {
+      "case1": "BYB",
+      "case2": "BYB",
+      "case3": "DND",
+      "case4": "DYA",
+      "case5": "AYA",
+      "case6": "BNB",
+      "case7": "AYA",
+      "case8": "AYA"
+    },
+    "usage": [
+      {
+        "input_tokens": 12826,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10756,
+        "reasoning_output_tokens": 10698
+      }
+    ],
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt_sha": "50594b9d7bd8c1a2fa6475d49a68143ddba8d7250fd463f11bfbaa1fc63540d2",
+    "seconds": 373.82
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "guide": "full",
+    "result": {
+      "case1": "BYC",
+      "case2": "BYB",
+      "case3": "DND",
+      "case4": "DYA",
+      "case5": "AYA",
+      "case6": "BNB",
+      "case7": "AYA",
+      "case8": "AYA"
+    },
+    "usage": [
+      {
+        "input_tokens": 15544,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3658,
+        "reasoning_output_tokens": 3575
+      }
+    ],
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt_sha": "d703702d7e7d48850ecadc638cdec93beb40caae9192a94550f51a107c906ced",
+    "seconds": 77.48
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "guide": "short",
+    "result": {
+      "case1": "BYB",
+      "case2": "BYB",
+      "case3": "DND",
+      "case4": "DYA",
+      "case5": "AYA",
+      "case6": "BNB",
+      "case7": "AYA",
+      "case8": "AYA"
+    },
+    "usage": [
+      {
+        "input_tokens": 14797,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4575,
+        "reasoning_output_tokens": 4492
+      }
+    ],
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt_sha": "50594b9d7bd8c1a2fa6475d49a68143ddba8d7250fd463f11bfbaa1fc63540d2",
+    "seconds": 95.8
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "guide": "full",
+    "result": {
+      "case1": "BYC",
+      "case2": "BYB",
+      "case3": "DND",
+      "case4": "DYA",
+      "case5": "AYA",
+      "case6": "BNB",
+      "case7": "AYA",
+      "case8": "AYA"
+    },
+    "usage": [
+      {
+        "input_tokens": 13577,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5870,
+        "reasoning_output_tokens": 5812
+      }
+    ],
+    "events": {
+      "events": 4,
+      "turn_completed": true,
+      "unexpected_item_types": []
+    },
+    "prompt_sha": "d703702d7e7d48850ecadc638cdec93beb40caae9192a94550f51a107c906ced",
+    "seconds": 209.05
+  }
+]

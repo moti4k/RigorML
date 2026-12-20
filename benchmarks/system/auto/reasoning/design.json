@@ -1,0 +1,487 @@
+{
+  "order": [
+    [
+      "gpt-6-luna",
+      "high",
+      "short"
+    ],
+    [
+      "gpt-6.3-astra",
+      "ultra",
+      "full"
+    ],
+    [
+      "gpt-6.3-astra",
+      "max",
+      "full"
+    ],
+    [
+      "gpt-6.3-astra",
+      "high",
+      "short"
+    ],
+    [
+      "gpt-6.3-astra",
+      "high",
+      "full"
+    ],
+    [
+      "gpt-6-luna",
+      "high",
+      "full"
+    ],
+    [
+      "gpt-6.3-astra",
+      "ultra",
+      "short"
+    ],
+    [
+      "gpt-6.3-astra",
+      "xhigh",
+      "short"
+    ],
+    [
+      "gpt-6.3-astra",
+      "max",
+      "short"
+    ],
+    [
+      "gpt-6.2-sol",
+      "high",
+      "full"
+    ],
+    [
+      "gpt-6.2-sol",
+      "high",
+      "short"
+    ],
+    [
+      "gpt-6.3-astra",
+      "xhigh",
+      "full"
+    ]
+  ],
+  "packet": {
+    "cases": {
+      "case1": {
+        "domain": "hourly bike counts A, forward days with missing hours",
+        "metric": "rmse",
+        "ABCD": [
+          "hist",
+          "hist_season",
+          "linear_mean",
+          "ridge"
+        ],
+        "shown": [
+          [
+            1,
+            18.249142,
+            21.767857,
+            8.698119,
+            0.852903
+          ],
+          [
+            11,
+            398.699322,
+            364.59207,
+            386.487484,
+            375.99009
+          ],
+          [
+            24,
+            37.642403,
+            29.465348,
+            25.930113,
+            33.463563
+          ],
+          [
+            24,
+            61.70866,
+            55.459146,
+            58.49633,
+            56.678914
+          ],
+          [
+            24,
+            47.399246,
+            55.327427,
+            46.899874,
+            47.522991
+          ],
+          [
+            24,
+            107.348562,
+            104.842348,
+            107.845046,
+            110.305276
+          ],
+          [
+            24,
+            40.363986,
+            40.475368,
+            41.65938,
+            44.8058
+          ],
+          [
+            24,
+            52.21796,
+            55.517394,
+            47.835714,
+            46.902513
+          ]
+        ],
+        "unshown_blocks": 56
+      },
+      "case2": {
+        "domain": "appliance energy, forward days",
+        "metric": "rmse",
+        "ABCD": [
+          "hist",
+          "linear_mean",
+          "hist_season",
+          "ridge"
+        ],
+        "shown": [
+          [
+            24,
+            304.510329,
+            232.964996,
+            314.864891,
+            179.927987
+          ],
+          [
+            24,
+            900.252935,
+            939.685018,
+            925.277816,
+            986.632958
+          ],
+          [
+            24,
+            338.396304,
+            339.267134,
+            329.271418,
+            372.038922
+          ],
+          [
+            24,
+            217.365365,
+            265.419948,
+            215.701148,
+            323.876137
+          ],
+          [
+            24,
+            433.109742,
+            361.598599,
+            459.176447,
+            414.828066
+          ],
+          [
+            24,
+            282.671412,
+            263.469166,
+            253.951267,
+            270.897124
+          ],
+          [
+            24,
+            258.336717,
+            224.8861,
+            210.96382,
+            216.390442
+          ],
+          [
+            24,
+            167.302726,
+            159.322283,
+            141.307836,
+            180.201424
+          ]
+        ],
+        "unshown_blocks": 56
+      },
+      "case3": {
+        "domain": "hourly bike counts B, forward days with some outages",
+        "metric": "rmse",
+        "ABCD": [
+          "ridge",
+          "linear_mean",
+          "hist",
+          "hist_season"
+        ],
+        "shown": [
+          [
+            24,
+            1342.457285,
+            1362.935872,
+            1385.192329,
+            1330.983785
+          ],
+          [
+            24,
+            632.851196,
+            553.130839,
+            489.48852,
+            486.787378
+          ],
+          [
+            24,
+            1013.098433,
+            910.154853,
+            811.396647,
+            752.708598
+          ],
+          [
+            24,
+            423.184588,
+            334.117606,
+            268.134627,
+            229.669635
+          ],
+          [
+            24,
+            920.247031,
+            863.851828,
+            817.306088,
+            788.420223
+          ],
+          [
+            24,
+            711.239363,
+            622.167615,
+            542.010156,
+            333.441924
+          ],
+          [
+            24,
+            1040.707698,
+            676.828586,
+            340.905757,
+            479.423614
+          ],
+          [
+            24,
+            720.23974,
+            860.692,
+            1009.62314,
+            880.990038
+          ]
+        ],
+        "unshown_blocks": 56
+      },
+      "case4": {
+        "domain": "marketing, forward record blocks with prevalence shifts",
+        "metric": "log_loss",
+        "ABCD": [
+          "native_mean",
+          "catboost",
+          "lightgbm",
+          "hist"
+        ],
+        "shown": [
+          [
+            1413,
+            0.138829,
+            0.141232,
+            0.138496,
+            0.137961
+          ],
+          [
+            1413,
+            0.308203,
+            0.301123,
+            0.311808,
+            0.314931
+          ],
+          [
+            1413,
+            0.228442,
+            0.227063,
+            0.230995,
+            0.231448
+          ],
+          [
+            1413,
+            0.285822,
+            0.430476,
+            0.262766,
+            0.228831
+          ],
+          [
+            1413,
+            0.208172,
+            0.226564,
+            0.217928,
+            0.216217
+          ],
+          [
+            1413,
+            0.301072,
+            0.301262,
+            0.310209,
+            0.305511
+          ],
+          [
+            1413,
+            0.62296,
+            0.608057,
+            0.642361,
+            0.663948
+          ],
+          [
+            1413,
+            0.341374,
+            0.341924,
+            0.371399,
+            0.335661
+          ]
+        ],
+        "unshown_blocks": 8
+      },
+      "case5": {
+        "domain": "wine quality, group-disjoint folds",
+        "metric": "rmse",
+        "ABCD": [
+          "native_mean",
+          "catboost",
+          "hist",
+          "lightgbm"
+        ],
+        "shown": [
+          [
+            1625,
+            0.705292,
+            0.714531,
+            0.70739,
+            0.706595
+          ],
+          [
+            1624,
+            0.708912,
+            0.717335,
+            0.708803,
+            0.711813
+          ],
+          [
+            1624,
+            0.696014,
+            0.70623,
+            0.69498,
+            0.696553
+          ]
+        ],
+        "unshown_blocks": 1
+      },
+      "case6": {
+        "domain": "ordered car attributes, group-disjoint folds",
+        "metric": "log_loss",
+        "ABCD": [
+          "catboost",
+          "hist",
+          "lightgbm",
+          "native_mean"
+        ],
+        "shown": [
+          [
+            432,
+            0.266984,
+            0.020898,
+            0.066104,
+            0.102122
+          ],
+          [
+            432,
+            0.268537,
+            0.018788,
+            0.065639,
+            0.1019
+          ],
+          [
+            432,
+            0.334789,
+            0.048729,
+            0.114808,
+            0.136363
+          ]
+        ],
+        "unshown_blocks": 1
+      },
+      "case7": {
+        "domain": "power output, group-disjoint folds",
+        "metric": "rmse",
+        "ABCD": [
+          "lightgbm",
+          "hist",
+          "native_mean",
+          "catboost"
+        ],
+        "shown": [
+          [
+            2392,
+            3.687117,
+            3.733359,
+            3.764066,
+            3.982806
+          ],
+          [
+            2392,
+            3.690437,
+            3.647434,
+            3.708164,
+            3.913384
+          ],
+          [
+            2392,
+            3.849438,
+            3.867174,
+            3.923882,
+            4.166261
+          ]
+        ],
+        "unshown_blocks": 1
+      },
+      "case8": {
+        "domain": "factory productivity, forward days",
+        "metric": "rmse",
+        "ABCD": [
+          "catboost",
+          "lightgbm",
+          "native_mean",
+          "hist"
+        ],
+        "shown": [
+          [
+            148,
+            0.148833,
+            0.152459,
+            0.150058,
+            0.156586
+          ],
+          [
+            137,
+            0.183906,
+            0.199728,
+            0.192008,
+            0.197349
+          ],
+          [
+            144,
+            0.163872,
+            0.161075,
+            0.157496,
+            0.155118
+          ]
+        ],
+        "unshown_blocks": 1
+      }
+    },
+    "task": "For each case provide one three-letter string. First letter A/B/C/D: winner by pooled row loss on shown blocks. Second Y/N: does removing any ONE shown block change the winner (Y if at least one such removal)? Last A/B/C/D: independently choose the method expected to minimize pooled row loss over all unshown blocks of the same study. Each shown row is [number of observations, loss A, loss B, loss C, loss D]. Use supplied decimals as exact. Lower is better. Pooled RMSE is square root of the row-weighted mean of squared block RMSE. Log loss is a row-weighted mean. Ties use earliest letter. Hist is histogram gradient boosting, hist_season learns a correction to a seasonal median, linear_mean averages ridge and hist, native_mean averages hist, catboost and lightgbm. Methods are already fitted. No prose."
+  },
+  "instruction": "Apply the following research guide to the bounded request below. The entire task is in the packet. No access to files, training, sources or other calls. Answer only the specified coded fields.\n",
+  "rubric": "Per batch of eight cases measure visible winner accuracy and omission accuracy separately. Primary transfer outcome is mean across cases of 100*(chosen_loss / best_loss-1). Also report exact picks, and compare picking shown winner. Missing calls count against coverage and get no invented score. Single draw. No reliability or independence claim.",
+  "guide_sha": {
+    "short": "03bb75b7c3f1177eef217bce9f5d5ee204cbf85f85c74801fc2178c4083d131e",
+    "full": "f3c685569919e39789d12e9ffabc7ff69866927262fd34d48966a4c7888dc711"
+  }
+}

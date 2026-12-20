@@ -642,6 +642,13 @@ def bind(cmds):
         metavar="METHOD",
         help="Recompute a multi-method development comparison",
     )
+    cli.add_argument(
+        "--pilot-blocks",
+        type=int,
+        nargs="+",
+        metavar="N",
+        help="Replay decisions at increasing development prefix lengths on one common suffix. Requires --panel.",
+    )
     cli.add_argument("--parallel", type=int, choices=(1, 2, 3), default=1)
     cli.add_argument(
         "--timeout",
@@ -684,8 +691,10 @@ def main(a):
         raise ValueError("Do not load previous studies into blind work")
     if a.evidence_only and not a.study:
         raise ValueError("Use --evidence-only with a study")
+    if a.pilot_blocks is not None and not a.panel:
+        raise ValueError("--pilot-blocks requires --panel")
     study = (
-        panel_evidence.development(parse(a.study), a.panel)
+        panel_evidence.development(parse(a.study), a.panel, pilot_blocks=a.pilot_blocks)
         if a.panel
         else contrast(parse(a.study), *a.pair) if a.pair else None
     )

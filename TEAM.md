@@ -31,11 +31,13 @@ Start with a local estimate. Omit `--tokens` to view the full team and its propo
 
 | `--priority` | Repetitive extraction | Ordinary proposal | Difficult decision |
 | --- | --- | --- | --- |
-| `quality` (default) | medium | high | xhigh for a risky proposal, max for resolving conflicting evidence |
+| `quality` (default) | medium | high | xhigh for a risky proposal, max for combined risks |
 | `balanced` | low | medium | high for the lead and for high-risk reasoning |
 | `fast` | low | medium | high for the critic and lead on risk signals |
 
 `--profile` selects team size. `--priority` controls automatic effort. `--reasoning` overrides that effort for all roles. The fixed levels are `low`, `medium`, `high`, `xhigh`, `max` and `ultra`. Keep `ultra` for an explicit request. An extended derivation, a difficult counterexample or a costly decision with unresolved assumptions may merit it. More thinking cannot supply missing observations. Run the measurement when it would settle the question.
+
+A single novel idea, stall or disagreement raises lead effort to `xhigh`. Add a second risk, such as a costly trial, and the lead gets `max`. The critic uses `max` when an unstable result conflicts with the block-level evidence. Explicit overrides take precedence. These are engineering defaults. The [paired development replay](benchmarks/system/auto/reasoning/README.md) shows why raising effort can fail to improve a decision.
 
 **Model support.** Use the [Codex subagent guide](https://developers.openai.com/codex/subagents) and your own account catalog. Without a local catalog automatic routing stops at high. A requested higher level can be set explicitly. With a catalog, name a model for each role or pass a default. Automatic adjustments appear in `notices`. Unsupported explicit choices fail before dispatch. The catalog describes advertised capabilities. Actual access can change. Keep the catalog local.
 
@@ -77,6 +79,19 @@ python -m rigorml auto team examples/auto/team.json --study long560.json \
 ```
 
 The same blend wins on pooled RMSE while winning only 9 of 64 individual days against these three alternatives. Omitting one day changes the winner in 3 of 64 recalculations. Change the comparison set and these counts can change. The local calculation weights by scored rows, uses squared losses for RMSE, checks the reported totals and breaks exact ties in argument order. Dropping `--evidence-only` includes this evidence in a plan. The host must still verify that all methods were evaluated on the same eligible rows.
+
+The `influence` field identifies the largest contribution to the leader's error and, separately, to the margin over the runner-up. The latter divides the absolute difference in that block by the sum of absolute block differences. A positive sign favors the leader. Positions start at one. A zero denominator gives `null`. Inspect the original rows before attributing a cause.
+
+## Would more evidence change the choice?
+
+For ordered development blocks, compare the leaders after 8, 16 and 32 blocks on the same remaining blocks. Predefine the cut points and check their order in the report. Leave at least two blocks after the largest cut.
+
+```bash
+python -m rigorml auto team examples/auto/team.json --study long560.json \
+  --panel hist linear_mean ridge hist_season --pilot-blocks 8 16 32 --evidence-only
+```
+
+The suffix is exposed development data. Keep final scores separate. A unique leader that survives removing any single pilot block and then loses on the common suffix appears in `stable_misses`. The planner flags possible shift. Check coverage, known feature times and changes in operating conditions. Noise alone can also reverse a decision. A grouped fold order need not represent time.
 
 ## Run only with permission
 

@@ -43,11 +43,13 @@ def preferred(priority, role, signals):
             if role == "lead" or (risks and role in ("solver", "critic"))
             else "medium"
         )
-    if role == "lead" and risks & {"stalled", "conflict", "novel"}:
+    # Extra effort can reconcile competing explanations. A single sign of
+    # novelty or drift alone calls for evidence before escalating to max.
+    if role == "lead" and len(risks) >= 2 and risks & {"stalled", "conflict", "novel"}:
         return "max"
     if role == "critic" and {"conflict", "fragile"} <= risks:
         return "max"
-    if role == "lead" or (risks and role in ("critic", "solver")):
+    if risks and role in ("lead", "critic", "solver"):
         return "xhigh"
     if role == "specialist" and "novel" in risks:
         return "xhigh"
