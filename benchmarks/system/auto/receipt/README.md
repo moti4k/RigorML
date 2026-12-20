@@ -1,6 +1,6 @@
 # Which quote was actually visible?
 
-[Protocol](PROTOCOL.md) · [Per-file results](results.json) · [Evaluator](evaluate.py) · [Snapshot hashes](files.sha256) · [Earlier panel](../PROTOCOL.md)
+[Can a constant lag replace recorded receipts?](availability/README.md) · [Protocol](PROTOCOL.md) · [Per-file results](results.json) · [Evaluator](evaluate.py) · [Snapshot hashes](files.sha256) · [Earlier panel](../PROTOCOL.md)
 
 We moved the original fixed imbalance rule to four later dates, 1 May, 1 June, 1 July and 1 August 2026. Each date contains BTCUSDT and ETHUSDT Binance perpetual futures. The [Tardis top-five snapshots](https://docs.tardis.dev/downloadable-csv-files) carry exchange and local timestamps. Use the latter as a proxy for a specific collector's view. Venue and collector clock synchronization, price impact and actual order fills remain unknown.
 

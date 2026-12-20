@@ -1,0 +1,247 @@
+{
+  "files": {
+    "BTCUSDT_2026-06-01": {
+      "median": {
+        "both_absent": 100,
+        "decisions": 8640,
+        "different": 43,
+        "false_available": 1,
+        "missed": 0,
+        "premature": 37,
+        "price_changed": 15,
+        "same": 8496
+      },
+      "p99": {
+        "both_absent": 100,
+        "decisions": 8640,
+        "different": 698,
+        "false_available": 1,
+        "missed": 4,
+        "premature": 23,
+        "price_changed": 23,
+        "same": 7837
+      },
+      "zero": {
+        "both_absent": 100,
+        "decisions": 8640,
+        "different": 529,
+        "false_available": 1,
+        "missed": 0,
+        "premature": 530,
+        "price_changed": 30,
+        "same": 8010
+      }
+    },
+    "BTCUSDT_2026-07-01": {
+      "median": {
+        "both_absent": 84,
+        "decisions": 8640,
+        "different": 186,
+        "false_available": 2,
+        "missed": 2,
+        "premature": 68,
+        "price_changed": 18,
+        "same": 8366
+      },
+      "p99": {
+        "both_absent": 84,
+        "decisions": 8640,
+        "different": 623,
+        "false_available": 2,
+        "missed": 6,
+        "premature": 60,
+        "price_changed": 30,
+        "same": 7925
+      },
+      "zero": {
+        "both_absent": 83,
+        "decisions": 8640,
+        "different": 321,
+        "false_available": 3,
+        "missed": 0,
+        "premature": 324,
+        "price_changed": 28,
+        "same": 8233
+      }
+    },
+    "BTCUSDT_2026-08-01": {
+      "median": {
+        "both_absent": 611,
+        "decisions": 8640,
+        "different": 25,
+        "false_available": 0,
+        "missed": 0,
+        "premature": 20,
+        "price_changed": 3,
+        "same": 8004
+      },
+      "p99": {
+        "both_absent": 611,
+        "decisions": 8640,
+        "different": 198,
+        "false_available": 0,
+        "missed": 10,
+        "premature": 3,
+        "price_changed": 3,
+        "same": 7821
+      },
+      "zero": {
+        "both_absent": 603,
+        "decisions": 8640,
+        "different": 249,
+        "false_available": 8,
+        "missed": 0,
+        "premature": 257,
+        "price_changed": 7,
+        "same": 7780
+      }
+    },
+    "ETHUSDT_2026-06-01": {
+      "median": {
+        "both_absent": 80,
+        "decisions": 8640,
+        "different": 295,
+        "false_available": 0,
+        "missed": 1,
+        "premature": 35,
+        "price_changed": 22,
+        "same": 8264
+      },
+      "p99": {
+        "both_absent": 80,
+        "decisions": 8640,
+        "different": 1297,
+        "false_available": 0,
+        "missed": 7,
+        "premature": 21,
+        "price_changed": 50,
+        "same": 7256
+      },
+      "zero": {
+        "both_absent": 80,
+        "decisions": 8640,
+        "different": 265,
+        "false_available": 0,
+        "missed": 0,
+        "premature": 265,
+        "price_changed": 32,
+        "same": 8295
+      }
+    },
+    "ETHUSDT_2026-07-01": {
+      "median": {
+        "both_absent": 60,
+        "decisions": 8640,
+        "different": 171,
+        "false_available": 2,
+        "missed": 0,
+        "premature": 77,
+        "price_changed": 14,
+        "same": 8407
+      },
+      "p99": {
+        "both_absent": 60,
+        "decisions": 8640,
+        "different": 997,
+        "false_available": 2,
+        "missed": 2,
+        "premature": 50,
+        "price_changed": 51,
+        "same": 7579
+      },
+      "zero": {
+        "both_absent": 60,
+        "decisions": 8640,
+        "different": 401,
+        "false_available": 2,
+        "missed": 0,
+        "premature": 403,
+        "price_changed": 38,
+        "same": 8177
+      }
+    },
+    "ETHUSDT_2026-08-01": {
+      "median": {
+        "both_absent": 449,
+        "decisions": 8640,
+        "different": 75,
+        "false_available": 1,
+        "missed": 0,
+        "premature": 4,
+        "price_changed": 4,
+        "same": 8115
+      },
+      "p99": {
+        "both_absent": 449,
+        "decisions": 8640,
+        "different": 599,
+        "false_available": 1,
+        "missed": 22,
+        "premature": 3,
+        "price_changed": 9,
+        "same": 7569
+      },
+      "zero": {
+        "both_absent": 437,
+        "decisions": 8640,
+        "different": 270,
+        "false_available": 13,
+        "missed": 0,
+        "premature": 283,
+        "price_changed": 6,
+        "same": 7920
+      }
+    }
+  },
+  "lag_us": {
+    "BTCUSDT": {
+      "median": 2614,
+      "p99": 5808,
+      "zero": 0
+    },
+    "ETHUSDT": {
+      "median": 2578,
+      "p99": 7537,
+      "zero": 0
+    }
+  },
+  "pooled": {
+    "median": {
+      "both_absent": 1384,
+      "decisions": 51840,
+      "different": 795,
+      "false_available": 6,
+      "missed": 3,
+      "premature": 241,
+      "price_changed": 76,
+      "same": 49652
+    },
+    "p99": {
+      "both_absent": 1384,
+      "decisions": 51840,
+      "different": 4412,
+      "false_available": 6,
+      "missed": 51,
+      "premature": 160,
+      "price_changed": 166,
+      "same": 45987
+    },
+    "zero": {
+      "both_absent": 1363,
+      "decisions": 51840,
+      "different": 2035,
+      "false_available": 27,
+      "missed": 0,
+      "premature": 2062,
+      "price_changed": 141,
+      "same": 48415
+    }
+  },
+  "source": {
+    "auto/visibility.py": "0dd48eca7cac9cdb8c5a833fd156c8f497e02a21f4b1ed68410d0b958e2fa5bd",
+    "availability/PROTOCOL.md": "5a5c779f3aa73651e302f9824ec3d380644d69f9cba7fde5d401488faa31f5d5",
+    "availability/evaluate.py": "e1baf576bea502ef099a85afe26c4bcf436d792b0eb17703b0cc0118f1f312d1",
+    "receipt/evaluate.py": "7408212c9d12689f731e88d012d8ae40822061cad4e3492f200d2b302385a1e4",
+    "receipt/files.sha256": "a260b928599b6a7124c4819bd4b14beb940415010b132dac5872f728ddce28cf"
+  }
+}

@@ -36,6 +36,10 @@ def main():
         "sources": sources,
         "review-code": omissions,
     }
+    if len(sys.argv) > 1 and sys.argv[1] == "visibility":
+        from . import visibility
+
+        light["visibility"] = visibility
     if len(sys.argv) > 1 and sys.argv[1] == "frontier":
         from . import frontier
 
@@ -116,6 +120,7 @@ def main():
         seasonal,
         synthesis,
         timecheck,
+        visibility,
     )
 
     actions = dict(
@@ -130,6 +135,7 @@ def main():
         frontier=frontier,
         friction=friction,
         clocks=clock_review,
+        visibility=visibility,
         graph=knowledge,
         memory=memory,
         mix=mix,
