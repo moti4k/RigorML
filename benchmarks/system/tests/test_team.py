@@ -35,14 +35,14 @@ class TeamTests(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name) / "run"
         self.card = team.parse(EXAMPLE)
-        self.spec = team.prepare(self.card, profile="team", tokens=60000)
+        self.spec = team.prepare(self.card, profile="team", tokens=180000)
 
     def cli(self, *args):
         p = argparse.ArgumentParser()
         team.bind(p.add_subparsers())
         out = StringIO()
         with redirect_stdout(out):
-            team.main(p.parse_args(["team", str(EXAMPLE), "--tokens", "60000", *args]))
+            team.main(p.parse_args(["team", str(EXAMPLE), "--tokens", "180000", *args]))
         return json.loads(out.getvalue())
 
     def test_local_by_default(self):
@@ -55,7 +55,7 @@ class TeamTests(unittest.TestCase):
             host.assert_not_called()
 
     def test_high_effort_not_downgraded(self):
-        spec = team.prepare(self.card, profile="team", reasoning="high", tokens=11000)
+        spec = team.prepare(self.card, profile="team", reasoning="high", tokens=27000)
         self.assertEqual(spec["profile"], "quick")
         self.assertEqual(spec["settings"]["solver"]["reasoning"], "high")
         self.assertTrue(spec["reasons"])
@@ -63,7 +63,7 @@ class TeamTests(unittest.TestCase):
             team.prepare(self.card, tokens=50)
 
     def test_preserve_critique_before_dropping_to_solo(self):
-        spec = team.prepare(self.card, tokens=32000)
+        spec = team.prepare(self.card, tokens=95000)
         self.assertEqual(spec["waves"], [["solver"], ["critic"], ["lead"]])
         self.assertTrue(any("Notes withheld" in msg for msg in spec["reasons"]))
         for role in spec["settings"]:
@@ -75,27 +75,29 @@ class TeamTests(unittest.TestCase):
     def test_effort_overrides_and_independent_packets(self):
         self.card["roles"] = dict(lead=dict(model="preferred", reasoning="high"))
         s = team.prepare(
-            self.card | dict(signals=["stalled"]), tokens=90000, model="inherited"
+            self.card | dict(signals=["stalled"]), tokens=175000, model="inherited"
         )
         self.assertEqual(s["profile"], "team")
         self.assertEqual(s["settings"]["lead"]["model"], "preferred")
         self.assertEqual(
-            s["settings"]["reader"], dict(model="inherited", reasoning="low")
+            s["settings"]["reader"], dict(model="inherited", reasoning="medium")
         )
         for role in ("solver", "specialist"):
             r = team.request(s, role, {"reader": {"secret": "no"}})
             self.assertEqual(set(r["packet"]), {"task"})
-        s = team.prepare(self.card | dict(signals=["routine"], notes=[]), tokens=90000)
-        self.assertEqual(s["settings"], {"solver": dict(model=None, reasoning="low")})
+        s = team.prepare(self.card | dict(signals=["routine"], notes=[]), tokens=175000)
+        self.assertEqual(
+            s["settings"], {"solver": dict(model=None, reasoning="medium")}
+        )
 
     def test_blind_exclusions(self):
         self.card["mode"] = "blind"
         with self.assertRaisesRegex(ValueError, "Blind"):
-            team.prepare(self.card, tokens=60000)
+            team.prepare(self.card, tokens=180000)
         self.card["notes"] = []
         with self.assertRaisesRegex(ValueError, "Blind"):
-            team.prepare(self.card, tokens=60000, study={"metric": "rmse"})
-        s = team.prepare(self.card, profile="team", tokens=60000)
+            team.prepare(self.card, tokens=180000, study={"metric": "rmse"})
+        s = team.prepare(self.card, profile="team", tokens=180000)
         self.assertNotIn("reader", s["settings"])
         for role in s["settings"]:
             self.assertIn(
@@ -106,7 +108,7 @@ class TeamTests(unittest.TestCase):
         card = self.card
         card["notes"] *= 2
         card["observations"] *= 2
-        self.assertEqual(team.prepare(card, profile="team", tokens=60000), self.spec)
+        self.assertEqual(team.prepare(card, profile="team", tokens=180000), self.spec)
         for option in (
             dict(roles={"new": {}}),
             dict(roles={"lead": {"model": ""}}),
@@ -114,10 +116,10 @@ class TeamTests(unittest.TestCase):
             dict(raw_transcript="never"),
         ):
             with self.assertRaises(ValueError):
-                team.prepare(card | option, tokens=60000)
+                team.prepare(card | option, tokens=180000)
         card["notes"][1] = card["notes"][1] | dict(limit="conflict")
         with self.assertRaises(ValueError):
-            team.prepare(card, tokens=60000)
+            team.prepare(card, tokens=180000)
 
     def test_two_parallel_branches_and_serial_decision(self):
         seen = {}
@@ -134,7 +136,7 @@ class TeamTests(unittest.TestCase):
         self.assertEqual(r["state"], "complete")
         self.assertEqual(r["known_tokens"], 3500)
         self.assertEqual(r["known_usage"]["reasoning_output_tokens"], 450)
-        self.assertEqual(r["remaining"], 46500)
+        self.assertEqual(r["remaining"], 146500)
         self.assertEqual(
             set(seen["critic"]["unverified_proposals"]),
             {"specialist", "reader", "solver"},
@@ -182,12 +184,12 @@ class TeamTests(unittest.TestCase):
     def test_observed_excess_pauses(self):
         def expensive(req, timeout):
             ans, cost = record(req, timeout)
-            cost["usage"][0]["input_tokens"] = 23000
+            cost["usage"][0]["input_tokens"] = 90000
             return ans, cost
 
         state = team.execute(self.spec, self.root, runner=expensive)
         self.assertEqual(state["state"], "paused")
-        self.assertEqual(state["known_tokens"], 23200)
+        self.assertEqual(state["known_tokens"], 90200)
         self.assertEqual(list(state["history"]), ["solver"])
         self.assertGreater(state["needed"], state["remaining"])
         self.assertEqual(
@@ -197,7 +199,7 @@ class TeamTests(unittest.TestCase):
     def test_bad_output_still_charged(self):
         def verbose(req, timeout):
             ans, cost = record(req, timeout)
-            ans["decision"] = "x" * 2000
+            ans["decision"] = "  "
             return ans, cost
 
         r = team.execute(self.spec, self.root, runner=verbose)
@@ -218,7 +220,7 @@ class TeamTests(unittest.TestCase):
             team.execute(self.spec, self.root, runner=rest)["state"], "complete"
         )
         with self.assertRaisesRegex(ValueError, "Changed plan"):
-            team.execute(self.spec | dict(tokens=90000), self.root, runner=record)
+            team.execute(self.spec | dict(tokens=175000), self.root, runner=record)
 
     def test_unresolved_reservation_and_lock(self):
         def interrupted(*a):
@@ -258,8 +260,8 @@ class TeamTests(unittest.TestCase):
         self.assertNotIn("secret", team.compact(item))
         self.assertEqual(item["rows"], 6)
         with self.assertRaises(ValueError):
-            team.prepare(self.card, tokens=64000, study=item)
-        s = team.prepare(self.card | dict(metric="log_loss"), tokens=64000, study=item)
+            team.prepare(self.card, tokens=180000, study=item)
+        s = team.prepare(self.card | dict(metric="log_loss"), tokens=180000, study=item)
         self.assertEqual(s["signals"], ["conflict", "fragile"])
         for change in (
             {"wins": 2, "losses": 1},
@@ -276,7 +278,7 @@ class TeamTests(unittest.TestCase):
         def fake(cmd, **kwargs):
             self.assertIn("--no-subagents", cmd)
             self.assertNotIn("--ignore-rules", cmd)
-            self.assertIn('model_reasoning_effort="medium"', cmd)
+            self.assertIn('model_reasoning_effort="high"', cmd)
             answer, cost = record(dict(role="solver"), 240)
             Path(cmd[cmd.index("--output-last-message") + 1]).write_text(
                 json.dumps(answer)

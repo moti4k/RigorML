@@ -174,16 +174,58 @@ def fit(run, days, arm, cut, deploy=False):
     return result
 
 
+def panel_seconds(run, arm):
+    """Estimate remaining work from completed folds and immutable block receipts."""
+    count = BLOCKS[arm.split("-")[0]]
+    times = []
+    left = 0
+    for cut in FOLDS:
+        key = f"{arm}/{cut}"
+        parts = [run.completed.get(f"{key}/block-{i}") for i in range(count)]
+        if key in run.completed:
+            times.append(sum(v["value"]["seconds"] for v in parts))
+        else:
+            left += sum(v is None for v in parts)
+    # Reserve one timing spread for scheduling jitter. A fixed markup on
+    # every remaining fold can suppress slow but consistent competitors.
+    if not times or not left:
+        return 0.0
+    return max(times) * left / count + (max(times) - min(times))
+
+
 def compare(run, days, arms):
-    scores = {a: [] for a in arms}
-    order = list(arms)
-    for i, cut in enumerate(FOLDS):
-        if i == 2:
-            order.sort(key=lambda a: np.mean(scores[a]))
-        for arm in order:
-            row = fit(run, days, arm, cut)
-            scores[arm].append(row["mse"])
-    return sorted(arms, key=lambda a: np.mean(scores[a]))
+    # A complete control is necessary for any delivery. For the other arms,
+    # measure two matched cuts before reserving time for all remaining cuts.
+    if CONTROL in arms:
+        for cut in FOLDS:
+            fit(run, days, CONTROL, cut)
+    pilots = {arm: [] for arm in arms}
+    for cut in FOLDS[:2]:
+        for arm in arms:
+            pilots[arm].append(fit(run, days, arm, cut)["mse"])
+    finished = {}
+    for arm in sorted(arms, key=lambda a: np.mean(pilots[a])):
+        scores = pilots[arm].copy()
+        for cut in FOLDS[2:]:
+            if f"{arm}/{cut}" not in run.completed:
+                seconds = panel_seconds(run, arm)
+                if seconds >= run.remaining():
+                    print(
+                        json.dumps(
+                            dict(
+                                deferred=arm,
+                                remaining_folds=len(FOLDS) - len(scores),
+                                estimate=seconds,
+                                seconds_left=run.remaining(),
+                            )
+                        ),
+                        flush=True,
+                    )
+                    break
+            scores.append(fit(run, days, arm, cut)["mse"])
+        else:
+            finished[arm] = float(np.mean(scores))
+    return sorted(finished, key=finished.get)
 
 
 def selection(run):
@@ -211,12 +253,15 @@ def selection(run):
 
 def search(run, days):
     base = compare(run, days, ["boost-" + v + "-14" for v in quote_flow.VIEWS])
+    if len(base) < 2:
+        return
     best, second = [a.split("-")[1] for a in base[:2]]
     # Give every model family the same strongest representation before specializing.
     compare(run, days, [f"extra-{best}-14", f"forest-{best}-14", f"boost-{best}-28"])
     current = selection(run)["means"]
     families = sorted(
-        ("boost", "extra", "forest"), key=lambda m: current[f"{m}-{best}-14"]
+        (m for m in BLOCKS if f"{m}-{best}-14" in current),
+        key=lambda m: current[f"{m}-{best}-14"],
     )
     for width, view in [(7, best), (14, second), (28, best)]:
         pool = [
