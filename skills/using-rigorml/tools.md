@@ -36,3 +36,5 @@ For a costly ensemble, [refit the weights without each contributor](../../OPEN.m
 | Estimate available resources, running jobs and queue order | [Studio](../../STUDIO.md) |
 
 Check the [adapter](../../GUIDE.md#choose-an-adapter) and `python -m rigorml doctor` for a bundled run. For an unsupported task, use the relevant evaluation unit and interface. For example, isolate families of documents, split forecasts by issue time, or hold out complete queries for ranking. Use the cheapest decisive test when the budget is tight.
+
+For a classification handoff, [check the prediction file and replay the rollback](../../OPEN.md#check-classification-files-and-roll-back-locally). Retain IDs and exact class order. Require the original receipt for a rollback. A local file check cannot authorize submission or deployment.

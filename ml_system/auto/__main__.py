@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from ..arena.budget import flags
-from . import scout, stages, team, watch
+from . import export_check, scout, stages, team, watch
 from . import allocate, autopilot, brief, continuation, fidelity, horizon, horizon_review, identity, launch, meter, omissions, sources, time_report, tracker
 
 
@@ -16,6 +16,7 @@ def main():
     light = {
         "scout": scout,
         "team": team,
+        "check-probabilities": export_check,
         "watch": watch,
         "checkpoints": stages,
         "unattended": autopilot,

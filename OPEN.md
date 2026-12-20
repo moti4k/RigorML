@@ -167,3 +167,32 @@ vectors. Exceeding tolerance or changing the winning class returns exit
 code 1. Keep file receipts and code versions independently. The check
 detects disagreement but cannot prove who trained a model. Small changes
 in average loss can hide large changes in individual predictions.
+
+## Check classification files and roll back locally
+
+Check a probability CSV against the sample file before any submission. Only use this for one probability or a mutually exclusive class distribution. The command keeps IDs as text, checks their order and uniqueness, verifies headers and row counts, and requires finite probabilities in [0, 1]. Multiple probabilities must add to one within 0.000001. A receipt covers the exact bytes of both files and the alignment rule. Keep it outside the working folder.
+
+For example, the [historical Leaf export](benchmarks/system/LAB-EXAMS.md) uses one ID and 99 probability columns. With the permitted public CSVs in a separate directory, run the following from the checkout. Use a fresh destination.
+
+```bash
+python -m benchmarks.system.lab_leaf "$public" "$dest" --seed 41
+python -m rigorml auto check-probabilities "$dest/submission.csv" \
+  "$public/sample_submission.csv" --id id
+```
+
+For the [local production example](benchmarks/system/ARENA.md), keep the incumbent as well as the selected predictions. After the walkthrough, reproduce the incumbent in a new file and check it against the original receipt.
+
+```bash
+python -m rigorml lab arena predict "$work/run" "$work/train.csv" "$work/query.csv" \
+  "$work/incumbent.csv" --expect "$key" --backup
+python -m rigorml auto check-probabilities "$work/incumbent.csv" "$work/query.csv" \
+  --columns p0 p1 > "$work/incumbent.json"
+python -m rigorml auto check-probabilities "$work/predictions.csv" "$work/query.csv" --columns p0 p1
+python -m rigorml lab arena predict "$work/run" "$work/train.csv" "$work/query.csv" \
+  "$work/restored.csv" --expect "$key" --backup
+previous=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["receipt"])' "$work/incumbent.json")
+python -m rigorml auto check-probabilities "$work/restored.csv" "$work/query.csv" \
+  --columns p0 p1 --expect "$previous"
+```
+
+With unkeyed predictions the checker can verify row count and subsequent byte identity only. Confirm the initial ordering and class meanings with the native predictor. Keep a stable key whenever possible. These commands create and verify files locally. Deployment, external submission, platform acceptance and real-world performance require separate checks.
