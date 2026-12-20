@@ -14,10 +14,11 @@ from sklearn.ensemble import (
 )
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import Ridge
-from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
+
+from ml_system.auto.group_folds import balanced, row_hash
 
 ENGINES = ("hist", "catboost", "lightgbm")
 
@@ -518,7 +519,7 @@ def _splits(x, folds, groups, time):
             groups = pd.util.hash_pandas_object(x, index=False)
         if len(groups) != len(x) or pd.isna(groups).any():
             raise ValueError("Invalid groups")
-        yield from GroupKFold(n_splits=folds).split(x, groups=groups)
+        yield from balanced(groups, folds)
 
 
 def _priors(labels, ticks, window):
@@ -678,6 +679,8 @@ def table(
             (
                 dict(
                     **rates,
+                    fit_sha256=row_hash(fit),
+                    valid_sha256=row_hash(valid),
                     train=len(fit),
                     rows=len(valid),
                     unseen=unknown,
@@ -694,9 +697,47 @@ def bind(cmds):
     p = cmds.add_parser("boost-study", help=__doc__)
     p.add_argument("data", type=Path)
     p.add_argument("card", type=Path)
+    p.add_argument(
+        "--match-splits",
+        type=Path,
+        help="Require a previous tabular report with the same CSV and exact train/validation rows before fitting.",
+    )
 
 
-def run(frame, card):
+def check_splits(reference, frame, card, keys, data_sha256):
+    """Compare every split up front, including the last one, before any fit."""
+    if (
+        not isinstance(reference, dict)
+        or not data_sha256
+        or reference.get("data_sha256") != data_sha256
+    ):
+        raise ValueError("Reference CSV digest differs")
+    prior = reference.get("card")
+    if not isinstance(prior, dict) or any(
+        prior.get(name) != card.get(name)
+        for name in ("target", "task", "groups", "time")
+    ):
+        raise ValueError("Reference task or split key differs")
+    count = card.get("folds", 4)
+    rows = reference.get("folds")
+    if not isinstance(rows, list) or len(rows) != count:
+        raise ValueError("Reference fold count differs")
+    x = frame[list(card["features"])].reset_index(drop=True)
+    for i, (fit, valid) in enumerate(
+        _splits(x, count, keys.get("groups"), keys.get("time"))
+    ):
+        item = rows[i]
+        if (
+            not isinstance(item, dict)
+            or item.get("fit_sha256") != row_hash(fit)
+            or item.get("valid_sha256") != row_hash(valid)
+        ):
+            raise ValueError(
+                f"Different or missing training or validation row digest in fold {i}"
+            )
+
+
+def run(frame, card, *, reference=None, data_sha256=None):
     options = dict(card)
     kind = options.pop("task")
     target = options.pop("target")
@@ -712,6 +753,8 @@ def run(frame, card):
         raise ValueError("Invalid target or column names")
     with threadpool_limits(limits=1):
         if kind == "series":
+            if reference is not None:
+                raise ValueError("--match-splits requires a tabular report")
             clock = options.pop("time")
             seconds = options.pop("step_seconds")
             if clock == target or type(seconds) is not int or seconds < 1:
@@ -741,6 +784,8 @@ def run(frame, card):
                         and not pd.api.types.is_numeric_dtype(frame[key])
                         else frame[key]
                     )
+            if reference is not None:
+                check_splits(reference, frame, card, keys, data_sha256)
             result = table(
                 frame,
                 target=target,
@@ -768,7 +813,15 @@ def main(args):
     columns = {name: "string" for name in card.get("categorical", [])}
     if "groups" in card:
         columns[card["groups"]] = "string"
+    source = sha256(args.data.read_bytes()).hexdigest()
+    reference = None
+    if args.match_splits is not None:
+        reference = json.loads(args.match_splits.read_bytes())
+        if not isinstance(reference, dict):
+            raise ValueError("Expected a complete tabular report")
     frame = pd.read_csv(args.data, dtype=columns)
-    result = run(frame, card)
-    result["data_sha256"] = sha256(args.data.read_bytes()).hexdigest()
+    if sha256(args.data.read_bytes()).hexdigest() != source:
+        raise ValueError("Source changed during read")
+    result = run(frame, card, reference=reference, data_sha256=source)
+    result["data_sha256"] = source
     print(json.dumps(result, allow_nan=False, indent=2))

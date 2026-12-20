@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -11,6 +12,43 @@ class BoostStudy(unittest.TestCase):
     def setUp(self):
         scope = threadpool_limits(limits=1)
         self.addCleanup(scope.restore_original_limits)
+
+    def test_portable_group_allocation(self):
+        group = np.repeat(np.arange(100), 2)
+
+        def assignment(ids):
+            cuts = list(b.balanced(ids, 4))
+            seen = np.zeros(len(ids), dtype=int)
+            owner = {}
+            for i, (fit, valid) in enumerate(cuts):
+                self.assertEqual(len(valid), 50)
+                self.assertFalse(set(ids[fit]) & set(ids[valid]))
+                seen[valid] += 1
+                owner.update({k: i for k in ids[valid]})
+            self.assertTrue(np.all(seen == 1))
+            return owner
+
+        self.assertEqual(assignment(group), assignment(group[::-1]))
+        self.assertEqual(b.row_hash(group), b.row_hash(group.astype(">i4")))
+        with self.assertRaises(ValueError):
+            list(b.balanced(group, 101))
+
+    def test_preflight_even_for_last_fold_and_legacy_reports(self):
+        x = pd.DataFrame(dict(x=np.arange(128), y=np.arange(128) % 4))
+        card = dict(task="regression", features=["x"], target="y")
+        ref = dict(b.run(x, card), data_sha256="fixed")
+        b.check_splits(ref, x, card, {}, "fixed")
+        with patch.object(b, "table") as fit:
+            for field in ("fit_sha256", "valid_sha256"):
+                original = ref["folds"][-1].pop(field)
+                with self.assertRaisesRegex(ValueError, "fold 3"):
+                    b.run(x, card, reference=ref, data_sha256="fixed")
+                ref["folds"][-1][field] = original
+            with self.assertRaisesRegex(ValueError, "CSV"):
+                b.run(x, card, reference=ref, data_sha256="changed")
+            with self.assertRaisesRegex(ValueError, "fold 0"):
+                b.run(x.iloc[::-1], card, reference=ref, data_sha256="fixed")
+            fit.assert_not_called()
 
     def test_feature_clock_including_late_reports(self):
         y = np.arange(360, dtype=float)

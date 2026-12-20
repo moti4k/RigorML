@@ -104,7 +104,13 @@ The initial fit must contain all classes and the requested recent window. Numeri
 
 Read `comparisons` for wins, ties, losses and the pooled score change relative to the named control. Negative favors the method. If `omitted_change` crosses zero, dropping a block can reverse the decision. For series inspect `by_lead` and `missing`. For tables inspect `unseen` and `empty_fit`. The planner suggests this study for table and forecast cards without changing the project's evaluator.
 
+### Compare across machines
+
+For table tasks, save the first report and add `--match-splits first.json` to the next `boost-study` call. Before fitting it checks the ordered CSV digest, task, target, split keys and every training and validation row digest. A legacy report without digests cannot certify the split. [Why matching fold sizes was insufficient](reasoning/HARDWARE.md).
+
 ### Reproduce these development results
+
+The table above predates portable group tie breaking. For the historical implementation use [319a4ce](https://github.com/moti4k/RigorML/tree/319a4ce) in a separate checkout. Its group assignments can depend on the machine. The current grouped procedure can give different scores. Regenerate both sides of any new comparison together.
 
 Python 3.12, NumPy 2.5.5, pandas 2.3.3, scikit-learn 1.7.2. The optional engines were CatBoost 1.2.8 and LightGBM 4.6.0. Use the original UCI CSV exports from `https://archive.ics.uci.edu/static/public/{id}/data.csv` as `{id}.csv`. Check the input hashes in [boost.json](boost.json). The script reads only local files.
 
