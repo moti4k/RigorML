@@ -1,5 +1,7 @@
 # Run a local RigorML project
 
+[Plan an advisory team](TEAM.md) locally. Explicit `auto team --execute` sends role packets to Codex.
+
 [Compare boosting methods on a development CSV](benchmarks/system/auto/BOOST.md#run-on-your-data) and inspect how much each day or fold influences the decision.
 
 [Go beyond the catalog](benchmarks/system/auto/frontier/README.md) · [Generate features from model errors](benchmarks/system/auto/directions/README.md)

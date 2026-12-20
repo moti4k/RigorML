@@ -1,4 +1,4 @@
-"""Plan, run and replay a private research project. No hosted model or data service."""
+"""Plan, run and replay a private research project. Team execution requires explicit opt-in."""
 
 import argparse
 import json
@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from ..arena.budget import flags
-from . import scout, stages, watch
+from . import scout, stages, team, watch
 from . import allocate, autopilot, brief, continuation, fidelity, horizon, horizon_review, identity, launch, meter, omissions, sources, time_report, tracker
 
 
@@ -15,6 +15,7 @@ def main():
     cmds = cli.add_subparsers(dest="action", required=True)
     light = {
         "scout": scout,
+        "team": team,
         "watch": watch,
         "checkpoints": stages,
         "unattended": autopilot,

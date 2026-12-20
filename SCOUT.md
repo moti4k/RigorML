@@ -2,6 +2,8 @@
 
 [Русский](SCOUT.ru.md) · [Measured limits](benchmarks/system/auto/scout/README.md) · [Existing work](CONTINUE.md) · [Allocate time](ALLOCATION.md)
 
+[Plan roles and review the token allowance](TEAM.md) before dispatch. The scout itself starts no workers.
+
 In Codex, try “Use RigorML on this project. Preserve our best model. Find the largest reproducible failure, research competing explanations and test the strongest next change. Give me the predictions, the evidence and a rollback.” For a competition, supply its link. A signed-in browser and a local API client may have different access. Keep secrets out of the brief.
 
 ## One task, one budget

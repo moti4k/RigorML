@@ -1,0 +1,18 @@
+{
+  "goal": "Decide whether blending Ridge and boosted trees deserves a longer development trial.",
+  "purpose": "research",
+  "domain": "series",
+  "metric": "rmse",
+  "unit": "One 24-hour forecast, pooling errors across hours. Lower is better.",
+  "known_at": "At midnight only past counts are available.",
+  "constraints": "Keep the last period sealed. One CPU. No service flags from later in the day.",
+  "mode": "offline",
+  "observations": ["Some days have outages."],
+  "notes": [
+    {
+      "id": "https://otexts.com/fpp3/tscv.html",
+      "finding": "Roll the forecast origin forward and measure errors by horizon.",
+      "limit": "Overlapping training windows share observations."
+    }
+  ]
+}
