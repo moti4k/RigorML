@@ -1,5 +1,7 @@
 # RigorML benchmarks
 
+[Delayed observations and a second finalist](benchmarks/system/auto/decisions/FOLLOWUP.md) · Hourly refits across three series, paired continuation on 19 familiar training splits and a cross-host GRU checkpoint.
+
 [When to switch models](benchmarks/system/auto/decisions/README.md) · Delayed labels, 192 forecast origins and a rejected blending rule. Replay each decision from block scores.
 
 [Residual directions](benchmarks/system/auto/directions/README.md) · Two panels, 28 tasks. The initial advantage did not hold up consistently against matched alternatives. [Finding related terms](benchmarks/system/auto/frontier/README.md) measures title completion separately.

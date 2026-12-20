@@ -6,6 +6,8 @@ Use `auto horizon` when several methods have finished two meaningful checkpoints
 
 **Start with the validation leader and a challenger.** When time allows, test an additional method that is still learning. Keep the saved incumbent. Preserve the original ranking in a comparison log and use a later untouched test for the final verdict. Under tight limits, first check whether the next training block can finish. Skip historical advice on blind tasks, incompatible data, incomplete histories or an interrupted warm-up.
 
+[Choosing a second finalist](benchmarks/system/auto/decisions/FOLLOWUP.md) tests whether the strongest historical partner for the current leader deserves one more slot. The result depends on the pilot length.
+
 ## Try it without training
 
 The example uses development scores only. It simulates a decision after 64 updates, with the 256- and 1,024-step outcomes in a separate file. Run from a checkout with standard Python.

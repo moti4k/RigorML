@@ -101,7 +101,7 @@ def predict(engine, train, y, test, *, classification=False, categorical=(), see
     return model.predict(test)
 
 
-def _rows(y, origins, period, cycle, horizon, delay):
+def _rows(y, origins, period, cycle, horizon, delay, *, lead_lags=False):
     """One training row per issue time and lead. No value at issue-delay or later."""
     lead = np.arange(horizon)
     ix = origins[:, None] + lead
@@ -137,7 +137,11 @@ def _rows(y, origins, period, cycle, horizon, delay):
     if np.any(~np.isfinite(base) & ~np.isfinite(fallback[:, None])):
         raise ValueError("No available seasonal or recent history at an origin")
     base = np.where(np.isfinite(base), base, fallback[:, None])
-    daily_skip = (horizon + delay - 1) // p + 1
+    # The latest legal daily match for lead j satisfies j - k*p < -delay.
+    # A shared k protects the last lead but may discard a whole day for others.
+    daily_skip = (
+        (lead + delay) // p + 1 if lead_lags else (horizon + delay - 1) // p + 1
+    )
     cols = [
         ix % p,
         (ix // p) % cycle,
@@ -157,8 +161,19 @@ def _rows(y, origins, period, cycle, horizon, delay):
     )
 
 
-def _design(history, *, period, cycle=7, horizon=None, delay=0):
+def _design(
+    history,
+    *,
+    period,
+    cycle=7,
+    horizon=None,
+    delay=0,
+    lead_lags=False,
+    partial_fit=False,
+):
     """Build the common fixed-origin design and strictly purged label indices."""
+    if type(lead_lags) is not bool or type(partial_fit) is not bool:
+        raise ValueError("Both clock options must be booleans")
     if horizon is None:
         horizon = period
     if (
@@ -179,15 +194,41 @@ def _design(history, *, period, cycle=7, horizon=None, delay=0):
     if n < warm + delay + period:
         raise ValueError("Need more history for seasonal anchors and training")
     origins = np.arange(n, warm - 1, -period)[::-1]
-    origins = np.r_[origins[origins + horizon <= n - delay], n]
-    x, ix, anchors = _rows(y, origins, period, cycle, horizon, delay)
+    cutoff = n - delay
+    required = 1 if partial_fit else horizon
+    origins = np.r_[origins[origins + required <= cutoff], n]
+    x, ix, anchors = _rows(
+        y, origins, period, cycle, horizon, delay, lead_lags=lead_lags
+    )
+    if partial_fit:
+        # Purge before any label lookup. The forecast rows are always kept.
+        keep = ix < cutoff
+        keep[-horizon:] = True
+        x, ix = x[keep], ix[keep]
+        anchors = {name: values[keep] for name, values in anchors.items()}
     return y, x, ix, anchors, horizon
 
 
-def forecast(history, *, period, cycle=7, horizon=None, delay=0, engines=("hist",)):
+def forecast(
+    history,
+    *,
+    period,
+    cycle=7,
+    horizon=None,
+    delay=0,
+    engines=("hist",),
+    lead_lags=False,
+    partial_fit=False,
+):
     """Predict an entire horizon from one prefix. Last delay values are unavailable."""
     y, x, ix, anchors, horizon = _design(
-        history, period=period, cycle=cycle, horizon=horizon, delay=delay
+        history,
+        period=period,
+        cycle=cycle,
+        horizon=horizon,
+        delay=delay,
+        lead_lags=lead_lags,
+        partial_fit=partial_fit,
     )
     labels = y[ix[:-horizon]]
     valid = np.isfinite(labels)
@@ -362,6 +403,8 @@ def series(
     stride=None,
     refresh=False,
     blend_delays=None,
+    lead_lags=False,
+    partial_fit=False,
     engines=("hist",),
 ):
     """Expanding windows. Rows within a forecast never update its predictors."""
@@ -396,6 +439,8 @@ def series(
             horizon=horizon,
             delay=delay,
             engines=engines,
+            lead_lags=lead_lags,
+            partial_fit=partial_fit,
         )
         weight = _blend(history, origin - delay)
         gap = out["hist"] - out["ridge"]

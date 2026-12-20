@@ -1,5 +1,7 @@
 # When should we switch models?
 
+[Follow-up](FOLLOWUP.md) · What changes when training observations arrive late, and when should we keep a slow starter?
+
 Start with a fixed winner and compare two ways to revisit it as labels arrive. Across four previously inspected development tasks the rolling window beat the fixed winner on three and lost on appliance energy. A separate change to the blending formula failed its prespecified test on all three time series. The default stays unchanged.
 
 [Run the replay](#replay-a-decision) · [Check a competing explanation](#which-part-of-the-blend-helped) · [Rebuild the study](#rebuild-from-existing-data)

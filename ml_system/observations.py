@@ -409,6 +409,25 @@ def comparisons():
                            title=f"Select on {memory} resolved blocks with {delay} extra blocks of feedback delay")
         if case == "frequent":
             continue
+        for hours in (1, 12):
+            for arm, description in (
+                ("lead", "Use the latest legal daily matches for each forecast lead"),
+                ("partial", "Fit on the already observed labels of a partially resolved training period"),
+                ("both", "Combine lead-specific daily matches and partial training labels"),
+            ):
+                variant = pair(
+                    f"auto/decisions/clocks/{case}.json",
+                    f"analysis/{hours}/arms",
+                    "control/linear_mean/refit", f"{arm}/linear_mean/refit", "rmse", False,
+                    sources, f"clock-{case}-{arm}-{hours}",
+                    "partial labels delayed reporting ragged edge hourly forecast demand per-lead daily lags "
+                    "задержка наблюдений суточные лаги прогноз горизонт частично доступные метки " + sources,
+                    f"{description} with a reporting delay of {hours} hour(s) on {sources}.",
+                    "Keep issue times, coverage and the equal Ridge and histogram blend fixed. Check each arm separately.",
+                    "56 days after eight pilot days. Previously inspected hourly data. Weekly anchors unchanged.",
+                )
+                yield dict(variant, comparison_group="clock-" + arm,
+                           title=f"{description} with {hours} h delay")
         for delay in (0, 4):
             for control, candidate in (
                 ("pooled", "pooled_clip"), ("equal", "equal_clip"),

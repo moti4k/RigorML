@@ -7,7 +7,7 @@ import sys
 
 from ..arena.budget import flags
 from . import export_check, scout, stages, team, watch
-from . import allocate, autopilot, brief, continuation, fidelity, horizon, horizon_review, identity, launch, meter, omissions, sources, time_report, tracker
+from . import allocate, autopilot, brief, challenger, continuation, fidelity, horizon, horizon_review, identity, lag_audit, launch, meter, omissions, sources, time_report, tracker
 
 
 def main():
@@ -25,6 +25,8 @@ def main():
         "allocate": allocate,
         "fidelity": fidelity,
         "horizon": horizon,
+        "challenger": challenger,
+        "delay-audit": lag_audit,
         "horizon-review": horizon_review,
         "launch": launch,
         "brief": brief,

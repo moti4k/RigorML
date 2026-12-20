@@ -4,6 +4,8 @@
 
 Use [stages](ml_system/auto/stages.py) with a trusted Python solver on a local Linux or macOS filesystem supporting hard links, advisory locks and directory sync. Keep the existing task, model and evaluator. Make each expensive unit restartable, for example a data shard, a validation fold or eight trees in an ensemble. Give an independent method enough training before comparing it. Use [the rolling example](examples/research/rolling_quotes.py) for a complete application.
 
+[Try an interrupted GRU](benchmarks/system/auto/decisions/FOLLOWUP.md) to verify training state, including the optimizer, sampler and hidden state in the middle of a sequence.
+
 ## Save a receipt before starting
 
 Choose a deadline including validation and delivery. Pin inputs, split, code, environment, methods and metric in the design. Keep the returned digest outside the run folder. The deadline starts at initialization, even if no worker is active.

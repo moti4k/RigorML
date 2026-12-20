@@ -4,6 +4,7 @@ Run checkout commands from the RigorML repository. Use absolute project paths an
 
 | Decision | Useful resource |
 | --- | --- |
+| Labels arrive late or a second model can finish | [Refit with the true clock or inspect a historical partner](../../benchmarks/system/auto/decisions/FOLLOWUP.md). Compare with the simplest viable control. Keep speculative choices reversible. |
 | Reconsider a model as delayed outcomes arrive | [Replay the decision](../../benchmarks/system/auto/decisions/README.md) on ordered development blocks. Preserve the fixed leader and an equal blend. |
 | Review a paper or implementation | [ml-research](../ml-research/SKILL.md) and [paper comparisons](../../benchmarks/system/PAPERS.md) |
 | Compare competing approaches with permitted access | [ml-competition](../ml-competition/SKILL.md) and [solution paths](../../benchmarks/campaign/SOLUTIONS.md) |
