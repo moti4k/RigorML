@@ -68,6 +68,10 @@ def records(exclude=(), *, historical_competitions=False):
     keys = exclusion_keys(exclude)
     blocked = set(keys)
     for r in allowed_rows(keys):
+        # Repeated lag and ablation contrasts share fits. They belong in the
+        # evidence graph, not in the queue as independent proposals.
+        if r.get("comparison_group"):
+            continue
         # Author comparisons have their own normalized representation below.
         if r["id"].startswith("claim:"):
             continue

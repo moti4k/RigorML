@@ -10,6 +10,24 @@ class MeasuredAllocation(unittest.TestCase):
         path = Path(allocation.__file__).with_name("hardware.json")
         self.data = json.loads(path.read_bytes())
 
+    def test_tight_budgets_and_observed_costs(self):
+        compare = allocation.constrained(self.data)
+        self.assertEqual(list(compare), [2, 4, 6, 10])
+        self.assertGreater(
+            compare[6]["portfolio"]["sum_of_gains"], compare[6]["rate"]["sum_of_gains"]
+        )
+        for budget, policies in compare.items():
+            for route in policies.values():
+                self.assertLessEqual(route["seconds"], budget)
+        self.data["confirmation"]["remote-extra"]["measurements"][0]["rmse"] = 20
+        after = allocation.constrained(self.data)
+        self.assertEqual(
+            compare[6]["portfolio"]["routes"], after[6]["portfolio"]["routes"]
+        )
+        self.assertLess(
+            after[6]["portfolio"]["sum_of_gains"], after[6]["rate"]["sum_of_gains"]
+        )
+
     def test_exact_pilot_decision(self):
         result = allocation.audit(self.data)
         self.assertEqual(

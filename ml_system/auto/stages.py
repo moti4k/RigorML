@@ -218,9 +218,26 @@ class Run:
         return json.loads(encode(value))
 
     def report(self):
+        # Use a single wall clock and freeze the entire report on close. A
+        # pending attempt is not included in any completed attempt category.
+        now = self.last if self.phase == "closed" else time.time()
+        if now < self.last:
+            raise ValueError("Clock rollback")
+        cutoff = self.job["until"] - self.job["reserve"]
         durations = {"done": 0.0, "interrupted": 0.0, "failed": 0.0}
+        failures = {}
+        late = 0.0
         for a, b in zip(self.events[::2], self.events[1::2]):
             durations[b["type"]] += b["time"] - a["time"]
+            if a["phase"] == "search":
+                late += max(0.0, b["time"] - max(a["time"], cutoff))
+            if b["type"] == "failed":
+                reason = b.get("reason", "unknown")
+                failures[reason] = failures.get(reason, 0) + 1
+        pending = now - self.pending["time"] if self.pending else 0.0
+        if self.pending and self.pending["phase"] == "search":
+            late += max(0.0, now - max(self.pending["time"], cutoff))
+        elapsed = now - self.job["start"]
         return dict(
             head=self.head,
             phase=self.phase,
@@ -230,12 +247,18 @@ class Run:
             events=len(self.events),
             start=self.job["start"],
             deadline=self.job["until"],
-            elapsed=(self.last if self.phase == "closed" else time.time())
-            - self.job["start"],
+            elapsed=elapsed,
             attempt_seconds=durations,
-            remaining=self.remaining("delivery"),
+            pending_seconds=pending,
+            outside_attempts_seconds=max(
+                0.0, elapsed - pending - sum(durations.values())
+            ),
+            failures=failures,
+            search_overrun_seconds=late,
+            search_remaining=max(0.0, cutoff - now) if self.phase == "search" else 0.0,
+            remaining=max(0.0, self.job["until"] - now),
             reserve=self.job["reserve"],
-            note="Interrupted intervals include downtime until recovery. Pending means uncommitted. Check the process separately.",
+            note="Wall seconds include downtime until recovery. Pending means uncommitted. Check the process separately. Closed runs report slack at completion.",
         )
 
 

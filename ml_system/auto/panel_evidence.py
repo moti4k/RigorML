@@ -148,6 +148,9 @@ def development(report, names, *, pilot_blocks=None):
 
 def risks(study):
     flags = set()
+    for rule in study.get("lag_comparison", {}).get("rules", {}).values():
+        if rule["reversal_vs_own"] or rule["reversal_vs_common"]:
+            flags.add("conflict")
     if study.get("pilot_replay", {}).get("stable_misses"):
         flags.add("shift")
     if "winner_changes" in study:

@@ -65,3 +65,19 @@ The rolling example now finishes the static control first. Each subsequent batch
 This is a time estimate, not a statistical rejection. It assumes similar work per block. Data growth or contention can break that assumption. A first pilot can still run long. Keep a supervisor for hard deadlines. Use the original checkout to resume a prior study.
 
 In a previous 24-hour run, two unfinished forest variants consumed 95.6% of the time spent in successful steps. At the final random forest fold the old schedule ran out of search time. Reordering the recorded durations left about 17,802 search seconds at the start of that fold, against an estimate of 10,679 seconds for the remaining work on that branch. The replay stops there because the original run has no completed score for that fold. This is a scheduling simulation. It does not show that the forest would have won.
+
+## Check what survives a lost connection
+
+A saved stage can resume once a worker starts again. Test process lifetime separately. In a short Linux drill, both a plain `nohup` launch and a new session via `setsid` lost the worker after SSH disconnected. Reopening the original run recovered the interrupted step and reused the completed baseline. A transient user service on that host survived the same disconnect. Each trial handled a deliberate GPU allocation refusal under a small per-process limit and verified the fallback calculation. No host memory exhaustion or reboot was involved.
+
+On a host with a running user manager, first try a harmless short job in a new private run directory. For example, on the host run the following and reconnect after 20 seconds to check the file. The temporary service exits on its own.
+
+```sh
+probe=$(mktemp -d)
+printf '%s\n' "$probe"
+systemd-run --user --collect --working-directory="$probe" /bin/sh -c 'sleep 15 && echo complete > result'
+```
+
+A user manager can itself stop after logout. Check the actual host, scheduler policy, environment and GPU access before relying on this method. Keep the saved receipt outside the working directory. Reopen using the original deadline and design. A surviving worker must keep ownership of its writer lock.
+
+In `run.report()`, wall time splits into completed, failed and interrupted attempts, a pending interval and time outside attempts. Interruptions include downtime until recovery. Search overrun overlaps those intervals and should never be added again. Failure counts are grouped by exception class. A closed report freezes the remaining slack at closure. For a reproducible local drill, run `python -m benchmarks.system.auto.decisions.recovery`. Its child process really exits while its 7- and 30-day clocks are simulated.

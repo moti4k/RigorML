@@ -649,6 +649,13 @@ def bind(cmds):
         metavar="N",
         help="Replay decisions at increasing development prefix lengths on one common suffix. Requires --panel.",
     )
+    cli.add_argument(
+        "--feedback-lags",
+        type=int,
+        nargs="+",
+        metavar="N",
+        help="Replay delayed model selection starting after the first --pilot-blocks length. Only ordered development data.",
+    )
     cli.add_argument("--parallel", type=int, choices=(1, 2, 3), default=1)
     cli.add_argument(
         "--timeout",
@@ -693,11 +700,22 @@ def main(a):
         raise ValueError("Use --evidence-only with a study")
     if a.pilot_blocks is not None and not a.panel:
         raise ValueError("--pilot-blocks requires --panel")
+    report = parse(a.study) if a.study else None
     study = (
-        panel_evidence.development(parse(a.study), a.panel, pilot_blocks=a.pilot_blocks)
+        panel_evidence.development(report, a.panel, pilot_blocks=a.pilot_blocks)
         if a.panel
-        else contrast(parse(a.study), *a.pair) if a.pair else None
+        else contrast(report, *a.pair) if a.pair else None
     )
+    if a.feedback_lags is not None:
+        if not a.pilot_blocks:
+            raise ValueError("--feedback-lags requires --pilot-blocks and --panel")
+        from .feedback import compare_lags, replay
+
+        # Use the same parsed object for all checks, even if a file changes.
+        study["feedback"] = replay(
+            report, a.panel, a.pilot_blocks[0], a.feedback_lags, detail=a.evidence_only
+        )
+        study["lag_comparison"] = compare_lags(study["feedback"])
     if a.evidence_only:
         if (
             card.get("mode", "offline") not in ("open", "offline")

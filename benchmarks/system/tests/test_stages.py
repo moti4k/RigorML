@@ -23,6 +23,16 @@ class StageTests(unittest.TestCase):
     def lock(self, **kwargs):
         return stages.writer(self.root, self.start, design=self.spec, **kwargs)
 
+    def test_accelerated_failure_calendar(self):
+        from benchmarks.system.auto.decisions.recovery import simulate
+
+        for n in (7, 30):
+            drill = simulate(n)
+            self.assertEqual(drill["actual_child_exit"], 47)
+            self.assertEqual(drill["baseline_invocations"], 1)
+            self.assertEqual(drill["result"]["committed"], n + 3)
+            self.assertEqual(drill["result"]["pending_seconds"], 0)
+
     def test_interruption_and_replay(self):
         with self.lock() as r:
             r.step("first", lambda: ({"score": 0.1}, b"first"))

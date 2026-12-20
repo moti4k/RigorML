@@ -1,5 +1,7 @@
 # RigorML benchmarks
 
+[When to switch models](benchmarks/system/auto/decisions/README.md) · Delayed labels, 192 forecast origins and a rejected blending rule. Replay each decision from block scores.
+
 [Residual directions](benchmarks/system/auto/directions/README.md) · Two panels, 28 tasks. The initial advantage did not hold up consistently against matched alternatives. [Finding related terms](benchmarks/system/auto/frontier/README.md) measures title completion separately.
 
 [Choose an evaluation](benchmarks/system/auto/PANELS.md) · [Refit classifiers in AMLB](benchmarks/system/auto/amlb_local/README.md) · [Replay 96,213 model-fold results](benchmarks/system/auto/tabular_replay/README.md)

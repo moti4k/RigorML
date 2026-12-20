@@ -18,6 +18,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
+from ml_system.auto.blend_history import weights as blend_weights
 from ml_system.auto.group_folds import balanced, row_hash
 
 ENGINES = ("hist", "catboost", "lightgbm")
@@ -300,6 +301,10 @@ def _report(blocks, classification=False):
         controls = [default]
         if name in ("linear_mean", "past_blend"):
             controls.append("ridge")
+        if name.startswith("blend_"):
+            controls.extend(
+                ("linear_mean", "blend_pooled_lag" + name.rsplit("lag", 1)[1])
+            )
         if name == "observed":
             controls.append("refit")
         if name == "catboost_onehot":
@@ -356,6 +361,7 @@ def series(
     folds=4,
     stride=None,
     refresh=False,
+    blend_delays=None,
     engines=("hist",),
 ):
     """Expanding windows. Rows within a forecast never update its predictors."""
@@ -371,6 +377,13 @@ def series(
         raise ValueError("Early update needs a full period and immediate labels")
     if refresh and np.any(y < 0):
         raise ValueError("Early update requires nonnegative demand")
+    if blend_delays is not None and (
+        not isinstance(blend_delays, (list, tuple))
+        or not blend_delays
+        or any(type(d) is not int or d < 0 for d in blend_delays)
+        or len(set(blend_delays)) != len(blend_delays)
+    ):
+        raise ValueError("Choose distinct nonnegative delays in blocks for the blend")
     updates = []
     history = []
     for j in reversed(range(folds)):
@@ -388,6 +401,13 @@ def series(
         gap = out["hist"] - out["ridge"]
         out["linear_mean"] = out["ridge"] + 0.5 * gap
         out["past_blend"] = out["ridge"] + weight * gap
+        extras = {}
+        for lag in blend_delays or ():
+            cutoff = origin - delay - lag * stride
+            for key, coefficient in blend_weights(history, cutoff).items():
+                name = f"blend_{key}_lag{lag}"
+                extras[name] = coefficient
+                out[name] = out["ridge"] + coefficient * gap
         actual = y[origin : origin + horizon]
         ok = np.isfinite(actual)
         if not ok.any() or np.isinf(actual).any():
@@ -420,6 +440,7 @@ def series(
                 dict(
                     origin=origin,
                     hist_weight=weight,
+                    **({"blend_weights": extras} if extras else {}),
                     available_before=origin - delay,
                     rows=int(ok.sum()),
                     missing=int((~ok).sum()),

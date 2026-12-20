@@ -49,7 +49,10 @@ _FAMILIES = (
     "insults detecting-insults-in-social-commentary",
     "cactus aerial-cactus-identification",
     "otto otto-recommender-system",
-    "bike-sharing-demand uci-bike-sharing capital-bikeshare",
+    "bike-sharing-demand uci-bike-sharing capital-bikeshare uci-275 long275",
+    "uci-560 long560 seoul-bike-sharing seoul-bike-sharing-demand",
+    "uci-374 long374 appliances appliances-energy-prediction",
+    "uci-222 bank-marketing frequent",
     "nlp-getting-started disaster-tweets",
     "magic magic-telescope",
     "leaf leaf-classification",
@@ -75,6 +78,9 @@ def exclusion_keys(exclude):
     values = (exclude,) if isinstance(exclude, str) else tuple(exclude)
     keys = {_key(value) for value in values}
     for value in values:
+        uci = re.search(r"archive\.ics\.uci\.edu/(?:dataset|static/public)/(\d+)(?:/|$)", value, re.I)
+        if uci:
+            keys.add("uci-" + uci[1])
         match = re.search(r"kaggle\.com/(?:c|competitions)/([^/?#]+)", value, re.I)
         if match:
             keys.discard(_key(value))

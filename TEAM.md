@@ -93,6 +93,10 @@ python -m rigorml auto team examples/auto/team.json --study long560.json \
 
 The suffix is exposed development data. Keep final scores separate. A unique leader that survives removing any single pilot block and then loses on the common suffix appears in `stable_misses`. The planner flags possible shift. Check coverage, known feature times and changes in operating conditions. Noise alone can also reverse a decision. A grouped fold order need not represent time.
 
+## Does switching models help when labels arrive late?
+
+For a complete time-ordered development panel add `--feedback-lags 0 1 4`. The first pilot length sets the decision date and rolling window. Only fully resolved blocks inform each choice. All policies start on the same block. Lags affect the selection decision alone. `--evidence-only` prints the full path offline. Advisory packets include retrospective summaries, so keep them away from a sealed evaluation. Use the [worked example](benchmarks/system/auto/decisions/README.md) to check where a rule breaks down.
+
 ## Run only with permission
 
 Pick one dispatcher. A host with [native subagents](https://developers.openai.com/codex/subagents) can take `--packet ROLE` for each first-wave role and handle review and metering itself. Alternatively use [Codex CLI](https://developers.openai.com/codex/noninteractive) with an authenticated account and support for the flags in the [adapter](ml_system/lab_agents.py). This uses separate ephemeral processes in temporary directories, requests read-only access, disables web search and nested delegation, and rejects unexpected tool events. Review what you send. These precautions do not establish isolation for confidential material.

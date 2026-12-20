@@ -50,10 +50,16 @@ def _fit(documents):
     return vectorizer, vectorizer.fit_transform(documents)
 
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=5)
 def _index(keys, archive=False):
     records = allowed_rows(keys)
-    if archive:
+    # Several paired variants of a single mechanism share vocabulary. Keep
+    # their frequencies out of the general index, even after excluding cases.
+    if archive == "decisions":
+        records = [r for r in records if r.get("comparison_group")]
+    elif not archive:
+        records = [r for r in records if not r.get("comparison_group")]
+    else:
         # Keep old snapshots reproducible after exclusions and before fitting IDF or SVD.
         extras = set(json.loads(Path(__file__).with_name("reading-v2.json").read_bytes())) if archive == "v2" else set()
         records = [r for r in records if r["id"] in extras or not r["id"].startswith(
@@ -117,6 +123,19 @@ def _ordered_pair(row, positions):
     return 0.0
 
 
+def _related_results(rows):
+    """Report reversals after source exclusions. Repeated delays share a task."""
+    grouped = {}
+    for row in rows:
+        key = row.get("comparison_group")
+        if key:
+            cases = grouped.setdefault(key, {})
+            sample = cases.setdefault(row["source"], dict(better=[], worse=[], tied=[]))
+            delta = row["delta"]
+            sample["better" if delta > 0 else "worse" if delta < 0 else "tied"].append(row["id"])
+    return grouped
+
+
 def _rank(text, profile, exclude, limit, hybrid, *, archive=False):
     if limit <= 0:
         return []
@@ -156,13 +175,16 @@ def _rank(text, profile, exclude, limit, hybrid, *, archive=False):
         overlap = available.intersection(row["requires"])
         weight = 1.15 if row["id"].startswith(("idea:", "trial:")) else 1.0
         value = float(score[i]) * weight * (1 + 0.08 * min(3, len(overlap)))
-        if value >= 0.085:
+        if value >= (0.15 if archive == "decisions" else 0.085):
             candidates.append((-value, row["id"], i))
 
+    related = _related_results(rows)
     hits, seen = [], set()
     for negative, _, i in sorted(candidates):
         row = rows[i]
         identities = {row["method"], " ".join(words(row["mechanism"]))}
+        if group := row.get("comparison_group"):
+            identities.add(group)
         if seen & identities:
             continue
         seen.update(identities)
@@ -170,6 +192,11 @@ def _rank(text, profile, exclude, limit, hybrid, *, archive=False):
                   if k not in ("terms", "references")}
         result.update(score=round(-negative, 6), missing=sorted(set(row["requires"]) - available),
                       channels={k: round(float(v[i]), 6) for k, v in channels.items()})
+        if group:
+            result["matched_evidence"] = {
+                source: {k: list(ids) for k, ids in cases.items()}
+                for source, cases in related[group].items()
+            }
         hits.append(result)
         if len(hits) >= limit:
             break
@@ -192,7 +219,7 @@ def complementary(text, *, profile=None, exclude=(), limit=5):
     """Retain the original shortlist even if new material shifts IDF or latent dimensions."""
     with threadpool_limits(limits=1):
         lanes = {}
-        for name, old in [("core", True), ("expanded", False), ("v2", "v2")]:
+        for name, old in [("core", True), ("expanded", False), ("v2", "v2"), ("decisions", "decisions")]:
             for rank, row in enumerate(_rank(text, profile, exclude, limit, True, archive=old), 1):
                 hit = lanes.setdefault(row["id"], dict(row, positions={}))
                 hit["positions"][name] = rank

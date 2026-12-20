@@ -1,0 +1,379 @@
+{
+  "scope": "Development diagnostics only. Freeze decisions before a fresh evaluation.",
+  "metric": "log_loss",
+  "card": {
+    "task": "classification",
+    "target": "y",
+    "features": [
+      "age",
+      "job",
+      "marital",
+      "education",
+      "default",
+      "balance",
+      "housing",
+      "loan",
+      "contact",
+      "day_of_week",
+      "month",
+      "campaign",
+      "pdays",
+      "previous",
+      "poutcome"
+    ],
+    "categorical": [
+      "job",
+      "marital",
+      "education",
+      "default",
+      "housing",
+      "loan",
+      "contact",
+      "month",
+      "poutcome"
+    ],
+    "folds": 16,
+    "engines": [
+      "hist",
+      "catboost",
+      "lightgbm"
+    ],
+    "time": "sequence",
+    "recent_ticks": 5652
+  },
+  "data_sha256": "94a5cb4b7d461dab12f7f6123723054911fbdd28d84a2c4ec92378af019be686",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "catboost": "1.2.8",
+    "lightgbm": "4.6.0"
+  },
+  "folds": [
+    {
+      "train": 22606,
+      "rows": 1413,
+      "scores": {
+        "native_mean": 0.13882895567696316,
+        "catboost": 0.14123179676909658,
+        "lightgbm": 0.1384957380750423,
+        "hist": 0.13796059140464773
+      }
+    },
+    {
+      "train": 24019,
+      "rows": 1413,
+      "scores": {
+        "native_mean": 0.30820336552866595,
+        "catboost": 0.3011227303205308,
+        "lightgbm": 0.3118079690246803,
+        "hist": 0.314931434087963
+      }
+    },
+    {
+      "train": 25432,
+      "rows": 1413,
+      "scores": {
+        "native_mean": 0.22844237951319157,
+        "catboost": 0.22706304794836898,
+        "lightgbm": 0.2309947365197019,
+        "hist": 0.23144756861857896
+      }
+    },
+    {
+      "train": 26845,
+      "rows": 1413,
+      "scores": {
+        "native_mean": 0.28582201193096257,
+        "catboost": 0.4304763977776861,
+        "lightgbm": 0.26276600182774895,
+        "hist": 0.2288309646402111
+      }
+    },
+    {
+      "train": 28258,
+      "rows": 1413,
+      "scores": {
+        "native_mean": 0.2081718273478733,
+        "catboost": 0.22656352894135173,
+        "lightgbm": 0.21792779487097144,
+        "hist": 0.21621685711327496
+      }
+    },
+    {
+      "train": 29671,
+      "rows": 1413,
+      "scores": {
+        "native_mean": 0.30107198099020305,
+        "catboost": 0.3012616976132175,
+        "lightgbm": 0.310208626448342,
+        "hist": 0.30551104305748816
+      }
+    },
+    {
+      "train": 31084,
+      "rows": 1413,
+      "scores": {
+        "native_mean": 0.6229602256121666,
+        "catboost": 0.6080573481552478,
+        "lightgbm": 0.6423611085794897,
+        "hist": 0.6639482510088272
+      }
+    },
+    {
+      "train": 32497,
+      "rows": 1413,
+      "scores": {
+        "native_mean": 0.3413737797918598,
+        "catboost": 0.3419241402981482,
+        "lightgbm": 0.37139858459756725,
+        "hist": 0.33566124685034315
+      }
+    },
+    {
+      "train": 33910,
+      "rows": 1413,
+      "scores": {
+        "native_mean": 0.4227445501171852,
+        "catboost": 0.4138106623560526,
+        "lightgbm": 0.43845802326273536,
+        "hist": 0.43737761672835934
+      }
+    },
+    {
+      "train": 35323,
+      "rows": 1413,
+      "scores": {
+        "native_mean": 0.21985919741627172,
+        "catboost": 0.2171764624040657,
+        "lightgbm": 0.22902036425308195,
+        "hist": 0.2193522296202886
+      }
+    },
+    {
+      "train": 36736,
+      "rows": 1413,
+      "scores": {
+        "native_mean": 0.29172337931742465,
+        "catboost": 0.2943526589061111,
+        "lightgbm": 0.2913726754569014,
+        "hist": 0.29205529281276527
+      }
+    },
+    {
+      "train": 38149,
+      "rows": 1413,
+      "scores": {
+        "native_mean": 0.3868570885047388,
+        "catboost": 0.3909630450567076,
+        "lightgbm": 0.38803204127005253,
+        "hist": 0.3860354062152261
+      }
+    },
+    {
+      "train": 39562,
+      "rows": 1413,
+      "scores": {
+        "native_mean": 0.8537575026461142,
+        "catboost": 0.8392277559162507,
+        "lightgbm": 0.8713535767717262,
+        "hist": 0.8713803130444401
+      }
+    },
+    {
+      "train": 40975,
+      "rows": 1412,
+      "scores": {
+        "native_mean": 0.7734245653153472,
+        "catboost": 0.7726557297977868,
+        "lightgbm": 0.7996519033061983,
+        "hist": 0.7906870640885726
+      }
+    },
+    {
+      "train": 42387,
+      "rows": 1412,
+      "scores": {
+        "native_mean": 0.830972693208532,
+        "catboost": 0.8445859544257368,
+        "lightgbm": 0.8309424042105961,
+        "hist": 0.8525721707643732
+      }
+    },
+    {
+      "train": 43799,
+      "rows": 1412,
+      "scores": {
+        "native_mean": 0.71708771815061,
+        "catboost": 0.732792013464841,
+        "lightgbm": 0.7254989066284198,
+        "hist": 0.7169830568045846
+      }
+    }
+  ],
+  "pooled": {
+    "native_mean": 0.43316112100829746,
+    "catboost": 0.44265885286998263,
+    "lightgbm": 0.4412224870536056,
+    "hist": 0.4375131020438594
+  },
+  "analysis": {
+    "task": "frequent",
+    "input_sha256": "94a5cb4b7d461dab12f7f6123723054911fbdd28d84a2c4ec92378af019be686",
+    "selection": {
+      "0": {
+        "extra_lag": 0,
+        "initially_resolved": 8,
+        "initial": "hist",
+        "wins_after_adjacent_pair_removal": {
+          "hist": 5,
+          "catboost": 2
+        },
+        "rules": {
+          "fixed": {
+            "score": 0.5707480690885247,
+            "change": 0.0,
+            "wins": 0,
+            "ties": 8,
+            "losses": 0,
+            "omitted_change": [
+              0.0,
+              0.0
+            ],
+            "switches": 0
+          },
+          "expanding": {
+            "score": 0.5638267372553242,
+            "change": -0.006921331833200539,
+            "wins": 4,
+            "ties": 1,
+            "losses": 3,
+            "omitted_change": [
+              -0.008027812310080984,
+              -0.004825514080104232
+            ],
+            "switches": 1
+          },
+          "rolling": {
+            "score": 0.5655770480191765,
+            "change": -0.005171021069348192,
+            "wins": 4,
+            "ties": 1,
+            "losses": 3,
+            "omitted_change": [
+              -0.008166645354331648,
+              -0.0013153464687067906
+            ],
+            "switches": 2
+          }
+        }
+      },
+      "1": {
+        "extra_lag": 1,
+        "initially_resolved": 7,
+        "initial": "native_mean",
+        "wins_after_adjacent_pair_removal": {
+          "hist": 4,
+          "catboost": 2
+        },
+        "rules": {
+          "fixed": {
+            "score": 0.5619971183612804,
+            "change": 0.0,
+            "wins": 0,
+            "ties": 8,
+            "losses": 0,
+            "omitted_change": [
+              0.0,
+              0.0
+            ],
+            "switches": 0
+          },
+          "expanding": {
+            "score": 0.5619337305641187,
+            "change": -6.338779716175136e-05,
+            "wins": 1,
+            "ties": 7,
+            "losses": 0,
+            "omitted_change": [
+              -7.244594414690386e-05,
+              0.0
+            ],
+            "switches": 2
+          },
+          "rolling": {
+            "score": 0.5655007418083973,
+            "change": 0.003503623447116855,
+            "wins": 2,
+            "ties": 4,
+            "losses": 2,
+            "omitted_change": [
+              0.001761551581775045,
+              0.0041136661266723
+            ],
+            "switches": 3
+          }
+        }
+      },
+      "4": {
+        "extra_lag": 4,
+        "initially_resolved": 4,
+        "initial": "hist",
+        "wins_after_adjacent_pair_removal": {
+          "hist": 2,
+          "catboost": 1
+        },
+        "rules": {
+          "fixed": {
+            "score": 0.5707480690885247,
+            "change": 0.0,
+            "wins": 0,
+            "ties": 8,
+            "losses": 0,
+            "omitted_change": [
+              0.0,
+              0.0
+            ],
+            "switches": 0
+          },
+          "expanding": {
+            "score": 0.5660082857347531,
+            "change": -0.004739783353771565,
+            "wins": 2,
+            "ties": 4,
+            "losses": 2,
+            "omitted_change": [
+              -0.005534519493937462,
+              -0.0023324733918621554
+            ],
+            "switches": 3
+          },
+          "rolling": {
+            "score": 0.5660082857347531,
+            "change": -0.004739783353771565,
+            "wins": 2,
+            "ties": 4,
+            "losses": 2,
+            "omitted_change": [
+              -0.005534519493937462,
+              -0.0023324733918621554
+            ],
+            "switches": 3
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "scope": "Development only. Lags affect score feedback to the selector alone. Omission holds the decision path fixed.",
+      "pilot": 8,
+      "base_lag": 0,
+      "blocks": 8,
+      "rows": 11301,
+      "missing": 0,
+      "hindsight": {
+        "method": "native_mean",
+        "score": 0.5619971183612804
+      }
+    }
+  }
+}

@@ -374,6 +374,60 @@ def comparisons():
             "14 tables, two seeds. Cost quotes supplied to all schedulers. No promotion over cheapest.",
         )
 
+    # Keep one local source per population. An exclusion must remove every
+    # derivative of that population before retrieval or ranking.
+    populations = {
+        "long275": "uci-275 bike-sharing-demand",
+        "long374": "uci-374 appliances",
+        "long560": "uci-560 seoul-bike-sharing",
+        "frequent": "uci-222 bank-marketing",
+    }
+    for case, sources in populations.items():
+        path = f"auto/decisions/{case}.json"
+        scope = (
+            "Eight ordered marketing blocks after eight pilot blocks. File order is a proxy for time."
+            if case == "frequent" else
+            "56 daily windows after eight pilot days. Point-in-time base forecasts stay fixed."
+        )
+        terms = (
+            "online selection feedback lag delayed labels model shift rolling window leader "
+            "выбор модели лидер скользящее окно задержка разметки метки меток смена режима "
+            "последовательная проверка дрейф обновление ранжирование " + sources
+        )
+        for delay in (0, 1, 4):
+            for policy in ("expanding", "rolling"):
+                memory = "all" if policy == "expanding" else "the latest eight"
+                item = pair(
+                    path, f"analysis/selection/{delay}/rules", "fixed/score", policy + "/score",
+                    "log_loss" if case == "frequent" else "rmse", False, sources,
+                    f"feedback-{case}-{policy}-{delay}", terms,
+                    f"Reconsider the pilot leader on {sources} using {memory} resolved blocks, withholding {delay} extra blocks.",
+                    "Freeze the same initial leader as control. Replay chronologically and count switches, losses and changes after dropping one evaluation block.",
+                    scope + " Selector delay alone changes. Reused development data.",
+                )
+                yield dict(item, comparison_group="feedback-" + policy,
+                           title=f"Select on {memory} resolved blocks with {delay} extra blocks of feedback delay")
+        if case == "frequent":
+            continue
+        for delay in (0, 4):
+            for control, candidate in (
+                ("pooled", "pooled_clip"), ("equal", "equal_clip"),
+                ("pooled_clip", "equal_clip"), ("half", "equal_clip"),
+            ):
+                item = pair(
+                    path, f"analysis/blend/{delay}", control, candidate, "rmse", False,
+                    sources, f"blend-{case}-{control}-{candidate}-{delay}",
+                    "forecast averaging convex projection least squares blend ensemble disagreement "
+                    "ансамбль веса прогнозов смешивание взвешивание прогнозирование расхождение "
+                    "усреднение моделей ограничение влияния выбросов " + sources,
+                    f"Compare {candidate} with {control} on {sources} at lag {delay}. Clip each period's optimal weight before combining. Equal gives each informative period one vote. Pooled weights by squared disagreement.",
+                    "Hold Ridge and histogram forecasts fixed. Compare against half and the historical blend with one neutral pseudo-period. Check incomplete days and zero disagreement.",
+                    scope + " Check against the equal blend before extending any historical gain.",
+                )
+
+                yield dict(item, comparison_group=f"projection-{control}-{candidate}",
+                           title=f"Test {candidate} against {control} with {delay} extra blocks of feedback delay")
+
     yield pair(
         "auto/receipt/results.json",
         "summary/means",
@@ -423,6 +477,7 @@ def extend(record):
             observed=[item["before"], item["after"]],
             higher_is_better=item["higher"],
             delta=item["delta"],
+            **({"comparison_group": item["comparison_group"]} if "comparison_group" in item else {}),
             **({"follow_up": follow} if follow else {}),
         )
     from .methods import cards

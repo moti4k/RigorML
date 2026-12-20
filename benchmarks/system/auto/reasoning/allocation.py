@@ -94,10 +94,58 @@ def audit(record):
     )
 
 
-if __name__ == "__main__":
-    print(
-        json.dumps(
-            audit(json.loads(Path(__file__).with_name("hardware.json").read_bytes())),
-            indent=2,
-        )
+def policies(offers, seconds):
+    """Choose routes from pilot estimates alone."""
+    cap = seconds * 1000
+
+    def greedy(rate):
+        def key(x):
+            benefit = x["utility"] / (x["seconds"] if rate else 1)
+            return (-benefit, x["seconds"], x["id"])
+
+        paths = {}
+        room = cap
+        for item in sorted(offers, key=key):
+            family = item["branch"]
+            if family not in paths and item["seconds"] <= room and item["utility"] > 0:
+                paths[family] = item["id"]
+                room -= item["seconds"]
+        return list(paths.values())
+
+    return dict(
+        portfolio=[x["id"] for x in select(offers, cap)],
+        largest=greedy(False),
+        rate=greedy(True),
     )
+
+
+def constrained(record):
+    offers, _ = plan(record["pilot"])
+    frozen = {budget: policies(offers, budget) for budget in (2, 4, 6, 10)}
+    audit(record)
+    later = record["confirmation"]
+
+    def result(ids):
+        cost = sum(later[key]["wall"] for key in ids)
+        gain = sum(
+            min(
+                100 * (1 - a["rmse"] / b["rmse"])
+                for a, b in zip(
+                    later[key]["measurements"],
+                    later[CONTROL]["measurements"],
+                    strict=True,
+                )
+            )
+            for key in ids
+        )
+        return dict(routes=ids, seconds=cost, sum_of_gains=gain)
+
+    return {
+        budget: {name: result(ids) for name, ids in choices.items()}
+        for budget, choices in frozen.items()
+    }
+
+
+if __name__ == "__main__":
+    data = json.loads(Path(__file__).with_name("hardware.json").read_bytes())
+    print(json.dumps(dict(**audit(data), constrained=constrained(data)), indent=2))

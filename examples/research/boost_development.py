@@ -27,7 +27,7 @@ STUDIES = (
 )
 
 
-def go(folder, key):
+def go(folder, key, *, blend_delays=None):
     frequent = key == "frequent"
     long = key.startswith("long")
     n = 2220 if frequent else int(key.removeprefix("long"))
@@ -66,6 +66,7 @@ def go(folder, key):
                 folds=64 if long else 8,
                 stride=24 if long else 216,
                 refresh=long,
+                **({"blend_delays": blend_delays} if blend_delays is not None else {}),
                 engines=["hist"] if long else kw["engines"],
             ),
         )
@@ -121,13 +122,16 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("studies", choices=STUDIES, nargs="+")
+    parser.add_argument("--blend-delays", type=int, nargs="+")
     args = parser.parse_args()
+    if args.blend_delays and any(not name.startswith("long") for name in args.studies):
+        parser.error("Use --blend-delays with long series only")
     args.output.mkdir(parents=True, exist_ok=True)
     for key in args.studies:
         dest = args.output / f"{key}.json"
         if dest.exists():
             raise FileExistsError(dest)
-        result = go(args.folder, key)
+        result = go(args.folder, key, blend_delays=args.blend_delays)
         with dest.open("x") as stream:
             json.dump(result, stream, allow_nan=False, indent=2)
         print(key, result["pooled"], flush=True)
