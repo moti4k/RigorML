@@ -1676,6 +1676,7 @@ footer {
 #plan [data-stage="active"] span {
   color: var(--blue);
 }
+#plan [data-stage="reframe"] span,
 #plan [data-stage="blocked"] span,
 #plan [data-stage="stale"] span {
   color: var(--gold);

@@ -524,11 +524,26 @@ function planDetails(p) {
     ["refuted", t("Refuted", "Опровергнуто")],
     ["revise", t("Plan updated", "План обновлён")],
   ]);
-  const areas = new Map();
+  labels.set("waiting", t("Waiting", "Ждут"));
+  labels.set("reframe", t("Revisit", "Сменить подход"));
+  const areas = new Map(),
+    counts = new Map();
+  // A paused check can also have prerequisites. Count it once and keep the dependencies on its row.
+  function stage(r) {
+    if (r.status === "passed" || r.status === "blocked") return r.status;
+    if (r.needs.length) return "waiting";
+    return r.reframe ? "reframe" : r.status;
+  }
   for (const task of p.tasks) {
     if (!areas.has(task.area)) areas.set(task.area, []);
     areas.get(task.area).push(task);
+    const key = stage(task);
+    counts.set(key, (counts.get(key) || 0) + 1);
   }
+  const summary = ["active", "open", "waiting", "blocked", "reframe", "stale"]
+    .filter((key) => counts.has(key))
+    .map((key) => `<span data-count="${key}">${labels.get(key)} · ${counts.get(key)}</span>`)
+    .join("　");
   const done = (rows) => rows.filter((r) => r.status === "passed").length,
     main = p.tasks.find((r) => r.id === p.focus),
     n = done(p.tasks),
@@ -543,13 +558,13 @@ function planDetails(p) {
       const selected = rows.includes(main);
       const list = rows
         .map((r) => {
-          const hint = r.reframe
-            ? t("Change the test", "Сменить проверку")
-            : r.needs.length
-              ? t("Needs ", "Ждёт ") + r.needs.join(", ")
-              : labels.get(r.status);
-          const state = r.reframe ? "blocked" : r.needs.length ? "waiting" : r.status;
-          return `<li data-stage="${esc(state)}"><b>${esc(r.id)}</b><div>${esc(r.check)}${r.attempts ? `<small>${t("Attempts", "Попытки")} · ${esc(r.attempts)} · ${dur(r.minutes)}</small>` : ""}</div><span>${esc(hint)}</span></li>`;
+          const state = stage(r);
+          const hint = state === "waiting" ? t("Needs ", "Ждёт ") + r.needs.join(", ") : labels.get(state);
+          const extra =
+            state === "blocked" && r.needs.length
+              ? `<small>${t("Needs ", "Ждёт ")}${esc(r.needs.join(", "))}</small>`
+              : "";
+          return `<li data-stage="${esc(state)}"><b>${esc(r.id)}</b><div>${esc(r.check)}${r.attempts ? `<small>${t("Attempts", "Попытки")} · ${esc(r.attempts)} · ${dur(r.minutes)}</small>` : ""}${extra}</div><span>${esc(hint)}</span></li>`;
         })
         .join("");
       return `<details id="area-${i}" ${selected || areas.size < 4 ? "open" : ""}><summary data-focus="area-${i}"><span>${esc(area)}</span>${bar(rows)}<b>${done(rows)} / ${rows.length}</b></summary><ul>${list}</ul></details>`;
@@ -570,7 +585,7 @@ function planDetails(p) {
   </article>
   <div class="lead">
    <article class="pad milestones"><h2>${t("Checks by area", "Проверки по направлениям")} <em>v${esc(p.revision)}</em></h2>
-   <p>${t("Waiting", "Ждут")} · ${esc(p.waiting)}　${t("Blocked", "Заблокировано")} · ${p.tasks.filter((r) => r.status === "blocked").length}　${t("Revisit", "Сменить подход")} · ${esc(p.reframe)}</p>${groups}</article>
+   ${summary ? `<p>${summary}</p>` : ""}${groups}</article>
    <article class="pad ledger"><h2>${t("Recent trials and revisions", "Опыты и версии")}</h2>
     <ul>${recent || `<li>${t("No trials recorded yet", "Опытов пока нет")}</li>`}</ul>
     <small>${t("Events", "События")} · ${esc(p.events)}　${esc(p.receipt)}</small>

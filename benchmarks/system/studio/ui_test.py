@@ -84,12 +84,27 @@ def check(page, base, out, width, offline, *, require_queue=False):
     nav("Project plan")
     expect(page.locator("#plan h2").first).to_contain_text("Test whether downside")
     expect(page.locator("#plan li[data-stage=blocked]")).to_have_count(1)
+    # A blocked check can have prerequisites of its own. Preserve their IDs without
+    # counting that row twice. Exercise this on a detached copy of the demo plan.
+    if width == 1440:
+        details = page.evaluate("""() => {
+            const p = structuredClone(state.plan);
+            p.tasks.find(r => r.status === "blocked").needs = ["03"];
+            p.tasks.find(r => r.status === "active").reframe = true;
+            const root = document.createElement("section");
+            root.innerHTML = planDetails(p);
+            const counts = Object.fromEntries([...root.querySelectorAll("[data-count]")].map(el =>
+                [el.dataset.count, Number(el.textContent.split("·").pop())]));
+            return [counts, root.querySelector('[data-stage="blocked"]').textContent];
+        }""")
+        assert details[0] == {"open": 2, "waiting": 1, "blocked": 1, "reframe": 1}
+        assert "Needs 03" in details[1] and "Blocked" in details[1]
     first = page.locator("#plan summary").first
     first.focus()
     first.press("Enter")
     layout("plan")
     page.locator("#lang").click()
-    expect(page.locator("#plan")).to_contain_text("Сменить подход")
+    expect(page.locator("#plan [data-count=waiting]")).to_contain_text("Ждут · 1")
     expect(page.locator("#plan h2").first).to_contain_text("Проверить, улучшает ли доля падений")
     layout("plan-ru")
     page.locator("#lang").click()
