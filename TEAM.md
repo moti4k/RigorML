@@ -25,6 +25,19 @@ python -m rigorml auto team examples/auto/team.json --packet solver
 
 **What crosses each boundary?** Everyone sees the decision and declared development evidence. The first wave works independently. The specialist seeks a different mechanism and explains where the analogy breaks. Only the reader receives raw source notes. The critic sees the proposals. The lead also sees the critique and can choose another experiment or abstain. Each returns a decision, evidence, a falsifier and a next test. Detailed critiques are preserved. The next wave is priced again using the actual upstream text. The host checks sources, runs the matched experiment and verifies the result. No vote replaces measurement.
 
+## Separate proposing a mechanism from reviewing the evidence
+
+```sh
+python -m rigorml auto team examples/auto/team.json --pilot-table examples/auto/pilot-table.json --evidence-only
+python -m rigorml auto team examples/auto/team.json --pilot-table examples/auto/pilot-table.json --structure sequential --preserve-review
+```
+
+Use the [matched development table](benchmarks/system/auto/shortlist/README.md) with exactly the same goal and metric as the task. This import is separate from `--study`. With `--pilot-table` the host computes the order locally. Only the critic and lead receive the compact comparison. The first wave receives neither rankings nor table-derived risk labels. Keep candidate names out of the card itself if independent invention matters. The planner can still use those risk labels to size the discussion. No raw target rows or row IDs are sent. Blind mode rejects imports. In a quick plan, the host must inspect the table locally.
+
+With automatic profiles, choose `--structure sequential` for a chain of dependent decisions. This caps the plan at deep. Use `--structure separable` when different explanations can be explored independently. It requests a team subject to the same budget. An explicit profile takes precedence. [Research on coordination](https://arxiv.org/abs/2512.08296) motivates checking the structure of the task. It does not validate these settings.
+
+If independent review matters, `--preserve-review` tries a smaller three-role plan just before falling back to one solver. In quality mode with automatic reasoning it tries balanced effort first for the proposer and then also for the critic. The lead and explicit effort settings stay unchanged. Compare `settings`, `allowances`, `notices`, omitted roles and `reserve`. The planner estimates cost. It makes no claim that extra roles improve a particular answer.
+
 ## Choose effort
 
 Start with a local estimate. Omit `--tokens` to view the full team and its proposed allowance. Inspect `settings`, `notices`, omitted roles and `reasons`. Execution and receipt operations require an explicit allowance. A small allowance may remove the reader, independent review or both. The host can always do this work directly.

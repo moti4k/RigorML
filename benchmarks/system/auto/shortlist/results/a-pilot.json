@@ -1,0 +1,2964 @@
+{
+  "parent": null,
+  "pilot_receipt": null,
+  "seconds": 0.49544530641287565,
+  "stage": "pilot",
+  "tasks": {
+    "Chicago": {
+      "evidence": {
+        "block_rows": [
+          95,
+          95,
+          95,
+          95,
+          95,
+          95,
+          95,
+          95,
+          95,
+          95,
+          95,
+          94
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "degree2",
+          "extra",
+          "local",
+          "radial",
+          "shallow",
+          "hist"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": 0.2263947349222306,
+            "largest_harm_share": 1.0,
+            "loss": 2.5401977369171966,
+            "losses": 1,
+            "omission_gain": [
+              0.16746861293012705,
+              0.25288570916323394
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 11,
+            "worst_block": 4
+          },
+          "extra": {
+            "gain": -0.09691636018366223,
+            "largest_harm_share": 0.24746345366032782,
+            "loss": 2.8635088320230895,
+            "losses": 7,
+            "omission_gain": [
+              -0.14706862860880632,
+              -0.06462154443332402
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 9
+          },
+          "hist": {
+            "gain": -0.6589965390977128,
+            "largest_harm_share": 0.3449028655651285,
+            "loss": 3.42558901093714,
+            "losses": 10,
+            "omission_gain": [
+              -0.7360053394893065,
+              -0.48669355571448936
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 2,
+            "worst_block": 6
+          },
+          "local": {
+            "gain": -0.30579855128370204,
+            "largest_harm_share": 0.17208520784593578,
+            "loss": 3.0723910231231293,
+            "losses": 12,
+            "omission_gain": [
+              -0.32611421124744,
+              -0.28432139471768236
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 0,
+            "worst_block": 3
+          },
+          "radial": {
+            "gain": -0.54855567516891,
+            "largest_harm_share": 0.18939883652931833,
+            "loss": 3.3151481470083373,
+            "losses": 12,
+            "omission_gain": [
+              -0.5713279525536668,
+              -0.500988324014568
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 0,
+            "worst_block": 3
+          },
+          "shallow": {
+            "gain": -0.5756560553335177,
+            "largest_harm_share": 0.2579375277110779,
+            "loss": 3.342248527172945,
+            "losses": 12,
+            "omission_gain": [
+              -0.624186625779164,
+              -0.4780433027468747
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 0,
+            "worst_block": 6
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 2.5401977369171966,
+            "model": "degree2",
+            "partners": [],
+            "pilot_loss": 2.5401977369171966
+          },
+          {
+            "criterion": 2.638097615960792,
+            "model": "extra",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.638097615960792
+          },
+          {
+            "criterion": 2.721126722238055,
+            "model": "local",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.721126722238055
+          },
+          {
+            "criterion": 2.8198231479600437,
+            "model": "radial",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.8198231479600437
+          },
+          {
+            "criterion": 2.8310741400574324,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.8310741400574324
+          },
+          {
+            "criterion": 2.8498947387042364,
+            "model": "hist",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.8498947387042364
+          }
+        ],
+        "control": "linear",
+        "control_loss": 2.7665924718394272,
+        "metric": "rmse",
+        "rows": 1139,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 2.576164928475378,
+            "model": "degree2",
+            "partners": [],
+            "pilot_loss": 2.5401977369171966
+          },
+          {
+            "criterion": 2.6758302829590916,
+            "model": "extra",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.638097615960792
+          },
+          {
+            "criterion": 2.760288524250628,
+            "model": "local",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.721126722238055
+          },
+          {
+            "criterion": 2.85881241688425,
+            "model": "radial",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.8198231479600437
+          },
+          {
+            "criterion": 2.8672311761058626,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.8310741400574324
+          },
+          {
+            "criterion": 2.888623113301928,
+            "model": "hist",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.8498947387042364
+          }
+        ],
+        "sign_test": null,
+        "signals": [],
+        "source": "1f2b3c384011575643fda7eae26401172c6c0d80ad894072f46b216eb3cd8897",
+        "split": "ordered"
+      },
+      "planning_cpu": 0.009372780999999997,
+      "profile": {
+        "check": 1139,
+        "check_units": 1139,
+        "mean": 13.926955223880597,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 6.479188243299676,
+        "train": 2280,
+        "train_units": 2280
+      },
+      "times": {
+        "degree2": 0.04383117399999997,
+        "extra": 0.10867384899999999,
+        "hist": 0.04626603500000004,
+        "linear": 0.006237793000000019,
+        "local": 0.015148748999999961,
+        "radial": 0.009847304000000001,
+        "shallow": 0.024426212000000003
+      }
+    },
+    "Computers": {
+      "evidence": {
+        "block_rows": [
+          267,
+          307,
+          339,
+          273,
+          225,
+          248,
+          205
+        ],
+        "blocks": 7,
+        "by_loss": [
+          "local",
+          "degree2",
+          "hist",
+          "radial",
+          "extra",
+          "shallow"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": 72.9845739826925,
+            "largest_harm_share": null,
+            "loss": 342.46698466980246,
+            "losses": 0,
+            "omission_gain": [
+              64.08597799394545,
+              78.84435085161277
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 7,
+            "worst_block": null
+          },
+          "extra": {
+            "gain": -18.81311339730587,
+            "largest_harm_share": 0.557594599063908,
+            "loss": 434.2646720498008,
+            "losses": 3,
+            "omission_gain": [
+              -29.15997098533842,
+              0.08478999070729287
+            ],
+            "reversals": 1,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 7
+          },
+          "hist": {
+            "gain": 17.538106240045522,
+            "largest_harm_share": 0.840564001404764,
+            "loss": 397.91345241244943,
+            "losses": 2,
+            "omission_gain": [
+              7.5649505234159165,
+              27.383955937776477
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 7
+          },
+          "local": {
+            "gain": 80.41094586235403,
+            "largest_harm_share": null,
+            "loss": 335.0406127901409,
+            "losses": 0,
+            "omission_gain": [
+              68.1725820223109,
+              90.5773431208903
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 7,
+            "worst_block": null
+          },
+          "radial": {
+            "gain": 1.4225006856656819,
+            "largest_harm_share": 0.9711338176079443,
+            "loss": 414.02905796682927,
+            "losses": 2,
+            "omission_gain": [
+              -19.38127387432695,
+              33.99158186718847
+            ],
+            "reversals": 4,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 7
+          },
+          "shallow": {
+            "gain": -35.9131288119072,
+            "largest_harm_share": 0.34800173144101754,
+            "loss": 451.36468746440215,
+            "losses": 5,
+            "omission_gain": [
+              -49.06508999486471,
+              -22.748419162376933
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 2,
+            "worst_block": 7
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 292.5418572679598,
+            "model": "degree2",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 292.5418572679598
+          },
+          {
+            "criterion": 302.12150042648483,
+            "model": "local",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 302.12150042648483
+          },
+          {
+            "criterion": 313.642214392899,
+            "model": "radial",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 313.642214392899
+          },
+          {
+            "criterion": 314.9421667967114,
+            "model": "hist",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 314.9421667967114
+          },
+          {
+            "criterion": 330.14972438696356,
+            "model": "extra",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 330.14972438696356
+          },
+          {
+            "criterion": 336.09178094061684,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 336.09178094061684
+          }
+        ],
+        "control": "linear",
+        "control_loss": 415.45155865249495,
+        "metric": "rmse",
+        "rows": 1864,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 300.8780555318127,
+            "model": "degree2",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 292.5418572679598
+          },
+          {
+            "criterion": 309.2799804666952,
+            "model": "local",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 302.12150042648483
+          },
+          {
+            "criterion": 322.4804501404398,
+            "model": "hist",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 314.9421667967114
+          },
+          {
+            "criterion": 322.86147170365416,
+            "model": "radial",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 313.642214392899
+          },
+          {
+            "criterion": 339.5858951779619,
+            "model": "extra",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 330.14972438696356
+          },
+          {
+            "criterion": 343.2598668520517,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 336.09178094061684
+          }
+        ],
+        "sign_test": null,
+        "signals": [
+          "conflict"
+        ],
+        "source": "d74d6eb912e89202306f24120f4d9b2ccb93aad17c05a4692fae7166fbfad5de",
+        "split": "ordered"
+      },
+      "planning_cpu": 0.015042657999999987,
+      "profile": {
+        "check": 1864,
+        "check_units": 7,
+        "mean": 2216.637339055794,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 569.5929834191265,
+        "train": 2830,
+        "train_units": 14
+      },
+      "times": {
+        "degree2": 0.008137916999999995,
+        "extra": 0.04703584999999999,
+        "hist": 0.028956041999999987,
+        "linear": 0.0057244999999999935,
+        "local": 0.022510794,
+        "radial": 0.011368779000000051,
+        "shallow": 0.016424826000000003
+      }
+    },
+    "Heating": {
+      "evidence": {
+        "block_rows": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "local",
+          "radial",
+          "shallow",
+          "extra",
+          "hist",
+          "degree2"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": -0.1989120761983434,
+            "largest_harm_share": 0.18854089290341722,
+            "loss": 0.8966463887644319,
+            "losses": 10,
+            "omission_gain": [
+              -0.22340239439345855,
+              -0.17413791378682086
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 2,
+            "worst_block": 12
+          },
+          "extra": {
+            "gain": -0.015813681234769672,
+            "largest_harm_share": 0.2743517670389765,
+            "loss": 0.7135479938008582,
+            "losses": 8,
+            "omission_gain": [
+              -0.02231639131227059,
+              -0.010156306552379868
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 4
+          },
+          "hist": {
+            "gain": -0.06489637700256445,
+            "largest_harm_share": 0.2613424741246741,
+            "loss": 0.762630689568653,
+            "losses": 9,
+            "omission_gain": [
+              -0.08354713842741124,
+              -0.04637927246177109
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 3,
+            "worst_block": 5
+          },
+          "local": {
+            "gain": 0.03180581156248041,
+            "largest_harm_share": 0.47684607149725144,
+            "loss": 0.6659285010036081,
+            "losses": 4,
+            "omission_gain": [
+              0.018646282521802893,
+              0.04392471792801689
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 12
+          },
+          "radial": {
+            "gain": 0.026401430983794105,
+            "largest_harm_share": 0.7428434600046785,
+            "loss": 0.6713328815822944,
+            "losses": 3,
+            "omission_gain": [
+              0.016796362056586966,
+              0.037430877095778414
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 9,
+            "worst_block": 12
+          },
+          "shallow": {
+            "gain": -0.0012374225801515815,
+            "largest_harm_share": 0.3422500915565507,
+            "loss": 0.6989717351462401,
+            "losses": 6,
+            "omission_gain": [
+              -0.012206723155181454,
+              0.008552008119877663
+            ],
+            "reversals": 6,
+            "ties": 0,
+            "wins": 6,
+            "worst_block": 5
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 0.6659285010036081,
+            "model": "local",
+            "partners": [],
+            "pilot_loss": 0.6659285010036081
+          },
+          {
+            "criterion": 0.6627470735119214,
+            "model": "radial",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.6627470735119214
+          },
+          {
+            "criterion": 0.6734929712680587,
+            "model": "shallow",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.6734929712680587
+          },
+          {
+            "criterion": 0.6825683194552307,
+            "model": "extra",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.6825683194552307
+          },
+          {
+            "criterion": 0.6965730157041823,
+            "model": "hist",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.6965730157041823
+          },
+          {
+            "criterion": 0.7157268516084575,
+            "model": "degree2",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.7157268516084575
+          }
+        ],
+        "control": "linear",
+        "control_loss": 0.6977343125660885,
+        "metric": "log_loss",
+        "rows": 180,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 0.672827871424516,
+            "model": "local",
+            "partners": [],
+            "pilot_loss": 0.6659285010036081
+          },
+          {
+            "criterion": 0.6679341378994859,
+            "model": "radial",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.6627470735119214
+          },
+          {
+            "criterion": 0.6788594952419106,
+            "model": "shallow",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.6734929712680587
+          },
+          {
+            "criterion": 0.6870560613444734,
+            "model": "extra",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.6825683194552307
+          },
+          {
+            "criterion": 0.7044742522664953,
+            "model": "hist",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.6965730157041823
+          },
+          {
+            "criterion": 0.7231261956264172,
+            "model": "degree2",
+            "partners": [
+              "radial"
+            ],
+            "pilot_loss": 0.7158193175879433
+          }
+        ],
+        "sign_test": null,
+        "signals": [],
+        "source": "ff123f7a3636d4264fbcb89a68355875e1bdb79375a44c5fb4ffe410782c9937",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.0019288390000000016,
+      "profile": {
+        "check": 180,
+        "check_units": 180,
+        "mean": 0.6,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 0.48989794855663565,
+        "train": 360,
+        "train_units": 360
+      },
+      "times": {
+        "degree2": 0.007042853000000002,
+        "extra": 0.012442722999999996,
+        "hist": 0.016086088,
+        "linear": 0.008075098000000001,
+        "local": 0.006642635000000008,
+        "radial": 0.005040798999999999,
+        "shallow": 0.010460603999999998
+      }
+    },
+    "HousePrices": {
+      "evidence": {
+        "block_rows": [
+          8,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          8,
+          9
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "local",
+          "radial",
+          "hist",
+          "extra",
+          "shallow",
+          "degree2"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": -1464.9406523890757,
+            "largest_harm_share": 0.20400767925517244,
+            "loss": 18870.876247507087,
+            "losses": 8,
+            "omission_gain": [
+              -2036.6057505722856,
+              -1098.8754604688402
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 7
+          },
+          "extra": {
+            "gain": -637.716819907575,
+            "largest_harm_share": 0.3466000514637774,
+            "loss": 18043.652415025586,
+            "losses": 8,
+            "omission_gain": [
+              -1229.0259536089216,
+              -190.69994692932596
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 11
+          },
+          "hist": {
+            "gain": -419.88457045158066,
+            "largest_harm_share": 0.27758857813379995,
+            "loss": 17825.820165569592,
+            "losses": 8,
+            "omission_gain": [
+              -784.4377977565491,
+              -175.69839401447825
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 4
+          },
+          "local": {
+            "gain": 774.544887624339,
+            "largest_harm_share": 0.43547107667822027,
+            "loss": 16631.390707493672,
+            "losses": 4,
+            "omission_gain": [
+              508.3106977083735,
+              1143.1541854694478
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 6
+          },
+          "radial": {
+            "gain": 31.303400892611535,
+            "largest_harm_share": 0.6389984525129355,
+            "loss": 17374.6321942254,
+            "losses": 3,
+            "omission_gain": [
+              -130.9201379760707,
+              474.58198869362786
+            ],
+            "reversals": 7,
+            "ties": 0,
+            "wins": 9,
+            "worst_block": 8
+          },
+          "shallow": {
+            "gain": -854.3737832755032,
+            "largest_harm_share": 0.27629155876559697,
+            "loss": 18260.309378393515,
+            "losses": 9,
+            "omission_gain": [
+              -1192.1337487854762,
+              -569.2674392573281
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 3,
+            "worst_block": 4
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 16631.390707493672,
+            "model": "local",
+            "partners": [],
+            "pilot_loss": 16631.390707493672
+          },
+          {
+            "criterion": 16660.025599505312,
+            "model": "radial",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 16660.025599505312
+          },
+          {
+            "criterion": 16803.50208978185,
+            "model": "hist",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 16803.50208978185
+          },
+          {
+            "criterion": 16940.98870256916,
+            "model": "degree2",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 16940.98870256916
+          },
+          {
+            "criterion": 16979.88856727177,
+            "model": "extra",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 16979.88856727177
+          },
+          {
+            "criterion": 16985.790191742086,
+            "model": "shallow",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 16985.790191742086
+          }
+        ],
+        "control": "linear",
+        "control_loss": 17405.93559511801,
+        "metric": "rmse",
+        "rows": 106,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 16948.371661755034,
+            "model": "local",
+            "partners": [],
+            "pilot_loss": 16631.390707493672
+          },
+          {
+            "criterion": 16952.132530636678,
+            "model": "radial",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 16660.025599505312
+          },
+          {
+            "criterion": 17095.85249648429,
+            "model": "hist",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 16803.50208978185
+          },
+          {
+            "criterion": 17256.42217235883,
+            "model": "degree2",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 16940.98870256916
+          },
+          {
+            "criterion": 17284.43906293835,
+            "model": "shallow",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 16985.790191742086
+          },
+          {
+            "criterion": 17319.457300056012,
+            "model": "extra",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 16979.88856727177
+          }
+        ],
+        "sign_test": null,
+        "signals": [],
+        "source": "1967a34cbf07062ea034874360e0fc1416d170d4188aff170a09f5e1262408a0",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.0012701329999999927,
+      "profile": {
+        "check": 106,
+        "check_units": 106,
+        "mean": 69896.22641509434,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 27026.040637735117,
+        "train": 223,
+        "train_units": 212
+      },
+      "times": {
+        "degree2": 0.004904831999999998,
+        "extra": 0.011553465999999998,
+        "hist": 0.010450625000000005,
+        "linear": 0.00533214500000001,
+        "local": 0.004372604000000002,
+        "radial": 0.005074851000000005,
+        "shallow": 0.008860831999999999
+      }
+    },
+    "OJ": {
+      "evidence": {
+        "block_rows": [
+          12,
+          8,
+          10,
+          22,
+          12,
+          18,
+          21,
+          15,
+          26,
+          19,
+          22
+        ],
+        "blocks": 11,
+        "by_loss": [
+          "degree2",
+          "local",
+          "extra",
+          "hist",
+          "radial",
+          "shallow"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": -0.022801387904835657,
+            "largest_harm_share": 0.38730542873372,
+            "loss": 0.6362567692973581,
+            "losses": 5,
+            "omission_gain": [
+              -0.036016911154877596,
+              -0.006563530235406012
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 6,
+            "worst_block": 9
+          },
+          "extra": {
+            "gain": -0.0364131858453125,
+            "largest_harm_share": 0.23434736472219098,
+            "loss": 0.6498685672378349,
+            "losses": 9,
+            "omission_gain": [
+              -0.0448619201314473,
+              -0.030231589641209755
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 2,
+            "worst_block": 11
+          },
+          "hist": {
+            "gain": -0.03714340534672145,
+            "largest_harm_share": 0.28051934834982684,
+            "loss": 0.6505987867392439,
+            "losses": 8,
+            "omission_gain": [
+              -0.041991872948810016,
+              -0.029974182781847936
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 3,
+            "worst_block": 9
+          },
+          "local": {
+            "gain": -0.024224129075443357,
+            "largest_harm_share": 0.2557143619888352,
+            "loss": 0.6376795104679658,
+            "losses": 7,
+            "omission_gain": [
+              -0.035298096542404234,
+              -0.016309405911537955
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 9
+          },
+          "radial": {
+            "gain": -0.04279030580300636,
+            "largest_harm_share": 0.329808593408702,
+            "loss": 0.6562456871955288,
+            "losses": 7,
+            "omission_gain": [
+              -0.05085841771351962,
+              -0.030044344268563616
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 9
+          },
+          "shallow": {
+            "gain": -0.06030568422629967,
+            "largest_harm_share": 0.2104143891980556,
+            "loss": 0.6737610656188221,
+            "losses": 10,
+            "omission_gain": [
+              -0.06549161869298648,
+              -0.05489077194027614
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 1,
+            "worst_block": 9
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 0.6106916999360396,
+            "model": "degree2",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.6106916999360396
+          },
+          {
+            "criterion": 0.6179178364401554,
+            "model": "local",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.6179178364401554
+          },
+          {
+            "criterion": 0.623919295073203,
+            "model": "radial",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.623919295073203
+          },
+          {
+            "criterion": 0.6253409686246046,
+            "model": "hist",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.6253409686246046
+          },
+          {
+            "criterion": 0.6275380666168097,
+            "model": "extra",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.6275380666168097
+          },
+          {
+            "criterion": 0.6362605261232408,
+            "model": "shallow",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.6362605261232408
+          }
+        ],
+        "control": "linear",
+        "control_loss": 0.6134553813925224,
+        "metric": "log_loss",
+        "rows": 185,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 0.6200316742367139,
+            "model": "degree2",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.6106916999360396
+          },
+          {
+            "criterion": 0.6271181437808422,
+            "model": "local",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.6179178364401554
+          },
+          {
+            "criterion": 0.6283344225698778,
+            "model": "radial",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.623919295073203
+          },
+          {
+            "criterion": 0.6327825944389717,
+            "model": "hist",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.6253409686246046
+          },
+          {
+            "criterion": 0.6362048309351549,
+            "model": "extra",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.6275380666168097
+          },
+          {
+            "criterion": 0.6421869368063502,
+            "model": "shallow",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.6362605261232408
+          }
+        ],
+        "sign_test": null,
+        "signals": [
+          "conflict",
+          "stalled"
+        ],
+        "source": "0a11b535ee9b935777aa4db13770570993a435780f1af7b705e1086453caa92e",
+        "split": "ordered"
+      },
+      "planning_cpu": 0.001872602000000001,
+      "profile": {
+        "check": 185,
+        "check_units": 11,
+        "mean": 0.7189189189189189,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 49,
+        "std": 0.44952698132522795,
+        "train": 384,
+        "train_units": 21
+      },
+      "times": {
+        "degree2": 0.0062921439999999995,
+        "extra": 0.01123580599999996,
+        "hist": 0.011864529000000013,
+        "linear": 0.003970237000000015,
+        "local": 0.0041198989999999824,
+        "radial": 0.005011861999999978,
+        "shallow": 0.008791565000000001
+      }
+    },
+    "RecreationDemand": {
+      "evidence": {
+        "block_rows": [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "hist",
+          "shallow",
+          "degree2",
+          "radial",
+          "extra",
+          "local"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": 0.018808415972666692,
+            "largest_harm_share": 0.3274415740321802,
+            "loss": 0.5861773449211413,
+            "losses": 5,
+            "omission_gain": [
+              0.011562731820661587,
+              0.02601228630359309
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 7,
+            "worst_block": 3
+          },
+          "extra": {
+            "gain": -0.04216890605328205,
+            "largest_harm_share": 0.20819683738879985,
+            "loss": 0.64715466694709,
+            "losses": 10,
+            "omission_gain": [
+              -0.05411233264812465,
+              -0.0339662641075249
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 2,
+            "worst_block": 8
+          },
+          "hist": {
+            "gain": 0.03201610383119635,
+            "largest_harm_share": 0.3168194484929844,
+            "loss": 0.5729696570626116,
+            "losses": 6,
+            "omission_gain": [
+              0.01830266903726474,
+              0.04504772444505256
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 6,
+            "worst_block": 4
+          },
+          "local": {
+            "gain": -0.18347112652583863,
+            "largest_harm_share": 0.6470866141390947,
+            "loss": 0.7884568874196466,
+            "losses": 8,
+            "omission_gain": [
+              -0.20185057011168617,
+              -0.06796208430023454
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 4
+          },
+          "radial": {
+            "gain": -0.03341820240588633,
+            "largest_harm_share": 0.21878105218169858,
+            "loss": 0.6384039632996943,
+            "losses": 9,
+            "omission_gain": [
+              -0.042753417587350295,
+              -0.025646012405468155
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 3,
+            "worst_block": 8
+          },
+          "shallow": {
+            "gain": 0.02260859003396476,
+            "largest_harm_share": 0.40821976099374435,
+            "loss": 0.5823771708598432,
+            "losses": 4,
+            "omission_gain": [
+              0.014874766607224754,
+              0.02718983772143657
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 8
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 0.5692854983331893,
+            "model": "hist",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.5692854983331893
+          },
+          {
+            "criterion": 0.5617409543991974,
+            "model": "degree2",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.5617409543991974
+          },
+          {
+            "criterion": 0.5690333565567971,
+            "model": "shallow",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.5690333565567971
+          },
+          {
+            "criterion": 0.578365389453568,
+            "model": "radial",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.578365389453568
+          },
+          {
+            "criterion": 0.5850823108831563,
+            "model": "extra",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.5850823108831563
+          },
+          {
+            "criterion": 0.6162120779275095,
+            "model": "local",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.6162120779275095
+          }
+        ],
+        "control": "linear",
+        "control_loss": 0.604985760893808,
+        "metric": "log_loss",
+        "rows": 132,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 0.5818172636762629,
+            "model": "hist",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.5692854983331893
+          },
+          {
+            "criterion": 0.5753148978888305,
+            "model": "degree2",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.5617409543991974
+          },
+          {
+            "criterion": 0.5826990761377535,
+            "model": "shallow",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.5690333565567971
+          },
+          {
+            "criterion": 0.5900436766731051,
+            "model": "radial",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.578365389453568
+          },
+          {
+            "criterion": 0.5975448811321036,
+            "model": "extra",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.5850823108831563
+          },
+          {
+            "criterion": 0.6311555079873452,
+            "model": "local",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.6162120779275095
+          }
+        ],
+        "sign_test": null,
+        "signals": [],
+        "source": "ba1db0304cdc080ccd45e3c49afe2dacbe81cca8b5c3bd576a0fea6ed108a9e4",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.0014532770000000028,
+      "profile": {
+        "check": 132,
+        "check_units": 132,
+        "mean": 0.3712121212121212,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 0.4831290534394703,
+        "train": 264,
+        "train_units": 264
+      },
+      "times": {
+        "degree2": 0.0050004820000000005,
+        "extra": 0.010429184999999994,
+        "hist": 0.010148098000000008,
+        "linear": 0.0039326580000000055,
+        "local": 0.003791664,
+        "radial": 0.004641518000000011,
+        "shallow": 0.008065108999999987
+      }
+    },
+    "Sacramento": {
+      "evidence": {
+        "block_rows": [
+          24,
+          9,
+          45,
+          44,
+          12,
+          17,
+          3,
+          10,
+          2,
+          1,
+          1,
+          3
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "extra",
+          "local",
+          "degree2",
+          "shallow",
+          "radial",
+          "hist"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": -4494.362503860408,
+            "largest_harm_share": 0.23556424676197907,
+            "loss": 74484.41075089936,
+            "losses": 8,
+            "omission_gain": [
+              -6321.691668760017,
+              -3185.1929821827216
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 3
+          },
+          "extra": {
+            "gain": -574.3150864948257,
+            "largest_harm_share": 0.6059923047478724,
+            "loss": 70564.36333353378,
+            "losses": 4,
+            "omission_gain": [
+              -1232.986177822313,
+              1962.9425811157998
+            ],
+            "reversals": 2,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 3
+          },
+          "hist": {
+            "gain": -5535.979558883628,
+            "largest_harm_share": 0.3354308959156957,
+            "loss": 75526.02780592258,
+            "losses": 5,
+            "omission_gain": [
+              -7707.724374738478,
+              -2720.7426022921572
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 7,
+            "worst_block": 5
+          },
+          "local": {
+            "gain": -3945.685011953188,
+            "largest_harm_share": 0.3999054432771839,
+            "loss": 73935.73325899214,
+            "losses": 7,
+            "omission_gain": [
+              -5365.486576513955,
+              -2658.1389381701447
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 3
+          },
+          "radial": {
+            "gain": -5129.190382155255,
+            "largest_harm_share": 0.526493362925665,
+            "loss": 75119.23862919421,
+            "losses": 7,
+            "omission_gain": [
+              -5910.107784934298,
+              -2311.243930631201
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 3
+          },
+          "shallow": {
+            "gain": -4734.040111152368,
+            "largest_harm_share": 0.46992353478272403,
+            "loss": 74724.08835819132,
+            "losses": 5,
+            "omission_gain": [
+              -6233.063999679289,
+              -1681.2061013335478
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 7,
+            "worst_block": 3
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 68488.84604538228,
+            "model": "extra",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 68488.84604538228
+          },
+          {
+            "criterion": 69813.35463146653,
+            "model": "local",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 69813.35463146653
+          },
+          {
+            "criterion": 70054.91111098067,
+            "model": "degree2",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 70054.91111098067
+          },
+          {
+            "criterion": 70251.7330833252,
+            "model": "shallow",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 70251.7330833252
+          },
+          {
+            "criterion": 70702.81110356971,
+            "model": "radial",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 70702.81110356971
+          },
+          {
+            "criterion": 70859.20417166002,
+            "model": "hist",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 70859.20417166002
+          }
+        ],
+        "control": "linear",
+        "control_loss": 69990.04824703895,
+        "metric": "rmse",
+        "rows": 171,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 69791.71675633686,
+            "model": "extra",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 68488.84604538228
+          },
+          {
+            "criterion": 71276.12733073797,
+            "model": "degree2",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 70054.91111098067
+          },
+          {
+            "criterion": 71508.95145936534,
+            "model": "local",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 69813.35463146653
+          },
+          {
+            "criterion": 71800.05697184367,
+            "model": "shallow",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 70251.7330833252
+          },
+          {
+            "criterion": 72216.30668641061,
+            "model": "radial",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 70702.81110356971
+          },
+          {
+            "criterion": 72569.0890403678,
+            "model": "hist",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 70859.20417166002
+          }
+        ],
+        "sign_test": null,
+        "signals": [
+          "fragile",
+          "conflict",
+          "stalled"
+        ],
+        "source": "c5c95e4ac1831ac87353cff0e5a1b151f206650f82900a6fb68e3335cfa15c65",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.0017904280000000106,
+      "profile": {
+        "check": 171,
+        "check_units": 13,
+        "mean": 225363.65497076022,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 106587.68796642112,
+        "train": 332,
+        "train_units": 28
+      },
+      "times": {
+        "degree2": 0.007077767000000013,
+        "extra": 0.013201135999999974,
+        "hist": 0.014563703999999983,
+        "linear": 0.0037995290000000237,
+        "local": 0.004107527,
+        "radial": 0.004678387000000006,
+        "shallow": 0.010118252999999994
+      }
+    },
+    "car_prices": {
+      "evidence": {
+        "block_rows": [
+          14,
+          13,
+          13,
+          14,
+          13,
+          13,
+          13,
+          13,
+          13,
+          14,
+          13,
+          14
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "degree2",
+          "extra",
+          "local",
+          "hist",
+          "shallow",
+          "radial"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": 911.7872092186674,
+            "largest_harm_share": 1.0,
+            "loss": 1802.481638434748,
+            "losses": 1,
+            "omission_gain": [
+              631.0962836968138,
+              988.6108776100821
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 11,
+            "worst_block": 12
+          },
+          "extra": {
+            "gain": 507.0060411424738,
+            "largest_harm_share": 0.7600303666511197,
+            "loss": 2207.2628065109416,
+            "losses": 3,
+            "omission_gain": [
+              286.51745430101346,
+              743.327242597378
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 9,
+            "worst_block": 10
+          },
+          "hist": {
+            "gain": -1234.7454473266448,
+            "largest_harm_share": 0.4625120847125521,
+            "loss": 3949.01429498006,
+            "losses": 8,
+            "omission_gain": [
+              -1382.4304577677858,
+              -790.084143511935
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 6
+          },
+          "local": {
+            "gain": -573.0721467245462,
+            "largest_harm_share": 0.3186362964626367,
+            "loss": 3287.3409943779616,
+            "losses": 7,
+            "omission_gain": [
+              -676.9950881709669,
+              -420.8284993587604
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 6
+          },
+          "radial": {
+            "gain": -2028.706806922491,
+            "largest_harm_share": 0.3725602714308772,
+            "loss": 4742.975654575906,
+            "losses": 11,
+            "omission_gain": [
+              -2180.571982478127,
+              -1575.5138505783852
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 1,
+            "worst_block": 6
+          },
+          "shallow": {
+            "gain": -1559.7469062534997,
+            "largest_harm_share": 0.42190099689187205,
+            "loss": 4274.015753906915,
+            "losses": 10,
+            "omission_gain": [
+              -1738.864582689274,
+              -1096.0423327372932
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 2,
+            "worst_block": 6
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 1802.481638434748,
+            "model": "degree2",
+            "partners": [],
+            "pilot_loss": 1802.481638434748
+          },
+          {
+            "criterion": 1816.400428268379,
+            "model": "extra",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 1816.400428268379
+          },
+          {
+            "criterion": 2194.6655486339796,
+            "model": "local",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2194.6655486339796
+          },
+          {
+            "criterion": 2407.6002922551747,
+            "model": "hist",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2407.6002922551747
+          },
+          {
+            "criterion": 2523.540891182013,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2523.540891182013
+          },
+          {
+            "criterion": 2706.0968703703193,
+            "model": "radial",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2706.0968703703193
+          }
+        ],
+        "control": "linear",
+        "control_loss": 2714.2688476534154,
+        "metric": "rmse",
+        "rows": 160,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 1827.6071708631955,
+            "model": "degree2",
+            "partners": [],
+            "pilot_loss": 1802.481638434748
+          },
+          {
+            "criterion": 1845.6362470995036,
+            "model": "extra",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 1816.400428268379
+          },
+          {
+            "criterion": 2232.869557934094,
+            "model": "local",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2194.6655486339796
+          },
+          {
+            "criterion": 2446.3843773258236,
+            "model": "hist",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2407.6002922551747
+          },
+          {
+            "criterion": 2563.993427159891,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2523.540891182013
+          },
+          {
+            "criterion": 2751.94809600989,
+            "model": "radial",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2706.0968703703193
+          }
+        ],
+        "sign_test": null,
+        "signals": [],
+        "source": "92d6738c529f3649de690d328b023ea48e11e07b82a551f5fc0de4a971ce592e",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.0020935289999999968,
+      "profile": {
+        "check": 160,
+        "check_units": 160,
+        "mean": 21332.56875,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 9646.55660811662,
+        "train": 323,
+        "train_units": 322
+      },
+      "times": {
+        "degree2": 0.004311245999999998,
+        "extra": 0.011984584,
+        "hist": 0.013211894999999998,
+        "linear": 0.006098671,
+        "local": 0.0050482700000000005,
+        "radial": 0.004092740000000011,
+        "shallow": 0.008325750999999992
+      }
+    },
+    "deliveries": {
+      "evidence": {
+        "block_rows": [
+          167,
+          167,
+          167,
+          167,
+          167,
+          167,
+          167,
+          167,
+          167,
+          166,
+          167,
+          167
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "extra",
+          "degree2",
+          "hist",
+          "shallow",
+          "radial",
+          "local"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": 1.3515476519943732,
+            "largest_harm_share": null,
+            "loss": 2.444258482121602,
+            "losses": 0,
+            "omission_gain": [
+              1.3253097417837738,
+              1.3786050249730066
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 12,
+            "worst_block": null
+          },
+          "extra": {
+            "gain": 1.4093795226649433,
+            "largest_harm_share": null,
+            "loss": 2.3864266114510317,
+            "losses": 0,
+            "omission_gain": [
+              1.3775606874770436,
+              1.4870480956349437
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 12,
+            "worst_block": null
+          },
+          "hist": {
+            "gain": 1.1291030057663614,
+            "largest_harm_share": null,
+            "loss": 2.6667031283496136,
+            "losses": 0,
+            "omission_gain": [
+              1.084598665144533,
+              1.1996068474436266
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 12,
+            "worst_block": null
+          },
+          "local": {
+            "gain": -1.578778433279468,
+            "largest_harm_share": 0.11905933042943449,
+            "loss": 5.374584567395443,
+            "losses": 12,
+            "omission_gain": [
+              -1.6181125964931407,
+              -1.531273158811575
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 0,
+            "worst_block": 2
+          },
+          "radial": {
+            "gain": -1.4326784247579925,
+            "largest_harm_share": 0.14273689378724866,
+            "loss": 5.2284845588739675,
+            "losses": 12,
+            "omission_gain": [
+              -1.4895416075198127,
+              -1.3580819909141728
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 0,
+            "worst_block": 8
+          },
+          "shallow": {
+            "gain": 0.49723366531895197,
+            "largest_harm_share": 0.94052658076208,
+            "loss": 3.298572468797023,
+            "losses": 2,
+            "omission_gain": [
+              0.4597949347257835,
+              0.5715702432799681
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 10,
+            "worst_block": 1
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 2.3864266114510317,
+            "model": "extra",
+            "partners": [],
+            "pilot_loss": 2.3864266114510317
+          },
+          {
+            "criterion": 2.1765510241900623,
+            "model": "degree2",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 2.1765510241900623
+          },
+          {
+            "criterion": 2.271316291059253,
+            "model": "hist",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.271316291059253
+          },
+          {
+            "criterion": 2.52263933329041,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.52263933329041
+          },
+          {
+            "criterion": 3.316858896638004,
+            "model": "radial",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 3.316858896638004
+          },
+          {
+            "criterion": 3.3746427661750147,
+            "model": "local",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 3.3746427661750147
+          }
+        ],
+        "control": "linear",
+        "control_loss": 3.795806134115975,
+        "metric": "rmse",
+        "rows": 2003,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 2.403960026801027,
+            "model": "extra",
+            "partners": [],
+            "pilot_loss": 2.3864266114510317
+          },
+          {
+            "criterion": 2.18828461074966,
+            "model": "degree2",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 2.1765510241900623
+          },
+          {
+            "criterion": 2.2850353298184425,
+            "model": "hist",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.271316291059253
+          },
+          {
+            "criterion": 2.5358176731845914,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 2.52263933329041
+          },
+          {
+            "criterion": 3.335020584984372,
+            "model": "radial",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 3.316858896638004
+          },
+          {
+            "criterion": 3.3905458036158,
+            "model": "local",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 3.3746427661750147
+          }
+        ],
+        "sign_test": null,
+        "signals": [],
+        "source": "b401df5d09e5e1a335071defab602fd4539e7520c92627cbc44a65ab530cc912",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.01714185800000001,
+      "profile": {
+        "check": 2003,
+        "check_units": 2003,
+        "mean": 26.377682875686467,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 6.962388841833239,
+        "train": 4005,
+        "train_units": 4005
+      },
+      "times": {
+        "degree2": 0.060327611,
+        "extra": 0.15012170000000002,
+        "hist": 0.062241373,
+        "linear": 0.018499302,
+        "local": 0.039119831999999966,
+        "radial": 0.023259902,
+        "shallow": 0.036203172000000006
+      }
+    },
+    "email": {
+      "evidence": {
+        "block_rows": [
+          134,
+          126,
+          23,
+          92,
+          58,
+          119,
+          82,
+          15,
+          79,
+          53,
+          89,
+          33
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "shallow",
+          "extra",
+          "hist",
+          "radial",
+          "degree2",
+          "local"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": -0.027909592462376565,
+            "largest_harm_share": 0.5197191323867626,
+            "loss": 0.32614052991142173,
+            "losses": 5,
+            "omission_gain": [
+              -0.03697604057682086,
+              -0.0038388870560983057
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 7,
+            "worst_block": 2
+          },
+          "extra": {
+            "gain": 0.015418720054691692,
+            "largest_harm_share": 0.7091189441279739,
+            "loss": 0.28281221739435347,
+            "losses": 4,
+            "omission_gain": [
+              0.0015613062128689847,
+              0.02371072169616606
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 7
+          },
+          "hist": {
+            "gain": 0.012179209469442676,
+            "largest_harm_share": 0.5010281246725377,
+            "loss": 0.2860517279796025,
+            "losses": 4,
+            "omission_gain": [
+              0.00031363152902391667,
+              0.020447563247122824
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 7
+          },
+          "local": {
+            "gain": -0.07163149306774635,
+            "largest_harm_share": 0.3883766919779087,
+            "loss": 0.3698624305167915,
+            "losses": 6,
+            "omission_gain": [
+              -0.10497031987756905,
+              -0.029763621380954952
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 6,
+            "worst_block": 2
+          },
+          "radial": {
+            "gain": -0.01660503536518182,
+            "largest_harm_share": 0.222178807130983,
+            "loss": 0.314835972814227,
+            "losses": 11,
+            "omission_gain": [
+              -0.028322815602960183,
+              -0.01236935205541645
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 1,
+            "worst_block": 7
+          },
+          "shallow": {
+            "gain": 0.017544628347112845,
+            "largest_harm_share": 0.5156219310174303,
+            "loss": 0.2806863091019323,
+            "losses": 4,
+            "omission_gain": [
+              0.006961179870227485,
+              0.0243612585107445
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 9
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 0.2595828213409689,
+            "model": "local",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.2595828213409689
+          },
+          {
+            "criterion": 0.25731812595639286,
+            "model": "shallow",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.25731812595639286
+          },
+          {
+            "criterion": 0.261778917578433,
+            "model": "extra",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.261778917578433
+          },
+          {
+            "criterion": 0.26201927413724946,
+            "model": "hist",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.26201927413724946
+          },
+          {
+            "criterion": 0.2707513136292738,
+            "model": "radial",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.2707513136292738
+          },
+          {
+            "criterion": 0.27110255437910913,
+            "model": "degree2",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.27110255437910913
+          }
+        ],
+        "control": "linear",
+        "control_loss": 0.29823093744904516,
+        "metric": "log_loss",
+        "rows": 903,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 0.2688915384889908,
+            "model": "local",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.2595828213409689
+          },
+          {
+            "criterion": 0.2667256432402587,
+            "model": "shallow",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.25731812595639286
+          },
+          {
+            "criterion": 0.2710221745678447,
+            "model": "extra",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.261778917578433
+          },
+          {
+            "criterion": 0.2711404266189249,
+            "model": "hist",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.26201927413724946
+          },
+          {
+            "criterion": 0.279356287590797,
+            "model": "degree2",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.27110255437910913
+          },
+          {
+            "criterion": 0.28024845276694693,
+            "model": "radial",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.2707513136292738
+          }
+        ],
+        "sign_test": null,
+        "signals": [
+          "conflict"
+        ],
+        "source": "b58f4aaf0f1b67dbe1ca00e34bfead8de2d865f5cc3dc239cde0e98837545b6f",
+        "split": "ordered"
+      },
+      "planning_cpu": 0.007902020999999981,
+      "profile": {
+        "check": 903,
+        "check_units": 19,
+        "mean": 0.11627906976744186,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 12,
+        "std": 0.3205592733044238,
+        "train": 1592,
+        "train_units": 37
+      },
+      "times": {
+        "degree2": 0.02152482299999997,
+        "extra": 0.01910916899999998,
+        "hist": 0.029820948000000014,
+        "linear": 0.007876777000000001,
+        "local": 0.010498644999999973,
+        "radial": 0.009916362000000012,
+        "shallow": 0.015836096999999993
+      }
+    },
+    "epa2021": {
+      "evidence": {
+        "block_rows": [
+          14,
+          25,
+          17,
+          18,
+          17,
+          15,
+          25,
+          17,
+          15,
+          22,
+          16,
+          18
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "hist",
+          "local",
+          "degree2",
+          "shallow",
+          "extra",
+          "radial"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": 0.32994817238372587,
+            "largest_harm_share": 0.6527528862404376,
+            "loss": 2.838755774119397,
+            "losses": 4,
+            "omission_gain": [
+              0.18006726543888973,
+              0.45213351123256595
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 5
+          },
+          "extra": {
+            "gain": -0.18817918439826187,
+            "largest_harm_share": 0.47024127949400113,
+            "loss": 3.3568831309013847,
+            "losses": 7,
+            "omission_gain": [
+              -0.3165285536252296,
+              -0.025629054471567603
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 8
+          },
+          "hist": {
+            "gain": 0.4165632115493709,
+            "largest_harm_share": 0.639602145962454,
+            "loss": 2.752140734953752,
+            "losses": 3,
+            "omission_gain": [
+              0.3109294031070129,
+              0.544970054639879
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 9,
+            "worst_block": 3
+          },
+          "local": {
+            "gain": 0.35648597283767414,
+            "largest_harm_share": 0.494792258813539,
+            "loss": 2.8122179736654487,
+            "losses": 4,
+            "omission_gain": [
+              0.19034016149380006,
+              0.47249712195283067
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 10
+          },
+          "radial": {
+            "gain": -0.2564721429511092,
+            "largest_harm_share": 0.39346104031686013,
+            "loss": 3.425176089454232,
+            "losses": 8,
+            "omission_gain": [
+              -0.35056292117786914,
+              -0.10455578010162991
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 2
+          },
+          "shallow": {
+            "gain": 0.21696023037764478,
+            "largest_harm_share": 0.5740621470774177,
+            "loss": 2.951743716125478,
+            "losses": 4,
+            "omission_gain": [
+              0.0987309956810285,
+              0.356496979517277
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 3
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 2.752140734953752,
+            "model": "hist",
+            "partners": [],
+            "pilot_loss": 2.752140734953752
+          },
+          {
+            "criterion": 2.563423867214575,
+            "model": "local",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 2.563423867214575
+          },
+          {
+            "criterion": 2.6268007863938814,
+            "model": "shallow",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 2.6268007863938814
+          },
+          {
+            "criterion": 2.6363231476479854,
+            "model": "degree2",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 2.6363231476479854
+          },
+          {
+            "criterion": 2.8123473743734118,
+            "model": "extra",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 2.8123473743734118
+          },
+          {
+            "criterion": 2.8224696909972606,
+            "model": "radial",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 2.8224696909972606
+          }
+        ],
+        "control": "linear",
+        "control_loss": 3.168703946503123,
+        "metric": "rmse",
+        "rows": 219,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 2.807880537321393,
+            "model": "local",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 2.7662894572827716
+          },
+          {
+            "criterion": 2.603162015656159,
+            "model": "hist",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 2.563423867214575
+          },
+          {
+            "criterion": 2.6661271080755364,
+            "model": "shallow",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 2.6268007863938814
+          },
+          {
+            "criterion": 2.6859049037408442,
+            "model": "degree2",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 2.6363231476479854
+          },
+          {
+            "criterion": 2.853266052433342,
+            "model": "extra",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 2.8123473743734118
+          },
+          {
+            "criterion": 2.867655032862344,
+            "model": "radial",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 2.8224696909972606
+          }
+        ],
+        "sign_test": null,
+        "signals": [
+          "conflict"
+        ],
+        "source": "f72b2b6ebe28174c3ce9bcd443ac46cd5f7460244955adb150caceadacf34647",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.0021634379999999898,
+      "profile": {
+        "check": 219,
+        "check_units": 157,
+        "mean": 22.908675799086758,
+        "null_rows": 155,
+        "overlap": 0,
+        "seen_patterns": 101,
+        "std": 5.752971642671098,
+        "train": 462,
+        "train_units": 316
+      },
+      "times": {
+        "degree2": 0.014792441000000017,
+        "extra": 0.022049129,
+        "hist": 0.022082670999999998,
+        "linear": 0.004719102000000003,
+        "local": 0.005375716000000003,
+        "radial": 0.005699094000000016,
+        "shallow": 0.012910472000000006
+      }
+    },
+    "hpc_data": {
+      "evidence": {
+        "block_rows": [
+          72,
+          72,
+          72,
+          73,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          73
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "hist",
+          "degree2",
+          "extra",
+          "local",
+          "shallow",
+          "radial"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": 0.026231670988722533,
+            "largest_harm_share": 0.552804681709622,
+            "loss": 0.26649410793173334,
+            "losses": 2,
+            "omission_gain": [
+              0.021449921331747224,
+              0.03151741349148851
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 10,
+            "worst_block": 8
+          },
+          "extra": {
+            "gain": 0.020523377337696547,
+            "largest_harm_share": 0.7252988611664526,
+            "loss": 0.2722024015827593,
+            "losses": 4,
+            "omission_gain": [
+              0.01738658684410005,
+              0.023648036418322915
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 1
+          },
+          "hist": {
+            "gain": 0.04371423621693346,
+            "largest_harm_share": null,
+            "loss": 0.2490115427035224,
+            "losses": 0,
+            "omission_gain": [
+              0.03931511080103209,
+              0.04723115610109149
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 12,
+            "worst_block": null
+          },
+          "local": {
+            "gain": 0.011481289305578124,
+            "largest_harm_share": 0.32540638898897445,
+            "loss": 0.28124448961487775,
+            "losses": 4,
+            "omission_gain": [
+              0.0002161093235735212,
+              0.026207825445564548
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 10
+          },
+          "radial": {
+            "gain": -0.05030458187101583,
+            "largest_harm_share": 0.13319449366227115,
+            "loss": 0.3430303607914717,
+            "losses": 12,
+            "omission_gain": [
+              -0.054493778755037636,
+              -0.047618302512986876
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 0,
+            "worst_block": 12
+          },
+          "shallow": {
+            "gain": -0.017344578706259717,
+            "largest_harm_share": 0.29019780521422167,
+            "loss": 0.3100703576267156,
+            "losses": 10,
+            "omission_gain": [
+              -0.020834568550207322,
+              -0.012727918856309861
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 2,
+            "worst_block": 12
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 0.2490115427035224,
+            "model": "hist",
+            "partners": [],
+            "pilot_loss": 0.2490115427035224
+          },
+          {
+            "criterion": 0.2299227885942509,
+            "model": "local",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.2299227885942509
+          },
+          {
+            "criterion": 0.23710687832910282,
+            "model": "degree2",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.23710687832910282
+          },
+          {
+            "criterion": 0.24502991119532042,
+            "model": "extra",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.24502991119532042
+          },
+          {
+            "criterion": 0.25785194662320593,
+            "model": "shallow",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.25785194662320593
+          },
+          {
+            "criterion": 0.27408765243889344,
+            "model": "radial",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.27408765243889344
+          }
+        ],
+        "control": "linear",
+        "control_loss": 0.29272577892045587,
+        "metric": "log_loss",
+        "rows": 866,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 0.2524121136872322,
+            "model": "hist",
+            "partners": [],
+            "pilot_loss": 0.2490115427035224
+          },
+          {
+            "criterion": 0.23311812868936163,
+            "model": "local",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.2299227885942509
+          },
+          {
+            "criterion": 0.24022234980494173,
+            "model": "degree2",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.23710687832910282
+          },
+          {
+            "criterion": 0.24744066837403672,
+            "model": "extra",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.24502991119532042
+          },
+          {
+            "criterion": 0.2609108752986694,
+            "model": "shallow",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.25785194662320593
+          },
+          {
+            "criterion": 0.2772386974241775,
+            "model": "radial",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 0.27408765243889344
+          }
+        ],
+        "sign_test": null,
+        "signals": [],
+        "source": "41ea49e01d21f46137f9aab5f13d119f8e894b18ecf1ee75a1f4d272f0b13d4f",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.007681943999999996,
+      "profile": {
+        "check": 866,
+        "check_units": 866,
+        "mean": 0.1789838337182448,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 0.3833387809572161,
+        "train": 1733,
+        "train_units": 1733
+      },
+      "times": {
+        "degree2": 0.031624998,
+        "extra": 0.021982232999999997,
+        "hist": 0.031784187000000005,
+        "linear": 0.010483366000000001,
+        "local": 0.012630072999999992,
+        "radial": 0.008871873000000002,
+        "shallow": 0.015972805000000007
+      }
+    }
+  },
+  "version": {
+    "inputs": {
+      "Chicago": {
+        "sha256": "1a95c62b6fe8268583f0d66a4304640d23d313d50cb211b1ded8ebe621e9b109",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/Chicago.csv"
+      },
+      "Computers": {
+        "sha256": "9cfb2d536ea8071941ee43b4765ed857585eefe0db662b1faedf41cd671e7301",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Ecdat/Computers.csv"
+      },
+      "Heating": {
+        "sha256": "7922728e4661124d04848c4823cd5e7ec61884af0dae6126faeba1f23ad2b506",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Ecdat/Heating.csv"
+      },
+      "HousePrices": {
+        "sha256": "4c7f6df4c6264cf6f57ea6ec5157958c4033efe1f51b2855efb18e297274bfe3",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/HousePrices.csv"
+      },
+      "OJ": {
+        "sha256": "f3229b1c5574f339bdbc95e517efcf8b5422c843597eb05649057afc095559c2",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/ISLR/OJ.csv"
+      },
+      "RecreationDemand": {
+        "sha256": "9b2ce45d287b70917f78f689949c0213abd208b054be73511bc81e6dd38c5572",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/RecreationDemand.csv"
+      },
+      "Sacramento": {
+        "sha256": "1d8c0fb274ddd6e54e8733396d17f4a7ce20c08a89ccbec5f50ebc8d5af75c88",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/Sacramento.csv"
+      },
+      "car_prices": {
+        "sha256": "8ff6d8f5e98dd69471bc4ee259fa9e6d202d6eef7cd361497703983e0ab01078",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/car_prices.csv"
+      },
+      "deliveries": {
+        "sha256": "421a04142cea7ed0aa379b96a22565d2b9934f724a79f76f9be9302c29d18ad8",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/deliveries.csv"
+      },
+      "email": {
+        "sha256": "4e2da1ce02921037e2add0b2474b4252e693cc6fd93020b763500bf660ed80d0",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/email.csv"
+      },
+      "epa2021": {
+        "sha256": "6177a3e6e59e1dffad88584551bb4bf512e44855aa7eda53fb00bff0e6cb71d7",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/epa2021.csv"
+      },
+      "hpc_data": {
+        "sha256": "3c5aedf52d915667bcfe0e473196088066626c52ac0f923783bd68753c344157",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/hpc_data.csv"
+      }
+    },
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "planner": "7569f3f549dd61309dec4166f2c862dc7479930879d91f890ca0789186e2df8f",
+    "python": "3.12.13",
+    "selector": "6a926f44feacb583a841d50c24da1e1630435a2ae4001c818b3dd27fa96c03d5",
+    "sklearn": "1.7.2",
+    "study": "f1350e62662106fb1edc0432932311e78d208e2722d91f56e48e725b36b476e2"
+  }
+}

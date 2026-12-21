@@ -1,0 +1,16 @@
+{
+  "goal": "Decide whether blending Ridge and boosted trees deserves a longer development trial.",
+  "scope": "development",
+  "metric": "rmse",
+  "split": "ordered",
+  "control": "ridge",
+  "rows": [
+    ["r01", "a", 9], ["r02", "a", 12], ["r03", "b", 7], ["r04", "b", 11],
+    ["r05", "c", 6], ["r06", "c", 12], ["r07", "d", 14], ["r08", "d", 33]
+  ],
+  "predictions": {
+    "ridge": [11,14,9,13,8,14,16,30],
+    "boost": [9,13,7,12,6,13,15,24],
+    "lag": [7,10,5,9,4,10,12,36]
+  }
+}

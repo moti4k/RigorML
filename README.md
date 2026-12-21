@@ -55,6 +55,8 @@ Open a downloaded HTML file in your browser. No installation or account required
 
 > Connect https://github.com/moti4k/RigorML to this project only. Follow .codex/INSTALL.md. Use a separate environment. Inspect my training code and data, reproduce the baseline, and test one improvement on the same split. Ask if the target or metric is unclear. Keep my files intact and show the verified report.
 
+**[Choose the next full experiment](benchmarks/system/auto/shortlist/README.md)** · Compare individual pilots, complementary predictions and sensitivity to a single block. See when the shortlist missed a strong idea and when the final choice went wrong across 12 initial and 8 additional tasks.
+
 **[Choose the team and reasoning effort](TEAM.md)** · Preview a decision with one solver or independent proposals and a critic. Set one token allowance for the discussion and a separate deadline for training.
 
 **Midway through a task?** [Resume from this chat](CONTINUE.md) after setup.

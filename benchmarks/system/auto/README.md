@@ -2,6 +2,8 @@
 
 [Use the runner](../../../AUTO.md) · [Task results](routes.json) · [Quote results](results.json) · [Source census](coverage.json)
 
+[Select the next experiment](shortlist/README.md) · Compare a frozen order with every omitted method and check the stability of the final choice on two training histories.
+
 [Recover an invalid split](recovery/README.md) · Revisit two existing model choices with repeated subjects and delayed outcomes.
 
 [Forecast corrections](interactions/README.md) · Follow a seasonal error hypothesis from 30 candidates through two transfer tests. The trial includes all failures and a record of every paired comparison.

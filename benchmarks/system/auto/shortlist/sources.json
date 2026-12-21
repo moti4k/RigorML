@@ -1,0 +1,50 @@
+{
+  "car_prices": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/car_prices.csv",
+    "sha256": "8ff6d8f5e98dd69471bc4ee259fa9e6d202d6eef7cd361497703983e0ab01078"
+  },
+  "deliveries": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/deliveries.csv",
+    "sha256": "421a04142cea7ed0aa379b96a22565d2b9934f724a79f76f9be9302c29d18ad8"
+  },
+  "hpc_data": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/hpc_data.csv",
+    "sha256": "3c5aedf52d915667bcfe0e473196088066626c52ac0f923783bd68753c344157"
+  },
+  "Heating": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Ecdat/Heating.csv",
+    "sha256": "7922728e4661124d04848c4823cd5e7ec61884af0dae6126faeba1f23ad2b506"
+  },
+  "HousePrices": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/HousePrices.csv",
+    "sha256": "4c7f6df4c6264cf6f57ea6ec5157958c4033efe1f51b2855efb18e297274bfe3"
+  },
+  "RecreationDemand": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/RecreationDemand.csv",
+    "sha256": "9b2ce45d287b70917f78f689949c0213abd208b054be73511bc81e6dd38c5572"
+  },
+  "Sacramento": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/Sacramento.csv",
+    "sha256": "1d8c0fb274ddd6e54e8733396d17f4a7ce20c08a89ccbec5f50ebc8d5af75c88"
+  },
+  "epa2021": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/epa2021.csv",
+    "sha256": "6177a3e6e59e1dffad88584551bb4bf512e44855aa7eda53fb00bff0e6cb71d7"
+  },
+  "Computers": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Ecdat/Computers.csv",
+    "sha256": "9cfb2d536ea8071941ee43b4765ed857585eefe0db662b1faedf41cd671e7301"
+  },
+  "Chicago": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/Chicago.csv",
+    "sha256": "1a95c62b6fe8268583f0d66a4304640d23d313d50cb211b1ded8ebe621e9b109"
+  },
+  "OJ": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/ISLR/OJ.csv",
+    "sha256": "f3229b1c5574f339bdbc95e517efcf8b5422c843597eb05649057afc095559c2"
+  },
+  "email": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/email.csv",
+    "sha256": "4e2da1ce02921037e2add0b2474b4252e693cc6fd93020b763500bf660ed80d0"
+  }
+}

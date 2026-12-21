@@ -35,6 +35,12 @@ Use the [idea queue](../../benchmarks/system/IDEAS.md) with the actual domain, o
 
 If repeated trials leave the forecasts unchanged, compare an independent model outside the recipe list with the best existing predictions. Use [the forecast exchange](../../OPEN.md) when applicable. Distinguish the effect of adding that model from changing the selector. Test one assumption per contrast. Keep plausible alternatives eligible when evidence is weak and document any extra inference cost. Do not select a new rule after inspecting held-out scores.
 
+## Evaluate which experiment was worth running
+
+Keep the first original proposal independent. Before opening results, record a rival mechanism, expected change in the native metric, a minimum meaningful fit and what outcome would change the next decision. When matched development predictions exist, [compare candidate orders](../../benchmarks/system/auto/shortlist/README.md) with `auto shortlist`. Test plausible slow starters separately. For a single model compare against the simplest individual order. Include partner value only if a blend can ship. Examine a material losing block and its neighbors. Do not select on the final evaluation.
+
+If a method was omitted, check whether a better proposal or a more faithful pilot would have admitted it. If the eventual best option was already reachable, use a separate validation period and consider `auto refit-choice` before expanding the search. With spare development budget, run a predeclared sample of skipped alternatives to estimate missed value. Charge this separately. Preserve failures, comparisons and actual cost. No comparison among these heuristics closes an independent assessment.
+
 ## Check the failure before another search
 
 If development errors concentrate on a subgroup, inspect `errors.slices` in [Deep EDA](../../benchmarks/system/DEEP-EDA.md). Require enough independent units and compare the complement. Register the repair on new data. Do not rank the same method higher based on a reused audit partition, nominal association or a synthetic control.

@@ -1,0 +1,34 @@
+{
+  "CASchools": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/CASchools.csv",
+    "sha256": "895568b58b16b78e03b344502b6ff76b27f7d22dcbe3a699e766a54dd151fee8"
+  },
+  "check_times": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/check_times.csv",
+    "sha256": "60bd21e3a2ed12f9ff537acd04cbb83072deb48faf1c96c4ec1e56dfd35ac2d7"
+  },
+  "wa_churn": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/wa_churn.csv",
+    "sha256": "720b67923e990d9c6ea5b6fa07c0ff15552d7f5bd79d48843fd5c7505a8e71a6"
+  },
+  "College": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/ISLR/College.csv",
+    "sha256": "8b99c8015da8c3db26844d904b080e8807cad6c1b5c6e9d10187b312b35b89a6"
+  },
+  "cars04": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/cars04.csv",
+    "sha256": "25250ec384ff3c603e4eb686321e32e5a2c19526c7daf683918f03b5e0ee6ecc"
+  },
+  "biomass": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/biomass.csv",
+    "sha256": "0428e4c7e2cd126dfa558f61ffdcd77b303e7b1d96acfb55f0d150f7ce452e6d"
+  },
+  "Cigar": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Ecdat/Cigar.csv",
+    "sha256": "ca583b833774d70c7d14c42bfe23c43fcfb74c77bda326bf54509fc57002241b"
+  },
+  "Fatalities": {
+    "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/Fatalities.csv",
+    "sha256": "ae265c1b14b4a023179b3af5db33b6a659ccf804987f26e8349826d4083ee149"
+  }
+}

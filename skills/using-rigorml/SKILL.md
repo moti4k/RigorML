@@ -35,6 +35,8 @@ When selecting for another period, consider how stable the advantage is, whether
 
 For [extended studies](workflow.md#extended-studies), keep searching while a further test could materially change the answer and fits the budget. Deepen an improving branch. If gains stall, inspect paired errors and test a different representation, objective, data source or estimator. Protect the current best result and resumption state. Do not spend the user's time building history for hypothetical later tasks.
 
+For a difficult choice, distinguish a missing experiment from a poor decision among available ones. [Check matched pilot predictions](../../benchmarks/system/auto/shortlist/README.md) if present. Propose an independent mechanism before revealing the ranking. A cheap pilot can miss methods that need longer training. Use the user's metric and assess final selection on fresh units.
+
 ## Choose where deeper reasoning matters
 
 Keep the current capable host responsible for implementation, evaluation and delivery. For an ambiguous objective, disputed evidence, original mechanism or irreversible decision, invest in tracing assumptions, deriving alternatives and checking failure modes. If the remaining uncertainty is empirical, use the next available measurement. Handle routine extraction and bookkeeping with deterministic tools where possible.

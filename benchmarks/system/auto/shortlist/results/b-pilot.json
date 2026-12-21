@@ -1,0 +1,1978 @@
+{
+  "parent": null,
+  "pilot_receipt": null,
+  "seconds": 0.4229249721392989,
+  "stage": "pilot",
+  "tasks": {
+    "CASchools": {
+      "evidence": {
+        "block_rows": [
+          1,
+          6,
+          6,
+          7,
+          9,
+          2,
+          3,
+          7,
+          6
+        ],
+        "blocks": 9,
+        "by_loss": [
+          "degree2",
+          "local",
+          "extra",
+          "radial",
+          "shallow",
+          "hist"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": 0.15199657647092923,
+            "largest_harm_share": 0.4399019802826815,
+            "loss": 7.003147051115004,
+            "losses": 4,
+            "omission_gain": [
+              -0.021063361761188837,
+              0.2774696011544835
+            ],
+            "reversals": 1,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 4
+          },
+          "extra": {
+            "gain": -0.9947087612710606,
+            "largest_harm_share": 0.30835046394775606,
+            "loss": 8.149852388856994,
+            "losses": 7,
+            "omission_gain": [
+              -1.3860766015282842,
+              -0.6934308709761945
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 2,
+            "worst_block": 4
+          },
+          "hist": {
+            "gain": -1.6806052849926951,
+            "largest_harm_share": 0.4484423540037859,
+            "loss": 8.835748912578628,
+            "losses": 3,
+            "omission_gain": [
+              -2.130968544638158,
+              -0.9341391778227299
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 6,
+            "worst_block": 2
+          },
+          "local": {
+            "gain": -0.5892383233570495,
+            "largest_harm_share": 0.32427044851577763,
+            "loss": 7.744381950942983,
+            "losses": 5,
+            "omission_gain": [
+              -0.9339300403105746,
+              -0.21748894251227302
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 5
+          },
+          "radial": {
+            "gain": -1.0924532415849706,
+            "largest_harm_share": 0.8427157686602063,
+            "loss": 8.247596869170904,
+            "losses": 5,
+            "omission_gain": [
+              -1.4496363117249347,
+              0.27479489837788496
+            ],
+            "reversals": 1,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 4
+          },
+          "shallow": {
+            "gain": -1.4249071773561548,
+            "largest_harm_share": 0.3820969788811262,
+            "loss": 8.580050804942088,
+            "losses": 4,
+            "omission_gain": [
+              -1.7840891125086635,
+              -0.8906323943038421
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 4
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 6.875311508412526,
+            "model": "radial",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 6.875311508412526
+          },
+          {
+            "criterion": 6.854542319441194,
+            "model": "degree2",
+            "partners": [
+              "radial"
+            ],
+            "pilot_loss": 6.854542319441194
+          },
+          {
+            "criterion": 6.935242338902248,
+            "model": "local",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 6.935242338902248
+          },
+          {
+            "criterion": 7.242398334755991,
+            "model": "extra",
+            "partners": [
+              "local"
+            ],
+            "pilot_loss": 7.242398334755991
+          },
+          {
+            "criterion": 7.296497053490281,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 7.296497053490281
+          },
+          {
+            "criterion": 7.424891010461461,
+            "model": "hist",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 7.424891010461461
+          }
+        ],
+        "control": "linear",
+        "control_loss": 7.155143627585933,
+        "metric": "rmse",
+        "rows": 47,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 7.023177515685862,
+            "model": "radial",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 6.875311508412526
+          },
+          {
+            "criterion": 6.980390252258317,
+            "model": "degree2",
+            "partners": [
+              "radial"
+            ],
+            "pilot_loss": 6.854542319441194
+          },
+          {
+            "criterion": 7.043728746688511,
+            "model": "local",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 6.938495761208815
+          },
+          {
+            "criterion": 7.361841830688793,
+            "model": "extra",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 7.249104949091727
+          },
+          {
+            "criterion": 7.410460326115837,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 7.296497053490281
+          },
+          {
+            "criterion": 7.531347288947368,
+            "model": "hist",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 7.424891010461461
+          }
+        ],
+        "sign_test": null,
+        "signals": [
+          "fragile",
+          "conflict"
+        ],
+        "source": "c8a98df304a37cd9b48afc86c1c5d404c318ef24505b359ad8dddfad79ce4e33",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.0009684169999999992,
+      "profile": {
+        "check": 47,
+        "check_units": 9,
+        "mean": 648.5765952252327,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 15.758997837642125,
+        "train": 141,
+        "train_units": 18
+      },
+      "times": {
+        "degree2": 0.004124970999999998,
+        "extra": 0.009846763000000001,
+        "hist": 0.008929921,
+        "linear": 0.007107334999999999,
+        "local": 0.0037802619999999995,
+        "radial": 0.004172447000000003,
+        "shallow": 0.0077646959999999945
+      }
+    },
+    "Cigar": {
+      "evidence": {
+        "block_rows": [
+          46,
+          46,
+          46,
+          46,
+          46,
+          46
+        ],
+        "blocks": 6,
+        "by_loss": [
+          "extra",
+          "shallow",
+          "hist",
+          "local",
+          "degree2",
+          "radial"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": -6.575995864255866,
+            "largest_harm_share": 0.5608180404024554,
+            "loss": 28.91150890010288,
+            "losses": 3,
+            "omission_gain": [
+              -8.073290667045676,
+              -2.9216973219234568
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 3,
+            "worst_block": 6
+          },
+          "extra": {
+            "gain": 7.020692302203264,
+            "largest_harm_share": null,
+            "loss": 15.314820733643751,
+            "losses": 0,
+            "omission_gain": [
+              5.384289883875661,
+              7.732799733158236
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 6,
+            "worst_block": null
+          },
+          "hist": {
+            "gain": -6.19125496259241,
+            "largest_harm_share": 0.3068601937944162,
+            "loss": 28.526767998439425,
+            "losses": 5,
+            "omission_gain": [
+              -8.212599184842585,
+              -4.973993223538532
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 1,
+            "worst_block": 2
+          },
+          "local": {
+            "gain": -6.4172334519136705,
+            "largest_harm_share": 0.3213726095851586,
+            "loss": 28.752746487760685,
+            "losses": 5,
+            "omission_gain": [
+              -8.761430045387574,
+              -4.964978377592011
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 1,
+            "worst_block": 2
+          },
+          "radial": {
+            "gain": -8.576335072408675,
+            "largest_harm_share": 0.20359532238164446,
+            "loss": 30.91184810825569,
+            "losses": 6,
+            "omission_gain": [
+              -9.907731361469363,
+              -8.074190037539694
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 0,
+            "worst_block": 4
+          },
+          "shallow": {
+            "gain": -6.039339345096714,
+            "largest_harm_share": 0.30534429835297083,
+            "loss": 28.37485238094373,
+            "losses": 4,
+            "omission_gain": [
+              -8.179974466467417,
+              -4.783658072415914
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 2,
+            "worst_block": 2
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 10.350009931126525,
+            "model": "degree2",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 10.350009931126525
+          },
+          {
+            "criterion": 15.314820733643751,
+            "model": "extra",
+            "partners": [],
+            "pilot_loss": 15.314820733643751
+          },
+          {
+            "criterion": 17.41259471246268,
+            "model": "local",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 17.41259471246268
+          },
+          {
+            "criterion": 17.654370605411476,
+            "model": "radial",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 17.654370605411476
+          },
+          {
+            "criterion": 18.167953229984057,
+            "model": "shallow",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 18.167953229984057
+          },
+          {
+            "criterion": 18.232187324146103,
+            "model": "hist",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 18.232187324146103
+          }
+        ],
+        "control": "linear",
+        "control_loss": 22.335513035847015,
+        "metric": "rmse",
+        "rows": 276,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 10.547800425158691,
+            "model": "degree2",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 10.350009931126525
+          },
+          {
+            "criterion": 15.728722008131381,
+            "model": "extra",
+            "partners": [],
+            "pilot_loss": 15.314820733643751
+          },
+          {
+            "criterion": 17.66683223858884,
+            "model": "local",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 17.41259471246268
+          },
+          {
+            "criterion": 17.90918695653953,
+            "model": "radial",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 17.654370605411476
+          },
+          {
+            "criterion": 18.34662510951098,
+            "model": "shallow",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 18.167953229984057
+          },
+          {
+            "criterion": 18.454887843330756,
+            "model": "hist",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 18.232187324146103
+          }
+        ],
+        "sign_test": null,
+        "signals": [
+          "conflict"
+        ],
+        "source": "3a81647ac28321db8070d58780a08f255174e810fba2f588d5b4042e98174591",
+        "split": "ordered"
+      },
+      "planning_cpu": 0.0026427569999999956,
+      "profile": {
+        "check": 276,
+        "check_units": 6,
+        "mean": 135.3184782608696,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 30.50003301024999,
+        "train": 552,
+        "train_units": 12
+      },
+      "times": {
+        "degree2": 0.020003297000000003,
+        "extra": 0.02833023499999998,
+        "hist": 0.026978237999999988,
+        "linear": 0.004398199999999991,
+        "local": 0.00645947899999999,
+        "radial": 0.00552920400000001,
+        "shallow": 0.014496538000000003
+      }
+    },
+    "College": {
+      "evidence": {
+        "block_rows": [
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "local",
+          "extra",
+          "hist",
+          "degree2",
+          "shallow",
+          "radial"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": -0.019521344987825207,
+            "largest_harm_share": 0.3284992621667557,
+            "loss": 0.24067348389149798,
+            "losses": 6,
+            "omission_gain": [
+              -0.030196553365932993,
+              -0.00515931987559709
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 6,
+            "worst_block": 4
+          },
+          "extra": {
+            "gain": -0.010028775449835797,
+            "largest_harm_share": 0.1837503032365608,
+            "loss": 0.23118091435350857,
+            "losses": 9,
+            "omission_gain": [
+              -0.06929306758114206,
+              0.0030962483605125046
+            ],
+            "reversals": 3,
+            "ties": 0,
+            "wins": 3,
+            "worst_block": 10
+          },
+          "hist": {
+            "gain": -0.01563009316087141,
+            "largest_harm_share": 0.19402957164300472,
+            "loss": 0.23678223206454418,
+            "losses": 8,
+            "omission_gain": [
+              -0.08151317399341948,
+              0.00021888494495986288
+            ],
+            "reversals": 1,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 2
+          },
+          "local": {
+            "gain": 0.006692068160482706,
+            "largest_harm_share": 0.2117096937799826,
+            "loss": 0.21446007074319007,
+            "losses": 10,
+            "omission_gain": [
+              -0.04256882356697861,
+              0.017321929828730848
+            ],
+            "reversals": 1,
+            "ties": 0,
+            "wins": 2,
+            "worst_block": 9
+          },
+          "radial": {
+            "gain": -0.10797493588336907,
+            "largest_harm_share": 0.17367418303483217,
+            "loss": 0.32912707478704184,
+            "losses": 11,
+            "omission_gain": [
+              -0.1740263486525512,
+              -0.08756695521672683
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 1,
+            "worst_block": 10
+          },
+          "shallow": {
+            "gain": -0.04289798512359319,
+            "largest_harm_share": 0.20021743490847543,
+            "loss": 0.26405012402726596,
+            "losses": 10,
+            "omission_gain": [
+              -0.10606709070432022,
+              -0.024474880833061735
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 2,
+            "worst_block": 8
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 0.18909245826017662,
+            "model": "hist",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.18909245826017662
+          },
+          {
+            "criterion": 0.18798682985763746,
+            "model": "degree2",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.18798682985763746
+          },
+          {
+            "criterion": 0.1935469934107014,
+            "model": "extra",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.1935469934107014
+          },
+          {
+            "criterion": 0.19562430418360843,
+            "model": "local",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.19562430418360843
+          },
+          {
+            "criterion": 0.20274244875425915,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.20274244875425915
+          },
+          {
+            "criterion": 0.23861630803703066,
+            "model": "radial",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.23861630803703066
+          }
+        ],
+        "control": "linear",
+        "control_loss": 0.22115213890367277,
+        "metric": "log_loss",
+        "rows": 156,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 0.1953640403281315,
+            "model": "hist",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.18909245826017662
+          },
+          {
+            "criterion": 0.19286787704786232,
+            "model": "degree2",
+            "partners": [
+              "hist"
+            ],
+            "pilot_loss": 0.18798682985763746
+          },
+          {
+            "criterion": 0.1992196792251909,
+            "model": "extra",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.1935469934107014
+          },
+          {
+            "criterion": 0.20223158342271497,
+            "model": "local",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.19562430418360843
+          },
+          {
+            "criterion": 0.20773467400287668,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.20274244875425915
+          },
+          {
+            "criterion": 0.24373223733324623,
+            "model": "radial",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.23861630803703066
+          }
+        ],
+        "sign_test": null,
+        "signals": [
+          "fragile",
+          "conflict"
+        ],
+        "source": "1cf95d6bebad57e8573fce6cc8bac171f9d07977d0c26ea08c06714567fa879d",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.0017910910000000085,
+      "profile": {
+        "check": 156,
+        "check_units": 156,
+        "mean": 0.75,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 0.4330127018922193,
+        "train": 311,
+        "train_units": 311
+      },
+      "times": {
+        "degree2": 0.005582051999999997,
+        "extra": 0.011410315999999997,
+        "hist": 0.011482115000000001,
+        "linear": 0.006961341000000001,
+        "local": 0.005236996000000001,
+        "radial": 0.004269089000000004,
+        "shallow": 0.009450102000000002
+      }
+    },
+    "Fatalities": {
+      "evidence": {
+        "block_rows": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "blocks": 9,
+        "by_loss": [
+          "extra",
+          "local",
+          "radial",
+          "hist",
+          "shallow",
+          "degree2"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": -0.08828737028070383,
+            "largest_harm_share": 0.6201927651799062,
+            "loss": 0.4773061305671634,
+            "losses": 5,
+            "omission_gain": [
+              -0.11619454337574042,
+              -0.00879406401774202
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 3
+          },
+          "extra": {
+            "gain": 0.06470465360131389,
+            "largest_harm_share": 0.9520442741640451,
+            "loss": 0.3243141066851457,
+            "losses": 3,
+            "omission_gain": [
+              0.015300785546921714,
+              0.1089758033279607
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 6,
+            "worst_block": 7
+          },
+          "hist": {
+            "gain": -0.005839689481624832,
+            "largest_harm_share": 0.5837114242254133,
+            "loss": 0.39485844976808443,
+            "losses": 4,
+            "omission_gain": [
+              -0.04820937679104015,
+              0.0341275005154652
+            ],
+            "reversals": 3,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 8
+          },
+          "local": {
+            "gain": 0.031313383776418235,
+            "largest_harm_share": 0.5633028478096107,
+            "loss": 0.35770537651004136,
+            "losses": 5,
+            "omission_gain": [
+              -0.00740619587646657,
+              0.06483496947386252
+            ],
+            "reversals": 1,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 7
+          },
+          "radial": {
+            "gain": 0.013381331406300434,
+            "largest_harm_share": 0.3840314849871404,
+            "loss": 0.37563742888015916,
+            "losses": 4,
+            "omission_gain": [
+              -0.03216140786535365,
+              0.03794778110083452
+            ],
+            "reversals": 1,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 5
+          },
+          "shallow": {
+            "gain": -0.014185988279362904,
+            "largest_harm_share": 0.5133601354053099,
+            "loss": 0.4032047485658225,
+            "losses": 5,
+            "omission_gain": [
+              -0.054103963024853874,
+              0.023278781797789083
+            ],
+            "reversals": 1,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 8
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 0.3243141066851457,
+            "model": "extra",
+            "partners": [],
+            "pilot_loss": 0.3243141066851457
+          },
+          {
+            "criterion": 0.30840080488770766,
+            "model": "degree2",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 0.30840080488770766
+          },
+          {
+            "criterion": 0.3144671211691461,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.3144671211691461
+          },
+          {
+            "criterion": 0.31458195428315944,
+            "model": "hist",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.31458195428315944
+          },
+          {
+            "criterion": 0.32063883750237554,
+            "model": "radial",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.32063883750237554
+          },
+          {
+            "criterion": 0.3233845935887602,
+            "model": "local",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.3233845935887602
+          }
+        ],
+        "control": "linear",
+        "control_loss": 0.3890187602864596,
+        "metric": "rmse",
+        "rows": 63,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 0.333010985815565,
+            "model": "extra",
+            "partners": [],
+            "pilot_loss": 0.3243141066851457
+          },
+          {
+            "criterion": 0.31680317150663007,
+            "model": "degree2",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 0.30840080488770766
+          },
+          {
+            "criterion": 0.3234440635520897,
+            "model": "shallow",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.3144671211691461
+          },
+          {
+            "criterion": 0.3236324795584371,
+            "model": "hist",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.31458195428315944
+          },
+          {
+            "criterion": 0.3293727366370371,
+            "model": "radial",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.32063883750237554
+          },
+          {
+            "criterion": 0.3321491814915107,
+            "model": "local",
+            "partners": [
+              "degree2"
+            ],
+            "pilot_loss": 0.3233845935887602
+          }
+        ],
+        "sign_test": null,
+        "signals": [],
+        "source": "77920ed63899918b4731b607814ba6585e22794603c63212666958f4865c6e53",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.0009267979999999787,
+      "profile": {
+        "check": 63,
+        "check_units": 9,
+        "mean": 2.054356512265439,
+        "null_rows": 1,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 0.4495438713977525,
+        "train": 140,
+        "train_units": 20
+      },
+      "times": {
+        "degree2": 0.004450960000000004,
+        "extra": 0.009619848000000014,
+        "hist": 0.008029854000000003,
+        "linear": 0.003599503000000004,
+        "local": 0.003861804999999996,
+        "radial": 0.004472028000000017,
+        "shallow": 0.008022840000000003
+      }
+    },
+    "biomass": {
+      "evidence": {
+        "block_rows": [
+          9,
+          8,
+          9,
+          10,
+          8,
+          9,
+          13,
+          8,
+          9,
+          9,
+          9,
+          8
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "extra",
+          "hist",
+          "shallow",
+          "local",
+          "degree2",
+          "radial"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": -0.3981897450081857,
+            "largest_harm_share": 0.44317090998075676,
+            "loss": 1.5809820900630154,
+            "losses": 6,
+            "omission_gain": [
+              -0.4923707574725824,
+              -0.22121943586383086
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 6,
+            "worst_block": 7
+          },
+          "extra": {
+            "gain": -0.01599452300576254,
+            "largest_harm_share": 0.46348414118039727,
+            "loss": 1.1987868680605922,
+            "losses": 4,
+            "omission_gain": [
+              -0.0467805564661361,
+              0.046141553575808514
+            ],
+            "reversals": 3,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 4
+          },
+          "hist": {
+            "gain": -0.13410708970761598,
+            "largest_harm_share": 0.5202702744864526,
+            "loss": 1.3168994347624456,
+            "losses": 4,
+            "omission_gain": [
+              -0.18414231723607766,
+              0.016091415368438833
+            ],
+            "reversals": 1,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 4
+          },
+          "local": {
+            "gain": -0.34143646169314845,
+            "largest_harm_share": 0.25012475289926,
+            "loss": 1.5242288067479781,
+            "losses": 11,
+            "omission_gain": [
+              -0.3894091448458785,
+              -0.2781912062312195
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 1,
+            "worst_block": 11
+          },
+          "radial": {
+            "gain": -0.8425989829382843,
+            "largest_harm_share": 0.3621124115386712,
+            "loss": 2.025391327993114,
+            "losses": 12,
+            "omission_gain": [
+              -0.9393417166125027,
+              -0.6259395316118914
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 0,
+            "worst_block": 4
+          },
+          "shallow": {
+            "gain": -0.21635299326497948,
+            "largest_harm_share": 0.5816237655273062,
+            "loss": 1.3991453383198091,
+            "losses": 4,
+            "omission_gain": [
+              -0.2634473032062512,
+              -0.03455889394976808
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 8,
+            "worst_block": 4
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 1.1067154293904904,
+            "model": "extra",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 1.1067154293904904
+          },
+          {
+            "criterion": 1.152681435842138,
+            "model": "hist",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 1.152681435842138
+          },
+          {
+            "criterion": 1.1910524440113075,
+            "model": "shallow",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 1.1910524440113075
+          },
+          {
+            "criterion": 1.266351306132395,
+            "model": "degree2",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 1.266351306132395
+          },
+          {
+            "criterion": 1.2709665834345554,
+            "model": "local",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 1.2709665834345554
+          },
+          {
+            "criterion": 1.4507278356026296,
+            "model": "radial",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 1.4507278356026296
+          }
+        ],
+        "control": "linear",
+        "control_loss": 1.1827923450548297,
+        "metric": "rmse",
+        "rows": 109,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 1.126731527472831,
+            "model": "extra",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 1.1067154293904904
+          },
+          {
+            "criterion": 1.1716799229361397,
+            "model": "hist",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 1.152681435842138
+          },
+          {
+            "criterion": 1.212164112276741,
+            "model": "shallow",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 1.1910524440113075
+          },
+          {
+            "criterion": 1.2890427501197712,
+            "model": "degree2",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 1.266351306132395
+          },
+          {
+            "criterion": 1.2917464712896032,
+            "model": "local",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 1.2709665834345554
+          },
+          {
+            "criterion": 1.4776359536512442,
+            "model": "radial",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 1.4507278356026296
+          }
+        ],
+        "sign_test": null,
+        "signals": [
+          "fragile",
+          "conflict",
+          "stalled"
+        ],
+        "source": "6f0c1f3d76bbd7c2d88a2b4534bdd26cb4a0ffe4395e1e29b3ad4642519e8534",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.0014407429999999943,
+      "profile": {
+        "check": 109,
+        "check_units": 100,
+        "mean": 19.2141376146789,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 3.827366681545832,
+        "train": 206,
+        "train_units": 200
+      },
+      "times": {
+        "degree2": 0.0027131690000000014,
+        "extra": 0.008362227,
+        "hist": 0.00802409300000001,
+        "linear": 0.0026288809999999996,
+        "local": 0.0027045459999999882,
+        "radial": 0.0032701559999999963,
+        "shallow": 0.007320243000000004
+      }
+    },
+    "cars04": {
+      "evidence": {
+        "block_rows": [
+          17,
+          11,
+          28,
+          14,
+          1,
+          11,
+          7,
+          19,
+          7
+        ],
+        "blocks": 9,
+        "by_loss": [
+          "extra",
+          "local",
+          "shallow",
+          "hist",
+          "radial",
+          "degree2"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": -6416.044725800293,
+            "largest_harm_share": 0.5333643156428292,
+            "loss": 17592.532154352626,
+            "losses": 8,
+            "omission_gain": [
+              -7438.30114723567,
+              -3925.1209280962885
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 1,
+            "worst_block": 1
+          },
+          "extra": {
+            "gain": 4443.694666615997,
+            "largest_harm_share": 0.6682295224603688,
+            "loss": 6732.792761936335,
+            "losses": 3,
+            "omission_gain": [
+              2993.5166249722733,
+              5209.252517268993
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 6,
+            "worst_block": 9
+          },
+          "hist": {
+            "gain": 2738.91533408734,
+            "largest_harm_share": 0.40758598762949,
+            "loss": 8437.572094464993,
+            "losses": 4,
+            "omission_gain": [
+              1075.831526674443,
+              3502.580854080413
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 9
+          },
+          "local": {
+            "gain": 3998.6278781472984,
+            "largest_harm_share": 0.6120915466791913,
+            "loss": 7177.8595504050345,
+            "losses": 4,
+            "omission_gain": [
+              2460.6006791664568,
+              4853.603245213017
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 7
+          },
+          "radial": {
+            "gain": 2445.6664693882212,
+            "largest_harm_share": 0.7679151261513616,
+            "loss": 8730.820959164112,
+            "losses": 2,
+            "omission_gain": [
+              1245.8933512449512,
+              2970.7881468281994
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 7,
+            "worst_block": 2
+          },
+          "shallow": {
+            "gain": 2741.045262619871,
+            "largest_harm_share": 0.3714594162317666,
+            "loss": 8435.442165932462,
+            "losses": 4,
+            "omission_gain": [
+              1091.2229498283305,
+              3564.4623650350704
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 7
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 6732.792761936335,
+            "model": "extra",
+            "partners": [],
+            "pilot_loss": 6732.792761936335
+          },
+          {
+            "criterion": 6608.294254932391,
+            "model": "local",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 6608.294254932391
+          },
+          {
+            "criterion": 7028.920660954143,
+            "model": "hist",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 7028.920660954143
+          },
+          {
+            "criterion": 7035.364662895142,
+            "model": "radial",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 7035.364662895142
+          },
+          {
+            "criterion": 7038.541575776818,
+            "model": "shallow",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 7038.541575776818
+          },
+          {
+            "criterion": 9774.838360370046,
+            "model": "degree2",
+            "partners": [
+              "radial"
+            ],
+            "pilot_loss": 9774.838360370046
+          }
+        ],
+        "control": "linear",
+        "control_loss": 11176.487428552333,
+        "metric": "rmse",
+        "rows": 115,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 7069.086564036146,
+            "model": "extra",
+            "partners": [],
+            "pilot_loss": 6732.792761936335
+          },
+          {
+            "criterion": 6931.172309156322,
+            "model": "local",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 6608.294254932391
+          },
+          {
+            "criterion": 7260.370231009014,
+            "model": "radial",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 7035.364662895142
+          },
+          {
+            "criterion": 7278.192428775308,
+            "model": "shallow",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 7038.541575776818
+          },
+          {
+            "criterion": 7279.122956110741,
+            "model": "hist",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 7028.920660954143
+          },
+          {
+            "criterion": 9959.860022447738,
+            "model": "degree2",
+            "partners": [
+              "radial"
+            ],
+            "pilot_loss": 9774.838360370046
+          }
+        ],
+        "sign_test": null,
+        "signals": [],
+        "source": "2b8a77299ab81ebe3d7a1b702a55086c959ab43a982f81435066b8415ec7fe9f",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.0012927649999999874,
+      "profile": {
+        "check": 115,
+        "check_units": 9,
+        "mean": 27621.77391304348,
+        "null_rows": 9,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 13058.570424494916,
+        "train": 154,
+        "train_units": 17
+      },
+      "times": {
+        "degree2": 0.005699353000000004,
+        "extra": 0.011950200999999994,
+        "hist": 0.010316745000000002,
+        "linear": 0.004797769999999993,
+        "local": 0.006365662999999994,
+        "radial": 0.005413806999999993,
+        "shallow": 0.009790416999999996
+      }
+    },
+    "check_times": {
+      "evidence": {
+        "block_rows": [
+          226,
+          226,
+          226,
+          225,
+          225,
+          225,
+          225,
+          225,
+          226,
+          225,
+          226,
+          225
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "extra",
+          "hist",
+          "shallow",
+          "radial",
+          "local",
+          "degree2"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": -0.14135427594873112,
+            "largest_harm_share": 0.8141465788867617,
+            "loss": 0.6129347154998865,
+            "losses": 9,
+            "omission_gain": [
+              -0.15438505909230887,
+              -0.02772047344442735
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 3,
+            "worst_block": 5
+          },
+          "extra": {
+            "gain": 0.05336535251211283,
+            "largest_harm_share": null,
+            "loss": 0.4182150870390426,
+            "losses": 0,
+            "omission_gain": [
+              0.051171616972601586,
+              0.05683566075249674
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 12,
+            "worst_block": null
+          },
+          "hist": {
+            "gain": 0.049838816974305145,
+            "largest_harm_share": null,
+            "loss": 0.4217416225768503,
+            "losses": 0,
+            "omission_gain": [
+              0.047700709143121856,
+              0.05222696688866807
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 12,
+            "worst_block": null
+          },
+          "local": {
+            "gain": -0.001805040864118923,
+            "largest_harm_share": 0.4335787826322277,
+            "loss": 0.47338548041527434,
+            "losses": 7,
+            "omission_gain": [
+              -0.003381450762343974,
+              0.001091785464262418
+            ],
+            "reversals": 1,
+            "ties": 0,
+            "wins": 5,
+            "worst_block": 12
+          },
+          "radial": {
+            "gain": 0.007068146629351013,
+            "largest_harm_share": 0.5525870291262651,
+            "loss": 0.4645122929218044,
+            "losses": 5,
+            "omission_gain": [
+              0.005004421705906648,
+              0.010596168821102814
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 7,
+            "worst_block": 1
+          },
+          "shallow": {
+            "gain": 0.02326093070480173,
+            "largest_harm_share": null,
+            "loss": 0.4483195088463537,
+            "losses": 0,
+            "omission_gain": [
+              0.02122105554046627,
+              0.024868187855305424
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 12,
+            "worst_block": null
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 0.4182150870390426,
+            "model": "extra",
+            "partners": [],
+            "pilot_loss": 0.4182150870390426
+          },
+          {
+            "criterion": 0.414000330284066,
+            "model": "hist",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 0.414000330284066
+          },
+          {
+            "criterion": 0.4229456080698452,
+            "model": "shallow",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 0.4229456080698452
+          },
+          {
+            "criterion": 0.4254264027555916,
+            "model": "radial",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 0.4254264027555916
+          },
+          {
+            "criterion": 0.43135117124246236,
+            "model": "local",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 0.43135117124246236
+          },
+          {
+            "criterion": 0.4691209209229649,
+            "model": "degree2",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 0.4691209209229649
+          }
+        ],
+        "control": "linear",
+        "control_loss": 0.4715804395511554,
+        "metric": "rmse",
+        "rows": 2705,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 0.4203517670484793,
+            "model": "extra",
+            "partners": [],
+            "pilot_loss": 0.4182150870390426
+          },
+          {
+            "criterion": 0.41584081842331855,
+            "model": "hist",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 0.414000330284066
+          },
+          {
+            "criterion": 0.4248628963568045,
+            "model": "shallow",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 0.4229456080698452
+          },
+          {
+            "criterion": 0.4274853372989701,
+            "model": "radial",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 0.4254264027555916
+          },
+          {
+            "criterion": 0.4337300809791541,
+            "model": "local",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 0.43135117124246236
+          },
+          {
+            "criterion": 0.47328592223599464,
+            "model": "degree2",
+            "partners": [
+              "extra"
+            ],
+            "pilot_loss": 0.4691209209229649
+          }
+        ],
+        "sign_test": null,
+        "signals": [],
+        "source": "0187dd959156d4ae055edd1a5eccdc227ad2b954f765c041e223ffa3c5ab542a",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.022334393000000008,
+      "profile": {
+        "check": 2705,
+        "check_units": 2705,
+        "mean": 4.4535250759328004,
+        "null_rows": 0,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 0.681054164869461,
+        "train": 5410,
+        "train_units": 5409
+      },
+      "times": {
+        "degree2": 0.02758706500000002,
+        "extra": 0.14994150899999997,
+        "hist": 0.057286973,
+        "linear": 0.015348211,
+        "local": 0.04581611299999999,
+        "radial": 0.021124177999999993,
+        "shallow": 0.031684535999999985
+      }
+    },
+    "wa_churn": {
+      "evidence": {
+        "block_rows": [
+          117,
+          119,
+          116,
+          121,
+          116,
+          118,
+          116,
+          116,
+          116,
+          117,
+          116,
+          117
+        ],
+        "blocks": 12,
+        "by_loss": [
+          "shallow",
+          "radial",
+          "hist",
+          "extra",
+          "degree2",
+          "local"
+        ],
+        "candidates": {
+          "degree2": {
+            "gain": -0.03472210553434124,
+            "largest_harm_share": 0.1788646233980622,
+            "loss": 0.46440253103047785,
+            "losses": 11,
+            "omission_gain": [
+              -0.03939544832152164,
+              -0.03081130683956068
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 1,
+            "worst_block": 9
+          },
+          "extra": {
+            "gain": -0.022501078738502267,
+            "largest_harm_share": 0.25314045829239956,
+            "loss": 0.4521815042346389,
+            "losses": 9,
+            "omission_gain": [
+              -0.024820279892920183,
+              -0.018204263174925017
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 3,
+            "worst_block": 5
+          },
+          "hist": {
+            "gain": -0.01034714797388575,
+            "largest_harm_share": 0.24729800842385743,
+            "loss": 0.44002757347002236,
+            "losses": 10,
+            "omission_gain": [
+              -0.0133542242459459,
+              -0.007845771926609457
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 2,
+            "worst_block": 3
+          },
+          "local": {
+            "gain": -0.10923201567812024,
+            "largest_harm_share": 0.15722088463381026,
+            "loss": 0.5389124411742569,
+            "losses": 12,
+            "omission_gain": [
+              -0.11636224963943437,
+              -0.10042091495942168
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 0,
+            "worst_block": 1
+          },
+          "radial": {
+            "gain": -0.005315626784494543,
+            "largest_harm_share": 0.23992217207955158,
+            "loss": 0.43499605228063115,
+            "losses": 9,
+            "omission_gain": [
+              -0.007623897237034993,
+              -0.0038175280782267174
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 3,
+            "worst_block": 4
+          },
+          "shallow": {
+            "gain": -0.0017375991604499652,
+            "largest_harm_share": 0.21544998156863132,
+            "loss": 0.4314180246565866,
+            "losses": 8,
+            "omission_gain": [
+              -0.004470522994129755,
+              -0.00023544736110414632
+            ],
+            "reversals": 0,
+            "ties": 0,
+            "wins": 4,
+            "worst_block": 9
+          }
+        },
+        "complementary": [
+          {
+            "criterion": 0.4253476489599757,
+            "model": "shallow",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.4253476489599757
+          },
+          {
+            "criterion": 0.4285870893914418,
+            "model": "hist",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.4285870893914418
+          },
+          {
+            "criterion": 0.4293390667579562,
+            "model": "radial",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.4293390667579562
+          },
+          {
+            "criterion": 0.4309820315468004,
+            "model": "extra",
+            "partners": [
+              "shallow"
+            ],
+            "pilot_loss": 0.4309820315468004
+          },
+          {
+            "criterion": 0.4333428052818103,
+            "model": "degree2",
+            "partners": [
+              "shallow"
+            ],
+            "pilot_loss": 0.4333428052818103
+          },
+          {
+            "criterion": 0.43704276251878216,
+            "model": "local",
+            "partners": [
+              "shallow"
+            ],
+            "pilot_loss": 0.43704276251878216
+          }
+        ],
+        "control": "linear",
+        "control_loss": 0.4296804254961366,
+        "metric": "log_loss",
+        "rows": 1405,
+        "scope": "Development ranking only. Retest on new units before choosing a model.",
+        "shortlist": [
+          {
+            "criterion": 0.428329059603912,
+            "model": "shallow",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.4253476489599757
+          },
+          {
+            "criterion": 0.43136197247227814,
+            "model": "hist",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.4285870893914418
+          },
+          {
+            "criterion": 0.4323362205281046,
+            "model": "radial",
+            "partners": [
+              "linear"
+            ],
+            "pilot_loss": 0.4293390667579562
+          },
+          {
+            "criterion": 0.434127943521631,
+            "model": "extra",
+            "partners": [
+              "shallow"
+            ],
+            "pilot_loss": 0.4309820315468004
+          },
+          {
+            "criterion": 0.4362850682080901,
+            "model": "degree2",
+            "partners": [
+              "shallow"
+            ],
+            "pilot_loss": 0.4333428052818103
+          },
+          {
+            "criterion": 0.44003661185038095,
+            "model": "local",
+            "partners": [
+              "shallow"
+            ],
+            "pilot_loss": 0.43704276251878216
+          }
+        ],
+        "sign_test": null,
+        "signals": [
+          "stalled"
+        ],
+        "source": "792cf0a050ca2986ecf20aa8e0a5a2851acbad9e25c1072d2c009dbe9620e036",
+        "split": "grouped"
+      },
+      "planning_cpu": 0.012360578999999983,
+      "profile": {
+        "check": 1405,
+        "check_units": 1395,
+        "mean": 0.2669039145907473,
+        "null_rows": 4,
+        "overlap": 0,
+        "seen_patterns": 0,
+        "std": 0.44234174002334714,
+        "train": 2824,
+        "train_units": 2789
+      },
+      "times": {
+        "degree2": 0.104233608,
+        "extra": 0.03793698300000001,
+        "hist": 0.052376047999999994,
+        "linear": 0.016362796000000002,
+        "local": 0.023878241000000022,
+        "radial": 0.016479897999999993,
+        "shallow": 0.02916838599999999
+      }
+    }
+  },
+  "version": {
+    "inputs": {
+      "CASchools": {
+        "sha256": "895568b58b16b78e03b344502b6ff76b27f7d22dcbe3a699e766a54dd151fee8",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/CASchools.csv"
+      },
+      "Cigar": {
+        "sha256": "ca583b833774d70c7d14c42bfe23c43fcfb74c77bda326bf54509fc57002241b",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Ecdat/Cigar.csv"
+      },
+      "College": {
+        "sha256": "8b99c8015da8c3db26844d904b080e8807cad6c1b5c6e9d10187b312b35b89a6",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/ISLR/College.csv"
+      },
+      "Fatalities": {
+        "sha256": "ae265c1b14b4a023179b3af5db33b6a659ccf804987f26e8349826d4083ee149",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/Fatalities.csv"
+      },
+      "biomass": {
+        "sha256": "0428e4c7e2cd126dfa558f61ffdcd77b303e7b1d96acfb55f0d150f7ce452e6d",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/biomass.csv"
+      },
+      "cars04": {
+        "sha256": "25250ec384ff3c603e4eb686321e32e5a2c19526c7daf683918f03b5e0ee6ecc",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/cars04.csv"
+      },
+      "check_times": {
+        "sha256": "60bd21e3a2ed12f9ff537acd04cbb83072deb48faf1c96c4ec1e56dfd35ac2d7",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/check_times.csv"
+      },
+      "wa_churn": {
+        "sha256": "720b67923e990d9c6ea5b6fa07c0ff15552d7f5bd79d48843fd5c7505a8e71a6",
+        "source": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/modeldata/wa_churn.csv"
+      }
+    },
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "planner": "7569f3f549dd61309dec4166f2c862dc7479930879d91f890ca0789186e2df8f",
+    "python": "3.12.13",
+    "selector": "6a926f44feacb583a841d50c24da1e1630435a2ae4001c818b3dd27fa96c03d5",
+    "sklearn": "1.7.2",
+    "study": "f1350e62662106fb1edc0432932311e78d208e2722d91f56e48e725b36b476e2"
+  }
+}

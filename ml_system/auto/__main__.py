@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from ..arena.budget import flags
-from . import block_search, execution_audit, export_check, scout, stages, team, watch
+from . import refit_choice, shortlist, block_search, execution_audit, export_check, scout, stages, team, watch
 from . import allocate, autopilot, brief, challenger, continuation, fidelity, horizon, horizon_review, identity, lag_audit, launch, meter, omissions, sources, time_report, tracker
 
 
@@ -15,6 +15,8 @@ def main():
     cmds = cli.add_subparsers(dest="action", required=True)
     light = {
         "scout": scout,
+        "shortlist": shortlist,
+        "refit-choice": refit_choice,
         "team": team,
         "check-probabilities": export_check,
         "watch": watch,

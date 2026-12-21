@@ -7,7 +7,7 @@ from math import isclose
 from pathlib import Path
 from time import monotonic
 
-from . import effort, meter, panel_evidence, routes
+from . import effort, meter, panel_evidence, routes, shortlist
 from .. import lab_agents
 
 LEVELS = effort.LEVELS
@@ -152,6 +152,9 @@ def prepare(
     reserve=None,
     model=None,
     study=None,
+    pilot_table=None,
+    structure="auto",
+    preserve_review=False,
     priority="quality",
     catalog=None,
 ):
@@ -199,7 +202,7 @@ def prepare(
         note = [line(n["finding"]), line(n["limit"])]
         if notes.setdefault(key, note) != note:
             raise ValueError("Conflicting source IDs")
-    if mode == "blind" and (notes or study):
+    if mode == "blind" and (notes or study or pilot_table is not None):
         raise ValueError("Blind work excludes source notes and previous study imports")
     if study:
         if core["metric"] != study["metric"]:
@@ -208,6 +211,19 @@ def prepare(
         signals.update(panel_evidence.risks(study))
     if signals:
         core["review_signals"] = sorted(signals)
+    # Supply the order only to reviewers after independent proposals.
+    review = None
+    if pilot_table is not None:
+        if (
+            study
+            or not isinstance(pilot_table, dict)
+            or any(pilot_table.get(k) != core[k] for k in ("goal", "metric"))
+        ):
+            raise ValueError("Use one pilot matching the card goal and metric")
+        review = shortlist.review(shortlist.analyze(pilot_table))
+        signals.update(review["signals"])
+    if structure not in ("auto", "sequential", "separable"):
+        raise ValueError("Unknown decision structure")
     if reasoning not in ("auto", *LEVELS) or profile not in ("auto", *PROFILES):
         raise ValueError("Unknown profile or reasoning setting")
     if tokens is not None and (type(tokens) is not int or tokens < 1):
@@ -241,14 +257,30 @@ def prepare(
             if signals & {"conflict", "stalled", "novel"}
             else ("deep" if hard or notes else "quick")
         )
+        if structure == "sequential" and target == "team":
+            target = "deep"
+        if structure == "separable":
+            target = "team"
+        if review and target == "quick":
+            target = "deep"
     reasons = []
     # Preserve independent review when notes alone would displace it.
     plans = [
-        (tier, read)
+        (tier, read, 0)
         for tier in reversed(PROFILES[: PROFILES.index(target) + 1])
         for read in ((True, False) if notes and tier != "quick" else (False,))
     ]
-    for tier, read in plans:
+    # When explicitly requested, prefer a lower automatic effort on the
+    # proposer, then on the critic, to losing the review completely. Keep
+    # the lead at the original effort and preserve explicit overrides.
+    if (
+        preserve_review
+        and target != "quick"
+        and priority == "quality"
+        and reasoning == "auto"
+    ):
+        plans[-1:-1] = [("deep", False, n) for n in (1, 2)]
+    for tier, read, saving in plans:
         roots = ["solver"]
         if tier == "team":
             roots.append("specialist")
@@ -259,10 +291,13 @@ def prepare(
         settings = {}
         notices = []
         for role in roles:
+            compress = role in ("solver", "critic")[:saving] and not overrides.get(
+                role, {}
+            ).get("reasoning")
             settings[role], notice = effort.resolve(
                 role,
                 signals,
-                priority,
+                "balanced" if compress else priority,
                 model,
                 reasoning,
                 overrides.get(role, {}),
@@ -270,6 +305,10 @@ def prepare(
             )
             if notice:
                 notices.append(notice)
+        if saving:
+            notices.append(
+                "Review retained on a smaller allowance. Check the planned effort per role."
+            )
         spec = dict(
             priority=priority,
             capability_check=supported is not None,
@@ -285,6 +324,14 @@ def prepare(
             waves=waves,
             reasons=reasons,
         )
+        if review:
+            spec["pilot_review"] = review
+            if tier == "quick":
+                notices.append(
+                    "No reviewer fits this profile. Inspect the pilot locally before acting on the proposal."
+                )
+        if structure != "auto":
+            spec["structure"] = structure
         estimates = pending_costs(spec, {})
         spec["allowances"] = estimates
         work = sum(estimates.values())
@@ -312,6 +359,8 @@ def request(spec, role, replies):
     if role not in spec["settings"]:
         raise ValueError("Role unavailable for this profile")
     packet = dict(task=spec["task"])
+    if role in ("critic", "lead") and spec.get("pilot_review"):
+        packet["development_review"] = spec["pilot_review"]
     if role == "reader":
         packet["source_notes"] = spec["notes"]
     views = {k: replies[k] for k in DEPENDENCIES.get(role, ()) if k in replies}
@@ -361,7 +410,9 @@ def pending_costs(spec, replies):
 
 
 def summary(spec):
-    return {k: v for k, v in spec.items() if k not in ("task", "notes")} | dict(
+    return {
+        k: v for k, v in spec.items() if k not in ("task", "notes", "pilot_review")
+    } | dict(
         planned=sum(spec["allowances"].values()),
         scope="Advisory only. Estimates are not provider limits. Keep final scoring outside the team.",
     )
@@ -619,6 +670,22 @@ def bind(cmds):
         type=int,
         help="Tokens left for the host, default one sixth rounded up",
     )
+    cli.add_argument(
+        "--pilot-table",
+        type=Path,
+        help="Local development predictions for reviewers only",
+    )
+    cli.add_argument(
+        "--structure",
+        choices=("auto", "sequential", "separable"),
+        default="auto",
+        help="For automatic profiles, state whether independent proposals are useful",
+    )
+    cli.add_argument(
+        "--preserve-review",
+        action="store_true",
+        help="Try balanced effort on proposer and critic before dropping review",
+    )
     cli.add_argument("--profile", choices=("auto", *PROFILES), default="auto")
     cli.add_argument("--reasoning", choices=("auto", *LEVELS), default="auto")
     cli.add_argument(
@@ -694,10 +761,12 @@ def main(a):
     card = parse(a.card)
     if not isinstance(card, dict) or bool(a.study) != bool(a.pair or a.panel):
         raise ValueError("Supply a card object. Use --study with --pair or --panel.")
-    if card.get("mode") == "blind" and a.study:
+    if a.pilot_table and a.study:
+        raise ValueError("Choose only one development input")
+    if card.get("mode") == "blind" and (a.study or a.pilot_table):
         raise ValueError("Do not load previous studies into blind work")
-    if a.evidence_only and not a.study:
-        raise ValueError("Use --evidence-only with a study")
+    if a.evidence_only and not (a.study or a.pilot_table):
+        raise ValueError("Use --evidence-only with a study or pilot table")
     if a.pilot_blocks is not None and not a.panel:
         raise ValueError("--pilot-blocks requires --panel")
     report = parse(a.study) if a.study else None
@@ -716,6 +785,13 @@ def main(a):
             report, a.panel, a.pilot_blocks[0], a.feedback_lags, detail=a.evidence_only
         )
         study["lag_comparison"] = compare_lags(study["feedback"])
+    pilot = parse(a.pilot_table) if a.pilot_table else None
+    if a.pilot_table and not isinstance(pilot, dict):
+        raise ValueError("Supply a pilot table object")
+    if pilot is not None and a.evidence_only:
+        review = prepare(card, tokens=None, pilot_table=pilot)["pilot_review"]
+        print(compact(review))
+        return
     if a.evidence_only:
         if (
             card.get("mode", "offline") not in ("open", "offline")
@@ -738,6 +814,9 @@ def main(a):
         reserve=a.reserve,
         model=a.model,
         study=study,
+        pilot_table=pilot,
+        structure=a.structure,
+        preserve_review=a.preserve_review,
     )
     if a.status:
         if parse(a.status / "plan.json") != {"pin": fingerprint(spec)}:
