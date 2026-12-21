@@ -5,6 +5,8 @@ description: Verify ML code, loss math, configurations, evaluation, and inferenc
 
 # Verify an ML workflow
 
+In Codex, follow the [live Studio handoff](../using-rigorml/studio.md) when starting or resuming project work. Open the project viewer beside the chat once and record native work as it progresses.
+
 1. Trace data from split through preprocessing, training, scoring, and serving. Check fit scope, target alignment, input availability, state reset, warm-up, and train/serve parity.
 2. Derive the units, shapes, bounds, and aggregation of the objective or metric. Test a tiny hand-computable example, edge cases, and gradients when relevant.
 3. Check current package versions and the actual signatures, defaults, and config keys. Cite the applicable docs or source. Identify unverified requirements explicitly.

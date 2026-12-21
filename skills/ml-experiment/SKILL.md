@@ -5,6 +5,8 @@ description: Register a controlled ML comparison, record successes and failures,
 
 # Keep a reproducible experiment journal
 
+In Codex, follow the [live Studio handoff](../using-rigorml/studio.md) when starting or resuming project work. Open the project viewer beside the chat once and record native work as it progresses.
+
 Read the project's existing evaluator, journal and lessons before spending a search budget. Reuse its tracker when available. Otherwise append to `experiments/journal.md` and `experiments/lessons.md` in the target project. Keep private datasets, raw traces, credentials, weights and user-specific paths out of public records.
 
 ## Register independent proposals

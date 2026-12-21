@@ -384,6 +384,8 @@ def main():
         if args.html:
             with args.html.open("x", encoding="utf-8") as out:
                 out.write(html(result))
+        from .studio.session import publish
+        publish(proposals=len(result["hypotheses"]), blockers=len(result["development"]["blockers"]))
         print(json.dumps(result, indent=2, allow_nan=False, ensure_ascii=False))
         if result["development"]["blockers"]:
             raise SystemExit(2)

@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -45,7 +46,7 @@ def main():
     parser.add_argument(
         "--home",
         type=Path,
-        default=Path.home() / ".rigorml" / "studio",
+        default=Path(os.environ.get("RIGORML_QUEUE_HOME", Path.home() / ".rigorml" / "studio")),
         help="Private queue directory. Use the same one in every terminal",
     )
     subs = parser.add_subparsers(dest="action")
@@ -143,6 +144,8 @@ def main():
     if getattr(a, "study_card", None) and not a.study:
         parser.error("--study-card requires --study")
     home = dbdir(a.home)
+    from .session import connect
+    connect(queue=home)
     if a.action is None or a.action == "serve":
         return serve(
             home,

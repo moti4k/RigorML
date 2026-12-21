@@ -90,6 +90,12 @@ def publish(out, report, members=None):
 
 
 def summary(head, report):
+    from .studio.session import publish as show
+    audit = report["audit"]
+    show(metric=report["metric"], baseline=audit.get("control"), value=audit.get("policy"),
+         direction="max" if report["metric"]=="accuracy" else "min", proposals=len(report["proposals"]), quarantined=len(report["quarantine"]),
+         rows=report["rows"], audit_rows=report["layout"]["audit"]["rows"],
+         synthetic=bool(report.get("synthetic_demo")), receipt=head)
     return dict(schema=report["schema"], receipt=head, layout=report["layout"], metric=report["metric"],
                 reference=report["reference"], policy=report["policy"], quarantined=len(report["quarantine"]),
                 decision=report["decision"], audit=report["audit"],

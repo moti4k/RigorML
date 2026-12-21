@@ -67,7 +67,7 @@ Open a downloaded HTML file in your browser. No installation or account required
 
 > Set up https://github.com/moti4k/RigorML in this folder following .codex/INSTALL.md. Run its offline handwritten digits example on CPU. Verify the result and open the report. Tell me how to use my own data next.
 
-**Follow a run** · Ask Codex to open your unattended run in [Studio beside the chat](.codex/INSTALL.md#show-the-live-result-in-codex). Check the baseline, model choice and held result there.
+**Follow a run** · The linked Codex runner connects to one [live Studio per project](STUDIO.md#project-sessions). Codex opens it beside the chat when the browser is available or shares its local link. See analyses, the current plan and training results in one place.
 
 **Manual setup** · Link the nine skills to an existing project. Keep the checkout in place.
 

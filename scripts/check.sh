@@ -2,6 +2,7 @@
 # Run from a checkout or an extracted source release, with the Python environment activated.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+export RIGORML_STUDIO=off
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT

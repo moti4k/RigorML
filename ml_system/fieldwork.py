@@ -186,6 +186,9 @@ def main():
             result = audit(args.folder, getattr(args, "expect", None))
     except (ValueError, KeyError, OSError) as exc:
         parser.error(str(exc))
+    if args.action in ("audit", "record"):
+        from .studio.session import publish as show
+        show(records=result["records"], receipt=result["digest"])
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

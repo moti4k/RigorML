@@ -22,6 +22,7 @@ const studyWord = (key) =>
     unknown: t("Worker unverified", "Процесс не проверен"),
     running: t("Running", "В работе"),
     starting: t("Starting", "Запуск"),
+    launched: t("Launched", "Запущено"),
     stopped: t("Stopped", "Остановлено"),
     failed: t("Failed", "Ошибка"),
     ready: t("Ready", "К запуску"),
@@ -591,4 +592,53 @@ function historyView(h, full = false) {
       ? t("Scores withheld. Rerun both methods on the corrected split.", "Оценки скрыты. Повторите оба опыта на исправленном разбиении.")
       : t("Only the supplied assignments were checked. Verify the training code and feature availability.", "Проверен только состав переданных разбиений. Сверьте код обучения и доступность признаков."))) : "";
   return head + checks + accuracy + (h.trials && !unsafe ? tests : "") + summary;
+}
+
+// Work outside the queue shares a timeline, never a common score axis.
+function sessionView(feed, full = false) {
+  if (!feed) return "";
+  const stages = {
+    plan: t("Plan", "План"), review: t("Prior work", "История проекта"),
+    eda: t("Data analysis", "Анализ данных"), research: t("Research", "Исследование"),
+    experiment: t("Experiment", "Эксперимент"), training: t("Training", "Обучение"),
+    validation: t("Validation", "Проверка"), delivery: t("Delivery", "Результат"),
+  };
+  const labels = {
+    rows: t("Rows","Строк"), audit_rows: t("Audit rows","На проверке"),
+    proposals: t("Proposals","Гипотез"), quarantined: t("Quarantined","Исключено"),
+    sources: t("Sources","Источников"), routes: t("Routes","Направлений"),
+    readings: t("Readings","Публикаций"), tests: t("Proposed tests","Предложено тестов"),
+    blockers:t("Blockers","Препятствий"), records:t("Evidence records","Записей об источниках"),
+    units:t("Independent units","Единиц сравнения"), fits:t("Fits","Обучений"),
+    evaluated:t("Tests run","Выполнено тестов"), skipped:t("Skipped","Пропущено"),
+    nodes: t("Nodes","Узлов"), links: t("Edges","Связей"),
+  };
+  const locale = ru ? "ru-RU" : "en-GB";
+  const num = n=> n.toLocaleString(locale,{maximumSignificantDigits:7});
+  const entries = full ? feed.events : feed.events.slice(0, state.study || state.plan ? 1 : 3);
+  const items = entries.map(e => {
+    const details = Object.entries(labels).filter(([k])=>Number.isFinite(e[k]))
+      .map(([k, label])=>`${label} ${num(e[k])}`);
+    if (e.interval?.length === 2 && e.interval.every(Number.isFinite))
+      details.push(t("Gain · 95% interval ", "Прирост · 95% интервал ") + e.interval.map(num).join(" … "));
+    const own = e.command === "note";
+    const status = e.status === "blocked" ? t("Blocked","Заблокировано") : studyWord(e.status);
+    const stamp = new Date(e.updated * 1000).toLocaleDateString(locale,{day:"2-digit",month:"short"});
+    const metric = Number.isFinite(e.value) ? `<strong>${esc(e.metric)} ${e.direction==="min"?"↓":e.direction==="max"?"↑":""}
+      ${Number.isFinite(e.baseline)? num(e.baseline)+" → ":""}${num(e.value)}</strong>`:"";
+    return `<li class="projectEvent" data-outcome="${esc(e.status)}">
+      <small>${esc(stamp)} · ${time(e.updated)}<span>${esc(status)}</span></small>
+      <div><small>${esc(stages[e.stage])} · ${own?t("Agent note","Запись агента"):esc(e.command)}${e.synthetic ? t(" · Synthetic example"," · Синтетический пример") : ""}</small>
+      ${e.label ? `<b>${esc(e.label)}</b>` : ""}${details.length ? `<span>${esc(details.join("  ·  "))}</span>`:""}
+      ${e.next?`<span>${t("Next","Далее")} → ${esc(e.next)}</span>`:""}
+      ${full && e.receipt? `<small>${t("Receipt","Отпечаток")} · ${esc(e.receipt)}</small>`:""}</div>${metric}</li>`;
+  }).join("");
+  const link = (k,label)=>`<button class="text" data-view="${k}" data-focus="timeline-${k}">${label} ${icon("arrow-up-right")}</button>`;
+  const title = full ? t("Project history","История работы") : t("Latest activity","Сейчас в проекте");
+  return `<article class="pad sessionLog"><div class="bar"><h2>${title}</h2><div class="tools">
+  ${state.study||state.history ? link("study",t("Study","Исследование")):""}
+  ${state.plan ? link("plan",t("Plan","План")):""}
+  ${full ? "" : link("reports", t("All updates","Все записи")+" · "+feed.total)}</div></div>
+  ${items ? `<ol>${items}</ol>` : sheetNote(t("Studio is connected. Analysis results and project updates will appear here automatically.","Studio подключена. Здесь появятся результаты анализа и записи о ходе работы."))}
+  ${full && feed.total>entries.length ? sheetNote(t("Showing the latest ","Последние ")+entries.length+t(" of "," из ")+feed.total):""}</article>`;
 }

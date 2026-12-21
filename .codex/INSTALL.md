@@ -32,15 +32,13 @@ Check for `complete` and open the returned report path relative to `.rigorml-run
 
 ## Show the live result in Codex
 
-For an unattended job, ask Codex to open Studio beside the chat. The agent can run this command from the project directory, keeping the process alive while the viewer is needed.
+At the start of project work follow the [live Studio handoff](../skills/using-rigorml/studio.md). Use the same working directory as the project. Open the returned address in the built-in browser when available and give the user the link. The linked runner automatically starts or reconnects the local viewer on work commands.
 
 ```bash
-python3.12 .agents/skills/using-rigorml/run.py studio serve --study .rigorml-runs/first --port 0
+python3.12 .agents/skills/using-rigorml/run.py session open --lang en
 ```
 
-Use the actual study folder for an existing run. Open the printed loopback address in the built-in browser when available, or provide the link. Verify the score against the printed report. Keep the viewer read-only. Stopping this viewer leaves training alone. Studio needs its own [dependency](../STUDIO.md) even for a read-only viewer or a batch measurement. If the private environment was created for training alone, run `"$tool/.venv/bin/python" -m pip install -r "$tool/ml_system/studio/requirements.txt"` with `tool` set to the linked checkout. A project with its own training loop can use [native monitoring](../STUDIO.md) instead.
-
-If earlier work matters, [open its saved review](../CONTINUE.md#show-the-history-in-studio) alongside the study. Use the receipt retained when Codex made the snapshot.
+For an existing run, add `--study .rigorml-runs/first` with the correct directory. For previous work, [attach a verified review](../STUDIO.md#project-sessions). The project viewer works with Python 3.12 alone. Install the Studio requirements for the queue and full resource metrics. Training has separate dependencies.
 
 ## Link a separate checkout
 

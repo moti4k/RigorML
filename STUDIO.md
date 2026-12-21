@@ -12,6 +12,25 @@ python -m rigorml studio serve --work
 
 Open `http://127.0.0.1:8765/`. The dashboard starts a small synthetic manufacturing example when resources allow. Use **RU** or **EN** to change the interface. Stop with Ctrl+C. To just look, run `python -m rigorml studio`. Starting a read-only viewer leaves the queue alone. A separate `python -m rigorml studio worker` can run without a browser. Use `worker --once` for a single admission attempt. Exit code 2 means no eligible job.
 
+## Project sessions
+
+The [Codex runner](.codex/INSTALL.md#show-the-live-result-in-codex) connects work commands automatically. Direct invocations of `rigorml.py` do the same when `CODEX_THREAD_ID` is present or `RIGORML_STUDIO=auto` is set. Outside Codex opt in with that variable or use the manual queue above. Set `RIGORML_STUDIO=off` for scripts that must avoid automatic startup. Explicit `session` commands still work.
+
+From a project with an installed link, run any of the following via the agent or directly with Python 3.12.
+
+```bash
+python3.12 .agents/skills/using-rigorml/run.py session open --lang en
+python3.12 .agents/skills/using-rigorml/run.py session status
+python3.12 .agents/skills/using-rigorml/run.py session note eda "Checked duplicate IDs" --next "Validate split boundaries"
+python3.12 .agents/skills/using-rigorml/run.py session close
+```
+
+- **Overview** shows the last updates, attached study or plan and available resources. **Reports** shows up to 80 recent updates and the original receipts when supplied. A launched background process still needs its own evaluation. See **Study** for the current stage, attempts, selection and final audit.
+- **Automatic updates** include command outcomes and selected aggregates from EDA, investigation, research, graph review, probes and paired comparisons. Tracked plans, saved continuation reviews, unattended studies and queue jobs attach as they run. The viewer reads the latest attachment of each type. Restore an existing project with `session open --plan DIR --study DIR --review FILE --review-receipt SHA256`. Omit unused pairs. Keep the receipt from the original review. Changed history is hidden.
+- **Native work** appears when the agent [records a milestone](skills/using-rigorml/studio.md). The viewer does not read the conversation or intercept arbitrary scripts. A command event records the last observed status. An abruptly killed client may leave an unfinished entry. Consult the study or queue for live process state.
+- **Privacy** · Use on a trusted single-user host. The server binds to loopback with read-only HTTP access. Other local clients could read the dashboard. The history, attachment locations and default project queue stay under `~/.rigorml/sessions/`, keyed by resolved working directory and optional `RIGORML_TASK`. Use a distinct task key to isolate studies in the same folder. Explicit `studio --home` selects that private queue. Keep keys stable across commands. No input rows, command lines or chat content are copied to the timeline by the runner. Labels, notes and plan text can be visible, so keep them non-sensitive.
+- **Lifetime** · The viewer stops after an idle hour without reads or updates. Closing it leaves training and records intact. Reconnect with the next work command or `session open`. The address can change on restart. A remote loopback URL requires access on that host or a permitted tunnel. For full host telemetry and the queue, install the Studio requirements and restart the viewer.
+
 ## Read the workspace
 
 Use the top navigation or the menu on narrow screens. Select **Live** to open the 16-job recording and **Recorded** to return to your queue. For a direct link, append `/?lang=en&demo` to the server address. The recording cannot change local jobs.

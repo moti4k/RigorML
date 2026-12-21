@@ -210,4 +210,8 @@ def main(a):
             spec["next"] = "Use public terms only. Search externally with the host tools. Record actual findings separately."
         else:
             spec["next"] = "Use permitted local evidence only. Do not fetch links."
+    from ..studio.session import publish
+
+    if a.mode != "blind":
+        publish(sources=len(spec["leads"]), routes=len(spec.get("connections", {}).get("routes", [])))
     print(json.dumps(spec, ensure_ascii=False, indent=2))

@@ -5,6 +5,8 @@ description: Investigate ML decisions and related questions across disciplines u
 
 # Research a decision across disciplines
 
+In Codex, follow the [live Studio handoff](../using-rigorml/studio.md) when starting or resuming project work. Open the project viewer beside the chat once and record native work as it progresses.
+
 For a substantial question use [cross-disciplinary search](references/exploration.md). Start from the decision, map the mechanism into another field, seek counterevidence and compare what each search path missed. Use the host’s authorized research tools for fresh sources. Keep private details local. Return the change in the decision, the evidence and its limits.
 
 For open work, follow the [web investigation guide](references/web.md). Use host web and document tools plus targeted specialist indexes. Search for a competing explanation outside the original field. Follow citations in both directions and check corrections. Use `research gather` for repeatable public queries and `research explore` for a local queue. Verify pivotal claims in the original material, test the decision without influential sources and distinguish missing access from negative evidence.

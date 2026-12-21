@@ -5,6 +5,8 @@ description: Analyze a competition solution, audit its evidence, and turn promis
 
 # Review a competition solution
 
+In Codex, follow the [live Studio handoff](../using-rigorml/studio.md) when starting or resuming project work. Open the project viewer beside the chat once and record native work as it progresses.
+
 When starting from a contest link, inspect permitted rules, metric, deadlines, data access, sample submission and quota in the user's connected session. Use public task terms only for external search. Check that the local command or download has its own authorized access. Ask for the one missing action if the user must join or accept terms. Save a valid local submission and verify the metric on the correct units. Before a requested upload, verify authorization, account, file digest, duplicates and remaining quota. Record returned ID and score separately from development. For [outside comparisons](../../SCOUT.md), separate verified ranks, unranked code paths and community links.
 
 1. **Recover the task contract.** Record the target, metric and its aggregation, split unit, prediction horizon, inference inputs, and when labels become available. Identify the actual evaluation window before recommending a holdout.

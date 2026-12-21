@@ -5,12 +5,14 @@ from importlib.metadata import PackageNotFoundError, version
 import json
 from pathlib import Path
 import runpy
+import os
 import sqlite3
 import sys
 
 ROOT = Path(__file__).resolve().parent
 RESEARCH = ROOT / "benchmarks/campaign"
 COMMANDS = {
+    "session": ("ml_system.studio.session", "Connect this project to its live read-only Studio"),
     "auto": ("ml_system.auto", "Plan, freeze and audit a local research project"),
     "studio": ("ml_system.studio", "Inspect training, queue local jobs and monitor resource use"),
     "methods": ("ml_system.methods", "Inspect source-linked mechanisms and plan controlled transfer tests"),
@@ -297,6 +299,9 @@ def main():
         if command not in ("fit", "predict"):
             sys.argv.pop(1)
         try:
+            if command == "session":
+                from ml_system.studio.session import main as session
+                return session()
             runpy.run_module(COMMANDS[command][0], run_name="__main__", alter_sys=True)
         except ModuleNotFoundError as e:
             parser.error(f"{e}. Run python -m rigorml doctor and check optional dependencies.")
@@ -313,4 +318,10 @@ def main():
 
 
 if __name__ == "__main__":
+    mode = os.environ.get("RIGORML_STUDIO", "auto" if os.environ.get("CODEX_THREAD_ID") else "off")
+    if mode == "auto":
+        from ml_system.studio.session import observe
+
+        with observe(sys.argv[1:], COMMANDS):
+            sys.exit(main())
     sys.exit(main())

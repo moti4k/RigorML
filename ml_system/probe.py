@@ -200,6 +200,8 @@ def main():
         if args.html:
             with args.html.open("x", encoding="utf-8") as out:
                 out.write(investigate.html(plan, result))
+        from .studio.session import publish
+        publish(evaluated=len(result["tests"]), skipped=len(result["skipped"]), fits=result["fits"])
         print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, TypeError, KeyError) as exc:
         parser.error(str(exc))

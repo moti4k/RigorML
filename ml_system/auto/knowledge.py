@@ -299,6 +299,7 @@ def main(a):
         if a.implementation or a.sources or a.id or (a.metric and not search):
             raise ValueError("Choose only one type of graph")
         from . import connections, evidence_routes
+        from ..studio.session import publish
 
         if search:
             output = evidence_routes.find(
@@ -310,8 +311,12 @@ def main(a):
                 semantic=a.semantic,
                 limit=3 if a.limit is None else a.limit,
             )
+            publish(routes=len(output["routes"]),
+                    readings=sum(len(r["papers_and_proposed_tests"]) for r in output["routes"]),
+                    tests=sum(len(r["proposals_from_ranked_steps"]) for r in output["routes"]))
         else:
             output = connections.graph(a.exclude)
+            publish(nodes=output["counts"]["nodes"], links=output["counts"]["edges"])
             if a.html:
                 connections.render(output, a.html)
                 print(a.html)

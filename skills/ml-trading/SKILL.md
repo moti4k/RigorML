@@ -5,6 +5,8 @@ description: Research and test trading signals, forecast probabilities, portfoli
 
 # Test a market hypothesis
 
+In Codex, follow the [live Studio handoff](../using-rigorml/studio.md) when starting or resuming project work. Open the project viewer beside the chat once and record native work as it progresses.
+
 When a binary bid has two clocks, signed prints and sizes, [compare queue scenarios](../../benchmarks/system/auto/passive_queue/README.md). Split forecast gains by snapshot agreement at decision time. Require independent fill evidence for cash claims.
 
 Audit [passive fills and delayed venue joins](../../benchmarks/system/LOOPS.md#execution). Specify arrival, queue ahead, partial fills, censoring, the side convention and the adverse markout clock before fitting. Compare a touch proxy with a displayed-queue proxy and real acknowledgments if available. Count both missing and moved quotes. Re-test a second feed under realistic additional delay. Use the [source review](../ml-research/references/fieldwork.md) with public terms when allowed and check fee and settlement versions for the exact contract.

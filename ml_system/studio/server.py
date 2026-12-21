@@ -15,7 +15,7 @@ import threading
 import time
 from urllib.parse import urlsplit
 
-from . import probe, study, review
+from . import probe, study, review, runtime
 from .exchange import exchange
 from .runtime import arrange, settings, snapshot, worker
 
@@ -151,7 +151,10 @@ class StudioServer(ThreadingHTTPServer):
     request_queue_size = 32
 
 
-def make_server(home, port, hosts, manage, plan=None, experiment=None, card=None, panel=None, history=None):
+def make_server(home, port, hosts, manage, plan=None, experiment=None, card=None, panel=None, history=None,
+                *, project=None):
+    if project and manage:
+        raise ValueError("Project viewers are read only")
     token = secrets.token_urlsafe(32)
 
     class Handler(BaseHTTPRequestHandler):
@@ -191,11 +194,17 @@ def make_server(home, port, hosts, manage, plan=None, experiment=None, card=None
             if route in FILES:
                 name, kind = FILES[route]
                 return self.send((HERE / name).read_bytes(), kind)
+            if project and route == "/api/session":
+                return self.send(project.ident)
             if route == "/api/state":
                 streams = {k: list(v.copy()) for k, v in hosts.items()}
                 local = streams.get("Local")
-                state = snapshot(home, local[-1] if local else None)
-                active = study.snapshot(experiment, card, panel)
+                refs, feed = project.read() if project else ({}, None)
+                state = snapshot(refs.get("queue", home), local[-1] if local else None)
+                active = study.snapshot(refs.get("study", experiment), card, refs.get("panel", panel))
+                if project:
+                    state["session"] = feed
+                    state["session"]["needs_psutil"] = sys.platform != "linux" and runtime.psutil is None
                 public = copy.deepcopy(streams)
                 for stream in public.values():
                     for sample in stream:
@@ -205,9 +214,9 @@ def make_server(home, port, hosts, manage, plan=None, experiment=None, card=None
                     dict(
                         **state,
                         hosts=public,
-                        plan=plan_snapshot(plan),
+                        plan=plan_snapshot(refs.get("plan", plan)),
                         study=active,
-                        history=review.snapshot(history, active),
+                        history=review.snapshot(refs.get("review", history), active),
                         now=time.time(),
                         control=token if manage else None,
                     )

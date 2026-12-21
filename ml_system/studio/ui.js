@@ -120,7 +120,7 @@ function meters() {
     h = arr.at(-1),
     local = $("host").value === "Local";
   if (!h || h.offline) {
-    html("machines", `<div class="notice">${t("No recent host sample", "Нет свежего замера")}</div>`);
+    html("machines", `<div class="notice">${state.session?.needs_psutil ? t("Install psutil in the RigorML environment for host metrics, then reopen Studio.", "Для замеров ресурсов установите psutil в окружение RigorML и перезапустите Studio.") : t("No recent host sample", "Нет свежего замера")}</div>`);
     return;
   }
   const a = h.gpus?.[0];
@@ -626,7 +626,9 @@ function render() {
   $("live").hidden = !archive;
   html(
     "agent",
-    `<div>${icon("server")}<b>${log ? t("Sample session", "Пример сессии") : t("Local queue", "Своя очередь")}</b></div><small>${esc(workerState())} · ${esc(mode())}</small>`,
+    state.session && !state.jobs.length
+      ? `<div>${icon("server")}<b>${t("Project connected", "Проект подключён")}</b></div><small>${t("Read only", "Только просмотр")}</small>`
+      : `<div>${icon("server")}<b>${log ? t("Sample session", "Пример сессии") : t("Local queue", "Своя очередь")}</b></div><small>${esc(workerState())} · ${esc(mode())}</small>`,
   );
   const broken = (c.failed || 0) + (c.expired || 0) + (c.interrupted || 0);
   html(
@@ -680,8 +682,11 @@ function render() {
   if (view === "overview") {
     const studyOnly = !!(state.study || state.history) && !state.jobs.length;
     const planOnly = !state.jobs.length && state.plan?.tasks?.length && !studyOnly;
-    $("sub").hidden = studyOnly || !!planOnly;
-    $("deck").hidden = studyOnly;
+    const sessionOnly = !!state.session && !state.jobs.length;
+    $("sub").hidden = sessionOnly || studyOnly || !!planOnly;
+    $("deck").hidden = studyOnly || (sessionOnly && !planOnly);
+    $("sessionFeed").hidden = !state.session;
+    html("sessionFeed", sessionView(state.session));
     $("deck").classList.toggle("project", !!planOnly);
     html("studySummary", studySummary(state.study) + historyView(state.history));
     notices();
@@ -694,7 +699,8 @@ function render() {
   if (view === "reports") renderReports();
   syncOptics();
   if (view === "overview" || view === "experiments") rowsView();
-  if (view === "study") html("study", studyView(state.study));
+  if (view === "study")
+    html("study", state.session && !state.study && !state.history ? sessionView(state.session,true) : studyView(state.study));
   if (view === "study" || (view === "overview" && (state.study || state.history) && !state.jobs.length)) {
     $("foot").textContent = t(
       "Study records · read only · separate from the Studio queue",
@@ -1081,7 +1087,7 @@ function overviewContext() {
       `<button class="text" data-view="plan">${t("Completed areas", "Закрыто направлений")}　${areas.length - byCount.length} / ${areas.length}</button>
       <button class="text" data-events>${t("Events", "События")}　${esc(p.events)}</button>`,
     );
-  } else if (view === "reports") {
+  } else if (view === "reports" && (!state.session || n)) {
     html("context", `<span>${n} ${t("runs shown", "запусков в отчёте")}</span>`);
   } else context.hidden = true;
 }
@@ -1178,7 +1184,8 @@ function renderReports() {
     "reports",
     `<div class="reportHead"><span>${source} · ${esc(new Date(state.now * 1000).toLocaleDateString(ru ? "ru" : "en-GB"))}</span>
     <button class="raisedAction" data-print>${t("Print / PDF", "Печать / PDF")} ${icon("arrow-up-right")}</button></div>
-    <div class="lead"><div class="stack">
+    ${sessionView(state.session,true)}
+    <div class="lead" ${state.session && !state.jobs.length && !p?.tasks?.length ? "hidden" : ""}><div class="stack">
     ${jobs ? inner(t("Finished runs", "Завершённые запуски") + " · " + completed.length, jobs) : ""}
     ${checks ? inner(t("Passed checks", "Пройденные проверки") + " · " + passed.length, checks) : ""}
     ${!jobs && !checks ? inner(t("Results", "Результаты"), `<p>${blank}</p>`) : ""}</div>

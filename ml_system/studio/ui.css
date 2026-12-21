@@ -3472,3 +3472,33 @@ body:not(.recorded) #track .plot .seriesLine {
     break-after: avoid;
   }
 }
+
+.sessionLog { margin-bottom: 24px; }
+.sessionLog .bar, .sessionLog .tools { flex-wrap: wrap; }
+.sessionLog ol { padding: 0; margin: 0; list-style: none; }
+.projectEvent {
+  display: grid;
+  grid-template-columns: minmax(110px,auto) minmax(0,1fr) auto;
+  gap: 12px 24px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.projectEvent:last-child { padding-bottom: 0; }
+.projectEvent small, .projectEvent span { display:block; line-height:1.55; color:var(--muted); }
+.projectEvent small { font-size:12px; }
+.projectEvent span { font-size:14px; }
+.projectEvent b { display:block; font-size:16px; line-height:1.4; margin: 2px 0; }
+.projectEvent strong { font-size:17px; color:var(--accent); max-width:32ch; }
+.projectEvent[data-outcome="running"] > small span { color:var(--accent); font-weight:600; }
+.projectEvent:is([data-outcome="failed"],[data-outcome="blocked"]) > small span { color:var(--bad); }
+@media (max-width: 860px) {
+  .projectEvent { grid-template-columns: minmax(0,1fr); gap:5px; }
+  .projectEvent > small span {display:inline; margin-inline-start:10px;}
+}
+@media print {
+  .projectEvent {break-inside: avoid;}
+  .sessionLog .tools {display:none;}
+}

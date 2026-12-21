@@ -5,6 +5,8 @@ description: Start or resume ML research with a native evaluator, matched experi
 
 # Use RigorML
 
+In Codex, follow the [live Studio handoff](studio.md) when starting or resuming project work. Open the project viewer beside the chat once and record native work as it progresses.
+
 Work on the user's actual problem. Optimize the result they will use within their constraints. Choose a method from the evidence. A new algorithm outside the catalog can be the best first experiment. Reproduce narrow failures directly. Fit the depth of your response to the decision.
 
 Inspect the open folder first. Preserve existing work, original inputs, environment, trainer and grader. In an empty folder clarify the task or run the offline digits example if requested. Keep demonstration metrics separate.

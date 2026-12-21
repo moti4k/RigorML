@@ -12,7 +12,10 @@ import sys
 import time
 import uuid
 
-import psutil
+try:
+    import psutil
+except ImportError:
+    psutil = None  # The read-only project viewer can run without the queue dependencies.
 
 from ..arena import budget
 from .probe import sample, tree
@@ -509,7 +512,7 @@ def snapshot(home, host=None):
         }
         row["ask"] = {k: spec[k] for k in ("threads", "ram", "scratch", "vram")}
         row["estimate"] = spec.get("estimate")
-        if j["kind"] == "command":
+        if psutil is not None and j["kind"] == "command":
             from .pilot import public
 
             estimates = public(home / j["id"] / "batch-plan.json")
@@ -532,7 +535,7 @@ def snapshot(home, host=None):
         if spec.get("auto") and read(home / j["id"] / "card.json").get("domain") == "market":
             row["policy"] = "fixed"
         row["_gpu"] = j["gpu"]
-        if j["status"] == "running" and j["pid"]:
+        if psutil is not None and j["status"] == "running" and j["pid"]:
             row["processes"] = tree(j["pid"], j["child_born"]) or []
         try:
             row["data"] = (

@@ -5,6 +5,8 @@ description: Diagnose ML failures, regressions, and silent data or configuration
 
 # Diagnose an ML failure
 
+In Codex, follow the [live Studio handoff](../using-rigorml/studio.md) when starting or resuming project work. Open the project viewer beside the chat once and record native work as it progresses.
+
 Start from the exact error, first failing step, package versions, hardware, and the last working run. Compare data, shapes, dtypes, devices, losses, and configuration against that control. Read versioned official documentation or implementation for framework behavior.
 
 Rank a few hypotheses by evidence and cost to falsify. For each, state the expected observation and an isolated diagnostic. Use a minimal reproducer, a single batch, or a synthetic fixture when possible. For divergence, inspect non-finite inputs, loss components, gradient scales, and update sequence. For memory, identify peak allocation by phase. For quality regressions, check data and scorer parity before tuning.

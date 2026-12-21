@@ -160,6 +160,10 @@ def main():
                         args.unit, args.seed, args.margin)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
+    from .studio.session import publish
+    publish(metric=stats["metric"], direction="max" if args.metric == "accuracy" else "min",
+            baseline=stats["baseline"], value=stats["candidate"], interval=stats["interval95"],
+            rows=stats["rows"], units=stats["units"])
     print(json.dumps(stats, indent=2, allow_nan=False))
 
 
