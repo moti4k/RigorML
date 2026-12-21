@@ -79,6 +79,8 @@ Lead with the measured difference, comparison universe, dates, cost and uncertai
 
 ## Separate execution uncertainty from direction
 
+For buy-only binary positions held to resolution, run [the execution audit](../../benchmarks/system/auto/execution/README.md) with the full attempt list when possible. Check first-unit cost against the same cap at decision and arrival. Compare forecast errors per fill and per share, then remove whole markets and time blocks. Report paired and residual inventory together. Treat missing depth, blocked requests and unknown acknowledgments separately. When timing rules compete, run the paired `auto block-search` diagnostic on additive results across common blocks. Test any new filter on later data.
+
 Use the [queue sensitivity study](../../benchmarks/system/ARENA.md#execution-sensitivity) to vary arrival latency, displayed volume ahead and mark horizon. Keep late events late. Exclude stale observations. Compare adverse moves conditional on a volume proxy. Never interpret a depleted queue proxy as a fill or a markout as realized profit.
 
 See the [observation checks](references/markets.md#observation-checks) when records arrive in bursts, trade signs are uncertain or instruments vanish.

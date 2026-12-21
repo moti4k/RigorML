@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from ..arena.budget import flags
-from . import export_check, scout, stages, team, watch
+from . import block_search, execution_audit, export_check, scout, stages, team, watch
 from . import allocate, autopilot, brief, challenger, continuation, fidelity, horizon, horizon_review, identity, lag_audit, launch, meter, omissions, sources, time_report, tracker
 
 
@@ -27,6 +27,8 @@ def main():
         "horizon": horizon,
         "challenger": challenger,
         "delay-audit": lag_audit,
+        "execution-audit": execution_audit,
+        "block-search": block_search,
         "horizon-review": horizon_review,
         "launch": launch,
         "brief": brief,

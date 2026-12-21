@@ -2,6 +2,8 @@
 
 [Skill](../../skills/ml-trading/SKILL.md) · [Research library](../../skills/ml-trading/references/library.json) · [Input formats](../../skills/ml-trading/references/formats.md) · [Preregistered comparisons](../../experiments/journal.md) · [Quote studies](TEMPORAL.md)
 
+**Where did the forecast edge go?** [Reconcile binary positions and check selection across time blocks](auto/execution/README.md). In the worked example, completed pairs earn 0.16 while the full portfolio loses 0.77. Run the same offline checks on your own attempt log.
+
 **Two-venue replay.** In [eight held BTC and ETH panels](auto/venues/README.md), peer data helped forecast activity five times and displayed queue clearance once at 250 ms. Only seven price signals crossed the threshold. [Check your own feeds](auto/venues/README.md#try-your-own-feeds) with the offline intensity command.
 
 **December 16, 2026.** The [paired BTC forecast study](auto/binary/README.md) kept each market’s own forecast. The blend failed on both venues. The timing control shows how five extra minutes can distort a cross-market comparison.

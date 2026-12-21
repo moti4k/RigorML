@@ -1,0 +1,21 @@
+{
+  "mode": "replay",
+  "scope": "all_intents",
+  "reference_kind": "ask",
+  "expected_count": 4,
+  "rows": [
+    {"id": "a", "market": "A", "block": "early", "side": 0, "winner": 0,
+     "state": "filled", "forecast": 0.62, "reference": 0.45,
+     "cap": 0.5, "decision_unit_cost": 0.46, "arrival_unit_cost": 0.45,
+     "shares": 2, "principal": 0.88, "fee": 0.02},
+    {"id": "b", "market": "A", "block": "early", "side": 1, "winner": 0,
+     "state": "filled", "forecast": 0.55, "reference": 0.47,
+     "shares": 2, "principal": 0.92, "fee": 0.02},
+    {"id": "c", "market": "B", "block": "late", "side": 1, "winner": 0,
+     "state": "filled", "forecast": 0.51, "reference": 0.30,
+     "shares": 3, "principal": 0.90, "fee": 0.03},
+    {"id": "d", "market": "C", "block": "late", "side": 0, "winner": 1,
+     "state": "no_fill", "forecast": 0.45, "reference": 0.30,
+     "cap": 0.32, "decision_unit_cost": 0.31, "arrival_unit_cost": 0.35}
+  ]
+}
