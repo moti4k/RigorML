@@ -177,6 +177,9 @@ def bind(cmds):
     p.add_argument("--exclude", action="append", default=[])
     p.add_argument("--limit", type=int, default=5)
     p.add_argument("--kind", choices=sorted(SCOPES))
+    p.add_argument(
+        "--connections", action="store_true", help="Add a local graph review after independent proposals"
+    )
     p.add_argument("--literal", action="store_true")
     p.add_argument("--notes", type=Path)
     p.add_argument("--minutes", type=int)
@@ -185,12 +188,18 @@ def bind(cmds):
 
 def main(a):
     spec = handoff(a.profile, a.mode, a.minutes, a.reserve)
+    connections = getattr(a, "connections", False)
     if a.mode == "blind":
-        if a.notes or a.also:
+        if a.notes or a.also or connections:
             raise ValueError("Keep sources outside the blind run")
         spec.update(roles=["solver"], leads=[], next="Freeze an independent prediction and evaluator before looking outside.")
     else:
-        spec.update(find(" ".join([a.query, *a.also]), a.exclude, a.limit, not a.literal, a.kind))
+        query = " ".join([a.query, *a.also])
+        spec.update(find(query, a.exclude, a.limit, not a.literal, a.kind))
+        if connections:
+            from .evidence_routes import find as evidence
+
+            spec["connections"] = evidence(query, exclude=a.exclude, limit=min(a.limit, 3))
         if a.notes:
             spec["review"] = review(json.loads(a.notes.read_bytes()))
         if a.mode == "open":

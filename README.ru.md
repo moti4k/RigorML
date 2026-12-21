@@ -287,6 +287,8 @@ python3.12 -m rigorml solutions --contest kelp-wanted
 
 [![Сравнение решений команд в задаче сегментации спутниковых снимков](assets/explorer.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-competition-solutions.html)
 
+**[Карта исследований](benchmarks/system/auto/connections/README.ru.md)** · Команда `python -m rigorml auto graph --html map.html` создаёт интерактивную карту. От вопроса можно перейти к статье, шагам двух команд и конкретным строкам кода. Смените контрольную модель и посмотрите, когда исчезает выигрыш.
+
 В [каталоге](benchmarks/campaign/SOLUTIONS.md) есть 36 обзоров организаторов, 2 661 публикация участников с местами и 804 ссылки сообщества. В [индексе кода](benchmarks/campaign/NOTEBOOKS.md) — 85 295 программ и 39 614 графов. Источники пересекаются. Упоминание приёма в решении может означать, что он не сработал. Для переноса нужны первоисточник и контрольный эксперимент.
 
 В [разборе десяти задач и Wunder](benchmarks/system/auto/retrospective/README.md) показано, как сравнить исходный план с решениями финалистов. В [проверке на четырёх задачах](benchmarks/system/auto/focus/README.md) отбор строк высокого риска для финальной модели ухудшил качество вероятностного прогноза во всех четырёх случаях.

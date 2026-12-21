@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>RigorML · Research map</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      --paper: #e9eef3;
+      --ink: #17232e;
+      --accent: #2f5c80;
+      --dim: #4d6274;
+      --line: #cbd5de;
+      --dark: #203b52;
+      --negative: #855269;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font:
+        15px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    }
+    main {
+      max-width: 1330px;
+      margin: auto;
+      padding: 30px 5% 50px;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      background: var(--paper);
+      border: 0;
+      border-radius: 14px;
+      padding: 10px 15px;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+      transition:
+        box-shadow 0.16s,
+        background 0.16s,
+        transform 0.16s;
+    }
+    input,
+    select,
+    .track {
+      box-shadow:
+        inset 2px 3px 6px #bcc9d6a6,
+        inset -2px -3px 5px white;
+    }
+    button,
+    .raised {
+      box-shadow:
+        3px 4px 8px #b4c3d1a6,
+        -4px -4px 9px #fff;
+    }
+    button:hover {
+      background: #f5f8fa;
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    :focus-visible {
+      outline: 3px solid #477dab;
+      outline-offset: 3px;
+    }
+    button.on {
+      color: white;
+      background: var(--dark);
+      box-shadow: inset 1px 3px 6px #0e2234;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(30px, 4.2vw, 56px);
+      font-weight: 570;
+      letter-spacing: -0.05em;
+      line-height: 1.13;
+    }
+    h2 {
+      font-size: 23px;
+      letter-spacing: -0.035em;
+      font-weight: 580;
+      line-height: 1.27;
+    }
+    h3 {
+      font-size: 16px;
+      letter-spacing: -0.015em;
+    }
+    p {
+      color: var(--dim);
+      margin-top: 9px;
+    }
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+    .flex,
+    header,
+    nav,
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 23px;
+      letter-spacing: -1.1px;
+    }
+    .meta {
+      color: var(--dim);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    nav button {
+      font-size: 14px;
+      font-weight: 530;
+    }
+    section,
+    .block {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    section {
+      margin-top: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .block {
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow:
+        -7px -7px 12px #fff,
+        7px 9px 16px #bccad8a3;
+    }
+    .stats {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 18px 0 11px;
+    }
+    .stats b {
+      font-size: clamp(22px, 3vw, 34px);
+      display: block;
+      letter-spacing: -0.04em;
+      font-weight: 550;
+      font-variant-numeric: tabular-nums;
+    }
+    .positive {
+      color: var(--accent);
+    }
+    .negative {
+      color: var(--negative);
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      color: var(--dim);
+      font-size: 13px;
+      flex-grow: 1;
+    }
+    label > * {
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .controls {
+      margin-top: 21px;
+      align-items: flex-end;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: minmax(91px, 1fr) minmax(55px, 2fr) minmax(62px, 0.62fr);
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+      box-shadow: none;
+      padding: 6px 8px;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar.selected,
+    .item.selected {
+      background: #d8e3ec;
+    }
+    .bar b {
+      text-align: right;
+      font-weight: 550;
+    }
+    .track {
+      position: relative;
+      height: 9px;
+      border-radius: 6px;
+    }
+    .track:before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      height: 150%;
+      top: -25%;
+      width: 1px;
+      background: #97a9ba;
+    }
+    .track i {
+      display: block;
+      position: absolute;
+      border-radius: 5px;
+      height: 100%;
+      background: var(--accent);
+      transform-origin: left center;
+      animation: draw 0.42s ease-out;
+    }
+    .track i.loss {
+      background: var(--negative);
+      transform-origin: right center;
+    }
+    @keyframes draw {
+      from {
+        transform: scaleX(0);
+      }
+    }
+    @keyframes arrive {
+      from {
+        opacity: 0.15;
+        transform: translateY(4px);
+      }
+    }
+    .in {
+      animation: arrive 0.24s ease-out;
+    }
+    .pair {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: baseline;
+      margin: 10px 0;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+    .pair b {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .eyebrow {
+      display: block;
+      letter-spacing: 0.085em;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 650;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .links {
+      margin: 15px 0 6px;
+    }
+    .links button {
+      font-size: 14px;
+    }
+    .detail {
+      margin-top: 22px;
+    }
+    .detail h3,
+    details {
+      margin-top: 16px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--accent);
+    }
+    pre {
+      font:
+        12px/1.55 ui-monospace,
+        monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 300px;
+      overflow: auto;
+    }
+    .item {
+      display: block;
+      text-align: left;
+      width: 100%;
+      box-shadow: none;
+      padding: 11px 9px;
+      border-radius: 12px;
+      line-height: 1.3;
+    }
+    .item small {
+      display: block;
+      color: var(--dim);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .stack {
+      overflow-y: auto;
+      max-height: 540px;
+      margin-top: 12px;
+      padding: 5px;
+    }
+    .path {
+      border-left: 2px solid #91aabe;
+      margin: 18px 0 0 10px;
+      padding-left: 17px;
+    }
+    .path button {
+      position: relative;
+    }
+    .path button:before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: -23px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #688ca6;
+      border: 1px solid var(--paper);
+    }
+    .search {
+      flex-direction: row;
+      margin: 20px 0;
+      gap: 10px;
+    }
+    .search input {
+      width: 100%;
+    }
+    .topic {
+      margin: 7px 0 10px;
+      width: 100%;
+    }
+    .quiet {
+      padding-top: 18px;
+      font-size: 13px;
+    }
+    .right {
+      min-width: 0;
+    }
+    .unit {
+      font-size: 14px;
+      color: var(--dim);
+      margin-bottom: 14px;
+    }
+    .line {
+      height: 1px;
+      background: var(--line);
+      margin: 19px 0;
+    }
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .stack {
+        max-height: 300px;
+      }
+      main {
+        padding: 21px 5%;
+      }
+      .block {
+        padding: 18px;
+      }
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .flex {
+        gap: 10px;
+      }
+      label {
+        flex: 1 1 43%;
+      }
+      nav {
+        gap: 8px;
+      }
+      nav button {
+        padding: 9px 12px;
+      }
+      .bar {
+        font-size: 13px;
+        gap: 6px;
+      }
+      .brand {
+        font-size: 22px;
+      }
+      header {
+        gap: 12px;
+        margin-bottom: 21px;
+      }
+      .links {
+        gap: 10px;
+      }
+      .search {
+        margin-top: 12px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="brand">RigorML</div>
+      <nav><button id="compare"></button><button id="explore"></button><button id="lang"></button></nav>
+    </header>
+    <h1 id="heading"></h1>
+    <p id="subtitle"></p>
+    <div id="screen"></div>
+    <p class="quiet" id="foot"></p>
+  </main>
+  <script id="data" type="application/json">
+    __GRAPH__
+  </script>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const graph = JSON.parse($("data").textContent);
+    const nodes = new Map(graph.nodes.map((n) => [n.id, n])),
+      edges = new Map();
+    for (const e of graph.edges)
+      for (const id of [e.source, e.target]) {
+        if (!edges.has(id)) edges.set(id, []);
+        edges.get(id).push(e);
+      }
+    const esc = (s) =>
+      String(s).replace(
+        /[&<>"']/g,
+        (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      );
+    let ru = new URLSearchParams(location.search).get("lang") === "ru" || navigator.language.startsWith("ru"),
+      active = "topic/shape",
+      past = [],
+      selected = "",
+      needle = "",
+      control = "linear",
+      scope = "all",
+      kind = "all";
+    const recipes = ["linear", "steps", "hist", "shallow", "extra", "degree2", "local", "radial"];
+    const cases = graph.edges.filter((e) => e.source === "recipe/hinges" && e.target.startsWith("dataset/"));
+    let mode = cases.length && location.hash === "#compare" ? "compare" : "explore";
+    const t = (a, b) => (ru ? b : a);
+    const fmt = (n, d = 0) => n.toLocaleString(t("en-US", "ru-RU"), { maximumFractionDigits: d });
+    const pct = (v) => (v > 0 ? "+" : "") + fmt(v, 2) + "%";
+    const link = (id, text) => `<button data-node="${esc(id)}">${esc(text)}</button>`;
+    const options = (a, v) =>
+      a
+        .map(([k, label]) => `<option value="${esc(k)}" ${k === v ? "selected" : ""}>${esc(label)}</option>`)
+        .join("");
+    const themes = graph.nodes.filter((n) => n.kind === "topic");
+    const local = new Map(graph.nodes.filter((n) => n.ru).map((n) => [n.id, n.ru.title]));
+    const label = (n) =>
+      ru && local.has(n.id)
+        ? local.get(n.id)
+        : n.title || n.label || n.name || n.location || (n.team ? n.contest + " · #" + n.rank : n.id);
+    function select(text, id, items, value) {
+      return `<label>${text}<select id="${id}">${options(items, value)}</select></label>`;
+    }
+    function comparisons() {
+      $("heading").textContent = t("Where do bends help?", "Где помогают изгибы?");
+      $("subtitle").textContent = t(
+        "One additive model against eight controls on previously studied tables.",
+        "Кусочно-линейная модель против восьми вариантов на ранее изученных данных.",
+      );
+      const titles = [
+        "Ridge / Logistic",
+        t("Step indicators", "Ступеньки"),
+        t("Boosting · 24 leaves", "Бустинг · 24 листа"),
+        t("Boosting · 5 leaves", "Бустинг · 5 листьев"),
+        "Extra Trees",
+        t("Degree two", "Полиномы"),
+        t("Neighbors", "Соседи"),
+        t("Fourier", "Фурье"),
+      ];
+      $("screen").innerHTML = `<div class="flex controls">${select(
+        t("Compare with", "Сравнить с"),
+        "control",
+        recipes.map((id, i) => [id, titles[i]]),
+        control,
+      )}${select(
+        t("Split", "Разбиение"),
+        "split",
+        [
+          ["all", t("All splits", "Все")],
+          ["ordered", t("Time", "По времени")],
+          ["grouped", t("Groups", "По группам")],
+        ],
+        scope,
+      )}${select(
+        t("Loss", "Ошибка"),
+        "metric",
+        [
+          ["all", t("Both metrics", "Обе метрики")],
+          ["log_loss", "Log loss"],
+          ["rmse", "RMSE"],
+        ],
+        kind,
+      )}</div>
+ <section class="grid"><div class="block"><h2>${t("Reduction in held loss", "Снижение ошибки на отложенных данных")}</h2><div class="stats" id="numbers"></div><div class="unit">${t("Left is worse. Select a row to inspect.", "Слева — ухудшение. Выбери строку для разбора.")}</div><div id="rows"></div></div><div class="right"><article id="example" class="block" aria-live="polite"></article>
+ <article class="block detail"><span class="eyebrow">${t("How to read this", "Как читать результат")}</span><h3>${t("What changed?", "Что поменяли?")}</h3><p>${t("Keep each numeric feature and add positive deviations above up to four fit quintile thresholds. Use the same linear estimator.", "Сохранили исходные признаки и добавили величину превышения порогов по квинтилям обучения, до четырёх на признак. Обучили ту же линейную модель.")}</p><p id="recipe"></p><div class="links">${link("topic/shape", t("Evidence map →", "Карта доказательств →"))}${link("recipe/hinges", t("All results", "Все результаты"))}</div></article></div></section>`;
+      function draw() {
+        control = $("control").value;
+        scope = $("split").value;
+        kind = $("metric").value;
+        $("recipe").textContent = t("Control · ", "Контроль · ") + nodes.get("recipe/" + control).name;
+        const rows = cases
+          .filter((e) => (kind === "all" || kind === e.metric) && (scope === "all" || scope === e.split))
+          .map((e) => {
+            const base =
+              control === "linear"
+                ? e.before
+                : edges.get(e.target).find((r) => r.source === "recipe/" + control).after;
+            const val = 100 * (1 - e.after / base);
+            return { e, base, value: Math.abs(val) < 1e-6 ? 0 : val };
+          })
+          .sort((a, b) => b.value - a.value);
+        const a = rows.map((r) => r.value),
+          n = a.length,
+          mid = n ? (a[Math.floor(n / 2)] + a[Math.floor((n - 1) / 2)]) / 2 : null;
+        const stats = [
+          [a.filter((v) => v > 0).length, t("Better", "Лучше"), "positive"],
+          [a.filter((v) => v === 0).length, t("Same", "Так же"), ""],
+          [a.filter((v) => v < 0).length, t("Worse", "Хуже"), "negative"],
+          [n ? pct(mid) : "—", t("Median", "Медиана"), ""],
+        ];
+        $("numbers").innerHTML = stats
+          .map(([v, k, cl]) => `<div class="meta"><b class="${cl}">${v}</b>${k}</div>`)
+          .join("");
+        if (!n) {
+          $("example").textContent = t("No tasks for this combination.", "Нет задач с таким сочетанием.");
+          $("rows").replaceChildren();
+          return;
+        }
+        const scale = Math.max(...a.map(Math.abs), 0.001);
+        $("rows").innerHTML = rows
+          .map(
+            ({ e, value }, i) =>
+              `<button class="bar" data-i="${i}"><span>${esc(nodes.get(e.target).name)}</span><span class="track"><i class="${value < 0 ? "loss" : ""}" style="${value < 0 ? "right" : "left"}:50%;width:${(49 * Math.abs(value)) / scale}%"></i></span><b class="${value < 0 ? "negative" : "positive"}">${pct(value)}</b></button>`,
+          )
+          .join("");
+        function inspect(i) {
+          const { e, base, value } = rows[i],
+            item = nodes.get(e.target);
+          selected = item.id;
+          for (const btn of $("rows").children) {
+            const on = Number(btn.dataset.i) === i;
+            btn.classList.toggle("selected", on);
+            btn.setAttribute("aria-pressed", on);
+          }
+          const line = (k, v) => `<div class="pair"><span>${k}</span><b>${esc(v)}</b></div>`;
+          $("example").innerHTML =
+            `<div class="in"><span class="eyebrow">${e.metric === "rmse" ? "RMSE" : "Log loss"} · ${item.split === "ordered" ? t("Time", "По времени") : t("Groups", "По группам")}</span><h2>${esc(item.name)}　<span class="${value < 0 ? "negative" : "positive"}">${pct(value)}</span></h2><div class="line"></div>${line(t("Control", "Контроль"), fmt(base, 6))}${line(t("With hinges", "С изгибами"), fmt(e.after, 6))}${line(t("Held rows", "Строк на проверке"), fmt(item.rows))}${line(t("Added columns", "Новых столбцов"), item.basis.added)}${line(t("Beyond fit range", "Значений вне диапазона"), item.basis.fraction === null ? "—" : fmt(item.basis.fraction * 100, 2) + "%")}
+   <p>${t("Each task has one vote. Positive values mean less error relative to the selected control.", "Каждая задача учитывается один раз. Плюс означает снижение ошибки относительно выбранного контроля.")}</p><div class="links">${link(item.id, t("Inspect task →", "Открыть задачу →"))}</div></div>`;
+        }
+        $("rows").onclick = (e) => {
+          const b = e.target.closest("button");
+          if (b) inspect(Number(b.dataset.i));
+        };
+        inspect(
+          Math.max(
+            0,
+            rows.findIndex((r) => r.e.target === selected),
+          ),
+        );
+      }
+      for (const id of ["control", "split", "metric"]) $(id).onchange = draw;
+      draw();
+    }
+    const rel = {
+      passes_explicit_value: ["Value passed explicitly", "Явная передача значения"],
+      declared_step_order: ["Declared order", "Порядок объявления"],
+      scores_predictions: ["Scores predictions", "Оценка прогнозов"],
+      declared_component: ["Declared component", "Объявленный компонент"],
+      declared_training_setting: ["Training setting", "Параметр обучения"],
+      declared_model_output: ["Model output", "Выход модели"],
+      uses_declared_estimator: ["Uses estimator", "Применение модели"],
+      uses_declared_splitter: ["Uses splitter", "Применение разбиения"],
+      wraps_declared_layer: ["Wraps a layer", "Обёртка слоя"],
+      declared_candidate: ["Candidate", "Кандидат"],
+      at_step: ["Call in chain", "Шаг в цепочке"],
+      seen_in: ["Example program", "Программа с этой цепочкой"],
+      illustrated_by: ["Code for individual operations", "Пример отдельных операций"],
+      proposed_test: ["Test inspired by two teams", "Проверка по двум решениям"],
+      inspired_by_step: ["Source step", "Шаг решения"],
+      includes: ["Solution", "Состав решения"],
+      requires: ["Requires", "Требование"],
+      uses_method: ["Method applied", "Использованный метод"],
+      retested: ["Follow-up", "Повторная проверка"],
+      same_label: ["Matching name", "Совпадение названия"],
+      follows: ["Follows", "Этап"],
+      conflicts_with: ["Conflicts with", "Конфликт"],
+      draws_from: ["Task family", "Семейство задач"],
+      derived_from: ["Derived from", "Основание"],
+      author_reports: ["Reported result", "Заявленный результат"],
+      motivated_by: ["Research", "Исследование"],
+      inspect_card: ["Method", "Метод"],
+      inspect_code: ["Code example", "Пример кода"],
+      inspect_claims: ["Team reports", "Отчёты команд"],
+      inspect_recipe: ["Measured recipe", "Проверенный вариант"],
+      analogy: ["Alternative hypothesis", "Другая гипотеза"],
+      title_overlap: ["Title only", "Только заголовок"],
+      documented_by: ["Source", "Источник"],
+      improved: ["Improved", "Улучшение"],
+      regressed: ["Regressed", "Ухудшение"],
+      unchanged: ["Unchanged", "Без изменений"],
+      draws_on_step: ["Solution step", "Шаг решения"],
+      averages: ["Blend component", "Часть ансамбля"],
+      observed_at: ["Call site", "Место вызова"],
+      static_link: ["Static code", "Связь в коде"],
+      depends_on: ["Requires", "Зависит от"],
+      feeds: ["Feeds", "Вход в следующий шаг"],
+      compare_against: ["Control", "Контроль"],
+      inspired_by: ["Inspiration", "Идея из статьи"],
+    };
+    const relation = (k) => (rel[k] ? rel[k][+ru] : k.replaceAll("_", " "));
+    function explore() {
+      $("heading").textContent = t("Research map", "Карта исследований");
+      $("subtitle").textContent =
+        fmt(graph.counts.nodes) +
+        t(" nodes · ", " узлов · ") +
+        fmt(graph.counts.edges) +
+        t(
+          " links · Choose a topic or search across all nodes.",
+          " связей · Выбери тему или найди узел по названию.",
+        );
+      $("screen").innerHTML =
+        `<section class="grid"><div class="block"><label>${t("Jump to topic", "Перейти к теме")}<select id="theme" class="topic">${options([["", t("Select…", "Выбрать…")], ...themes.map((n) => [n.id, label(n)])], active)}</select></label>
+ <div class="flex search"><input type="search" aria-label="${t("Search", "Поиск")}" id="search" placeholder="${t("Title, task or method…", "Название, задача, метод…")}" value="${esc(needle)}"></div>
+ <div id="results"></div><div class="flex"><button id="back" ${past.length ? "" : "disabled"}>← ${t("Back", "Назад")}</button><span class="meta" id="type"></span></div>
+ <div id="body" aria-live="polite"></div></div><article class="block"><h2>${t("Connections", "Связи")}</h2><p>${t("Arrows follow the recorded direction. Select a link to inspect its neighbor.", "Стрелка показывает направление связи. Нажми на строку, чтобы перейти к соседнему узлу.")}</p><div id="list" class="stack path"></div><button id="more" hidden></button></article></section>`;
+      const n = nodes.get(active);
+      const kinds = {
+        method: "Метод",
+        source: "Источник",
+        topic: "Тема",
+        code_chain: "Цепочка вызовов",
+        call: "Операция",
+        development_task: "Данные",
+        abstract: "Аннотация",
+        recipe: "Модель",
+        comparison: "Измерение",
+        title_lead: "Заголовок",
+        program: "Программа",
+        solution_step: "Шаг решения",
+        proposal: "Гипотеза",
+        ranked_solution: "Решение",
+        report_label: "Отчёты команд",
+        condition: "Условие",
+        population: "Семейство задач",
+      };
+      const kindName = (k) => (ru && kinds[k] ? kinds[k] : k.replaceAll("_", " "));
+      $("type").textContent = kindName(n.kind);
+      const item = (k, v) => (v ? `<h3>${k}</h3><p>${esc(v)}</p>` : "");
+      let info =
+        item(t("What the authors report", "Что сообщают авторы"), n.reported) +
+        item(t("Inspect", "Что изучить"), n.inspect) +
+        item(
+          t("Test", "Как проверить"),
+          (ru && n.ru?.compare && n.kind === "proposal" ? n.ru.compare : n.compare) || n.action,
+        ) +
+        item(t("Limit", "Ограничение"), n.limitation || n.scope) +
+        item(t("Mechanism", "Механизм"), n.mechanism) +
+        item(t("Source", "Содержание"), n.terms?.join(" · "));
+      const neighborhood = edges.get(active) || [];
+      const brief = neighborhood.find((e) => e.relation === "motivated_by" && e.source === active);
+      if (brief) {
+        const paper = ru ? n.ru : nodes.get(brief.target);
+        info +=
+          item(t("Start with data", "Сначала проверь данные"), paper.inspect) +
+          item(t("Matched experiment", "Контрольный эксперимент"), paper.compare) +
+          item(t("Risk", "Где подход может подвести"), paper.limitation);
+        info += `<div class="links">${link(brief.target, t("Read evidence →", "К источнику →"))}</div>`;
+      }
+      const next = neighborhood.find((e) => e.relation === "analogy" && e.source === active);
+      if (next)
+        info +=
+          item(t("Alternative hypothesis", "Другая гипотеза"), ru ? n.ru.bridge : next.check) +
+          `<div class="links">${link(next.target, label(nodes.get(next.target)) + " →")}</div>`;
+      if (n.kind === "program" || n.kind === "code_chain") {
+        const program = n.kind === "program" ? n : nodes.get("program/" + n.example);
+        if (n.kind === "code_chain") {
+          info += item(t("Programs containing this pattern", "Программ с такой цепочкой"), fmt(n.programs));
+          info += item(
+            t("Scope", "Основание"),
+            t(
+              "Both links share the same call site in one program. A declared sequence of steps can differ from actual data flow. Effect unknown.",
+              "Обе связи сходятся в одном вызове одной программы. Порядок объявления шагов может отличаться от движения данных. Влияние на качество неизвестно.",
+            ),
+          );
+        }
+        const positions = n.kind === "code_chain" ? n.sites : Object.keys(n.sites);
+        positions.forEach((v, i) => {
+          const [name, cell, line, strength, col] = program.sites[v];
+          info += item(
+            esc(name),
+            [
+              cell != null ? t("Cell ", "Ячейка ") + cell : t("Script", "Скрипт"),
+              t("line ", "строка ") + line + " + " + col,
+              strength,
+            ].join(" · "),
+          );
+          if (n.operations?.[i]) info += `<span class="meta">↓ ${esc(relation(n.operations[i]))}</span>`;
+        });
+      }
+      if (n.kind === "proposal") {
+        info += item(
+          t("What we know", "Что известно"),
+          t(
+            "These are two steps from different ranked solutions. The test above is a proposal. Ranks describe the full submissions.",
+            "Два шага взяты из разных решений одного соревнования. Эксперимент предложен для проверки. Место относится ко всему решению.",
+          ),
+        );
+        for (const e of neighborhood.filter((e) => e.relation === "inspired_by_step")) {
+          const step = nodes.get(e.target),
+            rank = e.target.split("/")[2];
+          info +=
+            item(esc(n.contest) + " · #" + esc(rank), step.label) +
+            `<div class="links">${link(e.target, t("Inspect source →", "Открыть шаг →"))}</div>`;
+        }
+      }
+      if (n.kind === "development_task")
+        info += item(
+          t("Evaluation", "Проверка"),
+          [
+            n.metric,
+            n.split === "ordered" ? t("time", "по времени") : t("groups", "по группам"),
+            fmt(n.rows) + t(" held rows", " строк на проверке"),
+          ].join(" · "),
+        );
+      if (n.kind === "recipe" || n.kind === "development_task") {
+        const reference = nodes.get("recipe/linear");
+        if (reference)
+          info += item(
+            t("Reading the scores", "Как читать результаты"),
+            t(
+              "Each row shows held loss before and after the change. Lower is better. Control · ",
+              "Для каждой задачи указана ошибка до и после изменения. Меньше — лучше. Контроль · ",
+            ) + reference.name,
+          );
+      }
+      if (n.kind === "comparison")
+        info += item(
+          n.higher_is_better
+            ? t("Higher is better", "Больше — лучше")
+            : t("Lower is better", "Меньше — лучше"),
+          n.metric + " · " + fmt(n.before, 6) + " → " + fmt(n.after, 6),
+        );
+      const url = [n.url, n.location, n.rank_evidence, n.evidence, n.source].find(
+        (v) => typeof v === "string" && /^https:\/\//.test(v),
+      );
+      if (url)
+        info += `<p><a href="${esc(url)}" rel="noopener noreferrer" target="_blank">${t("Original source ↗", "Оригинал ↗")}</a></p>`;
+      if (n.kind === "title_lead")
+        info += item(
+          t("Reading lead", "Кандидат на чтение"),
+          t(
+            "Only title terms are indexed. Read the paper before drawing a conclusion.",
+            "Проиндексированы только слова заголовка. Выводы статьи требуют проверки.",
+          ),
+        );
+      if (n.kind === "abstract")
+        info += item(
+          t("Scope", "Основание"),
+          t(
+            "Abstract reviewed. The proposed test is our own.",
+            "Изучена аннотация. Контрольный эксперимент предложен отдельно.",
+          ),
+        );
+      const ordered = [...neighborhood].sort((a, b) => {
+        const weight = (e) =>
+          ({
+            motivated_by: 0,
+            inspired_by: 0,
+            proposed_test: 1,
+            illustrated_by: 3,
+            seen_in: 0,
+            at_step: 2,
+            inspired_by_step: 0,
+            regressed: 1,
+            analogy: 2,
+            inspect_card: 3,
+            inspect_recipe: 4,
+            inspect_claims: 5,
+            inspect_code: 6,
+            title_overlap: 20,
+          })[e.relation] ?? 8;
+        return weight(a) - weight(b);
+      });
+      $("body").innerHTML =
+        `<div class="in detail"><h2>${esc(label(n))}</h2>${info}<details><summary>${t("Record and links", "Запись и связи")}</summary><pre>${esc(JSON.stringify({ node: n, links: ordered }, null, 2))}</pre></details></div>`;
+      let shown = 0;
+      function show() {
+        const batch = ordered.slice(shown, shown + 32);
+        $("list").insertAdjacentHTML(
+          "beforeend",
+          batch
+            .map((e) => {
+              const outgoing = active === e.source,
+                id = outgoing ? e.target : e.source;
+              const note =
+                e.before != null
+                  ? " · " + e.metric + " · " + fmt(e.before, 6) + " → " + fmt(e.after, 6)
+                  : e.delta != null
+                    ? " · Δ " + fmt(e.delta, 6)
+                    : e.programs != null
+                      ? " · " + fmt(e.programs)
+                      : "";
+              const annotation = e.shared
+                ? " · " + e.shared.join(", ")
+                : e.position
+                  ? " · " + e.position
+                  : e.operation
+                    ? " · " + relation(e.operation)
+                    : "";
+              const rank = e.relation === "inspired_by_step" ? " · #" + esc(e.target.split("/")[2]) : "";
+              return `<button class="item" data-node="${esc(id)}"><small>${outgoing ? "→" : "←"} ${esc(relation(e.relation) + note + annotation)}${rank}</small>${esc(label(nodes.get(id)))}</button>`;
+            })
+            .join(""),
+        );
+        shown += batch.length;
+        $("more").hidden = ordered.length <= shown;
+        $("more").textContent = t("Show more", "Показать ещё") + " · " + (ordered.length - shown);
+      }
+      show();
+      $("more").onclick = show;
+      $("back").onclick = () => {
+        if (past.length) {
+          active = past.pop();
+          needle = "";
+          explore();
+        }
+      };
+      $("theme").onchange = (e) => {
+        if (e.target.value) jump(e.target.value);
+      };
+      function search() {
+        needle = $("search").value;
+        const q = needle.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        if (!q.length) {
+          $("results").innerHTML = "";
+          return;
+        }
+        const hits = graph.nodes.filter((v) => {
+          const words = [label(v), v.id, v.title, v.ru?.title, v.signals?.join(" "), v.terms?.join(" ")]
+            .join(" ")
+            .toLowerCase();
+          return q.every((t) => words.includes(t));
+        });
+        $("results").innerHTML =
+          `<div class="meta">${t("Matches", "Совпадений")} · ${hits.length}</div><div class="stack" style="max-height:210px">${hits
+            .slice(0, 40)
+            .map(
+              (v) =>
+                `<button class="item" data-node="${esc(v.id)}"><small>${esc(kindName(v.kind))}</small>${esc(label(v))}</button>`,
+            )
+            .join("")}</div>`;
+      }
+      $("search").oninput = search;
+      search();
+    }
+    function jump(id) {
+      if (!nodes.has(id)) return;
+      if (active !== id) past.push(active);
+      active = id;
+      needle = "";
+      mode = "explore";
+      render();
+      $("body").setAttribute("tabindex", "-1");
+      $("body").focus({ preventScroll: true });
+      if (innerWidth < 850) window.scrollTo(0, 0);
+    }
+    function render() {
+      document.documentElement.lang = ru ? "ru" : "en";
+      document.title = t("RigorML · Research map", "RigorML · Карта исследований");
+      $("lang").textContent = t("RU", "EN");
+      $("compare").textContent = t("Experiments", "Эксперименты");
+      $("explore").textContent = t("Knowledge graph", "Граф знаний");
+      $("compare").hidden = !cases.length;
+      for (let id of ["compare", "explore"]) {
+        $(id).classList.toggle("on", mode === id);
+        $(id).setAttribute("aria-pressed", mode === id);
+      }
+      $("foot").textContent = t(
+        "Development evidence only. A title, a code link or a team's rank does not establish a method's effect.",
+        "Материалы для исследований. Название статьи, связь в коде или место команды сами по себе не доказывают пользу метода.",
+      );
+      if (mode === "compare") comparisons();
+      else explore();
+    }
+    for (let id of ["compare", "explore"])
+      $(id).onclick = () => {
+        mode = id;
+        render();
+      };
+    $("lang").onclick = () => {
+      ru = !ru;
+      render();
+    };
+    $("screen").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-node]");
+      if (b) jump(b.dataset.node);
+    });
+    render();
+  </script>
+</html>

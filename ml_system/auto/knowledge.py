@@ -6,7 +6,6 @@ from pathlib import Path
 import math
 import statistics
 
-from . import mechanisms
 from .seal import sha
 
 PANEL = Path(__file__).resolve().parents[2] / "benchmarks" / "system" / "auto"
@@ -22,6 +21,8 @@ def observations(panel):
 
 
 def graph(metric=None, exclude=(), panel=PANEL):
+    from . import mechanisms
+
     excluded = {s.casefold() for s in exclude}
     nodes = {}
     links = []
@@ -256,11 +257,73 @@ def bind(cmds):
         help="Trace method provenance, requirements and measured regressions",
     )
     t.add_argument("--id", action="append", default=[], help="Inspect individual source cards")
+    mode = t.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--expanded",
+        action="store_true",
+        help="Export linked papers, solution steps, notebook sites and measured comparisons",
+    )
+    mode.add_argument(
+        "--stats", action="store_true", help="Count evidence by kind in the expanded graph"
+    )
+    mode.add_argument(
+        "--html", type=Path, help="Write an offline interactive graph to a new HTML file"
+    )
+    mode.add_argument("--find", help="Question in English or Russian for a local evidence review")
+    mode.add_argument("--topic", help="Inspect a single topic from --stats")
+    t.add_argument(
+        "--semantic",
+        action="store_true",
+        help="Also trace latent method matches and solution neighbors for --find",
+    )
+    t.add_argument(
+        "--limit", type=int, help="Maximum routes and reading leads for --find or --topic"
+    )
+    t.add_argument(
+        "--split",
+        choices=("grouped", "ordered"),
+        help="Filter development recipe contrasts in --find or --topic",
+    )
     t.add_argument("--metric", choices=("log_loss", "rmse"))
 
 
 def main(a):
-    if a.implementation:
+    search = a.find is not None or a.topic is not None
+    if a.split and not search:
+        raise ValueError("Use --split with --find or --topic")
+    if a.semantic and a.find is None:
+        raise ValueError("Use --semantic with --find")
+    if a.limit is not None and not search:
+        raise ValueError("Use --limit with --find or --topic")
+    if a.stats or a.expanded or a.html or search:
+        if a.implementation or a.sources or a.id or (a.metric and not search):
+            raise ValueError("Choose only one type of graph")
+        from . import connections, evidence_routes
+
+        if search:
+            output = evidence_routes.find(
+                a.find,
+                topic=a.topic,
+                split=a.split,
+                metric=a.metric,
+                exclude=a.exclude,
+                semantic=a.semantic,
+                limit=3 if a.limit is None else a.limit,
+            )
+        else:
+            output = connections.graph(a.exclude)
+            if a.html:
+                connections.render(output, a.html)
+                print(a.html)
+                return
+            if a.stats:
+                output["topics"] = [
+                    node["id"].split("/", 1)[1]
+                    for node in output.pop("nodes")
+                    if node["kind"] == "topic"
+                ]
+                del output["edges"], output["pins"]
+    elif a.implementation:
         if a.sources or a.id or a.metric:
             raise ValueError("Use --implementation with optional --exclude only")
         output = implementation(a.exclude)
@@ -272,4 +335,4 @@ def main(a):
         output = provenance(a.exclude, a.id)
     else:
         output = graph(a.metric, a.exclude)
-    print(json.dumps(output, indent=2, allow_nan=False))
+    print(json.dumps(output, indent=2, allow_nan=False, ensure_ascii=False))

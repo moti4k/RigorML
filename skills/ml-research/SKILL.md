@@ -48,6 +48,8 @@ Use public and authorized private sources within their permissions. A social pos
 
 ## Use and extend the evidence catalog
 
+For development work, preserve an independent proposal before opening the [research map](../../benchmarks/system/auto/connections/README.md). Run `python -m rigorml auto scout "observed failure" --connections` or `python -m rigorml auto graph --find "observed failure" --semantic` with optional research dependencies. Inspect a pair of source steps, a measured reversal under a stronger control and a competing explanation when available. Specify which intervention to isolate on fresh units. Treat code chains as implementation examples and ranks as properties of whole solutions. Keep the map closed during blind attempts.
+
 When outside examples are allowed, search `python -m rigorml solutions "task" --exclude SLUG` before reading code. Omit the flag for unrestricted work. Compare a paper, a team report and a matched local result when available. Keep each claim at its actual evidence level. [Find ranked approaches](../../benchmarks/campaign/SOLUTIONS.md).
 
 When the research modules are available, search the bundled evidence index with `python -m ml_system.campaign.research_index search 'task and mechanism' --available capability`. Supply missing capabilities with `--unavailable`. Use `method ID` to inspect fit conditions, implementation, the control and source locations. Use `pipeline CONTEST RANK` for dependencies between stages. Exclude the evaluated competition with `--exclude CONTEST` when the experiment requires source blindness.

@@ -1,0 +1,23 @@
+shape|Убывающая отдача от площади в регрессии стоимости жилья
+trees|High cardinality categories with boosted trees
+missing|В некоторых столбцах ничего не записано, и пустоты зависят от клиники
+anomaly|Поиск редких выбросов после восстановления пропусков
+shift|Обучали на одних городах, запускать будем в новых регионах
+coverage|Мои 90% интервалы часто не покрывают фактическое значение
+calibration|Уверенность классификатора завышена
+logged-policy|How to train a recommender with only clicks from logged impressions
+selection|На валидации лидер сильный, на новом периоде разваливается
+budget|Cheap trials discard late bloomers
+ensemble|Когда стоит объединить прогнозы двух моделей
+periodic|Weekly recurring traffic with drifting seasonality
+scale|Среднее и дисперсия меняются от окна к окну
+sequence|Можно ли заменить LSTM на простой линейный прогноз
+correlation|Зависимость между ошибками прогноза по горизонтам
+lag|Один рынок опережает другой, но метки времени не синхронизированы
+latency|Depth prediction from an order book after acknowledgement
+fills|Как оценить вероятность исполнения лимитной заявки с учётом отмен
+distillation|Учитель стал точнее, а ученик стал хуже
+retrieval|Evidence retrieval for a frozen question answering model
+shortcut|Тональность зависит от подписи автора и шаблона
+vision|Картинки из разных камер, мало примеров на метку
+neighborhood|Graph node classification with heterophily

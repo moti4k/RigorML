@@ -1,0 +1,324 @@
+[
+  {
+    "topic": "shape",
+    "contest": "nomad2018-predict-transparent-conductors",
+    "steps": [
+      "1/krr",
+      "2/boosting"
+    ],
+    "title": "Smooth changes or thresholds?",
+    "compare": "Keep the same descriptors, folds and tuning cost. Compare smooth kernels to splits and inspect errors near sparsely sampled boundaries.",
+    "ru": {
+      "title": "Плавные изменения или пороги?",
+      "compare": "На одних дескрипторах с общими фолдами и бюджетом сравни гладкое ядро и деревья. Разбери ошибки у границ, где мало данных."
+    }
+  },
+  {
+    "topic": "trees",
+    "contest": "otto-recommender-system",
+    "steps": [
+      "1/rank",
+      "3/tree"
+    ],
+    "title": "Is the gain in ranking or candidate recall?",
+    "compare": "Freeze session-item rows, negatives and timestamps. Swap the ranker and report recall before and after reranking.",
+    "ru": {
+      "title": "Ранжирование или полнота поиска?",
+      "compare": "Зафиксируй пары сессия–товар, негативы и время. Смени ранжировщик и измерь полноту до и после сортировки."
+    }
+  },
+  {
+    "topic": "trees",
+    "contest": "neurips-open-polymer-prediction-2025",
+    "steps": [
+      "4/model",
+      "8/model"
+    ],
+    "title": "Can the learner explain the difference?",
+    "compare": "Run boosting and a tabular network with identical labels, fingerprints and cluster splits. Repeat after changing features alone.",
+    "ru": {
+      "title": "Эффект модели или описания объекта?",
+      "compare": "Сравни бустинг и табличную сеть на тех же метках, признаках и кластерах. Повтори, меняя только признаки."
+    }
+  },
+  {
+    "topic": "missing",
+    "contest": "neurips-open-polymer-prediction-2025",
+    "steps": [
+      "3/mask",
+      "5/chains"
+    ],
+    "title": "Can a related property fill missing supervision?",
+    "compare": "Compare a masked loss with and without cross-fitted auxiliary predictions. Score observed labels by missingness pattern on disjoint compounds.",
+    "ru": {
+      "title": "Помогает ли прогноз соседнего свойства?",
+      "compare": "К модели с маской добавь прогнозы соседних свойств, полученные вне обучающего фолда. Проверь на новых соединениях по типу пропусков."
+    }
+  },
+  {
+    "topic": "anomaly",
+    "contest": "physionet-ecg-image-digitization",
+    "steps": [
+      "1/correct",
+      "7/ood"
+    ],
+    "title": "Detect failure from residuals or from inputs?",
+    "compare": "At equal fallback frequency compare a residual rule with an embedding-distance rule. Learn cutoffs on development data and evaluate new capture conditions.",
+    "ru": {
+      "title": "Где заметен сбой, во входе или в остатках?",
+      "compare": "При одинаковой частоте перехода к резерву сравни пороги по остаткам и по расстоянию в признаках. Подбери их заранее и проверь в новых условиях съёмки."
+    }
+  },
+  {
+    "topic": "shift",
+    "contest": "neurips-open-polymer-prediction-2025",
+    "steps": [
+      "1/extra-audit",
+      "8/groups"
+    ],
+    "title": "Do external examples generalize beyond near copies?",
+    "compare": "Cross external data on or off with exact versus near-duplicate removal. Use fixed disjoint evaluation clusters and inspect distance strata.",
+    "ru": {
+      "title": "Что дают внешние примеры после удаления близких дублей?",
+      "compare": "Зафиксируй проверочные кластеры. Сравни обучение с внешними данными и без них, удаляя только точные или также близкие дубли. Разбей ошибки по расстоянию."
+    }
+  },
+  {
+    "topic": "calibration",
+    "contest": "neurips-open-polymer-prediction-2025",
+    "steps": [
+      "1/shift",
+      "3/calibration"
+    ],
+    "title": "Where should a prediction correction be fitted?",
+    "compare": "On fixed regression predictions compare a pooled correction with fold-specific maps. Fit both using earlier held predictions and test a new source. This does not measure probability calibration.",
+    "ru": {
+      "title": "На каком этапе корректировать прогноз?",
+      "compare": "На одних прогнозах регрессии сравни общую поправку и отдельные преобразования по фолдам. Настрой по прошлым отложенным данным, проверь на новом источнике. Это проверка смещения регрессии."
+    }
+  },
+  {
+    "topic": "logged-policy",
+    "contest": "kaggriculture",
+    "steps": [
+      "4/normalized",
+      "7/recency"
+    ],
+    "title": "Label quality or recent examples?",
+    "compare": "Replay logged actions to flag execution mismatches. Cross corrected labels with recency weighting and score on later games. Policy value needs separate evaluation.",
+    "ru": {
+      "title": "Точность меток или свежесть примеров?",
+      "compare": "Сверь команды с исполненными действиями. Отдельно проверь исправление меток и веса свежести на более поздних играх. Оцени ценность политики отдельно."
+    }
+  },
+  {
+    "topic": "selection",
+    "contest": "m5-forecasting-accuracy",
+    "steps": [
+      "3/historical",
+      "4/origins"
+    ],
+    "title": "Does the selected checkpoint travel across origins?",
+    "compare": "Choose from identical checkpoints on one origin or several historical origins. Measure regret at untouched later origins by horizon.",
+    "ru": {
+      "title": "Сохраняется ли выбор модели на следующей дате?",
+      "compare": "Выбери из одинаковых чекпойнтов по одной или нескольким прошлым датам. На новых датах измерь отставание от лучшего по горизонтам."
+    }
+  },
+  {
+    "topic": "budget",
+    "contest": "m5-forecasting-accuracy",
+    "steps": [
+      "7/subset",
+      "4/origins"
+    ],
+    "title": "Can a cheap pilot discard the eventual winner?",
+    "compare": "Keep the candidate set fixed. Compare screening stores with screening origins at equal cost. Fully train a sample of rejected candidates and measure missed gains.",
+    "ru": {
+      "title": "Теряется ли сильная модель на малой выборке?",
+      "compare": "На одном наборе моделей сравни сокращение магазинов и дат при равных затратах. Дообучи часть отсеянных вариантов и измерь упущенный выигрыш."
+    }
+  },
+  {
+    "topic": "ensemble",
+    "contest": "playground-series-s6e10",
+    "steps": [
+      "1/stack",
+      "9/stack"
+    ],
+    "title": "How stable are the mixing weights?",
+    "compare": "Keep out-of-fold columns fixed. Compare equal weights and a nested regularized stack. Check the effect of deleting each source on untouched folds.",
+    "ru": {
+      "title": "Насколько устойчивы веса ансамбля?",
+      "compare": "Зафиксируй прогнозы вне обучающих фолдов. Сравни равные веса и регуляризованный стекинг с вложенной проверкой. Удаляй по одному источнику и перепроверяй на внешних фолдах."
+    }
+  },
+  {
+    "topic": "periodic",
+    "contest": "m5-forecasting-accuracy",
+    "steps": [
+      "1/calendar",
+      "4/horizon"
+    ],
+    "title": "Calendar signal or recent target history?",
+    "compare": "Cross known calendar fields with horizon-safe lag features on the same origins. Check holidays separately and forbid post-origin aggregates.",
+    "ru": {
+      "title": "Календарь или история цели?",
+      "compare": "На тех же датах отдельно проверь известные календарные поля и доступные лаги. Разбери праздники и исключи недоступные на дату прогнозирования агрегаты."
+    }
+  },
+  {
+    "topic": "scale",
+    "contest": "optiver-realized-volatility-prediction",
+    "steps": [
+      "1/metric",
+      "4/scale"
+    ],
+    "title": "Reweight the loss or change target units?",
+    "compare": "Hold the predictor and past window fixed. Cross relative weighting with scaling by past volatility. Undo scaling before scoring and split errors by volatility.",
+    "ru": {
+      "title": "Менять веса ошибки или масштаб цели?",
+      "compare": "Зафиксируй модель и прошлое окно. Отдельно меняй веса ошибки и нормировку цели на прошлую волатильность. Верни исходный масштаб и сравни по диапазонам волатильности."
+    }
+  },
+  {
+    "topic": "sequence",
+    "contest": "child-mind-institute-detect-sleep-states",
+    "steps": [
+      "1/sequence",
+      "2/net"
+    ],
+    "title": "Does recurrence add useful memory?",
+    "compare": "Match input windows, labels, decoder and compute. Compare a recurrent branch and a convolutional encoder on held people. Inspect errors at window edges.",
+    "ru": {
+      "title": "Что добавляет рекуррентная память?",
+      "compare": "Уравняй длину окна, метки, декодер и вычисления. Сравни рекуррентную и свёрточную ветки на других людях. Разбери ошибки у границ окна."
+    }
+  },
+  {
+    "topic": "sequence",
+    "contest": "m5-forecasting-accuracy",
+    "steps": [
+      "1/direct",
+      "2/bottom"
+    ],
+    "title": "Direct forecasts or recursive feedback?",
+    "compare": "Use one estimator family and identical known inputs. Compare direct forecasts and predictions fed back into lagged features. Trace error growth by horizon.",
+    "ru": {
+      "title": "Прямой прогноз или обратная связь?",
+      "compare": "Оставь один тип модели и те же известные входы. Сравни прямой прогноз и подстановку прогнозов в лаги. Измерь рост ошибки по горизонту."
+    }
+  },
+  {
+    "topic": "correlation",
+    "contest": "m5-forecasting-accuracy",
+    "steps": [
+      "1/mix",
+      "2/alignment"
+    ],
+    "title": "Does aggregate disagreement expose correlated errors?",
+    "compare": "Keep bottom-level predictions fixed. Compare equal weights with weights chosen using past aggregate disagreement. Validate on new origins at each hierarchy level.",
+    "ru": {
+      "title": "Выдаёт ли расхождение сумм общую ошибку?",
+      "compare": "Зафиксируй нижний уровень. Сравни равные веса с весами по прошлому расхождению агрегатов. Проверь на новых датах каждый уровень иерархии."
+    }
+  },
+  {
+    "topic": "lag",
+    "contest": "optiver-trading-at-the-close",
+    "steps": [
+      "1/cross",
+      "7/diff"
+    ],
+    "title": "Other instruments or own history?",
+    "compare": "Add cross-sectional context to an own-lag control. Repeat after delaying only peer data by realistic receipt times. Drop the claim if the effect needs future packets.",
+    "ru": {
+      "title": "Другие инструменты или своя история?",
+      "compare": "Добавь к своим лагам срез других бумаг. Задержи только внешние данные до реального времени получения. Если нужны будущие сообщения, отклони гипотезу."
+    }
+  },
+  {
+    "topic": "latency",
+    "contest": "optiver-trading-at-the-close",
+    "steps": [
+      "1/update",
+      "7/labels"
+    ],
+    "title": "Can the update survive label delay?",
+    "compare": "Replay a frozen model, delayed label features, and delayed retraining under the same release clock. Check every join against actual availability. Forecast accuracy alone cannot establish execution profit.",
+    "ru": {
+      "title": "Сохранится ли эффект при задержке меток?",
+      "compare": "На одних часах раскрытия сравни замороженную модель, запаздывающие признаки по меткам и дообучение. Проверь доступность каждого значения. Прибыль требует отдельной проверки исполнения."
+    }
+  },
+  {
+    "topic": "distillation",
+    "contest": "rsna-knee-abnormality-detection",
+    "steps": [
+      "1/aux",
+      "10/distill"
+    ],
+    "title": "Extra supervision or teacher predictions?",
+    "compare": "Keep student and inference inputs fixed. Compare auxiliary heads with held-fold teacher labels at equal budget. Exclude all records of evaluation subjects from both fits.",
+    "ru": {
+      "title": "Дополнительные цели или учитель?",
+      "compare": "Зафиксируй ученика и входы при применении. Сравни вспомогательные головы и прогнозы учителя вне фолда. Исключи все записи проверочных объектов из обоих обучений."
+    }
+  },
+  {
+    "topic": "retrieval",
+    "contest": "image-matching-challenge-2025",
+    "steps": [
+      "1/shortlist",
+      "3/screen"
+    ],
+    "title": "Is a larger search useful at fixed depth?",
+    "compare": "Compare a single descriptor and a union under the same pair limit and geometric verifier. Measure both retrieved positives and final registrations by scene.",
+    "ru": {
+      "title": "Полезно ли несколько способов поиска при фиксированной глубине?",
+      "compare": "При одном лимите пар и общей геометрической проверке сравни один дескриптор и объединение нескольких. Измерь найденные пары и итоговые регистрации по сценам."
+    }
+  },
+  {
+    "topic": "shortcut",
+    "contest": "feedback-prize-effectiveness",
+    "steps": [
+      "1/mark",
+      "2/mark"
+    ],
+    "title": "Does performance depend on formatting?",
+    "compare": "Keep spans aligned. Compare plain and typed boundaries while holding out entire essays and templates. Change formatting without changing content.",
+    "ru": {
+      "title": "Зависит ли качество от оформления?",
+      "compare": "Сохрани границы фрагментов. Сравни обычные маркеры и маркеры с типом на новых эссе и шаблонах. Измени оформление при том же содержании."
+    }
+  },
+  {
+    "topic": "vision",
+    "contest": "google-universal-image-embedding",
+    "steps": [
+      "1/finetune",
+      "2/rates"
+    ],
+    "title": "Is the gain from the learning rate or warm-up?",
+    "compare": "Keep the backbone, sampling and head fixed. Compare immediate adaptation and delayed unfreezing with a matched rate ratio. Check retrieval on held domains.",
+    "ru": {
+      "title": "Помогает скорость обучения или прогрев?",
+      "compare": "Зафиксируй энкодер, выборку и голову. Сравни немедленную адаптацию и отложенную разморозку с тем же отношением скоростей обучения. Проверь поиск на новых доменах."
+    }
+  },
+  {
+    "topic": "neighborhood",
+    "contest": "predict-ai-model-runtime",
+    "steps": [
+      "1/prune",
+      "6/prune"
+    ],
+    "title": "Which neighborhood carries information?",
+    "compare": "With the same layout encoder and held graphs, compare one-hop and five-hop neighborhoods. Match node budgets with subsampling and score by graph size.",
+    "ru": {
+      "title": "Какой радиус окружения полезен?",
+      "compare": "На одном энкодере и новых графах сравни окружение в один и пять шагов. Уравняй бюджет узлов подвыборкой и измерь качество по размеру графа."
+    }
+  }
+]

@@ -40,6 +40,10 @@ def main():
         "sources": sources,
         "review-code": omissions,
     }
+    if len(sys.argv) > 1 and sys.argv[1] == "graph":
+        from . import knowledge
+
+        light["graph"] = knowledge
     if len(sys.argv) > 1 and sys.argv[1] == "passive-queue":
         from . import queue_report
 

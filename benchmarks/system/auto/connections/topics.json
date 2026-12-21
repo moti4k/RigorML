@@ -1,0 +1,1272 @@
+{
+  "shape": {
+    "title": "Nonlinear marginal response",
+    "signals": [
+      "hinge*",
+      "spline*",
+      "piecewise linear",
+      "numeric* feature*",
+      "numerical embedding*",
+      "нелинейн*",
+      "изгиб*",
+      "сплайн*",
+      "числов* признак*",
+      "кусочно линейн*"
+    ],
+    "terms": [
+      "numerical features",
+      "feature discretization",
+      "additive models",
+      "polynomial kernels"
+    ],
+    "code": [
+      "features:quantile-bins",
+      "features:polynomial-interactions",
+      "model:ridge-regression"
+    ],
+    "cards": [
+      "paper:2106.11959"
+    ],
+    "arms": [
+      "hinges",
+      "steps",
+      "degree2",
+      "radial"
+    ],
+    "related": "trees",
+    "bridge": "Add a pairwise interaction only after a one-variable curve leaves structured residuals.",
+    "reports": [],
+    "conditions": [
+      [
+        "убывающ*",
+        "насыщен*",
+        "plateau*",
+        "saturat*",
+        "diminishing"
+      ],
+      [
+        "отдач*",
+        "зависим*",
+        "эффект*",
+        "returns",
+        "response"
+      ]
+    ],
+    "ru": {
+      "title": "Нелинейные зависимости",
+      "inspect": "Как меняется средняя ошибка линейной модели по диапазонам признака?",
+      "compare": "Сравни исходный признак, ступеньки и непрерывные изгибы в одних и тех же точках. Определи пороги только на обучении.",
+      "limitation": "Усложнение формы меняет и силу регуляризации. В малых группах гибкость может навредить.",
+      "bridge": "Если ошибки зависят сразу от двух признаков, сравни с неглубокими деревьями."
+    }
+  },
+  "trees": {
+    "title": "Tabular inductive bias",
+    "signals": [
+      "tabular",
+      "таблич*",
+      "boost*",
+      "бустинг*",
+      "catboost",
+      "lightgbm",
+      "xgboost",
+      "tree*",
+      "дерев*",
+      "категор*",
+      "categorical"
+    ],
+    "terms": [
+      "tabular data",
+      "boosted trees",
+      "gradient boosting",
+      "decision trees"
+    ],
+    "code": [
+      "model:histogram-boosting",
+      "model:extra-trees",
+      "model:catboost",
+      "model:lightgbm",
+      "model:xgboost",
+      "preprocessing:one-hot-encoding",
+      "preprocessing:target-encoding"
+    ],
+    "cards": [
+      "idea:ordered-categorical-statistics",
+      "idea:boosted-tree-tuning-control",
+      "paper:2207.08815"
+    ],
+    "arms": [
+      "hist",
+      "shallow",
+      "extra"
+    ],
+    "related": "shape",
+    "bridge": "Compare thresholds under fixed regularization to distinguish interaction depth from marginal curvature.",
+    "reports": [
+      "model:lightgbm-dart",
+      "preprocessing:one-hot-encoding"
+    ],
+    "ru": {
+      "title": "Табличные модели",
+      "inspect": "Посмотри на редкие категории, неизвестные уровни и затраты времени на подготовку данных.",
+      "compare": "Дай каждому семейству одинаковый бюджет настройки. Повтори с общей обработкой признаков и со специализированной.",
+      "limitation": "Разница может объясняться обработкой категорий или настройкой регуляризации.",
+      "bridge": "Проверь, сколько дают одни лишь изменения формы зависимости по каждому признаку."
+    }
+  },
+  "missing": {
+    "title": "Informative missingness",
+    "signals": [
+      "missing*",
+      "imput*",
+      "пропуск*",
+      "импутац*",
+      "заполн* пуст*",
+      "mnar",
+      "mar",
+      "неполн* данн*"
+    ],
+    "terms": [
+      "missing values",
+      "missing data",
+      "imputation"
+    ],
+    "code": [
+      "eda:missingness",
+      "preprocessing:missing-value-imputation",
+      "preprocessing:missing-value-fill",
+      "preprocessing:iterative-imputation"
+    ],
+    "cards": [
+      "idea:partial-output-supervision"
+    ],
+    "arms": [],
+    "related": "shift",
+    "bridge": "A mask may identify a source. Recheck it on a held site before trusting its association with the target.",
+    "reports": [],
+    "conditions": [
+      [
+        "пустот*",
+        "пусты*",
+        "отсутству*",
+        "незаполн*",
+        "blank*",
+        "empty"
+      ],
+      [
+        "полей",
+        "колон*",
+        "значен*",
+        "ячей*",
+        "столб*",
+        "entries",
+        "column*",
+        "values",
+        "cells"
+      ]
+    ],
+    "ru": {
+      "title": "Информативные пропуски",
+      "inspect": "Сопоставь частоты пропусков и распределение цели по источникам на обучении.",
+      "compare": "Сравни заполнение константой, добавление индикаторов пропуска и их взаимодействия с известными значениями.",
+      "limitation": "Маска может выдавать конкретную клинику или устройство.",
+      "bridge": "Повтори проверку на другом источнике. Изучай ошибки по типу пропуска."
+    }
+  },
+  "anomaly": {
+    "title": "Anomaly scores under missing observations",
+    "signals": [
+      "anomal*",
+      "outlier*",
+      "аномал*",
+      "выброс*"
+    ],
+    "terms": [
+      "anomaly detection",
+      "outlier detection"
+    ],
+    "code": [
+      "eda:missingness",
+      "eda:quantiles",
+      "preprocessing:robust-scaling"
+    ],
+    "cards": [],
+    "arms": [],
+    "related": "missing",
+    "bridge": "If completion hides anomalies, compare complete and masked copies of the same abnormal example.",
+    "reports": [],
+    "ru": {
+      "title": "Поиск аномалий",
+      "inspect": "Сравни обнаружение аномалий для полных и неполных наблюдений.",
+      "compare": "При одной доле ложных тревог сопоставь заполнение с оценкой по доступным полям.",
+      "limitation": "Заполнение по нормальным примерам может скрыть аномалию.",
+      "bridge": "Искусственно скрой признаки того же примера и посмотри, куда сместится оценка."
+    }
+  },
+  "shift": {
+    "title": "Environmental shift",
+    "signals": [
+      "domain shift",
+      "distribution shift",
+      "shift*",
+      "drift*",
+      "new site*",
+      "unseen group*",
+      "out of distribution",
+      "нов* групп*",
+      "нов* регион*",
+      "нов* клиент*",
+      "дрейф*",
+      "сдвиг*",
+      "смен* режим*",
+      "разн* домен*"
+    ],
+    "terms": [
+      "domain generalization",
+      "distribution shift",
+      "subpopulation shift",
+      "dataset shift"
+    ],
+    "code": [
+      "validation:grouped-cv",
+      "validation:group-shuffle-split",
+      "validation:stratified-grouped-cv"
+    ],
+    "cards": [
+      "idea:domain-holdout-probe",
+      "implementation:worst-group-metric"
+    ],
+    "arms": [],
+    "related": "coverage",
+    "bridge": "If feature support overlaps, test coverage under reweighting before assuming probability drift.",
+    "reports": [
+      "training:online-update"
+    ],
+    "ru": {
+      "title": "Сдвиг распределения",
+      "inspect": "Сравни доли классов, частоты категорий и ошибки между группами.",
+      "compare": "Сопоставь случайное разбиение и перенос на целиком отложенный источник.",
+      "limitation": "Рост на знакомых объектах может исчезнуть в новом регионе или на новом устройстве.",
+      "bridge": "При пересекающихся диапазонах проверь покрытие с поправкой на распределение признаков."
+    }
+  },
+  "coverage": {
+    "title": "Uncertainty under covariate change",
+    "signals": [
+      "coverage",
+      "interval*",
+      "conformal*",
+      "покрыт*",
+      "интервал*",
+      "конформ*",
+      "квантил*",
+      "quantile*"
+    ],
+    "terms": [
+      "conformal prediction",
+      "conformal inference",
+      "quantile regression"
+    ],
+    "code": [
+      "eda:quantiles",
+      "features:quantile-bins"
+    ],
+    "cards": [
+      "idea:conformalized-quantile-intervals",
+      "implementation:conformal-holdout"
+    ],
+    "arms": [],
+    "related": "calibration",
+    "bridge": "Check interval coverage separately from probability calibration at operational thresholds.",
+    "reports": [],
+    "ru": {
+      "title": "Покрытие интервалов",
+      "inspect": "Сравни диапазоны признаков и величину весов на доступных неразмеченных примерах.",
+      "compare": "На новой группе измерь одновременно покрытие и ширину интервалов до и после перевзвешивания.",
+      "limitation": "Смена зависимости цели от признаков нарушает предпосылки поправки.",
+      "bridge": "Отдельно проверь надёжность вероятностей у рабочих порогов."
+    }
+  },
+  "calibration": {
+    "title": "Calibrated probabilities",
+    "signals": [
+      "calibrat*",
+      "калибров*",
+      "вероятност*",
+      "log loss",
+      "brier",
+      "temperature scaling",
+      "probabilit*",
+      "polymarket",
+      "kalshi",
+      "полимаркет*",
+      "overconfiden*",
+      "недоувер*"
+    ],
+    "terms": [
+      "probability calibration",
+      "calibrated probabilities",
+      "calibration error",
+      "label shift"
+    ],
+    "code": [
+      "postprocessing:isotonic-regression",
+      "postprocessing:probability-calibration",
+      "validation:log-loss"
+    ],
+    "cards": [
+      "idea:pre-resolution-probability-calibration",
+      "paper:1706.04599",
+      "observed:kalshi-calibration",
+      "observed:kalshi-context",
+      "observed:polymarket-conditional-flow"
+    ],
+    "arms": [],
+    "related": "logged-policy",
+    "bridge": "Reliability may change when action selection filters which outcomes become observable.",
+    "reports": [
+      "postprocessing:isotonic-regression",
+      "postprocessing:probability-floor",
+      "calibration:group-offset"
+    ],
+    "conditions": [
+      [
+        "уверен*",
+        "шанс*",
+        "confident*",
+        "confidence",
+        "probabilities"
+      ],
+      [
+        "завыш*",
+        "заниж*",
+        "чрезмер*",
+        "слишком",
+        "over*",
+        "under*",
+        "wrong"
+      ]
+    ],
+    "ru": {
+      "title": "Калибровка",
+      "inspect": "Сравни прогнозируемую частоту с фактической по классам и группам.",
+      "compare": "На отдельной части данных обучи поправку температуры и многоклассовую калибровку. Сравни с исходными вероятностями на следующей части.",
+      "limitation": "На редких классах гибкая поправка может переобучиться.",
+      "bridge": "Проверь, для каких решений исход вообще становится наблюдаемым."
+    }
+  },
+  "logged-policy": {
+    "title": "Exposure and delayed feedback",
+    "signals": [
+      "off policy",
+      "propensit*",
+      "implicit feedback",
+      "exposure*",
+      "click*",
+      "recommend*",
+      "рекоменд*",
+      "клик*",
+      "показ*",
+      "смещен* выдач*",
+      "обратн* связ*"
+    ],
+    "terms": [
+      "off policy",
+      "implicit feedback",
+      "counterfactual learning",
+      "delayed feedback"
+    ],
+    "code": [
+      "validation:cross-fitted-predictions"
+    ],
+    "cards": [
+      "idea:matched-slate-ranking-for-observable-candidates",
+      "idea:matched-executed-action-labels-for-imitation"
+    ],
+    "arms": [],
+    "related": "fills",
+    "bridge": "Treat an unobserved outcome as a separate exposure state before labeling it a failure.",
+    "reports": [],
+    "ru": {
+      "title": "Эффект показов",
+      "inspect": "Посчитай долю действий, которые почти никогда не выбирались в истории.",
+      "compare": "При фиксированной политике сравни обычные и нормированные веса с результатом на рандомизированной выборке.",
+      "limitation": "Если действие никогда не показывалось, поправка весов не восстановит исход.",
+      "bridge": "Раздели ситуации без возможности действия и ситуации с отрицательным исходом."
+    }
+  },
+  "selection": {
+    "title": "Uncertainty of the selected model",
+    "signals": [
+      "cross validation",
+      "model selection",
+      "finalist*",
+      "validation gap",
+      "overfit*",
+      "validation score",
+      "выбор* модел*",
+      "валидац*",
+      "переобуч*",
+      "финалист*",
+      "отбор* эксперимент*"
+    ],
+    "terms": [
+      "model selection",
+      "cross validation",
+      "adaptive data analysis"
+    ],
+    "code": [
+      "validation:grouped-cv",
+      "validation:cross-validated-scoring",
+      "validation:cross-fitted-predictions"
+    ],
+    "cards": [
+      "idea:nested-aggregation-selection",
+      "observed:weekly-risk-selection",
+      "observed:paired-accuracy-switch",
+      "observed:weekly-risk-reframe"
+    ],
+    "arms": [],
+    "related": "budget",
+    "bridge": "Compare another model against another independent check of the same finalist at equal cost.",
+    "reports": [
+      "features:stability-filter",
+      "ensemble:forward-selection",
+      "ensemble:hill-climbing"
+    ],
+    "conditions": [
+      [
+        "лидер*",
+        "победител*",
+        "лучший",
+        "winner*",
+        "best"
+      ],
+      [
+        "провер*",
+        "тест*",
+        "test*",
+        "held*",
+        "folds"
+      ]
+    ],
+    "ru": {
+      "title": "Выбор финалиста",
+      "inspect": "Проверь, меняется ли победитель при исключении целой группы или периода.",
+      "compare": "Повтори весь отбор вместе с обработкой признаков внутри внешнего разбиения.",
+      "limitation": "Перекрывающиеся фолды приводят к излишней уверенности в разнице.",
+      "bridge": "За одинаковое время сравни ещё один запуск с дополнительной проверкой текущего лидера."
+    }
+  },
+  "budget": {
+    "title": "Early cutoffs and delayed improvements",
+    "signals": [
+      "low fidelity",
+      "early stop*",
+      "budget*",
+      "hyperparam*",
+      "research taste",
+      "бюджет*",
+      "гиперпараметр*",
+      "ранн* останов*",
+      "дешев* проб*",
+      "выбор* эксперимент*",
+      "гипотез*",
+      "late bloom*"
+    ],
+    "terms": [
+      "hyperparameter optimization",
+      "multi fidelity",
+      "learning curves"
+    ],
+    "code": [
+      "training:early-stopping",
+      "training:checkpoint"
+    ],
+    "cards": [
+      "implementation:study-brackets",
+      "implementation:fidelity-population",
+      "implementation:async-rungs",
+      "observed:coverage-allocation",
+      "observed:historical-allocation"
+    ],
+    "arms": [],
+    "related": "selection",
+    "bridge": "Estimate full-scale regret on sampled discarded proposals before shrinking the exploration allowance.",
+    "reports": [
+      "inference:throughput",
+      "search:independent-retry"
+    ],
+    "conditions": [
+      [
+        "ранн*",
+        "дешев*",
+        "коротк*",
+        "cheap*",
+        "early",
+        "short"
+      ],
+      [
+        "попыт*",
+        "отсев*",
+        "обуч*",
+        "запуск*",
+        "trial*",
+        "evaluat*",
+        "runs",
+        "cutoff*"
+      ]
+    ],
+    "ru": {
+      "title": "Бюджет экспериментов",
+      "inspect": "Сопоставь позиции методов после короткой пробы и полного обучения.",
+      "compare": "Оставь часть бюджета независимым гипотезам и сравни с отбором только по ранним оценкам.",
+      "limitation": "Медленный старт может скрывать сильного финалиста.",
+      "bridge": "Доведи случайную часть отброшенных вариантов до полного масштаба и измерь цену отбора."
+    }
+  },
+  "ensemble": {
+    "title": "Complementary errors and capacity",
+    "signals": [
+      "ensemble*",
+      "blend*",
+      "stacking",
+      "ансамбл*",
+      "стэкинг*",
+      "стекинг*",
+      "бленд*",
+      "усредн*",
+      "объедин* прогноз*",
+      "разн* ошиб*"
+    ],
+    "terms": [
+      "deep ensembles",
+      "stacking",
+      "ensemble selection",
+      "model averaging"
+    ],
+    "code": [
+      "ensemble:score-averaging",
+      "ensemble:stacking",
+      "validation:cross-fitted-predictions"
+    ],
+    "cards": [
+      "idea:aligned-oof-logit-stacking",
+      "idea:nonnegative-logit-stacking",
+      "observed:blend-long275-half-equal_clip-0",
+      "observed:blend-long560-half-equal_clip-0"
+    ],
+    "arms": [
+      "pair"
+    ],
+    "related": "correlation",
+    "bridge": "Estimate held error covariance and test whether a smaller ensemble preserves the decorrelation benefit.",
+    "reports": [
+      "ensemble:stacking",
+      "ensemble:diversity",
+      "ensemble:score-averaging",
+      "ensemble:tree-stacking"
+    ],
+    "conditions": [
+      [
+        "нескольк*",
+        "разн*",
+        "multiple",
+        "diverse"
+      ],
+      [
+        "модел*",
+        "прогноз*",
+        "model*",
+        "prediction*"
+      ]
+    ],
+    "ru": {
+      "title": "Ансамбли",
+      "inspect": "Сравни расхождение прогнозов, калибровку и ошибки по группам.",
+      "compare": "При одинаковых ограничениях на время сравни ансамбль с одной более крупной моделью.",
+      "limitation": "Общая ошибка может сохраняться даже при большом числе моделей.",
+      "bridge": "Проверь, какие участники компенсируют ошибки друг друга на новых данных."
+    }
+  },
+  "periodic": {
+    "title": "Recurring time structure",
+    "signals": [
+      "season*",
+      "periodic*",
+      "сезон*",
+      "периодич*",
+      "циклич*",
+      "календар*",
+      "повторяющ*",
+      "calendar"
+    ],
+    "terms": [
+      "time series forecasting",
+      "seasonal patterns",
+      "periodic patterns"
+    ],
+    "code": [
+      "features:fourier",
+      "features:rolling-window",
+      "features:lag-or-lead",
+      "validation:time-series-cv"
+    ],
+    "cards": [
+      "idea:hour-by-workingday-profile",
+      "idea:calendar-release-join",
+      "observed:m4-daily",
+      "observed:m4-hourly"
+    ],
+    "arms": [],
+    "related": "scale",
+    "bridge": "Compare a cycle in raw units with a cycle scaled using past windows only.",
+    "reports": [
+      "features:window-trend"
+    ],
+    "conditions": [
+      [
+        "недел*",
+        "сут*",
+        "час*",
+        "месяц*",
+        "week*",
+        "hour*",
+        "daily"
+      ],
+      [
+        "повтор*",
+        "пик*",
+        "цикл*",
+        "repeat*",
+        "peak*",
+        "cycle*"
+      ]
+    ],
+    "ru": {
+      "title": "Сезонность",
+      "inspect": "Измерь стабильность повторяющегося рисунка в нескольких окнах истории.",
+      "compare": "Сравни сезонный прогноз, среднее по фазе и прогноз отклонений от этого среднего.",
+      "limitation": "После смены календаря или сдвига фазы старый цикл может навредить.",
+      "bridge": "Сравни цикл в исходных единицах и цикл с масштабом из прошлого окна."
+    }
+  },
+  "scale": {
+    "title": "Range changes across windows",
+    "signals": [
+      "normaliz*",
+      "масштаб*",
+      "нормализ*",
+      "нестационар*",
+      "nonstationar*",
+      "non stationary",
+      "revin",
+      "стандартиз*"
+    ],
+    "terms": [
+      "non stationary",
+      "forecast normalization",
+      "distribution shifts"
+    ],
+    "code": [
+      "preprocessing:standardization",
+      "features:rolling-window"
+    ],
+    "cards": [
+      "idea:past-window-target-scaling",
+      "idea:reversible-past-window-normalization",
+      "observed:waveform-levels-vs-increments"
+    ],
+    "arms": [],
+    "related": "sequence",
+    "bridge": "Subtracting the local level is a competing explanation for a better sequence encoder.",
+    "reports": [
+      "features:wavelets"
+    ],
+    "conditions": [
+      [
+        "средн*",
+        "стандартн*",
+        "разброс*",
+        "дисперси*",
+        "variance",
+        "mean",
+        "scale"
+      ],
+      [
+        "окн*",
+        "отрез*",
+        "период*",
+        "window*",
+        "segment*",
+        "regime*"
+      ]
+    ],
+    "ru": {
+      "title": "Смена масштаба",
+      "inspect": "Посмотри, как зависит смещение прогноза от среднего и разброса истории.",
+      "compare": "Сравни исходные ряды, обратимую нормализацию и отдельный вход с прошлым уровнем.",
+      "limitation": "Статистика из будущей части окна даст утечку.",
+      "bridge": "Проверь, остаётся ли преимущество сложного кодировщика после вычитания локального уровня."
+    }
+  },
+  "sequence": {
+    "title": "Value of a sequence backbone",
+    "signals": [
+      "tft",
+      "lstm",
+      "gru",
+      "patch*",
+      "transformer*",
+      "трансформер*",
+      "патч*",
+      "временн* ряд*",
+      "time series",
+      "forecast*",
+      "горизонт*",
+      "прогноз* ряд*"
+    ],
+    "terms": [
+      "time series forecasting",
+      "long horizon forecasting",
+      "temporal convolution"
+    ],
+    "code": [
+      "architecture:temporal-convolution",
+      "architecture:transformer-encoder",
+      "features:lag-or-lead",
+      "validation:time-series-cv"
+    ],
+    "cards": [
+      "idea:patch-versus-direct-forecast",
+      "idea:direct-horizon",
+      "paper:1910.13051",
+      "observed:waveform-kernel-bypass"
+    ],
+    "arms": [],
+    "related": "periodic",
+    "bridge": "Retain the same patch extractor and replace the backbone with a seasonal residual predictor.",
+    "reports": [
+      "architecture:window-recurrence",
+      "inference:sliding-window"
+    ],
+    "ru": {
+      "title": "Временные ряды",
+      "inspect": "Отдели влияние длины истории и нарезки окон от влияния архитектуры.",
+      "compare": "На одинаковых окнах сравни линейную модель, компактное внимание и предобученный кодировщик.",
+      "limitation": "Результат одной архитектуры нельзя переносить на все горизонты.",
+      "bridge": "Сохрани те же окна и попробуй предсказывать только отклонения от сезона."
+    }
+  },
+  "correlation": {
+    "title": "Joint residual structure",
+    "signals": [
+      "autocorr*",
+      "correlated error*",
+      "residual*",
+      "cross correlation",
+      "covariance",
+      "автокоррел*",
+      "ковариац*",
+      "корреляц*",
+      "остатк*",
+      "остаточн*",
+      "многомерн* ряд*"
+    ],
+    "terms": [
+      "correlated errors",
+      "autocorrelation",
+      "covariance estimation"
+    ],
+    "code": [
+      "eda:autocorrelation",
+      "eda:correlation",
+      "features:differences"
+    ],
+    "cards": [
+      "idea:shared-vs-independent-forest-partitions",
+      "observed:multichannel-lag-moments"
+    ],
+    "arms": [],
+    "related": "lag",
+    "bridge": "Delayed observations create apparent cross-correlation. Repeat after enforcing arrival order.",
+    "reports": [
+      "model:shared-targets"
+    ],
+    "conditions": [
+      [
+        "зависим*",
+        "связ*",
+        "коррел*",
+        "depend*",
+        "correlated"
+      ],
+      [
+        "ошиб*",
+        "error*",
+        "residual*"
+      ]
+    ],
+    "ru": {
+      "title": "Связи ошибок",
+      "inspect": "Оцени связи остатков между рядами и горизонтами на примерах вне обучения.",
+      "compare": "Сравни независимые и совместные вероятностные прогнозы на более поздних окнах.",
+      "limitation": "Структура совместных ошибок может измениться при смене режима.",
+      "bridge": "Повтори после учёта реального времени получения каждого измерения."
+    }
+  },
+  "lag": {
+    "title": "Lead and lag across irregular feeds",
+    "signals": [
+      "lead lag",
+      "asynchron*",
+      "non synchronous",
+      "cross exchange",
+      "peer delay",
+      "межбирж*",
+      "асинхрон*",
+      "опереж*",
+      "лид лаг",
+      "рассинхрон*",
+      "друг* бирж*",
+      "лаг* между*",
+      "лидлаг*",
+      "кросс бирж*"
+    ],
+    "terms": [
+      "asynchronous observations",
+      "asynchronous time series",
+      "irregular time series"
+    ],
+    "code": [
+      "features:as-of-join",
+      "features:time-resampling",
+      "features:lag-or-lead"
+    ],
+    "cards": [
+      "idea:aligned-cross-entity-context",
+      "observed:book-btcusdt-own-to-cross",
+      "observed:book-ethusdt-own-to-cross",
+      "observed:signed-volume-delay"
+    ],
+    "arms": [],
+    "related": "latency",
+    "bridge": "A leading quote must still be observable after publication, transport and decision delay.",
+    "reports": [],
+    "conditions": [
+      [
+        "синхрон*",
+        "рассоглас*",
+        "опереж*",
+        "leading",
+        "earlier",
+        "synchron*"
+      ],
+      [
+        "бирж*",
+        "рынок",
+        "площад*",
+        "поток*",
+        "exchange*",
+        "market*",
+        "venue*",
+        "feed*"
+      ]
+    ],
+    "ru": {
+      "title": "Опережение между рынками",
+      "inspect": "Сопоставь максимум корреляции со спредом и задержкой получения котировок.",
+      "compare": "Сравни данные одной площадки, вторую площадку с реальными задержками и намеренно устаревшие сообщения.",
+      "limitation": "Опережение по биржевому времени может исчезнуть после доставки или издержек.",
+      "bridge": "Проверь доступность сигнала к моменту отправки и подтверждения заявки."
+    }
+  },
+  "latency": {
+    "title": "Execution clock and microstructure",
+    "signals": [
+      "latency",
+      "order book",
+      "queue imbalance",
+      "микроструктур*",
+      "стакан*",
+      "задерж*",
+      "hft",
+      "order flow",
+      "очеред* заяв*",
+      "wunder*",
+      "вундер*"
+    ],
+    "terms": [
+      "limit order book",
+      "order flow",
+      "point process"
+    ],
+    "code": [
+      "features:as-of-join",
+      "features:exponential-window",
+      "features:differences"
+    ],
+    "cards": [
+      "idea:separate-prints-and-book-imbalance",
+      "idea:lagged-cost-market-replay",
+      "paper:1512.03492",
+      "observed:receipt-clock-imbalance",
+      "observed:book-btcusdt-price-to-queue",
+      "observed:book-ethusdt-price-to-queue",
+      "observed:signed-volume-stress"
+    ],
+    "arms": [],
+    "related": "fills",
+    "bridge": "Replay the decision after acknowledgement and measure adverse selection within the same depth bins.",
+    "reports": [],
+    "conditions": [
+      [
+        "приход*",
+        "подтвержд*",
+        "arrival*",
+        "acknowledgment*"
+      ],
+      [
+        "заяв*",
+        "котиров*",
+        "quote*",
+        "order*"
+      ]
+    ],
+    "ru": {
+      "title": "Задержка исполнения",
+      "inspect": "Измерь отдельно задержку подтверждения и задержку отмены.",
+      "compare": "Повтори одни решения при нескольких наблюдавшихся задержках. Сохрани неблагоприятные исполнения.",
+      "limitation": "Оценка в симуляции сама по себе не подтверждает прибыль.",
+      "bridge": "Разбери движение цены после исполнения внутри одинаковых позиций очереди."
+    }
+  },
+  "fills": {
+    "title": "Fill timing and adverse selection",
+    "signals": [
+      "adverse selection",
+      "censor*",
+      "исполн* заяв*",
+      "исполн* ордер*",
+      "неблагоприятн* отбор*",
+      "пассивн* заяв*",
+      "маркетмейк*",
+      "цензурир*",
+      "market making",
+      "очеред* лимит*",
+      "лимитн* заяв*",
+      "limit order fill*",
+      "fills",
+      "fill probability",
+      "fill time*",
+      "partial fill*",
+      "adverse fill*"
+    ],
+    "terms": [
+      "survival analysis",
+      "competing risks",
+      "time to event"
+    ],
+    "code": [
+      "features:as-of-join",
+      "features:group-aggregation"
+    ],
+    "cards": [
+      "implementation:partial-order-control",
+      "implementation:intrabar-order",
+      "idea:lagged-cost-market-replay"
+    ],
+    "arms": [],
+    "related": "logged-policy",
+    "bridge": "Estimate exposure before fitting fill hazards. Unsubmitted orders have no observed fill outcome.",
+    "reports": [],
+    "conditions": [
+      [
+        "исполн*",
+        "отмен*",
+        "запол*",
+        "fill*",
+        "cancel*"
+      ],
+      [
+        "заяв*",
+        "ордер*",
+        "quote*",
+        "order*"
+      ]
+    ],
+    "ru": {
+      "title": "Исполнение заявок",
+      "inspect": "Раздели полные и частичные исполнения, отмены и случаи с неизвестным концом наблюдения.",
+      "compare": "На следующих сессиях сравни модель времени до исполнения с частотами по глубине и позиции в очереди.",
+      "limitation": "Заявку могут снимать из-за того же сигнала, который предсказывает движение цены.",
+      "bridge": "Для невыставленных заявок результат неизвестен. Проверь, как выбирались наблюдаемые действия."
+    }
+  },
+  "distillation": {
+    "title": "Teacher information",
+    "signals": [
+      "distill*",
+      "teacher*",
+      "student*",
+      "дистилл*",
+      "учител*",
+      "ученик*",
+      "сглаживан* меток"
+    ],
+    "terms": [
+      "knowledge distillation",
+      "label smoothing"
+    ],
+    "code": [
+      "training:cross-entropy",
+      "validation:log-loss"
+    ],
+    "cards": [
+      "idea:train-only-privileged-targets",
+      "observed:connectome-joint-distillation",
+      "observed:connectome-causal-distillation",
+      "observed:connectome-privileged-teacher"
+    ],
+    "arms": [],
+    "related": "calibration",
+    "bridge": "Evaluate the student's probabilities separately from the teacher's confidence.",
+    "reports": [
+      "training:distillation",
+      "training:auxiliary-targets"
+    ],
+    "ru": {
+      "title": "Дистилляция",
+      "inspect": "Посмотри, сохраняет ли учитель различия между вероятностями второстепенных классов.",
+      "compare": "При одинаковом ученике сравни двух учителей, обученных со сглаживанием меток и без него.",
+      "limitation": "Рост качества учителя не гарантирует, что ученик станет точнее.",
+      "bridge": "Проверь калибровку ученика отдельно."
+    }
+  },
+  "retrieval": {
+    "title": "Evidence retrieval and grounding",
+    "signals": [
+      "rag",
+      "retriev*",
+      "search relevance",
+      "поиск* документ*",
+      "выдач*",
+      "ранжир*",
+      "реранк*",
+      "поиск* доказат*",
+      "rerank*",
+      "retriev* augmented",
+      "поиск* информац*"
+    ],
+    "terms": [
+      "retrieval augmented",
+      "passage retrieval",
+      "dense retrieval",
+      "learning to rank"
+    ],
+    "code": [
+      "features:tfidf",
+      "features:count-vectors",
+      "model:nearest-neighbors"
+    ],
+    "cards": [
+      "idea:retrieved-hard-negatives",
+      "idea:fixed-depth-sparse-dense-fusion",
+      "paper:2104.08663",
+      "paper:2307.03172"
+    ],
+    "arms": [],
+    "related": "shortcut",
+    "bridge": "Test the same supporting passages at different ranks to expose a position shortcut.",
+    "reports": [
+      "training:retrieval-augmentation",
+      "retrieval:negative-query"
+    ],
+    "conditions": [
+      [
+        "цитат*",
+        "доказат*",
+        "фрагмент*",
+        "контекст*",
+        "evidence",
+        "passage*",
+        "context"
+      ],
+      [
+        "ответ*",
+        "вопрос*",
+        "answer*",
+        "question*"
+      ]
+    ],
+    "ru": {
+      "title": "Поиск доказательств",
+      "inspect": "Раздели отсутствие нужного фрагмента, ошибку поиска и ошибку ответа при наличии источника.",
+      "compare": "При одном генераторе и лимите токенов сравни найденные, перемешанные и проверенные вручную фрагменты.",
+      "limitation": "Устаревший индекс и попадание ответов в контекст искажают результат.",
+      "bridge": "Меняй позицию подтверждающего фрагмента при неизменном содержании."
+    }
+  },
+  "shortcut": {
+    "title": "Nuisance features and shortcuts",
+    "signals": [
+      "shortcut*",
+      "spurious*",
+      "leakage*",
+      "утеч*",
+      "шаблон*",
+      "текст*",
+      "ложн* зависим*",
+      "ложн* корреляц*",
+      "токен*",
+      "text classification"
+    ],
+    "terms": [
+      "spurious correlations",
+      "spurious features",
+      "counterfactual invariance"
+    ],
+    "code": [
+      "features:tfidf",
+      "features:text-hashing",
+      "validation:grouped-cv"
+    ],
+    "cards": [
+      "idea:mixed-word-character-features",
+      "idea:nb-log-ratios-for-text",
+      "idea:purge-near-neighbors-across-folds"
+    ],
+    "arms": [],
+    "related": "shift",
+    "bridge": "Hold out the nuisance source and verify that the counterfactual change predicts the direction of the transfer error.",
+    "reports": [
+      "features:manual-text",
+      "preprocessing:label-audit"
+    ],
+    "conditions": [
+      [
+        "подпис*",
+        "автор*",
+        "оформлен*",
+        "header*",
+        "signature*"
+      ],
+      [
+        "завис*",
+        "измен*",
+        "reliance",
+        "depend*",
+        "affect*"
+      ]
+    ],
+    "ru": {
+      "title": "Ложные зависимости",
+      "inspect": "Убедись, что изменение подозрительного поля не меняет правильный ответ.",
+      "compare": "Сравни одну модель до и после правок шаблона, автора или подписи. Добавь нейтральную контрольную правку.",
+      "limitation": "Если правильный ответ меняется, требовать устойчивости неверно.",
+      "bridge": "Проверь, соответствует ли чувствительность к правкам ошибке на другом источнике."
+    }
+  },
+  "vision": {
+    "title": "Positive pairs and representation learning",
+    "signals": [
+      "contrastive*",
+      "изображен*",
+      "картин*",
+      "контрастив*",
+      "image*",
+      "visual*",
+      "computer vision",
+      "компьютерн* зрени*"
+    ],
+    "terms": [
+      "supervised contrastive",
+      "contrastive learning",
+      "image classification"
+    ],
+    "code": [
+      "preprocessing:image-resizing",
+      "preprocessing:image-channel-normalization",
+      "training:random-crop"
+    ],
+    "cards": [
+      "idea:frozen-visual-linear-probe",
+      "idea:group-convolution-versus-augmentation"
+    ],
+    "arms": [],
+    "related": "neighborhood",
+    "bridge": "Inspect the class mix among nearest examples across devices before choosing positive pairs.",
+    "reports": [
+      "training:augmentation",
+      "training:mixup",
+      "training:flips"
+    ],
+    "conditions": [
+      [
+        "камер*",
+        "сним*",
+        "camera*",
+        "scanner*"
+      ],
+      [
+        "класс*",
+        "обуч*",
+        "классиф*",
+        "sensor*",
+        "class*",
+        "site*"
+      ]
+    ],
+    "ru": {
+      "title": "Изображения",
+      "inspect": "Проверь разнообразие внутри класса и число пар в каждом батче.",
+      "compare": "При одном кодировщике и одинаковых преобразованиях сравни обычную классификацию и контрастивное обучение.",
+      "limitation": "Почти одинаковые положительные пары могут не научить переносу.",
+      "bridge": "Изучи ближайшие изображения из разных устройств и источников."
+    }
+  },
+  "neighborhood": {
+    "title": "Neighborhood information",
+    "signals": [
+      "homophil*",
+      "heterophil*",
+      "graph*",
+      "node classification",
+      "сосед*",
+      "neighbor*",
+      "nearest*",
+      "gnn",
+      "геометр*",
+      "граф",
+      "графа",
+      "графов*",
+      "графе"
+    ],
+    "terms": [
+      "heterophily",
+      "graph homophily",
+      "node classification",
+      "nearest neighbor"
+    ],
+    "code": [
+      "model:nearest-neighbors",
+      "preprocessing:neighbor-imputation"
+    ],
+    "cards": [
+      "idea:matched-slate-ranking-for-observable-candidates"
+    ],
+    "arms": [
+      "local"
+    ],
+    "related": "vision",
+    "bridge": "If neighbors agree only on device or source, compare a frozen encoder across held environments.",
+    "reports": [],
+    "ru": {
+      "title": "Структура графа",
+      "inspect": "Оцени дисбаланс классов, степени узлов и зависимость меток соседей на разрешённых данных.",
+      "compare": "Сравни признаки без графа, настоящие связи и случайные связи с сохранением степеней.",
+      "limitation": "Связи, построенные после момента прогноза, могут выдать ответ.",
+      "bridge": "Если соседство отражает устройство или источник, проверь представление на отдельной группе."
+    }
+  }
+}

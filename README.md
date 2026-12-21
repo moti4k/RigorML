@@ -270,6 +270,8 @@ python3.12 -m rigorml solutions --contest kelp-wanted
 
 [![Solution explorer comparing teams in satellite image segmentation](assets/explorer.png)](https://github.com/moti4k/RigorML/releases/download/v1.6.2/RigorML-competition-solutions.html)
 
+**[Explore the research map](benchmarks/system/auto/connections/README.md)** · Run `python -m rigorml auto graph --html map.html` to trace a question to papers, the exact steps in two ranked solutions, code locations and measured failures. Switch the control to see when a gain disappears.
+
 The [catalog](benchmarks/campaign/SOLUTIONS.md) includes 36 organizer summaries, 2,661 ranked Kaggle writeups and 804 community links. The [code index](benchmarks/campaign/NOTEBOOKS.md) covers 85,295 programs and 39,614 code graphs. These collections overlap. Mentioning a technique can mean that it failed. Read the original passage and compare a matched control before transferring a claim.
 
 [Ten archived tasks and the Wunder review](benchmarks/system/auto/retrospective/README.md) show how we compare independent plans with ranked solutions. In a [four-task transfer test](benchmarks/system/auto/focus/README.md), selecting higher-risk rows for the final model hurt probability accuracy on all four datasets.
