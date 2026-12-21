@@ -97,3 +97,31 @@ systemd-run --user --collect --working-directory="$probe" /bin/sh -c 'sleep 15 &
 A user manager can itself stop after logout. Check the actual host, scheduler policy, environment and GPU access before relying on this method. Keep the saved receipt outside the working directory. Reopen using the original deadline and design. A surviving worker must keep ownership of its writer lock.
 
 In `run.report()`, wall time splits into completed, failed and interrupted attempts, a pending interval and time outside attempts. Interruptions include downtime until recovery. Search overrun overlaps those intervals and should never be added again. Failure counts are grouped by exception class. A closed report freezes the remaining slack at closure. For a reproducible local drill, run `python -m benchmarks.system.auto.decisions.recovery`. Its child process really exits while its 7- and 30-day clocks are simulated.
+
+## Forecast before observing the outcome
+
+[ForwardBook](examples/research/forward_variance.py) is a small offline example of a different restart problem. Each forecast must exist before its target window begins. You can reconstruct a missed label later. You cannot reconstruct a missed live decision. Bring your own UTC minute bars in [spot kline format](https://github.com/binance/binance-spot-api-docs/blob/master/rest-api.md#klinecandlestick-data), starting with 720 consecutive completed minutes. Use the same asset throughout. The example contains no network or order code.
+
+```python
+from examples.research import forward_variance as fv
+
+# first_ms is an exact UTC five-minute boundary. Use Unix milliseconds throughout.
+book = fv.ForwardBook(first_ms, count=2016)
+for slot, (row, issued_ms) in enumerate(durable_history):
+    book.commit(row, issued_ms)
+
+cutoff = book.cutoff
+bars = fv.parse(snapshot, cutoff)
+row = book.prepare(bars, received_ms)
+# Persist row and the original snapshot. A successful stages.step records completion time.
+job.step(f"forecast-{cutoff}", lambda: (row, snapshot_bytes))
+event = job.completed[f"forecast-{cutoff}"]
+book.commit(event["value"], int(1000 * event["time"]))
+print(book.summary())
+```
+
+On recovery rebuild `durable_history` from the completed events in their original order. Check that the input window ends exactly at the next cutoff. Record a missed slot with `{"origin": cutoff, "error": "missing"}` and its actual timestamp. Never train on data received after a decision. A decision at or after cutoff plus one minute misses the window. Supply two further snapshots after the last scheduled forecast to collect its labels. Check paired coverage alongside the mean loss. Log the completion clock, data arrival clock, process costs and calendar duration separately.
+
+The target sums five squared minute log returns in basis points, starting one minute after cutoff. The [multi-scale linear model](https://academic.oup.com/jfec/article-abstract/7/2/174/856522) motivates the 5, 30 and 120 minute lookbacks in this example. The comparison uses `log(v) + y/v` for positive forecasts v and observed variation y. Lower is better. See [Patton on proxy outcomes](https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf). This proxy and these experiments do not establish trading profitability.
+
+[Precision mixing](ml_system/auto/precision_mix.py) combines two inverse variances. With `p = (1-w)/a + w/b`, each loss is `y*p - log(p)`, convex in w. The solver minimizes the sum plus `3*(w-0.5)^2` by checking the endpoints and bisecting the derivative. The last 72 resolved predictions by issue time are eligible. The fixed harmonic mixture isolates the effect of adaptation. A separate arithmetic ensemble tests whether simpler averaging generalizes better. Keep the uncorrected ridge visible to detect failures at the positivity floor.
