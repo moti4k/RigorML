@@ -2,6 +2,8 @@
 
 [Skill](../../skills/ml-trading/SKILL.md) · [Research library](../../skills/ml-trading/references/library.json) · [Input formats](../../skills/ml-trading/references/formats.md) · [Preregistered comparisons](../../experiments/journal.md) · [Quote studies](TEMPORAL.md)
 
+**Could a resting bid have matched?** [Replay a binary token](auto/passive_queue/README.md) with two clocks, competing queue assumptions, partial quantities and missing exit prices.
+
 **Where did the forecast edge go?** [Reconcile binary positions and check selection across time blocks](auto/execution/README.md). In the worked example, completed pairs earn 0.16 while the full portfolio loses 0.77. Run the same offline checks on your own attempt log.
 
 **Two-venue replay.** In [eight held BTC and ETH panels](auto/venues/README.md), peer data helped forecast activity five times and displayed queue clearance once at 250 ms. Only seven price signals crossed the threshold. [Check your own feeds](auto/venues/README.md#try-your-own-feeds) with the offline intensity command.
@@ -137,7 +139,7 @@ Use [paired forecast diagnostics](auto/forecast_value/README.md) to compare the 
 
 ## How to triage the evidence
 
-The [150-card library](../../skills/ml-trading/references/library.json) has 44 strategy examples, 31 code reviews, 39 preprints, nine other research sources, 14 documentation entries, four reports, five unverified accounts and four local studies. A single repository can contribute several cards. The categories describe provenance. They do not measure replication or count independent positive results. The notes draw on public abstracts, methods, documentation and specific code locations. We have not reproduced every cited paper or run every platform.
+The [160-card library](../../skills/ml-trading/references/library.json) has 44 strategy examples, 31 code reviews, 45 preprints, nine other research sources, 18 documentation entries, four reports, five unverified accounts and four local studies. A single repository can contribute several cards. The categories describe provenance. They do not measure replication or count independent positive results. The notes draw on public abstracts, methods, documentation and specific code locations. We have not reproduced every cited paper or run every platform.
 
 | Question | Evidence and design consequence |
 | --- | --- |

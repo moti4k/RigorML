@@ -38,6 +38,10 @@ def main():
         "sources": sources,
         "review-code": omissions,
     }
+    if len(sys.argv) > 1 and sys.argv[1] == "passive-queue":
+        from . import queue_report
+
+        light["passive-queue"] = queue_report
     if len(sys.argv) > 1 and sys.argv[1] == "forecast-value":
         from . import forecast_value
 
@@ -126,6 +130,7 @@ def main():
         seasonal,
         synthesis,
         timecheck,
+        queue_report,
         forecast_value,
         visibility,
     )
@@ -154,6 +159,7 @@ def main():
         research=research,
         math=information,
     )
+    actions["passive-queue"] = queue_report
     actions["forecast-value"] = forecast_value
     actions["boost-study"] = boost_study
     actions["panel-forecast"] = panel_forecast

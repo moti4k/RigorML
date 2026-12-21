@@ -2630,6 +2630,178 @@
       "mechanism": "Separate displayed prices from directional midpoint forecasts. Use the opposing book side and size for each leg.",
       "control": "Compare a midpoint mark with a delayed buy at the ask and exit at the bid on common observations.",
       "reject_if": "The direction is correct but the quoted round trip loses even before fees."
+    },
+    {
+      "id": "passive-stochastic-flow",
+      "kind": "preprint",
+      "tags": [
+        "queue",
+        "fills",
+        "probability",
+        "depth",
+        "flow",
+        "passive",
+        "levels"
+      ],
+      "url": "https://arxiv.org/abs/2403.02572",
+      "mechanism": "Split execution by order level and current depth. Measure opposing flow before the quote and keep the cancellation assumption explicit.",
+      "control": "Compare a constant clearing rate, displayed depth alone and state-dependent arrival rates on the same horizons.",
+      "reject_if": "A better fit to order arrivals fails to improve held clearing probabilities at the intended size."
+    },
+    {
+      "id": "passive-competing-risks",
+      "kind": "preprint",
+      "tags": [
+        "queue",
+        "fills",
+        "timing",
+        "survival",
+        "adverse",
+        "selection",
+        "partial",
+        "deadline"
+      ],
+      "url": "https://arxiv.org/abs/2612.12087",
+      "mechanism": "Separate time to a match from the risk of a subsequent unfavorable move. Define the adverse label using a fixed clock.",
+      "control": "Compare separate timing and conditional mark models with the same observations and horizons.",
+      "reject_if": "Partial coverage is coded as a safe miss or the timing benefit disappears once post-match prices are measured."
+    },
+    {
+      "id": "poly-trade-sign",
+      "kind": "preprint",
+      "tags": [
+        "polymarket",
+        "direction",
+        "transaction",
+        "settlement",
+        "trade",
+        "aggressor",
+        "side"
+      ],
+      "url": "https://arxiv.org/abs/2610.06412",
+      "mechanism": "Audit reported trade side against the matched taker leg for the same token. Keep excluded prints and settlement versions visible.",
+      "control": "Check both record and quantity weights, then compare with direction inferred from the last quote.",
+      "reject_if": "The sign relies on combining maker and taker legs or silently ignores unmatched settlements."
+    },
+    {
+      "id": "poly-book-audit",
+      "kind": "preprint",
+      "tags": [
+        "polymarket",
+        "lob",
+        "direction",
+        "latency",
+        "feed",
+        "settlement",
+        "trade"
+      ],
+      "url": "https://arxiv.org/abs/2604.24366",
+      "mechanism": "Check the collection lag and token convention before using trade direction in an effective spread calculation.",
+      "control": "Reconcile the feed with settlement events by date and version. Contrast the reported side with the direction inferred from quote changes.",
+      "reject_if": "Different units or different subsets explain an apparent change in transaction costs."
+    },
+    {
+      "id": "poly-fragmentation",
+      "kind": "preprint",
+      "tags": [
+        "polymarket",
+        "attribution",
+        "transaction",
+        "partial",
+        "fills",
+        "fragmentation",
+        "wallet"
+      ],
+      "url": "https://arxiv.org/abs/2605.11640",
+      "mechanism": "A fragmented match can give different weights to the same economic event. Keep transaction groups and role labels.",
+      "control": "Compare concentration by record, grouped transaction and matched quantity. Freeze the block range.",
+      "reject_if": "The result depends on counting several legs as unrelated participants or covers a shorter period than claimed."
+    },
+    {
+      "id": "poly-inventory-control",
+      "kind": "preprint",
+      "tags": [
+        "polymarket",
+        "quoting",
+        "inventory",
+        "selection",
+        "simulation",
+        "maker",
+        "adverse"
+      ],
+      "url": "https://arxiv.org/abs/2610.26789",
+      "mechanism": "Use a separate inventory control as a hypothesis. Report quoting frequency, inactivity, liquidation and loss together.",
+      "control": "Freeze the order simulator and state features, vary only inventory decisions, and compare with never quoting.",
+      "reject_if": "Inventory risk moves beyond the replay or an optimistic reconstruction of individual orders drives the improvement."
+    },
+    {
+      "id": "pmxt-clocks",
+      "kind": "docs",
+      "tags": [
+        "pmxt",
+        "polymarket",
+        "receipt",
+        "event",
+        "snapshot",
+        "trade",
+        "archive"
+      ],
+      "url": "https://archive.pmxt.dev/docs/v2-data-overview",
+      "mechanism": "Align each hourly archive by market, token and receipt. Preserve event time, clock inversions, price updates and missing partitions.",
+      "control": "Compare the latest full snapshot and latest incremental best prices at each decision, before testing future agreement.",
+      "reject_if": "A missing archive is interpreted as market silence or overlapping hourly exports duplicate volume."
+    },
+    {
+      "id": "poly-user-matches",
+      "kind": "docs",
+      "tags": [
+        "polymarket",
+        "fills",
+        "execution",
+        "matched",
+        "confirmation",
+        "partial",
+        "receipt"
+      ],
+      "url": "https://docs.polymarket.com/api-reference/wss/user",
+      "mechanism": "In a private offline export, reconcile own order identifiers, changes in matched size and final trade states.",
+      "control": "Compare attributed quantities and final cash to the same public same-price volume scenarios.",
+      "reject_if": "Public trades are the only evidence for an account fill or transient statuses are counted repeatedly."
+    },
+    {
+      "id": "poly-delayed-status",
+      "kind": "docs",
+      "tags": [
+        "polymarket",
+        "orders",
+        "latency",
+        "delay",
+        "status",
+        "confirmation",
+        "execution"
+      ],
+      "url": "https://docs.polymarket.com/trading/place-orders",
+      "mechanism": "Distinguish acceptance, deferred matching, cancellation and settlement clocks. Keep the requested quantity and unfilled remainder.",
+      "control": "Measure the gap between acknowledgment and final matched quantity, including outstanding orders.",
+      "reject_if": "The receipt of an accepted request is counted as a trade before matching becomes observable."
+    },
+    {
+      "id": "poly-maker-rejection",
+      "kind": "docs",
+      "tags": [
+        "postonly",
+        "polymarket",
+        "passive",
+        "rejection",
+        "crossing",
+        "tick",
+        "validity",
+        "orders"
+      ],
+      "url": "https://docs.polymarket.com/resources/error-codes",
+      "mechanism": "Classify would-cross maker rejections separately from quantity and tick errors. Record the book known at submission and at the simulated arrival.",
+      "control": "Report all intended actions and each rejection reason alongside the subset that could rest.",
+      "reject_if": "Rejected or delayed attempts vanish from the opportunity count or are reclassified using a later favorable price."
     }
   ]
 }

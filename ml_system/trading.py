@@ -14,6 +14,11 @@ ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / "skills/ml-trading/references/library.json"
 KINDS = ("experiment", "docs", "study", "preprint", "code", "example", "report", "claim")
 ALIASES = {
+    "сделки": "trade", "сделок": "trade", "направление": "direction",
+    "транзакции": "transaction", "подтверждение": "confirmation", "поток": "flow",
+    "частичные": "partial", "отклонение": "rejection",
+    "пассивная": "passive", "пассивное": "passive", "фрагментация": "fragmentation",
+    "архив": "archive", "снимок": "snapshot", "получения": "receipt",
     "дисбаланс": "imbalance", "дисбаланса": "imbalance", "стакане": "lob",
     "цензура": "censoring", "цензурирование": "censoring", "выживаемость": "survival",
     "частичное": "partial", "исполнения": "execution", "исполнений": "fills",

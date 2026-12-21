@@ -20,6 +20,12 @@ Choose `--kind binary` for 0/1 outcomes and probabilities or `--kind signed` for
 
 Use identical test examples, availability cutoffs and target definitions. Preserve the full coverage and abstention counts separately. Compute predictions outside the fit, with preprocessing and calibration confined to earlier data. Keep related observations in the same split. Aggregate dates on one explicit calendar. The tool cannot infer which forecasts were fit on future outcomes.
 
+## Where does the gain come from?
+
+Append an optional final column named `group` to either header, for example `id,date,target,reference,candidate,group`. Supply a nonempty label for every row, including unavailable regimes. Choose a small set of groups known at decision time, such as agreement between two sources. Avoid IDs and free text. Group labels appear in the report.
+
+For the original candidate, `contribution` equals the within-group loss difference times its row fraction. These contributions sum to the overall loss difference. `without_group` is the result on the remaining rows with predictions fixed. It is absent as a number when there is only one group. Compare direction, daily sensitivity and row counts. A rare regime can explain the entire gain. If the denominator is near zero, report the contributions directly rather than percentages. To evaluate the swapped projection by group, supply the projected predictions as a separate candidate.
+
 ## Read the result
 
 - **Negative delta favors the candidate.** Compare row-weighted gain, equal-day gain, days won, and the range after dropping one complete date. Repeated observations from a busy day should not imply many independent experiments.

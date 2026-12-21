@@ -287,9 +287,10 @@ python3.12 -m rigorml trading plan "LLM crypto volatility" --have daily_closes
 python3.12 -m rigorml trading research "queue latency" --limit 3
 python3.12 -m rigorml trading research "worldquant" --paired
 python3.12 -m rigorml trading verify
+python3.12 -m rigorml auto passive-queue benchmarks/system/auto/passive_queue/example.json
 ```
 
-[Four historical studies](benchmarks/system/TRADING.md) show how conclusions change after checking fills, exposure and other assets. A counterargument prompt beat direct forecasts on 9 of 18 dates. None of six spot rules passed the registered transfer checks. The [150 research cards](skills/ml-trading/references/library.json) separate implementation notes, research, unaudited claims and local results. [Use your own data](skills/ml-trading/references/formats.md).
+[Four historical studies](benchmarks/system/TRADING.md) show how conclusions change after checking fills, exposure and other assets. A counterargument prompt beat direct forecasts on 9 of 18 dates. None of six spot rules passed the registered transfer checks. The [160 research cards](skills/ml-trading/references/library.json) separate implementation notes, research, unaudited claims and local results. [Use your own data](skills/ml-trading/references/formats.md).
 
 ## Data boundaries
 

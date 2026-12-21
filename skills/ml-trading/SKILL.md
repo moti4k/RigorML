@@ -5,6 +5,8 @@ description: Research and test trading signals, forecast probabilities, portfoli
 
 # Test a market hypothesis
 
+When a binary bid has two clocks, signed prints and sizes, [compare queue scenarios](../../benchmarks/system/auto/passive_queue/README.md). Split forecast gains by snapshot agreement at decision time. Require independent fill evidence for cash claims.
+
 Audit [passive fills and delayed venue joins](../../benchmarks/system/LOOPS.md#execution). Specify arrival, queue ahead, partial fills, censoring, the side convention and the adverse markout clock before fitting. Compare a touch proxy with a displayed-queue proxy and real acknowledgments if available. Count both missing and moved quotes. Re-test a second feed under realistic additional delay. Use the [source review](../ml-research/references/fieldwork.md) with public terms when allowed and check fee and settlement versions for the exact contract.
 
 Start with the exact decision the user needs to make. Keep this workflow offline. No credentials, account changes, orders or capital allocation are required. If asked only for a review, return the relevant findings without launching experiments.

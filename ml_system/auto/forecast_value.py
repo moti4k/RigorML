@@ -106,7 +106,40 @@ def contrast(days, y, reference, candidate, kind):
     return out
 
 
-def evaluate(days, y, reference, candidate, kind, swapped=None):
+def grouped_loss(days, delta, groups):
+    """Additive contributions from predeclared groups with paired predictions."""
+    groups = np.asarray(groups)
+    if (
+        groups.shape != delta.shape
+        or groups.dtype.kind not in "UO"
+        or any(not isinstance(g, str) or not g or g.strip() != g for g in groups)
+    ):
+        raise ValueError("Expected one nonempty group name per row")
+    names, codes, counts = np.unique(groups, return_inverse=True, return_counts=True)
+    total = delta.sum()
+    by_group = np.bincount(codes, weights=delta)
+    # Work in grouped order to avoid rescanning the entire panel for each group.
+    ordered = np.argsort(codes, kind="stable")
+    dates = np.asarray(days)
+    result = []
+    offset = 0
+    for name, count, value in zip(names, counts, by_group, strict=True):
+        idx = ordered[offset : offset + count]
+        offset += count
+        entry = compare_days(dates[idx], delta[idx])
+        entry.update(
+            group=str(name),
+            fraction=float(count / len(delta)),
+            contribution=float(value / len(delta)),
+            without_group=float((total - value) / (len(delta) - count))
+            if count < len(delta)
+            else None,
+        )
+        result.append(entry)
+    return result
+
+
+def evaluate(days, y, reference, candidate, kind, swapped=None, *, groups=None):
     """The swapped prediction must come from the same fitted model on mirrored inputs."""
     if kind not in ("binary", "signed"):
         raise ValueError("Choose binary or signed")
@@ -129,6 +162,8 @@ def evaluate(days, y, reference, candidate, kind, swapped=None):
         candidate=contrast(days, y, ref, raw, kind),
         independent_confirmation=False,
     )
+    if groups is not None:
+        result["groups"] = grouped_loss(days, (raw - y) ** 2 - (ref - y) ** 2, groups)
     if swapped is not None:
         inverted = 1 - args[3] if kind == "binary" else -args[3]
         proj = (raw + inverted) / 2
@@ -151,11 +186,16 @@ def read(raw, kind):
     reader = csv.reader(io.StringIO(raw.decode("utf-8-sig")), strict=True)
     keys = ["id", "date", "target", "reference", "candidate"]
     header = next(reader, None)
-    if header not in (keys, keys + ["swapped"]):
-        raise ValueError("Expected id,date,target,reference,candidate[,swapped]")
+    grouped = bool(header and header[-1] == "group")
+    labels = [] if grouped else None
+    numeric = header[:-1] if grouped else header
+    if numeric not in (keys, keys + ["swapped"]):
+        raise ValueError(
+            "Expected id,date,target,reference,candidate[,swapped][,group]"
+        )
     seen = set()
     dates = []
-    cols = [[] for _ in header[2:]]
+    cols = [[] for _ in numeric[2:]]
     for i, row in enumerate(reader, 2):
         if (
             len(row) != len(header)
@@ -170,11 +210,15 @@ def read(raw, kind):
             if day.isoformat() != row[1]:
                 raise ValueError
             dates.append(day.toordinal())
+            if grouped:
+                labels.append(row.pop())
             for col, value in zip(cols, row[2:], strict=True):
                 col.append(float(value))
         except ValueError:
             raise ValueError(f"Invalid calendar date or number at row {i}") from None
-    return evaluate(dates, *cols[:3], kind, cols[3] if len(cols) > 3 else None)
+    return evaluate(
+        dates, *cols[:3], kind, cols[3] if len(cols) > 3 else None, groups=labels
+    )
 
 
 def bind(cmds):

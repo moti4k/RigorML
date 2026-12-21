@@ -10,6 +10,9 @@ class MarketSources(unittest.TestCase):
     def test_domain_terms(self):
         cards, _ = trading.library()
         queries = {
+            "направление сделки Polymarket": "poly-trade-sign",
+            "PMXT архив снимок": "pmxt-clocks",
+            "транзакции фрагментация": "poly-fragmentation",
             "дисбаланс очереди стакана": "queue-next-tick",
             "частичное исполнение цензурирование": "fill-survival",
             "калибровка пороги Brier": "decision-thresholds",
