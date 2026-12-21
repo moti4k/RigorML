@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"
+  />
+  <title>RigorML · First use</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #e8edf2;
+      color: #1c2936;
+      font:
+        16px/1.53 system-ui,
+        sans-serif;
+      margin: 0;
+    }
+    main {
+      width: min(670px, 92%);
+      margin: clamp(18px, 5vh, 60px) auto;
+    }
+    header,
+    footer,
+    .line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    article {
+      border-radius: 26px;
+      padding: clamp(18px, 4vw, 36px);
+      box-shadow:
+        inset 1px 1px 2px #fff,
+        10px 12px 25px #34485e21,
+        -6px -6px 15px #fff9;
+      margin: 24px 0;
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 43px);
+      line-height: 1.13;
+      font-weight: 550;
+      letter-spacing: -0.04em;
+      margin: 12px 0 20px;
+    }
+    b {
+      font-size: 19px;
+      letter-spacing: -0.035em;
+    }
+    p,
+    small,
+    footer {
+      color: #42576a;
+    }
+    footer,
+    small {
+      font-size: 14px;
+    }
+    time {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+      border: 1px solid #8799a9;
+      border-radius: 12px;
+      padding: 10px 13px;
+      color: inherit;
+      background: #f8fafc;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+      line-height: 1.4;
+      border-radius: 28px;
+      transition: transform 0.13s ease;
+    }
+    button:active {
+      transform: translateY(2px);
+    }
+    button.primary {
+      background: #294d69;
+      color: white;
+      border-color: #294d69;
+    }
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #236593;
+      outline-offset: 3px;
+    }
+    textarea,
+    select {
+      width: 100%;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 196px;
+      overflow-wrap: anywhere;
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      margin: 15px 0;
+    }
+    label.line input {
+      width: 80px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    select,
+    input {
+      font-weight: 400;
+    }
+    form button {
+      margin-top: 8px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button {
+        transition: none;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b>RigorML <span style="font-weight: 400">/ 01</span></b
+      ><time id="clock">00:00</time><button id="lang" type="button">RU</button>
+    </header>
+    <article>
+      <section id="ready">
+        <h1 id="title"></h1>
+        <p id="about"></p>
+        <p id="privacy"></p>
+        <textarea id="prompt" readonly></textarea>
+        <p id="guide"></p>
+        <div class="line">
+          <button type="button" id="copy"></button><button type="button" id="begin" class="primary"></button>
+        </div>
+      </section>
+      <section hidden id="running">
+        <h1 id="next"></h1>
+        <p id="instructions"></p>
+        <div id="counters"></div>
+        <p id="stopText"></p>
+        <div class="line">
+          <button type="button" id="fail"></button
+          ><button type="button" class="primary" id="success"></button>
+        </div>
+      </section>
+      <form hidden id="survey">
+        <h1 id="review"></h1>
+        <div id="questions"></div>
+        <p id="policy"></p>
+        <button type="submit" class="primary" id="export"></button>
+        <p aria-live="polite" id="saved"></p>
+      </form>
+    </article>
+    <footer><span id="note"></span><span>6a00609</span></footer>
+  </main>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    let ru = location.hash === "#ru" || (!location.hash && navigator.language.startsWith("ru"));
+    const t = (a, b) => (ru ? b : a);
+    const version = "6a006095542f7a11d7866ca688fca81a7d7ec51f";
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), (n) =>
+      n.toString(16).padStart(2, "0"),
+    ).join("");
+    let started, seconds, done, timer;
+    function fitPrompt() {
+      if ($("ready").hidden) return;
+      $("prompt").style.height = "auto";
+      $("prompt").style.height = $("prompt").scrollHeight + 4 + "px";
+    }
+    window.addEventListener("resize", fitPrompt);
+    function language() {
+      requestAnimationFrame(fitPrompt);
+      document.documentElement.lang = ru ? "ru" : "en";
+      $("lang").textContent = ru ? "EN" : "RU";
+      $("title").textContent = t("Your first experiment", "Первый эксперимент");
+      $("about").textContent = t(
+        "Open an empty disposable folder in Codex desktop. You will try one CPU example. Setup can require internet, Python 3.12 and ordinary Codex usage.",
+        "Откройте в Codex пустую временную папку. Вы проверите один пример на CPU. Для установки могут понадобиться интернет, Python 3.12 и обычное использование Codex.",
+      );
+      $("privacy").textContent = t(
+        "Participation is optional. This sheet stays offline. It measures elapsed time and saves only your counts and answers if you choose to export. Close it to discard.",
+        "Участие добровольное. Эта страница работает без сети. При экспорте сохранятся длительность, ваши счётчики и ответы. Закройте вкладку, чтобы отказаться от участия.",
+      );
+      const repo = "https://github.com/moti4k/RigorML";
+      $("prompt").value = t(
+        "Set up " +
+          repo +
+          " at commit " +
+          version +
+          " in this folder only, following .codex/INSTALL.md. Run the included handwritten digits example on CPU with the original digits.json. Verify the result, open the report and explain the final score and its limits.",
+        "Подключи " +
+          repo +
+          " на версии " +
+          version +
+          " только в этой папке по инструкции .codex/INSTALL.md. Запусти пример распознавания цифр на CPU с исходным digits.json. Проверь результат, открой отчёт и объясни итоговую оценку и её ограничения.",
+      );
+      $("prompt").setAttribute("aria-label", t("Request for Codex", "Запрос для Codex"));
+      $("guide").textContent = t(
+        "Copy the request. Start the timer just before sending it. Keep this tab open.",
+        "Скопируйте запрос. Включите таймер перед отправкой сообщения. Оставьте вкладку открытой.",
+      );
+      $("copy").textContent = t("Copy request", "Скопировать");
+      $("begin").textContent = t("Start timer", "Начать замер");
+      $("next").textContent = t("Follow the run", "Ход работы");
+      $("instructions").textContent = t(
+        "Send the request in Codex. Count actions after your initial message. Use zero if none were needed.",
+        "Отправьте запрос в Codex. Учитывайте действия после первого сообщения. Если их не было, оставьте нули.",
+      );
+      $("stopText").textContent = t(
+        "Stop when the verified report opens or if you cannot finish.",
+        "Остановите таймер, когда откроется проверенный отчёт или если продолжить не удалось.",
+      );
+      $("success").textContent = t("Report open", "Отчёт открыт");
+      $("fail").textContent = t("Stopped", "Не получилось");
+      $("review").textContent = t("What did you learn?", "Что удалось узнать?");
+      $("export").textContent = t("Save answers locally", "Сохранить ответы");
+      $("policy").textContent = t(
+        "You can inspect the JSON file before deciding whether to share it. No files are sent automatically.",
+        "Файл JSON можно проверить перед передачей. Автоматической отправки нет.",
+      );
+      $("note").textContent = t("Local study · No chat access", "Локальный замер без доступа к чату");
+      $("counters").replaceChildren();
+      for (const [key, text] of [
+        ["questionsCount", t("Clarifying questions from Codex", "Уточнения от Codex")],
+        ["approvals", t("Permission requests", "Запросы разрешений")],
+        ["manual", t("Manual fixes or extra commands", "Ручные исправления или команды")],
+      ]) {
+        const l = document.createElement("label");
+        l.className = "line";
+        l.textContent = text;
+        const field = document.createElement("input");
+        Object.assign(field, { id: key, type: "number", min: "0", max: "999", required: true, value: "0" });
+        field.setAttribute("form", "survey");
+        l.append(field);
+        $("counters").append(l);
+      }
+    }
+    $("lang").onclick = () => {
+      ru = !ru;
+      language();
+    };
+    $("copy").onclick = async () => {
+      $("prompt").select();
+      try {
+        await navigator.clipboard.writeText($("prompt").value);
+        $("copy").textContent = t("Copied", "Скопировано");
+      } catch {
+        $("copy").textContent = t("Press Ctrl/Cmd+C", "Нажмите Ctrl/Cmd+C");
+      }
+    };
+    function update() {
+      const s = Math.floor((Date.now() - started) / 1000);
+      $("clock").textContent = [Math.floor(s / 60), s % 60].map((n) => String(n).padStart(2, "0")).join(":");
+      return s;
+    }
+    $("begin").onclick = () => {
+      started = Date.now();
+      timer = setInterval(update, 500);
+      $("lang").hidden = $("ready").hidden = true;
+      $("running").hidden = false;
+      $("questionsCount").focus();
+    };
+    const questions = () => ({
+      metric: t(
+        ["How do you read log loss?", "Higher is better", "Lower is better", "It is the accuracy", "Unsure"],
+        ["Как читать log loss?", "Больше лучше", "Меньше лучше", "Это доля верных ответов", "Не знаю"],
+      ),
+      evidence: t(
+        [
+          "Which estimate is the final check?",
+          "Training score",
+          "Best tuning score",
+          "Score on held-out examples",
+          "Unsure",
+        ],
+        [
+          "Какая оценка относится к итоговой проверке?",
+          "На обучении",
+          "Лучшая при подборе",
+          "На отложенных примерах",
+          "Не знаю",
+        ],
+      ),
+      transfer: t(
+        [
+          "What does this say about new writers?",
+          "Requires a separate writer split",
+          "Guaranteed same accuracy",
+          "Guarantees better results",
+          "Unsure",
+        ],
+        [
+          "Что известно о качестве на почерке новых авторов?",
+          "Нужна отдельная проверка по авторам",
+          "Точность точно такая же",
+          "Качество точно вырастет",
+          "Не знаю",
+        ],
+      ),
+      reason: t(
+        ["Where did you stop?", "Setup", "Training", "Verifying the result", "Opening the report", "Other"],
+        ["Где вы остановились?", "Установка", "Обучение", "Проверка результата", "Открытие отчёта", "Другое"],
+      ),
+    });
+
+    function finish(ok) {
+      if (![...$("counters").querySelectorAll("input")].every((e) => e.reportValidity())) return;
+      seconds = update();
+      clearInterval(timer);
+      done = ok;
+      $("running").hidden = true;
+      $("survey").hidden = false;
+      $("review").textContent = ok
+        ? t("Read your result", "Итоговая оценка")
+        : t("What got in the way?", "Что помешало?");
+      if (ok) {
+        const l = document.createElement("label");
+        l.textContent = t("Final score from the report, if found ", "Итоговая оценка из отчёта, если нашли ");
+        const f = document.createElement("input");
+        Object.assign(f, {
+          id: "score",
+          type: "text",
+          inputMode: "decimal",
+          pattern: "[0-9]{1,6}([.,][0-9]{1,18})?",
+        });
+        l.append(f);
+        $("questions").append(l);
+      }
+      for (const key of ok ? ["metric", "evidence", "transfer"] : ["reason"]) {
+        const [label, ...opts] = questions()[key];
+        const l = document.createElement("label");
+        l.textContent = label;
+        const s = document.createElement("select");
+        s.id = key;
+        s.required = true;
+        s.add(new Option(t("Choose", "Выберите"), ""));
+        opts.forEach((v, i) => s.add(new Option(v, String(i + 1))));
+        l.append(s);
+        $("questions").append(l);
+      }
+      $("questions").querySelector("input,select").focus();
+    }
+    $("success").onclick = () => finish(true);
+    $("fail").onclick = () => finish(false);
+    $("survey").onsubmit = (e) => {
+      e.preventDefault();
+      const data = { id, version, language: ru ? "ru" : "en", seconds, done };
+      for (const el of document.querySelectorAll("input,select")) {
+        data[el.id] = el.value === "" ? null : Number(el.value.replace(",", "."));
+      }
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(
+        new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+      );
+      link.download = "first-" + id + ".json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+      $("saved").textContent = t("Export requested. Check your downloads.", "Проверьте файл в загрузках.");
+    };
+    language();
+  </script>
+</html>
