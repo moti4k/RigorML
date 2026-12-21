@@ -826,3 +826,21 @@ nav button[aria-current="page"] {
     break-inside: auto;
   }
 }
+
+.printBrand {
+  display: none;
+}
+@media print {
+  main > header {
+    display: none;
+  }
+  .printBrand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: #162d41;
+    font: 600 12pt system-ui, sans-serif;
+    break-after: avoid;
+  }
+}

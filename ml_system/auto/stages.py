@@ -65,6 +65,7 @@ class Run:
         self.head = digest(self.job)
         if self.head != expected or not expected:
             raise ValueError("Changed job or wrong initial receipt")
+        self.receipts = [self.head]
         self.events = []
         self.completed = {}
         self.pending = None
@@ -112,6 +113,9 @@ class Run:
                 and r["phase"] == "search"
             ):
                 raise ValueError("Cannot reopen an earlier phase")
+            cutoff = self.job["until"] - (self.job["reserve"] if r["phase"] == "search" else 0)
+            if r["until"] != cutoff or r["time"] > cutoff:
+                raise ValueError("Attempt outside the registered deadline")
             if r["phase"] == "audit":
                 if not any(
                     row["phase"] == "delivery" for row in self.completed.values()
@@ -138,6 +142,7 @@ class Run:
             raise ValueError("Unknown event")
         self.last = r["time"]
         self.head = digest(e)
+        self.receipts.append(self.head)
         self.events.append(r)
 
     def _append(self, kind, name, **extra):
@@ -294,7 +299,18 @@ def bind(cmds):
     p.add_argument("root", type=Path)
     p.add_argument("--expect", required=True)
     p.add_argument("--prefix", help="An earlier independently saved event receipt")
+    p.add_argument(
+        "--usage-ledger",
+        type=Path,
+        help="Record each attempt once in a dedicated local SQLite file outside the run",
+    )
 
 
 def main(a):
-    print(json.dumps(Run(a.root, a.expect, prefix=a.prefix).report(), indent=2))
+    if a.usage_ledger is None:
+        report = Run(a.root, a.expect, prefix=a.prefix).report()
+    else:
+        from .usage import reconcile
+
+        report = reconcile(a.root, a.expect, a.usage_ledger, prefix=a.prefix)
+    print(json.dumps(report, indent=2))

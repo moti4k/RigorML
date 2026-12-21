@@ -42,6 +42,20 @@ A pending event alone gives no liveness guarantee. Check the original process ha
 
 Search stops admitting work inside the delivery reserve. Supply a conservative `estimate=` in seconds for large steps. Late returns are rejected. Set a process-level timeout for hard enforcement during a blocking fit. Use a supervisor that respects the original deadline and bounded retries. The writer does not start a daemon. Once delivery starts, search stays closed. An audit needs a completed delivery step, may only retry the same ID and closes the study on success. Use a separate evaluator with independent data access where blindness is required.
 
+## Count recovered work once
+
+For repeated reports from one or more local experiments, give the collector its own SQLite file outside every run directory. Keep it on one trusted local disk. A migrated experiment must report to the same collector with the original initial receipt. You can copy a snapshot back to that machine and run the command there.
+
+```bash
+python -m rigorml auto checkpoints .rigorml-runs/project \
+  --expect "$INITIAL" --prefix "$EARLIER_HEAD" \
+  --usage-ledger .rigorml-runs/usage.sqlite
+```
+
+Read `usage.total_completed` for the latest count per job. The counters are snapshots, so never add them across retries. A successful replay adds zero to `usage.new_completed`. Failures and interrupted attempts have their own time in `attempt_seconds`. An unfinished step appears under `pending` until recovery. The collector verifies artifacts and the previously recorded event chain, then records attempts and advances its receipt in one transaction. If a stale or divergent copy arrives, keep the ledger and locate the newer valid history. Creating another database starts another accounting history.
+
+This covers local accounting only. The worker may repeat work interrupted before commit. API providers, orders and external writes require their own safeguards. In a separate Linux guest drill, two hard resets interrupted a regression fit and its delivery acknowledgement. Four stages were counted once each. The interrupted interval was recorded separately. The 101 restored predictions matched a continuous fit exactly.
+
 ## Try a rolling study
 
 Provide 45 permitted daily `YYYYMMDD.parquet` files. Each contains one side of disjoint five-minute markets with epoch-aligned start seconds (`start`), local receipt milliseconds (`ts`), one `asset` per market, unit-scale bid and ask (`b`, `a`), corresponding sizes (`bs`, `az`) and cumulative five-level depths (`bd`, `ad`). Do not combine sides. Review [the feature code](examples/research/quote_flow.py) and the resource requirements before launching. The first command only initializes the job. The second runs the worker in the foreground.

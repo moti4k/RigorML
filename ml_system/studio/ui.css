@@ -3456,3 +3456,18 @@ body:not(.recorded) #resources .plot .seriesLine,
 body:not(.recorded) #track .plot .seriesLine {
   animation: none;
 }
+
+.printBrand {
+  display: none;
+}
+@media print {
+  .printBrand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: #162d41;
+    font: 600 12pt system-ui, sans-serif;
+    break-after: avoid;
+  }
+}
