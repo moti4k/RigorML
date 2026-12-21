@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RigorML Studio</title><link rel="stylesheet" href="/ui.css">
-<script defer src="/charts.js"></script><script defer src="/inspector.js"></script><script defer src="/research.js"></script><script defer src="/study.js"></script><script defer src="/ui.js"></script></head>
+<script defer src="/charts.js"></script><script defer src="/inspector.js"></script><script defer src="/research.js"></script><script defer src="/study.js"></script><script defer src="/optics.js"></script><script defer src="/ui.js"></script></head>
 <body>
 <!-- Icons from lucide-static 0.468.0
 ISC License
@@ -202,15 +202,25 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
   <path d="M12 17h.01" />
 </symbol>
 </svg>
-<aside id="rail"><div class="brand"><svg class="rigor-mark" aria-hidden="true" width="30" height="30" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09192b"/><path fill="#f3faff" d="M32 14H68V23H64V37L70 48H58L54 40V23H46V40L42 48H30L36 37V23H32Z"/><path fill="#5cf1cd" d="M30.6 47H69.4L83 70C87 77 82 85 74 85H26C18 85 13 77 17 70Z"/><path stroke="#09192b" stroke-width="8" fill="none" d="M36 62L46 72L64 54"/></svg><span>RigorML<span> Studio</span></span></div>
-<nav id="tabs" aria-label="Workspace"></nav>
-<div class="railEnd"><a id="reliefLink" hidden></a><div id="agent"></div><div class="version">RigorML <b>v1.8</b></div></div></aside>
-<div id="space"><header><div class="tools"><button id="mobile" aria-expanded="false" aria-controls="rail"></button><h1></h1><span id="live" role="status"></span></div>
-<div class="tools"><span id="tick"></span><button id="demo"></button><button id="theme"></button><button id="lang" aria-label="Language"></button></div></header>
+<div id="space">
+<div id="mast">
+ <div class="brand"><button id="mobile" aria-expanded="false" aria-controls="rail"></button><button class="home" data-view="overview"><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg>RigorML Studio</button></div>
+ <div id="rail"><canvas id="prism" aria-hidden="true"></canvas><nav id="tabs" aria-label="Workspace"></nav></div>
+ <div class="tools" id="settings"><button id="demo"></button><span id="live" role="status"></span><button id="theme"></button><button id="lang" aria-label="Language"></button></div>
+</div>
 <main><div id="fail" role="alert" hidden></div>
-<div id="sub"><div class="tools" id="counter"></div><div class="tools"><select id="host" aria-label="Host"></select><button id="pause" hidden></button></div></div>
+<header><h1></h1><div id="context" hidden></div><div id="sub"><div class="tools" id="counter"></div><div class="tools"><select id="host" aria-label="Host"></select><button id="pause" hidden></button></div></div>
+</header>
+<section id="overview">
+ <div id="studySummary"></div>
+ <div id="summary"></div>
+ <div id="deck" class="lead">
+  <canvas id="reliefField" aria-hidden="true"></canvas>
+  <article id="track"></article><article id="later"></article>
+ </div>
+</section>
 <section id="machines"></section>
-<section id="overview"><div id="studySummary"></div><div id="summary"></div><div class="lead"><article id="track"></article><article id="later"></article></div></section>
+<section id="reports" hidden></section>
 <section id="study" hidden></section>
 <section id="plan" hidden></section>
 <section id="queue" hidden></section>
@@ -219,6 +229,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <section id="resources" hidden></section>
 <section id="studies" hidden></section>
 <section id="library" hidden><div class="bar"><label class="find"><span></span><input id="search" type="search" aria-label="Find a method"></label><select id="domain" aria-label="Domain"></select><select id="source"></select></div><div id="cards"></div></section>
-<footer id="foot"></footer></main></div>
+<footer><div><span id="foot"></span> <span id="tick"></span></div><div id="agent"></div>
+ <div class="tools"><button id="quiet"></button><a id="reliefLink" hidden></a></div></footer></main></div>
 <dialog id="drawer" aria-labelledby="jobTitle"><div class="bar"><span id="drawerTag"></span><button id="close"></button></div><div id="detail"></div></dialog>
 </body></html>

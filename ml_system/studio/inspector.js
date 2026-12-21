@@ -102,6 +102,24 @@ function trainer(j, key, chosen) {
     names.length < 2
       ? `<span class="tag">${esc(metric)}</span>`
       : `<select aria-label="${t("Metric", "Метрика")}" data-focus="${key}-pick" data-metric="${j.id}">${names.map((n) => `<option ${n === metric ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>`;
+  // The lens compares two stages. Preserve every series for multi-stage trainers.
+  if (key === "hero" && series.length <= 2) {
+    const curve = curveModel(points, metric);
+    if (curve) {
+      const legend = curve.series
+        .map((s) => `<span class="key">${esc(stageName(s.stage))} <b></b></span>`)
+        .join("");
+      const label = t("Learning curves", "Кривые обучения");
+      const display = (v) => f(v, 5).replace(".", ru ? "," : ".");
+      const bestRow = curve.best
+        ? `<span>${esc(stageName(curve.main))} · ${t("best", "лучшее")} <b>${display(curve.best[1])}</b> · ${t("step", "шаг")} ${curve.best[0]}</span>`
+        : "";
+      return `<div class="chartHead"><div><h2>${label}</h2><small>${esc(j.label)} · ${esc(statusLabel(j.status))}</small></div>${pick}</div>
+      <div id="lensFrame" data-plot="hero" tabindex="0" role="slider" aria-label="${label}" aria-valuemin="1" aria-valuemax="${curve.values.length}">
+        <canvas id="focusCurve" data-run="${esc(j.id)}" data-metric="${esc(metric)}"></canvas><div class="tip" id="curveReading" hidden></div></div>
+      <div class="focusLegend">${legend}</div><div class="insight">${bestRow}<span>${t("Last", "Последнее")} <b>${display(curve.last[1])}</b></span></div>`;
+    }
+  }
   return `<div class="chartHead"><div><h2>${t("Learning curves", "Кривые обучения")}</h2><small>${esc(j.label)} · ${esc(statusLabel(j.status))} · ${t("Step", "Шаг")} ${last[0]}${j.data.steps ? " / " + j.data.steps : ""}</small></div>${pick}</div>
  ${plot(key, series, { axis: t("Step", "Шаг") })}
  ${known ? `<div class="insight">${icon("activity")}<span>${esc(focus.label)} · ${t("Best", "Лучшее")} <b>${f(best[1])}</b> ${t("at step", "на шаге")} ${best[0]}</span><span>${t("Last", "Последнее")} <b>${f(last[1])}</b></span></div>` : ""}`;

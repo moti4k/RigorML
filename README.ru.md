@@ -157,11 +157,11 @@ python -m rigorml studio enqueue .rigorml-runs/digits.csv examples/research/digi
 python -m rigorml studio serve --work
 ```
 
-Откройте `http://127.0.0.1:8765/`. Сначала создайте файл с изображениями из предыдущего раздела. В очереди появится задача распознавания цифр. Кнопка **Пример** открывает отдельную запись сессии. Для просмотра своей очереди без запуска задач достаточно команды `python -m rigorml studio`.
+Откройте `http://127.0.0.1:8765/`. Сначала создайте файл с изображениями из предыдущего раздела. В очереди появится задача распознавания цифр. Нажмите **Онлайн**, чтобы изучить запись с 16 запусками. Кнопка **Запись** вернёт вас к своей очереди. [Как читать графики, план и отчёты](STUDIO.md#read-the-workspace). Для просмотра своей очереди без запуска задач достаточно команды `python -m rigorml studio`.
 
 [Свой скрипт обучения](STUDIO.md#follow-your-own-trainer) · [Поиск методов](STUDIO.md#research-methods) · [Результаты на 18 задачах и двух неделях рыночных данных](benchmarks/system/studio/README.md)
 
-[Скачать интерактивный пример Studio](https://github.com/moti4k/RigorML/releases/download/v1.8.0/RigorML-Studio.html) · Записанные данные, Python не нужен
+[Скачать интерактивный пример Studio 1.8](https://github.com/moti4k/RigorML/releases/download/v1.8.0/RigorML-Studio.html) · Записанные данные, Python не нужен
 
 <details><summary>Посмотреть панель</summary>
 

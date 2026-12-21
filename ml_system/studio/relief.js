@@ -50,6 +50,8 @@ function moveGlass() {
   const a = document.querySelector("nav [aria-current=page]");
   if (!a) return;
   $("glass").style.width = a.offsetWidth + "px";
+  $("glass").style.height = a.offsetHeight + "px";
+  castGlass($("glass"), a.offsetWidth, a.offsetHeight, false);
   $("glass").style.transform = "translateX(" + a.offsetLeft + "px)";
 }
 const jobs = () => state.jobs || [];
@@ -111,6 +113,7 @@ function controls() {
   text("classicText", t("Full Studio", "Все инструменты"));
   $("classicText").hidden = !!embedded;
   if (embedded) $("classic").removeAttribute("href");
+  else $("classic").href = $("classicText").href = "/?lang=" + (ru ? "ru" : "en") + (demo ? "&demo=1" : "");
   $("palette").textContent =
     doc.dataset.tone === "warm" ? t("Cool palette", "Холодная палитра") : t("Warm palette", "Тёплая палитра");
   text("motion", still() ? t("Motion off", "Без движения") : t("Motion on", "С движением"));

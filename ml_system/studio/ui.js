@@ -1,4 +1,9 @@
 "use strict";
+const initialURL = new URL(location.href);
+if (initialURL.searchParams.has("lang")) ru = initialURL.searchParams.get("lang") === "ru";
+const motionPref = matchMedia("(prefers-reduced-motion: reduce)");
+let minimalMotion = pref("studioQuiet") === "1";
+const noMovement = () => minimalMotion || motionPref.matches;
 const archive = !!$("recording");
 let state = null,
   liveState = null,
@@ -46,8 +51,9 @@ const tabDefs = () => ({
   queue: ["list-ordered", t("Queue", "Очередь")],
   compare: ["git-compare-arrows", t("Compare", "Сравнение")],
   resources: ["activity", t("Resources", "Ресурсы")],
-  study: ["chart-no-axes-combined", t("My study", "Моя задача")],
-  plan: ["circle-check", t("Project plan", "План проекта")],
+  study: ["chart-no-axes-combined", t("My study", "Задача")],
+  plan: ["circle-check", t("Project plan", "План")],
+  reports: ["history", t("Reports", "Отчёты")],
   library: ["book-open", t("Methods", "Методы")],
   studies: ["flask-conical", t("Studies", "Исследования")],
 });
@@ -66,19 +72,20 @@ function labels() {
     "tabs",
     Object.entries(tabs)
       .map(
-        ([k, [ic, v]], i) =>
-          (i === 0
-            ? `<h4>${t("Workspace", "Рабочая область")}</h4>`
-            : k === "library"
-              ? `<h4>${t("Knowledge", "База знаний")}</h4>`
-              : "") +
-          `<button data-focus="${k}" data-view="${k}" aria-current="${view === k ? "page" : "false"}">${icon(ic)}${v}${k === "queue" && state?.counts.queued ? `<em>${state.counts.queued}</em>` : ""}</button>`,
+        ([k, [ic, v]]) =>
+          `<button data-focus="${k}" data-view="${k}" aria-current="${view === k ? "page" : "false"}">${icon(ic)}${v}</button>`,
       )
       .join(""),
   );
+  document.body.dataset.view = view;
+  document.documentElement.toggleAttribute("data-still", noMovement());
+  $("quiet").textContent = noMovement() ? t("Motion off", "Без движения") : t("Motion on", "С движением");
+  $("quiet").disabled = motionPref.matches;
+  $("quiet").setAttribute("aria-pressed", String(!noMovement()));
+  alignGlass();
   document.querySelector("h1").textContent = tabs[view][1];
   for (const k in tabs) $(k).hidden = k !== view && !(k === "experiments" && view === "overview");
-  $("sub").hidden = ["studies", "library", "plan", "study"].includes(view);
+  $("sub").hidden = ["studies", "library", "plan", "study", "reports"].includes(view);
   $("machines").hidden = !["overview", "resources"].includes(view);
   $("host").hidden = view !== "resources" || Object.keys(state?.hosts || {}).length < 2;
   for (const a of document.querySelectorAll(".find span")) a.innerHTML = icon("search");
@@ -463,7 +470,7 @@ function notices() {
     content = `<div class="notice">${icon("triangle-alert")}<span>${esc(reasons.join(" · "))}</span><button class="text" data-view="queue">${t("Inspect", "Подробнее")}${icon("chevron-right")}</button></div>`;
   if (active.length)
     content += `<div class="activeStrip">${icon("activity")}<b>${t("Running", "В работе")}</b>${active.map((j) => linkRun(j) + activeProgress(j) + `<small>${esc(stageName(j.data.stage) || stageName(reported(j)?.stage) || j.kind)} · ${duration(elapsed(j))}</small>`).join("")}</div>`;
-  if (!state.jobs.length && !state.study && !state.history) content += help();
+
   html("summary", content);
 }
 function notify(txt = "") {
@@ -474,7 +481,11 @@ function planView(p) {
   const title = t("Project plan", "План проекта");
   if (!p || p.error)
     return `<article class="pad"><h2>${title}</h2><p>${p?.error ? t("Refresh the tracker and verify its receipt. This snapshot is unavailable.", "Обновите план и сверьте квитанцию. Сводка недоступна.") : t("Follow a local project alongside its runs. Attach the directory when starting Studio.", "Чтобы следить за проектом и запусками, укажите папку плана при запуске Studio.")}</p><code>python -m rigorml auto track next PLAN --expect RECEIPT</code><code>python -m rigorml studio serve --plan PLAN</code></article>`;
-  if (ru && state.recorded && p.receipt === "example") {
+  p = localizePlan(p);
+  return planDetails(p);
+}
+function localizePlan(p) {
+  if (ru && state.recorded && p?.receipt === "example") {
     const cases = [
       ["План проверки", "Сгруппировать активы по неделям и исключить пересечения горизонтов"],
       ["План проверки", "Зафиксировать контрольную модель и метрику"],
@@ -490,6 +501,9 @@ function planView(p) {
       tasks: p.tasks.map((r, i) => ({ ...r, area: cases[i][0], check: cases[i][1] })),
     };
   }
+  return p;
+}
+function planDetails(p) {
   const why = new Map([
     ["deepen", t("Follow the evidence", "Углубить проверку")],
     ["rotate", t("Next available check", "Следующая доступная проверка")],
@@ -573,24 +587,28 @@ function render() {
   const local = view !== "resources";
   const log = state.recorded;
   document.body.classList.toggle("recorded", Boolean(log));
-  $("live").className = log ? "demo" : online ? "live" : "down";
+  const reconnecting = !online && err !== "offline";
+  $("live").className = log ? "demo" : online ? "live" : reconnecting ? "pending" : "down";
   $("live").textContent = log
     ? t("Recorded", "Запись")
     : online
       ? t("Live", "Онлайн")
-      : t("Stale", "Нет связи");
+      : reconnecting
+        ? t("Syncing", "Обновление")
+        : t("Stale", "Нет связи");
   $("tick").textContent = time(state.now, true);
   $("demo").hidden = archive;
   if (!archive) {
     const link = $("reliefLink");
     link.hidden = false;
     link.href = "/relief?lang=" + (ru ? "ru" : "en") + (log ? "&demo" : "");
-    link.textContent = t("Relief view", "Рельеф");
+    link.textContent = t("Focus view", "Режим фокуса");
   }
-  html(
-    "demo",
-    icon(log ? "radio" : "play") + (log ? t("Back to live", "К мониторингу") : t("View example", "Пример")),
-  );
+  const swap = log ? t("Back to live", "К мониторингу") : t("View example", "Пример");
+  label("demo", swap);
+  $("demo").className = $("live").className;
+  html("demo", esc($("live").textContent) + icon(log ? "radio" : "play"));
+  $("live").hidden = !archive;
   html(
     "agent",
     `<div>${icon("server")}<b>${log ? t("Sample session", "Пример сессии") : t("Local queue", "Своя очередь")}</b></div><small>${esc(workerState())} · ${esc(mode())}</small>`,
@@ -600,7 +618,8 @@ function render() {
     "counter",
     ["running", "queued", "done", ...(broken ? ["failed", "interrupted", "expired"].filter((k) => c[k]) : [])]
       .map(
-        (k) => `<button data-status="${k}" class="count ${k}">${statusLabel(k)} <b>${c[k] || 0}</b></button>`,
+        (k) =>
+          `<button data-status="${k}" class="count ${k}" aria-label="${statusLabel(k)} ${c[k] || 0}"><b>${c[k] || 0}</b> ${ru && k === "done" ? "завершено" : statusLabel(k).toLowerCase()}</button>`,
       )
       .join(""),
   );
@@ -641,17 +660,25 @@ function render() {
       ]
         .filter(Boolean)
         .join("   ·   ");
+  overviewContext();
   if (view === "overview" || view === "resources") meters();
   if (view === "overview") {
     const studyOnly = !!(state.study || state.history) && !state.jobs.length;
-    $("sub").hidden = studyOnly;
-    $("track").parentElement.hidden = studyOnly;
-    $("experiments").hidden = studyOnly;
+    const planOnly = !state.jobs.length && state.plan?.tasks?.length && !studyOnly;
+    $("sub").hidden = studyOnly || !!planOnly;
+    $("deck").hidden = studyOnly;
+    $("deck").classList.toggle("project", !!planOnly);
+    $("experiments").hidden = !state.jobs.length;
     html("studySummary", studySummary(state.study) + historyView(state.history));
     notices();
-    html("track", headline());
-    html("later", queueList(true));
+    if (planOnly) projectOverview(localizePlan(state.plan));
+    else {
+      html("track", headline());
+      html("later", state.jobs.length ? queueList(true) : help());
+    }
   }
+  if (view === "reports") renderReports();
+  syncOptics();
   if (view === "overview" || view === "experiments") rowsView();
   if (view === "study") html("study", studyView(state.study));
   if (view === "study" || (view === "overview" && (state.study || state.history) && !state.jobs.length)) {
@@ -660,6 +687,13 @@ function render() {
       "Записи исследования · только чтение · отдельно от очереди Studio",
     );
   }
+  if (
+    state.plan?.tasks?.length &&
+    !state.jobs.length &&
+    ["reports", "overview"].includes(view) &&
+    !$("context").hidden
+  )
+    $("foot").textContent = t("Project plan · read only", "План проекта · только просмотр");
   if (view === "plan") {
     html("plan", planView(state.plan));
     $("foot").textContent = t(
@@ -729,6 +763,10 @@ async function control(path) {
 function menu(on) {
   document.body.classList.toggle("open", on);
   $("mobile").setAttribute("aria-expanded", String(on));
+  if (on) {
+    alignGlass();
+    $("tabs").querySelector('[aria-current="page"]')?.focus({ preventScroll: true });
+  }
 }
 async function go(k, keep = false) {
   menu(false);
@@ -737,8 +775,28 @@ async function go(k, keep = false) {
     $("query").value = "";
     $("filter").value = "";
   }
+  if (!Object.hasOwn(tabDefs(), k)) return;
+  const changed = view !== k;
   view = k;
+  if (!archive && state) {
+    const url = new URL(location.href);
+    if (state.recorded) url.searchParams.set("demo", "1");
+    else url.searchParams.delete("demo");
+    url.hash = k === "overview" ? "" : k;
+    if (url.href !== location.href) history.replaceState(null, "", url);
+  }
   render();
+  if (changed) {
+    if (k === "overview") flexPanels();
+    if (!noMovement())
+      $(k).animate(
+        [
+          { opacity: 0.45, transform: "translateY(7px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: 330, easing: "cubic-bezier(.16,.82,.22,1)" },
+      );
+  }
   window.scrollTo(0, 0);
   try {
     if (k === "studies") {
@@ -764,10 +822,11 @@ async function go(k, keep = false) {
   }
 }
 $("demo").onclick = async () => {
-  if (archive) return;
+  if (archive || !state) return;
   if (state.recorded) {
     state = liveState;
     online = false;
+    err = "";
     tracked = "";
     await go("overview");
     await refresh();
@@ -787,6 +846,11 @@ $("demo").onclick = async () => {
 $("lang").onclick = () => {
   ru = !ru;
   pref("rigorLang", ru ? "ru" : "en");
+  if (!archive && initialURL.searchParams.has("lang")) {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", ru ? "ru" : "en");
+    history.replaceState(null, "", url);
+  }
   render();
   library();
   studies();
@@ -796,6 +860,9 @@ $("theme").onclick = () => {
   document.documentElement.dataset.theme = v;
   pref("rigorTheme", v);
   labels();
+  if (view === "overview") flexPanels();
+  opticsHandle?.refresh?.();
+  opticsHandle?.resize?.();
 };
 $("mobile").onclick = () => menu(!document.body.classList.contains("open"));
 $("pause").onclick = () => control(state.settings.paused ? "resume" : "pause");
@@ -813,7 +880,10 @@ $("drawer").addEventListener("click", (e) => {
 });
 $("close").onclick = () => $("drawer").close();
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") menu(false);
+  if (e.key === "Escape" && document.body.classList.contains("open")) {
+    menu(false);
+    $("mobile").focus();
+  }
 });
 document.addEventListener("click", (e) => {
   if (document.body.classList.contains("open") && !e.target.closest("#mobile,#rail")) {
@@ -823,15 +893,43 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("button,[data-row]");
   if (!a) return;
   const m = a.dataset;
+  if (m.print !== undefined) return window.print();
+  if (m.events !== undefined) {
+    go("reports");
+    const el = $("reportEvents");
+    if (el) {
+      el.tabIndex = -1;
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: "start" });
+    }
+    return;
+  }
+  if (m.check !== undefined) {
+    const id = m.check;
+    go("plan");
+    const q = localizePlan(state.plan)?.tasks?.find((item) => item.id === id);
+    if (!q) return;
+    const target = [...$("plan").querySelectorAll(".milestones li")].find(
+      (el) => el.querySelector("b")?.textContent === id,
+    );
+    if (target) {
+      target.closest("details").open = true;
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "center", behavior: noMovement() ? "instant" : "smooth" });
+    }
+    return;
+  }
   if (m.sheet) {
-    studyPage=m.sheet;
+    studyPage = m.sheet;
     if (view !== "study") return go("study");
     render();
     return;
   }
   if (m.methodId) {
-    $("search").value=m.methodId;
-    $("domain").value=""; $("source").value="";
+    $("search").value = m.methodId;
+    $("domain").value = "";
+    $("source").value = "";
     return go("library");
   }
   if (m.view) return go(m.view, m.view === "experiments" && view === "overview");
@@ -919,7 +1017,222 @@ $("export").onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 };
+// The local plan, recording and run queue are separate data sources.
+let firstView = false,
+  opticsHandle,
+  opticKey,
+  chartStep,
+  lastJob;
+const flexPanels = membrane($("reliefField"), [$("track"), $("later")], noMovement);
+function alignGlass() {
+  const target = $("tabs").querySelector('[aria-current="page"]');
+  const plate = $("prism");
+  if (!target || !target.offsetWidth) return;
+  plate.style.width = target.offsetWidth + "px";
+  plate.style.height = target.offsetHeight + "px";
+  plate.style.transform = `translate(${target.offsetLeft}px,${target.offsetTop}px)`;
+  castGlass(
+    plate,
+    target.offsetWidth,
+    target.offsetHeight,
+    document.documentElement.dataset.theme === "dark",
+  );
+}
+new ResizeObserver(alignGlass).observe($("tabs"));
+$("quiet").onclick = () => {
+  minimalMotion = !minimalMotion;
+  pref("studioQuiet", minimalMotion ? "1" : "0");
+  labels();
+};
+motionPref.addEventListener("change", labels);
+
+function overviewContext() {
+  const p = state.plan;
+  const planned =
+    p?.tasks?.length &&
+    (view === "plan" ||
+      view === "reports" ||
+      (view === "overview" && !state.jobs.length && !state.study && !state.history));
+  const n = state.jobs.length;
+  const context = $("context");
+  context.hidden = false;
+  if (planned) {
+    const { areas, byCount } = planSummary(p);
+    html(
+      "context",
+      `<button class="text" data-view="plan">${t("Areas completed", "Направления")}　${areas.length - byCount.length} / ${areas.length}</button>
+      <button class="text" data-events>${t("Events", "События")}　${esc(p.events)}</button>`,
+    );
+  } else if (view === "reports") {
+    html("context", `<span>${n} ${t("runs shown", "запусков в отчёте")}</span>`);
+  } else context.hidden = true;
+}
+
+function projectOverview(p) {
+  const { tasks, passed } = planSummary(p);
+  const title = t("Project progress", "Прогресс проекта");
+  const count = passed.length;
+  html(
+    "track",
+    `<div class="sculpture"><div class="dial">
+    <canvas id="dial" tabindex="0" role="slider" aria-label="${t("Choose a check", "Выбрать проверку")}" aria-valuemin="1" aria-valuemax="${tasks.length}"></canvas>
+    <div><b>${Math.round((100 * count) / tasks.length)}<span>%</span></b><small>${count} / ${tasks.length}</small></div>
+    </div><div class="dialKey"><h2>${title}</h2>
+    <p>${t("Pick a spoke to inspect a check. Longer spokes mean more attempts.", "Выберите штрих, чтобы увидеть проверку. Чем он длиннее, тем больше было попыток.")}</p>
+    <div id="selectedCheck"></div></div></div>`,
+  );
+  html(
+    "later",
+    `<div class="nextStep"><div class="eyebrow">${t("Next step", "Следующий шаг")} ${esc(p.focus)}</div>
+   <h2>${esc(
+     p.test ||
+       tasks.find((x) => x.id === p.focus)?.check ||
+       (count === tasks.length
+         ? t("All checks passed", "Все проверки пройдены")
+         : t("Check the plan", "Откройте план")),
+   )}</h2>
+   <p>${t("Logged", "Учтено")} ${duration(p.minutes * 60)} · ${t("Remaining checks", "Осталось проверок")} ${tasks.length - count}</p>
+   <button class="glassAction" data-view="plan">${t("Open plan", "Открыть план")} ${icon("arrow-up-right")}</button></div>`,
+  );
+}
+function displayCheck(q) {
+  const word =
+    {
+      passed: t("Passed", "Проверено"),
+      active: t("In progress", "В работе"),
+      blocked: t("Blocked", "Заблокировано"),
+      open: t("Open", "В плане"),
+      stale: t("Recheck", "Перепроверить"),
+    }[q.status] || q.status;
+  html(
+    "selectedCheck",
+    `<small>${esc(q.id)} · ${esc(word)} · ${t("Attempts", "Попытки")} ${esc(q.attempts)}</small>
+    <button class="text" data-check="${esc(q.id)}">${esc(q.check)} ${icon("arrow-up-right")}</button>`,
+  );
+}
+function renderReports() {
+  const p = localizePlan(state.plan);
+  const { passed, remaining, recent, byCount } = planSummary(p);
+  const completed = state.jobs.filter((j) => j.status === "done").sort((a, b) => b.ended - a.ended);
+  const finished = [...new Set([...recent, ...passed])];
+  const inner = (title, body) => `<article class="pad"><h2>${title}</h2>${body}</article>`;
+  const jobs = completed
+    .map(
+      (
+        j,
+      ) => `<div class="reportRow"><div>${linkRun(j)}<small>${esc(j.data.metric || reported(j)?.metric || j.policy)} · ${duration(elapsed(j))}</small></div>
+    <b>${f(j.data.audit?.selected ?? j.data.project?.score ?? reported(j)?.value ?? j.data.selected, 5)}</b></div>`,
+    )
+    .join("");
+  const checks = finished
+    .map(
+      (q) =>
+        `<button class="reportCheck" data-check="${esc(q.id)}"><small>${esc(q.id)} · ${esc(q.area)}</small>${esc(q.check)}</button>`,
+    )
+    .join("");
+  const bars = byCount
+    .map(
+      ([name, items]) =>
+        `<details><summary>${esc(name)} <b>${items.length}</b><progress aria-label="${esc(name)}" value="${items.length}" max="${byCount[0][1].length}"></progress></summary>${items.map((q) => `<button class="reportCheck" data-check="${esc(q.id)}">${esc(q.id)} · ${esc(q.check)}</button>`).join("")}</details>`,
+    )
+    .join("");
+  const log = (p?.recent || [])
+    .map((r) => {
+      const item = p.tasks.find((q) => q.id === r.id);
+      const outcome =
+        {
+          progress: t("In progress", "Начато"),
+          passed: t("Passed", "Проверено"),
+          blocked: t("Blocked", "Заблокировано"),
+        }[r.outcome] || r.outcome;
+      return `<div class="event"><small>#${esc(r.event)} · ${esc(outcome)}</small>${esc(item?.check || r.id || "")}</div>`;
+    })
+    .join("");
+  const blank = t("No completed runs or verified checks yet.", "Пока нет завершённых запусков и проверок.");
+  const source = state.recorded
+    ? t("Recorded session", "Запись сессии")
+    : t("Local project", "Локальный проект");
+  const failures = state.jobs.filter((j) => ["expired", "failed", "interrupted"].includes(j.status));
+  const issues = failures
+    .map((j) => `<div class="reportRow">${linkRun(j)}<small>${esc(statusLabel(j.status))}</small></div>`)
+    .join("");
+  html(
+    "reports",
+    `<div class="reportHead"><span>${source} · ${esc(new Date(state.now * 1000).toLocaleDateString(ru ? "ru" : "en-GB"))}</span>
+    <button class="glassAction" data-print>${t("Print / PDF", "Печать / PDF")} ${icon("arrow-up-right")}</button></div>
+    <div class="lead"><div class="stack">
+    ${jobs ? inner(t("Finished runs", "Завершённые запуски") + " · " + completed.length, jobs) : ""}
+    ${checks ? inner(t("Passed checks", "Пройденные проверки") + " · " + passed.length, checks) : ""}
+    ${!jobs && !checks ? inner(t("Results", "Результаты"), `<p>${blank}</p>`) : ""}</div>
+    <div class="stack">${issues ? inner(t("Needs attention", "Требуют внимания"), issues) : ""}
+    ${p?.tasks?.length ? inner(t("Remaining", "Осталось") + " · " + remaining.length, bars || `<p>${t("All checks passed", "Все проверки пройдены")}</p>`) : inner(t("Session", "Сессия"), `<p>CPU · ${duration(state.summary?.cpu_seconds)}</p><button data-view="compare">${t("Compare runs", "Сравнить запуски")}</button>`)}
+    ${log ? `<div id="reportEvents">${inner(t("Recent events", "Последние события"), log)}</div>` : ""}</div></div>`,
+  );
+}
+function syncOptics() {
+  const root = view === "overview" ? $("deck") : null;
+  const dial = root?.querySelector("#dial");
+  const curve = root?.querySelector("#focusCurve");
+  const key = dial || curve;
+  const next =
+    key &&
+    (dial
+      ? JSON.stringify([ru, state.plan.tasks, state.plan.focus])
+      : JSON.stringify([curve.dataset.run, curve.dataset.metric, job(curve.dataset.run)?.data?.points]));
+  if (opticsHandle && opticsHandle.target === key && opticKey === next) return;
+  opticsHandle?.stop();
+  opticsHandle = null;
+  opticKey = next;
+  if (!key) return;
+  if (dial) opticsHandle = checkDial(dial, localizePlan(state.plan), displayCheck, noMovement);
+  else {
+    const j = job(curve.dataset.run);
+    const model = curveModel(j.data.points, curve.dataset.metric);
+    if (!model) return;
+    const jobKey = JSON.stringify([j.id, model.metric, !!state.recorded]);
+    if (jobKey !== lastJob) chartStep = null;
+    lastJob = jobKey;
+    const format = (y, d = 4) => f(y, d).replace(".", ru ? "," : ".");
+    const cells = [...root.querySelectorAll(".focusLegend b")];
+    const series = model.series.map((s) => new Map(s.values));
+    const tip = $("curveReading");
+    opticsHandle = chartLens(
+      curve,
+      model,
+      format,
+      noMovement,
+      chartStep,
+      (x, pinned) => {
+        chartStep = pinned ? x : null;
+        $("lensFrame").setAttribute("aria-valuenow", curve.getAttribute("aria-valuenow"));
+        $("lensFrame").setAttribute("aria-valuetext", curve.getAttribute("aria-valuetext"));
+        cells.forEach((b, i) => {
+          b.textContent = format(series[i].get(x));
+        });
+        tip.textContent = t("Step ", "Шаг ") + x;
+      },
+      chartStep != null,
+    );
+    const handle = $("lensFrame");
+    handle.onfocus = () => {
+      tip.hidden = false;
+    };
+    handle.onblur = () => {
+      tip.hidden = true;
+    };
+    handle.onkeydown = (e) => {
+      tip.hidden = e.key === "Escape";
+      curve.onkeydown(e);
+    };
+  }
+  opticsHandle.target = key;
+}
+
 document.documentElement.dataset.theme = pref("rigorTheme") || "light";
+window.addEventListener("hashchange", () => {
+  const section = location.hash.slice(1) || "overview";
+  if (state && Object.hasOwn(tabDefs(), section) && section !== view) go(section);
+});
 let resizing;
 window.addEventListener("resize", () => {
   clearTimeout(resizing);
@@ -935,13 +1248,20 @@ if (archive) {
   results = saved.results;
   records = saved.methods;
   artifacts = saved.catalogue;
-  render();
+  if (Object.hasOwn(tabDefs(), initialURL.hash.slice(1))) go(initialURL.hash.slice(1));
+  else render();
 } else {
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) refresh();
   });
   (async function loop() {
     if (!document.hidden || !state) await refresh();
+    if (!firstView && state) {
+      firstView = true;
+      if (initialURL.searchParams.has("demo")) await $("demo").onclick();
+      const k = initialURL.hash.slice(1);
+      if (k && Object.hasOwn(tabDefs(), k)) await go(k);
+    }
     setTimeout(loop, 3000);
   })();
 }

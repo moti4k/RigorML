@@ -1,4 +1,4 @@
-"""Contract checks for the read-only Relief page and its portable recording."""
+"""Contract checks for Studio, the Relief viewer and portable recordings."""
 from http.client import HTTPConnection
 from importlib.util import find_spec
 import json
@@ -10,7 +10,7 @@ import tempfile
 import threading
 import unittest
 
-from benchmarks.system.studio.preview import recording, render_relief
+from benchmarks.system.studio.preview import recording, render, render_relief
 
 
 class Relief(unittest.TestCase):
@@ -34,6 +34,9 @@ class Relief(unittest.TestCase):
                         finally:
                             conn.close()
 
+                    main = get("/?lang=ru&demo")
+                    self.assertIn('id="reliefField"', main)
+                    self.assertTrue(get("/optics.js"))
                     doc = get("/relief?lang=ru&demo")
                     self.assertIn('id="surface"', doc)
                     for asset in re.findall(r'(?:href|src)="(/[^"]+)"', doc):
@@ -43,6 +46,35 @@ class Relief(unittest.TestCase):
                 finally:
                     httpd.shutdown()
                     t.join()
+
+    def test_main_recording(self):
+        html = render()
+        self.assertIn('id="reports"', html)
+        self.assertIn('id="prism"', html)
+        self.assertNotIn("<script defer src=", html)
+        self.assertNotIn('href="/ui.css"', html)
+        self.assertIn("default-src 'none'", html)
+        payload = html.split('id="recording">', 1)[1].split("</script>", 1)[0]
+        self.assertEqual(json.loads(payload)["state"], recording())
+        if shutil.which("node"):
+            js = html.split("</script><script>", 1)[1].split("</script>", 1)[0]
+            subprocess.run(["node", "--check"], input=js, text=True, check=True)
+
+    @unittest.skipUnless(shutil.which("node"), "Node is optional")
+    def test_plan_dial_separates_progress_and_attempts(self):
+        source = (Path(__file__).resolve().parents[3] / "ml_system/studio/optics.js").read_text()
+        checks = """
+const assert = require("node:assert/strict");
+assert.deepEqual(dialData(null), {fraction:0, lengths:[]});
+const data = dialData({tasks:[
+    {status:"open"}, {status:"passed", attempts:1},
+    {status:"blocked", attempts:3}, {status:"active", attempts:15}
+]});
+assert.equal(data.fraction, .25);
+assert.deepEqual(data.lengths, [0,.25,.5,1]);
+assert.deepEqual(dialData({tasks:[{status:"passed",attempts:-1}]}), {fraction:1, lengths:[0]});
+"""
+        subprocess.run(["node", "-e", source + checks], check=True)
 
     def test_public_recording_only(self):
         page = render_relief()

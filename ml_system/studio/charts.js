@@ -155,7 +155,7 @@ function plot(
       xs.every((v) => Number.isFinite(mapping.get(v))) &&
       index === 0;
     marks += `<g class="${cls}">${area ? `<defs><linearGradient id="${id}" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="currentColor" stop-opacity=".15"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path fill="url(#${id})" d="${d} L${R} ${B}H${L}Z"/>` : ""}
- <path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+ <path class="seriesLine" d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
  ${dots}<circle cx="${x(last[0])}" cy="${y(last[1])}" r="4.3"/></g>`;
     legend += `<span class="key"><i class="${cls}"></i>${esc(label)} <b>${f(last[1], precision)}${units}</b></span>`;
     description += label + " " + f(last[1], precision) + units + " ";
@@ -167,7 +167,7 @@ function plot(
 }
 function highlight(e) {
   const el = e.target.closest("[data-plot]");
-  if (!el) return;
+  if (!el || el.id === "lensFrame") return;
   const g = graphs.get(el.dataset.plot);
   if (!g) return;
   const rect = el.querySelector("svg").getBoundingClientRect();

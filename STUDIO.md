@@ -12,9 +12,20 @@ python -m rigorml studio serve --work
 
 Open `http://127.0.0.1:8765/`. The dashboard starts a small synthetic manufacturing example when resources allow. Use **RU** or **EN** to change the interface. Stop with Ctrl+C. To just look, run `python -m rigorml studio`. Starting a read-only viewer leaves the queue alone. A separate `python -m rigorml studio worker` can run without a browser. Use `worker --once` for a single admission attempt. Exit code 2 means no eligible job.
 
+## Read the workspace
+
+Use the top navigation or the menu on narrow screens. Select **Live** to open the 16-job recording and **Recorded** to return to your queue. For a direct link, append `/?lang=en&demo` to the server address. The recording cannot change local jobs.
+
+- With a trainer attached, **Overview** shows a run and the queue. Move the lens along a curve to read exact values in the legend. Click to pin a step, use the arrow keys to advance and press Escape to return to the default step. The lens bends the drawing only.
+- With a plan alone, **Overview** shows a ring and the proposed next check. The inner arc measures the fraction passed. Each spoke represents one check. Its extension uses a logarithmic scale for attempts. Choose a spoke with the pointer or arrow keys and open its title for dependencies and status.
+- **Reports** groups completed runs, failed or interrupted work, passed checks, unfinished areas and recent events. Expand an area and select a check to inspect it in the plan. **Print / PDF** opens the browser print dialog. Open `/?lang=ru#reports` for the local report in Russian.
+- The appearance control switches between light and dark. Disable motion in the footer or in the operating system. The raised panels have a static fallback when WebGL 2 is unavailable.
+
+Build an offline copy of the current interface with `python -m benchmarks.system.studio.preview --index studio.html`. The file embeds the public recording and the methods index. It excludes local jobs and private plans.
+
 ## Inspect a run in Relief
 
-Choose **Relief view** in the sidebar. Open `/relief?lang=en&demo` for the recorded example or `/relief?lang=ru#plan` for a local project started with `--plan`. **Recorded session** and **Live** switch data sources. **Full Studio** returns to the complete toolset. Relief is a read-only viewer. Live data refreshes every five seconds while the page is visible.
+Choose **Focus view** in the footer. Open `/relief?lang=en&demo` for the recorded example or `/relief?lang=ru#plan` for a local project started with `--plan`. **Recorded session** and **Live** switch data sources. **Full Studio** returns to the complete toolset. Relief is a read-only viewer. Live data refreshes every five seconds while the page is visible.
 
 - **Overview** groups project checks by area and puts unfinished areas first. Pick a bar to see checks and dependencies. **Events** opens the most recent entries from the tracker. The proposed next check can be waiting for resources.
 - **Experiments** shows the name and status of the plotted run. The counters and queue cover the session. Move the lens along the curve, click to pin a step, use the arrow keys to advance and press Escape to reset. The legend follows the selected step. **Compare steps** shows the selected, best and final observations side by side. Unknown metric directions have no best step. In the example, validation log loss increases from 0.403703 at step 42 to 0.406226 at step 64 as training loss keeps falling.
@@ -59,9 +70,9 @@ python -m rigorml studio measure .rigorml-runs/digit-study .rigorml-runs/images.
 
 The command refits the recipe, compares its predictions with the stored held batch and writes `studio-profile.json` inside the job directory. **Models** shows one batch time including refit and preprocessing. File loading and online serving latency are outside this measurement. **Data** shows missingness and the target distribution on the search split only. The profile is optional. Move it out of the directory to withdraw it or repeat the command to refresh it. The browser reads small summaries and digests. Use the verification command from the report to recheck the full bundle.
 
-![Recorded session with a validation curve, host telemetry and the run queue](benchmarks/system/studio/desktop.png)
+![Earlier Studio interface showing a recorded session with a validation curve, host telemetry and the run queue](benchmarks/system/studio/desktop.png)
 
-For an offline tour without Python, download the [Studio example](https://github.com/moti4k/RigorML/releases/download/v1.8.0/RigorML-Studio.html). The HTML contains a sanitized snapshot of 16 jobs, sampled host counters, four studies and a searchable index. It works offline. Opening an external citation uses the network. The same recording is available under **View example** in the local server. **Back to live** restores the local queue. A recording never controls jobs.
+For an offline tour without Python, download the [Studio 1.8 example](https://github.com/moti4k/RigorML/releases/download/v1.8.0/RigorML-Studio.html). The HTML contains a sanitized snapshot of 16 jobs, sampled host counters, four studies and a searchable index. It works offline. Opening an external citation uses the network. The current interface opens this sample from **Live** in the top bar. Select **Recorded** to restore the local queue. A recording never controls jobs.
 
 **Try this in the recording.** On Overview the training curve keeps improving after step 42 while the lowest validation loss has already been reached. Use the arrow keys on the chart to inspect individual steps. The chart comes from the staged predictions of a finished fit. The active job appears separately above the chart. Select **Defects · adaptive** under the chart, open **Details**, then **Compare matched runs**.
 
@@ -76,6 +87,7 @@ For an offline tour without Python, download the [Studio example](https://github
 | Which process owns the memory? | **Resources** lists live local PIDs belonging to registered trainers. Machine totals cover all programs. The host switch changes resource telemetry only. |
 | Where should I resume? | **Project plan** shows the next experiment, checks, versions, recorded costs and dependencies. |
 | What can I try? | **Methods** shows implementation details, controls, rejection criteria and sources. **Next checks** in run details links to relevant tests based on development folds, metric, split and trial stability. It never schedules a job. |
+| What changed in my project? | **Reports** links results to runs and checks, with remaining work grouped by area. |
 | What has already been measured? | **Studies** contains the [published experiments](benchmarks/system/studio/README.md), separate from this machine’s results. |
 
 The browser shows up to 100 jobs with active jobs first, then waiting jobs, then recent history. Counts cover the entire queue. Filters, charts, comparisons, schedule projections and CSV exports cover the displayed set. The underlying per-job files remain in the private home.

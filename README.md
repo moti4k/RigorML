@@ -151,11 +151,11 @@ python -m rigorml studio enqueue .rigorml-runs/digits.csv examples/research/digi
 python -m rigorml studio serve --work
 ```
 
-Open `http://127.0.0.1:8765/`. Run the image export above first. The worker trains on handwritten digits. **View example** switches to a separate recording with 16 jobs. To monitor an existing queue without starting work, use `python -m rigorml studio`.
+Open `http://127.0.0.1:8765/`. Run the image export above first. The worker trains on handwritten digits. Select **Live** to explore 16 recorded jobs. **Recorded** returns to the local queue. [Read the curves, project plan and reports](STUDIO.md#read-the-workspace). To monitor an existing queue without starting work, use `python -m rigorml studio`.
 
 [Use a training script](STUDIO.md#follow-your-own-trainer) · [Browse methods](STUDIO.md#research-methods) · [Results on 18 datasets and two market weeks](benchmarks/system/studio/README.md)
 
-[Open the offline Studio example](https://github.com/moti4k/RigorML/releases/download/v1.8.0/RigorML-Studio.html) · Recorded data, no Python required
+[Open the offline Studio 1.8 example](https://github.com/moti4k/RigorML/releases/download/v1.8.0/RigorML-Studio.html) · Recorded data, no Python required
 
 <details><summary>Preview Studio</summary>
 

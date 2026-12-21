@@ -29,7 +29,7 @@ function membrane(canvas, panels, still) {
     `precision highp float;
   uniform vec4 a,b;
   uniform vec2 size,press;
-  uniform float radius,joinLevel;
+  uniform float radius,joinLevel,night;
   uniform vec3 touchAt;
   out vec4 pixel;
   float distanceToDie(vec2 point,vec4 rect){
@@ -58,14 +58,16 @@ function membrane(canvas, panels, still) {
     float falloff=max(0.,sheet(q-vec2(8.,13.))-h);
     float intensity=max(0.,light)*1.25+min(0.,light)*.158
                     -.009*occlusion-.006*falloff;
-    pixel=vec4(intensity>0.?vec3(1.):vec3(.11,.14,.18),abs(intensity));
+    vec3 color=intensity>0.?mix(vec3(1.),vec3(.48,.59,.72),night):mix(vec3(.11,.14,.18),vec3(.01,.03,.05),night);
+    float power=intensity>0.?mix(1.,.36,night):mix(1.,2.8,night);
+    pixel=vec4(color,power*abs(intensity));
   }`,
   );
   gl.linkProgram(p);
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return () => {};
   gl.useProgram(p);
   const u = Object.fromEntries(
-    ["size", "a", "b", "radius", "press", "joinLevel", "touchAt"].map((k) => [
+    ["size", "a", "b", "radius", "press", "joinLevel", "touchAt", "night"].map((k) => [
       k,
       gl.getUniformLocation(p, k),
     ]),
@@ -82,6 +84,7 @@ function membrane(canvas, panels, still) {
     for (let i = 0; i < 2; i++) pressure[i] += (Number(i === down) - pressure[i]) * (still() ? 1 : 0.24);
     const t = Math.min(1, (now - transition) / 560);
     gl.uniform1f(u.joinLevel, still() ? 0 : Math.sin(Math.PI * t) ** 2);
+    gl.uniform1f(u.night, document.documentElement.dataset.theme === "dark" ? 1 : 0);
     gl.uniform2fv(u.press, pressure);
     gl.uniform3f(u.touchAt, x, y, Math.max(...pressure));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -285,7 +288,7 @@ function curveModel(points, metric) {
 
 // Render chart ink first, then sample it through the moving glass. Every
 // printed value comes from a data row, including during pointer movement.
-function chartLens(canvas, model, number, still, initialStep, onStep) {
+function chartLens(canvas, model, number, still, initialStep, onStep, keepPinned = false) {
   const g = canvas.getContext("2d");
   const layer = document.createElement("canvas");
   const c = layer.getContext("2d", { willReadFrequently: true });
@@ -319,6 +322,7 @@ function chartLens(canvas, model, number, still, initialStep, onStep) {
   const X = (x) => left + (right - left) * (maxX === minX ? 0.5 : (x - minX) / (maxX - minX));
   const Y = (y) => bottom - ((y - lo) / (hi - lo)) * (bottom - top);
   let index = points.findIndex((p) => p[0] === initialStep);
+  let pinned = keepPinned && index >= 0;
   if (index < 0) index = points.indexOf(model.best || model.last);
   let shown = index;
   const active = () => canvas.isConnected && w > 0 && h > 0;
@@ -330,11 +334,10 @@ function chartLens(canvas, model, number, still, initialStep, onStep) {
     const [x, y] = points[index];
     canvas.setAttribute("aria-valuenow", index + 1);
     canvas.setAttribute("aria-valuetext", t("Step ", "Шаг ") + x + ", " + number(y));
-    onStep(x);
+    onStep(x, pinned);
     schedule();
   }
   // Click to pin an observation so the pointer can move to Compare.
-  let pinned = false;
   function pointer(e) {
     if (e.type === "pointermove" && pinned && !e.buttons) return;
     if (e.pointerType === "touch" && e.type === "pointermove" && !e.buttons) return;
@@ -378,10 +381,10 @@ function chartLens(canvas, model, number, still, initialStep, onStep) {
     if (!w || !h) return;
     s = Math.min(devicePixelRatio || 1, 2);
     font = Math.min(22, Math.max(11, w * 0.024));
-    r = Math.min(w * 0.067, h * 0.16, 59);
+    r = Math.min(w * 0.069, h * 0.196, 62);
     left = font * 3.9;
     right = w - Math.max(r + 3, font * 1.6);
-    top = Math.max(font * 1.35, r * 0.79);
+    top = Math.max(font * 1.35, r * 0.95);
     bottom = h - 2.25 * font;
     const style = getComputedStyle(document.documentElement);
     palette = ["--skin", "--ink", "--accent"].map((k) => style.getPropertyValue(k).trim());
@@ -493,6 +496,239 @@ function chartLens(canvas, model, number, still, initialStep, onStep) {
   resize();
   return {
     resize,
+    stop() {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    },
+  };
+}
+
+// Supersampled rounded glass. Map an orthographic ray through the bevel to
+// a ruled substrate. The lettering is printed on the top face and stays sharp.
+function castGlass(canvas, width, height, night) {
+  const scale = Math.min(2, window.devicePixelRatio || 1);
+  const W = Math.round(width * scale),
+    H = Math.round(height * scale);
+  if (!W || !H || canvas.dataset.cast === [W, H, night].join()) return;
+  canvas.dataset.cast = [W, H, night].join();
+  canvas.width = W;
+  canvas.height = H;
+  const g = canvas.getContext("2d");
+  const image = g.createImageData(W, H),
+    a = image.data;
+  const R = H / 2,
+    L = Math.max(0, W / 2 - R);
+  const exp = (x) => Math.exp(-x * x);
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const dx = x + 0.5 - W / 2,
+        dy = y + 0.5 - R;
+      const nx = dx - Math.min(L, Math.max(-L, dx)),
+        ny = dy;
+      const length = Math.max(0.001, Math.hypot(nx, ny)),
+        r = length / R;
+      if (r > 1) continue;
+      const i = 4 * (y * W + x);
+      const bend = (r - refractedRadius(r)) * R;
+      const u = (dx - (nx * bend) / length) / W,
+        v = (dy - (ny * bend) / length) / R;
+      const incidence = -(nx * 0.46 + ny * 0.89) / length;
+      const glint = exp((r - 0.913) / 0.056),
+        hair = exp((r - 0.989) / 0.022);
+      const sweep = exp((u + 0.3 + v * 0.08) / 0.095) + 0.8 * exp((u - 0.35 + v * 0.1) / 0.06);
+      const reflection = (0.52 + 0.48 * Math.cos((5 * u + 1.6 * v) * Math.PI)) * exp((r - 0.76) / 0.19);
+      const fresnel = 0.041 + 0.959 * Math.pow(1 - Math.sqrt(Math.max(0, 1 - r * r)), 5);
+      const l =
+        0.12 * v +
+        0.14 * sweep * glint +
+        0.31 * glint * (0.48 + Math.abs(incidence)) +
+        0.18 * reflection -
+        0.33 * exp((r - 0.79) / 0.12) * incidence -
+        0.42 * hair +
+        0.42 * fresnel;
+      const base = night ? [57, 77, 97] : [225, 232, 238];
+      for (let k = 0; k < 3; k++)
+        a[i + k] = base[k] + (l < 0 ? base[k] * (night ? 1 : 0.74) : night ? 162 : 97) * l;
+      a[i + 3] = Math.min(1, R - length) * 255;
+    }
+  g.putImageData(image, 0, 0);
+}
+
+// A circular histogram. One blade per check. The inner arc uses the exact
+// share passed, independent of the order or the number of attempts.
+function dialData(plan) {
+  const rows = plan?.tasks || [];
+  const high = rows.reduce((v, r) => Math.max(v, Number(r.attempts) || 0), 1);
+  return {
+    fraction: rows.length ? rows.filter((row) => row.status === "passed").length / rows.length : 0,
+    lengths: rows.map((row) => Math.log1p(Math.max(0, Number(row.attempts) || 0)) / Math.log1p(high)),
+  };
+}
+
+function checkDial(canvas, plan, choose, quiet) {
+  const g = canvas.getContext("2d", { willReadFrequently: true });
+  const lens = glassLoupe();
+  const { fraction, lengths } = dialData(plan);
+  const n = lengths.length,
+    tau = 2 * Math.PI,
+    origin = -Math.PI / 2;
+  const clock = performance.now();
+  let selected = Math.max(
+    0,
+    plan.tasks.findIndex((q) => q.id === plan.focus),
+  );
+  let frame = 0,
+    width = 0,
+    night = false;
+  let initialized = false;
+  let angleNow = origin + ((selected + 0.5) * tau) / n;
+  const unit = Math.min(0.09, (tau / n) * 0.66);
+  const arc = (radius, from, to, thickness, color, offset = 0) => {
+    g.beginPath();
+    g.arc(offset * 0.58, offset, radius, from, to);
+    g.strokeStyle = color;
+    g.lineWidth = thickness;
+    g.stroke();
+  };
+  function draw(now) {
+    frame = 0;
+    if (!canvas.isConnected || !width) return;
+    const time = quiet() ? 1 : Math.min(1, Math.max(0, (now - clock) / 840));
+    const progress = 1 - (1 - time) ** 3;
+    const base = night ? "#202d3b" : "#e7ebef";
+    const ink = night ? "#bed2e8" : "#43627e";
+    const dark = night ? "#090e15" : "#8996a6";
+    const shell = night ? "#354354" : "#f5f7fa";
+    g.setTransform(width / 480, 0, 0, width / 480, width / 2, width / 2);
+    g.fillStyle = night ? "#202b38" : base;
+    g.fillRect(-240, -240, 480, 480);
+    g.lineCap = "butt";
+    // A soft penumbra beneath each raised division.
+    g.save();
+    g.shadowColor = night ? "#03090fb0" : "#4f5c7075";
+    g.shadowBlur = width * 0.014;
+    g.shadowOffsetX = width * 0.007;
+    g.shadowOffsetY = width * 0.011;
+    arc(130, 0, tau, 22, base);
+    g.restore();
+    for (let i = 0; i < n; i++) {
+      const angle = origin + ((i + 0.5) * tau) / n;
+      const amount = 8 + lengths[i] * 58 * progress,
+        active = i === selected;
+      const depth = active ? 8 : 4;
+      g.save();
+      g.rotate(angle);
+      g.lineCap = "round";
+      const drawBlade = (x, y, w, fill) => {
+        g.lineWidth = w;
+        g.strokeStyle = fill;
+        g.beginPath();
+        g.moveTo(158 + x, y);
+        g.lineTo(158 + amount + x, y);
+        g.stroke();
+      };
+      const thick = Math.max(1, unit * 135);
+      const x = Math.cos(angle) * 0.52 + Math.sin(angle),
+        y = Math.cos(angle) - 0.52 * Math.sin(angle);
+      for (let d = depth + 5; d >= 0; d -= 1.5)
+        drawBlade(x * d, y * d, thick + 1, night ? "#00000023" : "#3347620b");
+      for (let d = depth; d >= 1; d -= 1)
+        drawBlade(x * d * 0.51, y * d * 0.51, thick, active ? ink : night ? "#14202b" : "#bec8d3");
+      drawBlade(0, 0, thick, active ? ink : shell);
+      if (!active) drawBlade(-x * 0.65, -y * 0.65, thick * 0.68, night ? "#51617a" : "#ffffff");
+      if (active || plan.tasks[i].status === "passed")
+        drawBlade(0, 0, active ? thick * 0.48 : Math.max(1, thick * 0.24), active ? shell : ink);
+      g.restore();
+    }
+    const ring = g.createLinearGradient(-115, -130, 92, 145);
+    [dark, shell, base, shell, dark].forEach((v, i) => ring.addColorStop(i / 4, v));
+    arc(130, 0, tau, 20, ring);
+    arc(130, 0, tau, 13, night ? "#263446" : "#d6dee6");
+    arc(130, origin, origin + tau * fraction * progress, 12, ink);
+    arc(132, origin, origin + tau * fraction * progress, 1.3, "#ffffff78");
+    // Fresnel falloff on the inset crystal and reflected bands from above.
+    for (let i = 0; i < 36; i++) {
+      const f = i / 35;
+      const rad = 96 + f * 22;
+      const light = Math.pow(f, 3) * 0.27;
+      arc(rad, 0, tau, 1.1, `rgba(48,68,85,${light})`);
+      arc(rad, 0.1, 2.1, 1.1, `rgba(255,255,255,${light * 1.94})`);
+    }
+    arc(118, 0, tau, 1.3, night ? "#ffffff66" : "#ffffff");
+    arc(116, -2.87, -1.89, 2, "#ffffffcf");
+    // Move by the shortest arc, including between the final and first check.
+    const delta = origin + ((selected + 0.5) * tau) / n - angleNow;
+    const angle = Math.atan2(Math.sin(delta), Math.cos(delta));
+    const moving = !quiet() && Math.abs(angle) > 0.001;
+    angleNow += moving ? angle * 0.31 : angle;
+    if (time > 0.43) {
+      const size = width / 480,
+        r = 177;
+      g.save();
+      g.globalAlpha = Math.min(1, (time - 0.43) * 3.1);
+      g.translate(-240, -240);
+      lens(g, g, 240 + r * Math.cos(angleNow), 240 + r * Math.sin(angleNow), 36, size);
+      g.restore();
+    }
+    if (time < 1 || moving) frame = requestAnimationFrame(draw);
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function refresh() {
+    width = Math.min(1080, Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, 2)));
+    if (canvas.width !== width) canvas.width = canvas.height = width;
+    night = document.documentElement.dataset.theme === "dark";
+    schedule();
+  }
+  function change(index) {
+    if (index === selected && initialized) return;
+    initialized = true;
+    selected = (index + n) % n;
+    const q = plan.tasks[selected];
+    canvas.setAttribute("aria-valuenow", selected + 1);
+    canvas.setAttribute("aria-valuetext", q.id + " · " + q.check);
+    choose(q);
+    schedule();
+  }
+  function pick(e) {
+    const box = canvas.getBoundingClientRect();
+    const x = e.clientX - box.left - box.width / 2,
+      y = e.clientY - box.top - box.height / 2;
+    if (Math.hypot(x, y) < box.width * 0.22) return;
+    change(Math.floor((((Math.atan2(y, x) - origin + tau) % tau) * n) / tau));
+  }
+  canvas.onpointerdown = (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    pick(e);
+  };
+  canvas.onpointermove = (e) => {
+    if (e.buttons) pick(e);
+  };
+  canvas.onkeydown = (e) => {
+    const i = {
+      ArrowRight: selected + 1,
+      ArrowLeft: selected - 1,
+      ArrowUp: selected + 1,
+      ArrowDown: selected - 1,
+      Home: 0,
+      End: n - 1,
+      Escape: Math.max(
+        0,
+        plan.tasks.findIndex((q) => q.id === plan.focus),
+      ),
+    }[e.key];
+    if (i !== undefined) {
+      e.preventDefault();
+      change(i);
+    }
+  };
+  const observer = new ResizeObserver(refresh);
+  observer.observe(canvas);
+  refresh();
+  change(selected);
+  return {
+    refresh,
     stop() {
       observer.disconnect();
       cancelAnimationFrame(frame);
