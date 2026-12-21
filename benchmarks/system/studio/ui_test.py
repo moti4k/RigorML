@@ -75,6 +75,24 @@ def check(page, base, out, width, offline, *, require_queue=False):
         button("View example").click()
         expect(button("Back to live")).to_be_visible()
     expect(page.get_by_text("Learning curves", exact=True)).to_be_visible()
+    # Reproduce a fast CPU run with two nearly simultaneous final attempts.
+    page.evaluate("""() => {
+        const fixture = document.createElement('div');
+        const points = [1.9936, 2.515, 2.644, 2.742, 3.007, 3.17, 3.176, 3.26].map((x,i) => [x,i]);
+        fixture.innerHTML = plot("irregular", [{label: "validation", points}]);
+        document.body.append(fixture);
+        try {
+            const axis = Array.from(fixture.querySelectorAll("text.observation"));
+            const boxes = axis.map(n => n.getBBox());
+            if (axis[0].textContent !== "1.9936" || axis.at(-1).textContent !== "3.26"
+                || boxes.slice(1).some((b,i) => boxes[i].x + boxes[i].width >= b.x)
+                || graphs.get("irregular").rows.length !== points.length)
+                throw Error("Overlapping labels or missing measurements");
+        } finally {
+            fixture.remove();
+            graphs.delete("irregular");
+        }
+    }""")
     layout("overview")
     nav("Reports")
     expect(page.locator("#reports")).to_contain_text("Finished runs")

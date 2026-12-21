@@ -118,11 +118,41 @@ function plot(
         : String(Number(v.toPrecision(3)));
     grid += `<path d="M${L} ${y(v)}H${R}"/><text x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${txt}</text>`;
   }
-  const steps = Math.min(xs.length, W < 410 ? 4 : clock ? 5 : 7);
-  for (let i = 0; i < steps; i++) {
-    const v = xs[steps === 1 ? 0 : Math.round(((xs.length - 1) * i) / (steps - 1))];
-    grid += `<text x="${x(v)}" y="${B + 21}" text-anchor="${i === steps - 1 ? "end" : i === 0 ? "start" : "middle"}">${esc(tick(v))}</text>`;
+  // Irregular observation times can cluster. Keep both endpoints, then label the
+  // best separated observations. The cursor and keyboard still visit every point.
+  const stamps = xs.map((v, i) => {
+    const raw = tick(v);
+    const text = raw.length > 12 && Number.isFinite(v) ? v.toExponential(3) : raw;
+    const pos = x(v);
+    const anchor = xs.length === 1 ? "middle" : i === 0 ? "start" : i === xs.length - 1 ? "end" : "middle";
+    const width = text.length * 8;
+    const left = pos - (anchor === "start" ? 0 : anchor === "end" ? width : width / 2);
+    return { text, pos, anchor, left, right: left + width };
+  });
+  const labels = xs.length === 1 ? stamps : [stamps[0], stamps.at(-1)];
+  const cap = W < 410 ? 4 : clock ? 5 : 7;
+  while (labels.length < Math.min(cap, stamps.length)) {
+    let choice, best = 9;
+    for (const point of stamps) {
+      if (point.left < L || point.right > R) continue;
+      let gap = Infinity;
+      for (const label of labels) {
+        if (point.text === label.text) {
+          gap = 0;
+          break;
+        }
+        gap = Math.min(gap, Math.max(point.left - label.right, label.left - point.right));
+      }
+      if (gap > best) {
+        best = gap;
+        choice = point;
+      }
+    }
+    if (!choice) break;
+    labels.push(choice);
   }
+  for (const { text, pos, anchor } of labels.sort((a, b) => a.pos - b.pos))
+    grid += `<text class="observation" x="${pos}" y="${B + 21}" text-anchor="${anchor}">${esc(text)}</text>`;
   const rows = xs.map((val) => [val]);
   series.forEach(({ label, points, color }, index) => {
     const cls = color || paintColors[index % 4],
