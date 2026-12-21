@@ -38,6 +38,10 @@ def main():
         "sources": sources,
         "review-code": omissions,
     }
+    if len(sys.argv) > 1 and sys.argv[1] == "forecast-value":
+        from . import forecast_value
+
+        light["forecast-value"] = forecast_value
     if len(sys.argv) > 1 and sys.argv[1] == "visibility":
         from . import visibility
 
@@ -122,6 +126,7 @@ def main():
         seasonal,
         synthesis,
         timecheck,
+        forecast_value,
         visibility,
     )
 
@@ -149,6 +154,7 @@ def main():
         research=research,
         math=information,
     )
+    actions["forecast-value"] = forecast_value
     actions["boost-study"] = boost_study
     actions["panel-forecast"] = panel_forecast
     actions["panel-trial"] = angle_trial

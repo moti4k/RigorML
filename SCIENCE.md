@@ -8,6 +8,10 @@ A useful mathematical claim can change the next experiment. Write down what the 
 
 [Check whether a temporal pattern improves the next forecast](TIMECHECK.md). Separate short and seasonal history, nonlinear magnitude effects, directional changes, phase, trailing wavelets and optional cointegration. Test the value of the input before crediting its filter.
 
+## Does a forecast change the decision?
+
+[Compare paired out-of-sample losses](benchmarks/system/auto/forecast_value/README.md) across calendar dates, decompose binary loss by decision thresholds and test a predicted change of sign under a known symmetry. A gain relative to the average of two views can still lose against the original. Evaluate both. [Align delayed inputs and replay a two-model blend](benchmarks/system/auto/forecast_value/README.md#align-a-slow-and-a-fast-source) against fixed controls using only previously reported outcomes.
+
 ## Are two proposed features the same?
 
 ```bash

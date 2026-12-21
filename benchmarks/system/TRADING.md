@@ -131,9 +131,13 @@ If uniform allocation at the cap's exposure beats per-asset sizing, perhaps **wh
 
 Each period required a positive one-sided lower bound, no larger drawdown and positive excess after cost and delay stress. Both failed. The saved retrospective constant-exposure comparison uses the evaluation-period mean and is strictly diagnostic. The later reversal argues for a new forward sample before another parameter search.
 
+## From the book to an outcome
+
+Use [paired forecast diagnostics](auto/forecast_value/README.md) to compare the original target with predictions of the move remaining after a declared delay. For simultaneous changes of side, test the swap against the original forecast. Quote direction, settlement and the price of crossing twice are different targets. Keep the receipt times of both legs, the observed opportunity count, attempted requests and actual fills separate.
+
 ## How to triage the evidence
 
-The [125-card library](../../skills/ml-trading/references/library.json) has 44 strategy examples, 31 code reviews, 19 preprints, seven other research sources, 11 documentation entries, four reports, five unverified accounts and four local studies. A single repository can contribute several cards. The categories describe provenance. They do not measure replication or count independent positive results. The notes draw on public abstracts, methods, documentation and specific code locations. We have not reproduced every cited paper or run every platform.
+The [150-card library](../../skills/ml-trading/references/library.json) has 44 strategy examples, 31 code reviews, 39 preprints, nine other research sources, 14 documentation entries, four reports, five unverified accounts and four local studies. A single repository can contribute several cards. The categories describe provenance. They do not measure replication or count independent positive results. The notes draw on public abstracts, methods, documentation and specific code locations. We have not reproduced every cited paper or run every platform.
 
 | Question | Evidence and design consequence |
 | --- | --- |

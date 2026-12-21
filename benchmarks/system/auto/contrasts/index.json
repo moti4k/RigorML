@@ -95,5 +95,10 @@
     "peers.json": "ec75a0cbc775710b8f44460e54cd44a1a7bb31ee64826d7da44718cc52c69cfc",
     "results.json": "b95df9002bee5c64c10c2ef1566cd684f882ad771cd36155ddb8c91c407fad43"
   },
-  "sources": "cd95e5da6934ed34c440e8eba555a1ea95153fadcad9c9432a8ec92048dca248"
+  "sources": "a0f6f846bd05a50f4b14a7b8368accfaf30439da5c0b3b2b021b8487d29616ab",
+  "original_catalog": {
+    "as_of": "2026-12-16",
+    "records": 125,
+    "sha256": "cd95e5da6934ed34c440e8eba555a1ea95153fadcad9c9432a8ec92048dca248"
+  }
 }

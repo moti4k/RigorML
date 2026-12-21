@@ -39,6 +39,8 @@ python -m rigorml trading verify
 
 Read one closely matched failure as well as a positive lead. A catalog entry describes a comparison to try. Check `kind`, `url` and any implementation before relying on it. To inspect unaudited accounts explicitly use `--kind claim`. Record discrepancies as questions to test. No number of mentions establishes an effect.
 
+For paired out-of-sample forecasts run [forecast-value](../../benchmarks/system/auto/forecast_value/README.md). Check the intended decision thresholds and dependence by calendar date. Compare the full move and the movement remaining after latency on the same recorded opportunities. For a delayed feed, compare timestamp-aligned disagreement with raw inputs and a freshness-only control. Replay any forecast blend with final label availability and a gap using the [paired examples](../../benchmarks/system/auto/forecast_value/README.md#mix-two-forecasts-with-delayed-feedback). If a valid side swap exists, check whether projecting onto that symmetry beats the original. For economic conclusions also include the spread on both legs, delayed observations, fees and missing outcomes.
+
 ## Check input history
 
 For event tables, use [time-aware EDA](../../benchmarks/system/DEEP-EDA.md#choose-the-split) on training periods only. Purge overlapping outcome windows by actual event times, including label and feed delays. A fixed number of observed ticks can be too short. Verify every feature was available before the decision. Recheck a lag on later venues or sessions under the existing execution evaluator.

@@ -14,6 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / "skills/ml-trading/references/library.json"
 KINDS = ("experiment", "docs", "study", "preprint", "code", "example", "report", "claim")
 ALIASES = {
+    "дисбаланс": "imbalance", "дисбаланса": "imbalance", "стакане": "lob",
+    "цензура": "censoring", "цензурирование": "censoring", "выживаемость": "survival",
+    "частичное": "partial", "исполнения": "execution", "исполнений": "fills",
+    "неблагоприятный": "adverse", "отбор": "selection", "отмена": "cancellation",
+    "вероятность": "probability", "задержки": "latency", "глубина": "depth",
+    "глубины": "depth", "калибровка": "calibration", "порог": "threshold",
+    "пороги": "threshold", "порогам": "threshold", "спред": "spread",
+    "покрытие": "coverage", "интервалы": "intervals", "неопределенность": "uncertainty",
+    "выплата": "payout", "выплаты": "payout", "разрешение": "resolution",
+    "зависимость": "dependence", "ковариация": "covariance", "автокорреляция": "autocorrelation",
     "астра": "astra", "криптовалюте": "crypto", "криптоактивов": "crypto", "bitcoin": "crypto", "btc": "crypto", "eth": "crypto", "крипте": "crypto", "gpt": "llm", "ллм": "llm", "нейросеть": "neural",
     "очереди": "queue", "стакану": "lob", "заявки": "orders", "заявок": "orders",
     "meme": "memecoin", "ohlcv": "ohlc", "бэктест": "backtest", "бэктеста": "backtest",
@@ -227,6 +237,19 @@ def contrast_results(records, checksum, root=ROOT / "benchmarks/system/auto/cont
                 or any(sha256((root / key).read_bytes()).hexdigest() != h for key, h in index["reports"].items())
                 or set(index["entries"]) != {r["id"] for r in records}):
             return {}
+        # A new library may append literature while preserving the original study byte for byte.
+        if "original_catalog" in index:
+            pin = index["original_catalog"]
+            current = LIBRARY.read_bytes()
+            if sha256(current).hexdigest() != checksum:
+                return {}
+            prior = load(current)["sources"][:pin["records"]]
+            subset = {"as_of": pin["as_of"], "sources": prior}
+            encoded = (json.dumps(subset, ensure_ascii=False, indent=2) + "\n").encode()
+            if (sha256(encoded).hexdigest() != pin["sha256"]
+                    or load((root / "results.json").read_bytes())["library"] != pin["sha256"]
+                    or {r["id"]: r for r in prior if "contrast" in r} != {r["id"]: r for r in records}):
+                return {}
         return index["entries"]
     except (OSError, KeyError, TypeError, ValueError):
         return {}

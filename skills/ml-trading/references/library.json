@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-21",
   "sources": [
     {
       "id": "commodity-momentum",
@@ -2249,6 +2249,387 @@
           }
         ]
       }
+    },
+    {
+      "id": "queue-next-tick",
+      "kind": "preprint",
+      "tags": [
+        "hft",
+        "queue",
+        "imbalance",
+        "lob",
+        "tick"
+      ],
+      "url": "https://arxiv.org/abs/1512.03492",
+      "mechanism": "Condition the next mid-price direction on bid versus ask queue sizes. Separate small and large tick regimes.",
+      "control": "Compare a logistic slope with the instrument base rate on later days.",
+      "reject_if": "The gain only occurs at the current update or disappears with receipt latency."
+    },
+    {
+      "id": "arrival-imbalance",
+      "kind": "preprint",
+      "tags": [
+        "lob",
+        "queue",
+        "intensity",
+        "arrival",
+        "trades"
+      ],
+      "url": "https://arxiv.org/abs/1312.0514",
+      "mechanism": "Estimate competing next events for a price move and a trade arrival using quote imbalance.",
+      "control": "Match quoted spread and time since last change, then remove imbalance.",
+      "reject_if": "Price prediction improves but the observed trade-arrival hazard does not."
+    },
+    {
+      "id": "reactive-book",
+      "kind": "preprint",
+      "tags": [
+        "lob",
+        "simulator",
+        "queue",
+        "state",
+        "liquidity"
+      ],
+      "url": "https://arxiv.org/abs/1312.0563",
+      "mechanism": "Split the event stream into intervals of stable reference price and estimate state-dependent event intensities.",
+      "control": "Hold event counts fixed and replace state dependence with unconditional intensities.",
+      "reject_if": "Simulated queue depletion and waiting times miss the empirical distributions by regime."
+    },
+    {
+      "id": "reactive-hawkes",
+      "kind": "preprint",
+      "tags": [
+        "lob",
+        "queue",
+        "hawkes",
+        "intensity",
+        "flow"
+      ],
+      "url": "https://arxiv.org/abs/1901.08938",
+      "mechanism": "Combine current depth with decaying excitation from prior order events. Normalize using past events only.",
+      "control": "Compare queue-only and history-only models with the same event types.",
+      "reject_if": "Incremental event likelihood vanishes after accounting for bursty feed delivery."
+    },
+    {
+      "id": "multilevel-imbalance",
+      "kind": "preprint",
+      "tags": [
+        "depth",
+        "lob",
+        "imbalance",
+        "flow",
+        "ridge"
+      ],
+      "url": "https://arxiv.org/abs/1907.06230",
+      "mechanism": "Encode signed flow by price level and fit a regularized projection. Keep contemporaneous impact separate from next-step prediction.",
+      "control": "Keep the top level and remove all deeper increments on the identical event grid.",
+      "reject_if": "The extra levels explain concurrent moves only or added depth is reconstructed from unsupported snapshots."
+    },
+    {
+      "id": "latency-selection",
+      "kind": "preprint",
+      "tags": [
+        "adverse",
+        "selection",
+        "latency",
+        "passive",
+        "cancellation"
+      ],
+      "url": "https://arxiv.org/abs/1610.00261",
+      "mechanism": "Condition post-fill movement on the state at placement and the delay before a cancellation can take effect.",
+      "control": "Keep the same placements and vary when the cancellation reaches the book.",
+      "reject_if": "A benefit requires withdrawing orders before the venue can observe the cancellation."
+    },
+    {
+      "id": "fill-survival",
+      "kind": "preprint",
+      "tags": [
+        "queue",
+        "censoring",
+        "survival",
+        "fills",
+        "partial",
+        "execution"
+      ],
+      "url": "https://arxiv.org/abs/2306.05479",
+      "mechanism": "Test a time-to-fill model with censoring. Separate partial and complete fills and record why each observation ends.",
+      "control": "Compare a constant hazard and a depth-stratified survival curve on later requests.",
+      "reject_if": "The model relies on treating canceled or unobserved orders as known failures."
+    },
+    {
+      "id": "adverse-simulation",
+      "kind": "preprint",
+      "tags": [
+        "adverse",
+        "selection",
+        "execution",
+        "simulation",
+        "fills"
+      ],
+      "url": "https://arxiv.org/abs/2409.12721",
+      "mechanism": "Compare a fill model conditional on the next price move with one matching only unconditional fill frequency.",
+      "control": "Match total fill counts, spreads and horizons while varying adverse dependence.",
+      "reject_if": "The result requires assigning favorable and adverse fills the same conditional price path."
+    },
+    {
+      "id": "liquidity-deadline",
+      "kind": "preprint",
+      "tags": [
+        "queue",
+        "execution",
+        "deadline",
+        "limit",
+        "cancellation"
+      ],
+      "url": "https://arxiv.org/abs/1803.05690",
+      "mechanism": "Condition execution tactics on outstanding quantity and time remaining. Include the cost of finishing a partially filled request.",
+      "control": "Compare waiting and immediate crossing at matched terminal quantity.",
+      "reject_if": "Savings vanish when unfinished quantity is acquired by the deadline."
+    },
+    {
+      "id": "binance-maker-taker",
+      "kind": "preprint",
+      "tags": [
+        "hft",
+        "crypto",
+        "maker",
+        "taker",
+        "persistence",
+        "spread"
+      ],
+      "url": "https://arxiv.org/abs/2502.18625",
+      "mechanism": "Separate immediate movement from subsequent persistence before comparing maker and taker tactics on a given tick regime.",
+      "control": "Hold side, latency and horizon fixed and charge the different fee and fill assumptions.",
+      "reject_if": "The ranking reverses when transfer uses the destination tick size and fee tier."
+    },
+    {
+      "id": "abides-feedback",
+      "kind": "preprint",
+      "tags": [
+        "impact",
+        "exchange",
+        "simulator",
+        "latency",
+        "agents"
+      ],
+      "url": "https://arxiv.org/abs/1904.12066",
+      "mechanism": "Stress a replay under interactive agents with explicit message delay and common initial states.",
+      "control": "Keep instrument and event timing fixed and compare with a replay where the strategy cannot change the path.",
+      "reject_if": "The improvement depends on a single choice of opposing agent populations or delay model."
+    },
+    {
+      "id": "lob-horizons",
+      "kind": "preprint",
+      "tags": [
+        "lob",
+        "deep",
+        "horizon",
+        "predictability",
+        "stationary"
+      ],
+      "url": "https://arxiv.org/abs/2403.09267",
+      "mechanism": "Compare event-history representations for several future mid-price horizons on a common instrument and day split.",
+      "control": "Use imbalance and persistence baselines at every horizon and a common causal normalization.",
+      "reject_if": "Accuracy drops to baseline under nonoverlapping labels or after arrival delay."
+    },
+    {
+      "id": "book-dataset",
+      "kind": "preprint",
+      "tags": [
+        "lob",
+        "benchmark",
+        "normalization",
+        "split",
+        "horizon"
+      ],
+      "url": "https://arxiv.org/abs/1705.03233",
+      "mechanism": "Reconstruct label horizons, session boundaries and normalization before comparing architectures across book datasets.",
+      "control": "Keep chronological sessions intact and fit scaling within each training window.",
+      "reject_if": "Reported lift requires future statistics or repeated overlapping examples across folds."
+    },
+    {
+      "id": "book-encoding",
+      "kind": "preprint",
+      "tags": [
+        "lob",
+        "representation",
+        "depth",
+        "transfer"
+      ],
+      "url": "https://arxiv.org/abs/2505.02139",
+      "mechanism": "Compare equivalent-depth representations on the same book events while holding the downstream model fixed.",
+      "control": "Match parameter count, receptive field, time horizon and calendar coverage.",
+      "reject_if": "A richer encoding wins only by receiving more information or silently excluding thin books."
+    },
+    {
+      "id": "calibration-reliability",
+      "kind": "preprint",
+      "tags": [
+        "calibration",
+        "probability",
+        "reliability",
+        "isotonic",
+        "brier"
+      ],
+      "url": "https://arxiv.org/abs/2008.03033",
+      "mechanism": "Inspect isotonic reliability and discrimination on paired probability forecasts. Reserve a separate window to assess any learned recalibrator.",
+      "control": "Compare with the original probabilities and a fixed-bin diagram on the same events.",
+      "reject_if": "The reported improvement is the in-sample fit of the diagnostic itself."
+    },
+    {
+      "id": "decision-thresholds",
+      "kind": "preprint",
+      "tags": [
+        "murphy",
+        "brier",
+        "threshold",
+        "decision",
+        "probability"
+      ],
+      "url": "https://arxiv.org/abs/2301.10803",
+      "mechanism": "Plot the loss difference across decision thresholds. Use forecast-value for exact integrated binary loss contributions.",
+      "control": "Compare the same events using average Brier, threshold bands and ranking discrimination.",
+      "reject_if": "The preferred model loses in the prespecified action range even while improving the average."
+    },
+    {
+      "id": "time-evaluation",
+      "kind": "preprint",
+      "tags": [
+        "validation",
+        "chronological",
+        "temporal",
+        "regime",
+        "walkforward"
+      ],
+      "url": "https://arxiv.org/abs/1905.11744",
+      "mechanism": "Test whether validation ranks survive deployment-like chronological evaluation under nonstationarity.",
+      "control": "Compare a conventional split and a time-ordered split against the same later window.",
+      "reject_if": "Model selection changes only because the training budget or evaluation population changed."
+    },
+    {
+      "id": "dependent-intervals",
+      "kind": "preprint",
+      "tags": [
+        "conformal",
+        "intervals",
+        "series",
+        "uncertainty",
+        "residual"
+      ],
+      "url": "https://arxiv.org/abs/2010.09107",
+      "mechanism": "Use historical ensemble residuals and delayed feedback to form prediction intervals with time-dependent data.",
+      "control": "Compare equal-width and rolling empirical residual intervals at matched nominal coverage.",
+      "reject_if": "Tail misses cluster in the regimes with the largest inventory or feedback used unavailable outcomes."
+    },
+    {
+      "id": "sequential-conformal",
+      "kind": "preprint",
+      "tags": [
+        "conformal",
+        "sequential",
+        "uncertainty",
+        "quantile",
+        "volatility"
+      ],
+      "url": "https://arxiv.org/abs/2212.03463",
+      "mechanism": "Estimate residual quantiles using previously observed errors. Advance updates only as delayed outcomes become known.",
+      "control": "Match calibration history to an unconditional rolling residual quantile.",
+      "reject_if": "Coverage in volatile periods drops or wider bands account for the entire advantage."
+    },
+    {
+      "id": "discovery-cost",
+      "kind": "preprint",
+      "tags": [
+        "selection",
+        "multiple",
+        "testing",
+        "false",
+        "discoveries",
+        "power"
+      ],
+      "url": "https://arxiv.org/abs/2006.04269",
+      "mechanism": "Estimate how strategy selection trades missed discoveries against false discoveries on a simulated family with known effects.",
+      "control": "Preserve cross-rule correlation and compare the selected family with an all-null control.",
+      "reject_if": "Calibration only works with independent candidates or a favorable choice of signal prevalence."
+    },
+    {
+      "id": "calendar-covariance",
+      "kind": "study",
+      "tags": [
+        "hac",
+        "bartlett",
+        "daily",
+        "covariance",
+        "dependence",
+        "uncertainty"
+      ],
+      "url": "https://www.nber.org/system/files/working_papers/t0055/t0055.pdf",
+      "mechanism": "Aggregate centered paired loss contributions within dates. Examine Bartlett covariance at several prespecified spans.",
+      "control": "Compare the same row mean with and without correlation across neighboring dates.",
+      "reject_if": "Apparent precision comes from counting repeated observations as independent or compressing calendar gaps."
+    },
+    {
+      "id": "forecast-differential",
+      "kind": "study",
+      "tags": [
+        "paired",
+        "loss",
+        "prediction",
+        "accuracy",
+        "forecast",
+        "autocorrelation"
+      ],
+      "url": "https://users.ssc.wisc.edu/~behansen/718/DieboldMariano1995.pdf",
+      "mechanism": "Inspect paired forecast loss differences with a declared loss and serial dependence allowance.",
+      "control": "Match target, horizon and available timestamps across models and report equal-day sensitivity.",
+      "reject_if": "Inference relies on treating a searched winner as fixed or ignoring overlap in multistep forecasts."
+    },
+    {
+      "id": "poly-market-feed",
+      "kind": "docs",
+      "tags": [
+        "polymarket",
+        "lob",
+        "receipt",
+        "snapshot",
+        "event",
+        "clock"
+      ],
+      "url": "https://docs.polymarket.com/market-data/websocket/market-channel",
+      "mechanism": "Version the market feed. Track the receiving clock of each outcome and distinguish complete books from incremental updates.",
+      "control": "Replay a raw prefix beside downsampled snapshots and compare the two sides at identical decision times.",
+      "reject_if": "One leg is stale, a reconnect is unaccounted for or a sampled chart is treated as an event feed."
+    },
+    {
+      "id": "poly-public-payouts",
+      "kind": "docs",
+      "tags": [
+        "polymarket",
+        "settlement",
+        "payout",
+        "resolution",
+        "labels"
+      ],
+      "url": "https://docs.polymarket.com/market-data/public-analytics",
+      "mechanism": "Join resolved conditions by exact identifier and verify outcome ordering, resolution time and the payout vector.",
+      "control": "Reconcile against a second archive and publish missing and conflicting counts by date.",
+      "reject_if": "The score requires silently dropping unresolved events or interpreting missing payouts as losses."
+    },
+    {
+      "id": "poly-quote-vs-cash",
+      "kind": "docs",
+      "tags": [
+        "polymarket",
+        "spread",
+        "bid",
+        "ask",
+        "depth",
+        "execution"
+      ],
+      "url": "https://docs.polymarket.com/trading/orderbook",
+      "mechanism": "Separate displayed prices from directional midpoint forecasts. Use the opposing book side and size for each leg.",
+      "control": "Compare a midpoint mark with a delayed buy at the ask and exit at the bid on common observations.",
+      "reject_if": "The direction is correct but the quoted round trip loses even before fees."
     }
   ]
 }
