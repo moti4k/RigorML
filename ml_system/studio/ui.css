@@ -20,7 +20,6 @@
   --rim: #ffffffc9;
   --cast: #33475e30;
   --shade: #3a465315;
-  --glass: #e5ecf1be;
   --rail: 0px;
   --surface: var(--bg);
   --skin: var(--bg);
@@ -30,9 +29,9 @@
     inset 1px 2px 2px var(--shine), inset -1px -1px 2px var(--shade), -5px -5px 15px var(--rim),
     6px 10px 17px var(--cast), 1px 1px 3px var(--shade);
   --groove: inset 2px 3px 6px var(--cast), inset -2px -2px 4px var(--rim);
-  --lens:
-    inset 1px 2px 1px var(--shine), inset -1px -2px 2px var(--rim), inset 1px 5px 6px var(--cast),
-    inset -2px -5px 9px var(--rim), 0 1px 2px var(--cast), 1px 7px 12px -3px var(--cast);
+  --button-lift:
+    inset 1px 1.5px 1px var(--shine), inset -1px -1px 1px var(--shade), -2px -3px 6px var(--rim),
+    2px 4px 7px var(--cast);
   --shadow: var(--lift);
   font-family:
     "Helvetica Neue",
@@ -68,7 +67,6 @@
   --rim: #52657e55;
   --cast: #0208147a;
   --shade: #070d1899;
-  --glass: #263344dd;
 }
 * {
   box-sizing: border-box;
@@ -1567,7 +1565,7 @@ footer {
   align-items: center;
   gap: 24px;
   margin-bottom: 16px;
-  background: linear-gradient(110deg, var(--surface) 36%, var(--accentBg));
+  background: var(--surface);
 }
 #plan .decision > div:first-child {
   border-inline-start: 3px solid var(--teal);
@@ -2204,9 +2202,9 @@ input,
 }
 button:not(.text, .meter, .home, .count, nav button, .reportCheck),
 select,
-.glassAction {
-  box-shadow: var(--lens);
-  background: var(--glass);
+.raisedAction {
+  box-shadow: var(--button-lift);
+  background: var(--surface);
   border: 0;
 }
 button:not(.text, .meter, .home, .count, nav button, .reportCheck):hover,
@@ -2253,7 +2251,7 @@ option {
 input::placeholder {
   color: var(--sub);
 }
-button.glassAction {
+button.raisedAction {
   border-radius: 24px;
   padding: 12px 21px;
   gap: 16px;
@@ -2382,10 +2380,10 @@ article + .lead,
   font-size: 15px;
   margin-top: 8px;
 }
-#lensFrame {
+#curveFrame {
   position: relative;
   flex: 1;
-  min-height: clamp(221px, 19.5vw, 350px);
+  min-height: clamp(220px, 18.5vw, 345px);
   margin: 0 -0.45em;
 }
 #focusCurve {
@@ -2424,6 +2422,7 @@ article + .lead,
 }
 #deck .insight {
   border-radius: 0;
+  border-top: 1px solid var(--line);
   justify-content: space-between;
   font-size: 14px;
   flex-wrap: wrap;
@@ -2491,11 +2490,11 @@ article + .lead,
   font-size: 13px;
 }
 #later .queueItem .eta b {
-  font-weight: 480;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 420;
 }
-#later .queueItem .eta small {
-  font-size: 11px;
-}
+
 #later .pad {
   padding: 0;
 }
@@ -2521,7 +2520,7 @@ button.meter {
 }
 .meter:hover {
   transform: translateY(-2px);
-  box-shadow: var(--lens);
+  box-shadow: var(--button-lift);
 }
 .meterTitle {
   font-size: 14px;
@@ -2535,7 +2534,7 @@ button.meter {
   font-weight: 410;
 }
 .tip {
-  box-shadow: var(--lens);
+  box-shadow: var(--button-lift);
   border-radius: 15px;
 }
 progress,
@@ -2573,8 +2572,8 @@ code,
 .segments button[aria-pressed="true"]:not(.text),
 .depthToggle button[aria-pressed="true"]:not(.text),
 .sheetTabs button[aria-pressed="true"]:not(.text) {
-  background: var(--glass);
-  box-shadow: var(--lens);
+  background: var(--surface);
+  box-shadow: var(--button-lift);
   color: var(--ink);
 }
 .sheetTabs {
@@ -2658,19 +2657,17 @@ dialog {
   border-radius: 29px;
   left: auto;
   box-shadow:
-    var(--lens),
+    var(--button-lift),
     0 16px 48px var(--cast);
 }
 dialog[open] {
   animation: openRun 0.35s ease-out both;
 }
 dialog::backdrop {
-  background: #16223147;
-  backdrop-filter: blur(4px);
+  background: #16223159;
 }
 dialog .bar {
-  background: var(--glass);
-  backdrop-filter: blur(18px) saturate(0.8);
+  background: var(--surface);
   box-shadow: 0 1px 0 var(--rim);
   padding: 16px 26px;
 }
@@ -2928,12 +2925,11 @@ footer a {
     top: calc(100% + 15px);
     left: var(--pad);
     width: min(360px, 100% - var(--pad) * 2);
-    background: var(--glass);
-    backdrop-filter: blur(30px) saturate(0.7);
+    background: var(--surface);
     border-radius: 26px;
     padding: 16px;
     box-shadow:
-      var(--lens),
+      var(--button-lift),
       0 23px 42px var(--cast);
     max-height: calc(100dvh - 100px);
     overflow: auto;
@@ -3241,7 +3237,7 @@ footer a {
     --accent: #253f56;
     --lift: none;
     --groove: none;
-    --lens: none;
+    --button-lift: none;
   }
   header {
     padding: 0 0 20px;
@@ -3309,7 +3305,55 @@ footer a {
 }
 #deck .focusLegend .key b {
   font-weight: 500;
+  min-width: 6ch;
 }
+#later .bar button {
+  font-size: 14px;
+}
+#later .bar {
+  flex-wrap: nowrap;
+}
+#deck .chartHead .tag {
+  font-size: 14px;
+  background: none;
+  padding: 0;
+  color: var(--sub);
+}
+#reports .reportRow button {
+  font-size: 16px;
+}
+#reports .reportRow b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+#reports progress {
+  transform-origin: left center;
+  animation: growBar 0.5s cubic-bezier(0.2, 0.8, 0.26, 1) both;
+}
+@keyframes growBar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes showMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@media (max-width: 1030px) {
+  .open #rail {
+    animation: showMenu 0.21s ease-out;
+    transform-origin: top left;
+  }
+}
+#selectedCheck button {
+  text-align: left;
+}
+#selectedCheck .ic {
+  vertical-align: middle;
+}
+
 button.count {
   flex-direction: row;
 }
@@ -3317,8 +3361,7 @@ button.count {
   position: sticky;
   top: 0;
   padding-block: 16px;
-  background: var(--glass);
-  backdrop-filter: blur(20px) saturate(0.8);
+  background: var(--surface);
   isolation: isolate;
 }
 html {

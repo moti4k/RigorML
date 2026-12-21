@@ -15,8 +15,9 @@ let state = null,
   selectedID = "",
   metric = "",
   model = null,
-  loupe = null,
+  cursor = null,
   step = null,
+  pinned = false,
   stale = false;
 let poll,
   requestID = 0,
@@ -144,7 +145,7 @@ $("palette").onclick = () => {
   doc.dataset.tone = doc.dataset.tone === "warm" ? "ice" : "warm";
   pref("studioTone", doc.dataset.tone);
   controls();
-  loupe?.resize();
+  cursor?.resize();
 };
 $("language").onclick = () => {
   ru = !ru;
@@ -249,8 +250,9 @@ function experiments() {
   if (signature !== visibleChart) {
     model = j ? curveModel(j.data.points, metric) : null;
     visibleChart = signature;
-    loupe?.stop();
-    loupe = null;
+    const updating=!!cursor;
+    cursor?.stop();
+    cursor = null;
     if (model) {
       const pick = (id, arr, choice, name) =>
         `<select aria-label="${name}" id="${id}">${arr.map(([k, label]) => `<option value="${esc(k)}" ${choice === k ? "selected" : ""}>${esc(label)}</option>`).join("")}</select>`;
@@ -279,7 +281,7 @@ function experiments() {
              )
            : `<span class="run-label">${esc(j.label)} · ${esc(statusLabel(j.status))}</span>`
        }</div>
-       <div class="graphBox"><canvas id="graph" tabindex="0" role="slider" aria-valuemin="1" aria-label="${esc(stageName(model.main))} · ${esc(metric)}" title="${t("Click to pin a step or use arrow keys. Escape resets the lens.", "Нажмите, чтобы закрепить шаг, или используйте стрелки. Esc сбросит выбор.")}"></canvas></div>
+       <div class="graphBox"><canvas id="graph" tabindex="0" role="slider" aria-valuemin="1" aria-label="${esc(stageName(model.main))} · ${esc(metric)}" aria-description="${t("Click to pin a step or use arrow keys. Escape resets the selection.", "Нажмите, чтобы закрепить шаг, или используйте стрелки. Esc сбросит выбор.")}"></canvas></div>
        <div class="legend">${model.series.map((s) => `<span>${esc(stageName(s.stage))} <b>${number(s.values.at(-1)[1])}</b></span>`).join("")}</div>`,
       );
       if ($("runChoice")) $("runChoice").onchange = (e) => selectCurve(e.target.value);
@@ -291,12 +293,13 @@ function experiments() {
         };
       const legends = [...document.querySelectorAll(".legend b")];
       const byStep = model.series.map((s) => new Map(s.values));
-      loupe = chartLens($("graph"), model, number, still, step, (x) => {
-        step = x;
+      cursor = chartCursor($("graph"), model, number, still, pinned ? step : null, (x,fixed) => {
+        pinned=fixed;
+        step=x;
         legends.forEach((b, i) => {
           b.textContent = number(byStep[i].get(x));
         });
-      });
+      }, pinned && step!=null, !updating || step==null);
     } else {
       setHtml(
         "primary",
@@ -458,8 +461,8 @@ function render() {
   $("secondary").onclick = null;
   if (page !== "plan") $("primary").onclick = null;
   if (page !== "plot") {
-    loupe?.stop();
-    loupe = null;
+    cursor?.stop();
+    cursor = null;
     visibleChart = null;
   }
   ({ plot: experiments, plan: overview, reports })[page]();
@@ -525,8 +528,8 @@ function setMode(mode) {
   page = mode ? "plot" : "plan";
   url.hash = page;
   history.replaceState(null, "", url);
-  loupe?.stop();
-  loupe = null;
+  cursor?.stop();
+  cursor = null;
   for (const id of ["primary", "secondary", "counts", "caption", "takeaway", "origin"]) setHtml(id, " ");
   $("action").hidden = true;
   text("primary", t("Loading…", "Загрузка…"));

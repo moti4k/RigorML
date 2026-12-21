@@ -82,13 +82,14 @@ function labels() {
   $("quiet").textContent = noMovement() ? t("Motion off", "Без движения") : t("Motion on", "С движением");
   $("quiet").disabled = motionPref.matches;
   $("quiet").setAttribute("aria-pressed", String(!noMovement()));
-  alignGlass();
+  if (state) alignGlass();
   document.querySelector("h1").textContent = tabs[view][1];
-  for (const k in tabs) $(k).hidden = k !== view && !(k === "experiments" && view === "overview");
+  for (const k in tabs)
+    $(k).hidden = k !== view && !(k === "experiments" && view === "overview" && state?.jobs.length);
   $("sub").hidden = ["studies", "library", "plan", "study", "reports"].includes(view);
   $("machines").hidden = !["overview", "resources"].includes(view);
   $("host").hidden = view !== "resources" || Object.keys(state?.hosts || {}).length < 2;
-  for (const a of document.querySelectorAll(".find span")) a.innerHTML = icon("search");
+  for (const a of document.querySelectorAll(".find span:empty")) a.innerHTML = icon("search");
   label("mobile", t("Navigation", "Навигация"), "menu");
   label("close", t("Close details", "Закрыть"), "x");
   label("export", t("Export filtered runs as CSV", "Скачать выборку в CSV"), "download");
@@ -135,7 +136,6 @@ function meters() {
  ${spark(
    arr.map((r) => (r.offline ? null : fn(r))),
    cls,
-   ic,
  )}</button>`;
   html(
     "machines",
@@ -668,7 +668,6 @@ function render() {
     $("sub").hidden = studyOnly || !!planOnly;
     $("deck").hidden = studyOnly;
     $("deck").classList.toggle("project", !!planOnly);
-    $("experiments").hidden = !state.jobs.length;
     html("studySummary", studySummary(state.study) + historyView(state.history));
     notices();
     if (planOnly) projectOverview(localizePlan(state.plan));
@@ -777,6 +776,7 @@ async function go(k, keep = false) {
   }
   if (!Object.hasOwn(tabDefs(), k)) return;
   const changed = view !== k;
+  if (changed) $(view)._entry?.cancel();
   view = k;
   if (!archive && state) {
     const url = new URL(location.href);
@@ -787,15 +787,18 @@ async function go(k, keep = false) {
   }
   render();
   if (changed) {
-    if (k === "overview") flexPanels();
-    if (!noMovement())
-      $(k).animate(
+    if (k === "overview" && !$("deck").hidden) flexPanels();
+    if (!noMovement()) {
+      // Only the incoming view moves. Rapid navigation must cancel its prior entry.
+      const scene = $(k);
+      scene._entry = scene.animate(
         [
-          { opacity: 0.45, transform: "translateY(7px)" },
+          { opacity: 0.54, transform: "translateY(9px)" },
           { opacity: 1, transform: "translateY(0)" },
         ],
-        { duration: 330, easing: "cubic-bezier(.16,.82,.22,1)" },
+        { duration: 295, easing: "cubic-bezier(.16,.82,.22,1)" },
       );
+    }
   }
   window.scrollTo(0, 0);
   try {
@@ -1060,7 +1063,7 @@ function overviewContext() {
     const { areas, byCount } = planSummary(p);
     html(
       "context",
-      `<button class="text" data-view="plan">${t("Areas completed", "Направления")}　${areas.length - byCount.length} / ${areas.length}</button>
+      `<button class="text" data-view="plan">${t("Completed areas", "Закрыто направлений")}　${areas.length - byCount.length} / ${areas.length}</button>
       <button class="text" data-events>${t("Events", "События")}　${esc(p.events)}</button>`,
     );
   } else if (view === "reports") {
@@ -1078,7 +1081,7 @@ function projectOverview(p) {
     <canvas id="dial" tabindex="0" role="slider" aria-label="${t("Choose a check", "Выбрать проверку")}" aria-valuemin="1" aria-valuemax="${tasks.length}"></canvas>
     <div><b>${Math.round((100 * count) / tasks.length)}<span>%</span></b><small>${count} / ${tasks.length}</small></div>
     </div><div class="dialKey"><h2>${title}</h2>
-    <p>${t("Pick a spoke to inspect a check. Longer spokes mean more attempts.", "Выберите штрих, чтобы увидеть проверку. Чем он длиннее, тем больше было попыток.")}</p>
+    <p>${t("Each bar is one check. Select it to see the result. Longer bars mean more attempts.", "Выберите проверку на кольце. Чем длиннее деление, тем больше было попыток.")}</p>
     <div id="selectedCheck"></div></div></div>`,
   );
   html(
@@ -1092,7 +1095,7 @@ function projectOverview(p) {
          : t("Check the plan", "Откройте план")),
    )}</h2>
    <p>${t("Logged", "Учтено")} ${duration(p.minutes * 60)} · ${t("Remaining checks", "Осталось проверок")} ${tasks.length - count}</p>
-   <button class="glassAction" data-view="plan">${t("Open plan", "Открыть план")} ${icon("arrow-up-right")}</button></div>`,
+   <button class="raisedAction" data-view="plan">${t("Open plan", "Открыть план")} ${icon("arrow-up-right")}</button></div>`,
   );
 }
 function displayCheck(q) {
@@ -1133,7 +1136,7 @@ function renderReports() {
   const bars = byCount
     .map(
       ([name, items]) =>
-        `<details><summary>${esc(name)} <b>${items.length}</b><progress aria-label="${esc(name)}" value="${items.length}" max="${byCount[0][1].length}"></progress></summary>${items.map((q) => `<button class="reportCheck" data-check="${esc(q.id)}">${esc(q.id)} · ${esc(q.check)}</button>`).join("")}</details>`,
+        `<details id="outstanding-${encodeURIComponent(name)}"><summary>${esc(name)} <b>${items.length}</b><progress aria-label="${esc(name)}" value="${items.length}" max="${byCount[0][1].length}"></progress></summary>${items.map((q) => `<button class="reportCheck" data-check="${esc(q.id)}">${esc(q.id)} · ${esc(q.check)}</button>`).join("")}</details>`,
     )
     .join("");
   const log = (p?.recent || [])
@@ -1159,7 +1162,7 @@ function renderReports() {
   html(
     "reports",
     `<div class="reportHead"><span>${source} · ${esc(new Date(state.now * 1000).toLocaleDateString(ru ? "ru" : "en-GB"))}</span>
-    <button class="glassAction" data-print>${t("Print / PDF", "Печать / PDF")} ${icon("arrow-up-right")}</button></div>
+    <button class="raisedAction" data-print>${t("Print / PDF", "Печать / PDF")} ${icon("arrow-up-right")}</button></div>
     <div class="lead"><div class="stack">
     ${jobs ? inner(t("Finished runs", "Завершённые запуски") + " · " + completed.length, jobs) : ""}
     ${checks ? inner(t("Passed checks", "Пройденные проверки") + " · " + passed.length, checks) : ""}
@@ -1180,6 +1183,7 @@ function syncOptics() {
       ? JSON.stringify([ru, state.plan.tasks, state.plan.focus])
       : JSON.stringify([curve.dataset.run, curve.dataset.metric, job(curve.dataset.run)?.data?.points]));
   if (opticsHandle && opticsHandle.target === key && opticKey === next) return;
+  const updating = !!opticsHandle;
   opticsHandle?.stop();
   opticsHandle = null;
   opticKey = next;
@@ -1190,13 +1194,14 @@ function syncOptics() {
     const model = curveModel(j.data.points, curve.dataset.metric);
     if (!model) return;
     const jobKey = JSON.stringify([j.id, model.metric, !!state.recorded]);
-    if (jobKey !== lastJob) chartStep = null;
+    const newRun = jobKey !== lastJob;
+    if (newRun) chartStep = null;
     lastJob = jobKey;
     const format = (y, d = 4) => f(y, d).replace(".", ru ? "," : ".");
     const cells = [...root.querySelectorAll(".focusLegend b")];
     const series = model.series.map((s) => new Map(s.values));
     const tip = $("curveReading");
-    opticsHandle = chartLens(
+    opticsHandle = chartCursor(
       curve,
       model,
       format,
@@ -1204,16 +1209,18 @@ function syncOptics() {
       chartStep,
       (x, pinned) => {
         chartStep = pinned ? x : null;
-        $("lensFrame").setAttribute("aria-valuenow", curve.getAttribute("aria-valuenow"));
-        $("lensFrame").setAttribute("aria-valuetext", curve.getAttribute("aria-valuetext"));
+        $("curveFrame").setAttribute("aria-valuenow", curve.getAttribute("aria-valuenow"));
+        $("curveFrame").setAttribute("aria-valuetext", curve.getAttribute("aria-valuetext"));
         cells.forEach((b, i) => {
           b.textContent = format(series[i].get(x));
         });
         tip.textContent = t("Step ", "Шаг ") + x;
       },
       chartStep != null,
+      !updating || newRun,
     );
-    const handle = $("lensFrame");
+    const handle = $("curveFrame");
+
     handle.onfocus = () => {
       tip.hidden = false;
     };
@@ -1222,7 +1229,7 @@ function syncOptics() {
     };
     handle.onkeydown = (e) => {
       tip.hidden = e.key === "Escape";
-      curve.onkeydown(e);
+      curve.onkeydown?.(e);
     };
   }
   opticsHandle.target = key;

@@ -21,6 +21,7 @@ from .runtime import arrange, settings, snapshot, worker
 
 HERE = Path(__file__).parent
 FILES = {
+    "/favicon.ico": ("studio.svg", "image/svg+xml"),
     "/relief": ("relief.html", "text/html"),
     "/relief.css": ("relief.css", "text/css"),
     "/optics.js": ("optics.js", "text/javascript"),

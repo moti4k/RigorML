@@ -811,7 +811,7 @@ nav button[aria-current="page"] {
 }
 @media screen {
   .scroll.more {
-    mask-image: linear-gradient(to bottom, black calc(100% - 1.4em), transparent);
+    box-shadow: inset 0 -1px var(--edge);
   }
 }
 @media print {

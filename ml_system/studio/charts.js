@@ -30,10 +30,10 @@ const duration = (v) =>
   !Number.isFinite(v)
     ? "—"
     : v < 60
-      ? f(v, 1) + t(" s", " с")
+      ? f(v, 1).replace(".", ru?",":".") + t(" s", " с")
       : v >= 3600
-        ? Math.floor(v / 3600) + t("h ", "ч ") + Math.floor((v % 3600) / 60) + t("m", "м")
-        : Math.floor(v / 60) + t("m ", "м ") + Math.floor(v % 60) + t("s", "с");
+        ? Math.floor(v / 3600) + t("h ", " ч ") + Math.floor((v % 3600) / 60) + t("m", " мин")
+        : Math.floor(v / 60) + t("m ", " мин ") + Math.floor(v % 60) + t("s", " с");
 const gb = (v, n = 1) => (Number.isFinite(v) ? f(v, n) + t(" GiB", " ГиБ") : "—");
 const icon = (k) => `<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>`;
 const paintColors = ["teal", "violet", "sky", "orange"];
@@ -62,7 +62,7 @@ function options(id, rows) {
   html(id, rows.map(([k, a]) => `<option value="${esc(k)}">${esc(a)}</option>`).join(""));
   if (rows.some((r) => r[0] === v)) el.value = v;
 }
-function spark(arr, cls, key) {
+function spark(arr, cls) {
   const nums = arr.filter(Number.isFinite);
   if (nums.length < 2) return "";
   const lo = Math.min(...nums),
@@ -80,8 +80,6 @@ function spark(arr, cls, key) {
     on = true;
   });
   return `<svg class="spark ${cls}" aria-hidden="true" viewBox="0 0 100 40" preserveAspectRatio="none">
- <defs><linearGradient id="sp-${key}" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="currentColor" stop-opacity=".18"/><stop offset="1" stop-color="currentColor" stop-opacity=".01"/></linearGradient></defs>
- ${nums.length === arr.length ? `<path d="${path}L100 40H0Z" fill="url(#sp-${key})"/>` : ""}
  <path d="${path}" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
 const graphs = new Map();
@@ -148,13 +146,7 @@ function plot(
       if (xs.length < 16) dots += `<circle cx="${x(a)}" cy="${y(b)}" r="3.5"/>`;
     });
     if (!last) return;
-    const id = "fill-" + key + "-" + index;
-    const area =
-      !d.slice(1).includes("M") &&
-      xs.length > 1 &&
-      xs.every((v) => Number.isFinite(mapping.get(v))) &&
-      index === 0;
-    marks += `<g class="${cls}">${area ? `<defs><linearGradient id="${id}" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="currentColor" stop-opacity=".15"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path fill="url(#${id})" d="${d} L${R} ${B}H${L}Z"/>` : ""}
+    marks += `<g class="${cls}">
  <path class="seriesLine" d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
  ${dots}<circle cx="${x(last[0])}" cy="${y(last[1])}" r="4.3"/></g>`;
     legend += `<span class="key"><i class="${cls}"></i>${esc(label)} <b>${f(last[1], precision)}${units}</b></span>`;
@@ -167,7 +159,7 @@ function plot(
 }
 function highlight(e) {
   const el = e.target.closest("[data-plot]");
-  if (!el || el.id === "lensFrame") return;
+  if (!el || el.id === "curveFrame") return;
   const g = graphs.get(el.dataset.plot);
   if (!g) return;
   const rect = el.querySelector("svg").getBoundingClientRect();

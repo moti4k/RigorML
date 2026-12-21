@@ -37,6 +37,7 @@ class Relief(unittest.TestCase):
                     main = get("/?lang=ru&demo")
                     self.assertIn('id="reliefField"', main)
                     self.assertTrue(get("/optics.js"))
+                    self.assertIn("<svg", get("/favicon.ico"))
                     doc = get("/relief?lang=ru&demo")
                     self.assertIn('id="surface"', doc)
                     for asset in re.findall(r'(?:href|src)="(/[^"]+)"', doc):
@@ -76,6 +77,35 @@ assert.deepEqual(dialData({tasks:[{status:"passed",attempts:-1}]}), {fraction:1,
 """
         subprocess.run(["node", "-e", source + checks], check=True)
 
+    @unittest.skipUnless(shutil.which("node"), "Node is optional")
+    def test_square_dial_at_default_canvas_width(self):
+        # A 390px viewport can leave exactly 300px for a default 300x150 canvas.
+        source = (Path(__file__).resolve().parents[3] / "ml_system/studio/optics.js").read_text()
+        checks = """
+const assert = require("node:assert/strict");
+const canvas = {width:300, height:150, clientWidth:300,
+    getContext:()=>({setTransform(){}}), setAttribute(){}};
+const plate = {...canvas};
+const document = {createElement:()=>plate, documentElement:{dataset:{}}};
+const devicePixelRatio = 1;
+const requestAnimationFrame = ()=>1, cancelAnimationFrame = ()=>{};
+class ResizeObserver {observe(){} disconnect(){}}
+const dial = checkDial(canvas, {tasks:[{id:"A", status:"passed", attempts:1}]}, ()=>{}, ()=>true);
+for(const surface of [canvas, plate]){
+    assert.equal(surface.width,300);
+    assert.equal(surface.height,300);
+}
+dial.stop();
+"""
+        subprocess.run(["node", "-e", source + checks], check=True)
+
+    def test_matte_surfaces_without_pixel_readbacks(self):
+        studio = Path(__file__).resolve().parents[3] / "ml_system/studio"
+        for path in studio.iterdir():
+            if path.suffix in (".css", ".js"):
+                with self.subTest(asset=path.name):
+                    self.assertNotRegex(path.read_text(), r"(?i)getImageData\s*\(|gradient\s*\(|<linearGradient")
+
     def test_public_recording_only(self):
         page = render_relief()
         self.assertNotIn("<script defer src=", page)
@@ -86,7 +116,7 @@ assert.deepEqual(dialData({tasks:[{status:"passed",attempts:-1}]}), {fraction:1,
         self.assertIsNone(json.loads(data)["control"])
 
     @unittest.skipUnless(shutil.which("node"), "Node is optional")
-    def test_curve_and_lens(self):
+    def test_curve_and_navigation(self):
         html = render_relief()
         js = html.split("</script><script>", 1)[1].split("</script>", 1)[0]
         # All entry points share a scope, including the offline edition.

@@ -102,7 +102,7 @@ function trainer(j, key, chosen) {
     names.length < 2
       ? `<span class="tag">${esc(metric)}</span>`
       : `<select aria-label="${t("Metric", "Метрика")}" data-focus="${key}-pick" data-metric="${j.id}">${names.map((n) => `<option ${n === metric ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>`;
-  // The lens compares two stages. Preserve every series for multi-stage trainers.
+  // The cursor compares two stages. Preserve every series for multi-stage trainers.
   if (key === "hero" && series.length <= 2) {
     const curve = curveModel(points, metric);
     if (curve) {
@@ -112,12 +112,12 @@ function trainer(j, key, chosen) {
       const label = t("Learning curves", "Кривые обучения");
       const display = (v) => f(v, 5).replace(".", ru ? "," : ".");
       const bestRow = curve.best
-        ? `<span>${esc(stageName(curve.main))} · ${t("best", "лучшее")} <b>${display(curve.best[1])}</b> · ${t("step", "шаг")} ${curve.best[0]}</span>`
+        ? `<span>${t("Best step", "Лучший шаг")} ${curve.best[0]} · <b>${display(curve.best[1])}</b></span>`
         : "";
       return `<div class="chartHead"><div><h2>${label}</h2><small>${esc(j.label)} · ${esc(statusLabel(j.status))}</small></div>${pick}</div>
-      <div id="lensFrame" data-plot="hero" tabindex="0" role="slider" aria-label="${label}" aria-valuemin="1" aria-valuemax="${curve.values.length}">
+      <div id="curveFrame" data-plot="hero" tabindex="0" role="slider" data-focus="curve" aria-description="${t("Click to pin a step. Use arrows to move, Esc to reset.", "Нажмите, чтобы закрепить шаг. Стрелки меняют шаг, Esc сбрасывает выбор.")}" aria-label="${label}" aria-valuemin="1" aria-valuemax="${curve.values.length}">
         <canvas id="focusCurve" data-run="${esc(j.id)}" data-metric="${esc(metric)}"></canvas><div class="tip" id="curveReading" hidden></div></div>
-      <div class="focusLegend">${legend}</div><div class="insight">${bestRow}<span>${t("Last", "Последнее")} <b>${display(curve.last[1])}</b></span></div>`;
+      <div class="focusLegend">${legend}</div><div class="insight">${bestRow}<span>${t("Latest step", "Последний шаг")} ${curve.last[0]} · <b>${display(curve.last[1])}</b></span></div>`;
     }
   }
   return `<div class="chartHead"><div><h2>${t("Learning curves", "Кривые обучения")}</h2><small>${esc(j.label)} · ${esc(statusLabel(j.status))} · ${t("Step", "Шаг")} ${last[0]}${j.data.steps ? " / " + j.data.steps : ""}</small></div>${pick}</div>
@@ -194,7 +194,7 @@ function depthDetails(j, controls = false) {
 function queueList(short = false) {
   const all = waiting(),
     items = short ? all.slice(0, 4) : all;
-  const head = `<div class="bar"><h2>${t("Up next", "Далее в очереди")} <em>${state.counts.queued || 0}</em></h2>${short ? `<button class="text" data-view="queue">${t("Queue", "Очередь")} ${icon("arrow-right")}</button>` : `<small>${t("First eligible by priority", "Первая подходящая задача")}</small>`}</div>`;
+  const head = `<div class="bar"><h2>${short ? t("Queue", "Очередь") : t("Up next", "Далее в очереди")} <em>${state.counts.queued || 0}</em></h2>${short ? `<button class="text" data-view="queue">${t("View all", "Открыть")} ${icon("arrow-right")}</button>` : `<small>${t("First eligible by priority", "Первая подходящая задача")}</small>`}</div>`;
   const rows = items
     .map(
       (
@@ -202,7 +202,7 @@ function queueList(short = false) {
         i,
       ) => `<div class="queueItem ${j.held ? "muted" : ""}"><span class="order ${j.dispatch === 1 ? "next" : ""}">${j.held ? icon("pause") : j.kind === "command" ? icon("zap") : String(j.position).padStart(2, "0")}</span>
  <div>${linkRun(j)}<small class="${j.shortfall ? "warn" : ""}">${esc(reason(j))}</small>${short ? "" : `<small>${j.ask.threads} CPU · ${gb(j.ask.ram)} RAM · ${t("Queued for", "В очереди")} ${duration(state.now - j.created)}</small>`}</div>
- <div class="eta">${j.estimate ? `<b>~${duration(j.estimate)}</b>` : "—"}<small>${t("Duration", "Длительность")}</small></div>${short ? "" : actions(j)}${short ? "" : depthDetails(j, true)}</div>`,
+ <div class="eta" title="${t("Estimated duration", "Примерное время выполнения")}">${j.estimate ? `<b>≈ ${duration(j.estimate)}</b>` : "—"}${short ? "" : `<small>${t("Duration", "Длительность")}</small>`}</div>${short ? "" : actions(j)}${short ? "" : depthDetails(j, true)}</div>`,
     )
     .join("");
   return (
@@ -210,7 +210,7 @@ function queueList(short = false) {
     (rows ||
       `<div class="empty">${icon("circle-check")}<h3>${t("Queue empty", "Очередь пуста")}</h3>${t("Registered jobs will appear here.", "Здесь появятся добавленные задачи.")}</div>`) +
     (short && items.length === 1 ? capacity(items[0]) : "") +
-    `<div class="queueNote">${icon("info")}${t("Numbers show priority. Jobs that fit may start earlier.", "Номера задают приоритет. Если ресурсов мало, первой пойдёт подходящая задача.")}</div>`
+    `<div class="queueNote">${icon("info")}${t("Priority applies when enough resources are free.", "Если ресурсов мало, первой стартует подходящая задача.")}</div>`
   );
 }
 function chronology() {
