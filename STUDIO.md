@@ -12,6 +12,18 @@ python -m rigorml studio serve --work
 
 Open `http://127.0.0.1:8765/`. The dashboard starts a small synthetic manufacturing example when resources allow. Use **RU** or **EN** to change the interface. Stop with Ctrl+C. To just look, run `python -m rigorml studio`. Starting a read-only viewer leaves the queue alone. A separate `python -m rigorml studio worker` can run without a browser. Use `worker --once` for a single admission attempt. Exit code 2 means no eligible job.
 
+## Inspect a run in Relief
+
+Choose **Relief view** in the sidebar. Open `/relief?lang=en&demo` for the recorded example or `/relief?lang=ru#plan` for a local project started with `--plan`. **Recorded session** and **Live** switch data sources. **Full Studio** returns to the complete toolset. Relief is a read-only viewer. Live data refreshes every five seconds while the page is visible.
+
+- **Overview** groups project checks by area and puts unfinished areas first. Pick a bar to see checks and dependencies. **Events** opens the most recent entries from the tracker. The proposed next check can be waiting for resources.
+- **Experiments** shows the name and status of the plotted run. The counters and queue cover the session. Move the lens along the curve, click to pin a step, use the arrow keys to advance and press Escape to reset. The legend follows the selected step. **Compare steps** shows the selected, best and final observations side by side. Unknown metric directions have no best step. In the example, validation log loss increases from 0.403703 at step 42 to 0.406226 at step 64 as training loss keeps falling.
+- **Reports** lists completed jobs. With an attached plan and an empty job list it shows the passed checks and ranks areas by the count of outstanding checks. Each bar is scaled to the largest count. Select a row for its open items. **Print / PDF** uses the browser print dialog.
+
+The lens simulates refraction on the graph. The labels and comparison table use original measurements. The panel transitions use WebGL 2 when available and fall back to static shading. Reduced motion follows the operating system. Appearance and language preferences stay in the browser.
+
+For a portable recording, run `python -m benchmarks.system.studio.preview --relief studio.html`. The file embeds the public example, including a simulated plan. It does not include your private project or connect to a worker.
+
 ## Follow your own study
 
 In Codex, ask *Open the current unattended study in Studio in the side panel. Show the selected model, its baseline and any failed attempts.* You can also start the viewer directly. Use the folder containing `request.json` and `status.json` from [the unattended example](UNATTENDED.md).

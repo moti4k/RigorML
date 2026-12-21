@@ -21,6 +21,10 @@ from .runtime import arrange, settings, snapshot, worker
 
 HERE = Path(__file__).parent
 FILES = {
+    "/relief": ("relief.html", "text/html"),
+    "/relief.css": ("relief.css", "text/css"),
+    "/optics.js": ("optics.js", "text/javascript"),
+    "/relief.js": ("relief.js", "text/javascript"),
     "/": ("index.html", "text/html"),
     "/ui.css": ("ui.css", "text/css"),
     "/charts.js": ("charts.js", "text/javascript"),

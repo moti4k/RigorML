@@ -139,9 +139,34 @@ def render(include_index=False):
     )
 
 
+def render_relief():
+    """Single-file Relief viewer. Embed only the public replay and its example plan."""
+    root = HERE.parents[2] / "ml_system/studio"
+    html = (root / "relief.html").read_text(encoding="utf-8")
+    style = (root / "relief.css").read_text(encoding="utf-8")
+    data = json.dumps(recording(), allow_nan=False).replace("<", r"\u003c")
+    scripts = []
+    for script in ("charts.js", "inspector.js", "optics.js", "relief.js"):
+        scripts.append((root / script).read_text(encoding="utf-8"))
+        html = html.replace(f'<script defer src="/{script}"></script>', "")
+    policy = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">"""
+    js = "\n".join(scripts)
+    return (
+        html.replace("<title>", policy + "<title>")
+        .replace('<link rel="stylesheet" href="/relief.css">', f"<style>{style}</style>")
+        .replace(
+            "</body>",
+            f'<script type="application/json" id="session">{data}</script><script>{js}</script></body>',
+        )
+    )
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("out", type=Path)
     cli.add_argument("--index", action="store_true", help="Include the extended evidence catalogue")
+    cli.add_argument("--relief", action="store_true", help="Export the standalone optics and session viewer")
     args = cli.parse_args()
-    args.out.write_bytes(render(args.index).encode("utf-8"))
+    if args.index and args.relief:
+        cli.error("--index is only available in the full Studio tour")
+    args.out.write_bytes((render_relief() if args.relief else render(args.index)).encode("utf-8"))

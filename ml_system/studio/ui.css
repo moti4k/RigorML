@@ -1923,3 +1923,10 @@ footer {
 .priorBreakdown div {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}
 .priorBreakdown div span:first-child {color:var(--accent)}
 .priorBreakdown div span:last-child {color:var(--bad)}
+
+#reliefLink:not([hidden]) {
+  display: block;
+  color: #b7cfdf;
+  padding: 8px 0;
+  text-underline-offset: 4px;
+}

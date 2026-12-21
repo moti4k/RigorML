@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RigorML Studio · Relief</title>
+<link rel="stylesheet" href="/relief.css">
+<script defer src="/charts.js"></script>
+<script defer src="/inspector.js"></script>
+<script defer src="/optics.js"></script>
+<script defer src="/relief.js"></script>
+</head>
+<body>
+<!-- Icons from lucide-static 0.468.0
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true"><symbol id="i-flask-conical" viewBox="0 0 24 24">  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24">  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</symbol>
+<symbol id="i-pause" viewBox="0 0 24 24">  <rect x="14" y="4" width="4" height="16" rx="1" />
+  <rect x="6" y="4" width="4" height="16" rx="1" />
+</symbol>
+<symbol id="i-x" viewBox="0 0 24 24">  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24">  <path d="m9 18 6-6-6-6" />
+</symbol>
+<symbol id="i-download" viewBox="0 0 24 24">  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" />
+</symbol>
+</svg>
+<main>
+<header>
+<a id="classic" href="/"><span id="brand"></span>RigorML Studio</a>
+<nav><i id="glass" aria-hidden="true"></i><button data-tab="plan"></button><button data-tab="plot"></button><button data-tab="reports"></button></nav>
+<button id="source" aria-haspopup="dialog"></button>
+</header>
+<div id="failure" role="alert" hidden></div>
+<div class="intro"><h1></h1><div id="counts"></div></div>
+<div id="assembly">
+<canvas id="surface" aria-hidden="true"></canvas>
+<section id="primary"></section>
+<section id="secondary"></section>
+</div>
+<footer><div><h3 id="caption"></h3><div id="takeaway"></div></div><button id="action"></button></footer>
+<div id="options"><span id="origin"></span><button id="palette"></button><button id="motion"></button><button id="language"></button><a id="classicText" href="/"></a></div>
+</main>
+<dialog aria-labelledby="modalHeading"><button id="close"></button><h2 id="modalHeading"></h2><div id="details"></div></dialog>
+</body></html>

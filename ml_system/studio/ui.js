@@ -581,6 +581,12 @@ function render() {
       : t("Stale", "Нет связи");
   $("tick").textContent = time(state.now, true);
   $("demo").hidden = archive;
+  if (!archive) {
+    const link = $("reliefLink");
+    link.hidden = false;
+    link.href = "/relief?lang=" + (ru ? "ru" : "en") + (log ? "&demo" : "");
+    link.textContent = t("Relief view", "Рельеф");
+  }
   html(
     "demo",
     icon(log ? "radio" : "play") + (log ? t("Back to live", "К мониторингу") : t("View example", "Пример")),
