@@ -9,6 +9,7 @@ import re
 import time
 
 from ..auto.seal import encode, publish
+from . import outcomes
 
 STAGES = ("control", "research", "web", "search", "audit")
 ROLES = ("direct", "mathematician", "researcher", "inventor", "skeptic", "engineer")
@@ -347,6 +348,10 @@ def projection(root, card_path=None):
             compare = artifact(root, s, "audit", "comparison.json")
             name = tag(choice["selected"])
             selected = decision["selected"] if name == "incumbent" else name
+            pair = compare["comparisons"][0]
+            if (pair["candidate"] != name or pair["control"] != "incumbent"
+                    or compare["control"] != "incumbent" or choice["control"] != "incumbent"):
+                raise ValueError("Wrong primary comparison")
             if (
                 s["final"] != result
                 or result["receipt"] != key
@@ -375,9 +380,9 @@ def projection(root, card_path=None):
                     )
                     for label, item in choice["check"].items()
                 ],
-                interval=[number(n) for n in compare["comparisons"][0]["ci95"]]
-                if compare["comparisons"][0].get("ci95")
-                else [],
+                interval=outcomes.interval(pair),
+                reference=tag(decision["selected"]),
+                unchanged=name == "incumbent",
                 score=number(result["score"]),
                 baseline=number(compare["scores"]["incumbent"]),
                 ended=number(s["ended"]),
@@ -396,6 +401,7 @@ def projection(root, card_path=None):
                     gap=candidates[k]["gap"],
                     quarantine=candidates[k]["quarantine"],
                 )
+            view["outcome"] = outcomes.summarize(view)
             return view
         report = artifact(root, s, "audit", "run/summary.json")
         meta = s["completed"]["audit"]["files"]
@@ -438,6 +444,7 @@ def projection(root, card_path=None):
                 matched=number(audit["matched"]), scheduled=number(audit["scheduled"]),
                 history=number(audit["history"]),
             )
+            view["reference"] = "flat"
             rules = candidates[view["pick"]]["rules"]
             if set(audit["scores"]) != {r["id"] for r in rules}:
                 raise ValueError("Mismatched market rules")
@@ -448,9 +455,10 @@ def projection(root, card_path=None):
                     "late_net_bps", "stress_fee_bps"
                 )}
         else:
-            view["interval"] = [
-                number(v) for v in audit["paired"]["strong"].get("ci95") or []
-            ]
+            view["interval"] = outcomes.interval(audit["paired"]["strong"])
+            view["reference"] = tag(audit["strong"])
+            view["unchanged"] = audit["changed_predictions"] == 0 and base == score
+        view["outcome"] = outcomes.summarize(view)
         if (root / "studio-profile.json").exists():
             try:
                 wrapper = local(root, "studio-profile.json")

@@ -31,6 +31,39 @@ python3.12 .agents/skills/using-rigorml/run.py session close
 - **Privacy** · Use on a trusted single-user host. The server binds to loopback with read-only HTTP access. Other local clients could read the dashboard. The history, attachment locations and default project queue stay under `~/.rigorml/sessions/`, keyed by resolved working directory and optional `RIGORML_TASK`. Use a distinct task key to isolate studies in the same folder. Explicit `studio --home` selects that private queue. Keep keys stable across commands. No input rows, command lines or chat content are copied to the timeline by the runner. Labels, notes and plan text can be visible, so keep them non-sensitive.
 - **Lifetime** · The viewer stops after an idle hour without reads or updates. Closing it leaves training and records intact. Reconnect with the next work command or `session open`. The address can change on restart. A remote loopback URL requires access on that host or a permitted tunnel. For full host telemetry and the queue, install the Studio requirements and restart the viewer.
 
+## Read a decision
+
+Open **Reports** after an unattended study. The first score describes the data used to choose the method. Compare the next two scores on the same held rows. A positive absolute gain favors the frozen choice, including for losses where lower is better. If both forecasts and scores match, Studio identifies the unchanged baseline. An interval crossing zero gives inconclusive evidence. The interval describes the paired evaluation under the study's resampling assumptions. It cannot certify transfer to other populations or times.
+
+An agent can read the same fields as JSON without a browser. Keep the original request digest at launch. On later visits compare the report digest against a separately retained copy as well.
+
+```bash
+python -m rigorml session result --study RUN --expect-request REQUEST_SHA256
+python -m rigorml session result --study RUN --expect-request REQUEST_SHA256 --expect-report REPORT_SHA256
+```
+
+Omit `--study` to read the project attachment. Before completion only the status, request digest and next stage are available. The final record includes the original decision and report digests, selected model, comparator, metric direction, development and held measurements, absolute gain and paired interval where available. A digest check establishes file consistency. Reproduce the predictions separately using the study's instructions. For market simulation inspect missing outcomes, fees and delays. A positive historical scenario alone provides no evidence of live fills.
+
+## Follow scheduled predictions
+
+For delayed labels or a live evaluation, let the producer atomically replace a small local JSON file after recording each batch. Use the original schedule and threshold agreed before evaluation. Set `at` to the snapshot time in UTC milliseconds. For example, after 40 of 100 opportunities, two predictions were missed, three await labels and 35 have been scored.
+
+```json
+{"at": 1767225600000, "summary": {"planned": 100, "slots": 40, "forecasts": 38, "paired": 35, "missed": {"timeout": 2}, "unresolved": 3}}
+```
+
+```bash
+python -m rigorml session coverage progress.json --label "Five-minute forecasts" --planned 100 --minimum 0.95 --stale-minutes 15
+python -m rigorml session coverage --clear
+```
+
+The second command detaches the file and preserves the study. Only counts, the timestamp and the supplied public label reach the page. Limit the file to 64 KiB. Keep it private. The viewer rereads this local file. It cannot fetch new data from an external producer or certify the provenance of the counts. Stale snapshots are marked. For a remote study use an authorized local copy and preserve its original timestamp.
+
+- `slots` counts elapsed prediction opportunities. Final reads to settle labels beyond `planned` add no extra opportunities. Use a single shared eligibility schedule for paired methods.
+- `forecasts` counts timely predictions. `paired` counts those with a usable outcome. Optional `unresolved` includes every issued forecast without a pair. Optional `expired` is the subset that can no longer resolve. Optional `missed` counts unissued opportunities by reason.
+- Required pairs equal the ceiling of the planned count times the minimum fraction. The most optimistic final count includes every pending label and every future opportunity. An impossible threshold stays visible even if the remaining model scores are excellent. The pace warning compares the share already lost among elapsed opportunities with the allowed share for the entire schedule. It is descriptive.
+- A coverage threshold concerns data availability only. Check actual losses on common observations and assess whether gaps cluster. Never reconstruct a missed decision after observing its outcome.
+
 ## Read the workspace
 
 Use the top navigation or the menu on narrow screens. Select **Live** to open the 16-job recording and **Recorded** to return to your queue. For a direct link, append `/?lang=en&demo` to the server address. The recording cannot change local jobs.

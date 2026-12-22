@@ -58,7 +58,7 @@ function studySummary(s, full = false) {
     current = s.attempts.at(-1);
   const elapsed = Math.max(0, (s.ended || state.now) - s.started);
   const direction = ["accuracy", "ndcg10", "net_bps"].includes(s.metric) ? 1 : -1;
-  const gain = direction * (s.score - s.baseline);
+  const gain = s.outcome?.gain ?? direction * (s.score - s.baseline);
   const problems = s.attempts.filter((x) => x.outcome !== "done" && x.end != null);
   const budget = Math.max(0, s.deadline - (s.ended || state.now));
   const stats = [
@@ -108,7 +108,7 @@ function studySummary(s, full = false) {
    <div class="sheetHeading"><div><div class="eyebrow">${t("Attached study", "Подключённое исследование")} · ${esc(studyWord(s.status))}</div>
    <h2>${esc(head)}</h2><small>${lead}</small></div>
    ${full ? "" : sheetButton("runs", t("Open study", "Открыть исследование") + " " + icon("arrow-right"))}</div>
-   ${sheetStats(stats)}${issue}
+   ${sheetStats(stats)}${outcomeView(s)}${issue}
    ${curve && (!full || studyPage === "runs") ? `<div class="sheetPlot"><b>${t("Incumbent on development rows", "Текущий выбор на данных разработки")} · ${esc(s.metric)}</b>${curve}</div>` : ""}
   </article>`;
 }
@@ -458,7 +458,7 @@ function studyContent(page, s, r, b) {
           [t("Baseline", "Контроль"), f(s.baseline, 6)],
           [t("Held score", "Итог"), f(s.score, 6)],
           [
-            t("95% paired interval", "Парный интервал 95%"),
+            t("95% interval for gain", "Интервал прироста 95%"),
             s.interval?.length ? s.interval.map((v) => f(v, 4)).join(" … ") : "—",
           ],
         ]) +
@@ -639,6 +639,78 @@ function sessionView(feed, full = false) {
   ${state.study||state.history ? link("study",t("Study","Исследование")):""}
   ${state.plan ? link("plan",t("Plan","План")):""}
   ${full ? "" : link("reports", t("All updates","Все записи")+" · "+feed.total)}</div></div>
+  ${coverageView(feed.coverage, full)}
   ${items ? `<ol>${items}</ol>` : sheetNote(t("Studio is connected. Analysis results and project updates will appear here automatically.","Studio подключена. Здесь появятся результаты анализа и записи о ходе работы."))}
   ${full && feed.total>entries.length ? sheetNote(t("Showing the latest ","Последние ")+entries.length+t(" of "," из ")+feed.total):""}</article>`;
+}
+
+// Both the agent and the viewer use the held comparison assembled by outcomes.py.
+function outcomeView(s, full = false) {
+  const x = s?.outcome;
+  if (!s?.report || !x) return "";
+  const verdicts = {
+    unchanged: t("The held predictions match the baseline. No gain was measured.", "На итоговой выборке прогнозы совпали с контролем. Прироста нет."),
+    tie: t("The held scores are equal.", "Итоговые оценки равны."),
+    positive: t("The selected model did better. The paired interval is above zero.", "Выбранная модель лучше на этой выборке. Парный интервал выше нуля."),
+    negative: t("The selected model did worse. The paired interval is below zero.", "Выбранная модель хуже на этой выборке. Парный интервал ниже нуля."),
+    uncertain: t("The difference is inconclusive. Keep the comparison open.", "Разница неубедительна. Устойчивое преимущество пока не установлено."),
+    no_interval: t("No paired interval is available. The score gap alone is inconclusive.", "Парный интервал недоступен. Одной разницы оценок для вывода мало."),
+    no_trade: t("The historical test selected no trades.", "Историческая проверка выбрала отказ от сделок."),
+    incomplete: t("There are missing outcomes or no actions. Check coverage first.", "Не хватает наблюдений или действий. Сначала проверьте покрытие."),
+    fragile: t("Net performance was nonpositive in at least one cost or delay scenario.", "Хотя бы в одном сценарии с затратами или задержкой результат не выше нуля."),
+    simulation_only: t("The historical scenarios were positive. Live returns remain unknown.", "На этих исторических сценариях результат положительный. Доходность в реальной торговле неизвестна."),
+  };
+  const lower = x.direction === "min";
+  const direction = lower ? t("lower is better", "чем меньше, тем лучше") : t("higher is better", "чем больше, тем лучше");
+  const boundary = s.domain === "market" ? t("Check execution on unseen sessions without placing orders.", "Проверьте исполнение на новых сессиях без отправки заявок.")
+    : s.split === "time" ? t("Repeat on a later period before claiming stability.", "Проверьте перенос на следующий период.")
+    : s.split === "group" ? t("Repeat on independent groups.", "Повторите на независимых группах.")
+    : t("This split checks new rows. Transfer to new groups or later periods needs its own test.", "Разбиение проверяет новые строки. Для новых групп или другого периода нужна отдельная проверка.");
+  const ref = x.reference === "flat" && s.domain === "market" ? t("no trades","без сделок") : esc(x.reference);
+  const stats = full ? sheetStats([
+    [t("Development","При выборе модели"),f(s.candidates[s.pick].check,6)],
+    [t("Held baseline","Контроль на проверке"),f(s.baseline,6)],
+    [t("Held result","Итог на проверке"),f(s.score,6)],
+    [t("Gain over baseline","Прирост к контролю"),sign(x.gain,6)],
+  ]) : "";
+  const interval = full && s.interval?.length ? `<p>${t("95% paired interval for absolute gain","Парный интервал 95% для абсолютного прироста")}　${s.interval.map(v=>sign(v,6)).join(" … ")}</p>` : "";
+  return `<div class="studyOutcome"><small>${esc(s.metric)} · ${direction}　·　${t("Baseline","Контроль")} ${ref}　·　${t("Selected","Выбор")} ${esc(x.model)}</small>
+    ${stats}<b>${verdicts[x.verdict] || ""}</b>${interval}<span>${boundary}</span></div>`;
+}
+
+function coverageView(c, full) {
+  if (!c) return "";
+  if (c.error) return `<p class="warn">${t("Coverage unavailable. Check the source file and the original schedule.", "Покрытие недоступно. Проверьте снимок и исходный план.")}</p>`;
+  const locale = ru ? "ru-RU" : "en-GB";
+  const count = v => v.toLocaleString(locale);
+  const pct = v => v.toLocaleString(locale,{style:"percent",maximumFractionDigits:2});
+  const stamp = new Date(c.at).toLocaleString(locale,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  const statuses = {
+    met: t("Coverage threshold reached","Порог покрытия достигнут"),
+    impossible: t("Coverage threshold out of reach","Порог покрытия уже недостижим"),
+    at_risk: t("Too many gaps at this pace","При таком темпе пропусков цель под угрозой"),
+    awaiting: t("Waiting for outcomes","Ждём фактические значения"),
+    open: t("Collecting observations","Сбор наблюдений"),
+  };
+  const margin = c.slack < 0
+    ? t("Shortfall even with perfect delivery", "Дефицит даже без новых потерь") + " " + count(-c.slack)
+    : t("Further losses allowed","Допустимо ещё потерять") + " " + count(c.slack);
+  const details = [
+    t("Issued","Выдано") + " " + count(c.issued) + " / " + count(c.due),
+    t("Missed","Пропущено") + " " + count(c.missed),
+    t("Awaiting outcomes","Ждут оценки") + " " + count(c.pending),
+    c.expired ? t("Expired","Истёк срок") + " " + count(c.expired) : "",
+    margin,
+  ].filter(Boolean);
+  if (full) {
+    details.push(t("Maximum possible","Верхняя граница") + " " + count(c.ceiling) + " / " + count(c.planned));
+    if (c.slack >= 0 && c.needed && c.future)
+      details.push(t("New pairs needed if all pending resolve","Нужно новых пар, если все ожидающие получат оценку") + " " + count(c.min_future) + " / " + count(c.future));
+  }
+  return `<section class="studyCoverage" aria-label="${t("Schedule coverage","Покрытие плана")}">
+    <small>${esc(c.label)} · ${t("Snapshot","Срез")} ${esc(stamp)}${c.stale ? `<b class="warn"> · ${t("out of date","устарел")}</b>` : ""}</small>
+    <div><b class="${["impossible","at_risk"].includes(c.state)?"risk":""}">${statuses[c.state]}</b>
+    <strong>${t("Scored","Проверено")} ${count(c.paired)} / ${count(c.planned)}　·　${t("Target","Цель")} ${count(c.required)} (${pct(c.minimum)})</strong></div>
+    <progress max="${c.planned}" value="${c.paired}" aria-label="${t("Scored forecasts","Проверенные прогнозы")}"></progress>
+    <span>${details.map(d=>`<span>${esc(d)}</span>`).join("")}</span></section>`;
 }

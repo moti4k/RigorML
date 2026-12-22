@@ -3502,3 +3502,27 @@ body:not(.recorded) #track .plot .seriesLine {
   .projectEvent {break-inside: avoid;}
   .sessionLog .tools {display:none;}
 }
+
+.studyCoverage, .studyOutcome {
+  display: grid;
+  gap: 7px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.studyCoverage { padding-bottom: 16px; }
+.studyCoverage div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+.studyCoverage progress { width: 100%; height: 7px; }
+.studyCoverage span, .studyCoverage small, .studyOutcome span, .studyOutcome small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.studyCoverage strong { color: var(--accent); font-size: 14px; }
+.studyCoverage .risk, .studyCoverage .warn { color: var(--bad); }
+.studyOutcome p { margin: 0; }
+#reports > .sheetBox { margin-bottom: 24px; }
+.studyCoverage > span { display: flex; flex-wrap: wrap; gap: 5px 22px; }
+.studyCoverage > span > span { text-wrap: balance; }

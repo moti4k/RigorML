@@ -192,3 +192,46 @@ class CodexSession(unittest.TestCase):
         self.assertIsInstance(json.loads(result.stdout), dict)
         self.assertIn("Studio unavailable", result.stderr)
         home.unlink()
+
+    def test_follow_counts_without_changing_the_study(self):
+        path = self.base / "stats.json"
+
+        def write(paired):
+            path.write_text(
+                json.dumps(
+                    dict(
+                        at=1700000000000,
+                        summary=dict(
+                            planned=10, slots=4, forecasts=3, paired=paired, secret="never sent"
+                        ),
+                    )
+                )
+            )
+
+        write(1)
+        args = (
+            "session",
+            "coverage",
+            str(path),
+            "--label",
+            "Validation",
+            "--planned",
+            "10",
+            "--minimum",
+            ".90",
+        )
+        response = json.loads(self.cli(*args).stdout)
+        self.assertEqual(response["coverage"]["pending"], 2)
+        url = response["url"]
+        write(2)
+        data = self.state(url)
+        self.assertEqual(data["session"]["coverage"]["pending"], 1)
+        self.assertNotIn("never sent", json.dumps(data))
+        self.assertNotIn(str(path), json.dumps(data))
+        self.cli("session", "result", ok=False)
+        write(4)
+        self.assertEqual(self.state(url)["session"]["coverage"], {"error": True})
+        self.cli(*args, ok=False)
+        self.cli("session", "coverage", "--clear")
+        self.assertNotIn("coverage", self.state(url)["session"])
+        self.assertTrue(path.exists())

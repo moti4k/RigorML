@@ -1184,6 +1184,7 @@ function renderReports() {
     "reports",
     `<div class="reportHead"><span>${source} · ${esc(new Date(state.now * 1000).toLocaleDateString(ru ? "ru" : "en-GB"))}</span>
     <button class="raisedAction" data-print>${t("Print / PDF", "Печать / PDF")} ${icon("arrow-up-right")}</button></div>
+    ${state.study?.outcome ? studyBox(t("Held result","Итоговая проверка"),outcomeView(state.study,true)) : ""}
     ${sessionView(state.session,true)}
     <div class="lead" ${state.session && !state.jobs.length && !p?.tasks?.length ? "hidden" : ""}><div class="stack">
     ${jobs ? inner(t("Finished runs", "Завершённые запуски") + " · " + completed.length, jobs) : ""}

@@ -137,6 +137,7 @@ def snapshot(root):
             refs.pop("queue")
         if review := get(db, "review"):
             refs["review"] = (Path(review[0]), review[1], False)
+        series = get(db, "coverage")
         count = db.execute("SELECT COUNT(*) FROM events").fetchone()[0]
         rows = db.execute(
             """SELECT id,stage,command,status,started,updated,details
@@ -147,7 +148,12 @@ def snapshot(root):
             dict(id=i, stage=s, command=c, status=status, started=a, updated=b, **json.loads(d))
             for i, s, c, status, a, b, d in rows
         ]
-    return refs, dict(total=count, events=events)
+    feed = dict(total=count, events=events)
+    if series:
+        from .coverage import snapshot as read_coverage
+
+        feed["coverage"] = read_coverage(series)
+    return refs, feed
 
 
 def healthy(viewer):
@@ -418,6 +424,19 @@ def main():
     open_view.add_argument("--review-receipt")
     subs.add_parser("status", help="Check this project's viewer")
     subs.add_parser("close", help="Stop this viewer only, preserving jobs and history")
+    result = subs.add_parser(
+        "result", help="Read the checked study result without launching a viewer"
+    )
+    result.add_argument("--study", type=Path, help="Defaults to the active project study")
+    result.add_argument("--expect-request", help="Original request SHA256")
+    result.add_argument("--expect-report", help="Original report SHA256")
+    coverage = subs.add_parser("coverage", help="Follow a scheduled study's aggregate counts")
+    coverage.add_argument("file", type=Path, nargs="?")
+    coverage.add_argument("--label", type=line)
+    coverage.add_argument("--planned", type=int)
+    coverage.add_argument("--minimum", help="Required coverage fraction, e.g. 0.95")
+    coverage.add_argument("--stale-minutes", type=int)
+    coverage.add_argument("--clear", action="store_true")
     note = subs.add_parser("note", help="Publish a short native research update")
     note.add_argument("stage", choices=STAGES)
     note.add_argument("label", type=line)
@@ -429,6 +448,22 @@ def main():
     note.add_argument("--direction", choices=("min", "max"))
     a = parser.parse_args()
     try:
+        if a.action == "result":
+            from .outcomes import result as read_result
+
+            study = a.study
+            if study is None:
+                root = directory()
+                with database(root, write=True):
+                    pass
+                study = snapshot(root)[0].get("study")
+            if not study or study.is_symlink() or not study.is_dir():
+                parser.error("Supply --study DIR or connect an unattended study")
+            data = read_result(study, a.expect_request)
+            if a.expect_report is not None and data.get("report") != a.expect_report:
+                parser.error("Missing or unexpected study report")
+            print(json.dumps(data, allow_nan=False))
+            return
         root = directory()
         if a.action == "status":
             with database(root, write=True) as db:
@@ -439,6 +474,34 @@ def main():
             attach_close(root)
             data = dict(online=False)
         else:
+            if a.action == "coverage":
+                from .coverage import snapshot as read_coverage
+
+                options = (a.file, a.label, a.planned, a.minimum)
+                if a.clear:
+                    if any(x is not None for x in (*options, a.stale_minutes)):
+                        parser.error("Use --clear alone")
+                    with database(root, write=True) as db:
+                        put(db, "coverage", None)
+                    print(json.dumps({"attached": False}))
+                    return
+                if any(x is None for x in options):
+                    parser.error("Use FILE --label NAME --planned N --minimum FRACTION")
+                spec = dict(
+                    file=str(a.file.absolute()),
+                    label=a.label,
+                    planned=a.planned,
+                    minimum=a.minimum,
+                    stale_minutes=60 if a.stale_minutes is None else a.stale_minutes,
+                )
+                counts = read_coverage(spec)
+                if counts.get("error"):
+                    parser.error(
+                        "Check the snapshot time, counts, planned total and coverage threshold"
+                    )
+                attach(root, coverage=spec)
+                print(json.dumps(dict(online=True, url=url(launch(root)), coverage=counts)))
+                return
             if a.action == "open":
                 if bool(a.review) != bool(a.review_receipt):
                     parser.error("Provide the review and its digest together")
